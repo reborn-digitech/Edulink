@@ -125,14 +125,15 @@ jobs:
 
       - name: Typecheck
         working-directory: apps/web
-        run: NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit && NODE_OPTIONS=--max-old-space-size=8192 npx tsc --noEmit -p scripts/tsconfig.json
+        run: NODE_OPTIONS=--max-old-space-size=12288 npx tsc --noEmit && NODE_OPTIONS=--max-old-space-size=12288 npx tsc --noEmit -p scripts/tsconfig.json
       - name: Packages
         run: pnpm --filter './packages/*' typecheck && pnpm --filter './packages/*' test
       - name: Mobile battery · tsc, eslint, jest with the lib coverage gate, the Maestro flow check
         # Jest's own process holds every suite's result and the coverage map;
         # at 178 suites it crossed the runner's ~2 GB default heap 151 suites in
         # (run 36846750919, "JavaScript heap out of memory"). A Mac's default
-        # is larger. Four (the web's tsc moved to eight with the college tables).
+        # is larger. Four (the web's tsc moved to eight with the college tables,
+        # and to twelve on 4 December 2026, when it ran out of heap at eight).
         env:
           NODE_OPTIONS: --max-old-space-size=4096
         run: pnpm --filter @edulink/mobile battery
