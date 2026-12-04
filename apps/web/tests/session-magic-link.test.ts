@@ -77,13 +77,13 @@ describe("the magic link", () => {
 
     const done = await post(token);
     expect(done.status).toBe(303);
-    expect(done.headers.get("location")).toBe("http://localhost/teacher");
+    expect(done.headers.get("location")).toBe("/teacher");
     expect(await spent(token)).toBe(true);
     expect(await db.session.count({ where: { userId, revokedAt: null } })).toBe(1);
 
     // Pressed again: used, and nothing more is minted.
     const again = await post(token);
-    expect(again.headers.get("location")).toBe("http://localhost/login?link=used");
+    expect(again.headers.get("location")).toBe("/login?link=used");
     expect(await db.session.count({ where: { userId, revokedAt: null } })).toBe(1);
   });
 
@@ -91,7 +91,7 @@ describe("the magic link", () => {
     __resetCookies();
     const token = await mint();
     const res = await post(token, "https://evil.invalid");
-    expect(res.headers.get("location")).toBe("http://localhost/login?link=bad");
+    expect(res.headers.get("location")).toBe("/login?link=bad");
     expect(await spent(token)).toBe(false);
   });
 
@@ -100,12 +100,12 @@ describe("the magic link", () => {
     const token = await mint(`zz-magic-old-${STAMP}@test.invalid`);
     const before = await db.session.count({ where: { userId, revokedAt: null } });
     const res = await post(token);
-    expect(res.headers.get("location")).toBe("http://localhost/login?link=bad");
+    expect(res.headers.get("location")).toBe("/login?link=bad");
     expect(await db.session.count({ where: { userId, revokedAt: null } })).toBe(before);
   });
 
   it("no token at all goes to the login form", async () => {
     const res = await magicGet(new NextRequest("http://localhost/magic"));
-    expect(res.headers.get("location")).toBe("http://localhost/login?link=bad");
+    expect(res.headers.get("location")).toBe("/login?link=bad");
   });
 });

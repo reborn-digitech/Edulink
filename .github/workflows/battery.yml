@@ -684,6 +684,15 @@ jobs:
           curl -sf -o /dev/null -w "/login %{http_code}\n" http://localhost:3000/login
           curl -sf -o /dev/null -w "/privacy %{http_code}\n" http://localhost:3000/privacy
           curl -sf http://localhost:3000/api/v1/app/version | head -c 200; echo
+      # Sign-out answers with the path alone. The image is started under HOSTNAME=0.0.0.0, the name a route handler's own
+      # URL carries, so a Location built from that URL named http://0.0.0.0:3000, which is not the product's address. No
+      # cookie, no Origin, and not followed: no -L, and not curl's %{redirect_url}, which makes a relative Location absolute.
+      - name: Sign-out sends the browser to /login by path
+        run: |
+          headers=$(curl -s -o /dev/null -D - -X POST http://localhost:3000/api/auth/logout | tr -d '\r')
+          echo "$headers" | grep -iE '^(HTTP/|location:)'
+          echo "$headers" | head -1 | grep -q ' 303'
+          echo "$headers" | grep -qix 'location: /login'
       # The second process group from the same image: the schedule starts
       # in-process, on the owner connection, on loopback.
       - name: The jobs runner starts its schedule

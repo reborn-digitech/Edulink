@@ -45,11 +45,17 @@ import { twoFactorChallengeFor, twoFactorCookieOptions, TWO_FACTOR_COOKIE } from
  * was used. And the address the link was minted for must still be the
  * account's: an email changed after the link was sent means the old inbox
  * no longer speaks for the account.
+ *
+ * EVERY REDIRECT IS A PATH (4 December 2026). A route handler's request URL
+ * carries the name the server was started under (0.0.0.0 in the packaged
+ * image), never the address the browser used, so a Location built from it
+ * sent the person to an address that is not the product's. A Location with no
+ * origin keeps the browser on the address it used (`byPath` below). The one
+ * read of the request's own origin left is the Origin check in POST.
  */
 export async function GET(request: NextRequest) {
   const token = request.nextUrl.searchParams.get("token")?.trim() ?? "";
-  const origin = request.nextUrl.origin;
-  if (!token) return NextResponse.redirect(new URL("/login?link=bad", origin));
+  if (!token) return byPath("/login?link=bad", 307);
 
   const t = await getT();
   // The page's language is the one it is written in (TA-503), so a screen reader reads Marathi as Marathi.
@@ -90,7 +96,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const origin = request.nextUrl.origin;
-  const away = (reason: string) => NextResponse.redirect(new URL(`/login?link=${reason}`, origin), 303);
+  const away = (reason: string) => byPath(`/login?link=${reason}`, 303);
 
   // Only this site's own page may post the token back. A form on another
   // site carrying somebody's token would otherwise sign this browser in as
@@ -124,7 +130,7 @@ export async function POST(request: NextRequest) {
   // Two-step sign-in: the link was the first step; the code page is the second.
   const challenge = await twoFactorChallengeFor(user.id, "magic-link");
   if (challenge) {
-    const step = NextResponse.redirect(new URL("/login/code", origin), 303);
+    const step = byPath("/login/code", 303);
     step.cookies.set(TWO_FACTOR_COOKIE, challenge, twoFactorCookieOptions());
     return step;
   }
@@ -138,7 +144,17 @@ export async function POST(request: NextRequest) {
     meta: { via: "magic-link", role: context.role, ...(holder.reclaimed ? { reclaimed: true } : {}) },
   });
 
-  return NextResponse.redirect(new URL(context.redirectTo, origin), 303);
+  return byPath(context.redirectTo, 303);
+}
+
+/**
+ * A redirect to a path of this site, with no origin, so that the browser stays on the address it used. A NextResponse
+ * (never a plain Response), so that a cookie set on it with `.cookies.set` is written as before; the cookies set through
+ * next/headers (the session) are added to it by the framework. Every path given here is a constant of this route or a
+ * home from resolveContext, none taken from the request.
+ */
+function byPath(path: string, status: 303 | 307): NextResponse {
+  return new NextResponse(null, { status, headers: { Location: path } });
 }
 
 function escapeHtml(value: string): string {

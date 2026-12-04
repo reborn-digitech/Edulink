@@ -11,10 +11,13 @@
  * dev script starts it by the name localhost with IPv4 preferred (NODE_OPTIONS=--dns-result-order=ipv4first), so it
  * listens on 127.0.0.1 without naming that number: a server named by a loopback number answers a school's website on
  * its own host with an error (src/lib/site-host-match.test.ts). The sign-in redirects were to be fixed if a server
- * named 127.0.0.1 landed them without the cookie; they do not: Next folds a loopback name in a route handler's URL to
- * "localhost" (next/dist/server/web/next-url.js, REGEX_LOCALHOST_HOSTNAME), so `/magic` and sign-out answer on
- * http://localhost:3000, the address the mailbox's links name, even on a server started by the number. The cases below
- * hold that; the dev server, named localhost, builds those URLs on localhost in the first place.
+ * named 127.0.0.1 landed them without the cookie; they do not. Since 4 December 2026 `/magic` and sign-out answer with
+ * a path and no origin (a route handler's URL names the server, not the address the browser used), so the browser
+ * stays on http://localhost:3000, the address the mailbox's links name, whatever name the server was started by. The
+ * Origin check in `/magic` still compares the form's Origin with the request's own origin and NEXT_PUBLIC_APP_URL:
+ * where NEXT_PUBLIC_APP_URL is unset, as in these cases, a form posted from http://localhost:3000 to a server started by
+ * the number passes it only because Next folds a loopback name in a route handler's URL to "localhost"
+ * (next/dist/server/web/next-url.js, REGEX_LOCALHOST_HOSTNAME). The cases below hold both.
  *
  * Every row is one this suite makes (a stamped ZZ school, @test.invalid accounts, their tokens and sessions) and
  * removes.
@@ -85,6 +88,9 @@ const boundPost = (token: string, origin: string) =>
       body: new URLSearchParams({ token }).toString(),
     }),
   );
+
+/** Sign-out reads no request since 4 December 2026; one named 127.0.0.1 is handed to it all the same, as such a server would. */
+const signOut: (request: Request) => Promise<Response> = logoutPost;
 
 /** The page's render, or the redirect it threw (requireSuperuser sends a signed-out caller to /login). */
 async function renderMailbox(headers: Record<string, string>): Promise<{ redirect: string | null }> {
@@ -188,49 +194,50 @@ describe.sequential("TA-246: the dev mailbox trusts no header to mean 'this Mac'
 });
 
 // These cases build requests named 127.0.0.1, as a server started by the number hands them over. The dev script no
-// longer starts one (it names the server localhost), so they stand for such a server, and hold that Next still lands
-// its sign-in and sign-out on localhost.
+// longer starts one (it names the server localhost), so they stand for such a server. They hold that sign-in and
+// sign-out answer with a path, which keeps the browser on localhost:3000, and that a form posted from
+// http://localhost:3000 still passes the Origin check there, through Next's folding of the number to localhost.
 describe.sequential("TA-246: sign-in and sign-out land on the address the browser used", () => {
-  it("TA-246: a mailbox link pressed on localhost:3000 signs in and lands on localhost, with the cookie, when the server is named 127.0.0.1", async () => {
+  it("TA-246: a mailbox link pressed on localhost:3000 signs in, with the cookie, and is sent home by path, when the server is named 127.0.0.1", async () => {
     delete process.env.NEXT_PUBLIC_APP_URL;
     const userId = await account("bound");
     const token = await mint(userId, MAIL("bound"));
     const done = await boundPost(token, "http://localhost:3000");
     expect(done.status).toBe(303);
-    expect(done.headers.get("location")).toBe("http://localhost:3000/teacher");
+    expect(done.headers.get("location")).toBe("/teacher");
     expect(await spent(token)).toBe(true);
     expect(await db.session.count({ where: { userId, revokedAt: null } })).toBe(1);
     const jar = await cookies();
     expect(jar.get("edulink_session")?.value ?? jar.get("__Host-edulink_session")?.value).toBeTruthy();
   });
 
-  it("TA-246: the two-step code page is reached on the same address, with its cookie", async () => {
+  it("TA-246: the two-step code page is reached by path, with its cookie", async () => {
     delete process.env.NEXT_PUBLIC_APP_URL;
     const userId = await account("twostep", true);
     const done = await boundPost(await mint(userId, MAIL("twostep")), "http://localhost:3000");
     expect(done.status).toBe(303);
-    expect(done.headers.get("location")).toBe("http://localhost:3000/login/code");
+    expect(done.headers.get("location")).toBe("/login/code");
     expect(done.cookies.get(TWO_FACTOR_COOKIE)?.value).toBeTruthy();
   });
 
-  it("TA-246: a form on another site is still refused before the token is looked at, on the same address", async () => {
+  it("TA-246: a form on another site is still refused before the token is looked at, and sent to the login form by path", async () => {
     delete process.env.NEXT_PUBLIC_APP_URL;
     const userId = await account("cross");
     const token = await mint(userId, MAIL("cross"));
     const res = await boundPost(token, "https://evil.invalid");
-    expect(res.headers.get("location")).toBe("http://localhost:3000/login?link=bad");
+    expect(res.headers.get("location")).toBe("/login?link=bad");
     expect(await spent(token)).toBe(false);
   });
 
-  it("TA-246: a link with no token goes to the login form on the address the browser used", async () => {
+  it("TA-246: a link with no token goes to the login form by path", async () => {
     const res = await magicGet(new NextRequest("http://127.0.0.1:3000/magic", { headers: { host: "localhost:3000" } }));
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("http://localhost:3000/login?link=bad");
+    expect(res.headers.get("location")).toBe("/login?link=bad");
   });
 
-  it("TA-246: sign-out lands on the login page of the address the browser used", async () => {
-    const res = await logoutPost(new NextRequest("http://127.0.0.1:3000/api/auth/logout", { method: "POST", headers: { host: "localhost:3000" } }));
+  it("TA-246: sign-out goes to the login page by path", async () => {
+    const res = await signOut(new NextRequest("http://127.0.0.1:3000/api/auth/logout", { method: "POST", headers: { host: "localhost:3000" } }));
     expect(res.status).toBe(303);
-    expect(res.headers.get("location")).toBe("http://localhost:3000/login");
+    expect(res.headers.get("location")).toBe("/login");
   });
 });

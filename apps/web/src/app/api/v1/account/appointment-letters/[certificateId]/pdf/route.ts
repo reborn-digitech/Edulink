@@ -3,6 +3,7 @@ import { certificateView } from "@/lib/certificates";
 import { isStaffKind } from "@/lib/certificate-rules";
 import { AccessError } from "@/lib/access-error";
 import { renderCertificatePdf } from "@/lib/certificate-pdf";
+import { cardOrigin } from "@/lib/id-card";
 import { apiFailure, budget, PDF_BUDGET } from "@/lib/api-v1";
 
 /** GET /api/v1/account/appointment-letters/{certificateId}/pdf — a member of staff's own appointment letter as a PDF, in the language it was issued in. */
@@ -15,7 +16,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ cert
     // certificateView answers 404 to anyone the letter is not for (the office and its member of staff alone).
     const cert = await certificateView(ctx, certificateId);
     if (!isStaffKind(cert.kind)) throw new AccessError("access.thatContentNoLongerExists", "NOT_FOUND");
-    const bytes = await renderCertificatePdf(cert, `${new URL(request.url).origin}/certificates/check`);
+    const bytes = await renderCertificatePdf(cert, `${cardOrigin(request.url)}/certificates/check`);
     const name = `${cert.serial} - ${cert.studentName}`.replace(/[^\w .-]+/g, "_");
     return new Response(new Uint8Array(bytes), { headers: { "content-type": "application/pdf", "content-disposition": `inline; filename="${name}.pdf"`, "cache-control": "private, no-store" } });
   } catch (error) {
