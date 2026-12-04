@@ -345,12 +345,17 @@ model School {
   /// the next unpaid year starts: a payment recorded through recordPayment
   /// moves it twelve months on and makes the school ACTIVE, and while
   /// nothing is recorded as paid TRIAL or DUE follows it (statusByRenewal).
+  /// `subscriptionPaidFromAt` (26 November 2026) is the day the paid period
+  /// starts, which a partner's share counts from (the paid year only): a
+  /// record written by recordPayment alone, cleared with the paid day by a
+  /// correction, and read only by the partner readings.
   subscriptionStartsAt   DateTime?
   subscriptionDueAt      DateTime?
   subscriptionStatus     String?
   subscriptionInvoicedAt DateTime?
   subscriptionInvoiceRef String?
   subscriptionPaidAt     DateTime?
+  subscriptionPaidFromAt DateTime?
   subscriptionPaidRef    String?
   /// THE SCHOOL'S TERMS (decision 0010 parts 1 to 3, 21 November 2026), written only by src/lib/school-terms.ts: the
   /// school's own price OR its own discount for each part, never both (a CHECK per part); both null = it follows our
@@ -598,9 +603,12 @@ model School {
 /// 12.5 % — so it is an integer and 0–1000 covers 0–100 %; what is owed is
 /// computed on read and never stored (decision 0010 decision 6): for a school
 /// whose terms are set, the percent of its subscription month (what it pays a
-/// student a year × its newest count ÷ 12) while ACTIVE before its renewal day;
-/// for one whose terms are not set, of its plan's old monthly price while
-/// ACTIVE; premium is never shared. Nothing here moves money (decision 0003).
+/// student a year × its newest count ÷ 12) while ACTIVE before its renewal day
+/// and from the day its paid period starts (School.subscriptionPaidFromAt: the
+/// share covers only the year paid for, the owner's ruling of 26 November 2026;
+/// none on record, as before); for one whose terms are not set, of its plan's
+/// old monthly price while ACTIVE; premium is never shared. Nothing here moves
+/// money (decision 0003).
 model CommissionPartner {
   id            String   @id @default(cuid())
   name          String

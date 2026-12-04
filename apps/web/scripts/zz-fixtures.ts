@@ -2327,9 +2327,10 @@ async function buildPremiumSchool(ctx: Ctx) {
     gradeHigh: "8",
     brandPrimary: "#7c3aed",
   });
-  // Both premium switches on, Active with no renewal, no paid day and no payment reference, and the terms not set (no own price
-  // or discount, no note), as e2e/premium-held-writes.spec.ts expects it; put back on every run, since a case that fails
-  // before its restore can leave them moved. A payment writes the status, the renewal, the paid day and the reference.
+  // Both premium switches on, Active with no renewal, no paid day, no paid year's start and no payment reference, and the terms
+  // not set (no own price or discount, no note), as e2e/premium-held-writes.spec.ts expects it; put back on every run, since a
+  // case that fails before its restore can leave them moved. A payment writes the status, the renewal, the paid day, the paid
+  // year's start and the reference.
   await db.school.update({
     where: { id: school.id },
     data: {
@@ -2338,6 +2339,7 @@ async function buildPremiumSchool(ctx: Ctx) {
       subscriptionStatus: "ACTIVE",
       subscriptionDueAt: null,
       subscriptionPaidAt: null,
+      subscriptionPaidFromAt: null,
       subscriptionPaidRef: null,
       termsSetAt: null,
       subscriptionPricePaise: null,

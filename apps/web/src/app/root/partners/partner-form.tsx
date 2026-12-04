@@ -24,9 +24,10 @@ export type PartnerView = {
   /** `freeByAgreement`: terms set at ₹0, so it adds nothing and is in neither line (C4e). */
   schools: { id: string; name: string; statusLabel: string; planName: string | null; freeByAgreement: boolean }[];
   owed: string;
-  /** The partner's schools not counted, named (decision 0010 decision 6; C4 point 2, C4c point 2): no price to take a share of, and renewal date reached with no payment recorded (with the day). */
+  /** The partner's schools not counted, named (decision 0010 decision 6; C4 point 2, C4c point 2): no price to take a share of, renewal date reached with no payment recorded (with the day), and paid up with the paid year not started (with the day it starts). */
   unpriced: string[];
   renewalReached: string[];
+  notStarted: string[];
 };
 
 const BLANK: Values = { name: "", percent: "", phone: "", email: "", notes: "" };
@@ -148,6 +149,7 @@ export function PartnerRowCard({ partner }: { partner: PartnerView }) {
         )}
         {partner.unpriced.length > 0 && <p className="text-xs text-fg-subtle">{t("root.partnerUnpricedNamed", { schools: partner.unpriced.join(", ") })}</p>}
         {partner.renewalReached.length > 0 && <p className="text-xs text-fg-subtle">{t("root.partnerRenewalReachedNamed", { schools: partner.renewalReached.join(", ") })}</p>}
+        {partner.notStarted.length > 0 && <p className="text-xs text-fg-subtle">{t("root.partnerNotStartedNamed", { schools: partner.notStarted.join(", ") })}</p>}
         {editing && (
           <form onSubmit={save} className="space-y-4 border-t border-border pt-4" noValidate>
             {error && (

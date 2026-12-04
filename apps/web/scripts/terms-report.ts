@@ -97,6 +97,7 @@ async function main(): Promise<void> {
               contactEmail: true,
               subscriptionStatus: true,
               subscriptionDueAt: true,
+              subscriptionPaidFromAt: true,
               termsSetAt: true,
               subscriptionPricePaise: true,
               subscriptionDiscountBps: true,
@@ -143,7 +144,8 @@ async function main(): Promise<void> {
           const year = billFor({ pupils, termsSet: true, renewalDay: renewal ?? today, subscription: sub, premium: prem, premiumOn: billing.billed });
           // The partner's month: decision 6's reading as if the terms were set, beside today's.
           const oldMonth = tier ? (roll.has(s.id) ? tierMonthPaise(s.plan?.code, roll.get(s.id)!) : null) : (s.plan?.priceMonthlyPaise ?? null);
-          const set6 = partnerMonth({ termsSet: true, status, renewalDay: renewal, todayDay: today, subscription: sub, pupils, oldMonthPaise: null });
+          const paidFrom = s.subscriptionPaidFromAt ? s.subscriptionPaidFromAt.toISOString().slice(0, 10) : null;
+          const set6 = partnerMonth({ termsSet: true, status, renewalDay: renewal, todayDay: today, subscription: sub, pupils, oldMonthPaise: null, paidFromDay: paidFrom });
           const today6 = partnerMonth({ termsSet: false, status, renewalDay: renewal, todayDay: today, subscription: null, pupils: null, oldMonthPaise: oldMonth });
           // Why decision 6's month is nothing, in the order a reader looks for it (C4; C4a point 7).
           const nothing =
@@ -155,7 +157,7 @@ async function main(): Promise<void> {
                   ? `not Active (${status === "SUSPENDED" ? "Suspended" : status === "ENDED" ? "Ended" : "no status on record"})`
                   : set6.freeByAgreement
                     ? "free by agreement (₹0)"
-                    : [set6.renewalReached ? "renewal date reached, no payment recorded yet" : null, set6.unpriced ? (college && !tier ? "no tier chosen" : "no count yet") : null, !set6.renewalReached && !set6.unpriced && !set6.earns ? "no pupils on the count" : null]
+                    : [set6.renewalReached ? "renewal date reached, no payment recorded yet" : null, set6.unpriced ? (college && !tier ? "no tier chosen" : "no count yet") : null, set6.notStarted ? `paid year starts on ${paidFrom}` : null, !set6.renewalReached && !set6.unpriced && !set6.notStarted && !set6.earns ? "no pupils on the count" : null]
                         .filter(Boolean)
                         .join("; ") || null;
           const partner = s.commissionPartner

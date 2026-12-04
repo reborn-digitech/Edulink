@@ -397,9 +397,9 @@ and one-off scripts connect as the owner. Never run `db:seed`, `db:reset` or `db
   and with `NODE_ENV=production` (Fly's release step) on one role for app and owner: `scripts/with-admin-db.mjs`,
   before `prisma migrate deploy` runs (TA-243). Then `prisma migrate deploy` as the owner, then `db-grants.mjs`,
   which asks both roles again, grants the app role, applies `prisma/rls.sql`, and proves the app role can read and
-  cannot rewrite the audit log. The newest migration, `20261114161500_consent_per_guardian_and_wider_totals`, also
-  refuses in its own data step a role that is neither a superuser nor BYPASSRLS, and its two `NULLS NOT DISTINCT`
-  keys need Postgres 15 or later (0.4 asks for 16). Fly's release
+  cannot rewrite the audit log. Two migrations also refuse, in their own data step, a role that is neither a superuser
+  nor BYPASSRLS: `20261114161500_consent_per_guardian_and_wider_totals`, whose two `NULLS NOT DISTINCT` keys also need
+  Postgres 15 or later (0.4 asks for 16), and `20261126090100_school_paid_from_day_fill`. Fly's release
   step runs the same command on every deploy; running it here first separates a database problem from a
   deploy problem. Never `db:migrate` here: it is the dev machine's, and dumps first onto this laptop and its
   iCloud-synced Desktop (TA-254; `db-backup.mjs` now refuses a database that is not on this machine).

@@ -288,7 +288,7 @@ describe("a bulk change (§2.1)", () => {
     expect(bulkSentence(f, { action: "TEACHERS_ON", answer: { preview: true, changed: [], unchanged: 2, told: 0 }, before: new Map() })).toContain(
       "2 schools are left as they are: they have premium for teachers already, or they are colleges, whose teachers hold no plan.",
     );
-    const partners = [{ school: "ZZ Kestrel", partner: "ZZ Partner", today: { monthPaise: 300_000, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false }, once: { monthPaise: null, earns: false, renewalReached: false, unpriced: false, freeByAgreement: false } }];
+    const partners = [{ school: "ZZ Kestrel", partner: "ZZ Partner", today: { monthPaise: 300_000, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: false, startsDay: null }, once: { monthPaise: null, earns: false, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: false, startsDay: null } }];
     expect(bulkSentence(f, { action: "OUR_PRICES", answer: { preview: true, changed: [{ schoolId: "k", name: "ZZ Kestrel" }], unchanged: 0, told: 0 }, before: new Map(), partners })).toContain(
       "At ZZ Kestrel: ZZ Partner's share is reckoned today on ₹3,000 a month from this school. Once these terms are set: on nothing until the school is paid up to date.",
     );
@@ -303,12 +303,14 @@ describe("a bulk change (§2.1)", () => {
 });
 
 describe("the partner's month in the terms sheet (C2b)", () => {
-  const reading = (over: Partial<{ monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean }>) => ({
+  const reading = (over: Partial<{ monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean; notStarted: boolean; startsDay: string | null }>) => ({
     monthPaise: null,
     earns: false,
     renewalReached: false,
     unpriced: false,
     freeByAgreement: false,
+    notStarted: false,
+    startsDay: null,
     ...over,
   });
   it("what the partner is reckoned on today and once these terms are set, nothing until paid up to date where so", () => {
@@ -317,6 +319,16 @@ describe("the partner's month in the terms sheet (C2b)", () => {
     );
     expect(partnerSentence(f, { partner: "ZZ Partner", today: reading({ unpriced: true }), once: reading({ monthPaise: 274_667, earns: true }) })).toBe(
       "ZZ Partner's share is reckoned today on nothing from this school. Once these terms are set: on ₹2,746.67 a month.",
+    );
+  });
+  it("a school paid up whose paid year has not started: on nothing until it starts, on its day (the share covers only the year paid for)", () => {
+    expect(partnerSentence(f, { partner: "ZZ Partner", today: reading({ monthPaise: 300_000, earns: true }), once: reading({ monthPaise: 274_667, notStarted: true, startsDay: "2027-05-21" }) })).toBe(
+      "ZZ Partner's share is reckoned today on ₹3,000 a month from this school. Once these terms are set: on nothing until its paid year starts on 21 May 2027.",
+    );
+  });
+  it("with no figure as well, the line for no price still comes first (a guard)", () => {
+    expect(partnerSentence(f, { partner: "ZZ Partner", today: reading({ monthPaise: 300_000, earns: true }), once: reading({ unpriced: true, notStarted: true, startsDay: "2027-05-21" }) })).toBe(
+      "ZZ Partner's share is reckoned today on ₹3,000 a month from this school. Once these terms are set: on nothing until the school has a price and a count of students.",
     );
   });
 });

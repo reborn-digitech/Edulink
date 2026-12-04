@@ -229,10 +229,14 @@ export function subscriptionMonthPaise(terms: PartTerms | null, pupils: number |
  *
  * Terms set: the subscription month (subscriptionMonthPaise: what the school pays a student a year after any discount, × its
  * newest count, ÷ 12), every kind, premium never; it earns while its renewal day has not come on its own day (renewalReached:
- * on the day itself nothing is owed; with none on record it never comes). A subscription at ₹0 (free by agreement: 100 %
- * off, or a discount that rounds to nothing) earns nothing and is in neither list, its entry reading "Free by agreement";
- * otherwise, with no figure (no count, or a college with no tier) it is unpriced, and with its renewal day come it is
- * renewal-reached, in both lists where both hold.
+ * on the day itself nothing is owed; with none on record it never comes) and its paid period has started: the share covers
+ * only the year paid for (the owner's ruling of 26 November 2026, "Yes, the paid year only"), from `paidFromDay`, the day the
+ * paid period starts, which recordPayment writes; on that day itself it earns, and with none on record (a school set ACTIVE
+ * by hand) it earns as before. A school paid up whose paid year has not started is `notStarted`: it never earns and is never
+ * renewal-reached. A subscription at ₹0 (free by agreement: 100 % off, or a discount that rounds to nothing) earns nothing
+ * and is in no list, its entry reading "Free by agreement"; otherwise, with no figure (no count, or a college with no tier) it
+ * is unpriced, and with its renewal day come it is renewal-reached, in both lists where both hold, as a school not started
+ * with no figure is in both of those.
  *
  * Terms not set: today's reading, exactly: the month the caller read (the plan's old monthly price, or a college tier's
  * twelfth of this month's count, none without a roll), earning while ACTIVE whatever the renewal; with no month, or a month
@@ -246,21 +250,25 @@ export function partnerMonth(input: {
   subscription: PartTerms | null;
   pupils: number | null;
   oldMonthPaise: number | null;
-}): { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean } {
+  /** The day the paid period starts (School.subscriptionPaidFromAt); null or absent where none is on record. */
+  paidFromDay?: string | null;
+}): { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean; notStarted: boolean } {
   const active = input.status === "ACTIVE";
   if (!input.termsSet) {
     const priced = Boolean(input.oldMonthPaise);
-    return { monthPaise: input.oldMonthPaise, earns: active && priced, renewalReached: false, unpriced: active && !priced, freeByAgreement: false };
+    return { monthPaise: input.oldMonthPaise, earns: active && priced, renewalReached: false, unpriced: active && !priced, freeByAgreement: false, notStarted: false };
   }
   const free = input.subscription !== null && input.subscription.paysPaise === 0;
   const monthPaise = free ? 0 : subscriptionMonthPaise(input.subscription, input.pupils);
   const reached = renewalReached(input.renewalDay, input.todayDay);
+  const started = input.paidFromDay == null || input.todayDay >= input.paidFromDay;
   return {
     monthPaise,
-    earns: active && !free && !reached && monthPaise !== null && monthPaise > 0,
+    earns: active && !free && !reached && started && monthPaise !== null && monthPaise > 0,
     renewalReached: active && !free && reached,
     unpriced: active && !free && monthPaise === null,
     freeByAgreement: free,
+    notStarted: active && !free && !reached && !started,
   };
 }
 
@@ -337,6 +345,21 @@ export function nextRenewalOnPayment(input: { status: SubscriptionStatus | null;
   if (input.status === "SUSPENDED" || input.status === "ENDED") return { ok: false, errorKey: "root.paymentStatusFirst" };
   if (input.status === null || input.dueDay === null) return { ok: true, renewalDay: renewalFrom(input.paidOnDay, 12) };
   return { ok: true, renewalDay: renewalFrom(input.dueDay, 12) };
+}
+
+/**
+ * The day the paid period starts once a payment is recorded (School.subscriptionPaidFromAt; the owner's ruling of 26
+ * November 2026, "Yes, the paid year only"), on the school's own day. These three cases are the whole rule:
+ * - no status or no renewal on record: the day paid, as the year starts then;
+ * - ACTIVE with its renewal not yet come (paying its next year early): the paid-from day as it stands, a null staying null,
+ *   so two years paid in a row are one paid period and a school that earned the day before still earns;
+ * - otherwise (TRIAL or DUE, whatever it paid before, or any status with its renewal come): the renewal on record, the day
+ *   the year paid for starts. TRIAL reads as free months and DUE as a year owed.
+ */
+export function paidFromOnPayment(input: { status: SubscriptionStatus | null; dueDay: string | null; paidFromDay: string | null; paidOnDay: string; todayDay: string }): string | null {
+  if (input.status === null || input.dueDay === null) return input.paidOnDay;
+  if (input.status === "ACTIVE" && !renewalReached(input.dueDay, input.todayDay)) return input.paidFromDay;
+  return input.dueDay;
 }
 
 /**

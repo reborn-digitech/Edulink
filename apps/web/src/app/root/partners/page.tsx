@@ -49,6 +49,7 @@ export default async function PartnersPage() {
                   owed: formatPaise(p.owedThisMonthPaise, locale),
                   unpriced: p.unpricedSchoolsNamed.map((s) => s.name),
                   renewalReached: p.renewalReachedSchools.map((s) => `${s.name} (${formatDateKey(s.dueDay, { day: "numeric", month: "short", year: "numeric" }, locale)})`),
+                  notStarted: p.notStartedSchools.map((s) => `${s.name} (${formatDateKey(s.startsDay, { day: "numeric", month: "short", year: "numeric" }, locale)})`),
                 }}
               />
             </li>

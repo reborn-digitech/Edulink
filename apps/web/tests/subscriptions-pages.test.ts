@@ -25,6 +25,7 @@ import SubscriptionsPage from "@/app/root/subscriptions/page";
 import PricesPage from "@/app/root/subscriptions/prices/page";
 import SchoolPage from "@/app/root/[schoolId]/page";
 import RootPage from "@/app/root/page";
+import PartnersPage from "@/app/root/partners/page";
 import OnboardPage from "@/app/root/onboard/page";
 import { OnboardForm } from "@/app/root/onboard/onboard-form";
 import { summaryWaitsKey } from "@/app/root/onboard/terms-fieldset";
@@ -32,7 +33,7 @@ import { setActivePlansForTests } from "@/lib/person-plans";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { paysPaise, renewalFrom } from "@edulink/contracts";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
-import { operatorDashboard } from "@/lib/subscriptions";
+import { createPartner, operatorDashboard, recordPayment } from "@/lib/subscriptions";
 import { billedYear, listSubscriptions, readOffer } from "@/lib/school-terms";
 import { formatPaise } from "@edulink/i18n";
 import { ToastProvider } from "@/components/ui/toast";
@@ -297,3 +298,46 @@ describe("onboarding's partner", () => {
   });
 });
 
+describe("a partner's school paid up whose paid year has not started (the paid year only)", () => {
+  let partnerId = "";
+  const renewal = new Date(Date.now() + 180 * DAY).toISOString().slice(0, 10);
+  const today = todayKey("Asia/Kolkata", new Date());
+  /** A trial at its own ₹100 with a count and this suite's partner, paid today: its paid year starts at its renewal. */
+  async function payAhead(key: string) {
+    await makeSchool(key, { termsSetAt: new Date(Date.now() - 5 * DAY), subscriptionPricePaise: 10_000, commissionPartnerId: partnerId }, 120);
+    const ctx = (await getSession()) as ActiveContext;
+    expect(await recordPayment(ctx, school[key]!, { fromStatus: "TRIAL", fromDueAt: renewal, paidOn: today, amountPaise: 1, acceptDifference: true })).toMatchObject({ statusAfter: "ACTIVE" });
+  }
+  /** The partners card's not-started line for the count the dashboard reads now (another suite's school may be among them). */
+  async function notStartedLine() {
+    const ctx = (await getSession()) as ActiveContext;
+    const n = (await operatorDashboard(ctx, {})).partners.reduce((sum, p) => sum + p.notStartedSchools, 0);
+    return { n, line: n === 1 ? t("root.partnerNotStartedOne") : t("root.partnerNotStartedMany", { count: n }) };
+  }
+  beforeAll(async () => {
+    const ctx = (await getSession()) as ActiveContext;
+    const made = await createPartner(ctx, { name: `ZZ Pages Partner ${STAMP}`, percentTenths: 100 });
+    if (!made.ok) throw new Error(made.errorKey);
+    partnerId = made.partnerId;
+  });
+  afterAll(async () => {
+    await db.school.updateMany({ where: { commissionPartnerId: partnerId, id: { in: Object.values(school) } }, data: { commissionPartnerId: null } });
+    await db.auditLog.deleteMany({ where: { targetId: partnerId } });
+    await db.commissionPartner.deleteMany({ where: { id: partnerId } });
+  });
+
+  it("the Partners page names it as not counted yet, with the day its paid year starts; the dashboard's card says one, then many", async () => {
+    await payAhead("PaidAhead");
+    const partners = text(await shell(await PartnersPage()));
+    expect(partners).toContain(t("root.partnerNotStartedNamed", { schools: `${NAME} PaidAhead (${formatDateKey(renewal, { day: "numeric", month: "short", year: "numeric" }, "en")})` }));
+    const one = text(await shell(await RootPage({ searchParams: Promise.resolve({}) })));
+    const first = await notStartedLine();
+    expect(first.n).toBeGreaterThanOrEqual(1);
+    expect(one).toContain(first.line);
+    await payAhead("PaidAheadToo");
+    const many = text(await shell(await RootPage({ searchParams: Promise.resolve({}) })));
+    const second = await notStartedLine();
+    expect(second.n).toBeGreaterThanOrEqual(2);
+    expect(many).toContain(second.line);
+  });
+});

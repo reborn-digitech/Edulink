@@ -21,6 +21,9 @@ import {
   mayPauseOn,
   nextRenewalOnPayment,
   offerBodySchema,
+  operatorDashboardSchema,
+  operatorPartnerSchema,
+  paidFromOnPayment,
   onboardingTicks,
   partnerMonth,
   partTermsSchema,
@@ -368,11 +371,11 @@ describe("a partner's month and the partners card's lists (decision 6, the owner
   const TODAY = "2026-11-21";
   const set = (over: Partial<Parameters<typeof partnerMonth>[0]> = {}) =>
     partnerMonth({ termsSet: true, status: "ACTIVE", renewalDay: "2027-05-21", todayDay: TODAY, subscription: subscriptionTerms(school({ pricePaise: 10_000 }), OURS), pupils: 120, oldMonthPaise: 49_900, ...over });
-  const none = { earns: false, renewalReached: false, unpriced: false, freeByAgreement: false };
+  const none = { earns: false, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: false };
 
   it("terms set, ACTIVE, before the renewal day, with a count: earns the subscription month (pays x count / 12), in no list", () => {
     // Rs 100 x 120 pupils / 12 = Rs 1,000 a month, whatever the old plan's price was.
-    expect(set()).toEqual({ monthPaise: 100_000, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false });
+    expect(set()).toEqual({ monthPaise: 100_000, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: false });
     expect(set({ subscription: subscriptionTerms(school(), OURS_20) }).monthPaise).toBe(80_000);
     expect(set({ subscription: subscriptionTerms(school({ pricePaise: 9_900 }), OURS), pupils: 7 }).monthPaise).toBe(5_775);
     expect(set({ subscription: subscriptionTerms(school({}, "COLLEGE", "college-affiliated"), OURS) }).monthPaise).toBe(199_000);
@@ -411,10 +414,189 @@ describe("a partner's month and the partners card's lists (decision 6, the owner
 
   it("terms not set: today's reading exactly (the old month while ACTIVE, whatever the renewal; none or Rs 0 unpriced); never renewal-reached", () => {
     const old = (over: Partial<Parameters<typeof partnerMonth>[0]> = {}) => set({ termsSet: false, ...over });
-    expect(old()).toEqual({ monthPaise: 49_900, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false });
+    expect(old()).toEqual({ monthPaise: 49_900, earns: true, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: false });
     expect(old({ renewalDay: "2026-11-16" })).toMatchObject({ earns: true, renewalReached: false });
     expect(old({ oldMonthPaise: null })).toEqual({ monthPaise: null, ...none, unpriced: true });
     expect(old({ oldMonthPaise: 0 })).toEqual({ monthPaise: 0, ...none, unpriced: true });
+  });
+});
+
+describe("a partner's share covers only the year paid for (the owner's ruling of 26 November 2026, \"Yes, the paid year only\")", () => {
+  const TODAY = "2026-11-26";
+  const SUB = subscriptionTerms(school({ pricePaise: 10_000 }), OURS);
+  const active = (over: Partial<Parameters<typeof partnerMonth>[0]> = {}) =>
+    partnerMonth({ termsSet: true, status: "ACTIVE", renewalDay: renewalFrom(TODAY, 18), todayDay: TODAY, subscription: SUB, pupils: 120, oldMonthPaise: null, ...over });
+
+  it("ACTIVE, its renewal eighteen months ahead, its paid year starting six months ahead: earns nothing and is not started", () => {
+    expect(active({ paidFromDay: renewalFrom(TODAY, 6) })).toEqual({ monthPaise: 100_000, earns: false, renewalReached: false, unpriced: false, freeByAgreement: false, notStarted: true });
+  });
+  it("the same with its paid year started today or before: earns (a guard)", () => {
+    for (const paidFromDay of [TODAY, "2026-06-01"]) expect(active({ paidFromDay })).toMatchObject({ earns: true, renewalReached: false });
+  });
+  it("the same with no paid-from day on record: earns as before (a guard)", () => {
+    expect(active({ paidFromDay: null })).toMatchObject({ earns: true, renewalReached: false });
+    expect(active()).toMatchObject({ earns: true, renewalReached: false });
+  });
+  it("not started is in the unpriced list too where it has no figure; never renewal-reached; at Rs 0 free by agreement and in no list", () => {
+    const ahead = renewalFrom(TODAY, 6);
+    expect(active({ paidFromDay: ahead, pupils: null })).toEqual({ monthPaise: null, earns: false, renewalReached: false, unpriced: true, freeByAgreement: false, notStarted: true });
+    expect(active({ paidFromDay: ahead, renewalDay: TODAY })).toMatchObject({ renewalReached: true, notStarted: false, earns: false });
+    expect(active({ paidFromDay: ahead, subscription: subscriptionTerms(school({ discountBps: 10_000 }), OURS) })).toMatchObject({ freeByAgreement: true, notStarted: false });
+    expect(active({ paidFromDay: ahead, status: "TRIAL" })).toMatchObject({ earns: false, notStarted: false });
+    expect(active({ paidFromDay: ahead, termsSet: false, oldMonthPaise: 49_900 })).toMatchObject({ earns: true, notStarted: false });
+  });
+
+  it("the day the paid period starts, written by a payment: the three cases, on the school's own day", () => {
+    const pay = (over: Partial<Parameters<typeof paidFromOnPayment>[0]>) => paidFromOnPayment({ status: "TRIAL", dueDay: "2027-06-01", paidFromDay: null, paidOnDay: "2026-12-10", todayDay: "2026-12-10", ...over });
+    // No status, or no renewal on record: the day paid.
+    expect(pay({ status: null, dueDay: null })).toBe("2026-12-10");
+    expect(pay({ status: "ACTIVE", dueDay: null })).toBe("2026-12-10");
+    expect(pay({ status: null, dueDay: "2027-06-01" })).toBe("2026-12-10");
+    // ACTIVE, its renewal not yet come on its own day: the paid-from day as it stands, a null staying null.
+    expect(pay({ status: "ACTIVE", paidFromDay: "2026-12-01" })).toBe("2026-12-01");
+    expect(pay({ status: "ACTIVE", paidFromDay: null })).toBeNull();
+    // Otherwise the renewal on record: TRIAL or DUE whatever was paid before, or the renewal come (on the day itself too).
+    expect(pay({ status: "TRIAL", paidFromDay: "2025-06-01" })).toBe("2027-06-01");
+    expect(pay({ status: "DUE", dueDay: "2026-12-10" })).toBe("2026-12-10");
+    expect(pay({ status: "ACTIVE", dueDay: "2026-12-10", paidFromDay: "2025-12-10" })).toBe("2026-12-10");
+    expect(pay({ status: "ACTIVE", dueDay: "2026-09-26", paidFromDay: "2025-09-26", paidOnDay: "2026-11-26", todayDay: "2026-11-26" })).toBe("2026-09-26");
+  });
+
+  /** One day after another, as keys. */
+  const nextDay = (key: string) => new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)) + 1)).toISOString().slice(0, 10);
+  /** The months from `from` to `to`, as YYYY-MM. */
+  const months = (from: string, to: string) => {
+    const out: string[] = [];
+    for (let y = Number(from.slice(0, 4)), m = Number(from.slice(5, 7)); `${y}-${String(m).padStart(2, "0")}` <= to; m === 12 ? ((y += 1), (m = 1)) : (m += 1)) out.push(`${y}-${String(m).padStart(2, "0")}`);
+    return out;
+  };
+  type Segment = { on: string; status: "TRIAL" | "ACTIVE" | "DUE" | "SUSPENDED" | "ENDED" | null; renewalDay: string | null; paidFromDay: string | null; termsSet?: boolean };
+  /**
+   * The months partnerMonth shows a school earning in (a month counts where the figure read on any of its days shows it
+   * earning; the renewal's own month only on the days before the renewal day), named as not started, and renewal-reached,
+   * from the record's standing in segments, each from its own day.
+   */
+  function walk(segments: Segment[], from: string, to: string) {
+    const earning = new Set<string>();
+    const named = new Set<string>();
+    const reached = new Set<string>();
+    for (let day = from; day <= to; day = nextDay(day)) {
+      const seg = [...segments].reverse().find((x) => x.on <= day);
+      if (!seg) continue;
+      const read = partnerMonth({ termsSet: seg.termsSet ?? true, status: seg.status, renewalDay: seg.renewalDay, todayDay: day, subscription: SUB, pupils: 120, oldMonthPaise: 49_900, paidFromDay: seg.paidFromDay });
+      if (read.earns) earning.add(day.slice(0, 7));
+      if ((read as { notStarted?: boolean }).notStarted) named.add(day.slice(0, 7));
+      if (read.renewalReached) reached.add(day.slice(0, 7));
+    }
+    return { earning: [...earning], named: [...named], reached: [...reached] };
+  }
+
+  it("(a) six free months (renewal 1 Jun 2027), paid 10 Jan 2027: earns June 2027 to May 2028, twelve months; nothing and named January to May 2027", () => {
+    const w = walk([{ on: "2026-12-01", status: "TRIAL", renewalDay: "2027-06-01", paidFromDay: null }, { on: "2027-01-10", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }], "2026-12-01", "2028-07-31");
+    expect(w.earning).toEqual(months("2027-06", "2028-05"));
+    expect(w.named).toEqual(months("2027-01", "2027-05"));
+  });
+  it("(b) no free months, Due on its first day, paid that day: twelve months of time, thirteen calendar months, the first and last in part (a guard)", () => {
+    const w = walk([{ on: "2026-11-26", status: "ACTIVE", renewalDay: "2027-11-26", paidFromDay: "2026-11-26" }], "2026-11-26", "2028-01-31");
+    expect(w.earning).toEqual(months("2026-11", "2027-11"));
+  });
+  it("(c) a renewal passed on 26 Sep 2026, paid 26 Nov 2026: eleven months by the count, the paid year's first two never shown (a guard)", () => {
+    const w = walk([{ on: "2026-09-01", status: "DUE", renewalDay: "2026-09-26", paidFromDay: null }, { on: "2026-11-26", status: "ACTIVE", renewalDay: "2027-09-26", paidFromDay: "2026-09-26" }], "2026-09-01", "2027-12-31");
+    expect(w.earning).toEqual(months("2026-11", "2027-09"));
+  });
+  it("(d) paid (from 1 Dec 2026, renewal 1 Dec 2027), paid again on 1 Sep 2027: December 2026 to November 2028, twenty-four months, no gap (a guard)", () => {
+    const w = walk([{ on: "2026-12-01", status: "ACTIVE", renewalDay: "2027-12-01", paidFromDay: "2026-12-01" }, { on: "2027-09-01", status: "ACTIVE", renewalDay: "2028-12-01", paidFromDay: "2026-12-01" }], "2026-12-01", "2029-01-31");
+    expect(w.earning).toEqual(months("2026-12", "2028-11"));
+  });
+  it("(e) a trial (renewal 1 Jun 2027) paid twice on 10 Dec 2026: June 2027 to May 2029, twenty-four months; named December 2026 to May 2027", () => {
+    const w = walk([{ on: "2026-12-01", status: "TRIAL", renewalDay: "2027-06-01", paidFromDay: null }, { on: "2026-12-10", status: "ACTIVE", renewalDay: "2029-06-01", paidFromDay: "2027-06-01" }], "2026-12-01", "2029-07-31");
+    expect(w.earning).toEqual(months("2027-06", "2029-05"));
+    expect(w.named).toEqual(months("2026-12", "2027-05"));
+  });
+  it("(f) a trial set Active by hand on 10 Dec 2026 and never paid: its free months, then renewal-reached from 1 Jun 2027 (a guard)", () => {
+    const w = walk([{ on: "2026-12-01", status: "TRIAL", renewalDay: "2027-06-01", paidFromDay: null }, { on: "2026-12-10", status: "ACTIVE", renewalDay: "2027-06-01", paidFromDay: null }], "2026-12-01", "2027-08-31");
+    expect(w.earning).toEqual(months("2026-12", "2027-05"));
+    expect(w.reached).toEqual(months("2027-06", "2027-08"));
+  });
+  it("(g) as (f), then paid on 10 Feb 2027 (no paid-from day kept): December 2026 to May 2028, eighteen months (a guard)", () => {
+    const w = walk([{ on: "2026-12-10", status: "ACTIVE", renewalDay: "2027-06-01", paidFromDay: null }, { on: "2027-02-10", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: null }], "2026-12-01", "2028-07-31");
+    expect(w.earning).toEqual(months("2026-12", "2028-05"));
+  });
+  it("(h) paid (from P, renewal R), Suspended on X and Active again by hand on Y, the paid-from day kept: with P <= X < Y, P to X, nothing, then Y to R (a guard)", () => {
+    const w = walk([{ on: "2027-06-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-09-01", status: "SUSPENDED", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-12-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }], "2027-06-01", "2028-07-31");
+    expect(w.earning).toEqual([...months("2027-06", "2027-08"), ...months("2027-12", "2028-05")]);
+  });
+  it("(h) with Y before P: nothing until P, named from Y, then P to R", () => {
+    const w = walk([{ on: "2026-12-10", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2026-12-20", status: "SUSPENDED", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-02-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }], "2026-12-10", "2028-07-31");
+    expect(w.earning).toEqual(months("2027-06", "2028-05"));
+    expect(w.named).toEqual([...months("2026-12", "2026-12"), ...months("2027-02", "2027-05")]);
+  });
+  it("(i) paid (from 1 Jun 2027, renewal 1 Jun 2028), its renewal corrected: to 1 Aug 2028, fourteen months; to 1 Apr 2028, ten; before 1 Jun 2027, never: named until that renewal, then renewal-reached", () => {
+    const paid = { status: "ACTIVE" as const, paidFromDay: "2027-06-01" };
+    expect(walk([{ on: "2027-01-10", ...paid, renewalDay: "2028-08-01" }], "2027-01-10", "2028-09-30").earning).toEqual(months("2027-06", "2028-07"));
+    expect(walk([{ on: "2027-01-10", ...paid, renewalDay: "2028-04-01" }], "2027-01-10", "2028-09-30").earning).toEqual(months("2027-06", "2028-03"));
+    const early = walk([{ on: "2027-01-10", ...paid, renewalDay: "2027-04-01" }], "2027-01-10", "2027-08-31");
+    expect(early.earning).toEqual([]);
+    expect(early.named).toEqual(months("2027-01", "2027-03"));
+    expect(early.reached).toEqual(months("2027-04", "2027-08"));
+  });
+  it("(j) paid in its free months (from 1 Jun 2027, renewal 1 Jun 2028), a correction clears the paid day only: earns at once through May 2028; moved to Due in the same save, nothing (a guard)", () => {
+    expect(walk([{ on: "2027-01-10", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: null }], "2027-01-10", "2028-07-31").earning).toEqual(months("2027-01", "2028-05"));
+    expect(walk([{ on: "2027-01-10", status: "DUE", renewalDay: "2028-06-01", paidFromDay: null }], "2027-01-10", "2028-07-31").earning).toEqual([]);
+  });
+  it("(k) no status, paid 26 Nov 2026 (from that day): thirteen calendar months, twelve of time (a guard)", () => {
+    expect(walk([{ on: "2026-11-26", status: "ACTIVE", renewalDay: "2027-11-26", paidFromDay: "2026-11-26" }], "2026-11-26", "2028-01-31").earning).toEqual(months("2026-11", "2027-11"));
+  });
+  it("(k) a paid-on day typed ahead waits for that day, named until then", () => {
+    const w = walk([{ on: "2026-11-26", status: "ACTIVE", renewalDay: "2028-01-15", paidFromDay: "2027-01-15" }], "2026-11-26", "2027-02-28");
+    expect(w.earning).toEqual(months("2027-01", "2027-02"));
+    expect(w.named).toEqual(months("2026-11", "2027-01"));
+  });
+  it("(l) terms not set, paid in its free months: earns from the payment whatever its renewal and paid-from day; the paid-from day counts once its terms are set (a guard)", () => {
+    const w = walk([{ on: "2026-12-10", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01", termsSet: false }], "2026-12-10", "2027-08-31");
+    expect(w.earning).toEqual(months("2026-12", "2027-08"));
+  });
+  it("(m) paid (from 1 Jun 2027, renewal 1 Jun 2028), set Due by hand on 1 Sep 2027, paid on 1 Oct 2027 (from 1 Jun 2028): June to August 2027, nothing to May 2028, then June 2028 to May 2029", () => {
+    const w = walk([{ on: "2027-06-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-09-01", status: "DUE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-10-01", status: "ACTIVE", renewalDay: "2029-06-01", paidFromDay: "2028-06-01" }], "2027-06-01", "2029-07-31");
+    expect(w.earning).toEqual([...months("2027-06", "2027-08"), ...months("2028-06", "2029-05")]);
+    expect(w.named).toEqual(months("2027-10", "2028-05"));
+  });
+  it("(n) paid (from 1 Jun 2027, renewal 1 Jun 2028), Suspended on 1 Sep 2027, set to Trial on 1 Oct 2027, paid on 1 Nov 2027 (from 1 Jun 2028): June to August 2027, nothing to May 2028, then June 2028 to May 2029", () => {
+    const w = walk([{ on: "2027-06-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-09-01", status: "SUSPENDED", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-10-01", status: "TRIAL", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-11-01", status: "ACTIVE", renewalDay: "2029-06-01", paidFromDay: "2028-06-01" }], "2027-06-01", "2029-07-31");
+    expect(w.earning).toEqual([...months("2027-06", "2027-08"), ...months("2028-06", "2029-05")]);
+    expect(w.named).toEqual(months("2027-11", "2028-05"));
+  });
+  it("(o) paid, Ended on 1 Sep 2027, a new trial set on 1 Mar 2029 with its renewal on 1 Sep 2029, paid on 10 Mar 2029 (from 1 Sep 2029): September 2029 to August 2030, twelve months; named March to August 2029", () => {
+    const w = walk([{ on: "2027-06-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-09-01", status: "ENDED", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2029-03-01", status: "TRIAL", renewalDay: "2029-09-01", paidFromDay: "2027-06-01" }, { on: "2029-03-10", status: "ACTIVE", renewalDay: "2030-09-01", paidFromDay: "2029-09-01" }], "2029-01-01", "2030-10-31");
+    expect(w.earning).toEqual(months("2029-09", "2030-08"));
+    expect(w.named).toEqual(months("2029-03", "2029-08"));
+  });
+  it("(p) paid, Ended on 1 Sep 2027, set Active by hand on 1 Mar 2029 with its renewal on 1 Sep 2029, paid on 1 Jul 2029 (the paid-from day kept): March 2029 to August 2030, eighteen months (a guard)", () => {
+    const w = walk([{ on: "2027-06-01", status: "ACTIVE", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2027-09-01", status: "ENDED", renewalDay: "2028-06-01", paidFromDay: "2027-06-01" }, { on: "2029-03-01", status: "ACTIVE", renewalDay: "2029-09-01", paidFromDay: "2027-06-01" }, { on: "2029-07-01", status: "ACTIVE", renewalDay: "2030-09-01", paidFromDay: "2027-06-01" }], "2029-01-01", "2030-10-31");
+    expect(w.earning).toEqual(months("2029-03", "2030-08"));
+  });
+  it("the paid-from day each walk's payment writes, by the three cases", () => {
+    // (a) and (e)'s first: a trial; (e)'s second and (d)'s and (g)'s and (p)'s: Active, renewal not come, kept; (c): renewal passed.
+    expect(paidFromOnPayment({ status: "TRIAL", dueDay: "2027-06-01", paidFromDay: null, paidOnDay: "2027-01-10", todayDay: "2027-01-10" })).toBe("2027-06-01");
+    expect(paidFromOnPayment({ status: "ACTIVE", dueDay: "2028-06-01", paidFromDay: "2027-06-01", paidOnDay: "2026-12-10", todayDay: "2026-12-10" })).toBe("2027-06-01");
+    expect(paidFromOnPayment({ status: "ACTIVE", dueDay: "2027-12-01", paidFromDay: "2026-12-01", paidOnDay: "2027-09-01", todayDay: "2027-09-01" })).toBe("2026-12-01");
+    expect(paidFromOnPayment({ status: "ACTIVE", dueDay: "2027-06-01", paidFromDay: null, paidOnDay: "2027-02-10", todayDay: "2027-02-10" })).toBeNull();
+    expect(paidFromOnPayment({ status: "ACTIVE", dueDay: "2029-09-01", paidFromDay: "2027-06-01", paidOnDay: "2029-07-01", todayDay: "2029-07-01" })).toBe("2027-06-01");
+    expect(paidFromOnPayment({ status: "DUE", dueDay: "2026-09-26", paidFromDay: null, paidOnDay: "2026-11-26", todayDay: "2026-11-26" })).toBe("2026-09-26");
+    // (b): Due on its first day; (k): no status; (m): Due by hand; (n) and (o): a trial by hand.
+    expect(paidFromOnPayment({ status: "DUE", dueDay: "2026-11-26", paidFromDay: null, paidOnDay: "2026-11-26", todayDay: "2026-11-26" })).toBe("2026-11-26");
+    expect(paidFromOnPayment({ status: null, dueDay: null, paidFromDay: null, paidOnDay: "2026-11-26", todayDay: "2026-11-26" })).toBe("2026-11-26");
+    expect(paidFromOnPayment({ status: "DUE", dueDay: "2028-06-01", paidFromDay: "2027-06-01", paidOnDay: "2027-10-01", todayDay: "2027-10-01" })).toBe("2028-06-01");
+    expect(paidFromOnPayment({ status: "TRIAL", dueDay: "2028-06-01", paidFromDay: "2027-06-01", paidOnDay: "2027-11-01", todayDay: "2027-11-01" })).toBe("2028-06-01");
+    expect(paidFromOnPayment({ status: "TRIAL", dueDay: "2029-09-01", paidFromDay: "2027-06-01", paidOnDay: "2029-03-10", todayDay: "2029-03-10" })).toBe("2029-09-01");
+  });
+  it("an older answer without the new fields parses: the flag false, the list empty, the count 0", () => {
+    const school0 = { id: "s1", name: "ZZ", subscriptionStatus: "ACTIVE", planName: null, priceMonthlyPaise: 100 };
+    const partner = operatorPartnerSchema.parse({ id: "p1", name: "ZZ Partner", phone: null, email: null, percentTenths: 100, notes: "", createdAt: "2026-11-26T00:00:00.000Z", schools: [school0], owedThisMonthPaise: 0 });
+    expect(partner.schools[0]!.notStarted).toBe(false);
+    expect(partner.notStartedSchools).toEqual([]);
+    const row = operatorDashboardSchema.shape.partners.element.parse({ id: "p1", name: "ZZ Partner", percentTenths: 100, schools: 1, owedThisMonthPaise: 0 });
+    expect(row.notStartedSchools).toBe(0);
   });
 });
 

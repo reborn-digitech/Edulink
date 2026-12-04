@@ -12,6 +12,8 @@
  * Premium is billed only while its plan is asked for (the owner's "Not billed until then", C3 and C3a). No plan is asked
  * for in the suites unless a case names one (setActivePlansForTests), and each case's are dropped after it.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { OFFER_START, PRICE_MAX_PAISE, bulkBodySchema, paysPaise, renewalFrom, type FreeMonths, type SubscriptionStatus } from "@edulink/contracts";
@@ -20,7 +22,7 @@ import { __resetCookies } from "../tests/stubs/next-headers";
 import { listSubscriptions, readOffer, readSchoolTerms, setSchoolTerms, bulkTerms, updateOffer } from "@/lib/school-terms";
 import { formatPaise } from "@edulink/i18n";
 import { addDaysToKey, todayKey } from "@/lib/dates";
-import { recordPayment, setSubscription } from "@/lib/subscriptions";
+import { createPartner, listPartners, recordPayment, setSubscription } from "@/lib/subscriptions";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { setFeaturesForTests } from "@/lib/platform-features";
 import { PLATFORM_FEATURES } from "@edulink/contracts";
@@ -82,7 +84,7 @@ async function blockedBy(pid: number): Promise<void> {
   throw new Error(`nothing waited behind backend ${pid} within five seconds`);
 }
 
-const ids = { operator: "", teacher: "", follow: "", discount: "", ownPrice: "", notSet: "", college: "", paused: "", trial: "", due: "", receipted: "", again: "", clock: "", gone: "", zone: "", window: "", pStudents: "", pTeachers: "", pBoth: "", pNotSet: "", pCollege: "", race: "", bulk: "", stale: "" };
+const ids = { operator: "", teacher: "", follow: "", discount: "", ownPrice: "", notSet: "", college: "", paused: "", trial: "", due: "", receipted: "", again: "", clock: "", gone: "", zone: "", window: "", pStudents: "", pTeachers: "", pBoth: "", pNotSet: "", pCollege: "", race: "", bulk: "", stale: "", hoopoe: "", ibis: "", jacana: "", kite: "", lark: "", heron: "", egret: "", myna: "", nightjar: "", osprey: "" };
 const office: Record<string, string[]> = {};
 /** The suite's own schools: our offer's moves and notices are kept to them (updateOffer's scope), never the database's. */
 const scope = () => ({ schoolIds: Object.values(ids).filter((id, i) => i >= 2 && id) });
@@ -856,5 +858,312 @@ describe("the database holds the shape the owner approved (the migration's CHECK
     expect(await db.school.findUniqueOrThrow({ where: { id: ids.notSet }, select: { subscriptionStatus: true, recordingClosedAt: true } })).toEqual({ subscriptionStatus: "ACTIVE", recordingClosedAt: null });
     await db.school.update({ where: { id: ids.paused }, data: { recordingClosedAt: new Date() } });
     await db.school.update({ where: { id: ids.paused }, data: { recordingClosedAt: null } });
+  });
+});
+
+describe("the day the paid period starts, which a partner's share counts from (the owner's ruling of 26 November 2026, \"Yes, the paid year only\")", () => {
+  let partnerId = "";
+  const TERMS = { termsSetAt: new Date(), subscriptionPricePaise: 10_000 };
+  const noonOn = (key: string) => new Date(`${key}T06:30:00.000Z`);
+  const paidFromOf = async (id: string) => {
+    const row = await db.school.findUniqueOrThrow({ where: { id }, select: { subscriptionPaidFromAt: true } });
+    return row.subscriptionPaidFromAt?.toISOString().slice(0, 10) ?? null;
+  };
+  /** A payment recorded on a day, against the standing as it stands. */
+  const pay = async (id: string, key: string) => {
+    const ctx = await as("OPERATOR");
+    const now = await standingOf(id);
+    return recordPayment(ctx, id, { fromStatus: now.status, fromDueAt: now.dueAt, paidOn: key, amountPaise: 1, acceptDifference: true }, noonOn(key));
+  };
+  /** A hand correction on a day, against the standing as it stands. */
+  const correct = async (id: string, key: string, change: Record<string, unknown>) => {
+    const ctx = await as("OPERATOR");
+    return setSubscription(ctx, id, { reason: "ZZ a hand correction", ...change, expect: await standingOf(id) } as never, noonOn(key));
+  };
+  /** The partner's reading of one school on a day: whether it earns, is renewal-reached, and is named as not started. */
+  const reading = async (id: string, key: string) => {
+    const ctx = await as("OPERATOR");
+    const partner = (await listPartners(ctx, noonOn(key))).find((x) => x.id === partnerId)!;
+    const row = partner.schools.find((x) => x.id === id)!;
+    const named = ((partner as { notStartedSchools?: { id: string }[] }).notStartedSchools ?? []).some((x) => x.id === id);
+    return { earns: row.earns, renewalReached: row.renewalReached, named };
+  };
+  beforeAll(async () => {
+    const made = await createPartner(await as("OPERATOR"), { name: `${PREFIX} Partner`, percentTenths: 100 });
+    if (!made.ok) throw new Error(made.errorKey);
+    partnerId = made.partnerId;
+  });
+  afterAll(async () => {
+    await db.school.updateMany({ where: { commissionPartnerId: partnerId }, data: { commissionPartnerId: null } });
+    await db.auditLog.deleteMany({ where: { targetId: partnerId } });
+    await db.commissionPartner.deleteMany({ where: { id: partnerId } });
+  });
+
+  it("with no status on record, the paid-from day is the day paid", async () => {
+    ids.hoopoe = await school("Hoopoe", {});
+    expect(await pay(ids.hoopoe, day(0))).toMatchObject({ statusAfter: "ACTIVE", renewalAfter: renewalFrom(day(0), 12) });
+    expect(await paidFromOf(ids.hoopoe)).toBe(day(0));
+  });
+  it("paid twice in a row while its first paid year has not started, the paid-from day is still the first renewal", async () => {
+    ids.ibis = await school("Ibis", { subscriptionStatus: "TRIAL", subscriptionStartsAt: at(day(-10)), subscriptionDueAt: at(day(170)) });
+    await pay(ids.ibis, day(0));
+    expect(await pay(ids.ibis, day(0))).toMatchObject({ renewalAfter: renewalFrom(day(170), 24) });
+    expect(await paidFromOf(ids.ibis)).toBe(day(170));
+  });
+  it("paid after its renewal has passed, the paid-from day is the renewal that passed", async () => {
+    ids.jacana = await school("Jacana", { subscriptionStatus: "DUE", subscriptionStartsAt: at(day(-60)), subscriptionDueAt: at(day(-30)) });
+    expect(await pay(ids.jacana, day(0))).toMatchObject({ renewalAfter: renewalFrom(day(-30), 12) });
+    expect(await paidFromOf(ids.jacana)).toBe(day(-30));
+  });
+  it("a correction that moves the renewal leaves the paid-from day; one that clears the paid day clears it", async () => {
+    ids.kite = await school("Kite", { subscriptionStatus: "TRIAL", subscriptionStartsAt: at(day(-10)), subscriptionDueAt: at(day(170)) });
+    await pay(ids.kite, day(0));
+    expect(await correct(ids.kite, day(0), { dueAt: day(100) })).toEqual({ ok: true });
+    expect(await paidFromOf(ids.kite)).toBe(day(170));
+    expect(await correct(ids.kite, day(0), { paidAt: null })).toEqual({ ok: true });
+    expect(await paidFromOf(ids.kite)).toBeNull();
+  });
+  it("(iv) the operator's payment row names the paid-from day it left, paidFromAfter", async () => {
+    const id = ids.ibis || (ids.ibis = await school("Ibis", { subscriptionStatus: "TRIAL", subscriptionStartsAt: at(day(-10)), subscriptionDueAt: at(day(170)) }));
+    if ((await standingOf(id)).status !== "ACTIVE") await pay(id, day(0));
+    const row = await db.auditLog.findFirstOrThrow({ where: { action: "superuser.school.subscription", schoolId: null, targetId: id }, orderBy: { createdAt: "asc" }, select: { meta: true } });
+    expect(JSON.parse(String(row.meta))).toMatchObject({ kind: "payment", paidFromAfter: day(170) });
+  });
+  it("(iv) the school's own row names no paid-from day (a guard)", async () => {
+    const id = ids.ibis || (ids.ibis = await school("Ibis", { subscriptionStatus: "TRIAL", subscriptionStartsAt: at(day(-10)), subscriptionDueAt: at(day(170)) }));
+    if ((await standingOf(id)).status !== "ACTIVE") await pay(id, day(0));
+    const rows = await db.auditLog.findMany({ where: { action: "superuser.school.subscription", schoolId: id }, select: { meta: true } });
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) expect(JSON.parse(String(r.meta))).not.toHaveProperty("paidFromAfter");
+  });
+  it("(v) the compare-and-set holds the paid-from day as read: a write of it committed meanwhile refuses the payment by name", async () => {
+    ids.lark = await school("Lark", { subscriptionStatus: "ACTIVE", subscriptionStartsAt: at(day(-200)), subscriptionDueAt: at(day(170)) });
+    const ctx = await as("OPERATOR");
+    let release!: () => void;
+    let taken!: (pid: number) => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const holder = new Promise<number>((resolve) => (taken = resolve));
+    const other = db.$transaction(async (tx) => {
+      await tx.school.update({ where: { id: ids.lark }, data: { subscriptionPaidFromAt: at(day(-200)) } });
+      taken(await pidOf(tx));
+      await held;
+    }, { timeout: 20_000 });
+    const pid = await Promise.race([holder, other.then(() => -1)]);
+    const paying = recordPayment(ctx, ids.lark, { fromStatus: "ACTIVE", fromDueAt: day(170), paidOn: day(0), amountPaise: 1, acceptDifference: true });
+    await blockedBy(pid);
+    release();
+    await other;
+    expect(await paying).toEqual({ ok: false, errorKey: "root.paymentChangedMeanwhile" });
+    expect(await standingOf(ids.lark)).toMatchObject({ status: "ACTIVE", dueAt: day(170) });
+  });
+
+  it("(h) paid in its free months, suspended and set Active by hand before its paid year starts: nothing until it starts, named, then earns", async () => {
+    ids.heron = await school("Heron", { ...TERMS, commissionPartnerId: partnerId, subscriptionStatus: "TRIAL", subscriptionStartsAt: at("2026-12-01"), subscriptionDueAt: at("2027-06-01") });
+    expect(await pay(ids.heron, "2026-12-10")).toMatchObject({ renewalAfter: "2028-06-01" });
+    expect(await correct(ids.heron, "2026-12-20", { status: "SUSPENDED" })).toEqual({ ok: true });
+    expect(await correct(ids.heron, "2027-02-01", { status: "ACTIVE" })).toEqual({ ok: true });
+    expect(await standingOf(ids.heron)).toMatchObject({ status: "ACTIVE", dueAt: "2028-06-01" });
+    expect(await reading(ids.heron, "2027-02-15")).toMatchObject({ earns: false, named: true });
+    expect(await reading(ids.heron, "2027-06-15")).toMatchObject({ earns: true });
+    expect(await paidFromOf(ids.heron)).toBe("2027-06-01");
+  });
+  it("(h) paid, suspended and set Active by hand after its paid year started: earns, nothing while suspended, then earns again (a guard)", async () => {
+    ids.egret = await school("Egret", { ...TERMS, commissionPartnerId: partnerId, subscriptionStatus: "DUE", subscriptionStartsAt: at("2025-10-01"), subscriptionDueAt: at("2026-10-01") });
+    expect(await pay(ids.egret, "2026-11-26")).toMatchObject({ renewalAfter: "2027-10-01" });
+    expect(await reading(ids.egret, "2027-01-05")).toMatchObject({ earns: true, renewalReached: false });
+    expect(await correct(ids.egret, "2027-01-10", { status: "SUSPENDED" })).toEqual({ ok: true });
+    expect(await reading(ids.egret, "2027-02-01")).toMatchObject({ earns: false, renewalReached: false });
+    expect(await correct(ids.egret, "2027-03-01", { status: "ACTIVE" })).toEqual({ ok: true });
+    expect(await reading(ids.egret, "2027-03-15")).toMatchObject({ earns: true, renewalReached: false });
+    expect(await standingOf(ids.egret)).toMatchObject({ status: "ACTIVE", dueAt: "2027-10-01" });
+  });
+  it("(h) the paid-from day the guard's school keeps through the hand corrections", async () => {
+    expect(ids.egret).not.toBe("");
+    expect(await paidFromOf(ids.egret)).toBe("2026-10-01");
+  });
+  it("(m) paid in its free months, set Due by hand, paid again: earns until Due, then nothing and named until the year it paid for starts at its renewal", async () => {
+    ids.myna = await school("Myna", { ...TERMS, commissionPartnerId: partnerId, subscriptionStatus: "TRIAL", subscriptionStartsAt: at("2026-12-01"), subscriptionDueAt: at("2027-06-01") });
+    expect(await pay(ids.myna, "2026-12-10")).toMatchObject({ renewalAfter: "2028-06-01" });
+    expect(await reading(ids.myna, "2027-07-01")).toMatchObject({ earns: true });
+    expect(await correct(ids.myna, "2027-09-01", { status: "DUE" })).toEqual({ ok: true });
+    expect(await reading(ids.myna, "2027-09-15")).toMatchObject({ earns: false });
+    expect(await pay(ids.myna, "2027-10-01")).toMatchObject({ renewalAfter: "2029-06-01" });
+    expect(await standingOf(ids.myna)).toMatchObject({ status: "ACTIVE", dueAt: "2029-06-01" });
+    expect(await reading(ids.myna, "2027-10-15")).toMatchObject({ earns: false, named: true });
+    expect(await reading(ids.myna, "2028-06-15")).toMatchObject({ earns: true });
+    expect(await paidFromOf(ids.myna)).toBe("2028-06-01");
+  });
+  it("(n) paid in its free months, suspended, set to Trial by hand, paid again: nothing and named until the year it paid for starts at its renewal", async () => {
+    ids.nightjar = await school("Nightjar", { ...TERMS, commissionPartnerId: partnerId, subscriptionStatus: "TRIAL", subscriptionStartsAt: at("2026-12-01"), subscriptionDueAt: at("2027-06-01") });
+    await pay(ids.nightjar, "2026-12-10");
+    expect(await correct(ids.nightjar, "2027-09-01", { status: "SUSPENDED" })).toEqual({ ok: true });
+    expect(await correct(ids.nightjar, "2027-10-01", { status: "TRIAL" })).toEqual({ ok: true });
+    expect(await pay(ids.nightjar, "2027-11-01")).toMatchObject({ renewalAfter: "2029-06-01" });
+    expect(await standingOf(ids.nightjar)).toMatchObject({ status: "ACTIVE", dueAt: "2029-06-01" });
+    expect(await reading(ids.nightjar, "2027-11-15")).toMatchObject({ earns: false, named: true });
+    expect(await reading(ids.nightjar, "2028-06-15")).toMatchObject({ earns: true });
+    expect(await paidFromOf(ids.nightjar)).toBe("2028-06-01");
+  });
+  it("(o) paid, ended, given a new trial with a later renewal by hand and paid: nothing and named until that renewal, then twelve months", async () => {
+    ids.osprey = await school("Osprey", { ...TERMS, commissionPartnerId: partnerId, subscriptionStatus: "TRIAL", subscriptionStartsAt: at("2026-12-01"), subscriptionDueAt: at("2027-06-01") });
+    await pay(ids.osprey, "2026-12-10");
+    expect(await correct(ids.osprey, "2027-09-01", { status: "ENDED" })).toEqual({ ok: true });
+    expect(await correct(ids.osprey, "2029-03-01", { status: "TRIAL", dueAt: "2029-09-01" })).toEqual({ ok: true });
+    expect(await pay(ids.osprey, "2029-03-10")).toMatchObject({ renewalAfter: "2030-09-01" });
+    expect(await standingOf(ids.osprey)).toMatchObject({ status: "ACTIVE", dueAt: "2030-09-01" });
+    expect(await reading(ids.osprey, "2029-03-15")).toMatchObject({ earns: false, named: true });
+    expect(await reading(ids.osprey, "2029-09-15")).toMatchObject({ earns: true });
+    expect(await paidFromOf(ids.osprey)).toBe("2029-09-01");
+  });
+});
+
+describe("the migration's fill of the paid-from day for the rows that exist, scoped to one ZZ school at a time", () => {
+  const FILE = join(process.cwd(), "prisma", "migrations", "20261126090100_school_paid_from_day_fill", "migration.sql");
+  /** The fill as shipped: the one UPDATE of the migration, whose top-level WHERE is its last line to begin with WHERE. */
+  function shipped(): string {
+    const sql = readFileSync(FILE, "utf8");
+    const start = sql.indexOf('UPDATE "School"');
+    if (start === -1) throw new Error("no UPDATE of School in the migration");
+    const end = sql.indexOf(";", sql.lastIndexOf("\nWHERE "));
+    return sql.slice(start, end);
+  }
+  /** The shipped fill with its WHERE in parentheses and this school's id added after it; refused unless it differs and names the id once. */
+  function scoped(id: string): string {
+    const statement = shipped();
+    const at = statement.lastIndexOf("\nWHERE ");
+    const out = `${statement.slice(0, at)}\nWHERE (${statement.slice(at + "\nWHERE ".length)}) AND "School"."id" = '${id}'`;
+    if (out === statement || out.split(id).length !== 2 || /\bOR\b/.test(statement.slice(at)) || /--/.test(statement.slice(at))) throw new Error("the scoped fill does not stand scoped to one school");
+    return out;
+  }
+  /** One payment row as recordPayment writes it, on a day of our choosing. */
+  const paymentRow = (id: string, createdAt: string, meta: { paidOn: string; statusBefore: string | null; renewalBefore: string | null; renewalAfter: string }) =>
+    db.auditLog.create({ data: { schoolId: null, actorUserId: ids.operator, action: "superuser.school.subscription", targetType: "School", targetId: id, createdAt: new Date(createdAt), meta: JSON.stringify({ schoolId: id, name: "ZZ", kind: "payment", ref: null, amountPaise: 1, billPaise: null, differencePaise: null, ...meta }) } });
+  /** One correction row as setSubscription writes it: only what changed, with the reason. */
+  const correctionRow = (id: string, createdAt: string, changes: Record<string, unknown>) =>
+    db.auditLog.create({ data: { schoolId: null, actorUserId: ids.operator, action: "superuser.school.subscription", targetType: "School", targetId: id, createdAt: new Date(createdAt), meta: JSON.stringify({ schoolId: id, name: "ZZ", ...changes, reason: "ZZ a hand correction" }) } });
+  /** The scoped fill run for one school, rolled back if it reached more than that one; then the day it left. */
+  async function fill(id: string): Promise<string | null> {
+    await db.$transaction(async (tx) => {
+      const n = await tx.$executeRawUnsafe(scoped(id));
+      if (n > 1) throw new Error(`fill touched ${n} schools`);
+    });
+    const row = await db.school.findUniqueOrThrow({ where: { id }, select: { subscriptionPaidFromAt: true } });
+    return row.subscriptionPaidFromAt?.toISOString().slice(0, 10) ?? null;
+  }
+  /** A school of the case's own, removed with its rows and its office whatever the case does. */
+  async function withSchool(tag: string, data: Record<string, unknown>, run: (id: string) => Promise<void>) {
+    const id = await school(tag, { subscriptionPaidAt: at("2026-12-10"), ...data });
+    try {
+      await run(id);
+    } finally {
+      await db.auditLog.deleteMany({ where: { targetId: id } });
+      await db.school.deleteMany({ where: { id } });
+      await db.user.deleteMany({ where: { id: { in: office[id] ?? [] } } });
+    }
+  }
+  const FREE = { subscriptionStatus: "ACTIVE", subscriptionStartsAt: at("2026-12-01"), subscriptionDueAt: at("2028-06-01") };
+
+  it("paid twice in a row in its free months: the first renewal", async () => {
+    await withSchool("Finch", { ...FREE, subscriptionDueAt: at("2029-06-01") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await paymentRow(id, "2026-12-10T07:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "ACTIVE", renewalBefore: "2028-06-01", renewalAfter: "2029-06-01" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid once in its free months: that payment's renewal before", async () => {
+    await withSchool("Gull", FREE, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("a paid day on record and no payment row: left null", async () => {
+    await withSchool("Hawk", FREE, async (id) => {
+      expect(await fill(id)).toBeNull();
+    });
+  });
+  it("paid once in its free months, then a correction of its invoice reference only: that payment's renewal before", async () => {
+    await withSchool("Junco", FREE, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await correctionRow(id, "2026-12-11T06:00:00.000Z", { invoiceRef: "ZZ-INV-1" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid once in its free months, then corrections of its renewal only and of its status only (to Suspended): that payment's renewal before", async () => {
+    await withSchool("Loon", { ...FREE, subscriptionStatus: "SUSPENDED", subscriptionDueAt: at("2028-08-01") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await correctionRow(id, "2026-12-11T06:00:00.000Z", { dueAt: "2028-08-01" });
+      await correctionRow(id, "2026-12-12T06:00:00.000Z", { status: "SUSPENDED" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid once in its free months, its paid day cleared by a correction while Active, then paid again before its renewal: null", async () => {
+    await withSchool("Macaw", { ...FREE, subscriptionDueAt: at("2029-06-01"), subscriptionPaidAt: at("2027-01-10") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await correctionRow(id, "2026-12-20T06:00:00.000Z", { paidAt: null });
+      await paymentRow(id, "2027-01-10T06:00:00.000Z", { paidOn: "2027-01-10", statusBefore: "ACTIVE", renewalBefore: "2028-06-01", renewalAfter: "2029-06-01" });
+      expect(await fill(id)).toBeNull();
+    });
+  });
+  it("paid in its free months, set Due by a correction, then paid again: the second payment's renewal before", async () => {
+    await withSchool("Quail", { ...FREE, subscriptionDueAt: at("2029-06-01"), subscriptionPaidAt: at("2027-10-01") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await correctionRow(id, "2027-09-01T06:00:00.000Z", { status: "DUE" });
+      await paymentRow(id, "2027-10-01T06:00:00.000Z", { paidOn: "2027-10-01", statusBefore: "DUE", renewalBefore: "2028-06-01", renewalAfter: "2029-06-01" });
+      expect(await fill(id)).toBe("2028-06-01");
+    });
+  });
+  it("paid with no status on record and a renewal after the payment's day, a renewal a correction set: the paid-on day, by the rule's first bullet", async () => {
+    await withSchool("Robin", { subscriptionStatus: null, subscriptionDueAt: at("2027-12-10") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: null, renewalBefore: "2027-06-01", renewalAfter: "2027-12-10" });
+      expect(await fill(id)).toBe("2026-12-10");
+    });
+  });
+  it("paid with no status and no renewal on record: the paid-on day", async () => {
+    await withSchool("Swift", { subscriptionStatus: null, subscriptionDueAt: at("2027-12-10") }, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: null, renewalBefore: null, renewalAfter: "2027-12-10" });
+      expect(await fill(id)).toBe("2026-12-10");
+    });
+  });
+  it("paid while Active on its renewal's own day, on the school's clock: the renewal, its year having come", async () => {
+    await withSchool("Tern", { ...FREE, subscriptionDueAt: at("2028-06-01") }, async (id) => {
+      await paymentRow(id, "2027-06-01T06:00:00.000Z", { paidOn: "2027-06-01", statusBefore: "ACTIVE", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid while Due, its renewal before the payment's day: the renewal", async () => {
+    await withSchool("Vireo", { ...FREE, subscriptionDueAt: at("2028-06-01"), subscriptionPaidAt: at("2027-07-15") }, async (id) => {
+      await paymentRow(id, "2027-07-15T06:00:00.000Z", { paidOn: "2027-07-15", statusBefore: "DUE", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid in its free months, then a correction that sets a paid day: that payment's renewal before stands", async () => {
+    await withSchool("Wren", FREE, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      await correctionRow(id, "2026-12-11T06:00:00.000Z", { paidAt: "2026-12-09" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("paid while Active at 19:00 UTC on 31 May 2027 at a school on Asia/Kolkata, its renewal on 1 June 2027: the renewal, since it is already 1 June there", async () => {
+    await withSchool("Kestrel", { ...FREE, timezone: "Asia/Kolkata", subscriptionDueAt: at("2028-06-01") }, async (id) => {
+      await paymentRow(id, "2027-05-31T19:00:00.000Z", { paidOn: "2027-06-01", statusBefore: "ACTIVE", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
+  });
+  it("the school's timezone matched in any case: at 19:00 UTC on 31 May 2027 a school on america/new_york is still on 31 May, before its renewal, so that payment keeps the day, here none", async () => {
+    await withSchool("Avocet", { ...FREE, timezone: "america/new_york", subscriptionDueAt: at("2028-06-01") }, async (id) => {
+      await paymentRow(id, "2027-05-31T19:00:00.000Z", { paidOn: "2027-05-31", statusBefore: "ACTIVE", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      expect(await fill(id)).toBeNull();
+    });
+  });
+  it("a correction whose reason holds a NUL and a lone surrogate, escaped in the log's text, does not fail the fill: the payment's renewal before", async () => {
+    await withSchool("Puffin", FREE, async (id) => {
+      await paymentRow(id, "2026-12-10T06:00:00.000Z", { paidOn: "2026-12-10", statusBefore: "TRIAL", renewalBefore: "2027-06-01", renewalAfter: "2028-06-01" });
+      // JSON.stringify writes the NUL as the six characters \u0000 and the lone surrogate as \ud800: the text column keeps both, jsonb refuses both.
+      const meta = JSON.stringify({ schoolId: id, name: "ZZ", invoiceRef: "ZZ-INV-1", reason: "ZZ a reason with a NUL \u0000 and a lone \ud800 in it" });
+      expect(meta).toContain("\\u0000");
+      expect(meta).toContain("\\ud800");
+      await db.auditLog.create({ data: { schoolId: null, actorUserId: ids.operator, action: "superuser.school.subscription", targetType: "School", targetId: id, createdAt: new Date("2026-12-11T06:00:00.000Z"), meta } });
+      expect(await fill(id)).toBe("2027-06-01");
+    });
   });
 });

@@ -60,7 +60,9 @@ export const operatorPartnerSchema = z.object({
    * ÷ 12); terms not set, the plan's old monthly price or a college tier's month (today's reading); null, no figure. Only an
    * ACTIVE school earns or is in a list. `earns`: it adds to the partner's figure this month; `unpriced`: no price to take a
    * share of; `renewalReached`: terms set, its renewal day come with no payment recorded; `freeByAgreement`: terms set, its
-   * subscription at ₹0, in neither list. The flags default so an older answer still parses.
+   * subscription at ₹0, in no list; `notStarted`: terms set, paid up, its paid year not started yet (the share covers only the
+   * year paid for, from the day the paid period starts: the owner's ruling of 26 November 2026). The flags default so an
+   * older answer still parses.
    */
   schools: z.array(
     z.object({
@@ -74,6 +76,7 @@ export const operatorPartnerSchema = z.object({
       unpriced: z.boolean().default(false),
       renewalReached: z.boolean().default(false),
       freeByAgreement: z.boolean().default(false),
+      notStarted: z.boolean().default(false),
     }),
   ),
   /** What the partner is owed this month: their percent of the month of each school that earns (decision 6; premium never shared). Recorded only; nothing is paid here. */
@@ -87,6 +90,8 @@ export const operatorPartnerSchema = z.object({
   unpricedSchoolsNamed: z.array(z.object({ id, name: z.string() })).default([]),
   /** The partner's ACTIVE schools with terms set whose renewal day has come with no payment recorded, on the school's own day (C4 point 2): they add nothing until paid. */
   renewalReachedSchools: z.array(z.object({ id, name: z.string(), dueDay: day })).default([]),
+  /** The partner's ACTIVE schools with terms set, paid up, whose paid year starts on `startsDay`, after the school's own today: they add nothing until then. */
+  notStartedSchools: z.array(z.object({ id, name: z.string(), startsDay: day })).default([]),
 });
 export type OperatorPartner = z.infer<typeof operatorPartnerSchema>;
 
@@ -318,7 +323,7 @@ export const operatorDashboardSchema = z.object({
     billedYearPaise: count.default(0),
   }),
   /** The partners and what each is owed this month. */
-  partners: z.array(z.object({ id, name: z.string(), percentTenths, schools: count, owedThisMonthPaise: count, unpricedSchools: count.default(0), renewalReachedSchools: count.default(0) })),
+  partners: z.array(z.object({ id, name: z.string(), percentTenths, schools: count, owedThisMonthPaise: count, unpricedSchools: count.default(0), renewalReachedSchools: count.default(0), notStartedSchools: count.default(0) })),
   plans: z.array(z.object({ id, code: z.string(), name: z.string() })),
   /** The schools the query matches, due-first. */
   rows: z.array(operatorDashboardRowSchema),

@@ -25,7 +25,7 @@ import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { bandFor, meanPercent, meanPoints, shownPercent } from "@/lib/report-card-rules";
 import { REQUIRED_RECORD_FIELDS } from "@/lib/certificate-rules";
 import { FILING_RECORD_FIELDS } from "@/lib/pupil-records";
-import { PUPIL_CATEGORIES, eResourceNameKey } from "@edulink/contracts"; // eResourceNameKey: qb-C
+import { PUPIL_CATEGORIES, eResourceNameKey, renewalFrom } from "@edulink/contracts"; // eResourceNameKey: qb-C; renewalFrom: the paid-from check
 import { todayKey } from "@/lib/dates";
 import { HOLIDAY_KIND_META } from "@/lib/holiday-kinds";
 import { GET as recordsGet } from "@/app/api/v1/office/pupil-records/route";
@@ -1386,6 +1386,39 @@ d("modules: college admissions (G4-18, 5 October 2026)", () => {
 
 d("the audit's scope (S4B-3, 5 October 2026)", () => {
   // Runs last: every check above has noted what it found. Lines that name no school ("platform", "all", "server") are the platform's.
+  it("paid-from: the day a school's paid year starts is set only with a paid day, and its renewal is a whole number of years from it", async () => {
+    // The day is a record written when a payment is recorded (recordPayment, its one writer) and cleared with the paid day
+    // (setSubscription), so a paid-from day without a paid day is a contradiction. Moving the renewal by hand leaves the
+    // paid-from day as it is, by design, so a renewal that is not a whole number of years, one or more, from it is drift.
+    // The demo and ZZ schools: the default set and every zz- school, or only the named ones when DATA_AUDIT_SCHOOLS is set.
+    const zz = SCOPE.length ? [] : await db.school.findMany({ where: { slug: { startsWith: "zz-" } }, select: { id: true } });
+    const ids = [...new Set([...schools.map((s) => s.id), ...zz.map((s) => s.id)])];
+    const rows = await db.school.findMany({ where: { id: { in: ids }, subscriptionPaidFromAt: { not: null } }, select: { name: true, subscriptionPaidFromAt: true, subscriptionPaidAt: true, subscriptionDueAt: true }, orderBy: { name: "asc" } });
+    const dayOf = (at: Date | null) => (at ? at.toISOString().slice(0, 10) : null);
+    for (const r of rows) {
+      const from = dayOf(r.subscriptionPaidFromAt)!;
+      const due = dayOf(r.subscriptionDueAt);
+      if (!r.subscriptionPaidAt) note("paid-from", "FAIL", r.name, `its paid year starts ${from} but no paid day is on record`);
+      if (!due) {
+        note("paid-from", "WARN", r.name, `its paid year starts ${from} but no renewal is on record`);
+        continue;
+      }
+      // renewalFrom(start, 12 × n), or a year at a time from the start as each payment moves it (the two part only where the
+      // start falls on a day a shorter month lacks).
+      let whole = false;
+      let stepped = from;
+      for (let n = 1; n <= 60 && !whole; n++) {
+        const direct = renewalFrom(from, 12 * n);
+        stepped = renewalFrom(stepped, 12);
+        if (direct === due || stepped === due) whole = true;
+        else if (direct > due && stepped > due) break;
+      }
+      if (!whole) note("paid-from", "WARN", r.name, `its renewal ${due} is not a whole number of years, one or more, from its paid year's start ${from}: a hand correction of the renewal`);
+    }
+    note("paid-from", "INFO", "all", `${rows.length} school(s) read with a paid-from day`);
+    expect(failsOf("paid-from")).toEqual([]);
+  });
+
   it("scope: a run scoped by DATA_AUDIT_SCHOOLS reports on the schools it names and no other", async () => {
     if (!SCOPE.length) return;
     const named = new Set(schools.map((s) => s.name));

@@ -145,9 +145,12 @@ describe("the partners door says the rule it answers (the coordinating session's
     expect(entry.summary).not.toMatch(/plan's recorded price/);
     expect(entry.summary).toMatch(/Shalaghar subscription/);
     expect(entry.summary).toMatch(/premium is never shared/i);
-    // The two readings and the two lists said apart (the coordinating session's check of the review fixes, point 4).
+    // The two readings and the lists said apart (the coordinating session's check of the review fixes, point 4); since the
+    // share covers only the year paid for, a third list, and the day a paid period starts named in the rule.
     expect(entry.summary).toMatch(/Only Active schools are counted or listed/);
     expect(entry.summary).toMatch(/terms not set: of what it was on before, whatever its renewal date/i);
-    expect(entry.summary).toMatch(/free by agreement earns nothing and is in neither list/i);
+    expect(entry.summary).toMatch(/free by agreement earns nothing and is in no list/i);
+    expect(entry.summary).toMatch(/from the day its paid period starts/);
+    expect(entry.summary).toMatch(/The three lists:.*whose paid year has not started, with the day it starts/);
   });
 });

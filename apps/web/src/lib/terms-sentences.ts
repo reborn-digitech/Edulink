@@ -475,7 +475,7 @@ export function bulkSentence(f: Fmt, input: { action: BulkAction; answer: BulkAn
 }
 
 /** The partner's month as partnerMonth reads it. */
-export type PartnerReading = { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean };
+export type PartnerReading = { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean; notStarted: boolean; startsDay: string | null };
 
 /**
  * The partner's month in the terms sheet, where terms are first set at a school that has a partner (C2b): what the partner
@@ -489,6 +489,7 @@ export function partnerSentence(f: Fmt, input: { partner: string; today: Partner
   if (once.earns && once.monthPaise) second = f.t("subs.partnerOnce", { amount: f.money(once.monthPaise) });
   else if (once.freeByAgreement) second = f.t("subs.partnerOnceFree");
   else if (once.unpriced) second = f.t("subs.partnerOnceUnpriced");
+  else if (once.notStarted && once.startsDay) second = f.t("subs.partnerOnceNotStarted", { day: f.day(once.startsDay) });
   else second = f.t("subs.partnerOncePaidUp");
   return `${first} ${second}`;
 }

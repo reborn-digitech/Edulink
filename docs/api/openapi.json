@@ -40665,6 +40665,10 @@
                           "renewalReachedSchools": {
                             "$ref": "#/properties/tiles/properties/live",
                             "default": 0
+                          },
+                          "notStartedSchools": {
+                            "$ref": "#/properties/tiles/properties/live",
+                            "default": 0
                           }
                         },
                         "required": [
@@ -43607,7 +43611,7 @@
     },
     "/api/v1/operator/partners": {
       "get": {
-        "summary": "Every commission partner with their live schools and what each is owed this month, computed on read (decision 0010 decision 6). Only Active schools are counted or listed. Terms set: their share of the school's Shalaghar subscription, a twelfth of its year at its newest count, while it is before its renewal day; terms not set: of what it was on before, whatever its renewal date. Premium is never shared, and a school free by agreement earns nothing and is in neither list. The two lists: Active schools with no price to take a share of, and Active schools with terms set whose renewal day has come with no payment recorded",
+        "summary": "Every commission partner with their live schools and what each is owed this month, computed on read (decision 0010 decision 6). Only Active schools are counted or listed. Terms set: their share of the school's Shalaghar subscription, a twelfth of its year at its newest count, from the day its paid period starts (the paid-from day recorded with a payment; none on record, as before) and while it is before its renewal day; terms not set: of what it was on before, whatever its renewal date. Premium is never shared, and a school free by agreement earns nothing and is in no list. The three lists: Active schools with no price to take a share of, Active schools with terms set whose renewal day has come with no payment recorded, and Active schools with terms set, paid up, whose paid year has not started, with the day it starts",
         "description": "The server operator.",
         "security": [
           {
@@ -43706,6 +43710,10 @@
                                 "freeByAgreement": {
                                   "type": "boolean",
                                   "default": false
+                                },
+                                "notStarted": {
+                                  "type": "boolean",
+                                  "default": false
                                 }
                               },
                               "required": [
@@ -43765,6 +43773,30 @@
                                 "id",
                                 "name",
                                 "dueDay"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "default": []
+                          },
+                          "notStartedSchools": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "$ref": "#/properties/items/items/properties/id"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "startsDay": {
+                                  "$ref": "#/properties/items/items/properties/renewalReachedSchools/items/properties/dueDay"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "startsDay"
                               ],
                               "additionalProperties": false
                             },

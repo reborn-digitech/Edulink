@@ -18,7 +18,7 @@ import { PrismaClient } from "@prisma/client";
 import { operatorPartnersSchema } from "@edulink/contracts";
 import { createSession } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
-import { commissionOwedPaise, createPartner, dayToDate, listPartners, operatorDashboard } from "@/lib/subscriptions";
+import { commissionOwedPaise, createPartner, dayToDate, listPartners, operatorDashboard, recordPayment } from "@/lib/subscriptions";
 import { createPlan, sampleUsage } from "@/lib/plans";
 import { listColleges } from "@/lib/operator-college";
 import { setActivePlansForTests } from "@/lib/person-plans";
@@ -213,5 +213,28 @@ describe("a college reads its subscription from the sums once its terms are set 
     // Not set: exactly as before, the tier's year at today's roll (members on the roll: none made here).
     expect(row("OldCollege")).toMatchObject({ tierYearPaise: 0, terms: { set: false, perStudentPaise: null, pupils: null, yearPaise: null } });
     expect(row("FreeCollege")).toMatchObject({ terms: { set: true, perStudentPaise: 0, pupils: 50, yearPaise: 0 } });
+  });
+});
+
+describe("a partner's share covers only the year paid for (the owner's ruling of 26 November 2026, \"Yes, the paid year only\")", () => {
+  it("a trial with its renewal six months ahead pays today: not counted this month and named with the day its paid year starts; counted from that day; the dashboard counts it", async () => {
+    // Terms set, a partner and a count: on a build without the rule it earns at once, so the case fails on the figure, not on a missing price.
+    const id = await makeSchool("PaidAhead", { ...PAID, subscriptionStatus: "TRIAL", subscriptionDueAt: dayToDate(day(180)) }, PUPILS);
+    const owedBefore = (await listPartners(operator(), NOW)).find((p) => p.id === partnerId)!.owedThisMonthPaise;
+    expect(await recordPayment(operator(), id, { fromStatus: "TRIAL", fromDueAt: day(180), paidOn: TODAY, amountPaise: 1, acceptDifference: true }, NOW)).toMatchObject({ preview: false, statusAfter: "ACTIVE" });
+    // Read first through listPartners, then the dashboard, and the column last.
+    const mine = (await listPartners(operator(), NOW)).find((p) => p.id === partnerId)!;
+    expect(mine.schools.find((s) => s.id === id)).toMatchObject({ subscriptionStatus: "ACTIVE", earns: false, renewalReached: false });
+    expect(mine.owedThisMonthPaise).toBe(owedBefore);
+    expect(mine.notStartedSchools).toEqual([{ id, name: `ZZ Commission PaidAhead ${STAMP}`, startsDay: day(180) }]);
+    const d = await operatorDashboard(operator(), { schoolIds: Object.values(ids), now: NOW });
+    expect(d.partners.find((p) => p.id === partnerId)?.notStartedSchools).toBe(1);
+    // On the day the paid year starts, on the school's own day, it is counted.
+    const then = new Date(`${day(180)}T06:30:00.000Z`);
+    const later = (await listPartners(operator(), then)).find((p) => p.id === partnerId)!;
+    expect(later.schools.find((s) => s.id === id)).toMatchObject({ earns: true });
+    expect(later.notStartedSchools.some((s) => s.id === id)).toBe(false);
+    const stored = await db.school.findUniqueOrThrow({ where: { id }, select: { subscriptionPaidFromAt: true } });
+    expect(stored.subscriptionPaidFromAt?.toISOString().slice(0, 10)).toBe(day(180));
   });
 });

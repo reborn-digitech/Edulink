@@ -1,6 +1,6 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
-import { collegeTierOf, freeMonthsImplied, isCollegeKind, isRealDateKey, nextRenewalOnPayment, partnerMonth, planSuitsKind, premiumBilling, premiumTerms, renewalFrom, renewalOverAYear, statusByRenewal, subscriptionTerms, tierMonthPaise, type InstitutionKind, type PartTerms, type PaymentAnswer, type PaymentBody, type PremiumPlan } from "@edulink/contracts";
+import { collegeTierOf, freeMonthsImplied, isCollegeKind, isRealDateKey, nextRenewalOnPayment, paidFromOnPayment, partnerMonth, planSuitsKind, premiumBilling, premiumTerms, renewalFrom, renewalOverAYear, statusByRenewal, subscriptionTerms, tierMonthPaise, type InstitutionKind, type PartTerms, type PaymentAnswer, type PaymentBody, type PremiumPlan } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import {
   SUBSCRIPTION_STATUSES,
@@ -255,6 +255,9 @@ export async function setSubscription(session: ActiveContext, schoolId: string, 
     data[column] = next;
     changes[field] = value;
   }
+  // The paid day cleared by a correction takes the day the paid period starts with it; a correction writes that day in no
+  // other case (recordPayment is its one writer), even where a moved renewal then falls before it.
+  if ("subscriptionPaidAt" in data && data.subscriptionPaidAt === null) data.subscriptionPaidFromAt = null;
   const refs = [
     ["invoiceRef", "subscriptionInvoiceRef"],
     ["paidRef", "subscriptionPaidRef"],
@@ -330,11 +333,14 @@ export async function setSubscription(session: ActiveContext, schoolId: string, 
  * paid up (with no record, the year starts on the day paid), and makes the school ACTIVE with the day and reference
  * paid. Refused while SUSPENDED or ENDED: recording is resumed first. Compared and set against the standing as read; the
  * same payment sent twice is refused by name. An amount unlike the bill (today's prices, the newest count) needs
- * `acceptDifference`. Recorded, never collected (decision 0003). A preview writes nothing.
+ * `acceptDifference`. Recorded, never collected (decision 0003). A preview writes nothing. It also writes the day the
+ * paid period starts (subscriptionPaidFromAt, paidFromOnPayment on the school's own day), which a partner's share counts
+ * from: the share covers only the year paid for (the owner's ruling of 26 November 2026, "Yes, the paid year only"); the
+ * operator's audit row names it as paidFromAfter, the school's own row does not (decision 0010 point 17).
  */
 export async function recordPayment(session: ActiveContext, schoolId: string, input: PaymentBody, now: Date = new Date()): Promise<PaymentAnswer | Refusal> {
   assertSuperuser(session);
-  const school = await db.school.findUnique({ where: { id: schoolId }, select: { id: true, name: true, removedAt: true, subscriptionStatus: true, subscriptionDueAt: true } });
+  const school = await db.school.findUnique({ where: { id: schoolId }, select: { id: true, name: true, removedAt: true, timezone: true, subscriptionStatus: true, subscriptionDueAt: true, subscriptionPaidFromAt: true } });
   if (!school) return { ok: false, errorKey: "root.noSuchSchool" };
   if (school.removedAt) return { ok: false, errorKey: "root.schoolWasRemoved" };
   const status = isSubscriptionStatus(school.subscriptionStatus) ? school.subscriptionStatus : null;
@@ -343,6 +349,7 @@ export async function recordPayment(session: ActiveContext, schoolId: string, in
   if (input.fromStatus !== status || input.fromDueAt !== dueDay) return missedPayment(input, status, dueDay);
   const next = nextRenewalOnPayment({ status, dueDay, paidOnDay: input.paidOn });
   if (!next.ok) return { ok: false, errorKey: next.errorKey };
+  const paidFrom = paidFromOnPayment({ status, dueDay, paidFromDay: dateToDay(school.subscriptionPaidFromAt), paidOnDay: input.paidOn, todayDay: todayKey(safeTimeZone(school.timezone), now) });
   const terms = await readSchoolTerms(session, schoolId, now);
   if ("ok" in terms) return terms;
   const billPaise = terms.bill?.totalPaise ?? null;
@@ -354,11 +361,11 @@ export async function recordPayment(session: ActiveContext, schoolId: string, in
   const moved = await db.$tenantTransaction(async (raw) => {
     const tx = raw as Tx;
     const written = await tx.school.updateMany({
-      where: { id: schoolId, removedAt: null, subscriptionStatus: school.subscriptionStatus, subscriptionDueAt: school.subscriptionDueAt },
-      data: { subscriptionStatus: "ACTIVE", subscriptionDueAt: dayToDate(next.renewalDay), subscriptionPaidAt: dayToDate(input.paidOn), subscriptionPaidRef: ref },
+      where: { id: schoolId, removedAt: null, subscriptionStatus: school.subscriptionStatus, subscriptionDueAt: school.subscriptionDueAt, subscriptionPaidFromAt: school.subscriptionPaidFromAt },
+      data: { subscriptionStatus: "ACTIVE", subscriptionDueAt: dayToDate(next.renewalDay), subscriptionPaidAt: dayToDate(input.paidOn), subscriptionPaidRef: ref, subscriptionPaidFromAt: paidFrom === null ? null : dayToDate(paidFrom) },
     });
     if (written.count !== 1) return false;
-    const meta = { kind: "payment", paidOn: input.paidOn, ref, amountPaise: input.amountPaise, billPaise, differencePaise, statusBefore: status, renewalBefore: dueDay, renewalAfter: next.renewalDay };
+    const meta = { kind: "payment", paidOn: input.paidOn, ref, amountPaise: input.amountPaise, billPaise, differencePaise, statusBefore: status, renewalBefore: dueDay, renewalAfter: next.renewalDay, paidFromAfter: paidFrom };
     await audit({ schoolId: null, actorUserId: session.user.id, action: "superuser.school.subscription", targetType: "School", targetId: schoolId, meta: { schoolId, name: school.name, ...meta } }, tx as unknown as AuditTx);
     // The school's own record names its standing, not the operator's references or amounts.
     await audit({ schoolId, actorUserId: session.user.id, action: "superuser.school.subscription", targetType: "School", targetId: schoolId, meta: { status: "ACTIVE", dueAt: next.renewalDay } }, tx as unknown as AuditTx);
@@ -374,7 +381,7 @@ export async function recordPayment(session: ActiveContext, schoolId: string, in
 }
 
 /** The partner's month as partnerMonth reads it: what it is reckoned on, and whether it earns, and why not. */
-export type PartnerReading = { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean };
+export type PartnerReading = { monthPaise: number | null; earns: boolean; renewalReached: boolean; unpriced: boolean; freeByAgreement: boolean; notStarted: boolean; startsDay: string | null };
 
 /**
  * The partner's month for one school, today and once its terms are first set (the coordinating session's C2b: the terms
@@ -392,7 +399,7 @@ export async function partnerPreview(
   assertSuperuser(session);
   const s = await db.school.findUnique({
     where: { id: schoolId },
-    select: { timezone: true, subscriptionStatus: true, subscriptionDueAt: true, termsSetAt: true, plan: { select: { code: true, priceMonthlyPaise: true } }, commissionPartner: { select: { name: true } } },
+    select: { timezone: true, subscriptionStatus: true, subscriptionDueAt: true, subscriptionPaidFromAt: true, termsSetAt: true, plan: { select: { code: true, priceMonthlyPaise: true } }, commissionPartner: { select: { name: true } } },
   });
   if (!s || !s.commissionPartner || s.termsSetAt !== null || !after.termsSet) return null;
   const status = isSubscriptionStatus(s.subscriptionStatus) ? s.subscriptionStatus : null;
@@ -405,9 +412,10 @@ export async function partnerPreview(
   }
   const figure = after.subscriptionFigure;
   const tier = figure ? (collegeTierOf(figure.tierCode)?.code ?? null) : null;
+  const paidFromDay = dateToDay(s.subscriptionPaidFromAt);
   const today = partnerMonth({ termsSet: false, status, renewalDay, todayDay, subscription: null, pupils: null, oldMonthPaise });
-  const once = partnerMonth({ termsSet: true, status, renewalDay, todayDay, subscription: figure ? { ...figure, tierCode: tier } : null, pupils: after.pupils, oldMonthPaise: null });
-  return { partner: s.commissionPartner.name, today, once };
+  const once = partnerMonth({ termsSet: true, status, renewalDay, todayDay, subscription: figure ? { ...figure, tierCode: tier } : null, pupils: after.pupils, oldMonthPaise: null, paidFromDay });
+  return { partner: s.commissionPartner.name, today: { ...today, startsDay: null }, once: { ...once, startsDay: once.notStarted ? paidFromDay : null } };
 }
 
 /** A payment whose standing as read is not the school's: the same payment already recorded, by name, or a change to look at again. */
@@ -500,23 +508,28 @@ export type PartnerRow = {
    * The partner's live schools. `priceMonthlyPaise` is the month the share is taken of (partnerMonth): terms set, the
    * subscription month; terms not set, the plan's old monthly price or a tier's month (today's reading); null, no figure. Only
    * an ACTIVE school earns or is in a list (decision 6; C4, C4c, C4d, C4e): `earns` adds to the figure, `unpriced` has no price
-   * to take a share of, `renewalReached` has its renewal day come with no payment recorded, `freeByAgreement` is at ₹0.
+   * to take a share of, `renewalReached` has its renewal day come with no payment recorded, `freeByAgreement` is at ₹0,
+   * `notStarted` is paid up with its paid year not started yet.
    */
-  schools: { id: string; name: string; subscriptionStatus: SubscriptionStatus | null; planName: string | null; priceMonthlyPaise: number | null; termsSet: boolean; earns: boolean; unpriced: boolean; renewalReached: boolean; freeByAgreement: boolean }[];
+  schools: { id: string; name: string; subscriptionStatus: SubscriptionStatus | null; planName: string | null; priceMonthlyPaise: number | null; termsSet: boolean; earns: boolean; unpriced: boolean; renewalReached: boolean; freeByAgreement: boolean; notStarted: boolean }[];
   owedThisMonthPaise: number;
   /** The partner's ACTIVE schools with no price to take a share of: the owed figure cannot count them, and the card says so; named in `unpricedSchoolsNamed`. ₹0 with terms set is free by agreement, not unpriced. */
   unpricedSchools: number;
   unpricedSchoolsNamed: { id: string; name: string }[];
   /** The partner's ACTIVE schools with terms set whose renewal day has come, on their own day, with no payment recorded: nothing until paid (C4 point 2). */
   renewalReachedSchools: { id: string; name: string; dueDay: string }[];
+  /** The partner's ACTIVE schools with terms set, paid up, whose paid year starts on `startsDay`, after the school's own today: nothing until then. */
+  notStartedSchools: { id: string; name: string; startsDay: string }[];
 };
 
 /**
  * Every partner with their live schools and what each is owed this month, computed here and stored nowhere (decision
  * 0010 decision 6; the owner's Q5, "Paid-up subscription only"). A school whose terms are set gives its partner their
  * percent of its subscription month, what it pays a student a year after any discount × its newest count ÷ 12, every
- * kind, while ACTIVE and before its renewal day on its own day; premium is never shared; a school in its free months,
- * with a year owed, paused or ended gives nothing. A school whose terms are not set keeps today's reading: the plan's old
+ * kind, while ACTIVE and before its renewal day on its own day, and from the day its paid period starts (the share covers
+ * only the year paid for: the owner's ruling of 26 November 2026, "Yes, the paid year only"; with no such day on record, as
+ * for a school set ACTIVE by hand, as before); premium is never shared; a school in its free months, with a year owed,
+ * paused or ended gives nothing. A school whose terms are not set keeps today's reading: the plan's old
  * monthly price, or a college tier's twelfth of this month's count, while ACTIVE whatever the date; that branch is the only
  * place a plan's old price is still read for money (rule 16). The day is the school's own (C1b, C1c); `now` for the suites.
  */
@@ -536,6 +549,7 @@ export async function listPartners(session: ActiveContext, now: Date = new Date(
           timezone: true,
           subscriptionStatus: true,
           subscriptionDueAt: true,
+          subscriptionPaidFromAt: true,
           termsSetAt: true,
           subscriptionPricePaise: true,
           subscriptionDiscountBps: true,
@@ -568,6 +582,7 @@ export async function listPartners(session: ActiveContext, now: Date = new Date(
             : null,
         pupils: set ? (newest.get(s.id) ?? null) : null,
         oldMonthPaise,
+        paidFromDay: dateToDay(s.subscriptionPaidFromAt),
       });
       return {
         id: s.id,
@@ -580,12 +595,15 @@ export async function listPartners(session: ActiveContext, now: Date = new Date(
         unpriced: month.unpriced,
         renewalReached: month.renewalReached,
         freeByAgreement: month.freeByAgreement,
+        notStarted: month.notStarted,
         dueDay: dateToDay(s.subscriptionDueAt),
+        startsDay: dateToDay(s.subscriptionPaidFromAt),
       };
     });
     const owedThisMonthPaise = schools.filter((s) => s.earns).reduce((sum, s) => sum + commissionOwedPaise(p.percentTenths, s.priceMonthlyPaise), 0);
     const unpriced = schools.filter((s) => s.unpriced);
     const renewalReachedSchools = schools.filter((s) => s.renewalReached).map((s) => ({ id: s.id, name: s.name, dueDay: s.dueDay! }));
+    const notStartedSchools = schools.filter((s) => s.notStarted).map((s) => ({ id: s.id, name: s.name, startsDay: s.startsDay! }));
     return {
       id: p.id,
       name: p.name,
@@ -594,11 +612,12 @@ export async function listPartners(session: ActiveContext, now: Date = new Date(
       percentTenths: p.percentTenths,
       notes: p.notes,
       createdAt: p.createdAt,
-      schools: schools.map((s) => ({ id: s.id, name: s.name, subscriptionStatus: s.subscriptionStatus, planName: s.planName, priceMonthlyPaise: s.priceMonthlyPaise, termsSet: s.termsSet, earns: s.earns, unpriced: s.unpriced, renewalReached: s.renewalReached, freeByAgreement: s.freeByAgreement })),
+      schools: schools.map((s) => ({ id: s.id, name: s.name, subscriptionStatus: s.subscriptionStatus, planName: s.planName, priceMonthlyPaise: s.priceMonthlyPaise, termsSet: s.termsSet, earns: s.earns, unpriced: s.unpriced, renewalReached: s.renewalReached, freeByAgreement: s.freeByAgreement, notStarted: s.notStarted })),
       owedThisMonthPaise,
       unpricedSchools: unpriced.length,
       unpricedSchoolsNamed: unpriced.map((s) => ({ id: s.id, name: s.name })),
       renewalReachedSchools,
+      notStartedSchools,
     };
   });
 }
@@ -754,7 +773,7 @@ export async function operatorDashboard(session: ActiveContext, opts: DashboardO
   const { jobStatuses } = await import("./jobs");
   const jobsOverdue = (await jobStatuses(now)).filter((j) => j.overdue).length;
 
-  const partnerTiles = partners.map((p) => ({ id: p.id, name: p.name, percentTenths: p.percentTenths, schools: p.schools.length, owedThisMonthPaise: p.owedThisMonthPaise, unpricedSchools: p.unpricedSchools, renewalReachedSchools: p.renewalReachedSchools.length }));
+  const partnerTiles = partners.map((p) => ({ id: p.id, name: p.name, percentTenths: p.percentTenths, schools: p.schools.length, owedThisMonthPaise: p.owedThisMonthPaise, unpricedSchools: p.unpricedSchools, renewalReachedSchools: p.renewalReachedSchools.length, notStartedSchools: p.notStartedSchools.length }));
   const plans = await db.plan.findMany({ orderBy: { createdAt: "asc" }, select: { id: true, code: true, name: true } });
 
   const dueSoon = live
