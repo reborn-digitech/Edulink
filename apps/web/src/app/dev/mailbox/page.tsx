@@ -33,9 +33,11 @@ export default async function MailboxPage() {
   //
   // TA-246 (14 Nov 2026): no header proves the socket. Next fills X-Forwarded-For from it only when the caller
   // sent none, so a caller on the network could write 127.0.0.1 there and read every link. What proves it is where
-  // the server listens: `npm run dev` binds 127.0.0.1 and says so with EDULINK_DEV_LOOPBACK=1, and only then does
-  // the address test below count. `npm run dev:network`, the command for the days a phone must reach this Mac, and
-  // any other way of starting the server leave it unset, and then the mailbox asks for the operator.
+  // the server listens: `npm run dev` listens on loopback, because it is started by the name localhost with IPv4
+  // preferred (4 Dec 2026; the name, not the number, which breaks a school's website on its own host), and says so
+  // with EDULINK_DEV_LOOPBACK=1, and only then does the address test below count. `npm run dev:network`, the command
+  // for the days a phone must reach this Mac, and any other way of starting the server leave it unset, and then the
+  // mailbox asks for the operator.
   const hdrs = await headers();
   const address = clientAddress(hdrs) ?? "";
   const listensOnLoopback = process.env.EDULINK_DEV_LOOPBACK === "1";

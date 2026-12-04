@@ -218,6 +218,17 @@ core was pinned. So the settings are:
   inside the site block before `reverse_proxy localhost:3000`. Untested: nginx
   and Caddy with this app; check that `/api/v1/events` still streams (go-live
   3.6).
+  Whatever the proxy, never bind the web process to 127.0.0.1 or ::1 (by
+  `HOSTNAME`, or by `-H` on `next start`): a server named by a loopback number
+  answers every school's website on its own address with an error while the
+  app's own pages answer, and `src/lib/env.ts` refuses to start a deployed one
+  whose `HOSTNAME` is such a number (it cannot see `-H`). Leave the image's
+  `HOSTNAME=0.0.0.0` and keep port 3000 closed to the outside; the proxy on the
+  same machine still reaches it on loopback. A second way, untested on a
+  server: `HOSTNAME=localhost` with `NODE_OPTIONS=--dns-result-order=ipv4first`,
+  then check that the listener is 127.0.0.1 alone (`ss -ltnp` or
+  `lsof -nP -iTCP:3000 -sTCP:LISTEN`). The jobs process stays on 127.0.0.1 on
+  purpose (Scheduled jobs, above); it serves no website.
 
 Before a launch, repeat the plan profile from a second machine with k6
 against the deployed app, not from the laptop that also runs the database,

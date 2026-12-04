@@ -7,10 +7,14 @@
  * the same network could write `X-Forwarded-For: 127.0.0.1` and read them.
  *
  * Decided (14 November 2026): the dev server listens on this Mac only, a second start command opens it to the network
- * for the days a phone must reach it, and on those days the mailbox asks for the operator. The sign-in redirects were
- * to be fixed if a server named 127.0.0.1 landed them without the cookie; they do not: Next folds a loopback name in a
- * route handler's URL to "localhost" (next/dist/server/web/next-url.js, REGEX_LOCALHOST_HOSTNAME), so `/magic` and
- * sign-out still answer on http://localhost:3000, the address the mailbox's links name. The cases below hold that.
+ * for the days a phone must reach it, and on those days the mailbox asks for the operator. Since 4 December 2026 the
+ * dev script starts it by the name localhost with IPv4 preferred (NODE_OPTIONS=--dns-result-order=ipv4first), so it
+ * listens on 127.0.0.1 without naming that number: a server named by a loopback number answers a school's website on
+ * its own host with an error (src/lib/site-host-match.test.ts). The sign-in redirects were to be fixed if a server
+ * named 127.0.0.1 landed them without the cookie; they do not: Next folds a loopback name in a route handler's URL to
+ * "localhost" (next/dist/server/web/next-url.js, REGEX_LOCALHOST_HOSTNAME), so `/magic` and sign-out answer on
+ * http://localhost:3000, the address the mailbox's links name, even on a server started by the number. The cases below
+ * hold that; the dev server, named localhost, builds those URLs on localhost in the first place.
  *
  * Every row is one this suite makes (a stamped ZZ school, @test.invalid accounts, their tokens and sessions) and
  * removes.
@@ -68,9 +72,10 @@ async function mint(userId: string, email: string): Promise<string> {
 const spent = async (token: string) => (await db.authToken.findUniqueOrThrow({ where: { tokenHash: hashToken(token) } })).consumedAt !== null;
 
 /**
- * A request as `next dev -H 127.0.0.1` hands it to a route handler: the URL carries the name the server was started
- * with (next's resolve-routes builds it from the bind name), while the browser addressed localhost:3000. The handler
- * gets a NextRequest, as here, whose URL Next has folded back to localhost.
+ * A request as a server started by the number (`next dev -H 127.0.0.1`, which the dev script no longer is) hands it to
+ * a route handler: the URL carries that number (next's resolve-routes builds it from the bind name), while the browser
+ * addressed localhost:3000. The handler gets a NextRequest, as here, whose URL Next has folded back to localhost. The
+ * dev script names the server localhost, whose URLs need no folding.
  */
 const boundPost = (token: string, origin: string) =>
   magicPost(
@@ -158,11 +163,22 @@ describe.sequential("TA-246: the dev mailbox trusts no header to mean 'this Mac'
     expect((await renderMailbox({ "x-forwarded-for": "203.0.113.9", host: "localhost:3000" })).redirect).toBe("/login");
   });
 
-  it("TA-246: npm run dev listens on 127.0.0.1 and says so; dev:network is the second command that opens it to the network", () => {
+  it("TA-246: npm run dev says it listens on this Mac, is started by the name localhost with IPv4 preferred (so it listens on 127.0.0.1) and writes no loopback number; dev:network is the second command that opens it to the network", () => {
     const web = JSON.parse(readFileSync(join(ROOT, "apps", "web", "package.json"), "utf8")) as { scripts: Record<string, string> };
     const root = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { scripts: Record<string, string> };
-    expect(web.scripts.dev).toMatch(/(^|\s)EDULINK_DEV_LOOPBACK=1\s/);
-    expect(web.scripts.dev).toMatch(/\bnext dev\b.*\s-H 127\.0\.0\.1(\s|$)/);
+    const dev = web.scripts.dev ?? "";
+    expect(dev).toMatch(/(^|\s)EDULINK_DEV_LOOPBACK=1\s/);
+    // One binding, and it is the name localhost, in the next dev command. A short option is counted attached as well
+    // (-H0.0.0.0), as Next's command line takes it.
+    expect(dev.match(/(^|\s)(-H|--hostname(?=[\s=]|$))/g) ?? []).toHaveLength(1);
+    expect(dev).toMatch(/\bnext dev\b.*\s-H localhost(\s|$)/);
+    // IPv4 first, in a NODE_OPTIONS assignment before next dev (double-quoted, single-quoted or bare): after it, the
+    // option would be an argument to next, not Node's.
+    const beforeNext = dev.slice(0, Math.max(0, dev.search(/\bnext dev\b/)));
+    expect(beforeNext).toMatch(/(^|\s)NODE_OPTIONS=("([^"]*\s)?--dns-result-order=ipv4first(\s[^"]*)?"|'([^']*\s)?--dns-result-order=ipv4first(\s[^']*)?'|--dns-result-order=ipv4first(\s|$))/);
+    // No loopback number anywhere in the command: not 127.0.0.1 nor any other 127.x.x.x, not ::1 (nor [::1]).
+    expect(dev).not.toContain("127.");
+    expect(dev).not.toContain("::1");
     const network = web.scripts["dev:network"] ?? "";
     expect(network).toMatch(/\bnext dev\b/);
     expect(network).not.toContain("EDULINK_DEV_LOOPBACK");
@@ -171,6 +187,9 @@ describe.sequential("TA-246: the dev mailbox trusts no header to mean 'this Mac'
   });
 });
 
+// These cases build requests named 127.0.0.1, as a server started by the number hands them over. The dev script no
+// longer starts one (it names the server localhost), so they stand for such a server, and hold that Next still lands
+// its sign-in and sign-out on localhost.
 describe.sequential("TA-246: sign-in and sign-out land on the address the browser used", () => {
   it("TA-246: a mailbox link pressed on localhost:3000 signs in and lands on localhost, with the cookie, when the server is named 127.0.0.1", async () => {
     delete process.env.NEXT_PUBLIC_APP_URL;

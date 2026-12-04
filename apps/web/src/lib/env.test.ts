@@ -40,6 +40,8 @@ const KEYS = [
   "STORAGE_S3_REGION",
   "STORAGE_S3_ACCESS_KEY_ID",
   "STORAGE_S3_SECRET_ACCESS_KEY",
+  "HOSTNAME",
+  "JOBS_RUNNER",
 ] as const;
 
 const original = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
@@ -50,10 +52,12 @@ const original = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
 // The same for uploads: a deployed server with no bucket refuses to boot
 // unless STORAGE_DIR names a mounted volume, and the cases about other things
 // stand on one (the .env's ./storage would not). The bucket cases set their own.
+// HOSTNAME and JOBS_RUNNER too (4 Dec 2026): no case reads the test process's
+// own address or role; the cases about them set them.
 beforeEach(() => {
   const env = process.env as Record<string, string | undefined>;
   delete env.FEES_GATEWAY_TRANSPORT;
-  for (const k of ["FLY_APP_NAME", "STORAGE_BUCKET", "STORAGE_S3_ENDPOINT", "STORAGE_S3_REGION", "STORAGE_S3_ACCESS_KEY_ID", "STORAGE_S3_SECRET_ACCESS_KEY"]) delete env[k];
+  for (const k of ["FLY_APP_NAME", "STORAGE_BUCKET", "STORAGE_S3_ENDPOINT", "STORAGE_S3_REGION", "STORAGE_S3_ACCESS_KEY_ID", "STORAGE_S3_SECRET_ACCESS_KEY", "HOSTNAME", "JOBS_RUNNER"]) delete env[k];
   env.STORAGE_DIR = "/data/uploads";
 });
 
@@ -684,5 +688,84 @@ describe("⚠ checkEnv — a deployed server with nowhere lasting to put uploads
       set({ ...deployed, ...env, STORAGE_DIR: "./storage" });
       expect(checkEnv().some((p) => p.key === "STORAGE_BUCKET"), env.NODE_ENV).toBe(false);
     }
+  });
+});
+
+describe("⚠ checkEnv — a web server whose HOSTNAME is a loopback number (4 December 2026)", () => {
+  // Named 127.x.x.x or ::1, a web server answers the app's pages and an error for every school's website on its own
+  // address. The packaged server binds to HOSTNAME, so a deployed one refuses to boot on such a value.
+  const deployed = {
+    NODE_ENV: "production",
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: GOOD_PUBLIC,
+    VAPID_PRIVATE_KEY: GOOD_PRIVATE,
+    DATABASE_URL: "postgres://x",
+    NEXT_PUBLIC_APP_URL: "https://edulink.example",
+    EMAIL_TRANSPORT: "smtp",
+    SMS_TRANSPORT: "twilio",
+    VAPID_SUBJECT: "mailto:ops@edulink.example",
+    ...GOOD_SMTP,
+    ...GOOD_TWILIO,
+    ...GOOD_FILE_LINKS,
+    ...GOOD_TEMPLATE_IDS,
+  } as const;
+  /** A production build served on this machine, as CI's `next start` jobs and the laptop's are: not deployed. */
+  const local = {
+    NODE_ENV: "production",
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: GOOD_PUBLIC,
+    VAPID_PRIVATE_KEY: GOOD_PRIVATE,
+    DATABASE_URL: "postgresql://u@localhost:5432/edulink_dev",
+    NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+    EMAIL_TRANSPORT: "devbox",
+  } as const;
+  const hostnameProblems = () => checkEnv().filter((p) => p.key === "HOSTNAME");
+
+  it.each(["127.0.0.1", "127.0.1.1", "127.1", "::1", "0:0:0:0:0:0:0:1", "[::1]", " 127.0.0.1 "])("⚠ deployed with HOSTNAME=%j refuses to boot, saying why and naming 0.0.0.0", (host) => {
+    set({ ...deployed, HOSTNAME: host });
+    const problems = hostnameProblems();
+    expect(problems).toHaveLength(1);
+    expect(problems[0]?.fatal).toBe(true);
+    expect(problems[0]?.message).toMatch(/every school's website/);
+    expect(problems[0]?.message).toMatch(/Set HOSTNAME=0\.0\.0\.0/);
+    expect(() => assertEnv()).toThrow(/HOSTNAME/);
+  });
+
+  it("a production build served on this machine (not deployed) with HOSTNAME=127.0.0.1 gets the same line, not fatal", () => {
+    set({ ...local, HOSTNAME: "127.0.0.1" });
+    const problems = hostnameProblems();
+    expect(problems).toHaveLength(1);
+    expect(problems[0]?.fatal).toBe(false);
+    expect(problems[0]?.message).toMatch(/^HOSTNAME=127\.0\.0\.1 is a loopback address/);
+  });
+
+  it("in development, HOSTNAME=127.0.0.1 says nothing", () => {
+    set({ ...local, NODE_ENV: "development", HOSTNAME: "127.0.0.1" });
+    expect(hostnameProblems()).toEqual([]);
+  });
+
+  it("⚠ JOBS_RUNNER=\"true\" is not the jobs runner: deployed with HOSTNAME=127.0.0.1 it refuses to boot", () => {
+    set({ ...deployed, JOBS_RUNNER: "true", HOSTNAME: "127.0.0.1" });
+    const problems = hostnameProblems();
+    expect(problems).toHaveLength(1);
+    expect(problems[0]?.fatal).toBe(true);
+  });
+
+  it("the jobs runner (JOBS_RUNNER=1) on 127.0.0.1 gets no new line: its own rule asks for loopback", () => {
+    set({ ...deployed, JOBS_RUNNER: "1", HOSTNAME: "127.0.0.1" });
+    expect(hostnameProblems()).toEqual([]);
+  });
+
+  // No problem under HOSTNAME, each by the values checkEnv would read (other keys report what they report).
+  it.each([
+    ["CI's `next start` jobs: production on localhost, HOSTNAME unset", { ...local }],
+    ["CI's image job: the image's HOSTNAME=0.0.0.0, the app on localhost", { ...local, HOSTNAME: "0.0.0.0" }],
+    ["a Fly machine: HOSTNAME is the platform's own name for it (a made-up one here)", { ...deployed, HOSTNAME: "zz-made-up-machine" }],
+    ["HOSTNAME=localhost, deployed", { ...deployed, HOSTNAME: "localhost" }],
+    ["HOSTNAME=0.0.0.0, deployed", { ...deployed, HOSTNAME: "0.0.0.0" }],
+    ["edulink-prod-local as it is today (`next start -H 127.0.0.1`): production, HOSTNAME unset", { ...local }],
+    ["npm run dev: development", { ...local, NODE_ENV: "development" }],
+    ["vitest: test", { ...local, NODE_ENV: "test" }],
+  ] as const)("no HOSTNAME problem: %s", (_label, env) => {
+    set(env);
+    expect(hostnameProblems()).toEqual([]);
   });
 });

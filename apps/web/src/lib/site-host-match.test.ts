@@ -4,9 +4,14 @@
  * what a school may type as its own domain. Since 16 October 2026 a site lives only on its school's own domain:
  * no platform subdomain, no SITE_DOMAIN, and `<slug>.localhost` only in development. Pure: no database, no network.
  */
+// First, as Next's own server loads it before anything of Next's: AsyncLocalStorage on globalThis, which Next's adapter
+// needs (the last describe runs the middleware through it) and which Next reads once, when it is first loaded.
+import "next/dist/server/node-environment-baseline";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { formatHostname } from "next/dist/server/lib/format-hostname";
+import { getRelativeURL } from "next/dist/shared/lib/router/utils/relativize-url";
 import { apexOf, canonicalDomain, counterpartOf, DENIED_PUBLIC, devSlugOfHost, isApex, isSiteHost, normaliseHost, siteRewritePath, SITE_PASS_FILES, SITE_PASS_PREFIXES, type HostEnv } from "./site-host-match";
 import * as siteEnv from "./site-env";
 import { appHosts, appHostsKnown, flyConfig, siteApexIp, sitesTarget } from "./site-env";
@@ -182,5 +187,66 @@ describe("the middleware's rewrite (src/middleware.ts)", () => {
         else process.env[k] = v;
       }
     }
+  });
+});
+
+// THE START COMMAND'S NAME AND THE ROUTER'S OWN ADDRESS (4 December 2026). The router knows each request by an origin
+// built from the name the server was started with (resolve-routes.js:103-105: https on an encrypted socket or an
+// X-Forwarded-Proto holding https, else http; then formatHostname of that name and the port), and next-server builds
+// the middleware's URL from the same name (next-server.js:1186-1188, its protocol from :1312, after base-server.js
+// :561-564 has filled a missing X-Forwarded-Proto from the socket). Next's own URL class then writes 127.x.x.x and
+// [::1] as localhost (next-url.js:15-17), so for a server started by such a number siteRewrite's destination is on
+// localhost while the router's origin keeps the number, and the router sends the rewrite out as another site's
+// (getRelativeURL against its origin, as resolve-routes.js does): every page of a school's website answered 404, or
+// 500 with X-Forwarded-Proto: https. `npm run dev` therefore starts the server by the name localhost
+// (apps/web/package.json), and a deployed server refuses a loopback HOSTNAME (src/lib/env.ts). These cases build each
+// origin by its own formula and run the middleware through Next's own adapter; none runs the router or its proxy (the
+// page sweep's rows on a dev server do).
+describe("the start command's name and the router's own address (apps/web/package.json, src/middleware.ts)", () => {
+  const PATH = "/admissions?lang=hi";
+  const SITE = "/sites/by-host/www.example.in/admissions?lang=hi";
+  const PORT = 3000;
+  const PROTOS = [undefined, "http", "https"] as const;
+
+  /** The router's origin (resolve-routes.js:103-105), on a plain socket. */
+  const routerOrigin = (name: string, forwardedProto?: string) => `${forwardedProto?.includes("https") ? "https" : "http"}://${formatHostname(name)}:${PORT}`;
+
+  /** The middleware's origin (next-server.js:1186-1188 and :1312), after base-server.js:561-564 on a plain socket. */
+  const middlewareOrigin = (name: string, forwardedProto?: string) => `${(forwardedProto ?? "http").includes("https") ? "https" : "http"}://${formatHostname(name)}:${PORT}`;
+
+  /** Where the router takes a site host's request: the middleware's rewrite through Next's adapter, by getRelativeURL. */
+  async function destination(name: string, forwardedProto?: string): Promise<string> {
+    const { adapter } = await import("next/dist/server/web/adapter");
+    const { middleware } = await import("@/middleware");
+    const saved = process.env.APP_HOSTS;
+    process.env.APP_HOSTS = "app.example.org";
+    try {
+      const headers: Record<string, string> = { host: "www.example.in" };
+      if (forwardedProto !== undefined) headers["x-forwarded-proto"] = forwardedProto;
+      const { response } = await adapter({ handler: async (request) => middleware(request), page: "/src/middleware", request: { url: `${middlewareOrigin(name, forwardedProto)}${PATH}`, method: "GET", headers, signal: new AbortController().signal } });
+      const rewrite = response.headers.get("x-middleware-rewrite");
+      expect(rewrite, `${name}, ${forwardedProto ?? "no X-Forwarded-Proto"}`).not.toBeNull();
+      return getRelativeURL(rewrite!, `${routerOrigin(name, forwardedProto)}${PATH}`);
+    } finally {
+      if (saved === undefined) delete process.env.APP_HOSTS;
+      else process.env.APP_HOSTS = saved;
+    }
+  }
+
+  it("npm run dev's own name keeps a school website's rewrite on the router's own origin", async () => {
+    const dev = (JSON.parse(readFileSync(join(__dirname, "..", "..", "package.json"), "utf8")) as { scripts: Record<string, string> }).scripts.dev ?? "";
+    const name = /\s(?:-H|--hostname)[\s=](\S+)/.exec(dev)?.[1];
+    expect(name, dev).toBeDefined();
+    for (const proto of PROTOS) expect(await destination(name!, proto), `-H ${name}, ${proto ?? "no X-Forwarded-Proto"}`).toBe(SITE);
+  });
+
+  it.each(["localhost", "0.0.0.0", "zz-made-up-machine"])("started as %s, the rewrite is the router's own, X-Forwarded-Proto absent, http and https", async (name) => {
+    for (const proto of PROTOS) expect(await destination(name, proto), proto ?? "no X-Forwarded-Proto").toBe(SITE);
+  });
+
+  // The framework's behaviour that the start command avoids and the start-up check refuses (src/lib/env.ts): the
+  // destination is on localhost, which is not the router's origin, so it goes out as another site's.
+  it.each(["127.0.0.1", "::1"])("started as %s, the rewrite is sent out as another site's, X-Forwarded-Proto absent, http and https", async (name) => {
+    for (const proto of PROTOS) expect(await destination(name, proto), proto ?? "no X-Forwarded-Proto").toMatch(/^https?:\/\/localhost:3000\/sites\/by-host\/www\.example\.in\/admissions\?lang=hi$/);
   });
 });

@@ -442,6 +442,28 @@ function isDeployed(): boolean {
 }
 
 /**
+ * Whether a HOSTNAME is a loopback number, read as the framework reads an address (4 December 2026): trimmed, put in
+ * brackets when it holds a ":" and has none, and parsed by the global URL parser, so that every spelling of an
+ * address is the address it stands for (127.1 is 127.0.0.1, 0:0:0:0:0:0:0:1 is ::1). A name (localhost, a machine's)
+ * is not one, nor is 0.0.0.0; a value the parser refuses is not one either: by reading, a server named by one (a
+ * scoped ::1%lo0, say) cannot build its own origin and fails every request, not the website's alone. Only the
+ * global parser and a regular expression: this module is followed into the edge compile of instrumentation.ts, so it
+ * imports nothing from `node:` (see nodeCrypto above).
+ */
+function isLoopbackNumber(raw: string | undefined): boolean {
+  let value = (raw ?? "").trim();
+  if (!value) return false;
+  if (value.includes(":") && !value.includes("[")) value = `[${value}]`;
+  let hostname: string;
+  try {
+    hostname = new URL(`http://${value}`).hostname;
+  } catch {
+    return false;
+  }
+  return /^127\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname) || hostname === "[::1]";
+}
+
+/**
  * Where uploads go. Nothing set means this machine's disk under STORAGE_DIR,
  * which is right on a laptop and on one machine with a volume. A bucket is
  * five variables, ALL-OR-NOTHING like an SSO provider: a half-set block is
@@ -670,6 +692,20 @@ export function checkEnv(): EnvProblem[] {
     if (isProd && host !== "127.0.0.1" && host !== "localhost") {
       problems.push({ key: "HOSTNAME", message: `JOBS_RUNNER=1 with HOSTNAME=${host || "(unset, 0.0.0.0)"} — a server on the owner connection must listen on loopback only. Set HOSTNAME=127.0.0.1.`, fatal: true });
     }
+  }
+
+  // A web server named by a loopback number (4 December 2026). The packaged server binds to HOSTNAME (the standalone
+  // server.js; the image starts `node server.js`). Named 127.x.x.x or ::1, it answers the app's own pages, but every
+  // school's website on its own address answers an error: Next writes that number as localhost in the middleware's
+  // rewrite while the router keeps the number as its own origin, so the rewrite is sent out as another site's. Fatal
+  // where the other deployed-server rules are; the same line, not fatal, on a production build served on this
+  // machine. The jobs runner is the process that listens on loopback on purpose (its rule above) and serves no website.
+  if (process.env.NODE_ENV === "production" && process.env.JOBS_RUNNER !== "1" && isLoopbackNumber(process.env.HOSTNAME)) {
+    problems.push({
+      key: "HOSTNAME",
+      message: `HOSTNAME=${process.env.HOSTNAME?.trim()} is a loopback address: started on it, the web server would answer every school's website on its own address with an error while the app's own pages answered. Set HOSTNAME=0.0.0.0, the image's own, and keep the port closed to the outside (docs/runbooks/deploy.md). The jobs runner (JOBS_RUNNER=1) is the process that listens on loopback.`,
+      fatal: isProd,
+    });
   }
 
   // A mistyped retention day count is loud, never fatal: the default stands.

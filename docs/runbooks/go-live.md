@@ -582,7 +582,11 @@ deploys, two process groups (`web` serves on 3000; `jobs` runs `node scripts/job
   `HOSTNAME=0.0.0.0` (`apps/web/Dockerfile`). If the health check never passes and the server says it listens on
   the machine's name rather than `0.0.0.0`, the platform has put its own in its place (`scripts/jobs-runner.mjs`
   says the platform sets `HOSTNAME` to the machine's own name): set `HOSTNAME=0.0.0.0` under `[env]` in `fly.toml`
-  and redeploy (the jobs runner overrides it with `127.0.0.1`). Untested on Fly.
+  and redeploy (the jobs runner overrides it with `127.0.0.1`). Untested on Fly. Never set the web process's
+  `HOSTNAME` to 127.0.0.1 or ::1, nor start it with such a `-H`: it would answer every school's website on its own
+  address with an error while the app answered, and a `Refusing to start` line naming `HOSTNAME` is `src/lib/env.ts`
+  refusing it. Leave `HOSTNAME=0.0.0.0` with the port closed to the outside (`docs/runbooks/deploy.md`, "Compression
+  at the proxy").
 
 - [ ] **3.6 Health answers with the commit** — engineer
 
@@ -1110,8 +1114,8 @@ production API URL is an EAS environment variable, never a file. Run EAS command
   `SUPPORT_EMAIL`, `PRIVACY_URL` (`https://<host>/privacy`), `ACCOUNT_DELETION_URL` (`https://<host>/delete-account`).
   Have a native speaker read the Hindi and Marathi. Screenshots: six per language from a device on the ZZ
   fixture school locally, so no real child appears. A phone reaches the dev server only when it was started with
-  `npm run dev:network`; `npm run dev` listens on this Mac alone (127.0.0.1) since TA-246 (`apps/web/package.json`),
-  and on a `dev:network` day `/dev/mailbox` asks for the operator.
+  `npm run dev:network`; `npm run dev` listens on this Mac alone (127.0.0.1, started by the name `localhost` with IPv4
+  preferred) since TA-246 (`apps/web/package.json`), and on a `dev:network` day `/dev/mailbox` asks for the operator.
 
   **Verify.** Character counts within `apps/mobile/store/README.md`'s limits; no ALL-CAPS placeholder left.
 
