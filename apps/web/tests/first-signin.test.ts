@@ -74,19 +74,24 @@ describe("issuing a first sign-in", () => {
      * minted.
      */
     const suffix = String(Date.now()).slice(-6);
-    const other = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" }, select: { id: true } });
-    const mk = (handle: string, extra: Record<string, unknown> = {}) => db.user.create({ data: { name: `ZZ First ${handle}`, email: `${handle}@${HANDLE_DOMAIN}`, prefs: "{}", isMinor: true, ...extra }, select: { id: true } });
-    const [withPassword, verified, elsewhere, guards] = await Promise.all([
-      mk(`zzfirst.pw${suffix}`, { passwordHash: "not-a-real-hash" }),
-      mk(`zzfirst.ve${suffix}`, { emailVerifiedAt: new Date() }),
-      mk(`zzfirst.el${suffix}`),
-      mk(`zzfirst.gu${suffix}`),
-    ]);
-    const ids = [withPassword.id, verified.id, elsewhere.id, guards.id];
+    // The other school is the case's own ZZ school. It and the case's people are made inside the try, each id kept as it
+    // is made, so that the finally removes whatever was made, whichever step fails.
+    let otherId: string | undefined;
+    const ids: string[] = [];
+    const mk = async (handle: string, extra: Record<string, unknown> = {}) => {
+      const made = await db.user.create({ data: { name: `ZZ First ${handle}`, email: `${handle}@${HANDLE_DOMAIN}`, prefs: "{}", isMinor: true, ...extra }, select: { id: true } });
+      ids.push(made.id);
+      return made;
+    };
     try {
+      otherId = (await db.school.create({ data: { name: `ZZ First Other ${suffix}`, slug: `zz-first-other-${suffix}`, code: `ZZFO${suffix}`, contactEmail: `zz-first-other-${suffix}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+      await mk(`zzfirst.pw${suffix}`, { passwordHash: "not-a-real-hash" });
+      await mk(`zzfirst.ve${suffix}`, { emailVerifiedAt: new Date() });
+      const elsewhere = await mk(`zzfirst.el${suffix}`);
+      const guards = await mk(`zzfirst.gu${suffix}`);
       const memberships = await Promise.all(ids.map((userId, i) => db.membership.create({ data: { userId, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: `STU-ZZF${i}${suffix}` }, select: { id: true } })));
-      const atOther = await db.membership.create({ data: { userId: elsewhere.id, schoolId: other.id, role: "STUDENT", status: "ACTIVE", leftAt: new Date(), studentCode: `STU-ZZFX${suffix}` }, select: { id: true } });
-      await db.guardianship.create({ data: { parentUserId: guards.id, studentMembershipId: atOther.id, studentSchoolId: other.id, relation: "PARENT", status: "ACTIVE" } });
+      const atOther = await db.membership.create({ data: { userId: elsewhere.id, schoolId: otherId, role: "STUDENT", status: "ACTIVE", leftAt: new Date(), studentCode: `STU-ZZFX${suffix}` }, select: { id: true } });
+      await db.guardianship.create({ data: { parentUserId: guards.id, studentMembershipId: atOther.id, studentSchoolId: otherId, relation: "PARENT", status: "ACTIVE" } });
       for (const m of memberships) {
         expect(await issueFirstSignIn(admin, m.id)).toMatchObject({ ok: false, errorKey: "firstSignin.notEligible" });
       }
@@ -95,6 +100,7 @@ describe("issuing a first sign-in", () => {
       await db.guardianship.deleteMany({ where: { parentUserId: { in: ids } } });
       await db.membership.deleteMany({ where: { userId: { in: ids } } });
       await db.user.deleteMany({ where: { id: { in: ids } } });
+      if (otherId) await db.school.deleteMany({ where: { id: otherId } });
     }
   });
 

@@ -10,6 +10,7 @@ import { isDeliverableEmail, toLoginEmail, HANDLE_DOMAIN } from "./login-name";
 import { forSchool, forUser } from "./tenant-context";
 import { notify } from "./notify";
 import { guardiansToTell } from "./student-consent";
+import { hasLifeElsewhere } from "./unchecked-school";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -142,13 +143,8 @@ export async function issueFirstSignIn(ctx: ActiveContext, studentMembershipId: 
    */
   const account = pupil.user;
   if (account.passwordHash || account.emailVerifiedAt) return { ok: false, errorKey: pupil.role === "SUPPORT" ? "supportStaff.alreadySignsIn" : "firstSignin.notEligible" };
-  const elsewhere = await forUser(account.id, async () => {
-    const membership = await db.membership.findFirst({ where: { userId: account.id, schoolId: { not: schoolId } }, select: { id: true } });
-    if (membership) return true;
-    const guards = await db.guardianship.findFirst({ where: { parentUserId: account.id, studentSchoolId: { not: schoolId } }, select: { id: true } });
-    return Boolean(guards);
-  });
-  if (elsewhere) return { ok: false, errorKey: pupil.role === "SUPPORT" ? "supportStaff.alreadySignsIn" : "firstSignin.notEligible" };
+  // The one test of a life at another school (decision 0013, rule 1), in one function (unchecked-school.ts).
+  if (await hasLifeElsewhere(account.id, schoolId)) return { ok: false, errorKey: pupil.role === "SUPPORT" ? "supportStaff.alreadySignsIn" : "firstSignin.notEligible" };
 
   const code = mintCode();
   const expiresAt = new Date(Date.now() + FIRST_SIGNIN_TTL_DAYS * 86_400_000);
