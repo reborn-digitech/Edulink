@@ -33,7 +33,11 @@ export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationK
 
 const EARLIEST = new Date("1900-01-01T00:00:00.000Z");
 
-function validate(dateKey: string | null): { date: Date | null } | { errorKey: TranslationKey } {
+/**
+ * A typed date of birth, as the office's writer, the person's own and the invitation's read it: blank is none; otherwise a
+ * real date, not in the future and not before 1900, or the key that says why not.
+ */
+export function checkBirthdate(dateKey: string | null): { date: Date | null } | { errorKey: TranslationKey } {
   if (dateKey === null || dateKey.trim() === "") return { date: null };
   const date = parseDateOnly(dateKey);
   if (!date) return { errorKey: "invite.useRealDate" };
@@ -50,7 +54,7 @@ export async function setMemberBirthdate(
 ): Promise<BirthdateResult> {
   if (ctx.role !== "ADMIN" || !ctx.schoolId) throw new AccessError("access.onlyTheOfficeSetsBirthdates");
 
-  const parsed = validate(dateKey);
+  const parsed = checkBirthdate(dateKey);
   if ("errorKey" in parsed) return { ok: false, errorKey: parsed.errorKey };
 
   // A member on the roll today: a school the person has left no longer writes their shared account (TA-175).
@@ -123,7 +127,7 @@ export async function mayEditOwnBirthdate(ctx: ActiveContext): Promise<boolean> 
 /** A person sets their own date of birth, within the rule above. */
 export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Promise<BirthdateResult> {
   if (!(await mayEditOwnBirthdate(ctx))) return { ok: false, errorKey: "refusal.askTheOfficeToChangeYourBirthday" };
-  const parsed = validate(dateKey);
+  const parsed = checkBirthdate(dateKey);
   if ("errorKey" in parsed) return { ok: false, errorKey: parsed.errorKey };
   if (!parsed.date) return { ok: false, errorKey: "invite.useRealDate" };
 

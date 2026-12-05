@@ -10,7 +10,8 @@ import { audit } from "@/lib/audit";
 import { forJoinCode, forSchool } from "@/lib/tenant-context";
 import { syncStandinGuardian } from "@/lib/standin-guardian";
 import { tellAdultStudentOfNewGuardian } from "@/lib/guardianship";
-import { ageInYears, parseDateOnly } from "@/lib/dates";
+import { ageInYears } from "@/lib/dates";
+import { checkBirthdate } from "@/lib/birthdate";
 import { writeJson } from "@/lib/json";
 import { ROLE_HOME, type Role } from "@/lib/constants";
 import { consumeByCaller, retryHintKey, INVITE_ACCEPTS } from "@/lib/rate-limit";
@@ -214,11 +215,10 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
    */
   let birthDate: Date | null = null;
   if (birthdate && birthdate.trim().length > 0) {
-    birthDate = parseDateOnly(birthdate);
-    if (!birthDate) return { ok: false, errors: { birthdate: (await getT())("invite.useRealDate") } };
-    if (birthDate.getTime() > Date.now()) {
-      return { ok: false, errors: { birthdate: (await getT())("invite.dateInFuture") } };
-    }
+    // As the office's writer and the person's own read it (src/lib/birthdate.ts): a real date, not in the future, not before 1900.
+    const checked = checkBirthdate(birthdate);
+    if ("errorKey" in checked) return { ok: false, errors: { birthdate: (await getT())(checked.errorKey) } };
+    birthDate = checked.date;
   }
 
   // TA-242: whether the person is a minor, as the class-code join, the intake and the admission decide it — from the

@@ -99,6 +99,10 @@ describe("the pupil's own date", () => {
   it("a teacher may always edit their own", async () => {
     expect(await mayEditOwnBirthdate(teacher)).toBe(true);
   });
+
+  it("a person's own date before 1900 is refused (a guard)", async () => {
+    expect(await setOwnBirthdate(teacher, "1899-12-31")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
+  });
 });
 
 describe("the office", () => {
@@ -106,8 +110,9 @@ describe("the office", () => {
     await expect(setMemberBirthdate(teacher, pupilMembershipId, "2015-05-13")).rejects.toBeInstanceOf(AccessError);
   });
 
-  it("refuses a future date and a nonsense one", async () => {
+  it("refuses a future date, a date before 1900 and a nonsense one", async () => {
     expect(await setMemberBirthdate(admin, pupilMembershipId, "2099-01-01")).toMatchObject({ ok: false, errorKey: "invite.dateInFuture" });
+    expect(await setMemberBirthdate(admin, pupilMembershipId, "1899-12-31")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
     expect(await setMemberBirthdate(admin, pupilMembershipId, "12/05/2015")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
   });
 
