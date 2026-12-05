@@ -463,6 +463,8 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "superuser.school.subscription": "audit.superuserSchoolSubscription",
   "superuser.school.terms": "audit.superuserSchoolTerms",
   "superuser.school.premium": "audit.superuserSchoolPremium",
+  "superuser.school.plansOpen": "audit.superuserSchoolPlansOpen",
+  "superuser.school.planPrice": "audit.superuserSchoolPlanPrice",
   "operator.offer.update": "audit.operatorOfferUpdate",
   "superuser.school.contact": "audit.superuserSchoolContact",
   "superuser.school.onboard": "audit.superuserSchoolOnboard",

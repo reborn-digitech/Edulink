@@ -4,7 +4,8 @@ import { formatPaise, type Locale } from "@edulink/i18n";
 import type { Translate } from "@/lib/i18n/dictionary";
 import { db } from "./db";
 import { FEATURE_META } from "./feature-meta";
-import { PlanChangedMeanwhile, setPersonPlan, type PlanChange } from "./person-plans";
+import { AccessError } from "./access-error";
+import { PlanChangedMeanwhile, SCHOOL_PRICE_REFUSALS, setPersonPlan, type PlanChange } from "./person-plans";
 import { featuresOn } from "./platform-features";
 import { officeCount, premiumAskEffect, tellOffices } from "./school-terms";
 import { planSale } from "./pass-orders";
@@ -31,7 +32,8 @@ import type { ActiveContext } from "./session";
  */
 const isPremiumPlan = (code: string): code is PremiumPlan => (PREMIUM_PLANS as readonly string[]).includes(code);
 
-export type PlanAskRefusal = { ok: false; errorKey: "plans.changedMeanwhile" };
+/** Refused by name: the row moved meanwhile, or our new price would break a school's setting for the plan, naming the schools (R1.2). */
+export type PlanAskRefusal = { ok: false; errorKey: "plans.changedMeanwhile" | (typeof SCHOOL_PRICE_REFUSALS)[number]; errorVars?: Record<string, string | number> };
 
 async function isFixtureOperator(ctx: ActiveContext): Promise<boolean> {
   const row = await db.user.findUnique({ where: { id: ctx.user.id }, select: { isTestFixture: true } });
@@ -41,7 +43,7 @@ async function isFixtureOperator(ctx: ActiveContext): Promise<boolean> {
 export async function changePersonPlan(ctx: ActiveContext, body: OperatorPersonPlanBody, scope?: { schoolIds: string[] }): Promise<OperatorPersonPlanAnswer | PlanAskRefusal> {
   const { preview = false, ...change } = body;
   try {
-    const before = await setPersonPlan(ctx, change as PlanChange, { preview: true });
+    const before = await setPersonPlan(ctx, change as PlanChange, { preview: true, scope });
     const moves = change.active !== undefined && change.active !== before.plan.active;
     const move: PlanMove | null = moves ? { holders: before.plan.entitledNow, ...(await planSale(change.code)) } : null;
     const effect = moves && isPremiumPlan(change.code) ? await premiumAskEffect(change.code, change.active!, scope) : null;
@@ -54,7 +56,7 @@ export async function changePersonPlan(ctx: ActiveContext, body: OperatorPersonP
     // moved between the two reads is refused by name and never written untold, in either direction (the check, point 3). A
     // body with no switch sends none.
     const save = (change.active !== undefined ? { ...change, expect: change.expect ?? { active: before.plan.active } } : change) as PlanChange;
-    const set = await setPersonPlan(ctx, save);
+    const set = await setPersonPlan(ctx, save, { scope });
     // Told only when this write moved the switch (the review's C2): a save that met it already moved by another operator,
     // between the preview's read and its own, writes a price alone and tells nobody. The other premium plan moving in the
     // same instant is not guarded: the schools billed are reckoned on the plans asked for as read.
@@ -62,6 +64,8 @@ export async function changePersonPlan(ctx: ActiveContext, body: OperatorPersonP
     return { preview: false, plan: set.plan, changed: set.changed, move, premium: premium(told) };
   } catch (error) {
     if (error instanceof PlanChangedMeanwhile) return { ok: false, errorKey: "plans.changedMeanwhile" };
+    // Our price breaking a school's setting: the schools named carried through to the console and the phone (R1.2 item 4).
+    if (error instanceof AccessError && (SCHOOL_PRICE_REFUSALS as readonly string[]).includes(error.key)) return { ok: false, errorKey: error.key as (typeof SCHOOL_PRICE_REFUSALS)[number], errorVars: error.vars };
     throw error;
   }
 }

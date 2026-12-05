@@ -10,10 +10,13 @@ import {
   PLATFORM_FEATURES,
   PLAN_PRICE_MAX_PAISE,
   PLAN_PRICE_PAISE,
+  planPriceProblem,
   type Entitlement as EntitlementView,
   type FeatureCode,
   type OperatorPersonPlan,
+  type OurPlanPrices,
   type PlanCode,
+  type PlanPrice,
 } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
@@ -286,7 +289,7 @@ export class PlanChangedMeanwhile extends Error {
  * refused. Both throw PlanChangedMeanwhile. `preview` checks the change and says whether it would change anything,
  * writing nothing (plan-ask.ts answers what it would do through premium).
  */
-export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts: { preview?: boolean } = {}): Promise<{ plan: OperatorPersonPlan; changed: boolean; activeMoved: boolean }> {
+export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts: { preview?: boolean; scope?: { schoolIds: string[] } } = {}): Promise<{ plan: OperatorPersonPlan; changed: boolean; activeMoved: boolean }> {
   assertOperator(ctx);
   if (!isPlan(change.code)) throw new AccessError("plans.unknownPlan", "NOT_FOUND");
   for (const price of [change.pricePaise, change.yearlyPricePaise]) {
@@ -308,6 +311,10 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
     active: change.active ?? row.active,
   };
   const changed = next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise || next.active !== row.active;
+  // Our price may not break a school's setting for the plan (decision 0012 point 18; R1.2 item 4), judged in the preview too.
+  if ((change.code === "STUDENT" || change.code === "TEACHER") && (next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise)) {
+    await refuseBreakingSchoolPrices(change.code, { monthPaise: next.pricePaise, yearPaise: next.yearlyPricePaise }, opts.scope);
+  }
   // Whether this write moves the switch, against the row it compares and sets on: a save that meets the switch already moved
   // by another hand writes its prices alone and moves nothing (the coordinating session's review, C2).
   const activeMoved = next.active !== row.active;
@@ -335,6 +342,33 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
   }
   const plan = (await listPersonPlans(ctx)).find((p) => p.code === change.code)!;
   return { plan, changed, activeMoved };
+}
+
+/** The refusals of our price that name the schools whose setting it would break (R1.2 item 4). */
+export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans.priceBelowSchoolOwn", "plans.priceSchoolDiscountUnderOne"] as const;
+
+/**
+ * Our new Student or Teacher price against every school's setting for that plan (decision 0012 point 18): a period of
+ * ours at ₹0 while a school has a setting, our price below a school's own price, and a school's discount that would
+ * leave under ₹1 once rounded are each refused, naming the schools (in that order, the first that holds). A school
+ * removed from the server is not read. `scope` limits the schools read to a suite's own, as premiumAskEffect's does.
+ */
+async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: OurPlanPrices, scope?: { schoolIds: string[] }): Promise<void> {
+  const columns = plan === "STUDENT" ? ({ d: "studentPlanDiscountBps", m: "studentPlanMonthPaise", y: "studentPlanYearPaise" } as const) : ({ d: "teacherPlanDiscountBps", m: "teacherPlanMonthPaise", y: "teacherPlanYearPaise" } as const);
+  const schools = await db.school.findMany({
+    where: { removedAt: null, ...(scope ? { id: { in: scope.schoolIds } } : {}), OR: [{ [columns.d]: { not: null } }, { [columns.m]: { not: null } }, { [columns.y]: { not: null } }] },
+    select: { name: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true },
+    orderBy: { name: "asc" },
+  });
+  const named: Record<(typeof SCHOOL_PRICE_REFUSALS)[number], string[]> = { "plans.priceZeroWithSchoolSetting": [], "plans.priceBelowSchoolOwn": [], "plans.priceSchoolDiscountUnderOne": [] };
+  for (const s of schools) {
+    const setting: PlanPrice = { discountBps: s[columns.d], monthPaise: s[columns.m], yearPaise: s[columns.y] };
+    const problem = planPriceProblem(ours, setting);
+    if (problem === "oursHasNoPrice") named["plans.priceZeroWithSchoolSetting"].push(s.name);
+    else if (problem === "ownAboveOurs") named["plans.priceBelowSchoolOwn"].push(s.name);
+    else if (problem === "underOneRupee") named["plans.priceSchoolDiscountUnderOne"].push(s.name);
+  }
+  for (const key of SCHOOL_PRICE_REFUSALS) if (named[key].length > 0) throw new AccessError(key, "FORBIDDEN", { schools: named[key].join(", ") });
 }
 
 function personByEmail(email: string) {

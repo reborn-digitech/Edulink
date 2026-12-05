@@ -1,4 +1,4 @@
-import { COLLEGE_TIERS, collegeTierOf, isCollegeKind, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type SchoolTerms } from "@edulink/contracts";
+import { COLLEGE_TIERS, collegeTierOf, isCollegeKind, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -562,4 +562,19 @@ export function notCountedLine(f: Fmt, totals: { notCounted: { notSet: number; n
     (n.test ?? 0) > 0 ? f.t("subs.notCountedTest", { count: n.test ?? 0 }) : null,
   ].filter((p): p is string => p !== null);
   return parts.length ? f.t("subs.notCounted", { list: parts.join("; ") }) : null;
+}
+
+/**
+ * What a save of a school's enrolment would leave, in plain words (R1.2 item 7): the school and who may then enroll there,
+ * what each plan open to them costs a person there for a month and for a year before GST, and that nobody is told. In
+ * this release nobody is: the first day people can buy changes that (R3.6).
+ */
+export function plansOpenSentence(f: Fmt, e: SchoolPlansOpen): string {
+  const school = e.name;
+  const who: TranslationKey = e.students && e.teachers ? "root.plansOpenWhoBoth" : e.students ? "root.plansOpenWhoStudents" : e.teachers ? "root.plansOpenWhoTeachers" : "root.plansOpenWhoNobody";
+  const lines = [f.t(who, { school })];
+  if (e.students) lines.push(f.t("root.plansOpenStudentPays", { month: f.money(e.studentPrice.monthPaise), year: f.money(e.studentPrice.yearPaise) }));
+  if (e.teachers && e.teacherPrice) lines.push(f.t("root.plansOpenTeacherPays", { month: f.money(e.teacherPrice.monthPaise), year: f.money(e.teacherPrice.yearPaise) }));
+  lines.push(f.t("root.plansOpenNobodyTold"));
+  return lines.join(" ");
 }

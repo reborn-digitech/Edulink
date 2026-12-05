@@ -43132,6 +43132,556 @@
         }
       }
     },
+    "/api/v1/operator/schools/{schoolId}/plans-open": {
+      "get": {
+        "summary": "Who may enroll at one school (Students, Teachers; a college has no Teachers switch) and its setting for each plan (ours, a whole-percent discount or its own monthly and yearly prices), with what a person pays there before GST",
+        "description": "The server operator.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": "operator",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schoolId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "college": {
+                      "type": "boolean"
+                    },
+                    "students": {
+                      "type": "boolean"
+                    },
+                    "teachers": {
+                      "type": "boolean"
+                    },
+                    "studentPrice": {
+                      "type": "object",
+                      "properties": {
+                        "setting": {
+                          "type": "object",
+                          "properties": {
+                            "discountBps": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "monthPaise": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "yearPaise": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          },
+                          "required": [
+                            "discountBps",
+                            "monthPaise",
+                            "yearPaise"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "monthPaise": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "yearPaise": {
+                          "$ref": "#/properties/studentPrice/properties/monthPaise"
+                        }
+                      },
+                      "required": [
+                        "setting",
+                        "monthPaise",
+                        "yearPaise"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "teacherPrice": {
+                      "allOf": [
+                        {
+                          "$ref": "#/properties/studentPrice"
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "schoolId",
+                    "name",
+                    "college",
+                    "students",
+                    "teachers",
+                    "studentPrice",
+                    "teacherPrice"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "schoolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Change who may enroll at one school and its setting for each plan, against what the form read; tied to nothing else, so a school whose terms are not set, or that is Suspended or Ended, takes it as any other; each price refused by name; preview writes nothing and answers in the caller's language what the save would leave; audited in the operator's log alone, and nobody is told",
+        "description": "The server operator.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": "operator",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preview": {
+                      "type": "boolean"
+                    },
+                    "changed": {
+                      "type": "boolean"
+                    },
+                    "plansOpen": {
+                      "type": "object",
+                      "properties": {
+                        "schoolId": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "students": {
+                          "type": "boolean"
+                        },
+                        "teachers": {
+                          "type": "boolean"
+                        },
+                        "studentPrice": {
+                          "type": "object",
+                          "properties": {
+                            "setting": {
+                              "type": "object",
+                              "properties": {
+                                "discountBps": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "monthPaise": {
+                                  "type": "integer",
+                                  "nullable": true
+                                },
+                                "yearPaise": {
+                                  "type": "integer",
+                                  "nullable": true
+                                }
+                              },
+                              "required": [
+                                "discountBps",
+                                "monthPaise",
+                                "yearPaise"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "monthPaise": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "yearPaise": {
+                              "$ref": "#/properties/plansOpen/properties/studentPrice/properties/monthPaise"
+                            }
+                          },
+                          "required": [
+                            "setting",
+                            "monthPaise",
+                            "yearPaise"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "teacherPrice": {
+                          "allOf": [
+                            {
+                              "$ref": "#/properties/plansOpen/properties/studentPrice"
+                            }
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "schoolId",
+                        "name",
+                        "college",
+                        "students",
+                        "teachers",
+                        "studentPrice",
+                        "teacherPrice"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "sentence": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "preview",
+                    "changed",
+                    "plansOpen",
+                    "sentence"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "schoolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "students": {
+                    "type": "boolean"
+                  },
+                  "teachers": {
+                    "type": "boolean"
+                  },
+                  "studentPrice": {
+                    "type": "object",
+                    "properties": {
+                      "discountBps": {
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "monthPaise": {
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "yearPaise": {
+                        "type": "integer",
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "discountBps",
+                      "monthPaise",
+                      "yearPaise"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "teacherPrice": {
+                    "$ref": "#/properties/studentPrice"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "expect": {
+                    "type": "object",
+                    "properties": {
+                      "students": {
+                        "type": "boolean"
+                      },
+                      "teachers": {
+                        "type": "boolean"
+                      },
+                      "studentPrice": {
+                        "$ref": "#/properties/studentPrice"
+                      },
+                      "teacherPrice": {
+                        "$ref": "#/properties/studentPrice"
+                      }
+                    },
+                    "required": [
+                      "students",
+                      "teachers",
+                      "studentPrice",
+                      "teacherPrice"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "preview": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "expect"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operator/plans-open/bulk": {
+      "post": {
+        "summary": "One enrolment switch over 1 to 100 schools, a college skipped for Teachers and a school not found or removed skipped, each with why; preview writes nothing; audited in the operator's log a school at a time, and nobody is told",
+        "description": "The server operator.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": "operator",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preview": {
+                      "type": "boolean"
+                    },
+                    "changed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "skipped": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "schoolId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "schoolId",
+                          "name",
+                          "reason"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "preview",
+                    "changed",
+                    "skipped"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "schoolIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENTS_ON",
+                      "STUDENTS_OFF",
+                      "TEACHERS_ON",
+                      "TEACHERS_OFF"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "preview": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "schoolIds",
+                  "action"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/operator/schools/{schoolId}/payment": {
       "post": {
         "summary": "Record a payment the company received, against the standing as read: the renewal moves twelve months on, once, and the school is Active; refused while suspended or ended; an amount unlike the bill needs acceptDifference; recorded, never collected; preview writes nothing",

@@ -4,6 +4,7 @@ import { realDateKey } from "./calendar-keys";
 import { isCollegeKind } from "./modules";
 import { collegeTierOf, type CollegeTierCode } from "./operator-college";
 import { subscriptionStatusSchema, type SubscriptionStatus } from "./operator-dashboard";
+import { PLAN_PRICE_MAX_PAISE } from "./person-plans";
 
 /**
  * school-offer: the school's Shalaghar subscription and the premium add-on (decision 0010 parts 1 to 3; the brief of 21
@@ -98,6 +99,67 @@ export type PartTerms = { basePaise: number; discountBps: number; paysPaise: num
 /** What a part pays a student a year: the base less the discount, rounded half up to the whole rupee, in paise. */
 export function paysPaise(basePaise: number, discountBps: number): number {
   return Math.floor((basePaise * (DISCOUNT_MAX_BPS - discountBps) + 500_000) / 1_000_000) * 100;
+}
+
+/* ---------------------------------------------------------------------- */
+/* A school's price for a person's plan (decision 0012, decision 2 and point 18; R1.2)                    */
+/* ---------------------------------------------------------------------- */
+
+/**
+ * A school's setting for one plan, as the school record holds it (School_student_plan_price_check and its Teacher
+ * twin): a discount on our price in basis points, a whole percent from 1 to 99; or its own monthly and yearly prices in
+ * paise, whole rupees from ₹1 to ₹1,00,000, neither above ours; never both; all null is our price. The shape is loose
+ * on purpose: the writer names every refusal (planPriceProblem), so that no setting ever reaches the CHECK.
+ */
+export const planPriceSchema = z
+  .object({
+    discountBps: z.number().int().nullable(),
+    monthPaise: z.number().int().nullable(),
+    yearPaise: z.number().int().nullable(),
+  })
+  .strict();
+export type PlanPrice = z.infer<typeof planPriceSchema>;
+/** No setting: the school's people pay our price. */
+export const OUR_PLAN_PRICE: PlanPrice = { discountBps: null, monthPaise: null, yearPaise: null };
+/** Our two prices for a plan (PersonPlan.pricePaise and yearlyPricePaise): 0 is a period with no price (point 18). */
+export type OurPlanPrices = { monthPaise: number; yearPaise: number };
+
+/** Why a school's setting for a plan cannot stand, each by name, in the order they are told. */
+export const PLAN_PRICE_REFUSALS = ["discountWithOwn", "ownNeedsBoth", "discountWholePercent", "ownWholeRupees", "oursHasNoPrice", "ownAboveOurs", "underOneRupee"] as const;
+export type PlanPriceRefusal = (typeof PLAN_PRICE_REFUSALS)[number];
+
+/**
+ * THE ONE PRICE FUNCTION (R1.2 item 3): what a person pays at a school for a plan, a month and a year, before GST.
+ * Ours; ours after the school's discount, each period rounded half up to the whole rupee as paysPaise rounds (₹999 at
+ * 50 % is ₹500; 99 % of ₹99 is ₹1); or the school's own prices. Every reader takes the price from here: the writer's
+ * preview and refusals, the card, the Plans page and the checkout.
+ */
+export function schoolPlanPrices(ours: OurPlanPrices, setting: PlanPrice): OurPlanPrices {
+  if (setting.discountBps !== null) return { monthPaise: paysPaise(ours.monthPaise, setting.discountBps), yearPaise: paysPaise(ours.yearPaise, setting.discountBps) };
+  if (setting.monthPaise !== null && setting.yearPaise !== null) return { monthPaise: setting.monthPaise, yearPaise: setting.yearPaise };
+  return { monthPaise: ours.monthPaise, yearPaise: ours.yearPaise };
+}
+
+/**
+ * Why a school's setting for a plan cannot stand against our prices, or null where it can. A discount with own prices;
+ * own prices without both periods; a discount that is not a whole percent from 1 to 99 (0 is refused, as null already
+ * says ours, and so is 100 %); an own price that is not whole rupees from ₹1 to ₹1,00,000; any setting on a plan of
+ * ours with a period at ₹0, where an own price of ₹1 or more is above ours and a discount leaves ₹0 (point 18); an own
+ * price above ours; and a discount that leaves a period under ₹1 once rounded. Our price is the operator's own to
+ * change: setPersonPlan refuses a change after which a school's setting would meet one of the last three.
+ */
+export function planPriceProblem(ours: OurPlanPrices, setting: PlanPrice): PlanPriceRefusal | null {
+  const own = setting.monthPaise !== null || setting.yearPaise !== null;
+  if (setting.discountBps !== null && own) return "discountWithOwn";
+  if (setting.discountBps === null && !own) return null;
+  if (own && (setting.monthPaise === null || setting.yearPaise === null)) return "ownNeedsBoth";
+  if (setting.discountBps !== null && (setting.discountBps < 100 || setting.discountBps > 9_900 || setting.discountBps % 100 !== 0)) return "discountWholePercent";
+  if (own && [setting.monthPaise!, setting.yearPaise!].some((v) => v < 100 || v > PLAN_PRICE_MAX_PAISE || v % 100 !== 0)) return "ownWholeRupees";
+  if (ours.monthPaise <= 0 || ours.yearPaise <= 0) return "oursHasNoPrice";
+  if (own && (setting.monthPaise! > ours.monthPaise || setting.yearPaise! > ours.yearPaise)) return "ownAboveOurs";
+  const pays = schoolPlanPrices(ours, setting);
+  if (pays.monthPaise < 100 || pays.yearPaise < 100) return "underOneRupee";
+  return null;
 }
 
 function ownOf(own: OwnPart | null | undefined): { price: number | null; discount: number | null } {
@@ -694,3 +756,90 @@ export const officeSubscriptionSchema = z.object({
   recording: z.object({ paused: z.boolean(), since: iso.nullable() }),
 });
 export type OfficeSubscription = z.infer<typeof officeSubscriptionSchema>;
+
+/* ---------------------------------------------------------------------- */
+/* Who may enroll at a school, and its price for each plan (decision 0012; R1.2)                           */
+/* ---------------------------------------------------------------------- */
+
+/**
+ * A school's enrolment as the operator's form read it: compare-and-set, so a save drawn before another is refused as
+ * changed meanwhile. Its own, apart from schoolTermsExpectSchema, which the phone, the Schools tab and the switch
+ * input all send whole.
+ */
+export const schoolPlansOpenExpectSchema = z
+  .object({
+    students: z.boolean(),
+    teachers: z.boolean(),
+    studentPrice: planPriceSchema,
+    teacherPrice: planPriceSchema,
+  })
+  .strict();
+
+/**
+ * PUT /api/v1/operator/schools/{schoolId}/plans-open: who may enroll there (Students, Teachers) and the school's setting
+ * for each plan, with what the form read. Tied to nothing else: a school whose terms are not set, or that is Suspended
+ * or Ended, takes it as any other. A college has no Teachers switch and no Teacher price. A switch is written to the
+ * operator's log with the reason when one is typed; nothing goes to the school's own log, and nobody is told.
+ */
+export const schoolPlansOpenBodySchema = z
+  .object({
+    students: z.boolean().optional(),
+    teachers: z.boolean().optional(),
+    studentPrice: planPriceSchema.optional(),
+    teacherPrice: planPriceSchema.optional(),
+    reason: z.string().trim().max(500).optional(),
+    expect: schoolPlansOpenExpectSchema,
+    preview: z.boolean().optional(),
+  })
+  .strict();
+export type SchoolPlansOpenBody = z.infer<typeof schoolPlansOpenBodySchema>;
+
+/** One plan at one school: the school's setting and what a person pays there, a month and a year, before GST. */
+export const schoolPlanPriceViewSchema = z.object({ setting: planPriceSchema, monthPaise: count, yearPaise: count });
+
+/** A school's enrolment as it stands, or would stand after a preview. `teacherPrice` is null at a college. */
+export const schoolPlansOpenSchema = z.object({
+  schoolId: doorId,
+  name: z.string(),
+  college: z.boolean(),
+  students: z.boolean(),
+  teachers: z.boolean(),
+  studentPrice: schoolPlanPriceViewSchema,
+  teacherPrice: schoolPlanPriceViewSchema.nullable(),
+});
+export type SchoolPlansOpen = z.infer<typeof schoolPlansOpenSchema>;
+
+/** The door's answer: the enrolment, whether the save changes anything, and, for a preview, the sentence that says what it would do. */
+export const schoolPlansOpenAnswerSchema = z.object({
+  preview: z.boolean(),
+  changed: z.boolean(),
+  plansOpen: schoolPlansOpenSchema,
+  sentence: z.string().nullable(),
+});
+export type SchoolPlansOpenAnswer = z.infer<typeof schoolPlansOpenAnswerSchema>;
+
+/** What one bulk enrolment act does to every school it names: a switch on or off. A college is skipped for Teachers. */
+export const PLANS_OPEN_BULK_ACTIONS = ["STUDENTS_ON", "STUDENTS_OFF", "TEACHERS_ON", "TEACHERS_OFF"] as const;
+export type PlansOpenBulkAction = (typeof PLANS_OPEN_BULK_ACTIONS)[number];
+
+/**
+ * POST /api/v1/operator/plans-open/bulk: one switch over 1 to 100 schools, its own door apart from the terms' bulk (whose
+ * loop writes the school's log and tells the offices, which an enrolment switch in this release never does).
+ */
+export const plansOpenBulkBodySchema = z
+  .object({
+    schoolIds: z.array(doorId).min(1).max(BULK_SCHOOLS_MAX),
+    action: z.enum(PLANS_OPEN_BULK_ACTIONS),
+    reason: z.string().trim().max(500).optional(),
+    preview: z.boolean().optional(),
+  })
+  .strict();
+export type PlansOpenBulkBody = z.infer<typeof plansOpenBulkBodySchema>;
+
+/** The bulk act's answer: how many schools it changes (or would), and each school it skips, with why. */
+export const plansOpenBulkAnswerSchema = z.object({
+  preview: z.boolean(),
+  changed: count,
+  skipped: z.array(z.object({ schoolId: doorId, name: z.string(), reason: z.string() })),
+});
+export type PlansOpenBulkAnswer = z.infer<typeof plansOpenBulkAnswerSchema>;

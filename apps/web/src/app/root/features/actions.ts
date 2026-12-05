@@ -55,7 +55,7 @@ export async function previewPlanAction(input: { code: string; active: boolean; 
     const parsed = operatorPersonPlanBodySchema.safeParse({ ...input, preview: true });
     if (!parsed.success || !parsed.data.expect) return { ok: false, error: t("plans.changedMeanwhile") };
     const result = await changePersonPlan(session, parsed.data);
-    if ("ok" in result) return { ok: false, error: t(result.errorKey) };
+    if ("ok" in result) return { ok: false, error: t(result.errorKey, result.errorVars) };
     return { ok: true, sentence: await askConfirmation(t, parsed.data.code, input.active, result, await getLocale()) };
   } catch (error) {
     if (error instanceof AccessError) return { ok: false, error: t(error.key, error.vars) };
@@ -79,7 +79,7 @@ export async function setPlanAction(input: PlanInput): Promise<Result> {
     if (!parsed.success) return { ok: false, error: t("plans.priceInvalid") };
     if (parsed.data.active !== undefined && !parsed.data.expect) return { ok: false, error: t("plans.changedMeanwhile") };
     const result = await changePersonPlan(session, { ...parsed.data, preview: false });
-    if ("ok" in result) return { ok: false, error: t(result.errorKey) };
+    if ("ok" in result) return { ok: false, error: t(result.errorKey, result.errorVars) };
     revalidatePath("/root/features");
     const name = t(PLAN_NAME_KEY[parsed.data.code]);
     return { ok: true, message: result.changed ? t("plans.saved", { name }) : t("plans.unchanged") };
