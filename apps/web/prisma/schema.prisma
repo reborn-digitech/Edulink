@@ -372,6 +372,26 @@ model School {
   premiumDiscountBps      Int?
   termsNote               String?
   termsSetAt              DateTime?
+  /// WHO MAY ENROLL HERE AND AT WHAT PRICE (decision 0012, premium by enrolment; the database additions approved on 26
+  /// November 2026). Written by one writer only, the operator's writer of these columns in src/lib/school-terms.ts; a fence
+  /// test holds that no other file names these columns in a School write. The two switches are tied to nothing else:
+  /// not to the subscription's status, the recording pause or the terms. A college has no Teachers switch and no
+  /// Teacher price, held by that writer (no CHECK holds School.kind). For each plan a school has a discount or its own
+  /// prices, never both (School_student_plan_price_check, School_teacher_plan_price_check): a discount in basis
+  /// points, a whole percent from 1 to 99; own prices a monthly and a yearly figure together, in whole rupees as
+  /// paise, from ₹1 to ₹1,00,000; all three null is our price. What a person pays is worked out on read, never stored.
+  studentPlanOpen         Boolean   @default(false)
+  teacherPlanOpen         Boolean   @default(false)
+  studentPlanDiscountBps  Int?
+  studentPlanMonthPaise   Int?
+  studentPlanYearPaise    Int?
+  teacherPlanDiscountBps  Int?
+  teacherPlanMonthPaise   Int?
+  teacherPlanYearPaise    Int?
+  /// When this school's office and head were told, once, that people may enroll there from the first day people can
+  /// buy, and that the sale for a child under eighteen has opened (decision 0012 point 24); null until then.
+  plansOpenToldAt         DateTime?
+  minorSaleToldAt         DateTime?
   /// RECORDING PAUSED (decision 0010 part 4), unread until the lock is built: set only by the operator's Pause or End
   /// (with SUSPENDED or ENDED, a CHECK holds it) and cleared by Resume or Restore; `recordingWarnedAt` is when the
   /// office and the head were warned, seven days before a pause may take effect.
@@ -5745,6 +5765,14 @@ model GigSettings {
   invoiceSacCode             String   @default("998599")
   /// The series an invoice number begins with: SG/2026-27/0001; receipts SG-R/2026-27/0001.
   invoicePrefix              String   @default("SG")
+  /// PREMIUM BY ENROLMENT (decision 0012): the first day people could buy a Student or Teacher plan, written once by
+  /// compare-and-set the first time the sale is found open on a deployed server with the real gateway; and the day
+  /// the operator opened the sale for a child under eighteen (null: shut). Both empty until release 3.
+  plansFirstOnSaleAt         DateTime?
+  minorSaleOpenedAt          DateTime?
+  /// The SAC and the GST rate a plan's invoice is drawn with; null keeps invoiceSacCode and gstPercent, as today.
+  passSacCode                String?
+  passGstPercent             Int?
   updatedByUserId            String?
   updatedAt                  DateTime @updatedAt
 }
@@ -6283,7 +6311,9 @@ model SchoolOffer {
   id                      String   @id @default("offer")
   subscriptionPricePaise  Int
   subscriptionDiscountBps Int      @default(0)
-  premiumPricePaise       Int
+  /// A default since decision 0012's first release (OFFER_START's figure), so that the offer's first save, an insert,
+  /// still passes once a later release stops writing this column.
+  premiumPricePaise       Int      @default(5000)
   premiumDiscountBps      Int      @default(0)
   freeMonths              Int      @default(6)
   studentsByDefault       Boolean  @default(true)
@@ -11752,6 +11782,17 @@ model PassOrder {
   gatewayRefundId  String?
   /// The tax invoice issued for it (PassInvoice), once paid.
   invoiceId        String?   @unique
+  /// HOW IT WAS PRICED (decision 0012 point 19), from decision 0012's first release: the school a Student or Teacher
+  /// purchase was priced at (no foreign key: the record outlives the school; never named schoolId, which the tenant
+  /// fence reads as a school's row); our price for the period bought; the school's discount or its own price; and the
+  /// features the checkout showed when Pay was pressed. The four price figures are null on an older row
+  /// (PassOrder_legacy_check), and PassOrder_pricing_check holds the price paid to them, rounded as paysPaise rounds.
+  /// featuresShown is held by no CHECK.
+  pricedAtSchoolId    String?
+  listPricePaise      Int?
+  schoolDiscountBps   Int?
+  schoolOwnPricePaise Int?
+  featuresShown       Json?
   createdAt        DateTime  @default(now())
 
   @@index([userId, createdAt])
