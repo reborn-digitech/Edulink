@@ -313,9 +313,11 @@ export async function upsertSchool(input: {
 }) {
   const existing = await db.school.findUnique({ where: { slug: input.slug } });
   // Every ZZ school these scripts make holds the operator's check (decision 0013, rule 1), so that no fixture school
-  // meets the limit a school not checked holds: a check withdrawn by hand on the console is put back on every run. The
-  // demo schools, which are not ZZ, are left as they stand.
-  if (existing && !existing.verifiedAt && existing.name.startsWith("ZZ ")) return db.school.update({ where: { id: existing.id }, data: { verifiedAt: new Date() } });
+  // meets the limit a school not checked holds: a check withdrawn by hand on the console is put back on every run, on a
+  // ZZ school that is a test fixture and has not been removed. The demo schools (scripts/demo-schools.ts) and the
+  // lifecycle walk (scripts/zz-lifecycle.ts) make their schools through this function too; the demo schools, which are
+  // not ZZ, are left as they stand.
+  if (existing && !existing.verifiedAt && !existing.removedAt && existing.isTestFixture && existing.name.startsWith("ZZ ")) return db.school.update({ where: { id: existing.id }, data: { verifiedAt: new Date() } });
   if (existing) return existing;
   const made = await db.school.create({
     data: {
