@@ -418,3 +418,66 @@ test.describe("OPERATOR · the controls wait while a write is held", () => {
     }
   });
 });
+
+type PlansOpen = { students: boolean; teachers: boolean; studentPrice: { setting: unknown }; teacherPrice: { setting: unknown } | null };
+const OUR_PLAN_PRICE = { discountBps: null, monthPaise: null, yearPaise: null };
+
+/**
+ * Who may enroll at a school (decision 0012; R1.2): its switch turned on is held behind the toast's Undo, exactly as premium's
+ * is. On ZZ Premium School (zz:fixtures: nobody may enroll there, both plans at our price): Students may enroll pressed on at
+ * the card and undone writes nothing; pressed on again and let go with its toast, the enrolment door reads it on; put back
+ * off through the door in a finally.
+ */
+test.describe("OPERATOR · who may enroll, held behind the toast", () => {
+  test("the card's Students may enroll switch pressed on and undone writes nothing; pressed on again and let go, the door reads it on", async ({ browser, baseURL }) => {
+    // The toast's ten seconds run out twice here, and the restore waits out a landing: more than the file's minute.
+    test.setTimeout(120_000);
+    const actor = all.OPERATOR;
+    test.skip(!actor, "no operator actor");
+    const found = await premiumSchool();
+    test.skip("skip" in found, "skip" in found ? found.skip : "");
+    const school = found.school!;
+    const context = await contextFor(browser, actor!.cookie, { viewport: VIEWPORTS.tablet, theme: "light", locale: "en" }, baseURL!);
+    const door = `/api/v1/operator/schools/${school.id}/plans-open`;
+    const read = async (): Promise<PlansOpen> => (await (await context.request.get(door)).json()) as PlansOpen;
+    /** Students may enroll set as given, against the enrolment as read now; nothing sent where it already stands so. */
+    const setStudents = async (on: boolean) => {
+      const now = await settled(read);
+      if (now.students === on) return;
+      const expectRead = { students: now.students, teachers: now.teachers, studentPrice: now.studentPrice.setting, teacherPrice: now.teacherPrice?.setting ?? OUR_PLAN_PRICE };
+      const res = await context.request.put(door, { data: { students: on, expect: expectRead } });
+      expect(res.ok(), await res.text()).toBe(true);
+    };
+    let page: Page | null = null;
+    try {
+      await setStudents(false);
+      page = await context.newPage();
+      await page.goto(`/root/${school.id}`, { waitUntil: "networkidle" });
+      const students = page.getByTestId("card-plans-open-students");
+      await expect(students).toHaveAttribute("aria-checked", "false");
+      await students.click();
+      const held = page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) });
+      await expect(held).toBeVisible();
+      await expect(students).toHaveAttribute("aria-checked", "true");
+      await held.getByRole("button", { name: "Undo" }).click();
+      await expect(students).toHaveAttribute("aria-checked", "false");
+      // Undone: nothing written, then or once the toast's ten seconds would have run out.
+      expect((await quiet(read, 11_000)).students).toBe(false);
+
+      await students.click();
+      await expect(page.getByTestId("toast").filter({ has: page.getByRole("button", { name: "Undo" }) })).toBeVisible();
+      // The pointer off the toast, since a pointer resting on it stops its clock: written when its ten seconds run out.
+      await page.mouse.move(1, 1);
+      await expect.poll(async () => (await read()).students, { timeout: 10_000 + LANDS_WITHIN, intervals: [500, 1_000] }).toBe(true);
+      await expect(students).toHaveAttribute("aria-checked", "true");
+    } finally {
+      // As the fixture holds it, nobody enrolling there, once anything still held has gone and landed.
+      try {
+        await leaveAndWait(page, read);
+        await setStudents(false);
+      } finally {
+        await context.close();
+      }
+    }
+  });
+});

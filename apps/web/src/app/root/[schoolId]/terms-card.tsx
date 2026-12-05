@@ -1,9 +1,9 @@
 import { BuildingsIcon, StarIcon } from "@phosphor-icons/react/ssr";
-import { collegeTierOf, isCollegeKind, paysPaise, subscriptionTerms, tierMonthPaise, type OperatorSchoolModules } from "@edulink/contracts";
+import { collegeTierOf, isCollegeKind, OUR_PLAN_PRICE, paysPaise, subscriptionTerms, tierMonthPaise, type OperatorSchoolModules } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { getT } from "@/lib/i18n/server";
-import { lastTermsChange, readOffer, readSchoolTerms, schoolDay } from "@/lib/school-terms";
+import { lastTermsChange, ourPlanPrices, readOffer, readSchoolPlansOpen, readSchoolTerms, schoolDay } from "@/lib/school-terms";
 import { premiumSwitchLines } from "@/lib/terms-lines";
 import type { ActiveContext } from "@/lib/session";
 import { datesSentence, partHow, premiumCell, stateLabel, stateTone } from "@/lib/terms-sentences";
@@ -38,7 +38,10 @@ export async function TermsCard({
   const f = await consoleFmt();
   const view = await readSchoolTerms(session, schoolId);
   if ("ok" in view) return null;
-  const [offer, last, today] = await Promise.all([readOffer(), lastTermsChange(session, schoolId), schoolDay(session, schoolId)]);
+  const [offer, last, today, plans, ourPlans] = await Promise.all([readOffer(), lastTermsChange(session, schoolId), schoolDay(session, schoolId), readSchoolPlansOpen(session, schoolId), ourPlanPrices()]);
+  // Who may enroll there and its plan prices (decision 0012; R1.2), as the card's controls send them back: drawn where they
+  // are read, so that a school removed since the page was read loses those controls and keeps the rest of its card.
+  const plansOpen = "ok" in plans ? undefined : { students: plans.students, teachers: plans.teachers, studentPrice: plans.studentPrice.setting, teacherPrice: plans.teacherPrice?.setting ?? OUR_PLAN_PRICE };
   const college = isCollegeKind(view.kind);
   const premiumOn = view.premiumStudents || view.premiumTeachers;
 
@@ -137,6 +140,8 @@ export async function TermsCard({
           payment={{ fromStatus: view.status, fromDueAt: view.renewsOn, today: today ?? new Date().toISOString().slice(0, 10), billPaise: view.bill?.totalPaise ?? null }}
           viduraOff={viduraOff}
           initialSheet={sheet}
+          plansOpen={plansOpen}
+          ourPlans={ourPlans}
         />
         <details className="rounded-[var(--radius-md)] border border-border px-4 py-3">
           <summary className="tap inline-flex cursor-pointer items-center text-sm font-semibold text-fg">{t("subs.correctionsTitle")}</summary>

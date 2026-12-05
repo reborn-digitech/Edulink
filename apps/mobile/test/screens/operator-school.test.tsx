@@ -1,7 +1,7 @@
 import { AccessibilityInfo, Linking, Platform } from "react-native";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { onlineManager } from "@tanstack/react-query";
-import { operatorPartnersSchema, operatorPlansSchema, operatorSchoolDetailSchema, operatorSchoolSupportSchema, schoolTermsSchema } from "@edulink/contracts";
+import { operatorPartnersSchema, operatorPlansSchema, operatorSchoolDetailSchema, operatorSchoolSupportSchema, schoolPlansOpenSchema, schoolTermsSchema } from "@edulink/contracts";
 import { OperatorSchool } from "@/screens/operator/school";
 import { ToastProvider } from "@/components";
 import { API_BASE } from "@/lib/api";
@@ -115,6 +115,18 @@ const TERMS = schoolTermsSchema.parse({
   pupils: 412,
   bill: null,
 });
+
+/** Who may enroll at the school (decision 0012; R1.2): teachers, not students; the Student plan at 50 % off ours, the Teacher plan at ours. */
+const PLANS_OPEN = schoolPlansOpenSchema.parse({
+  schoolId: "s1",
+  name: "ZZ Northgate",
+  college: false,
+  students: false,
+  teachers: true,
+  studentPrice: { setting: { discountBps: 5000, monthPaise: null, yearPaise: null }, monthPaise: 5000, yearPaise: 50000 },
+  teacherPrice: { setting: { discountBps: null, monthPaise: null, yearPaise: null }, monthPaise: 9900, yearPaise: 99900 },
+});
+const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
 
 const mount = (overrides: Answers = {}) =>
   mountStaff(
@@ -840,6 +852,119 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(await screen.findByText("The server could not be reached.")).toBeTruthy();
     expect(screen.queryByText("Switch premium on for teachers at ZZ Northgate?")).toBeNull();
     expect(screen.queryByText(/may have been saved/)).toBeNull();
+  });
+
+  it("who may enroll (decision 0012; R1.2): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it, and no price goes from the phone", async () => {
+    const SAID = "At ZZ Northgate, students and teachers may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.";
+    let current = PLANS_OPEN;
+    const { calls } = await mount({
+      "GET /api/v1/operator/schools/s1/plans-open": () => json(current),
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
+        const body = JSON.parse(String(init.body)) as { students?: boolean; teachers?: boolean; preview?: boolean };
+        const next = { ...current, students: body.students ?? current.students, teachers: body.teachers ?? current.teachers };
+        if (!body.preview) current = next;
+        return json({ preview: Boolean(body.preview), changed: true, plansOpen: next, sentence: body.preview ? SAID : null });
+      },
+    });
+    const students = await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" });
+    expect(students.props.accessibilityState.checked).toBe(false);
+    expect(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true);
+    expect(screen.getByRole("switch", { name: "Premium for students at ZZ Northgate" }).props.accessibilityState.checked).toBe(true);
+    const sent = () => calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/plans-open").map((c) => c.body);
+    const asRead = { students: false, teachers: true, studentPrice: { discountBps: 5000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
+
+    await fireEvent.press(students);
+    expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
+    expect(screen.getByText(SAID)).toBeTruthy();
+    expect(sent()).toEqual([{ students: true, expect: asRead, preview: true }]);
+    // While the question is open every switch waits, premium's too.
+    expect(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByRole("switch", { name: "Premium for teachers at ZZ Northgate" }).props.accessibilityState.disabled).toBe(true);
+    await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
+    expect(screen.queryByText("Let students enroll at ZZ Northgate?")).toBeNull();
+    expect(sent()).toHaveLength(1);
+
+    // Teachers, on, is asked as off, in its own words.
+    await fireEvent.press(screen.getByRole("switch", { name: "Teachers may enroll at ZZ Northgate" }));
+    expect(await screen.findByText("Stop teachers from enrolling at ZZ Northgate?")).toBeTruthy();
+    expect(sent().at(-1)).toEqual({ teachers: false, expect: asRead, preview: true });
+    await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
+    expect(sent()).toHaveLength(2);
+
+    await fireEvent.press(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(sent().at(-1)).toEqual({ students: true, expect: asRead, preview: false }));
+    expect(await screen.findByText("Who may enroll: saved")).toBeTruthy();
+    await waitFor(() => expect(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }).props.accessibilityState.checked).toBe(true));
+    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/plans-open").length).toBe(2));
+    // Premium's door was never asked, and no body carried a price.
+    expect(calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/terms")).toHaveLength(0);
+    expect(sent().filter((b) => Object.keys(b as object).some((key) => key.endsWith("Price")))).toEqual([]);
+  });
+
+  it("who may enroll at a college: Students alone, never Teachers, its question sent with the Teacher plan as ours", async () => {
+    const SAID = "At ZZ Northgate, students may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.";
+    const college = { ...PLANS_OPEN, college: true, teachers: false, teacherPrice: null };
+    const { calls } = await mount({
+      "GET /api/v1/operator/schools/s1/terms": () => json({ ...TERMS, kind: "COLLEGE", premiumStudents: false }),
+      "GET /api/v1/operator/schools/s1/plans-open": () => json(college),
+      "PUT /api/v1/operator/schools/s1/plans-open": () => json({ preview: true, changed: true, plansOpen: { ...college, students: true }, sentence: SAID }),
+    });
+    const students = await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" });
+    expect(screen.queryByRole("switch", { name: "Teachers may enroll at ZZ Northgate" })).toBeNull();
+    await fireEvent.press(students);
+    expect(await screen.findByText("Let students enroll at ZZ Northgate?")).toBeTruthy();
+    expect(screen.getByText(SAID)).toBeTruthy();
+    const sent = calls().filter((c) => c.line === "PUT /api/v1/operator/schools/s1/plans-open").map((c) => c.body);
+    expect(sent).toEqual([{ students: true, expect: { students: false, teachers: false, studentPrice: { discountBps: 5000, monthPaise: null, yearPaise: null }, teacherPrice: OURS }, preview: true }]);
+  });
+
+  it("who may enroll: a server without the enrolment door (404) draws no such switch and says nothing of it", async () => {
+    await mount();
+    await screen.findByRole("switch", { name: "Premium for students at ZZ Northgate" });
+    expect(screen.queryByRole("switch", { name: /may enroll/ })).toBeNull();
+    expect(screen.queryByText("Not found")).toBeNull();
+  });
+
+  it("who may enroll: any other failure to read the enrolment says so, with a retry, and draws the switches once it is read", async () => {
+    let reads = 0;
+    await mount({
+      "GET /api/v1/operator/schools/s1/plans-open": () => {
+        reads += 1;
+        return reads === 1 ? json({ error: "ZZ the server met an error.", code: "SERVER" }, 500) : json(PLANS_OPEN);
+      },
+    });
+    expect(await screen.findByText("ZZ the server met an error.")).toBeTruthy();
+    expect(screen.queryByRole("switch", { name: /may enroll/ })).toBeNull();
+    await fireEvent.press(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" })).toBeTruthy();
+    expect(screen.queryByText("ZZ the server met an error.")).toBeNull();
+  });
+
+  it("who may enroll: a Confirm the server refuses as changed meanwhile says so in its words and reads the enrolment again; one that got no answer says the switch may have been saved", async () => {
+    const CHANGED = "Who may enroll at this school, or its plan prices, were changed while this was open. Look at them again, then save.";
+    let confirms = 0;
+    const { calls } = await mount({
+      "GET /api/v1/operator/schools/s1/plans-open": () => json(PLANS_OPEN),
+      "PUT /api/v1/operator/schools/s1/plans-open": ({ init }) => {
+        const body = JSON.parse(String(init.body)) as { preview?: boolean };
+        if (body.preview) return json({ preview: true, changed: true, plansOpen: { ...PLANS_OPEN, students: true }, sentence: "ZZ said" });
+        confirms += 1;
+        if (confirms === 1) return json({ error: CHANGED, code: "CONFLICT" }, 409);
+        throw new TypeError("Network request failed");
+      },
+    });
+    const reads = () => calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1/plans-open").length;
+    await fireEvent.press(await screen.findByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText(CHANGED)).toBeTruthy();
+    expect(screen.queryByText("Let students enroll at ZZ Northgate?")).toBeNull();
+    await waitFor(() => expect(reads()).toBe(2));
+
+    await fireEvent.press(screen.getByRole("switch", { name: "Students may enroll at ZZ Northgate" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("The server could not be reached or did not answer, so the switch may have been saved. Check it before switching again.")).toBeTruthy();
+    await waitFor(() => expect(reads()).toBe(3));
   });
 
   /** The page's pull to refresh, as a person pulls it: the Screen's RefreshControl. */

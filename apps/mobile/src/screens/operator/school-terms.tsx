@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import { AccessibilityInfo, Platform, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { COLLEGE_TIERS, isCollegeKind, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
+import { COLLEGE_TIERS, isCollegeKind, OUR_PLAN_PRICE, schoolPlansOpenAnswerSchema, schoolPlansOpenSchema, schoolTermsAnswerSchema, termsChangeAnswerSchema, type PartFigure, type PlanPrice, type SchoolPlansOpen, type SchoolPlansOpenAnswer, type SchoolTerms, type TermsChangeAnswer } from "@edulink/contracts";
 import { formatPaise, type TranslationKey } from "@edulink/i18n";
 import { Button, Card, Failed, Loading, Text, useToast } from "@/components";
 import { SwitchRow } from "@/components/switch-row";
 import { api, errorText } from "@/lib/api";
-import { unwrap } from "@/lib/query";
+import { ApiRefused, unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { openWeb } from "../staff/shared";
@@ -14,15 +14,29 @@ import { Note } from "../family/shared";
 import { OfflineDecisionNote, useOnline } from "../shared/desk";
 
 type Role = "students" | "teachers";
+/** Who may enroll at the school as the card read it: the enrolment door's own expect (decision 0012; R1.2). */
+type PlansAsRead = { students: boolean; teachers: boolean; studentPrice: PlanPrice; teacherPrice: PlanPrice };
 /**
- * The question open: the switch, the terms it was asked against, which Confirm sends back (E2), and the server's sentence of
- * what it will do, where the door answers one (C7 point 7c): the phone composes nothing of price, bill or who is told.
+ * The question open: the switch (premium's, or who may enroll), what it was asked against, which Confirm sends back (E2), and
+ * the server's sentence of what it will do, where the door answers one (C7 point 7c): the phone composes nothing of price, bill
+ * or who is told. One question at a time: while it is open every switch waits.
  */
-type Asking = { role: Role; on: boolean; expect: ReturnType<typeof termsAsRead>; sentence: string | null };
+type Asking =
+  | { kind: "premium"; role: Role; on: boolean; expect: ReturnType<typeof termsAsRead>; sentence: string | null }
+  | { kind: "plans"; role: Role; on: boolean; expect: PlansAsRead; sentence: string | null };
+type Ask = { kind: Asking["kind"]; role: Role; on: boolean };
 
 /** The terms as read, sent back with a switch so that a school changed meanwhile is refused by name (the review's B-3). */
 export function termsAsRead(terms: SchoolTerms) {
   return { termsSetAt: terms.termsSetAt, premiumStudents: terms.premiumStudents, premiumTeachers: terms.premiumTeachers, subscription: terms.subscription, premium: terms.premium, note: terms.note };
+}
+
+/**
+ * Who may enroll as read, sent back with a switch so that a school changed meanwhile is refused by name: the two switches and
+ * each plan's setting as they stand, a college's Teacher plan as ours, which is all it can hold (decision 0012; R1.2).
+ */
+export function plansAsRead(view: SchoolPlansOpen): PlansAsRead {
+  return { students: view.students, teachers: view.teachers, studentPrice: view.studentPrice.setting, teacherPrice: view.teacherPrice?.setting ?? OUR_PLAN_PRICE };
 }
 
 /**
@@ -56,6 +70,11 @@ type Said = { text: string; status: number; unanswered: boolean };
  * offline the switches wait and the house's note says why, since a switch is sent live and never queued; a Confirm that got
  * no answer says the switch may have been saved and reads the terms again. Prices, Record payment and changes for many
  * schools are the web's.
+ *
+ * Beside premium's, who may enroll at the school (decision 0012; R1.2 item 8): "Students may enroll" and "Teachers may enroll"
+ * (Teachers never at a college), through the enrolment door, asked first and written on Confirm in the same way, the question
+ * under its switch and the server's sentence under it. No price is set on the phone. A server that has no enrolment door
+ * (it answers 404) draws no such switch.
  */
 export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: string; onDone: () => void }) {
   const t = useT();
@@ -67,70 +86,104 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
   const money = (paise: number) => formatPaise(paise, locale);
   const queryKey = ["operator", "school", schoolId, "terms"];
   const terms = useQuery({ queryKey, queryFn: async () => schoolTermsAnswerSchema.parse(unwrap(await api().get(`/api/v1/operator/schools/${schoolId}/terms`))) });
+  const plansKey = ["operator", "school", schoolId, "plans-open"];
+  const plans = useQuery({ queryKey: plansKey, queryFn: async () => schoolPlansOpenSchema.parse(unwrap(await api().get(`/api/v1/operator/schools/${schoolId}/plans-open`))) });
   const [asking, setAsking] = useState<Asking | null>(null);
   const [said, setSaid] = useState<Said | null>(null);
 
-  const change = async (role: Role, on: boolean, preview: boolean, expect: ReturnType<typeof termsAsRead>): Promise<TermsChangeAnswer> => {
-    const result = await api().request("PUT", `/api/v1/operator/schools/${schoolId}/terms`, { premium: { [role]: on }, expect, preview });
+  /** A switch door's PUT, its failure kept with its status (C7 point 7g); `read` parses the answer, null where the phone cannot. */
+  const put = async <T,>(path: string, body: Record<string, unknown>, preview: boolean, read: (data: unknown) => T | null): Promise<T> => {
+    const result = await api().request("PUT", path, body);
     if (!result.ok) {
       const unanswered = result.status === 0 || (result.status >= 500 && !result.said);
       const erred = !unanswered && result.status >= 500 && !preview;
       throw new DoorFailure(errorText(result, t("root.didNotWork")), result.status, unanswered ? "unanswered" : erred ? "erred" : result.said ? "refused" : "unreadable");
     }
-    const answer = termsChangeAnswerSchema.safeParse(result.data);
-    if (!answer.success) throw new DoorFailure(t("mobile.answerUnreadable"), 200, "unreadable");
-    return answer.data;
+    const answer = read(result.data);
+    if (answer === null) throw new DoorFailure(t("mobile.answerUnreadable"), 200, "unreadable");
+    return answer;
   };
+  const change = (role: Role, on: boolean, preview: boolean, expect: ReturnType<typeof termsAsRead>): Promise<TermsChangeAnswer> =>
+    put(`/api/v1/operator/schools/${schoolId}/terms`, { premium: { [role]: on }, expect, preview }, preview, (data) => {
+      const answer = termsChangeAnswerSchema.safeParse(data);
+      return answer.success ? answer.data : null;
+    });
+  /** Who may enroll, through the enrolment door: one switch, against the enrolment as read; never a price from the phone. */
+  const changePlans = (role: Role, on: boolean, preview: boolean, expect: PlansAsRead): Promise<SchoolPlansOpenAnswer> =>
+    put(`/api/v1/operator/schools/${schoolId}/plans-open`, { [role]: on, expect, preview }, preview, (data) => {
+      const answer = schoolPlansOpenAnswerSchema.safeParse(data);
+      return answer.success ? answer.data : null;
+    });
+  /** The question a switch asks, in the phone's words; what it will do is the server's sentence under it. */
+  const question = ({ kind, role, on }: Ask) =>
+    kind === "premium"
+      ? t(on ? "subs.phoneSwitchOnAsk" : "subs.phoneSwitchOffAsk", { who: t(role === "students" ? "subs.whoStudents" : "subs.whoTeachers"), school: name })
+      : t(role === "students" ? (on ? "subs.phonePlansOnAskStudents" : "subs.phonePlansOffAskStudents") : on ? "subs.phonePlansOnAskTeachers" : "subs.phonePlansOffAskTeachers", { school: name });
+  /** The read a question's door answers for: the terms for premium's switches, the enrolment for who may enroll. */
+  const reread = (kind: Asking["kind"]) => void (kind === "premium" ? terms.refetch() : plans.refetch());
   /** The lists that badge this school read again: the dashboard's, and the overview's rows (C7 point 7a). */
   const badgesMoved = () => {
     void qc.invalidateQueries({ queryKey: ["operator", "dashboard"] });
     void qc.invalidateQueries({ queryKey: ["operator", "overview"] });
   };
   const ask = useMutation({
-    mutationFn: async ({ role, on }: { role: Role; on: boolean }) => {
+    mutationFn: async ({ kind, role, on }: Ask): Promise<Asking> => {
+      if (kind === "plans") {
+        const expect = plansAsRead(plans.data!);
+        return { kind, role, on, expect, sentence: (await changePlans(role, on, true, expect)).sentence };
+      }
       const expect = termsAsRead(terms.data!);
-      return { answer: await change(role, on, true, expect), expect };
+      return { kind, role, on, expect, sentence: (await change(role, on, true, expect)).sentence ?? null };
     },
-    onSuccess: ({ answer, expect }, { role, on }) => {
+    onSuccess: (opened) => {
       setSaid(null);
-      setAsking({ role, on, expect, sentence: answer.sentence ?? null });
+      setAsking(opened);
       // Said aloud on an iPhone as the question opens, the server's sentence under it, in one announcement; TalkBack hears the
       // two live regions and is not told twice (C7b point 5, E5; as components/field.tsx does).
       if (Platform.OS !== "android") {
-        const question = t(on ? "subs.phoneSwitchOnAsk" : "subs.phoneSwitchOffAsk", { who: t(role === "students" ? "subs.whoStudents" : "subs.whoTeachers"), school: name });
-        AccessibilityInfo.announceForAccessibility?.(answer.sentence ? `${question} ${answer.sentence}` : question);
+        const asked = question(opened);
+        AccessibilityInfo.announceForAccessibility?.(opened.sentence ? `${asked} ${opened.sentence}` : asked);
       }
     },
-    onError: (e) => {
+    onError: (e, { kind }) => {
       // A preview writes nothing: one that got no answer says only that the server could not be reached, and one the phone
       // cannot read says so in the house's sentence, never an issue list or a page's text.
       const failure = e instanceof DoorFailure ? e : null;
       const text = failure?.kind === "unanswered" ? t("subs.phoneNotReached") : failure?.kind === "unreadable" || !failure ? t("mobile.answerUnreadable") : e.message;
       setSaid({ text, status: failure?.status ?? 0, unanswered: failure?.kind !== "refused" });
-      void terms.refetch();
+      reread(kind);
     },
   });
   // Set at the first press of Confirm and let go when its save settles: two taps inside one frame send one write (the review of
   // bace327b, P3), since `busy` takes hold only after the render.
   const confirming = useRef(false);
   const save = useMutation({
-    // Sent against the terms the question was asked with, not as they stand at the press: a re-read while the question was
-    // open must not let another's change pass unseen (the second review of phase 8, E2).
-    mutationFn: ({ role, on, expect }: { role: Role; on: boolean; expect: ReturnType<typeof termsAsRead> }) => change(role, on, false, expect),
+    // Sent against what the question was asked with, not as it stands at the press: a re-read while the question was open must
+    // not let another's change pass unseen (the second review of phase 8, E2).
+    mutationFn: async (asked: Asking): Promise<{ kind: "premium"; terms: TermsChangeAnswer["terms"] } | { kind: "plans"; plansOpen: SchoolPlansOpen }> =>
+      asked.kind === "plans"
+        ? { kind: "plans", plansOpen: (await changePlans(asked.role, asked.on, false, asked.expect)).plansOpen }
+        : { kind: "premium", terms: (await change(asked.role, asked.on, false, asked.expect)).terms },
     onSettled: () => {
       confirming.current = false;
     },
     onSuccess: (answer) => {
       setAsking(null);
       setSaid(null);
-      // The terms the door answered, with their lines, shown at once, before any re-read lands (E4; C7 point 7f).
-      qc.setQueryData(queryKey, answer.terms);
-      toast.show(t("subs.premiumSwitchSaved"));
-      badgesMoved();
-      // The school's page is read again, these terms with it (their key lies under the page's).
+      if (answer.kind === "premium") {
+        // The terms the door answered, with their lines, shown at once, before any re-read lands (E4; C7 point 7f).
+        qc.setQueryData(queryKey, answer.terms);
+        toast.show(t("subs.premiumSwitchSaved"));
+        badgesMoved();
+      } else {
+        // Who may enroll as the door answered it, shown at once; it badges nothing in the lists.
+        qc.setQueryData(plansKey, answer.plansOpen);
+        toast.show(t("subs.plansOpenSaved"));
+      }
+      // The school's page is read again, these terms and the enrolment with it (their keys lie under the page's).
       onDone();
     },
-    onError: (e) => {
+    onError: (e, { kind }) => {
       setAsking(null);
       const failure = e instanceof DoorFailure ? e : null;
       if (!failure || failure.kind !== "refused") {
@@ -138,12 +191,12 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
         // read the page again, these terms with it, and the badges (C7 point 7g; the review of bace327b, P1 and P2).
         const key = failure?.kind === "unanswered" ? "subs.phoneSwitchMayBeSaved" : failure?.kind === "erred" ? "subs.phoneSwitchServerError" : "subs.phoneSwitchUnreadable";
         setSaid({ text: t(key), status: failure?.status ?? 0, unanswered: true });
-        badgesMoved();
+        if (kind === "premium") badgesMoved();
         onDone();
       } else {
-        // Refused, in the server's words: the terms are read again and the next press is asked against them (C5 point 2).
+        // Refused, in the server's words: what it was asked against is read again and the next press is asked against it (C5 point 2).
         setSaid({ text: e.message, status: failure?.status ?? 0, unanswered: false });
-        void terms.refetch();
+        reread(kind);
       }
     },
   });
@@ -194,6 +247,12 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
           : t("subs.cardSubscription", { price: money(view.subscriptionFigure.paysPaise), how: how(view.subscriptionFigure) });
   const busy = ask.isPending || save.isPending;
   const roles: Role[] = college ? ["students"] : ["students", "teachers"];
+  // Who may enroll, where the server has the enrolment door: a 404 is a server without it, and draws nothing; any other failure
+  // to read says so with a retry, under the switches it would have drawn.
+  const plansView = plans.data;
+  const plansUnread = plans.isError && !(plans.error instanceof ApiRefused && plans.error.status === 404);
+  // A college has no Teachers switch, by the enrolment door's own word for the school (decision 0012; R1.2).
+  const planRoles: Role[] = plansView?.college ? ["students"] : ["students", "teachers"];
 
   return (
     <Card title={t("subs.cardTitle")}>
@@ -218,14 +277,26 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
               label={t(role === "students" ? "subs.switchStudents" : "subs.switchTeachers", { school: name })}
               value={role === "students" ? view.premiumStudents : view.premiumTeachers}
               disabled={!online || busy || asking !== null}
-              onChange={(on) => ask.mutate({ role, on })}
+              onChange={(on) => ask.mutate({ kind: "premium", role, on })}
             />
           ))}
+          {plansView
+            ? planRoles.map((role) => (
+                <SwitchRow
+                  key={`plans-${role}`}
+                  label={t(role === "students" ? "subs.plansOpenSwitchStudents" : "subs.plansOpenSwitchTeachers", { school: name })}
+                  value={role === "students" ? plansView.students : plansView.teachers}
+                  disabled={!online || busy || asking !== null}
+                  onChange={(on) => ask.mutate({ kind: "plans", role, on })}
+                />
+              ))
+            : null}
+          {plansUnread ? <Failed error={plans.error} onRetry={() => void plans.refetch()} /> : null}
           {asking ? (
             <Note tone="accent">
               {/* Said aloud as the question opens, with the server's sentence under it (the review of bace327b, P5). */}
               <Text variant="sm" bold accessibilityLiveRegion="polite">
-                {t(asking.on ? "subs.phoneSwitchOnAsk" : "subs.phoneSwitchOffAsk", { who: t(asking.role === "students" ? "subs.whoStudents" : "subs.whoTeachers"), school: name })}
+                {question(asking)}
               </Text>
               {/* Under its own question, the server's sentence of what the switch will do; price, bill and who is told are the
                   server's to word, never the phone's. Where a server sends none, the question stands alone (C7 point 7c). */}
@@ -238,7 +309,7 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
                 <Button label={t("common.confirm")} busy={save.isPending} disabled={!online} onPress={() => {
                     if (confirming.current) return;
                     confirming.current = true;
-                    save.mutate({ role: asking.role, on: asking.on, expect: asking.expect });
+                    save.mutate(asking);
                   }} style={{ flexGrow: 1 }} />
                 {/* Keep waits while the save is out: closing the question then would leave a write unsaid (E11). */}
                 <Button label={t("common.keep")} variant="secondary" disabled={save.isPending} onPress={() => setAsking(null)} style={{ flexGrow: 1 }} />

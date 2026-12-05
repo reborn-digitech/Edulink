@@ -1,0 +1,274 @@
+/**
+ * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, R1.2 item 7): a row's two
+ * switches, beside premium's in its column group, and the bar's three acts over the chosen schools, behave as premium's do. A
+ * row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo writes nothing, the toast's
+ * going writes it with the switches the row showed, and the page hidden sends it to the enrolment door with what the preview
+ * was reckoned against. One turned off asks first. The bar's "on" acts are held the same way, and its "off" asks first, for
+ * the role chosen in its sheet. While a row's switch is held, that school's controls and the bar wait. A college draws no
+ * Teachers switch. A list read without the enrolment draws none of this.
+ *
+ * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/schools-table-late-undo.test.ts draws it: jsdom borrowed
+ * from the phone app's jest, this app's own react-dom. The action module, the router, the toast and next/link are stood in
+ * for; the held writes are the real ones, their early send reaching a stubbed fetch. No dictionary is provided: the table's
+ * words read as their keys.
+ */
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+const { plansOpenSwitchAction, plansOpenBulkAction, refresh, toast, dismiss } = vi.hoisted(() => ({ plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction, plansOpenBulkAction }));
+vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
+vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
+vi.mock("next/link", async () => {
+  const React = await import("react");
+  return { default: ({ href, className, children }: { href: string; className?: string; children?: unknown }) => React.createElement("a", { href, className }, children as never) };
+});
+
+type DomWindow = Window & typeof globalThis;
+type Jsdom = { JSDOM: new (html: string, options?: { url?: string; pretendToBeVisual?: boolean }) => { window: DomWindow } };
+
+function loadJsdom(): Jsdom {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const mobile = createRequire(resolve(here, "../../mobile/package.json"));
+  const jestExpo = createRequire(mobile.resolve("jest-expo/package.json"));
+  const environment = createRequire(jestExpo.resolve("jest-environment-jsdom/package.json"));
+  return environment("jsdom") as Jsdom;
+}
+
+type ReactModule = typeof import("react");
+type Root = { render(node: unknown): void; unmount(): void };
+type Row = import("@/app/root/subscriptions/schools-table").SchoolRow;
+type Held = { title?: string; onUndo?: () => void; onCommit?: () => void };
+
+/** The early send's door: a stubbed fetch answering 200. */
+const doorFetch = vi.fn<(url: string, init?: { method?: string; body?: string }) => Promise<Response>>(async () => new Response(null, { status: 200 }));
+
+let dom: { window: DomWindow };
+let React: ReactModule;
+let createRoot: (container: Element) => Root;
+let SchoolsTable: (typeof import("@/app/root/subscriptions/schools-table"))["SchoolsTable"];
+const mounted: { root: Root; host: HTMLElement }[] = [];
+
+beforeAll(async () => {
+  dom = new (loadJsdom().JSDOM)("<!doctype html><html><body></body></html>", { url: "http://localhost:3000/root/subscriptions", pretendToBeVisual: true });
+  const win = dom.window;
+  for (const name of ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "Element", "Node", "Event", "KeyboardEvent", "FocusEvent", "MutationObserver", "getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"] as const) {
+    vi.stubGlobal(name, name === "window" ? win : (win as unknown as Record<string, unknown>)[name]);
+  }
+  vi.stubGlobal("self", win);
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", doorFetch);
+  React = await import("react");
+  vi.stubGlobal("React", React);
+  createRoot = (await import("react-dom/client")).createRoot as unknown as (container: Element) => Root;
+  SchoolsTable = (await import("@/app/root/subscriptions/schools-table")).SchoolsTable;
+});
+
+afterEach(async () => {
+  for (const { root, host } of mounted.splice(0)) {
+    await React.act(async () => root.unmount());
+    host.remove();
+  }
+  for (const stand of [plansOpenSwitchAction, plansOpenBulkAction, refresh, toast, dismiss]) stand.mockReset();
+  doorFetch.mockClear();
+});
+
+afterAll(() => {
+  dom?.window.close();
+  vi.unstubAllGlobals();
+});
+
+/** ZZ Premium School as a row draws it: terms not set, premium off; teachers may enroll there, students may not. */
+const ROW: Row = {
+  id: "s1",
+  name: "ZZ Premium School",
+  college: false,
+  termsSet: false,
+  pays: null,
+  premium: "ZZ premium",
+  students: false,
+  teachers: false,
+  renews: null,
+  state: "Active",
+  tone: "ok",
+  seen: { termsSetAt: null, premiumStudents: false, premiumTeachers: false, subscription: { mode: "OURS" }, premium: { mode: "OURS" } },
+  plans: { students: false, teachers: true },
+};
+const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
+/** What a row's preview answers it was reckoned against: the switches the row showed, with the prices as they stand. */
+const PLANS_EXPECT = { students: false, teachers: true, studentPrice: { discountBps: 5_000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
+
+async function mount(rows: Row[] = [ROW]): Promise<HTMLElement> {
+  const host = dom.window.document.createElement("div");
+  dom.window.document.body.appendChild(host);
+  const root = createRoot(host);
+  mounted.push({ root, host });
+  await React.act(async () => root.render(React.createElement(SchoolsTable, { rows })));
+  return host;
+}
+
+/** The row's switch door and the bulk door as the server answers them: every preview and save taken. */
+function answering(): void {
+  plansOpenSwitchAction.mockImplementation(async (_schoolId: string, body: { preview: boolean }) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did", ...(body.preview ? { plansExpect: PLANS_EXPECT } : {}) }));
+  plansOpenBulkAction.mockImplementation(async (body: { preview?: boolean }) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what the act would do" : "ZZ what the act did" }));
+}
+
+const byTestId = <T extends HTMLElement = HTMLButtonElement>(host: HTMLElement, id: string) => host.querySelector<T>(`[data-testid="${id}"]`);
+const planSwitch = (host: HTMLElement, role: "students" | "teachers", id = "s1") => byTestId(host, `plans-open-${role}-${id}`);
+const button = (scope: ParentNode, text: string) => [...scope.querySelectorAll("button")].find((b) => (b.textContent ?? "").includes(text)) ?? null;
+const switchBodies = () => plansOpenSwitchAction.mock.calls.map((c) => c[1] as { preview: boolean });
+const bulkBodies = () => plansOpenBulkAction.mock.calls.map((c) => c[0] as { preview?: boolean });
+const held = () => toast.mock.calls.map((c) => c[0] as Held).filter((options) => options.onCommit).at(-1);
+
+async function click(target: HTMLElement): Promise<void> {
+  await React.act(async () => {
+    target.click();
+  });
+}
+
+/** Every call to the two stand-ins answered, and what their answers moved drawn. */
+async function answered(): Promise<void> {
+  await React.act(async () => {
+    await Promise.all([...plansOpenSwitchAction.mock.results, ...plansOpenBulkAction.mock.results].map((r) => Promise.resolve(r.value).catch(() => undefined)));
+  });
+}
+
+/** The page hidden: every write still held goes to its door. */
+async function hidePage(): Promise<void> {
+  const document = dom.window.document;
+  Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+  try {
+    await React.act(async () => {
+      document.dispatchEvent(new dom.window.Event("visibilitychange"));
+    });
+  } finally {
+    delete (document as unknown as Record<string, unknown>).visibilityState;
+  }
+  await vi.waitFor(() => expect(doorFetch).toHaveBeenCalled());
+  await React.act(async () => {
+    await doorFetch.mock.results.at(-1)?.value;
+  });
+}
+
+const BAR = ["bulk-plans-students-on", "bulk-plans-teachers-on", "bulk-plans-off"] as const;
+
+describe("who may enroll, on the Schools tab (decision 0012; R1.2)", () => {
+  it("a row's switch turned on is asked with the switches the row showed, held behind the toast and drawn on; Undo writes nothing; let go, it is written once", async () => {
+    answering();
+    const host = await mount();
+    expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("false");
+    await click(planSwitch(host, "students")!);
+    await vi.waitFor(() => expect(held()).toBeTruthy());
+    expect(switchBodies()).toEqual([{ role: "students", on: true, seen: { students: false, teachers: true }, preview: true }]);
+    expect(held()!.title).toBe("ZZ what it would do");
+    expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("true");
+    await React.act(async () => held()!.onUndo!());
+    expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("false");
+    expect(switchBodies().filter((b) => !b.preview)).toEqual([]);
+
+    await click(planSwitch(host, "students")!);
+    await vi.waitFor(() => expect(switchBodies().filter((b) => b.preview)).toHaveLength(2));
+    await answered();
+    await React.act(async () => held()!.onCommit!());
+    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "students", on: true, seen: { students: false, teachers: true }, preview: false }]));
+    await answered();
+    expect(refresh).toHaveBeenCalled();
+    expect(doorFetch).not.toHaveBeenCalled();
+  });
+
+  it("a row's switch held when the page is hidden goes to the enrolment door with what its preview was reckoned against", async () => {
+    answering();
+    const host = await mount();
+    await click(planSwitch(host, "students")!);
+    await vi.waitFor(() => expect(held()).toBeTruthy());
+    await hidePage();
+    expect(doorFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = doorFetch.mock.calls[0]!;
+    expect(url).toBe("/api/v1/operator/schools/s1/plans-open");
+    expect(init?.method).toBe("PUT");
+    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS_EXPECT });
+  });
+
+  it("a row's switch turned off asks first, in a sheet with the server's sentence, and is written only on Confirm", async () => {
+    answering();
+    const host = await mount();
+    await click(planSwitch(host, "teachers")!);
+    await vi.waitFor(() => expect(byTestId(host, "plans-open-off-sheet")).not.toBeNull());
+    await answered();
+    const sheet = byTestId<HTMLElement>(host, "plans-open-off-sheet")!;
+    expect(sheet.textContent).toContain("subs.plansOpenOffTitleTeachers");
+    expect(sheet.textContent).toContain("ZZ what it would do");
+    expect(held()).toBeUndefined();
+    expect(switchBodies()).toEqual([{ role: "teachers", on: false, seen: { students: false, teachers: true }, preview: true }]);
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(switchBodies().filter((b) => !b.preview)).toEqual([{ role: "teachers", on: false, seen: { students: false, teachers: true }, preview: false }]));
+  });
+
+  it("while a row's switch is held, that school's switches and the bar wait, and its Undo lets them go", async () => {
+    answering();
+    const host = await mount();
+    await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    const school = ["premium-students-s1", "premium-teachers-s1", "plans-open-teachers-s1"];
+    for (const id of [...school, ...BAR]) expect(byTestId(host, id)!.disabled, id).toBe(false);
+    await click(planSwitch(host, "students")!);
+    await vi.waitFor(() => expect(held()).toBeTruthy());
+    for (const id of [...school, ...BAR]) expect(byTestId(host, id)!.disabled, id).toBe(true);
+    await React.act(async () => held()!.onUndo!());
+    for (const id of [...school, ...BAR]) expect(byTestId(host, id)!.disabled, id).toBe(false);
+  });
+
+  it("the bar's \"on\" is held behind the toast over the chosen schools, its Undo writing nothing; let go, it is written once by the bulk act", async () => {
+    answering();
+    const host = await mount();
+    await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    await click(byTestId(host, "bulk-plans-students-on")!);
+    await vi.waitFor(() => expect(held()).toBeTruthy());
+    expect(bulkBodies()).toEqual([{ schoolIds: ["s1"], action: "STUDENTS_ON", preview: true }]);
+    expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("true");
+    await React.act(async () => held()!.onUndo!());
+    expect(planSwitch(host, "students")!.getAttribute("aria-checked")).toBe("false");
+    expect(bulkBodies().filter((b) => !b.preview)).toEqual([]);
+
+    await click(byTestId(host, "bulk-plans-teachers-on")!);
+    await vi.waitFor(() => expect(bulkBodies().filter((b) => b.preview)).toHaveLength(2));
+    await answered();
+    await hidePage();
+    const [url, init] = doorFetch.mock.calls.at(-1)!;
+    expect(url).toBe("/api/v1/operator/plans-open/bulk");
+    expect(init?.method).toBe("POST");
+    expect(JSON.parse(String(init?.body))).toEqual({ schoolIds: ["s1"], action: "TEACHERS_ON" });
+  });
+
+  it("the bar's \"off\" asks first, for the role chosen in its sheet, and its Confirm writes the schools its preview named", async () => {
+    answering();
+    const host = await mount();
+    await click(host.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    await click(byTestId(host, "bulk-plans-off")!);
+    await vi.waitFor(() => expect(byTestId(host, "bulk-plans-sheet")).not.toBeNull());
+    await answered();
+    const sheet = byTestId<HTMLElement>(host, "bulk-plans-sheet")!;
+    expect(bulkBodies()).toEqual([{ schoolIds: ["s1"], action: "STUDENTS_OFF", preview: true }]);
+    await click(button(sheet, "subs.colPlansOpenTeachers")!);
+    await vi.waitFor(() => expect(bulkBodies().at(-1)).toEqual({ schoolIds: ["s1"], action: "TEACHERS_OFF", preview: true }));
+    await answered();
+    expect(sheet.textContent).toContain("ZZ what the act would do");
+    expect(held()).toBeUndefined();
+    await click(button(sheet, "common.confirm")!);
+    await vi.waitFor(() => expect(bulkBodies().filter((b) => !b.preview)).toEqual([{ schoolIds: ["s1"], action: "TEACHERS_OFF" }]));
+  });
+
+  it("a college draws no Teachers switch; a list read without the enrolment draws no enrolment switch and no enrolment act", async () => {
+    answering();
+    const host = await mount([ROW, { ...ROW, id: "c1", name: "ZZ College", college: true, plans: { students: true, teachers: false } }]);
+    expect(planSwitch(host, "students", "c1")).not.toBeNull();
+    expect(planSwitch(host, "teachers", "c1")).toBeNull();
+    expect(planSwitch(host, "teachers", "s1")).not.toBeNull();
+
+    const bare = await mount([{ ...ROW, id: "s2", plans: undefined }]);
+    expect(planSwitch(bare, "students", "s2")).toBeNull();
+    await click(bare.querySelector<HTMLInputElement>('input[type="checkbox"]')!);
+    for (const id of BAR) expect(byTestId(bare, id), id).toBeNull();
+  });
+});

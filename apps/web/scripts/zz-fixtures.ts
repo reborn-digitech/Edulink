@@ -2311,6 +2311,18 @@ export async function buildTimetable(
 /* a school with premium on (decision 0010; the brief's C4 (ii))               */
 /* -------------------------------------------------------------------------- */
 
+/** Nobody may enroll at the school, and both plans at our price: the enrolment switches off and no plan-price setting (decision 0012; R1.2). */
+const PLANS_SHUT = {
+  studentPlanOpen: false,
+  teacherPlanOpen: false,
+  studentPlanDiscountBps: null,
+  studentPlanMonthPaise: null,
+  studentPlanYearPaise: null,
+  teacherPlanDiscountBps: null,
+  teacherPlanMonthPaise: null,
+  teacherPlanYearPaise: null,
+} as const;
+
 /**
  * ZZ Premium School: Students and Teachers premium both on, so that, while the Student or Teacher plan is asked for (the
  * features sweep's --plans=on, or a hand on /root/features), its pupil and its teacher pass the plan lock with no plan of
@@ -2328,14 +2340,16 @@ async function buildPremiumSchool(ctx: Ctx) {
     brandPrimary: "#7c3aed",
   });
   // Both premium switches on, Active with no renewal, no paid day, no paid year's start and no payment reference, and the terms
-  // not set (no own price or discount, no note), as e2e/premium-held-writes.spec.ts expects it; put back on every run, since a
-  // case that fails before its restore can leave them moved. A payment writes the status, the renewal, the paid day, the paid
-  // year's start and the reference.
+  // not set (no own price or discount, no note), as e2e/premium-held-writes.spec.ts expects it; nobody may enroll there and
+  // both plans at our price (decision 0012; R1.2), as that file's enrolment case expects it; put back on every run,
+  // since a case that fails before its restore can leave them moved. A payment writes the status, the renewal, the paid day,
+  // the paid year's start and the reference.
   await db.school.update({
     where: { id: school.id },
     data: {
       premiumStudents: true,
       premiumTeachers: true,
+      ...PLANS_SHUT,
       subscriptionStatus: "ACTIVE",
       subscriptionDueAt: null,
       subscriptionPaidAt: null,
@@ -2374,9 +2388,10 @@ async function buildSouthbank(ctx: Ctx) {
     gradeHigh: "8",
     brandPrimary: "#b45309",
   });
-  // Premium off for students and teachers, as e2e/premium-held-writes.spec.ts expects it; put back on every run, since a case
-  // that fails before its restore can leave a switch on.
-  await db.school.update({ where: { id: school.id }, data: { premiumStudents: false, premiumTeachers: false } });
+  // Premium off for students and teachers, as e2e/premium-held-writes.spec.ts expects it, and nobody may enroll there with both
+  // plans at our price (decision 0012; R1.2); put back on every run, since a case that fails before its restore can leave a
+  // switch on.
+  await db.school.update({ where: { id: school.id }, data: { premiumStudents: false, premiumTeachers: false, ...PLANS_SHUT } });
 
   const admin = await upsertUser(ctx, `zz.admin.b@${DOMAIN}`, "ZZ Gopal Shirke");
   await upsertMembership(admin.id, school.id, "ADMIN", { title: "School administrator" });

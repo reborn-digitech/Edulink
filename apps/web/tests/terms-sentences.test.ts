@@ -10,13 +10,13 @@
  * and "from today: no renewal is on record".
  */
 import { describe, expect, it } from "vitest";
-import type { OfferChange, PartFigure, PaymentAnswer, SchoolTerms } from "@edulink/contracts";
+import type { OfferChange, PartFigure, PaymentAnswer, SchoolPlansOpen, SchoolTerms } from "@edulink/contracts";
 import { formatPaise } from "@edulink/i18n";
 import { en } from "@edulink/i18n/en";
 import { hi } from "@edulink/i18n/hi";
 import { mr } from "@edulink/i18n/mr";
 import { translator } from "@/lib/i18n/dictionary";
-import { bulkSentence, datesSentence, notCountedLine, offerChangeSentence, onboardSentence, partCell, partnerSentence, paymentSentence, premiumCell, premiumInfoLines, schoolTermsSentence, stateLabel, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
+import { bulkSentence, datesSentence, notCountedLine, offerChangeSentence, onboardSentence, partCell, partnerSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, premiumCell, premiumInfoLines, schoolTermsSentence, stateLabel, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
 
 function fmtFor(locale: "en" | "hi" | "mr"): Fmt {
   return {
@@ -607,3 +607,41 @@ describe("the sentence under the phone's question (C7 point 7c, as C7a point 2 s
   });
 });
 
+/** Who may enroll at a school and its plan prices (decision 0012; R1.2 item 7): ZZ Premium School, its Student plan at 50 % off ours. */
+const PLANS_OPEN: SchoolPlansOpen = {
+  schoolId: "s1",
+  name: "ZZ Premium School",
+  college: false,
+  students: true,
+  teachers: false,
+  studentPrice: { setting: { discountBps: 5_000, monthPaise: null, yearPaise: null }, monthPaise: 5_000, yearPaise: 50_000 },
+  teacherPrice: { setting: { discountBps: null, monthPaise: null, yearPaise: null }, monthPaise: 9_900, yearPaise: 99_900 },
+};
+
+describe("who may enroll, in plain words (decision 0012; R1.2 item 7)", () => {
+  it("the plan prices sheet's sentence: each plan's price there for a month and for a year before GST, then that nobody is told; at a college the Student plan alone", () => {
+    expect(planPricesSentence(f, PLANS_OPEN)).toBe("The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.");
+    expect(planPricesSentence(f, { ...PLANS_OPEN, college: true, teacherPrice: null })).toBe("The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.");
+  });
+
+  it("a bulk act's sentence: each action in its own words, for one school and for many; the schools skipped, for one and for many; nobody told where anything changes", () => {
+    expect(plansOpenBulkSentence(f, { action: "STUDENTS_ON", changed: 1, skipped: 0 })).toBe("At 1 school, students may then enroll. Nobody is told.");
+    expect(plansOpenBulkSentence(f, { action: "STUDENTS_OFF", changed: 3, skipped: 0 })).toBe("At 3 schools, students may then no longer enroll. Nobody is told.");
+    expect(plansOpenBulkSentence(f, { action: "TEACHERS_ON", changed: 2, skipped: 1 })).toBe("At 2 schools, teachers may then enroll. 1 school is skipped: a college has no Teachers switch, or the school was removed. Nobody is told.");
+    expect(plansOpenBulkSentence(f, { action: "TEACHERS_OFF", changed: 1, skipped: 2 })).toBe("At 1 school, teachers may then no longer enroll. 2 schools are skipped: a college has no Teachers switch, or the school was removed. Nobody is told.");
+    expect(plansOpenBulkSentence(f, { action: "TEACHERS_ON", changed: 0, skipped: 1 })).toBe("Nothing changes: each chosen school is already so. 1 school is skipped: a college has no Teachers switch, or the school was removed.");
+  });
+
+  it("Hindi and Marathi: every sentence in the language's own words, none of them a key, each ending as the language ends it", () => {
+    for (const locale of ["hi", "mr"] as const) {
+      const g = fmtFor(locale);
+      const end = locale === "hi" ? "।" : ".";
+      const said = [planPricesSentence(g, PLANS_OPEN), ...(["STUDENTS_ON", "STUDENTS_OFF", "TEACHERS_ON", "TEACHERS_OFF"] as const).flatMap((action) => [plansOpenBulkSentence(g, { action, changed: 1, skipped: 1 }), plansOpenBulkSentence(g, { action, changed: 4, skipped: 2 })])];
+      for (const sentence of said) {
+        expect(sentence, sentence).not.toMatch(/\b(root|subs)\.[a-zA-Z]/);
+        expect(sentence.endsWith(end), sentence).toBe(true);
+        expect(sentence, sentence).not.toMatch(/[A-Za-z]{4,}/);
+      }
+    }
+  });
+});

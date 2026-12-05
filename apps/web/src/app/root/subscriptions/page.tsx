@@ -6,7 +6,7 @@ import { Card, CardBody } from "@/components/ui/card";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { requireSuperuser } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
-import { listSubscriptions, readOfferAnswer } from "@/lib/school-terms";
+import { listSubscriptions, plansOpenForSchools, readOfferAnswer } from "@/lib/school-terms";
 import { activePlans } from "@/lib/person-plans";
 import { featureOn } from "@/lib/platform-features";
 import { FEATURE_META } from "@/lib/feature-meta";
@@ -44,6 +44,8 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
   // At most two lines above the list (C5 point 6): the plans not asked for, and the features switched off for everyone.
   const info = premiumInfoLines(f, { notAsked, offForAll: offForAll.map((code) => t(FEATURE_META[code].nameKey)) });
 
+  // Who may enroll at each school listed (decision 0012, R1.2), beside its premium switches.
+  const plans = await plansOpenForSchools(session, list.rows.map((r) => r.schoolId));
   const rows: SchoolRow[] = list.rows.map((r) => ({
     id: r.schoolId,
     name: r.name,
@@ -57,6 +59,7 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
     state: stateLabel(f, r),
     tone: stateTone(r.state),
     seen: { termsSetAt: r.termsSetAt, premiumStudents: r.premiumStudents, premiumTeachers: r.premiumTeachers, subscription: r.subscription, premium: r.premium },
+    plans: plans.get(r.schoolId) ?? { students: false, teachers: false },
   }));
   const notSet = offer.groups.notSet;
   const notCounted = notCountedLine(f, offer.totals);

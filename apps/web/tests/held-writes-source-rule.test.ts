@@ -82,13 +82,13 @@ function hearsBothWays(write: ts.Node | undefined): boolean {
 }
 
 describe("every held write hears a lost answer", () => {
-  it("each of the five held writes under src/app/root goes through whenAnswered, with no single-argument .then( inside", () => {
+  it("each of the eight held writes under src/app/root goes through whenAnswered, with no single-argument .then( inside", () => {
     const { found, strays } = heldWrites();
     const where = found.map((h) => h.at);
-    expect(found.length, `held writes found: ${where.join(", ") || "none"}`).toBe(5);
+    expect(found.length, `held writes found: ${where.join(", ") || "none"}`).toBe(8);
     const byFile: Record<string, number> = {};
     for (const h of found) byFile[h.file] = (byFile[h.file] ?? 0) + 1;
-    expect(byFile, `held writes found: ${where.join(", ")}`).toEqual({ "src/app/root/[schoolId]/terms-controls.tsx": 3, "src/app/root/subscriptions/schools-table.tsx": 2 });
+    expect(byFile, `held writes found: ${where.join(", ")}`).toEqual({ "src/app/root/[schoolId]/terms-controls.tsx": 4, "src/app/root/subscriptions/schools-table.tsx": 4 });
     expect(strays, `a holder named other than at its declaration or as a counted call: ${strays.join(", ")}`).toEqual([]);
     const bad = found.filter((h) => !hearsBothWays(h.write)).map((h) => h.at);
     expect(bad, `held writes that do not go through whenAnswered, or have a .then( with one argument: ${bad.join(", ")}`).toEqual([]);

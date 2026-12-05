@@ -1,4 +1,4 @@
-import { COLLEGE_TIERS, collegeTierOf, isCollegeKind, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
+import { COLLEGE_TIERS, collegeTierOf, isCollegeKind, paysPaise, type BulkAction, type BulkAnswer, type OfferChange, type PartFigure, type PaymentAnswer, type PlansOpenBulkAction, type SchoolPlansOpen, type SchoolTerms } from "@edulink/contracts";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 
 /**
@@ -576,5 +576,31 @@ export function plansOpenSentence(f: Fmt, e: SchoolPlansOpen): string {
   if (e.students) lines.push(f.t("root.plansOpenStudentPays", { month: f.money(e.studentPrice.monthPaise), year: f.money(e.studentPrice.yearPaise) }));
   if (e.teachers && e.teacherPrice) lines.push(f.t("root.plansOpenTeacherPays", { month: f.money(e.teacherPrice.monthPaise), year: f.money(e.teacherPrice.yearPaise) }));
   lines.push(f.t("root.plansOpenNobodyTold"));
+  return lines.join(" ");
+}
+
+/** A school's plan prices as its sheet would leave them (R1.2 item 7): each plan's price there for a month and for a year before GST, and that nobody is told. */
+export function planPricesSentence(f: Fmt, e: SchoolPlansOpen): string {
+  const lines = [f.t("root.plansOpenStudentPays", { month: f.money(e.studentPrice.monthPaise), year: f.money(e.studentPrice.yearPaise) })];
+  if (e.teacherPrice) lines.push(f.t("root.plansOpenTeacherPays", { month: f.money(e.teacherPrice.monthPaise), year: f.money(e.teacherPrice.yearPaise) }));
+  lines.push(f.t("root.plansOpenNobodyTold"));
+  return lines.join(" ");
+}
+
+/** Each bulk plan switch's sentence, for many schools and for one: named here, never built from a key's parts. */
+const PLANS_BULK_KEYS: Record<PlansOpenBulkAction, { many: TranslationKey; one: TranslationKey }> = {
+  STUDENTS_ON: { many: "subs.plansBulkStudentsOn", one: "subs.plansBulkStudentsOnOne" },
+  STUDENTS_OFF: { many: "subs.plansBulkStudentsOff", one: "subs.plansBulkStudentsOffOne" },
+  TEACHERS_ON: { many: "subs.plansBulkTeachersOn", one: "subs.plansBulkTeachersOnOne" },
+  TEACHERS_OFF: { many: "subs.plansBulkTeachersOff", one: "subs.plansBulkTeachersOffOne" },
+};
+
+/** One plan switch over many schools, in plain words: how many schools it turns, how many it skips and why, and that nobody is told. */
+export function plansOpenBulkSentence(f: Fmt, input: { action: PlansOpenBulkAction; changed: number; skipped: number }): string {
+  const lines: string[] = [];
+  if (input.changed === 0) lines.push(f.t("subs.plansBulkNothing"));
+  else lines.push(input.changed === 1 ? f.t(PLANS_BULK_KEYS[input.action].one) : f.t(PLANS_BULK_KEYS[input.action].many, { count: input.changed }));
+  if (input.skipped > 0) lines.push(input.skipped === 1 ? f.t("subs.plansBulkSkippedOne") : f.t("subs.plansBulkSkipped", { count: input.skipped }));
+  if (input.changed > 0) lines.push(f.t("root.plansOpenNobodyTold"));
   return lines.join(" ");
 }

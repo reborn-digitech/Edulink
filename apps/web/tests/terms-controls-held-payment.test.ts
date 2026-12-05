@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const { paymentAction, termsAction, refresh, toast, dismiss } = vi.hoisted(() => ({ paymentAction: vi.fn(), termsAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction, termsAction, premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction, termsAction, premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
 vi.mock("@/app/root/colleges/actions", () => ({ setSchoolModuleAction: vi.fn() }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { OWN_DISCOUNT_CHIPS_BPS, type PartTermsBody } from "@edulink/contracts";
+import { OWN_DISCOUNT_CHIPS_BPS, type OurPlanPrices, type PartTermsBody, type PlanPrice } from "@edulink/contracts";
 import { formatPaise, parsePercentBps, parseRupees } from "@edulink/i18n";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -9,7 +9,7 @@ import { DateField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useRouter } from "@/lib/navigation";
 import { useLocale, useT } from "@/lib/i18n";
-import { paymentAction, termsAction } from "../subscriptions/actions";
+import { paymentAction, plansOpenAction, termsAction } from "../subscriptions/actions";
 import { setSchoolModuleAction } from "../colleges/actions";
 import { Said, Sheet } from "../subscriptions/sheet";
 import { drawnOn, usePendingWrites, whenAnswered, type DoorAnswer, type HeldSwitch } from "../subscriptions/pending-writes";
@@ -35,6 +35,13 @@ export type TermsControlsProps = {
   payment: { fromStatus: string | null; fromDueAt: string | null; today: string; billPaise: number | null };
   viduraOff: boolean;
   initialSheet: SheetName;
+  /**
+   * Who may enroll here and each plan's setting, as read: the plans door's expect (decision 0012, R1.2). The school's page
+   * always gives it; the plan switches and the plan prices are drawn only where it is given.
+   */
+  plansOpen?: { students: boolean; teachers: boolean; studentPrice: PlanPrice; teacherPrice: PlanPrice };
+  /** Our Student and Teacher plan prices, for the plan prices sheet's "ours" chip. */
+  ourPlans?: { STUDENT: OurPlanPrices; TEACHER: OurPlanPrices };
 };
 
 const rupees = (paise: number | null) => (paise === null ? "" : String(Math.round(paise / 100)));
@@ -57,6 +64,29 @@ function chipFields(chip: PartTermsBody): Chips {
   return { mode: chip.mode, discount: chip.mode === "OWN_DISCOUNT" ? percentOf(chip.discountBps) : "", price: chip.mode === "OWN_PRICE" ? rupees(chip.pricePaise) : "" };
 }
 const subOf = (expect: Expect) => chipFields(expect.subscription);
+
+/** A plan's price setting as the plan prices sheet holds it: ours, a discount, or its own monthly and yearly prices, as typed. */
+type PlanFields = { mode: "OURS" | "DISCOUNT" | "OWN"; discount: string; month: string; year: string };
+type PlanCode = "STUDENT" | "TEACHER";
+const NO_PLAN_PRICE: PlanPrice = { discountBps: null, monthPaise: null, yearPaise: null };
+const PLANS_UNREAD = { students: false, teachers: false, studentPrice: NO_PLAN_PRICE, teacherPrice: NO_PLAN_PRICE };
+const OURS_UNREAD = { STUDENT: { monthPaise: 0, yearPaise: 0 }, TEACHER: { monthPaise: 0, yearPaise: 0 } };
+function planFieldsOf(p: PlanPrice): PlanFields {
+  if (p.discountBps !== null) return { mode: "DISCOUNT", discount: percentOf(p.discountBps), month: "", year: "" };
+  if (p.monthPaise !== null || p.yearPaise !== null) return { mode: "OWN", discount: "", month: rupees(p.monthPaise), year: rupees(p.yearPaise) };
+  return { mode: "OURS", discount: "", month: "", year: "" };
+}
+/** A plan's fields back to its setting; null where a figure typed is not one, so nothing is asked of the server. */
+function planPriceOf(f: PlanFields): PlanPrice | null {
+  if (f.mode === "OURS") return { discountBps: null, monthPaise: null, yearPaise: null };
+  if (f.mode === "DISCOUNT") {
+    const bps = parsePercentBps(f.discount);
+    return bps === null ? null : { discountBps: bps, monthPaise: null, yearPaise: null };
+  }
+  const month = parseRupees(f.month);
+  const year = parseRupees(f.year);
+  return month === null || year === null ? null : { discountBps: null, monthPaise: month, yearPaise: year };
+}
 const premOf = (expect: Expect) => ({ ...chipFields(expect.premium), students: expect.premiumStudents, teachers: expect.premiumTeachers });
 
 /**
@@ -113,6 +143,20 @@ export function TermsControls(props: TermsControlsProps) {
   useEffect(() => {
     drawn.current = props.expect;
   });
+  // WHO MAY ENROLL HERE (decision 0012, R1.2): a plan switch moved while its write is held, drawn as the premium switch is;
+  // its off sheet; the plans as last drawn; and the plan prices sheet with its fields and the sentence worded for them.
+  const showPlans = props.plansOpen !== undefined;
+  const plansOpen = props.plansOpen ?? PLANS_UNREAD;
+  const ourPlans = props.ourPlans ?? OURS_UNREAD;
+  const [movedPlan, setMovedPlan] = useState<({ role: Role } & HeldSwitch) | null>(null);
+  const [offPlan, setOffPlan] = useState<{ role: Role; sentence: string } | null>(null);
+  const drawnPlans = useRef(plansOpen);
+  useEffect(() => {
+    drawnPlans.current = plansOpen;
+  });
+  const [planSheet, setPlanSheet] = useState(false);
+  const [planFields, setPlanFields] = useState<Record<PlanCode, PlanFields>>(() => ({ STUDENT: planFieldsOf(plansOpen.studentPrice), TEACHER: planFieldsOf(plansOpen.teacherPrice) }));
+  const [planSaid, setPlanSaid] = useState<{ key: string; sentence: string } | null>(null);
   const money = (paise: number) => formatPaise(paise, locale);
   const failed = (message: string) => toast({ tone: "danger", title: t("root.didNotWork"), description: message, duration: null });
   /** A commit whose answer was lost: it may or may not have been saved, so said as such, pinned, naming the school. */
@@ -219,6 +263,63 @@ export function TermsControls(props: TermsControlsProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previewKey]);
   const sentence = said && said.key === previewKey ? said.sentence : null;
+
+  /** The plan prices sheet's body: each plan's setting (a college none for teachers) against the plans as read. */
+  const planBody = (preview: boolean) => {
+    const studentPrice = planPriceOf(planFields.STUDENT);
+    const teacherPrice = props.college ? null : planPriceOf(planFields.TEACHER);
+    if (!studentPrice || (!props.college && !teacherPrice)) return null;
+    return { studentPrice, ...(teacherPrice ? { teacherPrice } : {}), expect: plansOpen, ...(preview ? { preview: true } : {}) };
+  };
+  const planPreview = planSheet && showPlans ? planBody(true) : null;
+  const planKey = planPreview ? JSON.stringify(planPreview) : null;
+  // The server's sentence for the plan prices as they stand, asked a moment after a change, as the terms sheets ask theirs.
+  useEffect(() => {
+    if (!planKey || !planPreview) return;
+    let live = true;
+    const timer = setTimeout(() => {
+      void plansOpenAction(props.schoolId, planPreview).then((result) => {
+        if (!live) return;
+        if (result.ok) {
+          setError(null);
+          setPlanSaid({ key: planKey, sentence: result.sentence });
+        } else {
+          refused(result);
+          if (result.stale) setPlanSaid(null);
+        }
+      });
+    }, 300);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+    // planKey names everything the preview depends on.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planKey]);
+  const planSentence = planSaid && planSaid.key === planKey ? planSaid.sentence : null;
+  function openPlanSheet() {
+    setError(null);
+    setPlanSaid(null);
+    setPlanFields({ STUDENT: planFieldsOf(plansOpen.studentPrice), TEACHER: planFieldsOf(plansOpen.teacherPrice) });
+    setPlanSheet(true);
+  }
+  function closePlanSheet() {
+    setPlanSheet(false);
+    setPlanSaid(null);
+    setError(null);
+  }
+  /** Save the plan prices the sentence shown was worded for; nobody is told. */
+  function savePlanPrices() {
+    const body = planBody(false);
+    if (!body || !planSentence) return;
+    startTransition(async () => {
+      const saved = await plansOpenAction(props.schoolId, body);
+      if (!saved.ok) return refused(saved);
+      closePlanSheet();
+      toast({ tone: "ok", title: saved.sentence });
+      router.refresh();
+    });
+  }
   const bill = said && said.key === previewKey ? said.bill : props.payment.billPaise;
   const differs = bill !== null && parseRupees(pay.amount) !== bill;
 
@@ -455,6 +556,93 @@ export function TermsControls(props: TermsControlsProps) {
     });
   }
 
+  const isPlanOn = (role: Role) => {
+    const holds = role === "students" ? plansOpen.students : plansOpen.teachers;
+    return drawnOn(movedPlan && movedPlan.role === role ? movedPlan : undefined, plansOpen, holds);
+  };
+  /** The plan switch's write answered as saved: drawn as set until the first redraw after this answer (drawnOn). */
+  const markPlanSaved = (role: Role) => setMovedPlan((m) => (m && m.role === role ? { ...m, savedOn: drawnPlans.current } : m));
+
+  /** A plan switch, exactly as the premium switch: on, its sentence in a toast with Undo, written when the toast goes; off, a sheet first. */
+  function flipPlan(role: Role) {
+    const on = !isPlanOn(role);
+    const body = { [role]: on, expect: plansOpen };
+    startTransition(async () => {
+      const preview = await plansOpenAction(props.schoolId, { ...body, preview: true });
+      if (!preview.ok) return refused(preview, failed);
+      if (!on) {
+        setError(null);
+        setStale(false);
+        setOffPlan({ role, sentence: preview.sentence });
+        return;
+      }
+      setMovedPlan({ role, on: true });
+      setWaiting(true);
+      let toastId = "";
+      const write = hold(
+        () =>
+          whenAnswered(
+            plansOpenAction(props.schoolId, body),
+            (answer) => {
+              setWaiting(false);
+              if (!answer.ok) {
+                setMovedPlan(null);
+                return refused(answer, failed);
+              }
+              markPlanSaved(role);
+              router.refresh();
+            },
+            () => {
+              setWaiting(false);
+              setMovedPlan(null);
+              notKnown();
+              router.refresh();
+            },
+          ),
+        () => ({ url: `/api/v1/operator/schools/${props.schoolId}/plans-open`, method: "PUT", body }),
+        {
+          onSending: () => dismiss(toastId),
+          onSent: (answer: DoorAnswer) => {
+            setWaiting(false);
+            if (answer === "taken") markPlanSaved(role);
+            else {
+              setMovedPlan(null);
+              if (answer === "refused") failed(t("subs.earlyNotSaved"));
+              else notKnown();
+            }
+            router.refresh();
+          },
+        },
+      );
+      toastId = toast({
+        tone: "ok",
+        title: preview.sentence,
+        // An Undo that came after the write had gone takes nothing back: the switch stays drawn and the controls wait.
+        onUndo: () => {
+          if (write.undo()) {
+            setMovedPlan(null);
+            setWaiting(false);
+          }
+        },
+        onCommit: write.commit,
+      });
+    });
+  }
+
+  function confirmPlanOff() {
+    if (!offPlan) return;
+    startTransition(async () => {
+      const saved = await plansOpenAction(props.schoolId, { [offPlan.role]: false, expect: plansOpen });
+      if (!saved.ok) {
+        setStale(false);
+        return refused(saved);
+      }
+      setOffPlan(null);
+      toast({ tone: "ok", title: saved.sentence });
+      router.refresh();
+    });
+  }
+
   function switchVidura() {
     startTransition(async () => {
       const result = await setSchoolModuleAction(props.schoolId, { module: "ASSISTANT", on: true });
@@ -480,6 +668,53 @@ export function TermsControls(props: TermsControlsProps) {
           testId={`card-premium-${role}`}
         />
       </span>
+    );
+  };
+
+  /** A plan switch: no Teachers switch at a college, where teachers hold no plan. */
+  const planSwitchFor = (role: Role) => {
+    if (!showPlans || (role === "teachers" && props.college)) return null;
+    return (
+      <span className="inline-flex items-center gap-1 text-sm text-fg">
+        {t(role === "students" ? "subs.colPlansOpenStudents" : "subs.colPlansOpenTeachers")}
+        <PremiumSwitch
+          on={isPlanOn(role)}
+          label={t(role === "students" ? "subs.plansOpenSwitchStudents" : "subs.plansOpenSwitchTeachers", { school: props.school })}
+          disabled={pending || waiting}
+          onToggle={() => flipPlan(role)}
+          testId={`card-plans-open-${role}`}
+        />
+      </span>
+    );
+  };
+
+  /** A plan's three exclusive chips (ours, a discount, its own prices) and their fields. */
+  const planChips = (plan: PlanCode) => {
+    const value = planFields[plan];
+    const set = (patch: Partial<PlanFields>) => setPlanFields((p) => ({ ...p, [plan]: { ...p[plan], ...patch } }));
+    const ours = ourPlans[plan];
+    return (
+      <fieldset className="space-y-3" data-testid={`plan-price-${plan}`}>
+        <legend className="text-sm font-semibold text-fg">{t(plan === "STUDENT" ? "subs.planStudent" : "subs.planTeacher")}</legend>
+        <div className="flex flex-wrap gap-2">
+          <Chip pressed={value.mode === "OURS"} onClick={() => set({ mode: "OURS" })}>
+            {t("subs.planChipOurs", { month: money(ours.monthPaise), year: money(ours.yearPaise) })}
+          </Chip>
+          <Chip pressed={value.mode === "DISCOUNT"} onClick={() => set({ mode: "DISCOUNT" })}>
+            {t("subs.planChipDiscount")}
+          </Chip>
+          <Chip pressed={value.mode === "OWN"} onClick={() => set({ mode: "OWN" })}>
+            {t("subs.planChipOwn")}
+          </Chip>
+        </div>
+        {value.mode === "DISCOUNT" && <TextField label={t("subs.planDiscountField")} inputMode="decimal" value={value.discount} onChange={(e) => set({ discount: e.target.value })} />}
+        {value.mode === "OWN" && (
+          <div className="flex flex-wrap gap-3">
+            <TextField label={t("subs.planMonthField")} inputMode="decimal" value={value.month} onChange={(e) => set({ month: e.target.value })} />
+            <TextField label={t("subs.planYearField")} inputMode="decimal" value={value.year} onChange={(e) => set({ year: e.target.value })} />
+          </div>
+        )}
+      </fieldset>
     );
   };
 
@@ -571,6 +806,8 @@ export function TermsControls(props: TermsControlsProps) {
       <div className="flex flex-wrap items-center gap-2">
         {switchFor("students")}
         {switchFor("teachers")}
+        {planSwitchFor("students")}
+        {planSwitchFor("teachers")}
         <Button type="button" size="sm" variant={props.expect.termsSetAt === null ? "secondary" : "ghost"} disabled={waiting} onClick={() => open("subscription")} data-testid="change-subscription">
           {/* §2.3: terms not set, Set terms. */}
           {props.expect.termsSetAt === null ? t("subs.setTermsCard") : `${t("subs.partSubscription")} · ${t("subs.change")}`}
@@ -578,6 +815,11 @@ export function TermsControls(props: TermsControlsProps) {
         <Button type="button" size="sm" variant="ghost" disabled={waiting} onClick={() => open("premium")} data-testid="change-premium">
           {t("subs.partPremium")} · {t("subs.change")}
         </Button>
+        {showPlans && (
+          <Button type="button" size="sm" variant="ghost" disabled={waiting} onClick={openPlanSheet} data-testid="change-plan-prices">
+            {t("subs.planPrices")} · {t("subs.change")}
+          </Button>
+        )}
         {/* Record payment also waits while a switch's preview is out, so its sheet and the switch's off sheet are never open together. */}
         <Button type="button" size="sm" variant="secondary" disabled={waiting || pending} onClick={() => open("payment")} data-testid="record-payment">
           {t("subs.recordPayment")}
@@ -670,6 +912,59 @@ export function TermsControls(props: TermsControlsProps) {
         }
       >
         <Said sentence={off?.sentence ?? null} />
+        {alert}
+      </Sheet>
+
+      <Sheet
+        open={offPlan !== null}
+        title={offPlan ? t(offPlan.role === "students" ? "subs.plansOpenOffTitleStudents" : "subs.plansOpenOffTitleTeachers", { school: props.school }) : ""}
+        onClose={() => {
+          setOffPlan(null);
+          setError(null);
+          setStale(false);
+        }}
+        testId="card-plans-open-off-sheet"
+        footer={
+          <>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setOffPlan(null);
+                setError(null);
+                setStale(false);
+              }}
+            >
+              {t("common.cancel")}
+            </Button>
+            <Button loading={pending} onClick={confirmPlanOff}>
+              {t("common.confirm")}
+            </Button>
+          </>
+        }
+      >
+        <Said sentence={offPlan?.sentence ?? null} />
+        {alert}
+      </Sheet>
+
+      <Sheet
+        open={planSheet}
+        title={t("subs.sheetPlanPrices", { school: props.school })}
+        onClose={closePlanSheet}
+        testId="plan-prices-sheet"
+        footer={
+          <>
+            <Button variant="ghost" onClick={closePlanSheet}>
+              {t("common.cancel")}
+            </Button>
+            <Button loading={pending} disabled={!planSentence || waiting} onClick={savePlanPrices} data-testid="save-plan-prices">
+              {t("common.save")}
+            </Button>
+          </>
+        }
+      >
+        {planChips("STUDENT")}
+        {!props.college && planChips("TEACHER")}
+        <Said sentence={planSentence} />
         {alert}
       </Sheet>
     </div>

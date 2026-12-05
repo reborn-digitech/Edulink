@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { bulkBodySchema, offerBodySchema, paymentBodySchema, schoolTermsExpectSchema, subscriptionTerms, termsBodySchema, type TermsBody } from "@edulink/contracts";
+import { OUR_PLAN_PRICE, bulkBodySchema, offerBodySchema, paymentBodySchema, plansOpenBulkBodySchema, schoolPlansOpenBodySchema, schoolPlansOpenExpectSchema, schoolTermsExpectSchema, subscriptionTerms, termsBodySchema, type TermsBody } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { AccessError, requireApiUser } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
-import { bulkTerms, listSubscriptions, readOffer, readSchoolTerms, schoolDay, setSchoolTerms, updateOffer } from "@/lib/school-terms";
+import { bulkPlansOpen, bulkTerms, listSubscriptions, readOffer, readSchoolPlansOpen, readSchoolTerms, schoolDay, setSchoolPlansOpen, setSchoolTerms, updateOffer } from "@/lib/school-terms";
 import { partnerPreview, recordPayment, type PartnerReading } from "@/lib/subscriptions";
 import { activePlans } from "@/lib/person-plans";
-import { bulkSentence, offerChangeSentence, paymentSentence, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
+import { bulkSentence, offerChangeSentence, paymentSentence, planPricesSentence, plansOpenBulkSentence, plansOpenSentence, switchSentence, termsChangeSentence, type Fmt } from "@/lib/terms-sentences";
 import { consoleFmt } from "./fmt";
 
 /**
@@ -28,10 +28,12 @@ import { consoleFmt } from "./fmt";
  * itself again from the server, keeping what was typed (C5 point 2); a payment's preview also answers the bill it reckoned,
  * against which its tick is judged (the review of phase 5, C5).
  */
-type Said = { ok: true; sentence: string; changed: boolean; bill?: number | null; expect?: z.infer<typeof schoolTermsExpectSchema> } | { ok: false; error: string; stale?: boolean };
+type Said =
+  | { ok: true; sentence: string; changed: boolean; bill?: number | null; expect?: z.infer<typeof schoolTermsExpectSchema>; plansExpect?: z.infer<typeof schoolPlansOpenExpectSchema> }
+  | { ok: false; error: string; stale?: boolean };
 
 /** The refusals that mean the terms, the offer, the payment's standing or the subscription changed while the screen was open. */
-const STALE: readonly string[] = ["root.termsChangedMeanwhile", "root.offerChangedMeanwhile", "root.paymentChangedMeanwhile", "root.subscriptionChangedMeanwhile", "root.paymentAlreadyRecorded"];
+const STALE: readonly string[] = ["root.termsChangedMeanwhile", "root.offerChangedMeanwhile", "root.paymentChangedMeanwhile", "root.subscriptionChangedMeanwhile", "root.paymentAlreadyRecorded", "root.plansOpenChangedMeanwhile"];
 const refusal = (f: Fmt, errorKey: TranslationKey): { ok: false; error: string; stale?: boolean } => ({ ok: false, error: f.t(errorKey), ...(STALE.includes(errorKey) ? { stale: true } : {}) });
 
 const words = consoleFmt;
@@ -124,6 +126,69 @@ export async function premiumSwitchAction(schoolId: string, input: unknown): Pro
     // A preview answers the terms it was reckoned against, the note included, so that a switch the page sends early to the
     // terms door, the page going before its toast does, goes with them as this action would (C5 point 1).
     return said.ok && preview ? { ...said, expect } : said;
+  } catch (error) {
+    return failure(f, error);
+  }
+}
+
+/**
+ * Who may enroll at one school and its plan prices (PUT …/plans-open; decision 0012, R1.2): a plan switch from the card, or
+ * a plan's price from the card's sheet. With `preview: true` it writes nothing and answers the sentence the toast or the
+ * sheet shows; without, it saves against what was read (`expect`) and answers what was done. A price alone is worded with
+ * each plan's price there; a switch, with who may then enroll and what the plans open to them cost. Nobody is told.
+ */
+export async function plansOpenAction(schoolId: string, input: unknown): Promise<Said> {
+  const f = await words();
+  try {
+    const session = await operator();
+    const parsed = schoolPlansOpenBodySchema.safeParse(input);
+    if (!parsed.success) return refused(f, parsed.error.issues);
+    const result = await setSchoolPlansOpen(session, schoolId, parsed.data);
+    if ("ok" in result) return refusal(f, result.errorKey);
+    if (!parsed.data.preview && result.changed) revalidate(schoolId);
+    const pricesOnly = parsed.data.students === undefined && parsed.data.teachers === undefined;
+    return { ok: true, changed: result.changed, sentence: pricesOnly ? planPricesSentence(f, result.plansOpen) : plansOpenSentence(f, result.plansOpen) };
+  } catch (error) {
+    return failure(f, error);
+  }
+}
+
+/** A plan switch from a Schools tab row: the role, on or off, and the switches the row showed. */
+const plansSwitchInputSchema = z.object({ role: z.enum(["students", "teachers"]), on: z.boolean(), seen: z.object({ students: z.boolean(), teachers: z.boolean() }).strict(), preview: z.boolean() }).strict();
+
+/**
+ * A plan switch from the Schools tab, whose row shows the switches but not the plan prices. The save is compared and set
+ * against the switches the row showed, so a row gone stale is refused by name; the prices go with them as they stand, since
+ * the switch neither shows nor writes them, as the premium switch carries the note. A preview answers what it was reckoned
+ * against, so that a switch the page sends early to the door goes with it as this action would.
+ */
+export async function plansOpenSwitchAction(schoolId: string, input: unknown): Promise<Said> {
+  const f = await words();
+  try {
+    const session = await operator();
+    const parsed = plansSwitchInputSchema.safeParse(input);
+    if (!parsed.success) return refused(f, parsed.error.issues);
+    const now = await readSchoolPlansOpen(session, schoolId);
+    if ("ok" in now) return refusal(f, now.errorKey);
+    const { role, on, seen, preview } = parsed.data;
+    const expect = { students: seen.students, teachers: seen.teachers, studentPrice: now.studentPrice.setting, teacherPrice: now.teacherPrice?.setting ?? OUR_PLAN_PRICE };
+    const said = await plansOpenAction(schoolId, { [role]: on, expect, preview });
+    return said.ok && preview ? { ...said, plansExpect: expect } : said;
+  } catch (error) {
+    return failure(f, error);
+  }
+}
+
+/** One plan switch over the chosen schools (POST …/plans-open/bulk): a college skipped for Teachers; preview writes nothing; nobody is told. */
+export async function plansOpenBulkAction(input: unknown): Promise<Said> {
+  const f = await words();
+  try {
+    const session = await operator();
+    const parsed = plansOpenBulkBodySchema.safeParse(input);
+    if (!parsed.success) return refused(f, parsed.error.issues);
+    const result = await bulkPlansOpen(session, parsed.data);
+    if (!parsed.data.preview && result.changed > 0) revalidate();
+    return { ok: true, changed: result.changed > 0, sentence: plansOpenBulkSentence(f, { action: parsed.data.action, changed: result.changed, skipped: result.skipped.length }) };
   } catch (error) {
     return failure(f, error);
   }

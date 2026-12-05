@@ -509,6 +509,14 @@ export async function readSchoolPlansOpen(session: ActiveContext, schoolId: stri
   return plansOpenView(row, await ourPlanPrices());
 }
 
+/** The plan switches of the schools a list shows, for the Schools tab's rows (R1.2 item 7); a college's Teachers switch reads off. */
+export async function plansOpenForSchools(session: ActiveContext, schoolIds: string[]): Promise<Map<string, { students: boolean; teachers: boolean }>> {
+  assertSuperuser(session);
+  if (schoolIds.length === 0) return new Map();
+  const rows = await db.school.findMany({ where: { id: { in: schoolIds } }, select: { id: true, kind: true, studentPlanOpen: true, teacherPlanOpen: true } });
+  return new Map(rows.map((r) => [r.id, { students: r.studentPlanOpen, teachers: isCollegeKind(r.kind) ? false : r.teacherPlanOpen }]));
+}
+
 /**
  * WHO MAY ENROLL HERE, AND THE SCHOOL'S PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and
  * 26; R1.2): the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a fence test

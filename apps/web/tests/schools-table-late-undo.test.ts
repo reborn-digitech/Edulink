@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const { premiumSwitchAction, bulkAction, refresh, toast, dismiss } = vi.hoisted(() => ({ premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
-vi.mock("@/app/root/subscriptions/actions", () => ({ premiumSwitchAction, bulkAction, termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ premiumSwitchAction, bulkAction, termsAction: vi.fn(), paymentAction: vi.fn(), offerAction: vi.fn(), plansOpenAction: vi.fn(), plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
 vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
 vi.mock("next/link", async () => {

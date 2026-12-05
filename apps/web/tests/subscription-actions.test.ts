@@ -14,10 +14,10 @@ import { formatPaise } from "@edulink/i18n";
 import { createSession, getSession } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { setActivePlansForTests } from "@/lib/person-plans";
-import { groupsOf, lastTermsChange, listSubscriptions, readOffer, readSchoolTerms, schoolDay, totalsOf, updateOffer } from "@/lib/school-terms";
+import { groupsOf, lastTermsChange, listSubscriptions, readOffer, readSchoolTerms, schoolDay, setOurPlanPricesForTests, totalsOf, updateOffer } from "@/lib/school-terms";
 import { formatDateKey, todayKey } from "@/lib/dates";
 import { translator } from "@/lib/i18n/dictionary";
-import { bulkAction, offerAction, paymentAction, premiumSwitchAction, termsAction } from "@/app/root/subscriptions/actions";
+import { bulkAction, offerAction, paymentAction, plansOpenAction, plansOpenBulkAction, plansOpenSwitchAction, premiumSwitchAction, termsAction } from "@/app/root/subscriptions/actions";
 
 // A suite has no request for Next to revalidate in; the house stub (as tests/api-v1-office.test.ts).
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
@@ -360,3 +360,72 @@ describe("our offer's preview and the Schools tab's counts (the review of phase 
   });
 });
 
+describe("who may enroll (decision 0012; R1.2): the card's and the Schools tab's actions", () => {
+  const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
+  /** ZZ Enrol as its card reads it: nobody may enroll yet, its Student plan at 50 % off ours. */
+  const asRead = { students: false, teachers: false, studentPrice: { discountBps: 5_000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };
+  const t = translator("en");
+  const nameOf = (key: string) => `ZZ Sub Actions ${key} ${STAMP}`;
+  const openOf = (key: string) => db.school.findUniqueOrThrow({ where: { id: school[key]! }, select: { studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true } });
+
+  beforeAll(async () => {
+    // Our prices from the seam the writer reads under the test runner: no suite saves the platform's plan rows.
+    setOurPlanPricesForTests({ STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } });
+    await makeSchool("Enrol", { studentPlanDiscountBps: 5_000 }, null);
+    await makeSchool("EnrolCollege", { kind: "COLLEGE" }, null);
+  });
+  afterAll(() => setOurPlanPricesForTests(null));
+
+  it("anybody else is refused by each enrolment action with the access sentence itself, and nothing is written", async () => {
+    await as(stranger);
+    const refused = { ok: false, error: t("access.thisAreaBelongsToWhoeverRunsThe") };
+    expect(await plansOpenAction(school.Enrol!, { students: true, expect: asRead })).toEqual(refused);
+    expect(await plansOpenSwitchAction(school.Enrol!, { role: "students", on: true, seen: { students: false, teachers: false }, preview: false })).toEqual(refused);
+    expect(await plansOpenBulkAction({ schoolIds: [school.Enrol!], action: "STUDENTS_ON" })).toEqual(refused);
+    expect(await openOf("Enrol")).toEqual({ studentPlanOpen: false, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
+  });
+
+  it("the card's switch: its preview says who may then enroll, what the plan costs there and that nobody is told, and writes nothing; its save writes against the enrolment as read, and one drawn before it is refused by name, marked stale; a price alone is worded with each plan's price there", async () => {
+    await as(operator);
+    expect(await plansOpenAction(school.Enrol!, { students: true, expect: asRead, preview: true })).toEqual({
+      ok: true,
+      changed: true,
+      sentence: `At ${nameOf("Enrol")}, students may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.`,
+    });
+    expect((await openOf("Enrol")).studentPlanOpen).toBe(false);
+    expect(await plansOpenAction(school.Enrol!, { students: true, expect: asRead })).toMatchObject({ ok: true, changed: true });
+    expect((await openOf("Enrol")).studentPlanOpen).toBe(true);
+    expect(await plansOpenAction(school.Enrol!, { students: false, expect: asRead })).toEqual({ ok: false, error: t("root.plansOpenChangedMeanwhile"), stale: true });
+    const now = { ...asRead, students: true };
+    expect(await plansOpenAction(school.Enrol!, { studentPrice: { discountBps: 2_000, monthPaise: null, yearPaise: null }, expect: now, preview: true })).toEqual({
+      ok: true,
+      changed: true,
+      sentence: "The Student plan there costs ₹79 a month or ₹799 a year, before GST. The Teacher plan there costs ₹199 a month or ₹1,999 a year, before GST. Nobody is told.",
+    });
+    expect(await openOf("Enrol")).toEqual({ studentPlanOpen: true, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
+    expect(await plansOpenAction(school.Enrol!, { students: false, expect: now })).toMatchObject({ ok: true, changed: true });
+  });
+
+  it("the Schools tab's switch compares and sets on the switches the row showed, with the prices as they stand: a row gone stale is refused by name and marked stale; a preview answers what it was reckoned against; Teachers at a college is refused by name", async () => {
+    await as(operator);
+    expect(await plansOpenSwitchAction(school.Enrol!, { role: "teachers", on: true, seen: { students: false, teachers: false }, preview: true })).toMatchObject({ ok: true, changed: true, plansExpect: asRead });
+    expect(await plansOpenSwitchAction(school.Enrol!, { role: "teachers", on: true, seen: { students: true, teachers: false }, preview: true })).toEqual({ ok: false, error: t("root.plansOpenChangedMeanwhile"), stale: true });
+    expect(await plansOpenSwitchAction(school.EnrolCollege!, { role: "teachers", on: true, seen: { students: false, teachers: false }, preview: true })).toEqual({ ok: false, error: t("root.teacherPlanOpenAtCollege") });
+    expect(await openOf("Enrol")).toEqual({ studentPlanOpen: false, teacherPlanOpen: false, studentPlanDiscountBps: 5_000 });
+  });
+
+  it("a bulk act over a school and a college: its preview counts the school, skips the college for Teachers and writes nothing; its save changes the school", async () => {
+    await as(operator);
+    const ids = [school.Enrol!, school.EnrolCollege!];
+    expect(await plansOpenBulkAction({ schoolIds: ids, action: "TEACHERS_ON", preview: true })).toEqual({
+      ok: true,
+      changed: true,
+      sentence: "At 1 school, teachers may then enroll. 1 school is skipped: a college has no Teachers switch, or the school was removed. Nobody is told.",
+    });
+    expect((await openOf("Enrol")).teacherPlanOpen).toBe(false);
+    expect(await plansOpenBulkAction({ schoolIds: ids, action: "TEACHERS_ON" })).toMatchObject({ ok: true, changed: true });
+    expect((await openOf("Enrol")).teacherPlanOpen).toBe(true);
+    expect((await openOf("EnrolCollege")).teacherPlanOpen).toBe(false);
+    expect(await plansOpenBulkAction({ schoolIds: [school.Enrol!], action: "TEACHERS_OFF" })).toMatchObject({ ok: true, changed: true });
+  });
+});

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { CheckSquareIcon, XIcon } from "@phosphor-icons/react";
-import type { BulkAction, PartTermsBody } from "@edulink/contracts";
+import type { BulkAction, PartTermsBody, PlansOpenBulkAction } from "@edulink/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TableScroll } from "@/components/ui/table-scroll";
@@ -11,7 +11,7 @@ import { TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useRouter } from "@/lib/navigation";
 import { useT } from "@/lib/i18n";
-import { bulkAction, premiumSwitchAction } from "./actions";
+import { bulkAction, plansOpenBulkAction, plansOpenSwitchAction, premiumSwitchAction } from "./actions";
 import { Said, Sheet } from "./sheet";
 import { barWaits, drawnOn, usePendingWrites, whenAnswered, type DoorAnswer, type HeldSwitch } from "./pending-writes";
 import { PremiumSwitch } from "./premium-switch";
@@ -33,6 +33,8 @@ export type SchoolRow = {
   state: string;
   tone: "ok" | "info" | "warn" | "danger" | "neutral";
   seen: Seen;
+  /** Who may enroll at the school (decision 0012, R1.2), as the row read it; a college's Teachers switch reads off. The page always gives it; the plan columns are drawn only where every row has it. */
+  plans?: { students: boolean; teachers: boolean };
 };
 
 type Role = "students" | "teachers";
@@ -66,6 +68,11 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   const [off, setOff] = useState<{ row: SchoolRow; role: Role; sentence: string } | null>(null);
   const [bulk, setBulk] = useState<{ action: "OFF" | "OUR_PRICES"; role: Role; sentence: string | null; reason: string; schoolIds: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // WHO MAY ENROLL (decision 0012, R1.2): a plan switch moved while its write is held, drawn as a premium switch is; a row's
+  // plan off sheet; and the bar's plan off sheet, with the schools its preview named.
+  const [movedPlan, setMovedPlan] = useState<Record<string, HeldSwitch>>({});
+  const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string } | null>(null);
+  const [bulkPlans, setBulkPlans] = useState<{ role: Role; sentence: string | null; schoolIds: string[] } | null>(null);
   // Rows whose toast is still on the screen: their switches wait, so a second press cannot cross the first's commit.
   const [waiting, setWaiting] = useState<Set<string>>(new Set());
   const wait = (ids: string[], on: boolean) =>
@@ -92,6 +99,28 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   /** The switches' write answered as saved: drawn as set until the first redraw after this answer (drawnOn). */
   const markSaved = (ids: string[], role: Role) =>
     setMoved((prev) => {
+      const next = { ...prev };
+      for (const id of ids) {
+        const held = next[key(id, role)];
+        if (held) next[key(id, role)] = { ...held, savedOn: drawn.current };
+      }
+      return next;
+    });
+  const showPlans = rows.length > 0 && rows.every((r) => r.plans !== undefined);
+  const plansOf = (row: SchoolRow) => row.plans ?? { students: false, teachers: false };
+  const isPlanOn = (row: SchoolRow, role: Role) => drawnOn(movedPlan[key(row.id, role)], rows, plansOf(row)[role]);
+  const showPlan = (ids: string[], role: Role, on: boolean | null) =>
+    setMovedPlan((prev) => {
+      const next = { ...prev };
+      for (const id of ids) {
+        if (on === null) delete next[key(id, role)];
+        else next[key(id, role)] = { on };
+      }
+      return next;
+    });
+  /** The plan switches' write answered as saved: drawn as set until the first redraw after this answer (drawnOn). */
+  const markPlanSaved = (ids: string[], role: Role) =>
+    setMovedPlan((prev) => {
       const next = { ...prev };
       for (const id of ids) {
         const held = next[key(id, role)];
@@ -188,6 +217,86 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
     });
   }
 
+  /** A row's plan switch, exactly as its premium switch: on, the server's sentence in a toast with Undo; off, a sheet first. */
+  function flipPlan(row: SchoolRow, role: Role) {
+    const on = !isPlanOn(row, role);
+    startTransition(async () => {
+      const preview = await plansOpenSwitchAction(row.id, { role, on, seen: plansOf(row), preview: true });
+      if (!preview.ok) return refused(preview);
+      if (!on) {
+        setError(null);
+        setOffPlan({ row, role, sentence: preview.sentence });
+        return;
+      }
+      showPlan([row.id], role, true);
+      wait([row.id], true);
+      let toastId = "";
+      const lost = () => {
+        showPlan([row.id], role, null);
+        notKnown([row.name]);
+        router.refresh();
+      };
+      const write = hold(
+        () =>
+          whenAnswered(
+            plansOpenSwitchAction(row.id, { role, on: true, seen: plansOf(row), preview: false }),
+            (saved) => {
+              wait([row.id], false);
+              if (!saved.ok) {
+                showPlan([row.id], role, null);
+                return refused(saved);
+              }
+              markPlanSaved([row.id], role);
+              router.refresh();
+            },
+            () => {
+              wait([row.id], false);
+              lost();
+            },
+          ),
+        // The page hidden or left before the toast goes: the same switch to the plans door, with the plans the preview was
+        // reckoned against, the prices included (a row shows none), as the action itself would send them.
+        () => ({ url: `/api/v1/operator/schools/${row.id}/plans-open`, method: "PUT", body: { [role]: true, expect: preview.plansExpect } }),
+        {
+          onSending: () => dismiss(toastId),
+          onSent: (answer: DoorAnswer) => {
+            wait([row.id], false);
+            if (answer === "unknown") return lost();
+            if (answer === "taken") markPlanSaved([row.id], role);
+            else {
+              showPlan([row.id], role, null);
+              failed(t("subs.earlyNotSaved"));
+            }
+            router.refresh();
+          },
+        },
+      );
+      toastId = toast({
+        tone: "ok",
+        title: preview.sentence,
+        onUndo: () => {
+          if (write.undo()) {
+            showPlan([row.id], role, null);
+            wait([row.id], false);
+          }
+        },
+        onCommit: write.commit,
+      });
+    });
+  }
+
+  function confirmPlanOff() {
+    if (!offPlan) return;
+    const { row, role } = offPlan;
+    startTransition(async () => {
+      const saved = await plansOpenSwitchAction(row.id, { role, on: false, seen: plansOf(row), preview: false });
+      if (!saved.ok) return refused(saved, setError);
+      setOffPlan(null);
+      toast({ tone: "ok", title: saved.sentence });
+      router.refresh();
+    });
+  }
+
   const ids = rows.filter((r) => chosen.has(r.id)).map((r) => r.id);
   // A chosen school with a write held: the bar waits, so a second act cannot cross the held one's commit.
   const barHeld = barWaits(ids, waiting);
@@ -273,6 +382,101 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
     });
   }
 
+  /** A plan switch on over the chosen schools: a toast with Undo, the rows turning as one switch would; a college skipped for Teachers. */
+  function bulkPlansOn(role: Role) {
+    const action: PlansOpenBulkAction = role === "students" ? "STUDENTS_ON" : "TEACHERS_ON";
+    const schoolIds = ids;
+    startTransition(async () => {
+      const preview = await plansOpenBulkAction({ schoolIds, action, preview: true });
+      if (!preview.ok) return refused(preview);
+      if (!preview.changed) {
+        toast({ tone: "neutral", title: preview.sentence });
+        return;
+      }
+      const turning = schoolIds.filter((id) => !rows.find((r) => r.id === id)?.college || role === "students");
+      const names = schoolIds.map((id) => rows.find((r) => r.id === id)?.name ?? id);
+      showPlan(turning, role, true);
+      wait(schoolIds, true);
+      const lost = () => {
+        showPlan(turning, role, null);
+        notKnown(names);
+        router.refresh();
+      };
+      let toastId = "";
+      const write = hold(
+        () =>
+          whenAnswered(
+            plansOpenBulkAction({ schoolIds, action }),
+            (saved) => {
+              wait(schoolIds, false);
+              if (!saved.ok) {
+                showPlan(turning, role, null);
+                return refused(saved);
+              }
+              setChosen(new Set());
+              markPlanSaved(turning, role);
+              router.refresh();
+            },
+            () => {
+              wait(schoolIds, false);
+              lost();
+            },
+          ),
+        () => ({ url: "/api/v1/operator/plans-open/bulk", method: "POST", body: { schoolIds, action } }),
+        {
+          onSending: () => dismiss(toastId),
+          onSent: (answer: DoorAnswer) => {
+            wait(schoolIds, false);
+            if (answer === "unknown") return lost();
+            if (answer === "taken") {
+              setChosen(new Set());
+              markPlanSaved(turning, role);
+            } else {
+              showPlan(turning, role, null);
+              failed(t("subs.earlyNotSaved"));
+            }
+            router.refresh();
+          },
+        },
+      );
+      toastId = toast({
+        tone: "ok",
+        title: preview.sentence,
+        onUndo: () => {
+          if (write.undo()) {
+            showPlan(turning, role, null);
+            wait(schoolIds, false);
+          }
+        },
+        onCommit: write.commit,
+      });
+    });
+  }
+
+  /** A plan switch off over the chosen schools: a sheet with the server's sentence first; its confirm writes the schools its preview named. */
+  function previewPlansOff(role: Role) {
+    setError(null);
+    const schoolIds = ids;
+    setBulkPlans({ role, sentence: null, schoolIds });
+    startTransition(async () => {
+      const preview = await plansOpenBulkAction({ schoolIds, action: role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF", preview: true });
+      if (!preview.ok) return refused(preview, setError);
+      setBulkPlans((b) => (b ? { ...b, sentence: preview.sentence } : b));
+    });
+  }
+
+  function confirmPlansOff() {
+    if (!bulkPlans) return;
+    startTransition(async () => {
+      const saved = await plansOpenBulkAction({ schoolIds: bulkPlans.schoolIds, action: bulkPlans.role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF" });
+      if (!saved.ok) return refused(saved, setError);
+      setBulkPlans(null);
+      setChosen(new Set());
+      toast({ tone: "ok", title: saved.sentence });
+      router.refresh();
+    });
+  }
+
   function previewBulk(action: "OFF" | "OUR_PRICES", role: Role) {
     setError(null);
     const real: BulkAction = action === "OUR_PRICES" ? "OUR_PRICES" : role === "students" ? "STUDENTS_OFF" : "TEACHERS_OFF";
@@ -319,9 +523,30 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
     );
   }
 
+  function planCell(row: SchoolRow, role: Role) {
+    if (role === "teachers" && row.college) {
+      return (
+        <span title={t("subs.collegeNoTeachers")} className="text-fg-subtle">
+          —
+        </span>
+      );
+    }
+    return (
+      <PremiumSwitch
+        on={isPlanOn(row, role)}
+        label={t(role === "students" ? "subs.plansOpenSwitchStudents" : "subs.plansOpenSwitchTeachers", { school: row.name })}
+        disabled={pending || waiting.has(row.id)}
+        onToggle={() => flipPlan(row, role)}
+        testId={`plans-open-${role}-${row.id}`}
+      />
+    );
+  }
+
   const cancel = () => {
     setOff(null);
     setBulk(null);
+    setOffPlan(null);
+    setBulkPlans(null);
     setError(null);
   };
 
@@ -341,7 +566,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
               <th scope="colgroup" className="border-b border-border pt-2 pr-3">
                 {t("subs.colGroupSubscription")}
               </th>
-              <th scope="colgroup" colSpan={3} className="border-b border-border pt-2 pr-3">
+              <th scope="colgroup" colSpan={showPlans ? 5 : 3} className="border-b border-border pt-2 pr-3">
                 {t("subs.colGroupPremium")}
               </th>
               <th scope="col" rowSpan={2} className="py-2 pr-3 align-bottom">
@@ -364,6 +589,16 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
               <th scope="col" className="py-2 pr-3">
                 {t("subs.colPremiumPrice")}
               </th>
+              {showPlans && (
+                <>
+                  <th scope="col" className="py-2 pr-3">
+                    {t("subs.colPlansOpenStudents")}
+                  </th>
+                  <th scope="col" className="py-2 pr-3">
+                    {t("subs.colPlansOpenTeachers")}
+                  </th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -402,6 +637,12 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
                     {row.premium}
                   </Link>
                 </td>
+                {showPlans && (
+                  <>
+                    <td className="py-1 pr-3">{planCell(row, "students")}</td>
+                    <td className="py-1 pr-3">{planCell(row, "teachers")}</td>
+                  </>
+                )}
                 <td className="whitespace-nowrap py-2 pr-3 text-xs">{row.renews ?? <span className="text-fg-subtle">{t("root.subscriptionNotRecorded")}</span>}</td>
                 <td className="py-2">
                   <Badge tone={row.tone} size="sm">
@@ -433,6 +674,19 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
             <Button size="sm" variant="secondary" disabled={pending || barHeld} onClick={() => previewBulk("OUR_PRICES", "students")}>
               {t("subs.bulkOurPrices")}
             </Button>
+            {showPlans && (
+              <>
+                <Button size="sm" variant="secondary" disabled={pending || barHeld} onClick={() => bulkPlansOn("students")} data-testid="bulk-plans-students-on">
+                  {t("subs.colPlansOpenStudents")}
+                </Button>
+                <Button size="sm" variant="secondary" disabled={pending || barHeld} onClick={() => bulkPlansOn("teachers")} data-testid="bulk-plans-teachers-on">
+                  {t("subs.colPlansOpenTeachers")}
+                </Button>
+                <Button size="sm" variant="secondary" disabled={pending || barHeld} onClick={() => previewPlansOff("students")} data-testid="bulk-plans-off">
+                  {t("subs.bulkPlansOff")}
+                </Button>
+              </>
+            )}
             <Button size="sm" variant="ghost" onClick={() => setChosen(new Set())} icon={<XIcon weight="bold" />}>
               {t("subs.bulkClear")}
             </Button>
@@ -492,6 +746,64 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
         )}
         <Said sentence={bulk?.sentence ?? null} />
         {bulk && <TextField label={t("subs.reasonOptional")} hint={t("subs.reasonSchoolReads")} value={bulk.reason} maxLength={500} onChange={(e) => setBulk({ ...bulk, reason: e.target.value })} />}
+        {error && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {error}
+          </p>
+        )}
+      </Sheet>
+
+      <Sheet
+        open={offPlan !== null}
+        title={offPlan ? t(offPlan.role === "students" ? "subs.plansOpenOffTitleStudents" : "subs.plansOpenOffTitleTeachers", { school: offPlan.row.name }) : ""}
+        onClose={cancel}
+        testId="plans-open-off-sheet"
+        footer={
+          <>
+            <Button variant="ghost" onClick={cancel}>
+              {t("common.cancel")}
+            </Button>
+            <Button loading={pending} onClick={confirmPlanOff}>
+              {t("common.confirm")}
+            </Button>
+          </>
+        }
+      >
+        <Said sentence={offPlan?.sentence ?? null} />
+        {error && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {error}
+          </p>
+        )}
+      </Sheet>
+
+      <Sheet
+        open={bulkPlans !== null}
+        title={t("subs.bulkPlansOffTitle")}
+        onClose={cancel}
+        testId="bulk-plans-sheet"
+        footer={
+          <>
+            <Button variant="ghost" onClick={cancel}>
+              {t("common.cancel")}
+            </Button>
+            <Button loading={pending} disabled={!bulkPlans?.sentence || barWaits(bulkPlans?.schoolIds ?? [], waiting)} onClick={confirmPlansOff}>
+              {t("common.confirm")}
+            </Button>
+          </>
+        }
+      >
+        {bulkPlans && (
+          <fieldset className="flex flex-wrap gap-2">
+            <legend className="sr-only">{t("subs.bulkPlansOffTitle")}</legend>
+            {(["students", "teachers"] as const).map((role) => (
+              <Button key={role} size="sm" variant={bulkPlans.role === role ? "primary" : "secondary"} aria-pressed={bulkPlans.role === role} onClick={() => previewPlansOff(role)}>
+                {t(role === "students" ? "subs.colPlansOpenStudents" : "subs.colPlansOpenTeachers")}
+              </Button>
+            ))}
+          </fieldset>
+        )}
+        <Said sentence={bulkPlans?.sentence ?? null} />
         {error && (
           <p role="alert" className="text-sm font-medium text-danger">
             {error}

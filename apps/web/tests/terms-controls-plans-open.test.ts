@@ -1,0 +1,281 @@
+/**
+ * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, R1.2 item 7): the two
+ * switches "Students may enroll" and "Teachers may enroll" sit beside premium's and behave as premium's do. One turned on is
+ * asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes nothing, and the toast's going
+ * writes it once, with the switch and the enrolment as the card read it. One turned off asks first in a sheet of its own,
+ * with the server's sentence, and writes only on Confirm. While a switch is held the card's other controls wait. A held switch
+ * the page sends as it is hidden goes to the enrolment door with the same body. A college has no Teachers switch. The plan
+ * prices sheet asks the server's sentence for the setting chosen and saves that setting against the enrolment as read.
+ *
+ * WHAT RUNS HERE IS THE REAL COMPONENT in a real DOM, drawn as tests/terms-controls-held-payment.test.ts draws it: jsdom
+ * borrowed from the phone app's jest, this app's own react-dom. The two action modules the card imports, the router and the
+ * toast are stood in for; the held writes (usePendingWrites) are the real ones, their early send reaching a stubbed fetch. No
+ * dictionary is provided: the card's sentences read as their keys.
+ */
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+const { plansOpenAction, refresh, toast, dismiss } = vi.hoisted(() => ({ plansOpenAction: vi.fn(), refresh: vi.fn(), toast: vi.fn(), dismiss: vi.fn() }));
+vi.mock("@/app/root/subscriptions/actions", () => ({ paymentAction: vi.fn(), termsAction: vi.fn(), premiumSwitchAction: vi.fn(), bulkAction: vi.fn(), offerAction: vi.fn(), plansOpenAction, plansOpenSwitchAction: vi.fn(), plansOpenBulkAction: vi.fn() }));
+vi.mock("@/app/root/colleges/actions", () => ({ setSchoolModuleAction: vi.fn() }));
+vi.mock("@/lib/navigation", () => ({ useRouter: () => ({ refresh, push: vi.fn() }) }));
+vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast, dismiss }) }));
+
+type DomWindow = Window & typeof globalThis;
+type Jsdom = { JSDOM: new (html: string, options?: { url?: string; pretendToBeVisual?: boolean }) => { window: DomWindow } };
+
+function loadJsdom(): Jsdom {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const mobile = createRequire(resolve(here, "../../mobile/package.json"));
+  const jestExpo = createRequire(mobile.resolve("jest-expo/package.json"));
+  const environment = createRequire(jestExpo.resolve("jest-environment-jsdom/package.json"));
+  return environment("jsdom") as Jsdom;
+}
+
+type ReactModule = typeof import("react");
+type Root = { render(node: unknown): void; unmount(): void };
+type Props = import("@/app/root/[schoolId]/terms-controls").TermsControlsProps;
+type Body = Record<string, unknown> & { preview?: boolean };
+type Held = { title?: string; onUndo?: () => void; onCommit?: () => void };
+
+/** The early send's door: a stubbed fetch answering 200. */
+const doorFetch = vi.fn<(url: string, init?: { method?: string; body?: string }) => Promise<Response>>(async () => new Response(null, { status: 200 }));
+
+let dom: { window: DomWindow };
+let React: ReactModule;
+let createRoot: (container: Element) => Root;
+let TermsControls: (typeof import("@/app/root/[schoolId]/terms-controls"))["TermsControls"];
+const mounted: { root: Root; host: HTMLElement }[] = [];
+
+beforeAll(async () => {
+  dom = new (loadJsdom().JSDOM)("<!doctype html><html><body></body></html>", { url: "http://localhost:3000/root/s1", pretendToBeVisual: true });
+  const win = dom.window;
+  for (const name of ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "HTMLButtonElement", "Element", "Node", "Event", "KeyboardEvent", "FocusEvent", "MutationObserver", "getComputedStyle", "requestAnimationFrame", "cancelAnimationFrame"] as const) {
+    vi.stubGlobal(name, name === "window" ? win : (win as unknown as Record<string, unknown>)[name]);
+  }
+  vi.stubGlobal("self", win);
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  vi.stubGlobal("fetch", doorFetch);
+  React = await import("react");
+  vi.stubGlobal("React", React);
+  createRoot = (await import("react-dom/client")).createRoot as unknown as (container: Element) => Root;
+  TermsControls = (await import("@/app/root/[schoolId]/terms-controls")).TermsControls;
+});
+
+afterEach(async () => {
+  for (const { root, host } of mounted.splice(0)) {
+    await React.act(async () => root.unmount());
+    host.remove();
+  }
+  for (const stand of [plansOpenAction, refresh, toast, dismiss]) stand.mockReset();
+  doorFetch.mockClear();
+});
+
+afterAll(() => {
+  dom?.window.close();
+  vi.unstubAllGlobals();
+});
+
+const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
+/** The enrolment as the card reads it: teachers may enroll, students may not, both plans at our price. */
+const PLANS = { students: false, teachers: true, studentPrice: OURS, teacherPrice: OURS };
+type Opened = { college?: boolean };
+const props = (opened: Opened = {}): Props => ({
+  schoolId: "s1",
+  school: "ZZ Premium School",
+  college: opened.college ?? false,
+  expect: { termsSetAt: null, premiumStudents: true, premiumTeachers: true, subscription: { mode: "OURS" }, premium: { mode: "OURS" }, note: null },
+  ours: { subscriptionPaise: 10_000, subscriptionDiscountBps: 0, premiumPaise: 5_000, premiumDiscountBps: 0 },
+  premiumLines: [],
+  payment: { fromStatus: "ACTIVE", fromDueAt: "2027-01-10", today: "2026-11-26", billPaise: 412_000 },
+  viduraOff: false,
+  initialSheet: null,
+  plansOpen: opened.college ? { ...PLANS, teachers: false } : PLANS,
+  ourPlans: { STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } },
+});
+
+async function mount(opened: Opened = {}): Promise<HTMLElement> {
+  const host = dom.window.document.createElement("div");
+  dom.window.document.body.appendChild(host);
+  const root = createRoot(host);
+  mounted.push({ root, host });
+  await React.act(async () => root.render(React.createElement(TermsControls, props(opened))));
+  return host;
+}
+
+/** The enrolment door as the server answers it: a preview's sentence and a save's, both taken. */
+function answering(): void {
+  plansOpenAction.mockImplementation(async (_schoolId: string, body: Body) => ({ ok: true, changed: true, sentence: body.preview ? "ZZ what it would do" : "ZZ what it did" }));
+}
+
+const byTestId = <T extends HTMLElement = HTMLButtonElement>(host: HTMLElement, id: string) => host.querySelector<T>(`[data-testid="${id}"]`);
+const planSwitch = (host: HTMLElement, role: "students" | "teachers") => byTestId(host, `card-plans-open-${role}`)!;
+const button = (scope: ParentNode, text: string) => [...scope.querySelectorAll("button")].find((b) => (b.textContent ?? "").includes(text)) ?? null;
+const bodies = () => plansOpenAction.mock.calls.map((c) => c[1] as Body);
+const previews = () => bodies().filter((b) => b.preview);
+const saves = () => bodies().filter((b) => !b.preview);
+/** The last toast that holds a write: its sentence, its Undo and its commit. */
+const held = () => toast.mock.calls.map((c) => c[0] as Held).filter((options) => options.onCommit).at(-1);
+
+async function click(target: HTMLElement): Promise<void> {
+  await React.act(async () => {
+    target.click();
+  });
+}
+
+async function type(input: HTMLInputElement, value: string): Promise<void> {
+  const setter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value")!.set!;
+  await React.act(async () => {
+    setter.call(input, value);
+    input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    input.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+  });
+}
+
+function field(scope: HTMLElement, key: string): HTMLInputElement {
+  const label = [...scope.querySelectorAll("label")].find((l) => (l.textContent ?? "").startsWith(key));
+  if (!label) throw new Error(`no field labelled ${key}`);
+  return dom.window.document.getElementById(label.htmlFor) as HTMLInputElement;
+}
+
+/** Every call to the action stand-in answered, and what their answers moved drawn. */
+async function answered(): Promise<void> {
+  await React.act(async () => {
+    await Promise.all(plansOpenAction.mock.results.map((r) => Promise.resolve(r.value).catch(() => undefined)));
+  });
+}
+
+/** Pressed, and its preview answered: for a switch turned on, held behind its toast. */
+async function press(target: HTMLElement): Promise<void> {
+  const before = previews().length;
+  await click(target);
+  await vi.waitFor(() => expect(previews().length).toBeGreaterThan(before));
+  await answered();
+}
+
+/** The page hidden: every write still held goes to its door. */
+async function hidePage(): Promise<void> {
+  const document = dom.window.document;
+  Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" });
+  try {
+    await React.act(async () => {
+      document.dispatchEvent(new dom.window.Event("visibilitychange"));
+    });
+  } finally {
+    delete (document as unknown as Record<string, unknown>).visibilityState;
+  }
+  await vi.waitFor(() => expect(doorFetch).toHaveBeenCalled());
+  await React.act(async () => {
+    await doorFetch.mock.results.at(-1)?.value;
+  });
+}
+
+/** The card's own controls for this school, which wait while one of its writes is held. */
+const CONTROLS = ["card-premium-students", "card-premium-teachers", "card-plans-open-teachers", "change-subscription", "change-premium", "change-plan-prices", "record-payment"] as const;
+
+describe("who may enroll, on the school's card (decision 0012; R1.2)", () => {
+  it("a switch turned on is asked as a preview, then held behind the toast with Undo and drawn on; Undo writes nothing and draws it off", async () => {
+    answering();
+    const host = await mount();
+    expect(planSwitch(host, "students").getAttribute("aria-checked")).toBe("false");
+    await press(planSwitch(host, "students"));
+    expect(previews()).toEqual([{ students: true, expect: PLANS, preview: true }]);
+    const options = held();
+    expect(options?.title).toBe("ZZ what it would do");
+    expect(planSwitch(host, "students").getAttribute("aria-checked")).toBe("true");
+    await React.act(async () => options!.onUndo!());
+    expect(planSwitch(host, "students").getAttribute("aria-checked")).toBe("false");
+    expect(saves()).toEqual([]);
+    expect(doorFetch).not.toHaveBeenCalled();
+  });
+
+  it("a switch turned on and let go with its toast is written once, with the switch and the enrolment as the card read it, and stays drawn on", async () => {
+    answering();
+    const host = await mount();
+    await press(planSwitch(host, "students"));
+    await React.act(async () => held()!.onCommit!());
+    await vi.waitFor(() => expect(saves()).toEqual([{ students: true, expect: PLANS }]));
+    await answered();
+    expect(refresh).toHaveBeenCalled();
+    expect(planSwitch(host, "students").getAttribute("aria-checked")).toBe("true");
+    expect(saves()).toHaveLength(1);
+  });
+
+  it("a switch turned off asks first, in its own sheet with the server's sentence, and is written only on Confirm; Cancel writes nothing", async () => {
+    answering();
+    const host = await mount();
+    await press(planSwitch(host, "teachers"));
+    expect(previews()).toEqual([{ teachers: false, expect: PLANS, preview: true }]);
+    const sheet = byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!;
+    expect(sheet.textContent).toContain("subs.plansOpenOffTitleTeachers");
+    expect(sheet.textContent).toContain("ZZ what it would do");
+    // Asked, not held: no toast with an Undo.
+    expect(held()).toBeUndefined();
+    await click(button(sheet, "common.cancel")!);
+    expect(byTestId(host, "card-plans-open-off-sheet")).toBeNull();
+    expect(saves()).toEqual([]);
+
+    await press(planSwitch(host, "teachers"));
+    await click(button(byTestId<HTMLElement>(host, "card-plans-open-off-sheet")!, "common.confirm")!);
+    await vi.waitFor(() => expect(saves()).toEqual([{ teachers: false, expect: PLANS }]));
+    await answered();
+    expect(byTestId(host, "card-plans-open-off-sheet")).toBeNull();
+  });
+
+  it("while a switch is held the card's other controls wait, premium's switches and the other enrolment switch among them, and its Undo lets them go", async () => {
+    answering();
+    const host = await mount();
+    for (const id of CONTROLS) expect(byTestId(host, id)!.disabled, id).toBe(false);
+    await press(planSwitch(host, "students"));
+    for (const id of CONTROLS) expect(byTestId(host, id)!.disabled, id).toBe(true);
+    await React.act(async () => held()!.onUndo!());
+    for (const id of CONTROLS) expect(byTestId(host, id)!.disabled, id).toBe(false);
+  });
+
+  it("a held switch the page sends as it is hidden goes to the enrolment door with the body its commit would send", async () => {
+    answering();
+    const host = await mount();
+    await press(planSwitch(host, "students"));
+    await hidePage();
+    expect(doorFetch).toHaveBeenCalledTimes(1);
+    const [url, init] = doorFetch.mock.calls[0]!;
+    expect(url).toBe("/api/v1/operator/schools/s1/plans-open");
+    expect(init?.method).toBe("PUT");
+    expect(JSON.parse(String(init?.body))).toEqual({ students: true, expect: PLANS });
+    // Sent as the page went, not again by the action.
+    expect(saves()).toEqual([]);
+  });
+
+  it("a college has no Teachers switch, and its plan prices sheet no Teacher plan", async () => {
+    answering();
+    const host = await mount({ college: true });
+    expect(byTestId(host, "card-plans-open-students")).not.toBeNull();
+    expect(byTestId(host, "card-plans-open-teachers")).toBeNull();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = byTestId<HTMLElement>(host, "plan-prices-sheet")!;
+    expect(sheet.querySelector('[data-testid="plan-price-STUDENT"]')).not.toBeNull();
+    expect(sheet.querySelector('[data-testid="plan-price-TEACHER"]')).toBeNull();
+  });
+
+  it("the plan prices sheet asks the server's sentence for the setting chosen, and Save writes that setting against the enrolment as read", async () => {
+    answering();
+    const host = await mount();
+    await click(byTestId(host, "change-plan-prices")!);
+    const sheet = byTestId<HTMLElement>(host, "plan-prices-sheet")!;
+    await click(button(sheet.querySelector<HTMLElement>('[data-testid="plan-price-STUDENT"]')!, "subs.planChipDiscount")!);
+    await type(field(sheet, "subs.planDiscountField"), "50");
+    const fifty = { studentPrice: { discountBps: 5_000, monthPaise: null, yearPaise: null }, teacherPrice: OURS, expect: PLANS };
+    await vi.waitFor(() => expect(previews().at(-1)).toEqual({ ...fifty, preview: true }), { timeout: 3_000 });
+    await answered();
+    const save = byTestId(host, "save-plan-prices")!;
+    await vi.waitFor(() => expect(save.disabled).toBe(false));
+    expect(sheet.textContent).toContain("ZZ what it would do");
+    await click(save);
+    await vi.waitFor(() => expect(saves()).toEqual([fifty]));
+    await answered();
+    expect(byTestId(host, "plan-prices-sheet")).toBeNull();
+    expect(toast.mock.calls.map((c) => (c[0] as Held).title)).toContain("ZZ what it did");
+  });
+});
