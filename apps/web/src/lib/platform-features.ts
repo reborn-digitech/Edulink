@@ -3,11 +3,11 @@ import { cache } from "react";
 import { PLATFORM_FEATURES, type FeatureCode, type OperatorFeature, type PlanCode } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
-import { AccessError, FeatureOffError, PlanRequiredError } from "./access-error";
+import { AccessError, FeatureHiddenError, FeatureOffError, PlanRequiredError } from "./access-error";
 import { forTenant } from "./tenant-context";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
-import { planLockFor } from "./person-plans";
+import { planLockFor, planLockStateFor, type PlanLock } from "./person-plans";
 
 export { PLATFORM_FEATURES, type FeatureCode };
 
@@ -101,6 +101,12 @@ export async function lockOf(code: FeatureCode, who: WhoLike): Promise<PlanCode 
   return planLockFor(code, { userId: w.userId, role: w.role, schoolId: w.schoolId });
 }
 
+/** …and what they meet for it: the plan, and whether the feature is hidden from them at their school (decision 0012, decision 3). */
+export async function lockStateOf(code: FeatureCode, who: WhoLike): Promise<PlanLock | null> {
+  const w = whoOf(who);
+  return planLockStateFor(code, { userId: w.userId, role: w.role, schoolId: w.schoolId });
+}
+
 /**
  * MAY THIS PERSON USE THIS FEATURE HERE? The only question a gated surface asks: the platform switch, and then
  * (16 Oct 2026) the person's plan where their role needs one (person-plans.ts).
@@ -117,40 +123,70 @@ export async function mayUseAny(codes: readonly FeatureCode[], who: WhoLike): Pr
 }
 
 /**
- * What a person meets at a surface of `codes` (any of): "open"; "off" while every one is off for the platform; or
- * "plan" — a feature is on but the person lacks its plan — naming the first such feature and its plan.
+ * What a person meets at a surface of `codes` (any of): "open"; "off" while every one is off for the platform; "plan" —
+ * a feature is on but the person lacks its plan — naming the first such feature and its plan; or "hidden" — a feature is
+ * on, the person lacks its plan, and their school is not enabled for it (decision 0012, decision 3), which every surface
+ * answers as it answers "off". For a list the states rank open, then plan, then hidden, then off (the brief's choice).
  */
-export type FeatureAccess = { state: "open" } | { state: "off"; feature: FeatureCode } | { state: "plan"; feature: FeatureCode; plan: PlanCode };
+export type FeatureAccess = { state: "open" } | { state: "off"; feature: FeatureCode } | { state: "plan"; feature: FeatureCode; plan: PlanCode } | { state: "hidden"; feature: FeatureCode };
 export async function accessTo(codes: readonly FeatureCode[], who: WhoLike): Promise<FeatureAccess> {
   let locked: { feature: FeatureCode; plan: PlanCode } | null = null;
+  let hidden: FeatureCode | null = null;
   for (const code of codes) {
     if (!(await featureOn(code))) continue;
-    const plan = await lockOf(code, who);
-    if (plan === null) return { state: "open" };
-    locked ??= { feature: code, plan };
+    const lock = await lockStateOf(code, who);
+    if (lock === null) return { state: "open" };
+    if (lock.hidden) hidden ??= code;
+    else locked ??= { feature: code, plan: lock.plan };
   }
-  return locked ? { state: "plan", ...locked } : { state: "off", feature: codes[0]! };
+  if (locked) return { state: "plan", ...locked };
+  return hidden ? { state: "hidden", feature: hidden } : { state: "off", feature: codes[0]! };
 }
 
 /**
- * The features this person is SHOWN: /api/v1/me's `features` and the shell's nav. The platform switch alone, so a
- * feature behind a plan the person lacks keeps its entry and leads to the plan card (`lockedFor` names those).
+ * The features on for the PLATFORM: /api/v1/me's `features` and the shell's nav. The platform switch alone, whoever
+ * asks: a feature behind a plan the person lacks keeps its entry and leads to the plan card (`lockedFor` names those),
+ * and one hidden from them at their school is named by `hiddenFor`, which the nav and the menus read beside this.
  */
 export async function featuresFor(who: WhoLike): Promise<FeatureCode[]> {
   void who;
   return [...(await featuresOn())];
 }
 
-/** The features on for the platform that this person reaches only with a plan they do not hold: /api/v1/me's `locked`. */
+/**
+ * The features on for the platform that this person reaches only with a plan they do not hold: /api/v1/me's `locked`,
+ * from which the phone draws a priced card. A feature hidden from them is never in it (decision 0012, decision 3).
+ */
 export async function lockedFor(who: WhoLike): Promise<FeatureCode[]> {
   const out: FeatureCode[] = [];
-  for (const code of await featuresOn()) if ((await lockOf(code, who)) !== null) out.push(code);
+  for (const code of await featuresOn()) {
+    const lock = await lockStateOf(code, who);
+    if (lock && !lock.hidden) out.push(code);
+  }
+  return out;
+}
+
+/** The features whose menu entries this person is shown: on for the platform and not hidden from them at their school (decision 0012, decision 3). */
+export async function featuresShown(who: WhoLike): Promise<FeatureCode[]> {
+  const hidden = await hiddenFor(who);
+  return (await featuresFor(who)).filter((code) => !hidden.includes(code));
+}
+
+/**
+ * The features on for the platform that are HIDDEN from this person (decision 0012, decision 3 and point 22): they lack
+ * the plan, and their school is not enabled for it. The menus drop these entries, the search does not offer their pages,
+ * and /api/v1/me names them for the phone.
+ */
+export async function hiddenFor(who: WhoLike): Promise<FeatureCode[]> {
+  const out: FeatureCode[] = [];
+  for (const code of await featuresOn()) if ((await lockStateOf(code, who))?.hidden) out.push(code);
   return out;
 }
 
 /**
  * Throws unless `code` may be used: FeatureOffError while the platform has it off (404 FEATURE_OFF at the API; the
- * app's 404 on a page), PlanRequiredError while it is on and the person lacks its plan (402 PLAN_REQUIRED).
+ * app's 404 on a page), PlanRequiredError while it is on and the person lacks its plan (402 PLAN_REQUIRED), and
+ * FeatureHiddenError, a FeatureOffError answered exactly so, while it is hidden from them at their school.
  */
 export async function assertFeatureOn(code: FeatureCode, who: WhoLike): Promise<void> {
   await assertAnyFeatureOn([code], who);
@@ -160,6 +196,7 @@ export async function assertFeatureOn(code: FeatureCode, who: WhoLike): Promise<
 export async function assertAnyFeatureOn(codes: readonly FeatureCode[], who: WhoLike): Promise<void> {
   const access = await accessTo(codes, who);
   if (access.state === "off") throw new FeatureOffError(codes[0]!);
+  if (access.state === "hidden") throw new FeatureHiddenError(access.feature);
   if (access.state === "plan") throw new PlanRequiredError(access.plan, access.feature);
 }
 
@@ -176,15 +213,25 @@ export async function assertFeatureSwitchOn(codes: readonly FeatureCode[]): Prom
  * never sees), so the guardian's door and page call it once the child is chosen.
  */
 export async function childLock(code: FeatureCode, studentMembershipId: string): Promise<PlanCode | null> {
+  return (await childLockState(code, studentMembershipId))?.plan ?? null;
+}
+/**
+ * …and what the guardian meets for it: the plan the child lacks, and whether the feature is hidden from the child at
+ * the CHILD's school, which decides (decision 0012, decision 3), never the guardian's own context. Every reader of the
+ * child's lock reads this: a hidden child's practice is answered as a feature that is not there, never with the card.
+ */
+export async function childLockState(code: FeatureCode, studentMembershipId: string): Promise<PlanLock | null> {
   const m = await db.membership.findUnique({ where: { id: studentMembershipId }, select: { userId: true, schoolId: true } });
   if (!m) return null;
   // The child's school's premium covers the child (decision 0010; 0006:27 as amended).
-  return planLockFor(code, { userId: m.userId, role: "STUDENT", schoolId: m.schoolId });
+  return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: m.schoolId });
 }
+/** Throws for a child's feature: FeatureOffError while it is off, FeatureHiddenError (404 FEATURE_OFF, never 402) while it is hidden from the child, PlanRequiredError while the child lacks its plan. */
 export async function assertChildMayUse(code: FeatureCode, studentMembershipId: string): Promise<void> {
   if (!(await featureOn(code))) throw new FeatureOffError(code);
-  const plan = await childLock(code, studentMembershipId);
-  if (plan) throw new PlanRequiredError(plan, code);
+  const lock = await childLockState(code, studentMembershipId);
+  if (lock?.hidden) throw new FeatureHiddenError(code);
+  if (lock) throw new PlanRequiredError(lock.plan, code);
 }
 
 /* -------------------------------------------------------------------------- */

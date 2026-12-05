@@ -14,7 +14,7 @@ import { getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
 import { PlanCard } from "@/components/plan-card";
 import { ChildOnceSetsCard } from "@/components/practice/child-once-sets";
-import { childLock } from "@/lib/platform-features";
+import { childLockState } from "@/lib/platform-features";
 import { quizBoardChoice, topicOnBoard, type QuizBoardChoice } from "@edulink/contracts";
 import { classLevelLabel, QUIZ_BOARD_KEY, quizBoardKey, quizBoardOptions } from "@/lib/quiz-board";
 import { PracticeBoardSwitch } from "@/components/practice-board-switch";
@@ -68,12 +68,23 @@ export default async function ParentPracticePage({
   // does not hold it, the guardian sees the plan card for the child (a guardian subscribes for a pupil under eighteen)
   // — and under it, since decision 0008's follow-up (12 Nov 2026), the sets a teacher assigned with the child's
   // one-time score on each, read-only (ChildOnceSetsCard proves the guardianship itself).
-  const childPlan = await childLock("QUESTION_BANK", selectedId);
+  // decision 0012, decision 3 (point 22): where the child's school is not enabled for the Student plan, the practice is
+  // hidden from the child, so the guardian meets no card and no price: the sets a teacher assigned alone, as they read.
+  const childPlan = await childLockState("QUESTION_BANK", selectedId);
+  if (childPlan?.hidden) {
+    return (
+      <div className="space-y-5">
+        {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} basePath="/parent/practice" />}
+        <PageHeader title={t("practice.parentPracticeTitle", { name: chosen.name })} />
+        <ChildOnceSetsCard parentUserId={session.user.id} studentMembershipId={selectedId} name={chosen.name} locale={session.user.prefs.locale} />
+      </div>
+    );
+  }
   if (childPlan) {
     return (
       <div className="space-y-5">
         {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} basePath="/parent/practice" />}
-        <PlanCard plan={childPlan} feature="QUESTION_BANK" child={chosen.name} childId={chosen.studentMembershipId} />
+        <PlanCard plan={childPlan.plan} feature="QUESTION_BANK" child={chosen.name} childId={chosen.studentMembershipId} />
         <ChildOnceSetsCard parentUserId={session.user.id} studentMembershipId={selectedId} name={chosen.name} locale={session.user.prefs.locale} />
       </div>
     );

@@ -1,14 +1,15 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { defaultErrorMap, type z } from "zod";
-import { apiErrorSchema, sessionResponseSchema as apiSessionSchema, meSchema, type ApiError, type InstitutionKind } from "@edulink/contracts";
+import { apiErrorSchema, sessionResponseSchema as apiSessionSchema, meSchema, type ApiError, type FeatureCode, type InstitutionKind } from "@edulink/contracts";
 import { AccessError } from "@/lib/tenancy";
 import { FeatureOffError, ModuleOffError, PlanRequiredError } from "@/lib/access-error";
 import { MODULE_META } from "@/lib/module-meta";
 import { enabledModules, enabledModulesForFamily, institutionKindOf } from "@/lib/modules";
 import { streamsOf } from "@/lib/streams";
 import { myAdminDuties, myDuties } from "@/lib/duties";
-import { featuresFor, lockedFor } from "@/lib/platform-features";
+import { featuresFor, hiddenFor, lockedFor } from "@/lib/platform-features";
+import { assignmentsForStudent } from "@/lib/practice-insights";
 import type { ActiveContext } from "@/lib/session";
 import { createApiSession, listContexts, bearerToken, getSession } from "@/lib/session";
 import { resolveContext } from "@/lib/resolve-context";
@@ -291,7 +292,20 @@ export async function meBody(ctx: ActiveContext) {
     features: await featuresFor(ctx),
     // Of those, the ones this person reaches only with a plan they do not hold (16 Oct 2026): their doors answer 402 PLAN_REQUIRED.
     locked: await lockedFor(ctx),
+    // …and the ones hidden from this person at their school (decision 0012, decision 3), never in `locked`.
+    hidden: await hiddenOf(ctx),
   });
+}
+
+/**
+ * What /api/v1/me's `hidden` says (decision 0012, decisions 3 and 8): the features hidden from this person at their
+ * school, and, for a pupil from whom practice is hidden, whether a teacher has assigned them a set, which the pupil
+ * still opens and which keeps their Practice entry. The sets are read only for such a pupil.
+ */
+async function hiddenOf(ctx: ActiveContext): Promise<{ features: FeatureCode[]; onceSets: boolean }> {
+  const features = await hiddenFor(ctx);
+  const practiceHidden = ctx.role === "STUDENT" && features.includes("QUESTION_BANK");
+  return { features, onceSets: practiceHidden ? (await assignmentsForStudent(ctx)).length > 0 : false };
 }
 
 /** The session row behind this request, for logout and device listing. */

@@ -56,7 +56,7 @@ const ids = { school: "", operator: "", student: "", teacher: "", expert: "", pa
 const email = (who: string) => `zz-plans-${who}-${STAMP}@${DOMAIN}`;
 
 beforeAll(async () => {
-  ids.school = (await db.school.create({ data: { name: `ZZ Plans ${STAMP}`, slug: `zz-plans-${STAMP}`, code: `ZPL${String(STAMP).slice(-6)}`, contactEmail: email("school"), timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+  ids.school = (await db.school.create({ data: { name: `ZZ Plans ${STAMP}`, slug: `zz-plans-${STAMP}`, studentPlanOpen: true, teacherPlanOpen: true, code: `ZPL${String(STAMP).slice(-6)}`, contactEmail: email("school"), timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
   const user = async (who: string, name: string, extra: Record<string, unknown> = {}) => (await db.user.create({ data: { name, email: email(who), isTestFixture: true, ...extra }, select: { id: true } })).id;
   ids.operator = await user("operator", "ZZ Plans Operator", { isSuperuser: true });
   ids.student = await user("student", "ZZ Plans Pupil");

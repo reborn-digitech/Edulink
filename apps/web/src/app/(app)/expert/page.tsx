@@ -29,7 +29,8 @@ export default async function ExpertHome() {
   // plans (16 Oct 2026): sessions on, but the EXPERT plan asked for and not held — the plan card, the profile still theirs.
   const access = await accessTo(["EXPERT_SESSIONS"], ctx);
   if (access.state === "plan") return <PlanCard plan={access.plan} feature={access.feature} />;
-  if (access.state === "off") {
+  // Hidden is answered as off (decision 0012, decision 3); the Expert plan has no school, so an expert never meets it.
+  if (access.state === "off" || access.state === "hidden") {
     return (
       <div className="space-y-5">
         <PageHeader title={t("expert.bookings")} />

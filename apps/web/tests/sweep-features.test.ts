@@ -57,7 +57,15 @@ describe("the sweeps' copy of the plan table", () => {
   });
 
   it("opens a locked feature to everyone at a school whose premium covers the plan (decision 0010), and to nobody else", () => {
-    const s: GateState = { ...state(["QUESTION_BANK", "JOB_BOARD"], ["STUDENT", "TEACHER"]), covered: new Map([["covered", new Set<PlanCode>(["STUDENT"])]]) };
+    const s: GateState = {
+      ...state(["QUESTION_BANK", "JOB_BOARD"], ["STUDENT", "TEACHER"]),
+      covered: new Map([["covered", new Set<PlanCode>(["STUDENT"])]]),
+      // Both schools may enroll in both plans (decision 0012), so a lock there is the card, not the hidden state.
+      enrolment: new Map([
+        ["covered", new Set<PlanCode>(["STUDENT", "TEACHER"])],
+        ["plain", new Set<PlanCode>(["STUDENT", "TEACHER"])],
+      ]),
+    };
     expect(accessFor(["QUESTION_BANK"], { role: "STUDENT", userId: "pupil02", schoolId: "covered" }, s)).toEqual({ state: "open" });
     expect(accessFor(["QUESTION_BANK"], { role: "STUDENT", userId: null, schoolId: "covered" }, s)).toEqual({ state: "open" });
     expect(accessFor(["QUESTION_BANK"], { role: "STUDENT", userId: "pupil02", schoolId: "plain" }, s)).toEqual({ state: "plan", feature: "QUESTION_BANK", plan: "STUDENT" });

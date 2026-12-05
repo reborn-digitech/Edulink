@@ -21,7 +21,8 @@ export type PageLock = { plan: PlanCode; feature: FeatureCode };
 export async function featurePageLock(feature: FeatureCode | readonly FeatureCode[]): Promise<PageLock | null> {
   const ctx = await getSession();
   const access = await accessTo(typeof feature === "string" ? [feature] : feature, ctx);
-  if (access.state === "off") notFound();
+  // Hidden from this person at their school (decision 0012, decision 3): not found, exactly as off, never the card.
+  if (access.state === "off" || access.state === "hidden") notFound();
   return access.state === "plan" ? { plan: access.plan, feature: access.feature } : null;
 }
 
@@ -39,7 +40,8 @@ export async function requireFeatureSwitchPage(feature: FeatureCode | readonly F
  * FOR A SERVER ACTION OF A PLATFORM FEATURE: a server action is its own entry point (anybody who can POST
  * reaches it, layout or no layout), so each feature's actions assert it too. Throws FeatureOffError, an
  * AccessError, which every action boundary already turns into the reader's sentence; PlanRequiredError (16 Oct
- * 2026) for a person who lacks the feature's plan, whose sentence names the plan.
+ * 2026) for a person who lacks the feature's plan, whose sentence names the plan; and FeatureHiddenError, off's own
+ * refusal and sentence, where the feature is hidden from the person at their school (decision 0012, decision 3).
  */
 export async function assertFeatureForAction(feature: FeatureCode | readonly FeatureCode[]): Promise<void> {
   const list = typeof feature === "string" ? [feature] : feature;

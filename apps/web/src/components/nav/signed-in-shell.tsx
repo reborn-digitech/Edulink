@@ -16,7 +16,7 @@ import { enabledModules, enabledModulesForFamily } from "@/lib/modules";
 import { myAdminDuties, myDuties } from "@/lib/duties";
 import { streamsOf } from "@/lib/streams";
 import { hiddenByFeature, hiddenByKind, PHONE_BAR } from "@/lib/nav";
-import { accessTo, featuresFor } from "@/lib/platform-features";
+import { accessTo, featuresShown } from "@/lib/platform-features";
 import { ASSISTANT_NOT_FOR } from "@/lib/nav";
 import { institutionKindsForFamily } from "@/lib/family-child";
 import { isCollegeKind, streamLabel } from "@/lib/institution";
@@ -112,10 +112,12 @@ export async function SignedInShell({
     const on = role === "PARENT" ? await enabledModulesForFamily(session.user.id) : await enabledModules(session.schoolId);
     for (const item of NAV[role]) if (item.module && !on.includes(item.module)) hiddenHrefs.push(item.href);
   }
-  // A platform feature's entries (15 Oct 2026) exist only while this person may use it (platform-features.ts `mayUse`), for every role.
+  // A platform feature's entries (15 Oct 2026) exist while the platform has it on (platform-features.ts `featuresFor`,
+  // the switch alone: a feature behind a plan the person lacks keeps its entry, which leads to the card), for every role,
+  // and not where it is hidden from this person at their school (decision 0012, decision 3; `hiddenFor`).
+  const shownFeatures = NAV[role].some((item) => item.feature) || PHONE_BAR[role].some((item) => item.feature) ? await featuresShown(session) : [];
   if (NAV[role].some((item) => item.feature)) {
-    const features = await featuresFor(session);
-    for (const href of hiddenByFeature(NAV[role], features)) if (!hiddenHrefs.includes(href)) hiddenHrefs.push(href);
+    for (const href of hiddenByFeature(NAV[role], shownFeatures)) if (!hiddenHrefs.includes(href)) hiddenHrefs.push(href);
   }
   // A duty's entries (5 Oct 2026) exist only for a FACULTY or HOD who holds the duty (lib/duties.ts); the head's pages
   // only for an ADMIN the head has given them, or at a school with no head (owner-batch-item9).
@@ -144,7 +146,7 @@ export async function SignedInShell({
   {
     const bar = PHONE_BAR[role];
     const modulesOn = bar.some((item) => item.module) ? (role === "PARENT" ? await enabledModulesForFamily(session.user.id) : await enabledModules(session.schoolId)) : [];
-    const featureOff = bar.some((item) => item.feature) ? hiddenByFeature(bar, await featuresFor(session)) : [];
+    const featureOff = bar.some((item) => item.feature) ? hiddenByFeature(bar, shownFeatures) : [];
     for (const item of bar) if (hiddenHrefs.includes(item.href) || (item.module && !modulesOn.includes(item.module)) || featureOff.includes(item.href)) hiddenBar.push(item.href);
   }
 
@@ -159,6 +161,7 @@ export async function SignedInShell({
     const moduleOn = (role === "PARENT" ? await enabledModulesForFamily(session.user.id) : await enabledModules(session.schoolId)).includes("ASSISTANT");
     if (moduleOn) {
       const access = await accessTo(["ASSISTANT"], session);
+      // Off, or hidden from this person at their school (decision 0012, decision 3): no button at all.
       vidura = access.state === "open" ? "open" : access.state === "plan" ? "plan" : null;
     }
   }

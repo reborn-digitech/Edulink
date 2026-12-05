@@ -113,6 +113,20 @@ export class FeatureOffError extends AccessError {
 }
 
 /**
+ * A feature HIDDEN from this person (decision 0012, decision 3 and point 22; person-plans.ts planLockStateFor): a pupil
+ * or a teacher without the plan, at a school that is not enabled for it. Answered exactly as a feature switched off for
+ * everyone, so it is a FeatureOffError: 404 with the envelope code FEATURE_OFF at the API (`apiFailure` reads it before
+ * PlanRequiredError), the app's 404 on a page, and the same sentence, which never names the school. Never a 402 and
+ * never the card: it does not extend PlanRequiredError, whose refusal the competition's page draws as the card.
+ */
+export class FeatureHiddenError extends FeatureOffError {
+  constructor(feature: FeatureCode, key: TranslationKey = "platformFeatures.refuseOff") {
+    super(feature, key);
+    this.name = "FeatureHiddenError";
+  }
+}
+
+/**
  * A door, page or write of a platform feature that is ON but needs a plan this person does not hold (16 Oct 2026;
  * src/lib/person-plans.ts, decision 0006): the STUDENT plan for a pupil's practice, the TEACHER plan for a
  * teacher's assistant, the EXPERT plan for offering time. `apiFailure` answers it 402 with the envelope code

@@ -99,8 +99,10 @@ export type NavItem = {
   kinds?: readonly InstitutionKind[];
   /**
    * The PLATFORM FEATURE this entry belongs to (15 Oct 2026; src/lib/platform-features.ts): the shell drops
-   * it, for every role, while the operator has the feature off (hiddenByFeature below, read with the
-   * person's `mayUse`). A list is "any of": the family's /sessions and the office's /admin/sessions stay
+   * it, for every role, while the operator has the feature off, and where it is hidden from the person at their
+   * school (hiddenByFeature below, read with platform-features.ts `featuresShown`: the switch, less what `hiddenFor`
+   * names; not `mayUse`, so an entry behind a plan the person lacks stays and leads to the card). A list is "any
+   * of": the family's /sessions and the office's /admin/sessions stay
    * while expert or teacher sessions are on. The page itself also refuses (assertFeatureOn), so a typed-in
    * address is the app's 404.
    */

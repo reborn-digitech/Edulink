@@ -48,7 +48,7 @@ async function signInAs(who: Who | null) {
 const fixture = () => ({ classId, studentMembershipId: pupilMembershipId }) as unknown as SweepFixture;
 
 beforeAll(async () => {
-  schoolId = (await db.school.create({ data: { name: `ZZ UV School ${STAMP}`, slug: `zz-uv-${STAMP}`, code: `ZU${String(STAMP).slice(-6)}`, contactEmail: `zz-uv-${STAMP}@test.invalid`, timezone: "Asia/Kolkata" }, select: { id: true } })).id;
+  schoolId = (await db.school.create({ data: { name: `ZZ UV School ${STAMP}`, studentPlanOpen: true, teacherPlanOpen: true, slug: `zz-uv-${STAMP}`, code: `ZU${String(STAMP).slice(-6)}`, contactEmail: `zz-uv-${STAMP}@test.invalid`, timezone: "Asia/Kolkata" }, select: { id: true } })).id;
   for (const who of Object.keys(users) as Who[]) users[who] = (await db.user.create({ data: { name: `ZZ UV ${who}`, email: `zz-uv-${who.toLowerCase()}-${STAMP}@test.invalid` }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: users.ADMIN, schoolId, role: "ADMIN", status: "ACTIVE" } });
   await db.membership.create({ data: { userId: users.PRINCIPAL, schoolId, role: "PRINCIPAL", status: "ACTIVE" } });

@@ -1331,6 +1331,25 @@
                       "items": {
                         "$ref": "#/properties/features/items"
                       }
+                    },
+                    "hidden": {
+                      "type": "object",
+                      "properties": {
+                        "features": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/features/items"
+                          }
+                        },
+                        "onceSets": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "features",
+                        "onceSets"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -1650,6 +1669,25 @@
                       "items": {
                         "$ref": "#/properties/features/items"
                       }
+                    },
+                    "hidden": {
+                      "type": "object",
+                      "properties": {
+                        "features": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/properties/features/items"
+                          }
+                        },
+                        "onceSets": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "features",
+                        "onceSets"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [

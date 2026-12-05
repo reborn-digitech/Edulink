@@ -59,7 +59,7 @@ const otherPupil = () => ctx({ userId: ids.otherPupilUser, membershipId: ids.oth
 const EVENT = { title: "ZZ Inter-house quiz", summary: "ZZ two rounds in the hall", startDateKey: day(10), endDateKey: day(11), registrationClosesDateKey: day(9), gradeLow: "5", gradeHigh: "6", enrolmentOpen: true, internalBoard: "SCHOOL" as const };
 
 beforeAll(async () => {
-  const mkSchool = async (tag: string) => (await db.school.create({ data: { name: `ZZ Event ${tag} ${STAMP}`, slug: `zz-event-${tag.toLowerCase()}-${STAMP}`, code: `ZE${tag[0]}${String(STAMP).slice(-5)}`, contactEmail: `zz-event-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: TZ, isTestFixture: true }, select: { id: true } })).id;
+  const mkSchool = async (tag: string) => (await db.school.create({ data: { name: `ZZ Event ${tag} ${STAMP}`, studentPlanOpen: true, teacherPlanOpen: true, slug: `zz-event-${tag.toLowerCase()}-${STAMP}`, code: `ZE${tag[0]}${String(STAMP).slice(-5)}`, contactEmail: `zz-event-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: TZ, isTestFixture: true }, select: { id: true } })).id;
   ids.school = await mkSchool("Alpha");
   ids.other = await mkSchool("Beta");
   await db.academicYear.create({ data: { schoolId: ids.school, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: true } });

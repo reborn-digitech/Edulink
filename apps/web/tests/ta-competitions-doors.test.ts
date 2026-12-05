@@ -34,7 +34,7 @@ async function as(userId: string, opts: { schoolId?: string | null; role: "STUDE
 }
 
 beforeAll(async () => {
-  ids.school = (await db.school.create({ data: { name: `ZZ TA Comp Doors ${STAMP}`, slug: `zz-ta-comp-doors-${STAMP}`, code: `ZD${String(STAMP).slice(-6)}`, contactEmail: `zz-ta-comp-doors-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+  ids.school = (await db.school.create({ data: { name: `ZZ TA Comp Doors ${STAMP}`, studentPlanOpen: true, teacherPlanOpen: true, slug: `zz-ta-comp-doors-${STAMP}`, code: `ZD${String(STAMP).slice(-6)}`, contactEmail: `zz-ta-comp-doors-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
   const mk = (who: string) => db.user.create({ data: { name: `ZZ TA Doors ${who}`, email: `zz-ta-comp-doors-${who}-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } });
   ids.pupilU = (await mk("pupil")).id;
   ids.parentU = (await mk("parent")).id;

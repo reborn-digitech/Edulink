@@ -9,7 +9,7 @@ import type { ActiveContext } from "./session";
 import { fitsAnyTenant, readerTenants } from "./competition-audience"; // college-content (12 Oct 2026)
 // competitions on the calendar (decision 0007, 6 Nov 2026)
 import { COMPETITION_INTERNAL_BOARDS, type CompetitionBoard, type CompetitionInternalBoard, type PlanCode } from "@edulink/contracts";
-import { assertChildMayUse, assertFeatureOn, featureOn, lockOf } from "./platform-features";
+import { assertChildMayUse, assertFeatureOn, featureOn, lockStateOf } from "./platform-features";
 import { syncCalendarRow } from "./competition-events";
 import { institutionKindOf } from "./modules";
 import { COLLEGE_GRADE } from "./competition-crawl-rules";
@@ -224,12 +224,15 @@ export async function listCompetitions(
   const schoolIds = await visibleSchoolIds(session);
   // decision 0007: the marketplace is behind the platform's COMPETITIONS switch; the school's own never are.
   const marketplaceOn = await featureOn("COMPETITIONS");
-  const platformLock = marketplaceOn ? await lockOf("COMPETITIONS", session) : null;
+  // decision 0012, decision 3: a reader from whom the marketplace is hidden at their school gets no platform rows and no
+  // lock, so neither a list nor a card; the school's own competitions as for anyone.
+  const lock = marketplaceOn ? await lockStateOf("COMPETITIONS", session) : null;
+  const platformLock = lock && !lock.hidden ? lock.plan : null;
 
   const competitions = await db.competition.findMany({
     where: {
       status: "PUBLISHED",
-      OR: [...(marketplaceOn && platformLock === null ? [{ organizerSchoolId: null }] : []), { organizerSchoolId: { in: schoolIds } }],
+      OR: [...(marketplaceOn && lock === null ? [{ organizerSchoolId: null }] : []), { organizerSchoolId: { in: schoolIds } }],
     },
     orderBy: [{ registrationClosesAt: "asc" }, { createdAt: "desc" }],
     take: 200,

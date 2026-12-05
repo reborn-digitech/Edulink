@@ -1,11 +1,12 @@
 import "server-only";
 import type { Prisma } from "@prisma/client";
-import type { SearchHit, SearchResults } from "@edulink/contracts";
+import { PLATFORM_FEATURES, type SearchHit, type SearchResults } from "@edulink/contracts";
 import { db } from "./db";
 import type { ActiveContext } from "./session";
 import { listFeed } from "./bulletin";
 import { readerIsFixture } from "./fixtures";
-import { NAV, QUICK_ACTIONS } from "./nav";
+import { hiddenByFeature, NAV, QUICK_ACTIONS } from "./nav";
+import { hiddenFor } from "./platform-features";
 import { ROLE_META, type Role } from "./constants";
 import { getT } from "./i18n/server";
 import type { Translate } from "./i18n/dictionary";
@@ -345,6 +346,18 @@ function searchPages(ctx: ActiveContext, q: string, limit: number, t: Translate,
   return hits;
 }
 
+/**
+ * The pages of features hidden from this person at their school (decision 0012, decision 3 and point 22): the menu drops
+ * their entries, so the search offers none of them either. An entry of several features goes only when every one of them
+ * is hidden; a feature switched off for everyone is left as the search has always left it.
+ */
+async function featureHiddenHrefs(ctx: ActiveContext): Promise<string[]> {
+  if (!ctx.role) return [];
+  const hidden = await hiddenFor(ctx);
+  if (hidden.length === 0) return [];
+  return hiddenByFeature(NAV[ctx.role], PLATFORM_FEATURES.filter((code) => !hidden.includes(code)));
+}
+
 /* -------------------------------------------------------------------------- */
 /* The whole                                                                   */
 /* -------------------------------------------------------------------------- */
@@ -353,12 +366,13 @@ export async function searchEverything(ctx: ActiveContext, opts: { q: string; li
   const q = opts.q.trim();
   const limit = Math.max(1, Math.min(50, opts.limit));
   const t = await getT();
-  const [people, posts, messages, papers, hidden] = await Promise.all([
+  const [people, posts, messages, papers, hidden, featureHidden] = await Promise.all([
     searchPeople(ctx, q, limit, t),
     searchPosts(ctx, q, limit),
     searchMessages(ctx, q, limit, t),
     searchPapers(ctx, q, limit, t),
     kindHiddenHrefs(ctx),
+    featureHiddenHrefs(ctx),
   ]);
-  return { q, people, posts, messages, papers, pages: searchPages(ctx, q, limit, t, hidden) };
+  return { q, people, posts, messages, papers, pages: searchPages(ctx, q, limit, t, [...hidden, ...featureHidden]) };
 }

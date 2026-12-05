@@ -138,7 +138,8 @@ function featureAnswer(e: Endpoint, role: Role | null): { status: 404 | 402; cod
 /** The same for a person (a role variant's: their own entitlements decide a plan; owner-batch-item13). */
 function featureAnswerFor(e: Endpoint, role: Role | null, userId: string | null, schoolId: string | null): { status: 404 | 402; code: "FEATURE_OFF" | "PLAN_REQUIRED" } | null {
   const g = doorGate(e, { role, userId, schoolId }, gate);
-  if (g.state === "off") return { status: 404, code: "FEATURE_OFF" };
+  // Hidden from this person at their school (decision 0012, decision 3): 404 FEATURE_OFF, exactly as off.
+  if (g.state === "off" || g.state === "hidden") return { status: 404, code: "FEATURE_OFF" };
   if (g.state === "plan") return { status: 402, code: "PLAN_REQUIRED" };
   return null;
 }

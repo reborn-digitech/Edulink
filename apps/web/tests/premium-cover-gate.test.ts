@@ -37,7 +37,7 @@ const teacher: Record<string, string> = {};
 async function makeSchool(key: Key, data: Record<string, unknown>) {
   const n = Object.keys(school).length;
   school[key] = (await db.school.create({
-    data: { name: `ZZ Cover ${key} ${STAMP}`, slug: `zz-cover-${key.toLowerCase()}-${STAMP}`, code: `ZCV${n}${String(STAMP).slice(-5)}`, contactEmail: email(key.toLowerCase()), timezone: "Asia/Kolkata", isTestFixture: true, subscriptionStatus: "ACTIVE", ...data },
+    data: { name: `ZZ Cover ${key} ${STAMP}`, studentPlanOpen: true, teacherPlanOpen: true, slug: `zz-cover-${key.toLowerCase()}-${STAMP}`, code: `ZCV${n}${String(STAMP).slice(-5)}`, contactEmail: email(key.toLowerCase()), timezone: "Asia/Kolkata", isTestFixture: true, subscriptionStatus: "ACTIVE", ...data },
     select: { id: true },
   })).id;
   pupil[key] = (await db.user.create({ data: { name: `ZZ Cover Pupil ${key}`, email: email(`p-${key.toLowerCase()}`), isTestFixture: true }, select: { id: true } })).id;

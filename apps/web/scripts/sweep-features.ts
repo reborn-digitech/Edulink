@@ -22,7 +22,7 @@
  */
 import { createHash, randomBytes } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
-import { liveCover, entitledFromRows, featuresOfPlanRow, PERSON_PLANS, PLAN_FEATURES, PLATFORM_FEATURES, type FeatureCode, type PlanCode } from "@edulink/contracts";
+import { liveCover, entitledFromRows, featuresOfPlanRow, isCollegeKind, PERSON_PLANS, PLAN_FEATURES, PLATFORM_FEATURES, type FeatureCode, type PlanCode } from "@edulink/contracts";
 import { featuresOf, type Endpoint } from "../src/lib/api-catalog/types";
 
 export type GateState = {
@@ -34,6 +34,11 @@ export type GateState = {
   entitled: ReadonlyMap<string, ReadonlySet<FeatureCode>>;
   /** Per school id, the plans its premium covers now (decision 0010; person-plans.ts schoolCover, contracts liveCover). */
   covered?: ReadonlyMap<string, ReadonlySet<PlanCode>>;
+  /**
+   * Per school id, the plans people may enroll in there (decision 0012; person-plans.ts schoolEnrolment): the school's
+   * two switches, a college's Teachers off. A school not named here is enabled for neither.
+   */
+  enrolment?: ReadonlyMap<string, ReadonlySet<PlanCode>>;
 };
 
 /**
@@ -42,8 +47,11 @@ export type GateState = {
  */
 export type Who = { role: string | null; userId: string | null; schoolId?: string | null };
 
-/** What the gate makes of a caller at a surface: open, off for the platform, or locked behind a plan. */
-export type Gate = { state: "open" } | { state: "off"; feature: FeatureCode } | { state: "plan"; feature: FeatureCode; plan: PlanCode };
+/**
+ * What the gate makes of a caller at a surface: open, off for the platform, locked behind a plan, or hidden — locked, at
+ * a school not enabled for the plan (decision 0012, decision 3), which every surface answers as it answers off.
+ */
+export type Gate = { state: "open" } | { state: "off"; feature: FeatureCode } | { state: "plan"; feature: FeatureCode; plan: PlanCode } | { state: "hidden"; feature: FeatureCode };
 
 const isFeature = (code: string): code is FeatureCode => (PLATFORM_FEATURES as readonly string[]).includes(code);
 const isPlan = (code: string): code is PlanCode => (PERSON_PLANS as readonly string[]).includes(code);
@@ -54,7 +62,7 @@ export async function readGateState(db: PrismaClient, userIds: readonly string[]
   // plan lists today that the window names no row for, and a revoked row keeps its feature shut.
   const live = { validFrom: { lte: now }, validTo: { gt: now } };
   const select = { userId: true, feature: true, planCode: true, revokedAt: true } as const;
-  const [features, plans, rows, premium] = await Promise.all([
+  const [features, plans, rows, premium, enrolling] = await Promise.all([
     db.platformFeature.findMany({ select: { code: true, enabled: true } }),
     db.personPlan.findMany({ select: { code: true, active: true, features: true } }),
     // "everyone": the page sweep mints its actors as it goes, so it reads every live row (a small table) once.
@@ -65,6 +73,8 @@ export async function readGateState(db: PrismaClient, userIds: readonly string[]
         : Promise.resolve([]),
     // Premium's cover (decision 0010): the schools with a switch on, as the server reads them on each request.
     db.school.findMany({ where: { OR: [{ premiumStudents: true }, { premiumTeachers: true }] }, select: { id: true, kind: true, premiumStudents: true, premiumTeachers: true, subscriptionStatus: true, removedAt: true } }),
+    // Who may enroll (decision 0012): the schools with an enrolment switch on, their switches and kind alone, as the server reads them.
+    db.school.findMany({ where: { OR: [{ studentPlanOpen: true }, { teacherPlanOpen: true }] }, select: { id: true, kind: true, studentPlanOpen: true, teacherPlanOpen: true } }),
   ]);
   const byUser = new Map<string, typeof rows>();
   for (const r of rows) byUser.set(r.userId, [...(byUser.get(r.userId) ?? []), r]);
@@ -79,6 +89,7 @@ export async function readGateState(db: PrismaClient, userIds: readonly string[]
     activePlans: new Set(plans.filter((p) => p.active && isPlan(p.code)).map((p) => p.code as PlanCode)),
     entitled,
     covered: new Map(premium.map((s) => [s.id, new Set<PlanCode>(liveCover({ kind: s.kind, premiumStudents: s.premiumStudents, premiumTeachers: s.premiumTeachers, status: s.subscriptionStatus, removed: s.removedAt !== null }))])),
+    enrolment: new Map(enrolling.map((s) => [s.id, new Set<PlanCode>([...(s.studentPlanOpen ? ["STUDENT" as const] : []), ...(s.teacherPlanOpen && !isCollegeKind(s.kind) ? ["TEACHER" as const] : [])])])),
   };
 }
 
@@ -92,16 +103,23 @@ export function planNeeded(role: string | null, code: FeatureCode): PlanCode | n
   return PLAN_FEATURES[role].includes(code) ? role : null;
 }
 
-/** platform-features.ts `accessTo`: open as soon as one feature of the list is on and not locked for this caller. */
+/**
+ * platform-features.ts `accessTo`: open as soon as one feature of the list is on and not locked for this caller; a lock
+ * is hidden (person-plans.ts planLockStateFor) where the caller's school is not enabled for a Student or Teacher plan,
+ * never with no school; and for a list the states rank open, then plan, then hidden, then off.
+ */
 export function accessFor(codes: readonly FeatureCode[], who: Who, s: GateState): Gate {
   let locked: { feature: FeatureCode; plan: PlanCode } | null = null;
+  let hidden: FeatureCode | null = null;
   for (const code of codes) {
     if (!s.on.has(code)) continue;
     const plan = planNeeded(who.role, code);
     if (!plan || !s.activePlans.has(plan) || (who.schoolId && s.covered?.get(who.schoolId)?.has(plan)) || (who.userId !== null && s.entitled.get(who.userId)?.has(code))) return { state: "open" };
-    locked ??= { feature: code, plan };
+    if (plan !== "EXPERT" && who.schoolId && !s.enrolment?.get(who.schoolId)?.has(plan)) hidden ??= code;
+    else locked ??= { feature: code, plan };
   }
-  return locked ? { state: "plan", ...locked } : { state: "off", feature: codes[0]! };
+  if (locked) return { state: "plan", ...locked };
+  return hidden ? { state: "hidden", feature: hidden } : { state: "off", feature: codes[0]! };
 }
 
 /** The switch alone (platform-features.ts `assertFeatureSwitchOn`): what a lapsed plan keeps open. */

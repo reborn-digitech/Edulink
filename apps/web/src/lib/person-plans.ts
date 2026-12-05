@@ -3,6 +3,7 @@ import { cache } from "react";
 import {
   liveCover,
   entitledFromRows,
+  isCollegeKind,
   featuresOfPlanRow,
   GRANT_LIST_MAX,
   PERSON_PLANS,
@@ -175,7 +176,8 @@ export const schoolCover = cache(async (schoolId: string): Promise<ReadonlySet<P
  * plan is not active, when the school the person is judged at covers that plan (premium, decision 0010: rule 1, a step
  * after the inactive-plan answer and before the signed-out one), or when the person holds an entitlement covering now.
  * `schoolId` is the session's school, or a child's for a guardian's reading. Does not read the platform switch — `mayUse`
- * (platform-features.ts) does that first.
+ * (platform-features.ts) does that first. The plan the person LACKS, hidden from them or not: what they meet for it, the
+ * card or nothing at all, is planLockStateFor's answer.
  */
 export async function planLockFor(code: FeatureCode, who: { userId: string | null; role?: Role | null; schoolId?: string | null }): Promise<PlanCode | null> {
   const plan = planNeeded(who.role, code);
@@ -184,6 +186,39 @@ export async function planLockFor(code: FeatureCode, who: { userId: string | nul
   if (who.schoolId && (await schoolCover(who.schoolId)).has(plan)) return null;
   if (!who.userId) return plan;
   return (await entitledFeatures(who.userId)).has(code) ? null : plan;
+}
+
+/**
+ * WHO MAY ENROLL AT A SCHOOL, as its people's plans read it (decision 0012, decision 3 and point 22): the school's two
+ * enrolment switches, a college's Teachers off, since college teachers hold no plan. Read once per request, on read,
+ * never stored. It reads the two switches and the school's kind alone, never its status, its recording, its terms or its
+ * renewal (decision 7): a school is enabled or not whatever else stands.
+ */
+export const schoolEnrolment = cache(async (schoolId: string): Promise<{ students: boolean; teachers: boolean }> => {
+  const s = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } });
+  if (!s) return { students: false, teachers: false };
+  return { students: s.studentPlanOpen, teachers: s.teacherPlanOpen && !isCollegeKind(s.kind) };
+});
+
+/**
+ * A plan this person lacks for a feature, and whether the feature is HIDDEN from them there (decision 0012, decision 3):
+ * a STUDENT or TEACHER whose school is not enabled for their plan is answered as if the feature were not there, never
+ * with the plan card or a price. The Expert plan has no school and is never hidden, and neither is anything for a
+ * session that names no school, which is answered as before (the brief's choice).
+ */
+export type PlanLock = { plan: PlanCode; hidden: boolean };
+
+/**
+ * WHAT THIS PERSON MEETS FOR THIS FEATURE: planLockFor's steps, every one of them first, then the hidden step. So a
+ * plan held works anywhere (decision 5), a school's premium cover still opens the feature while it lasts, and nothing is
+ * hidden while the plan is not asked for: the hidden step is reached only by a person who would otherwise meet the card.
+ */
+export async function planLockStateFor(code: FeatureCode, who: { userId: string | null; role?: Role | null; schoolId?: string | null }): Promise<PlanLock | null> {
+  const plan = await planLockFor(code, who);
+  if (!plan) return null;
+  if (plan === "EXPERT" || !who.schoolId) return { plan, hidden: false };
+  const open = await schoolEnrolment(who.schoolId);
+  return { plan, hidden: plan === "STUDENT" ? !open.students : !open.teachers };
 }
 
 /** What the plan card shows: the prices and what the plan includes. */

@@ -190,17 +190,18 @@ async function check(actor: Actor | null, path: string, expected = 200, note = "
   // lands on another page of the same feature, is let stand — the person meets the not-found there.
   const g = actor ? pageGate(path, { role: actor.role, userId: actor.userId, schoolId: actor.schoolId }, gate) : null;
   const alsoOk: number[] = [];
-  if (g?.state === "off") {
+  // Hidden from this person at their school (decision 0012, decision 3) is answered as off: the app's not-found.
+  if (g?.state === "off" || g?.state === "hidden") {
     if (expected === 307) alsoOk.push(307);
     expected = 404;
-    note = `${note} [feature ${g.feature} off: the app's not-found${alsoOk.length ? ", or the page's own redirect" : ""}]`.trim();
+    note = `${note} [feature ${g.feature} ${g.state === "off" ? "off" : "hidden here"}: the app's not-found${alsoOk.length ? ", or the page's own redirect" : ""}]`.trim();
   }
   const { status, loc, body } = await hit(actor, path);
   // A locked page is the layout's plan card in place of its children: a plain 200 that carries the card. The pages under
   // a plan return nothing while the person lacks it (website-two, 16 Oct 2026), so no not-found marker rides along.
   const planCard = g?.state === "plan" && expected === 200;
   const ok = (status === expected || alsoOk.includes(status)) && (!planCard || (status === 200 && body.includes('data-testid="plan-card"')));
-  if (ok && g?.state === "off") gatedLines.off++;
+  if (ok && (g?.state === "off" || g?.state === "hidden")) gatedLines.off++;
   if (ok && planCard) gatedLines.plan++;
   if (planCard) note = `${note} [${g.feature} locked: the ${g.plan} plan card]`.trim();
   results.push({

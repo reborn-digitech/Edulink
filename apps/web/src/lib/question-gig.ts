@@ -1,7 +1,7 @@
 import { AccessError } from "./tenancy";
 import { db } from "./db"; // quiz-board (11 Oct 2026): the payee door reads what is owed
 import { accessTo, featureOn, mayUse, type WhoLike } from "./platform-features";
-import { FeatureOffError, PlanRequiredError } from "./access-error";
+import { FeatureHiddenError, FeatureOffError, PlanRequiredError } from "./access-error";
 
 /**
  * THE TEACHERS' QUESTION GIG, behind one switch (the owner, 10 October 2026): the generated bank is
@@ -27,11 +27,13 @@ export async function questionGigOpen(who: WhoLike): Promise<boolean> {
 
 /**
  * For the doors and actions: 404 FEATURE_OFF while the gig is off, and (16 Oct 2026) 402 PLAN_REQUIRED while it is
- * on and the teacher does not hold the TEACHER plan (src/lib/person-plans.ts). Call after the role check.
+ * on and the teacher does not hold the TEACHER plan (src/lib/person-plans.ts); and while it is hidden from the teacher at
+ * their school (decision 0012, decision 3), the off answer, its sentence included. Call after the role check.
  */
 export async function assertQuestionGigOpen(who: WhoLike): Promise<void> {
   const access = await accessTo(["QUESTION_GIG"], who);
   if (access.state === "off") throw new FeatureOffError("QUESTION_GIG", "quizReview.gigClosed");
+  if (access.state === "hidden") throw new FeatureHiddenError("QUESTION_GIG", "quizReview.gigClosed");
   if (access.state === "plan") throw new PlanRequiredError(access.plan, "QUESTION_GIG");
 }
 

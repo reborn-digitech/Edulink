@@ -135,6 +135,15 @@ export const meSchema = z.object({
    * an older server says nothing (nothing locked), and an older phone ignores it.
    */
   locked: z.array(platformFeatureSchema).optional(),
+  /**
+   * The features in `features` HIDDEN from this person at their school (decision 0012, decision 3 and point 22): they lack
+   * the plan, and their school is not enabled for it. Their tabs, entries and search hits go, and their doors answer 404
+   * FEATURE_OFF, as a feature switched off for everyone does; none of them is ever in `locked`, so no priced card is drawn
+   * for them. `onceSets`: whether a pupil from whom practice is hidden has a set a teacher assigned, which keeps the
+   * pupil's Practice entry for those sets alone (decision 0012, decision 8). Optional: an older server says nothing
+   * (nothing hidden), and an older phone ignores it.
+   */
+  hidden: z.object({ features: z.array(platformFeatureSchema), onceSets: z.boolean() }).optional(),
 });
 export type Me = z.infer<typeof meSchema>;
 
