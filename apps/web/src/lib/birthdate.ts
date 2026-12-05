@@ -3,6 +3,7 @@ import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
+import { uncheckedSchoolRefusal } from "./unchecked-school";
 import { ageInYears, parseDateOnly } from "./dates";
 import { adultCutoff } from "./adulthood";
 import type { ActiveContext } from "./session";
@@ -63,6 +64,11 @@ export async function setMemberBirthdate(
   const before = member.user.birthdate?.toISOString().slice(0, 10) ?? null;
   const after = parsed.date?.toISOString().slice(0, 10) ?? null;
   if (before === after) return { ok: true };
+  // A school the operator has not checked does not set, change or clear the date of birth of a person who is or was at
+  // another school or college here, or who has a child at one (decision 0013, rule 1). Asked last, after every other
+  // answer of this writer, and before anything is written.
+  const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
+  if (unchecked) return { ok: false, errorKey: unchecked };
 
   await db.user.update({
     where: { id: member.userId },

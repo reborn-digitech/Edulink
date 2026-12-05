@@ -10,9 +10,13 @@ import { useT } from "@/lib/i18n";
 
 /**
  * The operator's mark, given or withdrawn — a plain confirm either way, as
- * restore has. Neither direction ends anything: approving opens one door,
- * and withdrawing shuts it again without touching a pupil already brought
- * over. The typed-name ritual stays with removal, which does end things.
+ * restore has. Neither direction ends anything: approving lets the school
+ * bring over, by PEN and date of birth, a pupil who has an account from another
+ * school, and set, change or remove the date of birth or the legal name of a
+ * person who is or was at another school or college here, or who has a child at
+ * one (decision 0013, rule 1); withdrawing stops both again without touching a
+ * pupil already brought over. The typed-name ritual stays with removal, which
+ * does end things.
  */
 export function VerifySchool({ schoolId, verified }: { schoolId: string; verified: boolean }) {
   const t = useT();

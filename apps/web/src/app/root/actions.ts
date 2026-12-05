@@ -164,7 +164,10 @@ export async function restoreSchoolAction(schoolId: string): Promise<Result> {
 
 /**
  * Gives or withdraws the operator's mark that a school has been checked —
- * what lets it bring over a pupil who already has an account elsewhere.
+ * what lets it bring over, by PEN and date of birth, a pupil who has an account
+ * from another school, and set, change or remove the date of birth or the legal
+ * name of a person who is or was at another school or college here, or who has
+ * a child at one (decision 0013, rule 1).
  */
 export async function setSchoolVerifiedAction(schoolId: string, verified: boolean): Promise<Result> {
   try {

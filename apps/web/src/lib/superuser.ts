@@ -861,13 +861,13 @@ export async function restoreSchool(
 /**
  * The operator's mark on a school: somebody has checked that it is real.
  *
- * WHAT THE MARK OPENS is one thing, and `mayBringOver` in pen.ts is where it
- * is read: a school may attach a membership to a pupil's EXISTING account, by
- * student code or PEN, only if it carries this mark. Anybody can register a
- * school and be its admin at once, so without the mark a self-registered
- * school adds new pupils and does everything else, and cannot reach a child
- * who already has an account elsewhere. The security assessment of 2026-09-24
- * put the check in; nothing in the app could set the mark until this.
+ * WHAT THE MARK OPENS (decision 0013, rule 1): bringing over, by PEN and date
+ * of birth, a pupil who has an account from another school (`mayBringOver` in
+ * pen.ts); and setting, changing or removing the date of birth or the legal
+ * name of a person who is or was at another school or college here, or who has
+ * a child at one (`uncheckedSchoolRefusal` in unchecked-school.ts). The
+ * security assessment of 2026-09-24 put the check in; nothing in the app could
+ * set the mark until this.
  *
  * WITHDRAWING IS THE SAME DOOR, the other way, for a mark given by mistake.
  * It ends nothing: pupils already brought over keep their memberships, and a

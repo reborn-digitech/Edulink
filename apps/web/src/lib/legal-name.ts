@@ -4,6 +4,7 @@ import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
+import { uncheckedSchoolRefusal } from "./unchecked-school";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -60,6 +61,10 @@ export async function correctLegalName(ctx: ActiveContext, membershipId: string,
   });
   if (!member) return { ok: false, errorKey: "refusal.notAMemberHere" };
   if (member.user.name === name) return { ok: true, changed: false };
+  // A school the operator has not checked does not correct the legal name of a person who is or was at another school or
+  // college here, or who has a child at one (decision 0013, rule 1). Asked last, before anything is written.
+  const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
+  if (unchecked) return { ok: false, errorKey: unchecked };
 
   await db.user.update({ where: { id: member.userId }, data: { name } });
   await audit({

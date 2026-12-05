@@ -69,7 +69,9 @@ let closedRecordId = "";
 
 beforeAll(async () => {
   for (const s of ["a", "b"] as const) {
-    ids[s] = (await db.school.create({ data: { name: `ZZ TA-RL Access ${s.toUpperCase()} ${STAMP}`, slug: `zz-ta-rl-access-${s}-${STAMP}`, code: `ZZRLA${s.toUpperCase()}${STAMP}`, contactEmail: MAIL(`office-${s}`), timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
+    // B, the school that has the pupil now, holds the operator's check (decision 0013, rule 1): the pupil was at A, and a
+    // school not checked does not correct the legal name of a person who was at another school.
+    ids[s] = (await db.school.create({ data: { name: `ZZ TA-RL Access ${s.toUpperCase()} ${STAMP}`, slug: `zz-ta-rl-access-${s}-${STAMP}`, code: `ZZRLA${s.toUpperCase()}${STAMP}`, contactEmail: MAIL(`office-${s}`), timezone: "Asia/Kolkata", isTestFixture: true, ...(s === "b" ? { verifiedAt: new Date() } : {}) }, select: { id: true } })).id;
   }
   await user("adminA", "ZZ RL Admin A");
   await member("adminA", "a", "ADMIN");

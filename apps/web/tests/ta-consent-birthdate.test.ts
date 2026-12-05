@@ -19,6 +19,9 @@ const old = { schoolId: "", adminUserId: "", adminM: "", leftM: "" };
 
 beforeAll(async () => {
   c = await makeCollege("birth");
+  // The college the person attends holds the operator's check (decision 0013, rule 1): the person has a place, left, at
+  // another school, and a college not checked does not set their date of birth.
+  await c.db.school.update({ where: { id: c.schoolId }, data: { verifiedAt: new Date() } });
   old.schoolId = (await c.db.school.create({ data: { name: `ZZ TA-175 Old School ${c.stamp}`, slug: `zz-ta175-old-${c.stamp}`, code: `ZT175${String(c.stamp).slice(-6)}`, contactEmail: `zz-tacons-birth-oldoffice-${c.stamp}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true }, select: { id: true } })).id;
   old.adminUserId = (await c.db.user.create({ data: { name: "ZZ TA-175 Old Admin", email: `zz-tacons-birth-oldadmin-${c.stamp}@test.invalid`, prefs: "{}" }, select: { id: true } })).id;
   old.adminM = (await c.db.membership.create({ data: { userId: old.adminUserId, schoolId: old.schoolId, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id;
