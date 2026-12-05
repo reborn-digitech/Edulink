@@ -395,6 +395,10 @@ export async function redeemFirstSignIn(rawHandle: string, rawCode: string, newP
     return { ok: true, userId: user.id, schoolId, role: "STUDENT" };
   }
 
+  // A first sign-in code is asked the one test again as it is typed (decision 0013, rule 1), as the office's reset code
+  // is asked its own above: an account that is or was at another school, or has a child at one, opens nothing by it.
+  if (await hasLifeElsewhere(user.id, schoolId)) return generic;
+
   await db.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(newPassword) } });
   await revokeAllAccess(user.id, { tokens: true });
 
