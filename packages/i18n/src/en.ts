@@ -2683,6 +2683,7 @@ export const en = {
     penChangeNotNeeded: "There is no PEN on record yet; the admin enters it on the form.",
     penChangeSame: "That is the number already on record.",
     penChangeNotFound: "There is no such PEN change.",
+    penPupilLeft: "The pupil has left the school, so a PEN can no longer be entered here.",
     penChangePupilLeft: "The pupil has left the school, so this correction can no longer be approved. The school the pupil is at now can propose it.",
     penLocked: "Entered by the school office. A correction needs the principal and a guardian to agree.",
     penEnteredBy: "Entered by the school office once; a correction needs the principal and a guardian to agree.",

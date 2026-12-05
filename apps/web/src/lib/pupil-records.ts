@@ -208,9 +208,19 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
       // The account already holds a number: its state is in the way, a 409 (TA-602).
       throw new RuleRefusal("pupilRecord.penChangeNeedsApproval", 409, undefined, "penNumber");
     } else if (!viewer.accountPen && wanted) {
-      await assignPen(viewer.studentUserId, wanted);
-      await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
-      pen = wanted;
+      // A first PEN goes onto the account only from a school where the pupil's place has not been left, as the office's
+      // writers of a date of birth and a legal name, and a change of PEN, already ask. The office's form sends the record's
+      // number back on every save: for a pupil who has left, a save that sends back the number this school's record already
+      // holds enters nothing and leaves it as it stands, and any other number is refused before anything is written.
+      const placeHere = await db.membership.findFirst({ where: { id: studentMembershipId, schoolId: viewer.schoolId, status: { not: "REMOVED" }, leftAt: null }, select: { id: true } });
+      if (!placeHere) {
+        const onRecord = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null;
+        if (wanted !== onRecord) throw new RuleRefusal("pupilRecord.penPupilLeft", 409, undefined, "penNumber");
+      } else {
+        await assignPen(viewer.studentUserId, wanted);
+        await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
+        pen = wanted;
+      }
     } else {
       pen = viewer.accountPen ?? null;
     }
