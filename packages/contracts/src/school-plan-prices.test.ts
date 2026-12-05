@@ -1,5 +1,5 @@
 /**
- * A school's price for a person's plan (decision 0012, decision 2 and point 18; R1.2): the one price function every
+ * A school's price for a person's plan (decision 0012, decision 2 and point 18): the one price function every
  * reader takes the price from, and the refusals the writer names, each before the database's CHECK could answer.
  */
 import { describe, expect, it } from "vitest";

@@ -360,7 +360,7 @@ describe("our offer's preview and the Schools tab's counts (the review of phase 
   });
 });
 
-describe("who may enroll (decision 0012; R1.2): the card's and the Schools tab's actions", () => {
+describe("who may enroll (decision 0012, decision 6): the card's and the Schools tab's actions", () => {
   const OURS = { discountBps: null, monthPaise: null, yearPaise: null };
   /** ZZ Enrol as its card reads it: nobody may enroll yet, its Student plan at 50 % off ours. */
   const asRead = { students: false, teachers: false, studentPrice: { discountBps: 5_000, monthPaise: null, yearPaise: null }, teacherPrice: OURS };

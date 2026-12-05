@@ -41,6 +41,7 @@ import {
 } from "@edulink/contracts";
 import { db } from "./db";
 import { planSaleDays } from "./plan-sale-days";
+import { lockPlanPrices } from "./plan-price-lock";
 import { audit, type AuditTx } from "./audit";
 import { assertSuperuser } from "./superuser";
 import { forTenant } from "./tenant-context";
@@ -429,7 +430,7 @@ export async function setSchoolTerms(session: ActiveContext, schoolId: string, b
 }
 
 /* -------------------------------------------------------------------------- */
-/* Who may enroll, and a school's price for each plan (decision 0012; R1.2)    */
+/* Who may enroll, and a school's price for each plan (decision 0012)          */
 /* -------------------------------------------------------------------------- */
 
 const PLANS_OPEN_SELECT = {
@@ -474,12 +475,12 @@ export function setOurPlanPricesForTests(value: Record<OpenPlan, OurPlanPrices> 
   if (!process.env.VITEST) throw new Error("setOurPlanPricesForTests is for the test suites alone");
   (globalThis as Record<string, unknown>)[PLAN_PRICES_TEST_KEY] = value;
 }
-export async function ourPlanPrices(): Promise<Record<OpenPlan, OurPlanPrices>> {
+export async function ourPlanPrices(client: Pick<typeof db, "personPlan"> = db): Promise<Record<OpenPlan, OurPlanPrices>> {
   if (process.env.VITEST) {
     const forTests = (globalThis as Record<string, unknown>)[PLAN_PRICES_TEST_KEY] as Record<OpenPlan, OurPlanPrices> | undefined;
     if (forTests) return forTests;
   }
-  const rows = await db.personPlan.findMany({ where: { code: { in: ["STUDENT", "TEACHER"] } }, select: { code: true, pricePaise: true, yearlyPricePaise: true } });
+  const rows = await client.personPlan.findMany({ where: { code: { in: ["STUDENT", "TEACHER"] } }, select: { code: true, pricePaise: true, yearlyPricePaise: true } });
   const of = (code: OpenPlan): OurPlanPrices => {
     const r = rows.find((x) => x.code === code);
     return { monthPaise: r?.pricePaise ?? 0, yearPaise: r?.yearlyPricePaise ?? 0 };
@@ -510,7 +511,7 @@ export async function readSchoolPlansOpen(session: ActiveContext, schoolId: stri
   return plansOpenView(row, await ourPlanPrices());
 }
 
-/** The plan switches of the schools a list shows, for the Schools tab's rows (R1.2 item 7); a college's Teachers switch reads off. */
+/** The plan switches of the schools a list shows, for the Schools tab's rows (decision 0012, decision 6); a college's Teachers switch reads off. */
 export async function plansOpenForSchools(session: ActiveContext, schoolIds: string[]): Promise<Map<string, { students: boolean; teachers: boolean }>> {
   assertSuperuser(session);
   if (schoolIds.length === 0) return new Map();
@@ -520,7 +521,7 @@ export async function plansOpenForSchools(session: ActiveContext, schoolIds: str
 
 /**
  * WHO MAY ENROLL HERE, AND THE SCHOOL'S PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and
- * 26; R1.2): the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a fence test
+ * 26): the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a fence test
  * holds (tests/plans-open-columns-fence.test.ts). The operator's alone. Tied to nothing else (invariant 4): it reads the
  * school's kind and nothing of its status, its recording, its terms or its renewal, so a school whose terms are not
  * set, or that is Suspended or Ended, takes it as any other. A college has no Teachers switch and no Teacher price.
@@ -533,12 +534,14 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   const row = await db.school.findUnique({ where: { id: schoolId }, select: PLANS_OPEN_SELECT });
   if (!row) return refusal("root.noSuchSchool");
   if (row.removedAt) return refusal("root.schoolWasRemoved");
-  const read = { students: row.studentPlanOpen, teachers: row.teacherPlanOpen, studentPrice: studentPriceOf(row), teacherPrice: teacherPriceOf(row) };
+  const college = isCollegeKind(row.kind);
+  // What the form was drawn from is what the reader answers (plansOpenView): at a college, no Teachers switch and our
+  // Teacher price, whatever the row's own Teacher columns hold, so an answer read can always be sent back.
+  const read = { students: row.studentPlanOpen, teachers: college ? false : row.teacherPlanOpen, studentPrice: studentPriceOf(row), teacherPrice: college ? OUR_PLAN_PRICE : teacherPriceOf(row) };
   const expect = body.expect;
   if (expect.students !== read.students || expect.teachers !== read.teachers || !samePrice(expect.studentPrice, read.studentPrice) || !samePrice(expect.teacherPrice, read.teacherPrice)) {
     return refusal("root.plansOpenChangedMeanwhile");
   }
-  const college = isCollegeKind(row.kind);
   if (college && body.teachers === true) return refusal("root.teacherPlanOpenAtCollege");
   if (college && body.teacherPrice && !samePrice(body.teacherPrice, OUR_PLAN_PRICE)) return refusal("root.planPriceTeacherAtCollege");
   const ours = await ourPlanPrices();
@@ -559,8 +562,9 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
     data.studentPlanMonthPaise = body.studentPrice.monthPaise;
     data.studentPlanYearPaise = body.studentPrice.yearPaise;
   }
-  if (body.teacherPrice && !samePrice(body.teacherPrice, read.teacherPrice)) {
-    priced.TEACHER = { before: read.teacherPrice, after: body.teacherPrice };
+  // Against the row's own columns, so that a college's save puts back a Teacher setting it can hold none of.
+  if (body.teacherPrice && !samePrice(body.teacherPrice, teacherPriceOf(row))) {
+    priced.TEACHER = { before: teacherPriceOf(row), after: body.teacherPrice };
     data.teacherPlanDiscountBps = body.teacherPrice.discountBps;
     data.teacherPlanMonthPaise = body.teacherPrice.monthPaise;
     data.teacherPlanYearPaise = body.teacherPrice.yearPaise;
@@ -572,6 +576,17 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   try {
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as typeof db;
+      // Our price is judged again under the plans' lock, read through this transaction (the test seam still first), so a
+      // change of ours committed since the read above is seen, and no school's price is left above ours (lockPlanPrices).
+      const pricedPlans = Object.keys(priced) as OpenPlan[];
+      if (pricedPlans.length > 0) {
+        await lockPlanPrices(t, pricedPlans);
+        const oursNow = await ourPlanPrices(t);
+        for (const plan of pricedPlans) {
+          const problem = planPriceProblem(oursNow[plan], priced[plan]!.after);
+          if (problem) throw new ChangedMeanwhile(PLAN_PRICE_REFUSAL_KEY[problem]);
+        }
+      }
       const moved = await t.school.updateMany({
         where: {
           id: schoolId,
@@ -602,7 +617,7 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
 }
 
 /**
- * One enrolment switch over 1 to 100 schools (R1.2 item 6), its own act apart from bulkTerms, whose loop writes the
+ * One enrolment switch over 1 to 100 schools (decision 0012, decision 6), its own act apart from bulkTerms, whose loop writes the
  * school's log and tells the offices. A college is skipped for Teachers, and a school not found or removed is skipped;
  * a school already as asked is left. Each school changed is compared and set on its switch as read, with one row in the
  * operator's log; nothing goes to the school's log, and nobody is told.

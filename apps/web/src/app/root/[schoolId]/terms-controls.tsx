@@ -36,7 +36,7 @@ export type TermsControlsProps = {
   viduraOff: boolean;
   initialSheet: SheetName;
   /**
-   * Who may enroll here and each plan's setting, as read: the plans door's expect (decision 0012, R1.2). The school's page
+   * Who may enroll here and each plan's setting, as read: the plans door's expect (decision 0012, decisions 2 and 6). The school's page
    * always gives it; the plan switches and the plan prices are drawn only where it is given.
    */
   plansOpen?: { students: boolean; teachers: boolean; studentPrice: PlanPrice; teacherPrice: PlanPrice };
@@ -143,7 +143,7 @@ export function TermsControls(props: TermsControlsProps) {
   useEffect(() => {
     drawn.current = props.expect;
   });
-  // WHO MAY ENROLL HERE (decision 0012, R1.2): a plan switch moved while its write is held, drawn as the premium switch is;
+  // WHO MAY ENROLL HERE (decision 0012, decision 6): a plan switch moved while its write is held, drawn as the premium switch is;
   // its off sheet; the plans as last drawn; and the plan prices sheet with its fields and the sentence worded for them.
   const showPlans = props.plansOpen !== undefined;
   const plansOpen = props.plansOpen ?? PLANS_UNREAD;

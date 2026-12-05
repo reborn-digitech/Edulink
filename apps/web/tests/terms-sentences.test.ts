@@ -607,7 +607,7 @@ describe("the sentence under the phone's question (C7 point 7c, as C7a point 2 s
   });
 });
 
-/** Who may enroll at a school and its plan prices (decision 0012; R1.2 item 7): ZZ Premium School, its Student plan at 50 % off ours. */
+/** Who may enroll at a school and its plan prices (decision 0012, decisions 2 and 6): ZZ Premium School, its Student plan at 50 % off ours. */
 const PLANS_OPEN: SchoolPlansOpen = {
   schoolId: "s1",
   name: "ZZ Premium School",
@@ -618,7 +618,7 @@ const PLANS_OPEN: SchoolPlansOpen = {
   teacherPrice: { setting: { discountBps: null, monthPaise: null, yearPaise: null }, monthPaise: 9_900, yearPaise: 99_900 },
 };
 
-describe("who may enroll, in plain words (decision 0012; R1.2 item 7)", () => {
+describe("who may enroll, in plain words (decision 0012, decisions 2 and 6)", () => {
   it("the plan prices sheet's sentence: each plan's price there for a month and for a year before GST, then that nobody is told; at a college the Student plan alone", () => {
     expect(planPricesSentence(f, PLANS_OPEN)).toBe("The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.");
     expect(planPricesSentence(f, { ...PLANS_OPEN, college: true, teacherPrice: null })).toBe("The Student plan there costs ₹50 a month or ₹500 a year, before GST. Nobody is told.");

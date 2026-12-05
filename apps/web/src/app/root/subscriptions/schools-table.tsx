@@ -33,7 +33,7 @@ export type SchoolRow = {
   state: string;
   tone: "ok" | "info" | "warn" | "danger" | "neutral";
   seen: Seen;
-  /** Who may enroll at the school (decision 0012, R1.2), as the row read it; a college's Teachers switch reads off. The page always gives it; the plan columns are drawn only where every row has it. */
+  /** Who may enroll at the school (decision 0012, decision 6), as the row read it; a college's Teachers switch reads off. The page always gives it; the plan columns are drawn only where every row has it. */
   plans?: { students: boolean; teachers: boolean };
 };
 
@@ -68,7 +68,7 @@ export function SchoolsTable({ rows }: { rows: SchoolRow[] }) {
   const [off, setOff] = useState<{ row: SchoolRow; role: Role; sentence: string } | null>(null);
   const [bulk, setBulk] = useState<{ action: "OFF" | "OUR_PRICES"; role: Role; sentence: string | null; reason: string; schoolIds: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // WHO MAY ENROLL (decision 0012, R1.2): a plan switch moved while its write is held, drawn as a premium switch is; a row's
+  // WHO MAY ENROLL (decision 0012, decision 6): a plan switch moved while its write is held, drawn as a premium switch is; a row's
   // plan off sheet; and the bar's plan off sheet, with the schools its preview named.
   const [movedPlan, setMovedPlan] = useState<Record<string, HeldSwitch>>({});
   const [offPlan, setOffPlan] = useState<{ row: SchoolRow; role: Role; sentence: string } | null>(null);

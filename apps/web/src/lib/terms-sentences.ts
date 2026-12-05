@@ -565,7 +565,7 @@ export function notCountedLine(f: Fmt, totals: { notCounted: { notSet: number; n
 }
 
 /**
- * What a save of a school's enrolment would leave, in plain words (R1.2 item 7): the school and who may then enroll there,
+ * What a save of a school's enrolment would leave, in plain words (decision 0012, decisions 2 and 6): the school and who may then enroll there,
  * what each plan open to them costs a person there for a month and for a year before GST, and that nobody is told. In
  * this release nobody is: the first day people can buy changes that (R3.6).
  */
@@ -579,7 +579,7 @@ export function plansOpenSentence(f: Fmt, e: SchoolPlansOpen): string {
   return lines.join(" ");
 }
 
-/** A school's plan prices as its sheet would leave them (R1.2 item 7): each plan's price there for a month and for a year before GST, and that nobody is told. */
+/** A school's plan prices as its sheet would leave them (decision 0012, decision 2): each plan's price there for a month and for a year before GST, and that nobody is told. */
 export function planPricesSentence(f: Fmt, e: SchoolPlansOpen): string {
   const lines = [f.t("root.plansOpenStudentPays", { month: f.money(e.studentPrice.monthPaise), year: f.money(e.studentPrice.yearPaise) })];
   if (e.teacherPrice) lines.push(f.t("root.plansOpenTeacherPays", { month: f.money(e.teacherPrice.monthPaise), year: f.money(e.teacherPrice.yearPaise) }));

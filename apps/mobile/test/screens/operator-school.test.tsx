@@ -116,7 +116,7 @@ const TERMS = schoolTermsSchema.parse({
   bill: null,
 });
 
-/** Who may enroll at the school (decision 0012; R1.2): teachers, not students; the Student plan at 50 % off ours, the Teacher plan at ours. */
+/** Who may enroll at the school (decision 0012, decisions 2 and 6): teachers, not students; the Student plan at 50 % off ours, the Teacher plan at ours. */
 const PLANS_OPEN = schoolPlansOpenSchema.parse({
   schoolId: "s1",
   name: "ZZ Northgate",
@@ -854,7 +854,7 @@ describe("help for the office, the plan and the usage (2026-10-01)", () => {
     expect(screen.queryByText(/may have been saved/)).toBeNull();
   });
 
-  it("who may enroll (decision 0012; R1.2): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it, and no price goes from the phone", async () => {
+  it("who may enroll (decision 0012, decision 6): beside premium's switches, each asks first with the server's sentence and sends the enrolment door's body against the enrolment as read; Keep writes nothing, Confirm writes it, and no price goes from the phone", async () => {
     const SAID = "At ZZ Northgate, students and teachers may then enroll. The Student plan there costs ₹50 a month or ₹500 a year, before GST. The Teacher plan there costs ₹99 a month or ₹999 a year, before GST. Nobody is told.";
     let current = PLANS_OPEN;
     const { calls } = await mount({

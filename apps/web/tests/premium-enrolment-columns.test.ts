@@ -1,7 +1,7 @@
 /**
  * PREMIUM BY ENROLMENT, THE DATABASE (decision 0012; R1.1; prisma/migrations/20261205090000_premium_by_enrolment):
  * the CHECKs that hold a school's price for each plan and each purchase's pricing, the two switches' default, and the
- * offer's new default. Written in SQL, as the one writer that will set these columns comes after (R1.2): what is held
+ * offer's new default. Written in SQL, apart from the one writer of these columns (src/lib/school-terms.ts setSchoolPlansOpen): what is held
  * here is the database's second line, which a writer's refusal must always answer first.
  *
  * As the database's owner (tests/setup.ts). A ZZ school and a ZZ person of the suite's own, and orders named by the

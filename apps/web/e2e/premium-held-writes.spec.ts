@@ -423,7 +423,7 @@ type PlansOpen = { students: boolean; teachers: boolean; studentPrice: { setting
 const OUR_PLAN_PRICE = { discountBps: null, monthPaise: null, yearPaise: null };
 
 /**
- * Who may enroll at a school (decision 0012; R1.2): its switch turned on is held behind the toast's Undo, exactly as premium's
+ * Who may enroll at a school (decision 0012, decision 6): its switch turned on is held behind the toast's Undo, exactly as premium's
  * is. On ZZ Premium School (zz:fixtures: nobody may enroll there, both plans at our price): Students may enroll pressed on at
  * the card and undone writes nothing; pressed on again and let go with its toast, the enrolment door reads it on; put back
  * off through the door in a finally.

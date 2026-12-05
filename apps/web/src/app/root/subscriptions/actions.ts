@@ -132,7 +132,7 @@ export async function premiumSwitchAction(schoolId: string, input: unknown): Pro
 }
 
 /**
- * Who may enroll at one school and its plan prices (PUT …/plans-open; decision 0012, R1.2): a plan switch from the card, or
+ * Who may enroll at one school and its plan prices (PUT …/plans-open; decision 0012, decisions 2 and 6): a plan switch from the card, or
  * a plan's price from the card's sheet. With `preview: true` it writes nothing and answers the sentence the toast or the
  * sheet shows; without, it saves against what was read (`expect`) and answers what was done. A price alone is worded with
  * each plan's price there; a switch, with who may then enroll and what the plans open to them cost. Nobody is told.

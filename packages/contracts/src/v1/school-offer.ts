@@ -102,7 +102,7 @@ export function paysPaise(basePaise: number, discountBps: number): number {
 }
 
 /* ---------------------------------------------------------------------- */
-/* A school's price for a person's plan (decision 0012, decision 2 and point 18; R1.2)                    */
+/* A school's price for a person's plan (decision 0012, decision 2 and point 18)                          */
 /* ---------------------------------------------------------------------- */
 
 /**
@@ -129,7 +129,7 @@ export const PLAN_PRICE_REFUSALS = ["discountWithOwn", "ownNeedsBoth", "discount
 export type PlanPriceRefusal = (typeof PLAN_PRICE_REFUSALS)[number];
 
 /**
- * THE ONE PRICE FUNCTION (R1.2 item 3): what a person pays at a school for a plan, a month and a year, before GST.
+ * THE ONE PRICE FUNCTION (decision 0012, point 18): what a person pays at a school for a plan, a month and a year, before GST.
  * Ours; ours after the school's discount, each period rounded half up to the whole rupee as paysPaise rounds (₹999 at
  * 50 % is ₹500; 99 % of ₹99 is ₹1); or the school's own prices. Every reader takes the price from here: the writer's
  * preview and refusals, the card, the Plans page and the checkout.
@@ -765,7 +765,7 @@ export const officeSubscriptionSchema = z.object({
 export type OfficeSubscription = z.infer<typeof officeSubscriptionSchema>;
 
 /* ---------------------------------------------------------------------- */
-/* Who may enroll at a school, and its price for each plan (decision 0012; R1.2)                           */
+/* Who may enroll at a school, and its price for each plan (decision 0012)                                 */
 /* ---------------------------------------------------------------------- */
 
 /**

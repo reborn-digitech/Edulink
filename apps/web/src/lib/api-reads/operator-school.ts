@@ -118,6 +118,6 @@ export async function operatorAuditPage(ctx: ActiveContext, query: OperatorAudit
 const NOT_FOUND: TranslationKey[] = ["root.noSuchSchool", "root.noSuchExpert", "root.noSuchPlan", "root.noSuchPartner"];
 export function operatorRefused(result: { errorKey?: TranslationKey; errorVars?: Record<string, string | number> }): Promise<NextResponse> {
   if (result.errorKey && NOT_FOUND.includes(result.errorKey)) throw new AccessError(result.errorKey, "NOT_FOUND");
-  // A refusal's names (R1.2: the schools whose setting our price would break) go with its sentence.
+  // A refusal's names (decision 0012, point 18: the schools whose setting our price would break) go with its sentence.
   return apiRefused({ errorKey: result.errorKey ?? "root.didNotWork", errorVars: result.errorVars });
 }

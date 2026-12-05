@@ -1,5 +1,5 @@
 /**
- * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, R1.2 item 7): the two
+ * Who may enroll at a school, on its card (src/app/root/[schoolId]/terms-controls.tsx; decision 0012, decision 6): the two
  * switches "Students may enroll" and "Teachers may enroll" sit beside premium's and behave as premium's do. One turned on is
  * asked as a preview, then held behind the toast with Undo, drawn on while held: an Undo writes nothing, and the toast's going
  * writes it once, with the switch and the enrolment as the card read it. One turned off asks first in a sheet of its own,
@@ -175,7 +175,7 @@ async function hidePage(): Promise<void> {
 /** The card's own controls for this school, which wait while one of its writes is held. */
 const CONTROLS = ["card-premium-students", "card-premium-teachers", "card-plans-open-teachers", "change-subscription", "change-premium", "change-plan-prices", "record-payment"] as const;
 
-describe("who may enroll, on the school's card (decision 0012; R1.2)", () => {
+describe("who may enroll, on the school's card (decision 0012, decision 6)", () => {
   it("a switch turned on is asked as a preview, then held behind the toast with Undo and drawn on; Undo writes nothing and draws it off", async () => {
     answering();
     const host = await mount();

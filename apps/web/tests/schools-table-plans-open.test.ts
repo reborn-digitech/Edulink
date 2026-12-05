@@ -1,5 +1,5 @@
 /**
- * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, R1.2 item 7): a row's two
+ * Who may enroll, on the Schools tab (src/app/root/subscriptions/schools-table.tsx; decision 0012, decision 6): a row's two
  * switches, beside premium's in its column group, and the bar's three acts over the chosen schools, behave as premium's do. A
  * row's switch turned on is asked as a preview, then held behind the toast with Undo: an Undo writes nothing, the toast's
  * going writes it with the switches the row showed, and the page hidden sends it to the enrolment door with what the preview
@@ -154,7 +154,7 @@ async function hidePage(): Promise<void> {
 
 const BAR = ["bulk-plans-students-on", "bulk-plans-teachers-on", "bulk-plans-off"] as const;
 
-describe("who may enroll, on the Schools tab (decision 0012; R1.2)", () => {
+describe("who may enroll, on the Schools tab (decision 0012, decision 6)", () => {
   it("a row's switch turned on is asked with the switches the row showed, held behind the toast and drawn on; Undo writes nothing; let go, it is written once", async () => {
     answering();
     const host = await mount();

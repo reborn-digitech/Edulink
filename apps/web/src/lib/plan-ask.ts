@@ -32,7 +32,7 @@ import type { ActiveContext } from "./session";
  */
 const isPremiumPlan = (code: string): code is PremiumPlan => (PREMIUM_PLANS as readonly string[]).includes(code);
 
-/** Refused by name: the row moved meanwhile, or our new price would break a school's setting for the plan, naming the schools (R1.2). */
+/** Refused by name: the row moved meanwhile, or our new price would break a school's setting for the plan, naming the schools (decision 0012, point 18). */
 export type PlanAskRefusal = { ok: false; errorKey: "plans.changedMeanwhile" | (typeof SCHOOL_PRICE_REFUSALS)[number]; errorVars?: Record<string, string | number> };
 
 async function isFixtureOperator(ctx: ActiveContext): Promise<boolean> {
@@ -64,7 +64,7 @@ export async function changePersonPlan(ctx: ActiveContext, body: OperatorPersonP
     return { preview: false, plan: set.plan, changed: set.changed, move, premium: premium(told) };
   } catch (error) {
     if (error instanceof PlanChangedMeanwhile) return { ok: false, errorKey: "plans.changedMeanwhile" };
-    // Our price breaking a school's setting: the schools named carried through to the console and the phone (R1.2 item 4).
+    // Our price breaking a school's setting: the schools named carried through to the console and the phone (decision 0012, point 18).
     if (error instanceof AccessError && (SCHOOL_PRICE_REFUSALS as readonly string[]).includes(error.key)) return { ok: false, errorKey: error.key as (typeof SCHOOL_PRICE_REFUSALS)[number], errorVars: error.vars };
     throw error;
   }

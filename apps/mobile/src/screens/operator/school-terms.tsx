@@ -14,7 +14,7 @@ import { Note } from "../family/shared";
 import { OfflineDecisionNote, useOnline } from "../shared/desk";
 
 type Role = "students" | "teachers";
-/** Who may enroll at the school as the card read it: the enrolment door's own expect (decision 0012; R1.2). */
+/** Who may enroll at the school as the card read it: the enrolment door's own expect (decision 0012, decisions 2 and 6). */
 type PlansAsRead = { students: boolean; teachers: boolean; studentPrice: PlanPrice; teacherPrice: PlanPrice };
 /**
  * The question open: the switch (premium's, or who may enroll), what it was asked against, which Confirm sends back (E2), and
@@ -33,7 +33,7 @@ export function termsAsRead(terms: SchoolTerms) {
 
 /**
  * Who may enroll as read, sent back with a switch so that a school changed meanwhile is refused by name: the two switches and
- * each plan's setting as they stand, a college's Teacher plan as ours, which is all it can hold (decision 0012; R1.2).
+ * each plan's setting as they stand, a college's Teacher plan as ours, which is all it can hold (decision 0012, point 13).
  */
 export function plansAsRead(view: SchoolPlansOpen): PlansAsRead {
   return { students: view.students, teachers: view.teachers, studentPrice: view.studentPrice.setting, teacherPrice: view.teacherPrice?.setting ?? OUR_PLAN_PRICE };
@@ -71,7 +71,7 @@ type Said = { text: string; status: number; unanswered: boolean };
  * no answer says the switch may have been saved and reads the terms again. Prices, Record payment and changes for many
  * schools are the web's.
  *
- * Beside premium's, who may enroll at the school (decision 0012; R1.2 item 8): "Students may enroll" and "Teachers may enroll"
+ * Beside premium's, who may enroll at the school (decision 0012, decision 6): "Students may enroll" and "Teachers may enroll"
  * (Teachers never at a college), through the enrolment door, asked first and written on Confirm in the same way, the question
  * under its switch and the server's sentence under it. No price is set on the phone. A server that has no enrolment door
  * (it answers 404) draws no such switch.
@@ -251,7 +251,7 @@ export function TermsCard({ schoolId, name, onDone }: { schoolId: string; name: 
   // to read says so with a retry, under the switches it would have drawn.
   const plansView = plans.data;
   const plansUnread = plans.isError && !(plans.error instanceof ApiRefused && plans.error.status === 404);
-  // A college has no Teachers switch, by the enrolment door's own word for the school (decision 0012; R1.2).
+  // A college has no Teachers switch, by the enrolment door's own word for the school (decision 0012, point 13).
   const planRoles: Role[] = plansView?.college ? ["students"] : ["students", "teachers"];
 
   return (

@@ -1,12 +1,14 @@
 /**
  * WHO MAY ENROLL AT A SCHOOL, AND ITS PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and 26;
- * R1.2; src/lib/school-terms.ts setSchoolPlansOpen and bulkPlansOpen, src/lib/person-plans.ts setPersonPlan).
+ * src/lib/school-terms.ts setSchoolPlansOpen and bulkPlansOpen, src/lib/person-plans.ts setPersonPlan).
  *
  * The switches are tied to nothing else; a college has no Teachers switch; every price refusal is named by the writer,
  * never answered by the database's CHECK; a save drawn before another is refused; a switch and a price go to the
- * operator's log alone, and nobody is told. Our plan prices are the platform's rows on the database the owner tests by
- * hand: no suite saves them. The writer reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan
- * is asked through its preview alone, which writes nothing, its schools limited to the suite's own by a scope.
+ * operator's log alone, and nobody is told; what the read door answers is what a save is compared with, at a college
+ * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it then
+ * stands. Our plan prices are the platform's rows on the database the owner tests by hand: no suite saves them. The
+ * writer reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview
+ * alone, which writes nothing, its schools limited to the suite's own by a scope.
  *
  * As the database's owner (tests/setup.ts), signed in through minted sessions as the subscriptions suite does. ZZ
  * schools and people of the suite's own, removed after.
@@ -17,10 +19,12 @@ import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
 import { bulkPlansOpen, setOurPlanPricesForTests, setSchoolPlansOpen } from "@/lib/school-terms";
 import { setPersonPlan } from "@/lib/person-plans";
+import { changePersonPlan, type PlanAskRefusal } from "@/lib/plan-ask";
+import { operatorRefused } from "@/lib/api-reads/operator-school";
 import { GET as plansOpenGet, PUT as plansOpenPut } from "@/app/api/v1/operator/schools/[schoolId]/plans-open/route";
 import { POST as bulkPost } from "@/app/api/v1/operator/plans-open/bulk/route";
-import { PUT as personPlansPut } from "@/app/api/v1/operator/person-plans/route";
 import { OUR_PLAN_PRICE, type PlanPrice } from "@edulink/contracts";
+import { formatPaise } from "@edulink/i18n";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -52,6 +56,23 @@ async function expectOf(schoolId: string) {
   };
 }
 
+/**
+ * How many sessions wait for a plan's price lock (lockPlanPrices takes pg_advisory_xact_lock on hashtext of
+ * "plan-price:<plan>", one bigint key), read again every 50 ms until one does or five seconds pass.
+ */
+async function waitersOnPlanLock(plan: "STUDENT" | "TEACHER"): Promise<number> {
+  for (let i = 0; i < 100; i += 1) {
+    const [row] = await db.$queryRaw<{ n: bigint }[]>`
+      SELECT count(*) AS n FROM pg_locks l
+      WHERE l.locktype = 'advisory' AND NOT l.granted AND l.objsubid = 1
+        AND ((l.classid::bigint << 32) | l.objid::bigint) = hashtext(${`plan-price:${plan}`})::bigint`;
+    const n = Number(row?.n ?? 0);
+    if (n > 0) return n;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  return 0;
+}
+
 async function school(tag: string, data: Record<string, unknown> = {}): Promise<string> {
   const suffix = `${STAMP}`.slice(-6) + tag.slice(0, 2).toUpperCase();
   const row = await db.school.create({ data: { name: `${PREFIX} ${tag}`, slug: `zz-plopen-${tag.toLowerCase()}-${STAMP}`, code: `ZE${suffix}`, contactEmail: `zz-plopen-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, ...data }, select: { id: true } });
@@ -65,6 +86,9 @@ beforeAll(async () => {
   ids.college = await school("College", { kind: "COLLEGE" });
   ids.priced = await school("Priced");
   ids.another = await school("Another");
+  ids.sentence = await school("Sentence");
+  ids.locked = await school("Locked");
+  ids.drawn = await school("Drawn");
   ids.teacher = (await db.user.create({ data: { name: `${PREFIX} Teacher`, email: `zz-plopen-teacher-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.plain, role: "TEACHER", status: "ACTIVE" } });
   for (const role of ["ADMIN", "PRINCIPAL"] as const) {
@@ -76,18 +100,23 @@ beforeAll(async () => {
 
 beforeEach(() => setOurPlanPricesForTests(OURS));
 
+// The suite's rows are removed first, and the seam is put back whatever they meet, so that no fault in either leaves
+// the other undone.
 afterAll(async () => {
-  setOurPlanPricesForTests(null);
-  __resetCookies();
-  const schools = [ids.plain, ids.college, ids.priced, ids.another].filter(Boolean) as string[];
-  const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
-  await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
-  await db.notification.deleteMany({ where: { userId: { in: people } } });
-  await db.session.deleteMany({ where: { userId: { in: people } } });
-  await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
-  await db.school.deleteMany({ where: { id: { in: schools } } });
-  await db.user.deleteMany({ where: { id: { in: people } } });
-  await db.$disconnect();
+  try {
+    __resetCookies();
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.drawn].filter(Boolean) as string[];
+    const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
+    await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
+    await db.notification.deleteMany({ where: { userId: { in: people } } });
+    await db.session.deleteMany({ where: { userId: { in: people } } });
+    await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
+    await db.school.deleteMany({ where: { id: { in: schools } } });
+    await db.user.deleteMany({ where: { id: { in: people } } });
+    await db.$disconnect();
+  } finally {
+    setOurPlanPricesForTests(null);
+  }
 });
 
 describe("the switches", () => {
@@ -122,17 +151,24 @@ describe("the switches", () => {
   });
 
   it("a preview writes nothing and says, in plain words, who may then enroll, what the plan costs there and that nobody is told", async () => {
-    await asOperator();
-    const before = await expectOf(ids.another!);
-    const logRows = () => db.auditLog.count({ where: { targetId: ids.another, action: { startsWith: "superuser.school.plan" } } });
+    const op = await asOperator();
+    // The school's own Student price first, 50 % off ours, so that the sentence's price is the school's: ₹50 and ₹500.
+    expect(await setSchoolPlansOpen(op, ids.sentence!, { studentPrice: discount(5000), expect: await expectOf(ids.sentence!) })).toMatchObject({ changed: true });
+    const before = await expectOf(ids.sentence!);
+    const logRows = () => db.auditLog.count({ where: { targetId: ids.sentence, action: { startsWith: "superuser.school.plan" } } });
     const rowsBefore = await logRows();
-    const res = await plansOpenPut(send("PUT", `/operator/schools/${ids.another}/plans-open`, { students: true, preview: true, expect: before }), params(ids.another!));
+    const res = await plansOpenPut(send("PUT", `/operator/schools/${ids.sentence}/plans-open`, { students: true, teachers: true, preview: true, expect: before }), params(ids.sentence!));
     expect(res.status).toBe(200);
-    const body = (await res.json()) as { preview: boolean; changed: boolean; plansOpen: { students: boolean }; sentence: string };
-    expect(body).toMatchObject({ preview: true, changed: true, plansOpen: { students: true } });
-    expect(body.sentence).toContain(`${PREFIX} Another`);
-    expect(body.sentence).toContain("Nobody is told.");
-    expect(await expectOf(ids.another!)).toEqual(before);
+    const body = (await res.json()) as { preview: boolean; changed: boolean; plansOpen: { students: boolean; teachers: boolean }; sentence: string };
+    expect(body).toMatchObject({ preview: true, changed: true, plansOpen: { students: true, teachers: true } });
+    const money = (paise: number) => formatPaise(paise, "en");
+    expect(body.sentence).toBe(
+      `At ${PREFIX} Sentence, students and teachers may then enroll. ` +
+        `The Student plan there costs ${money(5_000)} a month or ${money(50_000)} a year, before GST. ` +
+        `The Teacher plan there costs ${money(19_900)} a month or ${money(199_900)} a year, before GST. ` +
+        "Nobody is told.",
+    );
+    expect(await expectOf(ids.sentence!)).toEqual(before);
     expect(await logRows()).toBe(rowsBefore);
   });
 
@@ -213,10 +249,77 @@ describe("our price may not break a school's setting (setPersonPlan, through its
     expect(await refusal(setPersonPlan(op, { code: "TEACHER", pricePaise: 0, yearlyPricePaise: 199_900 }, { preview: true, scope }))).toBe(`plans.priceZeroWithSchoolSetting ${PREFIX} Another`);
   });
 
-  it("at the door, the refusal carries the school's name in the caller's words", async () => {
-    await asOperator();
-    const res = await personPlansPut(send("PUT", "/operator/person-plans", { code: "TEACHER", pricePaise: 4_900, yearlyPricePaise: 49_900, preview: true }));
+  it("the door's refusal carries the school's name in the caller's words (changePersonPlan, its schools limited to the suite's own, and operatorRefused)", async () => {
+    const op = await asOperator();
+    // The case's own setting: the Teacher plan at 99 % off ours at Another, whatever the cases before it left.
+    expect(await setSchoolPlansOpen(op, ids.another!, { teacherPrice: discount(9900), expect: await expectOf(ids.another!) })).toMatchObject({ preview: false, plansOpen: { teacherPrice: { setting: discount(9900) } } });
+    const refused = await changePersonPlan(op, { code: "TEACHER", pricePaise: 4_900, yearlyPricePaise: 49_900, preview: true }, { schoolIds: [ids.another!] });
+    expect(refused).toMatchObject({ ok: false, errorKey: "plans.priceSchoolDiscountUnderOne" });
+    const res = await operatorRefused(refused as PlanAskRefusal);
     expect(res.status).toBe(422);
     expect(((await res.json()) as { error: string }).error).toContain(`${PREFIX} Another`);
+  });
+});
+
+describe("our price and a school's price, judged under one lock for each plan", () => {
+  it("a school's own price saved while our price is being lowered waits for the plan's lock, then is judged against our price as it then stands: refused by name, writing nothing", async () => {
+    const op = await asOperator();
+    const drawn = await expectOf(ids.locked!);
+    let release: () => void = () => undefined;
+    const released = new Promise<void>((resolve) => (release = resolve));
+    let held: () => void = () => undefined;
+    const holding = new Promise<void>((resolve) => (held = resolve));
+    // A second operator's save of our Student price, holding the plan's lock until the case lets it commit.
+    const second = db.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${"plan-price:STUDENT"}))`;
+        held();
+        await released;
+      },
+      { maxWait: 10_000, timeout: 30_000 },
+    );
+    await holding;
+    let saving: Promise<unknown> = Promise.resolve("not sent");
+    try {
+      // Judged first against ours as read, ₹99 a month and ₹999 a year: ₹90 and ₹900 are not above it.
+      saving = setSchoolPlansOpen(op, ids.locked!, { studentPrice: own(9_000, 90_000), reason: "ZZ lock", expect: drawn });
+      saving.catch(() => undefined);
+      expect(await waitersOnPlanLock("STUDENT"), "the school's save waits for the plan's lock").toBeGreaterThan(0);
+      // The second operator's save leaves our Student price at ₹80 a month and ₹800 a year, and commits.
+      setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
+    } finally {
+      release();
+      await second;
+    }
+    expect(await saving).toEqual({ ok: false, errorKey: "root.planPriceOwnAboveOurs" });
+    expect(await expectOf(ids.locked!)).toEqual(drawn);
+    expect(await db.auditLog.count({ where: { targetId: ids.locked, action: "superuser.school.planPrice" } })).toBe(0);
+  }, 30_000);
+});
+
+describe("what the read door answers is what a save is compared with", () => {
+  it("at a school and at a college, the form's expect built from the read door's answer is taken by the write door; at a college whose own Teacher columns hold a switch and a price, a save puts them back to none", async () => {
+    await asOperator();
+    // A college whose own Teacher columns hold what a college cannot have; the read door answers no switch and our price.
+    await db.school.update({ where: { id: ids.college! }, data: { teacherPlanOpen: true, teacherPlanDiscountBps: 1000 } });
+    const drawnFrom = async (schoolId: string) => {
+      const res = await plansOpenGet(new Request(`${P}/operator/schools/${schoolId}/plans-open`), params(schoolId));
+      expect(res.status).toBe(200);
+      const read = (await res.json()) as { students: boolean; teachers: boolean; studentPrice: { setting: PlanPrice }; teacherPrice: { setting: PlanPrice } | null };
+      return { students: read.students, teachers: read.teachers, studentPrice: read.studentPrice.setting, teacherPrice: read.teacherPrice?.setting ?? OUR_PLAN_PRICE };
+    };
+    for (const [label, schoolId] of [["the school", ids.drawn!], ["the college", ids.college!]] as const) {
+      const drawn = await drawnFrom(schoolId);
+      const res = await plansOpenPut(send("PUT", `/operator/schools/${schoolId}/plans-open`, { students: !drawn.students, expect: drawn }), params(schoolId));
+      expect(res.status, label).toBe(200);
+    }
+    const res = await plansOpenPut(send("PUT", `/operator/schools/${ids.college}/plans-open`, { teachers: false, teacherPrice: OUR_PLAN_PRICE, expect: await drawnFrom(ids.college!) }), params(ids.college!));
+    expect(res.status).toBe(200);
+    expect(await db.school.findUniqueOrThrow({ where: { id: ids.college! }, select: { teacherPlanOpen: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true } })).toEqual({
+      teacherPlanOpen: false,
+      teacherPlanDiscountBps: null,
+      teacherPlanMonthPaise: null,
+      teacherPlanYearPaise: null,
+    });
   });
 });

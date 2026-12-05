@@ -44,7 +44,7 @@ export default async function SubscriptionsPage({ searchParams }: { searchParams
   // At most two lines above the list (C5 point 6): the plans not asked for, and the features switched off for everyone.
   const info = premiumInfoLines(f, { notAsked, offForAll: offForAll.map((code) => t(FEATURE_META[code].nameKey)) });
 
-  // Who may enroll at each school listed (decision 0012, R1.2), beside its premium switches.
+  // Who may enroll at each school listed (decision 0012, decision 6), beside its premium switches.
   const plans = await plansOpenForSchools(session, list.rows.map((r) => r.schoolId));
   const rows: SchoolRow[] = list.rows.map((r) => ({
     id: r.schoolId,

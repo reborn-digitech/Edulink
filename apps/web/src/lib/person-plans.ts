@@ -21,6 +21,7 @@ import {
 } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { db } from "./db";
+import { lockPlanPrices } from "./plan-price-lock";
 import { audit, type AuditTx } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./access-error";
@@ -346,7 +347,7 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
     active: change.active ?? row.active,
   };
   const changed = next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise || next.active !== row.active;
-  // Our price may not break a school's setting for the plan (decision 0012 point 18; R1.2 item 4), judged in the preview too.
+  // Our price may not break a school's setting for the plan (decision 0012, point 18), judged in the preview too.
   if ((change.code === "STUDENT" || change.code === "TEACHER") && (next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise)) {
     await refuseBreakingSchoolPrices(change.code, { monthPaise: next.pricePaise, yearPaise: next.yearlyPricePaise }, opts.scope);
   }
@@ -357,6 +358,12 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
   if (changed) {
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
+      // Judged again under the plan's lock, the schools read through this transaction, so a school's price saved since the
+      // judgement above is seen and ours is never left below it (plan-price-lock.ts; decision 0012, point 18).
+      if ((change.code === "STUDENT" || change.code === "TEACHER") && (next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise)) {
+        await lockPlanPrices(tx, [change.code]);
+        await refuseBreakingSchoolPrices(change.code, { monthPaise: next.pricePaise, yearPaise: next.yearlyPricePaise }, opts.scope, tx);
+      }
       const moved = await tx.personPlan.updateMany({
         where: { id: row.id, active: row.active, pricePaise: row.pricePaise, yearlyPricePaise: row.yearlyPricePaise },
         data: { ...next, updatedByUserId: ctx.user.id },
@@ -379,7 +386,7 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
   return { plan, changed, activeMoved };
 }
 
-/** The refusals of our price that name the schools whose setting it would break (R1.2 item 4). */
+/** The refusals of our price that name the schools whose setting it would break (decision 0012, point 18). */
 export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans.priceBelowSchoolOwn", "plans.priceSchoolDiscountUnderOne"] as const;
 
 /**
@@ -388,9 +395,9 @@ export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans
  * leave under ₹1 once rounded are each refused, naming the schools (in that order, the first that holds). A school
  * removed from the server is not read. `scope` limits the schools read to a suite's own, as premiumAskEffect's does.
  */
-async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: OurPlanPrices, scope?: { schoolIds: string[] }): Promise<void> {
+async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: OurPlanPrices, scope?: { schoolIds: string[] }, client: Pick<typeof db, "school"> = db): Promise<void> {
   const columns = plan === "STUDENT" ? ({ d: "studentPlanDiscountBps", m: "studentPlanMonthPaise", y: "studentPlanYearPaise" } as const) : ({ d: "teacherPlanDiscountBps", m: "teacherPlanMonthPaise", y: "teacherPlanYearPaise" } as const);
-  const schools = await db.school.findMany({
+  const schools = await client.school.findMany({
     where: { removedAt: null, ...(scope ? { id: { in: scope.schoolIds } } : {}), OR: [{ [columns.d]: { not: null } }, { [columns.m]: { not: null } }, { [columns.y]: { not: null } }] },
     select: { name: true, studentPlanDiscountBps: true, studentPlanMonthPaise: true, studentPlanYearPaise: true, teacherPlanDiscountBps: true, teacherPlanMonthPaise: true, teacherPlanYearPaise: true },
     orderBy: { name: "asc" },

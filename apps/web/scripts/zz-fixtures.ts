@@ -2311,7 +2311,7 @@ export async function buildTimetable(
 /* a school with premium on (decision 0010; the brief's C4 (ii))               */
 /* -------------------------------------------------------------------------- */
 
-/** Nobody may enroll at the school, and both plans at our price: the enrolment switches off and no plan-price setting (decision 0012; R1.2). */
+/** Nobody may enroll at the school, and both plans at our price: the enrolment switches off and no plan-price setting (decision 0012, decisions 2 and 6). */
 const PLANS_SHUT = {
   studentPlanOpen: false,
   teacherPlanOpen: false,
@@ -2341,7 +2341,7 @@ async function buildPremiumSchool(ctx: Ctx) {
   });
   // Both premium switches on, Active with no renewal, no paid day, no paid year's start and no payment reference, and the terms
   // not set (no own price or discount, no note), as e2e/premium-held-writes.spec.ts expects it; nobody may enroll there and
-  // both plans at our price (decision 0012; R1.2), as that file's enrolment case expects it; put back on every run,
+  // both plans at our price (decision 0012, decisions 2 and 6), as that file's enrolment case expects it; put back on every run,
   // since a case that fails before its restore can leave them moved. A payment writes the status, the renewal, the paid day,
   // the paid year's start and the reference.
   await db.school.update({
@@ -2389,7 +2389,7 @@ async function buildSouthbank(ctx: Ctx) {
     brandPrimary: "#b45309",
   });
   // Premium off for students and teachers, as e2e/premium-held-writes.spec.ts expects it, and nobody may enroll there with both
-  // plans at our price (decision 0012; R1.2); put back on every run, since a case that fails before its restore can leave a
+  // plans at our price (decision 0012, decisions 2 and 6); put back on every run, since a case that fails before its restore can leave a
   // switch on.
   await db.school.update({ where: { id: school.id }, data: { premiumStudents: false, premiumTeachers: false, ...PLANS_SHUT } });
 

@@ -39,7 +39,7 @@ export async function TermsCard({
   const view = await readSchoolTerms(session, schoolId);
   if ("ok" in view) return null;
   const [offer, last, today, plans, ourPlans] = await Promise.all([readOffer(), lastTermsChange(session, schoolId), schoolDay(session, schoolId), readSchoolPlansOpen(session, schoolId), ourPlanPrices()]);
-  // Who may enroll there and its plan prices (decision 0012; R1.2), as the card's controls send them back: drawn where they
+  // Who may enroll there and its plan prices (decision 0012, decisions 2 and 6), as the card's controls send them back: drawn where they
   // are read, so that a school removed since the page was read loses those controls and keeps the rest of its card.
   const plansOpen = "ok" in plans ? undefined : { students: plans.students, teachers: plans.teachers, studentPrice: plans.studentPrice.setting, teacherPrice: plans.teacherPrice?.setting ?? OUR_PLAN_PRICE };
   const college = isCollegeKind(view.kind);
