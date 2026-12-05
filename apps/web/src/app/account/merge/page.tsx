@@ -104,6 +104,11 @@ export default async function MergeAccountsPage() {
         </Card>
       )}
 
+      {/* Decision 0013, rule 2, said before a password is typed. */}
+      <p className="text-sm font-medium text-fg" data-testid="merge-rule">
+        {t("merge.rule")}
+      </p>
+
       <MergeForm />
     </div>
   );

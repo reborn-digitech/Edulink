@@ -674,7 +674,8 @@ describe("a parent with two accounts", () => {
     const oldParent = await db.user.create({
       data: {
         email: THIRD_EMAIL,
-        name: "Ade Osei",
+        // The same legal name as the account that will survive: two accounts are joined only where it is (decision 0013, rule 2).
+        name: "Amara Osei",
         passwordHash: await hashPassword(PASSWORD),
         prefs: "{}",
       },

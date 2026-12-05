@@ -60,10 +60,13 @@ export async function holderOf(pen: string): Promise<PenHolder | null> {
  * `holds` names the PEN the account must hold when the number is written: left
  * out, no condition; null, the account must hold none; a number, it must hold
  * that one. The condition is part of the write itself, so the number is written
- * only onto an account that holds what the caller named. Where the write
- * touches no row, it is said which condition failed: the account does not hold
- * the PEN named (`pupilRecord.penChangedMeanwhile`), or there is no such account
- * (a fault, never answered as a refusal).
+ * only onto an account that holds what the caller named, and never onto an
+ * account joined into another; a write that waited on a joining's lock reads
+ * both conditions again once the lock is let go. Where the write touches
+ * no row, it is said which condition failed: the account has been joined into
+ * another (`pupilRecord.penAccountJoined`), it does not hold the PEN named
+ * (`pupilRecord.penChangedMeanwhile`), or there is no such account (a fault,
+ * never answered as a refusal).
  */
 export async function assignPen(userId: string, pen: string | null, opts: { client?: Pick<typeof db, "user">; holds?: string | null } = {}): Promise<void> {
   const client = opts.client ?? db;
@@ -73,10 +76,11 @@ export async function assignPen(userId: string, pen: string | null, opts: { clie
     if (other && other.id !== userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "penNumber");
   }
   const condition = opts.holds === undefined ? {} : { penNumber: opts.holds };
-  const { count } = await client.user.updateMany({ where: { id: userId, ...condition }, data: { penNumber: pen } });
+  const { count } = await client.user.updateMany({ where: { id: userId, mergedIntoUserId: null, ...condition }, data: { penNumber: pen } });
   if (count === 1) return;
-  const account = await client.user.findUnique({ where: { id: userId }, select: { id: true } });
+  const account = await client.user.findUnique({ where: { id: userId }, select: { mergedIntoUserId: true } });
   if (!account) throw new Error(`assignPen: there is no account ${userId}`);
+  if (account.mergedIntoUserId) throw new RuleRefusal("pupilRecord.penAccountJoined", 409, undefined, "penNumber");
   throw new RuleRefusal("pupilRecord.penChangedMeanwhile", 409, undefined, "penNumber");
 }
 

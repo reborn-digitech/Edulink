@@ -337,8 +337,8 @@ export default async function AccountPage({
       {/*
         Signposted from the account page and nowhere else, because the actor is
         the person. It is here rather than buried because the people who need it
-        do not know the word "merge" — they know "I changed school and had to
-        start again", which is what the description says.
+        do not know the word "merge" — they know "a second login of my own",
+        which is what the description says.
       */}
       <Card>
         <CardHeader

@@ -8,9 +8,13 @@ import {
   type MergePreview,
   type MergeResult,
 } from "@/lib/account-merge";
-import { getT } from "@/lib/i18n/server";
+import { getLocale, getT } from "@/lib/i18n/server";
 import { refusalText } from "@/lib/i18n/refusal";
+import { formatDateKey } from "@/lib/dates";
 import { ROLE_META, type Role } from "@/lib/constants";
+
+/** A date of birth in a refusal's part, in the reader's form, as the house writes a day (src/lib/dates.ts, formatDateKey). */
+const BIRTH_DAY: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
 
 /**
  * The two steps, and there are deliberately two.
@@ -34,10 +38,16 @@ async function refused(refusal: MergeRefusal): Promise<{ ok: false; error: strin
     vars.role = t(ROLE_META[vars.role as Role].labelKey);
   }
   if (vars.school === "") vars.school = t("refusal.theSameSchool");
-  return {
-    ok: false,
-    error: refusalText(t, { errorKey: refusal.errorKey, errorVars: vars, retryAfterSeconds: refusal.retryAfterSeconds }),
-  };
+  const lead = refusalText(t, { errorKey: refusal.errorKey, errorVars: vars, retryAfterSeconds: refusal.retryAfterSeconds });
+  // Decision 0013, rule 2: after the lead, a sentence for each fact of the two accounts that does not match and what can
+  // be done, each in the reader's language and its dates in the reader's form.
+  const locale = refusal.parts?.length ? await getLocale() : undefined;
+  const parts = (refusal.parts ?? []).map((part) => {
+    const partVars: Record<string, string> = { ...(part.vars ?? {}) };
+    for (const name of part.dateVars ?? []) if (partVars[name]) partVars[name] = formatDateKey(partVars[name], BIRTH_DAY, locale);
+    return t(part.key, partVars);
+  });
+  return { ok: false, error: [lead, ...parts].join(" ") };
 }
 
 type CheckOut = Exclude<MergePreview, MergeRefusal> | { ok: false; error: string };

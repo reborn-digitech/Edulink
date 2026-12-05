@@ -39,7 +39,9 @@ import type { ActiveContext } from "./session";
  * reactions and remark messages; and (TA-039) conversations and their
  * messages, meeting bookings, placement applications' student and SSO
  * identities. A recruiter's account, session earnings and a live plan are
- * refused by name instead (`refusal.mergeHeldByPerson`).
+ * refused by name instead (`refusal.mergeHeldByPerson`). Two accounts are
+ * joined only where their legal name, date of birth and PEN match (decision
+ * 0013, rule 2; `joinFactsRefusal`).
  *
  * WHAT DOES NOT MOVE, each for its own reason:
  *   - Credentials — password, sessions, tokens, push subscriptions. They are
@@ -95,7 +97,14 @@ export type MergeRefusal = {
   errorVars?: Record<string, string | number>;
   /** Set on a rate refusal: the boundary composes "{hint}" from it. */
   retryAfterSeconds?: number;
+  /**
+   * Set where the two accounts' facts do not match (decision 0013, rule 2): one sentence for each fact that does not,
+   * in the order legal name, date of birth, PEN, then what can be done. `dateVars` names the vars that hold a day
+   * (YYYY-MM-DD), which the boundary writes in the reader's form.
+   */
+  parts?: MergePart[];
 };
+export type MergePart = { key: TranslationKey; vars?: Record<string, string>; dateVars?: string[] };
 export type MergePreview = { ok: true; other: OtherAccount } | MergeRefusal;
 
 export type MergeCounts = {
@@ -117,6 +126,55 @@ export type MergeResult = { ok: true; counts: MergeCounts } | MergeRefusal;
  * care; it must not be worse.
  */
 const GENERIC = "refusal.mergeGeneric" as const;
+
+/* -------------------------------------------------------------------------- */
+/* The three facts (decision 0013, rule 2)                                     */
+/* -------------------------------------------------------------------------- */
+
+/** What rule 2 compares of each account: the legal name, the date of birth and the PEN. */
+export type JoinFacts = { name: string; birthdate: Date | null; penNumber: string | null };
+
+/**
+ * A legal name as rule 2 compares it: its NFC form, runs of white space made one space, trimmed and lower-cased. So
+ * capitals, extra spaces and how the same letters are encoded are set aside, and marks and accents are not. An empty name
+ * matches nothing.
+ */
+function comparableName(name: string): string | null {
+  const plain = name.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+  return plain.length > 0 ? plain : null;
+}
+
+/** A date of birth as the office's writer compares it (birthdate.ts): its day. */
+const dayOf = (date: Date | null): string | null => (date ? date.toISOString().slice(0, 10) : null);
+
+/**
+ * Two accounts are joined only where their legal names are the same, their dates of birth are the same or neither has
+ * one, and neither holds a PEN (decision 0013, rule 2). Answers null where all three match, or the one refusal that says
+ * each of them that does not, with what can be done where something can: where either account holds a PEN, the PEN's
+ * sentence alone, since correcting the name or the date would not let the two be joined. Never a PEN's digits.
+ */
+export function joinFactsRefusal(kept: JoinFacts, other: JoinFacts): MergeRefusal | null {
+  const parts: MergePart[] = [];
+  const keptName = comparableName(kept.name);
+  const namesDiffer = keptName === null || keptName !== comparableName(other.name);
+  if (namesDiffer) parts.push({ key: "refusal.mergeNamesDiffer", vars: { kept: kept.name, other: other.name } });
+  const keptDay = dayOf(kept.birthdate);
+  const otherDay = dayOf(other.birthdate);
+  const datesDiffer = keptDay !== otherDay;
+  if (keptDay && otherDay && datesDiffer) parts.push({ key: "refusal.mergeDatesDiffer", vars: { kept: keptDay, other: otherDay }, dateVars: ["kept", "other"] });
+  else if (keptDay && !otherDay) parts.push({ key: "refusal.mergeDateOnThisOnly", vars: { kept: keptDay }, dateVars: ["kept"] });
+  else if (otherDay && !keptDay) parts.push({ key: "refusal.mergeDateOnOtherOnly", vars: { other: otherDay }, dateVars: ["other"] });
+  const penHere = kept.penNumber !== null;
+  const penThere = other.penNumber !== null;
+  if (penHere && penThere) parts.push({ key: "refusal.mergePenOnBoth" });
+  else if (penHere) parts.push({ key: "refusal.mergePenOnThis" });
+  else if (penThere) parts.push({ key: "refusal.mergePenOnOther" });
+  if (parts.length === 0) return null;
+  if (penThere) parts.push({ key: "refusal.mergePenOtherBringOver" });
+  else if (penHere) parts.push({ key: "refusal.mergePenNeverJoined" });
+  else parts.push({ key: "refusal.mergeOfficeMayCorrect" });
+  return { ok: false, errorKey: "refusal.mergeFactsDiffer", parts };
+}
 
 /* -------------------------------------------------------------------------- */
 /* Authentication of the other side                                            */
@@ -176,6 +234,8 @@ async function authenticate(ctx: ActiveContext, input: MergeInput): Promise<Auth
       mergedIntoUserId: true,
       isSuperuser: true,
       totpEnabledAt: true,
+      birthdate: true,
+      penNumber: true,
     },
   });
 
@@ -317,6 +377,14 @@ async function authenticate(ctx: ActiveContext, input: MergeInput): Promise<Auth
     return { ok: false, errorKey: "refusal.mergeHeldByPerson" };
   }
 
+  // Decision 0013, rule 2: last, after every refusal above and so after the proof, the three facts of the two rows as
+  // the database holds them; the account in use is read by its id, never from the session's copy, which holds no date
+  // and no PEN.
+  const kept = await db.user.findUnique({ where: { id: ctx.user.id }, select: { name: true, birthdate: true, penNumber: true } });
+  if (!kept) return { ok: false, errorKey: GENERIC };
+  const differ = joinFactsRefusal(kept, other);
+  if (differ) return differ;
+
   return {
     ok: true,
     schoolIds,
@@ -354,7 +422,7 @@ async function authenticate(ctx: ActiveContext, input: MergeInput): Promise<Auth
 export async function previewMerge(ctx: ActiveContext, input: MergeInput): Promise<MergePreview> {
   const result = await authenticate(ctx, input);
   if (!result.ok) {
-    return { ok: false, errorKey: result.errorKey, errorVars: result.errorVars, retryAfterSeconds: result.retryAfterSeconds };
+    return { ok: false, errorKey: result.errorKey, errorVars: result.errorVars, retryAfterSeconds: result.retryAfterSeconds, parts: result.parts };
   }
   return { ok: true, other: result.other };
 }
@@ -387,8 +455,19 @@ type MergeTx = {
   ssoIdentity: { updateMany(args: unknown): Promise<{ count: number }> };
   session: { updateMany(args: unknown): Promise<{ count: number }> };
   authToken: { deleteMany(args: unknown): Promise<{ count: number }> };
-  user: { update(args: unknown): Promise<unknown> };
+  user: {
+    update(args: unknown): Promise<unknown>;
+    findMany(args: unknown): Promise<(JoinFacts & { id: string; disabledAt: Date | null; mergedIntoUserId: string | null })[]>;
+  };
+  $queryRaw(query: TemplateStringsArray, ...values: unknown[]): Promise<unknown>;
 };
+
+/** Thrown inside the joining's transaction where what is read under the lock refuses it: nothing has moved. */
+class JoinRefusedUnderLock extends Error {
+  constructor(readonly refusal: MergeRefusal) {
+    super(refusal.errorKey);
+  }
+}
 
 /**
  * Does it. One transaction, bound to every school either account touches.
@@ -409,7 +488,7 @@ type MergeTx = {
 export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Promise<MergeResult> {
   const auth = await authenticate(ctx, input);
   if (!auth.ok) {
-    return { ok: false, errorKey: auth.errorKey, errorVars: auth.errorVars, retryAfterSeconds: auth.retryAfterSeconds };
+    return { ok: false, errorKey: auth.errorKey, errorVars: auth.errorVars, retryAfterSeconds: auth.retryAfterSeconds, parts: auth.parts };
   }
 
   const { other, schoolIds } = auth;
@@ -431,120 +510,137 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
 
   const bound = [...new Set([...schoolIds, ...recordSchoolIds, ...guardianSchoolIds])];
 
-  const counts = await forTenant(
-    { schoolIds: bound, userId: keeperId, joinCode: null, isSuperuser: false },
-    () =>
-      db.$tenantTransaction(async (rawTx) => {
-        const tx = rawTx as MergeTx;
+  let counts: MergeCounts;
+  try {
+    counts = await forTenant(
+      { schoolIds: bound, userId: keeperId, joinCode: null, isSuperuser: false },
+      () =>
+        db.$tenantTransaction(async (rawTx) => {
+          const tx = rawTx as MergeTx;
 
-        // Counted by school, not by row: a former pupil's STUDENT and ALUMNUS memberships are one school.
-        const movedSchools = new Set((await tx.membership.findMany({ where: { userId: other.userId }, select: { schoolId: true } })).map((m) => m.schoolId));
-        const moved = await tx.membership.updateMany({
-          where: { userId: other.userId },
-          data: { userId: keeperId },
-        });
-        const schools = { count: moved.count > 0 ? movedSchools.size : 0 };
+          // Judged again under the lock (decision 0013, rule 2): the two User rows are locked in the order of their ids and
+          // read again. Both must still be open (the account in use may have been joined into a third in another tab), and
+          // the three facts must still match; otherwise nothing moves.
+          for (const id of [keeperId, other.userId].sort()) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${id} FOR UPDATE`;
+          const rows = await tx.user.findMany({ where: { id: { in: [keeperId, other.userId] } }, select: { id: true, name: true, birthdate: true, penNumber: true, disabledAt: true, mergedIntoUserId: true } });
+          const keptRow = rows.find((row) => row.id === keeperId);
+          const otherRow = rows.find((row) => row.id === other.userId);
+          if (!keptRow || !otherRow || keptRow.disabledAt || keptRow.mergedIntoUserId || otherRow.disabledAt || otherRow.mergedIntoUserId) throw new JoinRefusedUnderLock({ ok: false, errorKey: GENERIC });
+          const differ = joinFactsRefusal(keptRow, otherRow);
+          if (differ) throw new JoinRefusedUnderLock(differ);
 
-        const certificates = await tx.schoolRecord.updateMany({
-          where: { studentUserId: other.userId },
-          data: { studentUserId: keeperId },
-        });
-
-        /**
-         * Guardianships, minus the ones that would collide.
-         *
-         * `@@unique([parentUserId, studentMembershipId])`, and a parent who
-         * linked to the same child from both of their accounts is the ordinary
-         * way this happens rather than a strange one. The duplicate is dropped
-         * instead of moved: after the merge it would be the same person linked
-         * to the same child twice, which is a row with no meaning.
-         */
-        const existing = await tx.guardianship.findMany({
-          where: { parentUserId: keeperId },
-          select: { id: true, studentMembershipId: true },
-        });
-        const held = existing.map((row) => row.studentMembershipId);
-        if (held.length > 0) {
-          await tx.guardianship.deleteMany({
-            where: { parentUserId: other.userId, studentMembershipId: { in: held } },
+          // Counted by school, not by row: a former pupil's STUDENT and ALUMNUS memberships are one school.
+          const movedSchools = new Set((await tx.membership.findMany({ where: { userId: other.userId }, select: { schoolId: true } })).map((m) => m.schoolId));
+          const moved = await tx.membership.updateMany({
+            where: { userId: other.userId },
+            data: { userId: keeperId },
           });
-        }
-        const children = await tx.guardianship.updateMany({
-          where: { parentUserId: other.userId },
-          data: { parentUserId: keeperId },
-        });
+          const schools = { count: moved.count > 0 ? movedSchools.size : 0 };
 
-        /**
-         * Authorship. Bulletin decides "is this mine?" on `authorUserId`, so
-         * without this a child's own posts stop being theirs the day they merge
-         * — they could not edit or delete their own work, and the app would
-         * quietly disagree with itself about who wrote it.
-         *
-         * Safe from unique collisions because `authenticate` has already
-         * refused any pair of accounts sharing a school, and every unique key
-         * here (`Reaction`'s postId+userId+kind) is school-scoped.
-         */
-        const posts = await tx.post.updateMany({
-          where: { authorUserId: other.userId },
-          data: { authorUserId: keeperId },
-        });
-        await tx.comment.updateMany({
-          where: { authorUserId: other.userId },
-          data: { authorUserId: keeperId },
-        });
-        await tx.reaction.updateMany({
-          where: { userId: other.userId },
-          data: { userId: keeperId },
-        });
-        await tx.remarkMessage.updateMany({
-          where: { authorUserId: other.userId },
-          data: { authorUserId: keeperId },
-        });
+          const certificates = await tx.schoolRecord.updateMany({
+            where: { studentUserId: other.userId },
+            data: { studentUserId: keeperId },
+          });
 
-        /**
-         * TA-039: the rest of what is keyed to the PERSON. Left on the closed account, a parent's conversations
-         * vanished from the kept account's list and a teacher's reply reached nobody, a meeting booked was
-         * nobody's, a college student's placement notices went to a closed id, and a Google sign-in on the old
-         * account was refused as disabled.
-         *
-         * Conversations: a room both accounts are in keeps the kept account's place; the rest move. Their pair
-         * key names the old id, so it is cleared and the room is keyed again, with the kept id, the first time
-         * it is opened (conversations.ts keys an unkeyed room on the way past).
-         */
-        const shared = (await tx.conversationParticipant.findMany({ where: { userId: keeperId }, select: { conversationId: true } })).map((row) => row.conversationId);
-        if (shared.length > 0) {
-          await tx.conversationParticipant.deleteMany({ where: { userId: other.userId, conversationId: { in: shared } } });
-        }
-        await tx.conversation.updateMany({ where: { pairKey: { not: null }, participants: { some: { userId: other.userId } } }, data: { pairKey: null } });
-        await tx.conversationParticipant.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
-        await tx.conversationMessage.updateMany({ where: { authorUserId: other.userId }, data: { authorUserId: keeperId } });
-        await tx.meetingBooking.updateMany({ where: { parentUserId: other.userId }, data: { parentUserId: keeperId } });
-        // The application itself rides on the membership, which has moved; the person it notifies follows.
-        await tx.driveApplication.updateMany({ where: { studentUserId: other.userId }, data: { studentUserId: keeperId } });
-        await tx.ssoIdentity.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
+          /**
+           * Guardianships, minus the ones that would collide.
+           *
+           * `@@unique([parentUserId, studentMembershipId])`, and a parent who
+           * linked to the same child from both of their accounts is the ordinary
+           * way this happens rather than a strange one. The duplicate is dropped
+           * instead of moved: after the merge it would be the same person linked
+           * to the same child twice, which is a row with no meaning.
+           */
+          const existing = await tx.guardianship.findMany({
+            where: { parentUserId: keeperId },
+            select: { id: true, studentMembershipId: true },
+          });
+          const held = existing.map((row) => row.studentMembershipId);
+          if (held.length > 0) {
+            await tx.guardianship.deleteMany({
+              where: { parentUserId: other.userId, studentMembershipId: { in: held } },
+            });
+          }
+          const children = await tx.guardianship.updateMany({
+            where: { parentUserId: other.userId },
+            data: { parentUserId: keeperId },
+          });
 
-        // The old account stops being a way in, in the same breath as it stops
-        // being a person. Sessions revoked and tokens destroyed, so a magic
-        // link already sitting in an inbox is dead too.
-        await tx.session.updateMany({
-          where: { userId: other.userId, revokedAt: null },
-          data: { revokedAt: now },
-        });
-        await tx.authToken.deleteMany({ where: { userId: other.userId } });
+          /**
+           * Authorship. Bulletin decides "is this mine?" on `authorUserId`, so
+           * without this a child's own posts stop being theirs the day they merge
+           * — they could not edit or delete their own work, and the app would
+           * quietly disagree with itself about who wrote it.
+           *
+           * Safe from unique collisions because `authenticate` has already
+           * refused any pair of accounts sharing a school, and every unique key
+           * here (`Reaction`'s postId+userId+kind) is school-scoped.
+           */
+          const posts = await tx.post.updateMany({
+            where: { authorUserId: other.userId },
+            data: { authorUserId: keeperId },
+          });
+          await tx.comment.updateMany({
+            where: { authorUserId: other.userId },
+            data: { authorUserId: keeperId },
+          });
+          await tx.reaction.updateMany({
+            where: { userId: other.userId },
+            data: { userId: keeperId },
+          });
+          await tx.remarkMessage.updateMany({
+            where: { authorUserId: other.userId },
+            data: { authorUserId: keeperId },
+          });
 
-        await tx.user.update({
-          where: { id: other.userId },
-          data: { disabledAt: now, mergedIntoUserId: keeperId, mergedAt: now },
-        });
+          /**
+           * TA-039: the rest of what is keyed to the PERSON. Left on the closed account, a parent's conversations
+           * vanished from the kept account's list and a teacher's reply reached nobody, a meeting booked was
+           * nobody's, a college student's placement notices went to a closed id, and a Google sign-in on the old
+           * account was refused as disabled.
+           *
+           * Conversations: a room both accounts are in keeps the kept account's place; the rest move. Their pair
+           * key names the old id, so it is cleared and the room is keyed again, with the kept id, the first time
+           * it is opened (conversations.ts keys an unkeyed room on the way past).
+           */
+          const shared = (await tx.conversationParticipant.findMany({ where: { userId: keeperId }, select: { conversationId: true } })).map((row) => row.conversationId);
+          if (shared.length > 0) {
+            await tx.conversationParticipant.deleteMany({ where: { userId: other.userId, conversationId: { in: shared } } });
+          }
+          await tx.conversation.updateMany({ where: { pairKey: { not: null }, participants: { some: { userId: other.userId } } }, data: { pairKey: null } });
+          await tx.conversationParticipant.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
+          await tx.conversationMessage.updateMany({ where: { authorUserId: other.userId }, data: { authorUserId: keeperId } });
+          await tx.meetingBooking.updateMany({ where: { parentUserId: other.userId }, data: { parentUserId: keeperId } });
+          // The application itself rides on the membership, which has moved; the person it notifies follows.
+          await tx.driveApplication.updateMany({ where: { studentUserId: other.userId }, data: { studentUserId: keeperId } });
+          await tx.ssoIdentity.updateMany({ where: { userId: other.userId }, data: { userId: keeperId } });
 
-        return {
-          schools: schools.count,
-          certificates: certificates.count,
-          children: children.count,
-          posts: posts.count,
-        };
-      }),
-  );
+          // The old account stops being a way in, in the same breath as it stops
+          // being a person. Sessions revoked and tokens destroyed, so a magic
+          // link already sitting in an inbox is dead too.
+          await tx.session.updateMany({
+            where: { userId: other.userId, revokedAt: null },
+            data: { revokedAt: now },
+          });
+          await tx.authToken.deleteMany({ where: { userId: other.userId } });
+
+          await tx.user.update({
+            where: { id: other.userId },
+            data: { disabledAt: now, mergedIntoUserId: keeperId, mergedAt: now },
+          });
+
+          return {
+            schools: schools.count,
+            certificates: certificates.count,
+            children: children.count,
+            posts: posts.count,
+          };
+        }),
+    );
+  } catch (error) {
+    if (error instanceof JoinRefusedUnderLock) return error.refusal;
+    throw error;
+  }
 
   /**
    * Audited once per school, and once with none.

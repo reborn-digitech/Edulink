@@ -1660,7 +1660,11 @@ use. Do it with a pupil who has a real email address.
 
 **Set the fork up first**, because it is the default outcome and not an edge
 case: after §12s, sign out and **join the new school with a code** (`/join` →
-I'm a student). That mints a SECOND account. Note both login names.
+I'm a student). That mints a SECOND account. Note both login names. Give the
+second account the same legal name as the first, and the same date of birth or
+none on both, with no PEN on either: two accounts are joined only where the
+legal name on both is the same, the date of birth on both is the same or
+missing on both, and neither holds a PEN.
 
 ### The gap, before you fix it
 
@@ -1697,6 +1701,11 @@ I'm a student). That mints a SECOND account. Note both login names.
 - ☐ **⚠️** Enter **your own** login name and password. Refused, and it says so
   plainly rather than generically — you have just proved that account is yours
 - ☐ **⚠️** Try the same merge a second time. Refused: that account is gone
+- ☐ **⚠️** Two accounts whose legal names differ: refused, after the right
+  password, each account's name said, with what an office may correct; the same
+  for dates of birth that differ; and for a PEN on either account, refused, saying
+  which account holds one, never its digits, with the PEN's own sentence and not
+  the office's
 
 ### The thing that is not there
 

@@ -507,7 +507,7 @@ export const en = {
     closeDescription: "An account is closed by asking the school, which keeps the record behind it.",
     closeAction: "How it works",
     mergeTitle: "Another account?",
-    mergeDescription: "Changed school and had to start again with a new login",
+    mergeDescription: "A second login of your own, brought onto this one where the two can be joined",
     mergeAction: "Join them",
 
     /* ------------------------------ how you sign in ----------------------- */
@@ -584,11 +584,12 @@ export const en = {
         styling on the login is given up for the same reason bold was on the
         invitation page. */
     introNamed:
-      "Changed school and started again with a new login? Bring the old one here and everything arrives on this account — {name} ({login}).",
+      "Have a second login of your own? Bring it here, and where the two can be joined, everything on it arrives on this account — {name} ({login}).",
     intro:
-      "Changed school and started again with a new login? Bring the old one here and everything arrives on this account — {name}.",
+      "Have a second login of your own? Bring it here, and where the two can be joined, everything on it arrives on this account — {name}.",
     whatComesTitle: "What comes across",
-    whatComesDescription: "Your schools, your marks, and your record from the school you left",
+    whatComesDescription: "The other account’s places at schools and colleges, its marks and its records",
+    rule: "Two accounts are joined only where the legal name on both is the same, the date of birth on both is the same or missing on both, and neither holds a PEN.",
     body1:
       "Every school the other account belonged to moves onto this one, and brings its attendance, marks and report cards with it. So does your school record — the leaving certificate your old school wrote, which is what shows your new school where you came from.",
     /* The bold lead and its follow-on are SEPARATE SENTENCES, so splitting
@@ -2687,6 +2688,7 @@ export const en = {
     penChangePupilLeft: "The pupil has left the school, so this correction can no longer be approved. The school the pupil is at now can propose it.",
     penChangeStale: "The pupil\u2019s PEN has changed since this correction was proposed, so it can no longer be approved and has been closed. The office can check the PEN on the pupil\u2019s record and correct it there if it is still wrong.",
     penChangedMeanwhile: "The pupil\u2019s PEN changed while this was being saved, so nothing was saved. Open the record again to see the PEN it holds now, and make your other changes once more.",
+    penAccountJoined: "This pupil\u2019s account changed while this was being saved, so nothing was saved. Open the record again, and make your changes once more.",
     penLocked: "Entered by the school office. A correction needs the principal and a guardian to agree.",
     penEnteredBy: "Entered by the school office once; a correction needs the principal and a guardian to agree.",
     penProposeTitle: "Propose a correction to the PEN",
@@ -3667,7 +3669,7 @@ export const en = {
     emailLooksWrong: "That does not look like an email address.",
     emailUnreceivable: "That address cannot receive mail. Use one you can read.",
     emailAlreadyYours: "That is already the address on your account.",
-    emailTakenJoin: "Another account already uses that address. If both are yours, join them together from your account page instead.",
+    emailTakenJoin: "Another account already uses that address. If both are yours, you may be able to join them from your account page instead.",
     emailClaimed: "Another account claimed that address in the meantime. Ask your school for help.",
     linkNotRenewable: "That link is not one we can renew.",
     cannotVerify: "That account cannot be verified.",
@@ -3691,6 +3693,17 @@ export const en = {
     mergeExpert: "One of these accounts is an expert account. Those hold bookings and mentorships, so they have to be joined by hand — contact support.",
     mergeHeldByPerson: "That account holds a recruiter's account, session earnings or a paid plan. Those cannot be moved by joining the accounts — contact support.",
     mergeTwoStep: "That account has two-step sign-in turned on. Sign in to it, turn two-step sign-in off on its account page, then join the two accounts.",
+    mergeFactsDiffer: "These two accounts cannot be joined yet.",
+    mergeNamesDiffer: "The legal names differ: this account holds “{kept}” and the other holds “{other}”.",
+    mergeDatesDiffer: "The dates of birth differ: this account holds {kept} and the other holds {other}.",
+    mergeDateOnThisOnly: "Only this account holds a date of birth ({kept}); the other holds none.",
+    mergeDateOnOtherOnly: "Only the other account holds a date of birth ({other}); this one holds none.",
+    mergePenOnThis: "This account holds a PEN.",
+    mergePenOnOther: "The other account holds a PEN.",
+    mergePenOnBoth: "Both accounts hold a PEN.",
+    mergePenOtherBringOver: "An account that holds a PEN is not joined into another: a school or college Shalaghar has checked can bring that account onto its roll by its PEN and date of birth instead.",
+    mergePenNeverJoined: "Two accounts are not joined where either holds a PEN.",
+    mergeOfficeMayCorrect: "The office of a school or college that has one of the two accounts on its roll may be able to correct the legal name or the date of birth so that the two are the same.",
     theSameSchool: "the same school",
 
     /* ----------------------------- membership ----------------------------- */

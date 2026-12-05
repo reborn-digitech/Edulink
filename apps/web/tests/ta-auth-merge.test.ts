@@ -103,7 +103,8 @@ describe.sequential("TA-039: joining accounts brings the person's conversations 
   beforeAll(async () => {
     const hash = await hashPassword(PASSWORD);
     ids.keeper = (await db.user.create({ data: { name: "ZZ TA Auth Parent Keeper", email: MAIL("p-keeper"), passwordHash: hash, prefs: "{}" }, select: { id: true } })).id;
-    ids.old = (await db.user.create({ data: { name: "ZZ TA Auth Parent Old", email: MAIL("p-old"), passwordHash: hash, emailVerifiedAt: new Date(), prefs: "{}" }, select: { id: true } })).id;
+    // The same legal name as the kept account's: two accounts are joined only where it is (decision 0013, rule 2).
+    ids.old = (await db.user.create({ data: { name: "ZZ TA Auth Parent Keeper", email: MAIL("p-old"), passwordHash: hash, emailVerifiedAt: new Date(), prefs: "{}" }, select: { id: true } })).id;
     ids.teacher = (await db.user.create({ data: { name: "ZZ TA Auth Teacher", email: MAIL("p-teacher"), prefs: "{}" }, select: { id: true } })).id;
     ids.pupil = (await db.user.create({ data: { name: "ZZ TA Auth Pupil", email: MAIL("p-pupil"), prefs: "{}", isMinor: true }, select: { id: true } })).id;
     await db.membership.create({ data: { userId: ids.teacher, schoolId, role: "TEACHER", status: "ACTIVE" } });
