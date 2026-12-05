@@ -4,6 +4,8 @@ import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { uncheckedSchoolRefusal } from "./unchecked-school";
+import { forSchool, forUser } from "./tenant-context";
+import { isCollegeKind } from "@edulink/contracts";
 import { ageInYears, parseDateOnly } from "./dates";
 import { adultCutoff } from "./adulthood";
 import type { ActiveContext } from "./session";
@@ -108,7 +110,53 @@ export async function setMemberBirthdate(
     url: member.role === "STUDENT" ? "/student/profile" : "/teacher/profile",
   }).catch(() => {});
 
+  await tellCheckedSchools(member.userId, ctx.schoolId);
+
   return { ok: true };
+}
+
+/**
+ * Decision 0013, rule 3: a school the operator has checked is told when another school or college changes the date of
+ * birth of a pupil on its roll. The pupil's student places at other schools, not left, on the roll or paused, are read
+ * under the pupil's own binding; each school is then read, and told, under its own binding: a school not checked is told
+ * nothing; each of its admins is sent a notice that names the pupil and nothing of the school that made the change, and
+ * its log gains one row with no actor and no address. Best-effort and never silent: a failure for one school is logged
+ * and stops none of the others; a failure for one of its admins is logged and stops neither the other admins nor that
+ * school's row; nothing of it undoes the change.
+ */
+async function tellCheckedSchools(userId: string, actingSchoolId: string): Promise<void> {
+  let places: { id: string; schoolId: string }[];
+  try {
+    places = await forUser(userId, () =>
+      db.membership.findMany({ where: { userId, role: "STUDENT", leftAt: null, status: { in: ["ACTIVE", "SUSPENDED"] }, schoolId: { not: actingSchoolId } }, select: { id: true, schoolId: true } }),
+    );
+  } catch (error) {
+    console.error("[birthdate] the schools to tell of a changed date of birth could not be read", { userId, error: error instanceof Error ? error.message : "unknown" });
+    return;
+  }
+  if (places.length === 0) return;
+  const person = await db.user.findUnique({ where: { id: userId }, select: { name: true, preferredName: true } });
+  const name = person ? (person.preferredName ?? person.name) : "";
+  for (const place of places) {
+    try {
+      await forSchool(place.schoolId, async () => {
+        const school = await db.school.findUnique({ where: { id: place.schoolId }, select: { verifiedAt: true, kind: true } });
+        if (!school?.verifiedAt) return;
+        const admins = await db.membership.findMany({ where: { schoolId: place.schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true } });
+        const bodyKey = isCollegeKind(school.kind) ? "notifBody.birthdateChangedElsewhereCollege" : "notifBody.birthdateChangedElsewhere";
+        for (const admin of admins) {
+          try {
+            await notify({ userId: admin.userId, schoolId: place.schoolId, kind: "SYSTEM", titleKey: "notifTitle.birthdateChangedElsewhere", titleVars: { name }, bodyKey, url: `/admin/people?member=${place.id}` });
+          } catch (error) {
+            console.error("[birthdate] an admin of a checked school was not told of a changed date of birth", { schoolId: place.schoolId, adminUserId: admin.userId, error: error instanceof Error ? error.message : "unknown" });
+          }
+        }
+        await audit({ schoolId: place.schoolId, actorUserId: null, action: "user.birthdate.changedElsewhere", targetType: "Membership", targetId: place.id, withoutAddress: true });
+      });
+    } catch (error) {
+      console.error("[birthdate] a checked school was not told of a changed date of birth", { schoolId: place.schoolId, error: error instanceof Error ? error.message : "unknown" });
+    }
+  }
 }
 
 /**

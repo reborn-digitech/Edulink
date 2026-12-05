@@ -329,6 +329,7 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "school.promote": "audit.schoolPromote",
   "parent.invite": "audit.parentInvite",
   "user.birthdate.set": "audit.userBirthdateSet",
+  "user.birthdate.changedElsewhere": "audit.birthdateChangedElsewhere",
   "user.legalname.set": "audit.userLegalNameSet",
   "parent.link.accept": "audit.parentLinkAccept",
   "class.cohort.remove": "audit.classCohortRemove",

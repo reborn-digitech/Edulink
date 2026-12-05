@@ -92,6 +92,8 @@ export const adminPeopleQuerySchema = z.object({
   classId: id.optional(),
   sort: z.enum(["name", "recent"]).default("name"),
   page: z.coerce.number().int().min(1).max(1000).default(1),
+  /** One member's row by the membership's id, read under the caller's school, whatever the other filters (decision 0013, rule 3's notice links to it). */
+  member: id.optional(),
 });
 
 const adminPersonSchema = z.object({

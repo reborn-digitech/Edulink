@@ -5,6 +5,7 @@ import { notify } from "./notify";
 import { audit } from "./audit";
 import { KEPT_SETTINGS_KEY } from "./modules";
 import { AccessError } from "./tenancy";
+import { getT } from "./i18n/server";
 import type { ActiveContext } from "./session";
 import { URGENT_REASONS, type AuditEntry, type ReportGroup, type ReportTarget } from "./safety-labels";
 
@@ -347,11 +348,13 @@ export async function listAudit(
     select: { id: true, name: true, preferredName: true },
   });
   const nameById = new Map(actors.map((a) => [a.id, a.preferredName ?? a.name]));
+  const t = await getT();
 
   return rows.map((row) => ({
     id: row.id,
     action: row.action,
-    actorName: row.actorUserId ? (nameById.get(row.actorUserId) ?? "Removed user") : "System",
+    // A row with no actor in the reader's language (decision 0013, rule 3's row among them); "Removed user" as it was.
+    actorName: row.actorUserId ? (nameById.get(row.actorUserId) ?? "Removed user") : t("root.systemActor"),
     targetType: row.targetType,
     targetId: row.targetId,
     meta: shownMeta(row.action, readJson<Record<string, unknown>>(row.meta, {})),

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { adminPeopleSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Icon, Loading, Row, Screen, Text } from "@/components";
@@ -16,8 +16,10 @@ import { useCollege } from "@/lib/institution";
 type PeopleRole = "" | "TEACHER" | "STUDENT" | "ADMIN" | "PRINCIPAL";
 type Status = "ACTIVE" | "SUSPENDED" | "LEFT";
 
-export function peoplePath(q: string, role: PeopleRole, status: Status, page: number): string {
+export function peoplePath(q: string, role: PeopleRole, status: Status, page: number, member?: string): string {
   const p = new URLSearchParams();
+  // One member's row, as a checked school's notice of a pupil's changed date of birth links to it.
+  if (member) p.set("member", member);
   if (q) p.set("q", q);
   if (role) p.set("role", role);
   p.set("status", status);
@@ -55,10 +57,11 @@ function Directory() {
   const [role, setRole] = useState<PeopleRole>("");
   const [status, setStatus] = useState<Status>("ACTIVE");
   const [page, setPage] = useState(1);
+  const { member } = useLocalSearchParams<{ member?: string }>();
   const query = useQuery({
-    queryKey: ["admin", "people", q, role, status, page],
+    queryKey: ["admin", "people", q, role, status, page, member ?? null],
     placeholderData: keepPreviousData,
-    queryFn: async () => adminPeopleSchema.parse(unwrap(await api().get(peoplePath(q, role, status, page)))),
+    queryFn: async () => adminPeopleSchema.parse(unwrap(await api().get(peoplePath(q, role, status, page, member)))),
   });
   const d = query.data;
   const filtered = Boolean(q || role || status !== "ACTIVE");

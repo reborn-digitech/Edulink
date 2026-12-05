@@ -42,6 +42,7 @@ export default async function DirectoryPage({
     sort?: string;
     page?: string;
     status?: string;
+    member?: string;
   }>;
 }) {
   // The reader's language, not English under a Hindi or Marathi page (QA-20).
@@ -79,8 +80,12 @@ export default async function DirectoryPage({
       })
     : null;
 
+  // One member asked for by id (decision 0013, rule 3's notice links here): that row of this school alone, whatever the
+  // other filters, a paused pupil's included; an id of another school is nobody's.
+  const member = typeof params.member === "string" && params.member.length > 0 ? params.member : null;
+
   // schoolId first and always — the filters below only ever narrow it. (§6)
-  const where: Prisma.MembershipWhereInput = {
+  const where: Prisma.MembershipWhereInput = member ? { schoolId: ctx.schoolId, id: member } : {
     schoolId: ctx.schoolId,
     ...(status === "LEFT"
       ? { leftAt: { not: null } }

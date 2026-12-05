@@ -61,6 +61,12 @@ export async function audit(
     targetType?: string;
     targetId?: string;
     meta?: Record<string, unknown>;
+    /**
+     * Write no address with the row: one written in a school's log by the act of a person who is not of that school,
+     * whose address is not the school's to read (decision 0013, rule 3: a checked school told that another school
+     * changed its pupil's date of birth). The row still goes through this function's binding and its logging.
+     */
+    withoutAddress?: boolean;
   },
   tx?: AuditTx,
 ): Promise<string | null> {
@@ -87,7 +93,7 @@ export async function audit(
      * record; a stack trace instead of a row is not.
      */
     let ip: string | null = null;
-    try {
+    if (!entry.withoutAddress) try {
       // A plain try/catch, NOT a promise .catch(): outside a request scope
       // Next throws from the headers() CALL itself, synchronously, before any
       // promise exists — so the .catch this used to be never engaged and the
@@ -187,7 +193,7 @@ export async function audit(
  */
 async function auditInTransaction(entry: Parameters<typeof audit>[0], tx: AuditTx): Promise<string> {
   let ip: string | null = null;
-  try {
+  if (!entry.withoutAddress) try {
     ip = await headers().then((hdrs) => clientAddress(hdrs));
   } catch {
     ip = null;

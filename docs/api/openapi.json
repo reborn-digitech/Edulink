@@ -3057,7 +3057,7 @@
     },
     "/api/v1/admin/people": {
       "get": {
-        "summary": "The directory, one page, with role, status, class and search filters",
+        "summary": "The directory, one page, with role, status, class and search filters; ?member= is that one member's row of the caller's school, whatever the other filters, the row a checked school's notice of a pupil's changed date of birth opens",
         "description": "Roles: ADMIN.",
         "security": [
           {
@@ -3516,6 +3516,14 @@
               "minimum": 1,
               "maximum": 1000,
               "default": 1
+            }
+          },
+          {
+            "name": "member",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/properties/classId"
             }
           }
         ]

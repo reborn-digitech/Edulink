@@ -168,7 +168,7 @@ const PEOPLE_PAGE_SIZE = 50;
 
 export async function adminPeople(
   ctx: Scoped,
-  filters: { q?: string; role?: SchoolRole; status: "ACTIVE" | "SUSPENDED" | "LEFT"; classId?: string; sort: "name" | "recent"; page: number },
+  filters: { q?: string; role?: SchoolRole; status: "ACTIVE" | "SUSPENDED" | "LEFT"; classId?: string; sort: "name" | "recent"; page: number; member?: string },
 ) {
   const query = (filters.q ?? "").trim().slice(0, 80);
   const roleFilter = filters.role && SCHOOL_ROLES.includes(filters.role) ? filters.role : null;
@@ -176,8 +176,9 @@ export async function adminPeople(
     ? await db.class.findFirst({ where: { id: filters.classId, schoolId: ctx.schoolId }, select: { id: true, name: true } })
     : null;
 
-  // schoolId first and always — the filters below only ever narrow it. (§6)
-  const where: Prisma.MembershipWhereInput = {
+  // schoolId first and always — the filters below only ever narrow it. (§6) One member asked for by id is that row of this
+  // school alone, whatever the other filters: a paused pupil's too, and an id of another school is nobody's.
+  const where: Prisma.MembershipWhereInput = filters.member ? { schoolId: ctx.schoolId, id: filters.member } : {
     schoolId: ctx.schoolId,
     ...(filters.status === "LEFT" ? { leftAt: { not: null } } : { status: filters.status, leftAt: null }),
     // Everyone but the alumni, who have a chip of their own: a school's leavers would otherwise outnumber its roll (3 Oct 2026).
