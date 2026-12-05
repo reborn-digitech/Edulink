@@ -6359,6 +6359,12 @@ export const en = {
     subscriptionFreeEnded: "Your free period ended on {date}.",
     subscriptionRenewalWas: "Your renewal date was {date}.",
     subscriptionInvoiceNote: "Shalaghar sends you an invoice; nothing is paid in the app.",
+    plansOpenBoth: "Students and teachers may enroll in a plan here.",
+    plansOpenStudents: "Students may enroll in a plan here.",
+    plansOpenTeachers: "Teachers may enroll in a plan here.",
+    plansOpenNobody: "Nobody may enroll in a plan here yet.",
+    plansOpenStudentsAdults: "Students aged eighteen or over may enroll in a plan here; guardians cannot yet buy one for a younger pupil.",
+    plansOpenBothAdults: "Teachers, and students aged eighteen or over, may enroll in a plan here; guardians cannot yet buy one for a younger pupil.",
     usageBody: "Pupils, messages and storage this month against your plan, counted once a night.",
     usageNotYet: "Not counted yet this month: the nightly count has not run.",
 

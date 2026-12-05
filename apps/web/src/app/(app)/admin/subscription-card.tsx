@@ -37,8 +37,25 @@ export function subscriptionCardLines(card: OfficeSubscription, t: Translate, mo
     }
     lines.push(...dateLine(card, t, day));
   }
+  const plans = plansLine(card, t);
+  if (plans) lines.push(plans);
   lines.push(t("settings.subscriptionInvoiceNote"));
   return lines;
+}
+
+/**
+ * Who may enroll in a plan here (decision 0012, point 25): one line on every office's card, enabled or not, once the first
+ * day people could buy is on record (the door answers `plansOpen` only then). A college's names its students alone. While
+ * the sale for a child under eighteen is shut, the students of a school enabled for them are named as those aged eighteen
+ * or over, and guardians as not yet able to buy for a younger pupil. Never a price, and never who has enrolled.
+ */
+function plansLine(card: OfficeSubscription, t: Translate): string | null {
+  const p = card.plansOpen;
+  if (!p) return null;
+  const teachers = p.teachers === true;
+  if (p.students && p.minorSaleShut) return t(teachers ? "settings.plansOpenBothAdults" : "settings.plansOpenStudentsAdults");
+  if (p.students) return t(teachers ? "settings.plansOpenBoth" : "settings.plansOpenStudents");
+  return t(teachers ? "settings.plansOpenTeachers" : "settings.plansOpenNobody");
 }
 
 /**

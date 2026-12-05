@@ -57777,6 +57777,28 @@
                         "since"
                       ],
                       "additionalProperties": false
+                    },
+                    "plansOpen": {
+                      "type": "object",
+                      "properties": {
+                        "students": {
+                          "type": "boolean"
+                        },
+                        "teachers": {
+                          "type": "boolean",
+                          "nullable": true
+                        },
+                        "minorSaleShut": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "students",
+                        "teachers",
+                        "minorSaleShut"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
                     }
                   },
                   "required": [
