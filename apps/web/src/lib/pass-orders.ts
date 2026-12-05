@@ -30,7 +30,7 @@ import { BIRTHDAY_ZONE } from "./adulthood";
 import { familyChildren } from "./family-child";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
 import { createPassOrderAtGateway, GigGatewayError, paymentRefundedAtGateway, platformAccount, refundSeat, transport, verifySeatCheckout } from "./gig-gateway";
-import { activePlans, grantPassFromOrder, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntil, planLastDay, passWindows, restorePassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover } from "./person-plans";
+import { activePlans, grantPassFromOrder, lockHolderPlan, moveUpAfterRefund, myPlans, PLAN_NAME_KEY, PLAN_TABLE, planForCard, planHeldUntil, planLastDay, passWindows, putBackPassEntitlements, revokePassEntitlements, windowsEndingBetween, schoolCover } from "./person-plans";
 import type { ActiveContext } from "./session";
 
 /**
@@ -644,8 +644,12 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
   if (!refundableAt(o, now)) return { ok: false, errorKey: "passes.refuseRefundLate", vars: { days: PASS_REFUND_DAYS } };
   const claimed = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
+    // The claim moves the holder's later windows up (R1.9), so it takes the holder's lock first, as every writer of
+    // those windows does (TA-415).
+    await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id, status: "PAID" }, data: { status: "REFUNDED", refundedAt: now, refundedByUserId: ctx.user.id } });
     if (count === 0) return null;
+    await moveUpAfterRefund({ id, userId: o.userId, planCode: o.planCode }, now, tx);
     return { revoked: await revokePassEntitlements(id, ctx.user.id, now, tx) };
   });
   if (!claimed) return (await asRefunded()) ?? { ok: false, errorKey: "passes.refuseNotRefundable" };
@@ -662,8 +666,9 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
     const error = refused;
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
+      await lockHolderPlan(tx, o.userId, o.planCode);
       await tx.passOrder.updateMany({ where: { id, status: "REFUNDED" }, data: { status: "PAID", refundedAt: null, refundedByUserId: null } });
-      await restorePassEntitlements(id, now, tx);
+      await putBackPassEntitlements({ id, userId: o.userId, planCode: o.planCode }, now, now, tx);
     });
     console.error("[pass-orders] refund refused at the gateway", error instanceof Error ? error.message : error);
     return { ok: false, errorKey: "passes.refuseGatewayDown" };
@@ -678,17 +683,19 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
 
 /**
  * The gateway says a refund failed (refund.failed on the platform webhook): the money never left, so the order is
- * PAID again and the entitlements the refund ended are open again. Audited "pass.refund.failed".
+ * PAID again and the entitlements the refund ended are open again, a Student or Teacher purchase after the holder's
+ * latest plan of its kind (putBackPassEntitlements). Audited "pass.refund.failed".
  */
-export async function markPassRefundFailed(gatewayRefundId: string, reason: string): Promise<boolean> {
-  const o = await db.passOrder.findFirst({ where: { gatewayRefundId, status: "REFUNDED" }, select: { id: true, refundedAt: true } });
+export async function markPassRefundFailed(gatewayRefundId: string, reason: string, now: Date = new Date()): Promise<boolean> {
+  const o = await db.passOrder.findFirst({ where: { gatewayRefundId, status: "REFUNDED" }, select: { id: true, userId: true, planCode: true, refundedAt: true } });
   if (!o || !o.refundedAt) return false;
   const refundedAt = o.refundedAt;
   const put = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
+    await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id: o.id, status: "REFUNDED" }, data: { status: "PAID", refundedAt: null, refundedByUserId: null, gatewayRefundId: null, failedReason: `refund failed: ${reason}`.slice(0, 200) } });
     if (count === 0) return false;
-    await restorePassEntitlements(o.id, refundedAt, tx);
+    await putBackPassEntitlements(o, refundedAt, now, tx);
     return true;
   });
   if (put) await audit({ schoolId: null, action: "pass.refund.failed", targetType: "PassOrder", targetId: o.id, meta: { gatewayRefundId, reason: reason.slice(0, 200) } });

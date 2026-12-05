@@ -608,9 +608,10 @@ type EntitlementClient = Pick<typeof db, "entitlement" | "personPlan" | "$queryR
 /**
  * One holder's windows of one plan are written one after the other (TA-415): a transaction-scoped lock on the person
  * and the plan, taken before the current end is read, so two passes settled together — or a grant beside a pass —
- * stack end to end instead of both starting at the same end.
+ * stack end to end instead of both starting at the same end. A refund's claim and its two put-backs take it too
+ * (R1.9), since they move those windows; they pass the order's own plan code, which is why `plan` is a string.
  */
-async function lockHolderPlan(tx: Pick<typeof db, "$queryRaw">, userId: string, plan: PlanCode): Promise<void> {
+export async function lockHolderPlan(tx: Pick<typeof db, "$queryRaw">, userId: string, plan: string): Promise<void> {
   await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`plan-window:${userId}:${plan}`}))`;
 }
 
@@ -665,6 +666,69 @@ export async function revokePassEntitlements(orderId: string, actorUserId: strin
 /** A refund the gateway failed: the rows the refund ended at `revokedAt` are open again, since the money never left. */
 export async function restorePassEntitlements(orderId: string, revokedAt: Date, client: EntitlementClient = db): Promise<number> {
   const { count } = await client.entitlement.updateMany({ where: { orderId, source: "ORDER", revokedAt }, data: { revokedAt: null, revokedByUserId: null } });
+  return count;
+}
+
+/** The plans whose waiting windows a refund moves up (decision 0012 point 30); an Expert refund stays as it was (point 16). */
+const MOVES_UP: readonly string[] = ["STUDENT", "TEACHER"] satisfies PlanCode[];
+
+/** The window an order's rows share: the earliest start and the latest end, in milliseconds. */
+function windowOf(rows: { validFrom: Date; validTo: Date }[]): { from: number; to: number } {
+  return { from: Math.min(...rows.map((r) => r.validFrom.getTime())), to: Math.max(...rows.map((r) => r.validTo.getTime())) };
+}
+
+/**
+ * A REFUND MOVES THE WAITING PLANS UP (R1.9; decision 0012 point 30). Called in the refund's claim, under the holder's
+ * lock: every unrevoked row of the holder's same plan that starts at or after the refunded purchase's end, bought or
+ * given, moves earlier by the time the refunded purchase had left at `refundAt` (its whole length where it had not
+ * started, what remained where it was running), its start and its end alike. So the first starts where the refunded
+ * purchase was at the refund, or where it would have started, plans that stood end to end still do, nothing is laid
+ * over a plan still running, and none is shortened or lengthened: a window is moved by a fixed length and never
+ * reckoned again in months. A row revoked on its own stays where it was. A Student or Teacher plan only. Answers the
+ * time moved by and how many rows moved.
+ */
+export async function moveUpAfterRefund(order: { id: string; userId: string; planCode: string }, refundAt: Date, client: EntitlementClient): Promise<{ leftMs: number; moved: number }> {
+  if (!MOVES_UP.includes(order.planCode)) return { leftMs: 0, moved: 0 };
+  const own = await client.entitlement.findMany({ where: { orderId: order.id, source: "ORDER" }, select: { validFrom: true, validTo: true } });
+  if (own.length === 0) return { leftMs: 0, moved: 0 };
+  const { from, to } = windowOf(own);
+  const leftMs = to - Math.max(from, refundAt.getTime());
+  if (leftMs <= 0) return { leftMs: 0, moved: 0 };
+  // The refunded order's own rows start before its end, so "starts at or after its end" never takes them.
+  const later = await client.entitlement.findMany({ where: { userId: order.userId, planCode: order.planCode, revokedAt: null, validFrom: { gte: new Date(to) } }, select: { id: true, validFrom: true, validTo: true } });
+  // The rows of one plan share a start and an end: one write for each window.
+  const windows = new Map<string, { from: Date; to: Date; ids: string[] }>();
+  for (const r of later) {
+    const key = `${r.validFrom.getTime()}:${r.validTo.getTime()}`;
+    const w = windows.get(key) ?? { from: r.validFrom, to: r.validTo, ids: [] };
+    w.ids.push(r.id);
+    windows.set(key, w);
+  }
+  let moved = 0;
+  for (const w of windows.values()) {
+    const { count } = await client.entitlement.updateMany({ where: { id: { in: w.ids }, revokedAt: null }, data: { validFrom: new Date(w.from.getTime() - leftMs), validTo: new Date(w.to.getTime() - leftMs) } });
+    moved += count;
+  }
+  return { leftMs, moved };
+}
+
+/**
+ * A REFUND THAT DID NOT HAPPEN (the gateway refused it, or reported later that it failed), under the holder's lock:
+ * the order's rows the refund ended at `revokedAt` open again, found by that instant as restorePassEntitlements finds
+ * them. A Student or Teacher purchase is put after the holder's latest running plan of that kind, or at `now` where
+ * none runs, for the time it had left at the refund (the time the plans behind it moved up by), its start and its end
+ * written anew: clearing the revoke alone would lay it over what moved up (R1.9, decision 0012 point 30). An Expert
+ * purchase opens again as it was (point 16). Answers how many rows opened.
+ */
+export async function putBackPassEntitlements(order: { id: string; userId: string; planCode: string }, revokedAt: Date, now: Date, client: EntitlementClient): Promise<number> {
+  if (!MOVES_UP.includes(order.planCode)) return restorePassEntitlements(order.id, revokedAt, client);
+  const own = await client.entitlement.findMany({ where: { orderId: order.id, source: "ORDER", revokedAt }, select: { validFrom: true, validTo: true } });
+  if (own.length === 0) return 0;
+  const { from, to } = windowOf(own);
+  const leftMs = to - Math.max(from, revokedAt.getTime());
+  if (leftMs <= 0) return restorePassEntitlements(order.id, revokedAt, client);
+  const start = (await planHeldUntil(order.userId, order.planCode as PlanCode, now, client)) ?? now;
+  const { count } = await client.entitlement.updateMany({ where: { orderId: order.id, source: "ORDER", revokedAt }, data: { revokedAt: null, revokedByUserId: null, validFrom: start, validTo: new Date(start.getTime() + leftMs) } });
   return count;
 }
 
