@@ -268,6 +268,17 @@ export const operatorSchoolRemoveBodySchema = z.object({ confirmName: z.string()
 export type OperatorSchoolRemoveBody = z.infer<typeof operatorSchoolRemoveBodySchema>;
 
 /**
+ * A restore's answer (decision 0012, point 18 and invariant 5): where the school's own price or discount for a plan no
+ * longer stood against our price and was taken off at the restore, the plans so reset, so that the console can say the
+ * school now has our price for them. Left out where none was; an answer without it still parses.
+ */
+export const operatorSchoolRestoreAnswerSchema = z.object({
+  ok: z.literal(true),
+  planPricesReset: z.array(z.enum(["STUDENT", "TEACHER"])).min(1).optional(),
+});
+export type OperatorSchoolRestoreAnswer = z.infer<typeof operatorSchoolRestoreAnswerSchema>;
+
+/**
  * The operator's mark that a school has been checked, given or withdrawn. It
  * is what lets a school bring over a pupil who already has an account, by
  * student code or PEN; a school already in the state asked for is left as it is.

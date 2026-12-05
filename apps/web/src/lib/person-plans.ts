@@ -359,7 +359,8 @@ export async function setPersonPlan(ctx: ActiveContext, change: PlanChange, opts
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
       // Judged again under the plan's lock, the schools read through this transaction, so a school's price saved since the
-      // judgement above is seen and ours is never left below it (plan-price-lock.ts; decision 0012, point 18).
+      // judgement above is seen and ours is never left below a school's that is not removed (plan-price-lock.ts; decision
+      // 0012, point 18); a removed school's settings are judged when it is restored (takeOffPlanPricesAtRestore).
       if ((change.code === "STUDENT" || change.code === "TEACHER") && (next.pricePaise !== row.pricePaise || next.yearlyPricePaise !== row.yearlyPricePaise)) {
         await lockPlanPrices(tx, [change.code]);
         await refuseBreakingSchoolPrices(change.code, { monthPaise: next.pricePaise, yearPaise: next.yearlyPricePaise }, opts.scope, tx);
@@ -393,7 +394,8 @@ export const SCHOOL_PRICE_REFUSALS = ["plans.priceZeroWithSchoolSetting", "plans
  * Our new Student or Teacher price against every school's setting for that plan (decision 0012 point 18): a period of
  * ours at ₹0 while a school has a setting, our price below a school's own price, and a school's discount that would
  * leave under ₹1 once rounded are each refused, naming the schools (in that order, the first that holds). A school
- * removed from the server is not read. `scope` limits the schools read to a suite's own, as premiumAskEffect's does.
+ * removed from the server is not read: its settings are judged when it is restored (takeOffPlanPricesAtRestore,
+ * school-terms.ts). `scope` limits the schools read to a suite's own, as premiumAskEffect's does.
  */
 async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: OurPlanPrices, scope?: { schoolIds: string[] }, client: Pick<typeof db, "school"> = db): Promise<void> {
   const columns = plan === "STUDENT" ? ({ d: "studentPlanDiscountBps", m: "studentPlanMonthPaise", y: "studentPlanYearPaise" } as const) : ({ d: "teacherPlanDiscountBps", m: "teacherPlanMonthPaise", y: "teacherPlanYearPaise" } as const);

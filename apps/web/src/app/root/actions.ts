@@ -39,7 +39,7 @@ import { operatorOnboardBodySchema, operatorSubscriptionBodySchema, type Operato
  */
 
 /** An answer; `stale` marks a correction refused because the record changed since its form was drawn, so the page draws itself again. */
-type Result = { ok: boolean; error?: string; schoolId?: string; code?: string; stale?: true; moved?: number; leftOut?: KeptPenLine[]; moveFailed?: boolean; atCollege?: boolean };
+type Result = { ok: boolean; error?: string; schoolId?: string; code?: string; stale?: true; moved?: number; leftOut?: KeptPenLine[]; moveFailed?: boolean; atCollege?: boolean; notice?: string };
 
 async function failure(error: unknown): Promise<Result> {
   if (error instanceof AccessError)
@@ -148,7 +148,10 @@ export async function deleteSchoolsAction(schoolIds: string[], confirmPhrase: st
   }
 }
 
-/** Puts a removed school back — the lib revives exactly what removal ended. */
+/**
+ * Puts a removed school back — the lib revives exactly what removal ended. Where a plan price of the school's own no
+ * longer stood against our price and was taken off, the answer carries the sentence that says so (`notice`).
+ */
 export async function restoreSchoolAction(schoolId: string): Promise<Result> {
   try {
     const session = await requireApiUser();
@@ -157,7 +160,11 @@ export async function restoreSchoolAction(schoolId: string): Promise<Result> {
     if (!result.ok && result.errorKey) return { ok: false, error: (await getT())(result.errorKey) };
     revalidatePath("/root");
     revalidatePath(`/root/${schoolId}`);
-    return { ok: true };
+    const reset = result.planPricesReset ?? [];
+    if (reset.length === 0) return { ok: true };
+    const t = await getT();
+    const notice = reset.length > 1 ? t("root.restoredPlanPriceBoth") : reset[0] === "TEACHER" ? t("root.restoredPlanPriceTeacher") : t("root.restoredPlanPriceStudent");
+    return { ok: true, notice };
   } catch (error) {
     return failure(error);
   }

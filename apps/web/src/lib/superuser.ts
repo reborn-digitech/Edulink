@@ -8,11 +8,12 @@ import type { Prisma } from "@prisma/client";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { randomUUID } from "node:crypto";
 import { db } from "./db";
-import { audit } from "./audit";
+import { audit, type AuditTx } from "./audit";
 import { AccessError } from "./tenancy";
 import { forTenant } from "./tenant-context";
 import { assignPen } from "./pen";
 import { keptBackPupils } from "./pupil-records";
+import { RemovalMovedOn, takeOffPlanPricesAtRestore } from "./school-terms";
 import { RuleRefusal } from "./rule-refusal";
 import type { KeptPenReason, KeptPenLine } from "@edulink/contracts";
 import { generateToken, hashToken } from "./crypto";
@@ -726,6 +727,14 @@ export async function removeSchool(
  * Schools removed before enrolment stamping existed restore their people but
  * not their class lists — the counts in the audit row say so honestly, and
  * the admin re-enrols from the class pages.
+ *
+ * A PLAN PRICE OF THE SCHOOL'S OWN THAT NO LONGER STANDS IS TAKEN OFF (decision
+ * 0012, point 18 and invariant 5). While the school was removed our price for a
+ * plan may have moved under its own setting, which nothing judged then. At the
+ * restore each of its settings is judged against our prices under the plans'
+ * lock, and one that no longer stands against our price is taken off, so that
+ * the school has our price for that plan (takeOffPlanPricesAtRestore in
+ * school-terms.ts, the one writer of those settings); the answer names the plans.
  */
 /**
  * MANY SCHOOLS, ONE PRESS, TWO DOORS — the same two the single-school page
@@ -793,7 +802,7 @@ export async function deleteSchoolsEntirely(
 export async function restoreSchool(
   session: ActiveContext,
   schoolId: string,
-): Promise<{ ok: boolean; errorKey?: TranslationKey }> {
+): Promise<{ ok: boolean; errorKey?: TranslationKey; planPricesReset?: ("STUDENT" | "TEACHER")[] }> {
   assertSuperuser(session);
 
   const school = await db.school.findUnique({
@@ -847,19 +856,38 @@ export async function restoreSchool(
   // The flag comes off LAST — the mirror of removal, which flags last too. A
   // restore that fails midway leaves the school still marked removed, so the
   // operator can simply run it again: every predicate above keys on the stamp
-  // and is idempotent, and nothing here checks the flag once inside.
-  await db.school.update({ where: { id: schoolId }, data: { removedAt: null } });
+  // and is idempotent, and nothing here checks the flag once inside. The last
+  // step is one transaction: the school's own plan prices judged against ours
+  // under the plans' lock, one that no longer stands taken off, then the flag,
+  // then the restore's row, the writes compared and set on the stamp read
+  // above, so that a second restore, or a removal since, writes nothing.
+  let named: ("STUDENT" | "TEACHER")[] = [];
+  try {
+    await db.$tenantTransaction(async (tx: unknown) => {
+      const prices = await takeOffPlanPricesAtRestore(tx, session, schoolId, removedAt);
+      const flag = await (tx as typeof db).school.updateMany({ where: { id: schoolId, removedAt }, data: { removedAt: null } });
+      if (flag.count !== 1) throw new RemovalMovedOn();
+      await audit(
+        {
+          schoolId: null,
+          actorUserId: session.user.id,
+          action: "superuser.school.restore",
+          targetType: "School",
+          targetId: schoolId,
+          meta: { schoolId, name: school.name, ...counts, ...(prices.takenOff.length > 0 ? { planPricesReset: prices.takenOff.map((p) => p.plan) } : {}) },
+        },
+        tx as AuditTx,
+      );
+      named = prices.named;
+    });
+  } catch (error) {
+    if (!(error instanceof RemovalMovedOn)) throw error;
+    // Nothing was written: a second restore met the first, or the school was removed again since this one began.
+    const now = await db.school.findUnique({ where: { id: schoolId }, select: { removedAt: true } });
+    return { ok: false, errorKey: now && !now.removedAt ? "root.schoolNotRemoved" : "root.didNotWork" };
+  }
 
-  await audit({
-    schoolId: null,
-    actorUserId: session.user.id,
-    action: "superuser.school.restore",
-    targetType: "School",
-    targetId: schoolId,
-    meta: { schoolId, name: school.name, ...counts },
-  });
-
-  return { ok: true };
+  return { ok: true, ...(named.length > 0 ? { planPricesReset: named } : {}) };
 }
 
 /**

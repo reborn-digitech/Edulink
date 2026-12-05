@@ -12,7 +12,10 @@ import { useT } from "@/lib/i18n";
  * The restore button — a plain confirm, deliberately NOT the typed-name
  * ritual the remove button wears. Removal ends every membership at once and
  * earns its ceremony; restore is the safe direction, and a mistaken restore
- * is undone by pressing remove again.
+ * is undone by pressing remove again, but for a plan price of the school's own
+ * that no longer stood against ours and was taken off at the restore, which
+ * removing does not put back. The toast says so, and stays until it is closed,
+ * since the refresh takes this card away.
  */
 export function RestoreSchool({ schoolId }: { schoolId: string }) {
   const t = useT();
@@ -30,7 +33,7 @@ export function RestoreSchool({ schoolId }: { schoolId: string }) {
         setError(result.error ?? t("root.didNotWork"));
         return;
       }
-      toast({ tone: "ok", title: t("root.schoolRestoredToast") });
+      toast({ tone: "ok", title: t("root.schoolRestoredToast"), ...(result.notice ? { description: result.notice, duration: null } : {}) });
       router.refresh();
     });
   }

@@ -38270,7 +38270,7 @@
     },
     "/api/v1/operator/schools/{schoolId}/restore": {
       "post": {
-        "summary": "Put a removed school back: exactly what removal ended",
+        "summary": "Put a removed school back: exactly what removal ended; a plan price or discount of the school's own that no longer stands against our price is taken off, so that the school has our price for that plan, and the answer names the plans (planPricesReset)",
         "description": "The server operator.",
         "security": [
           {
@@ -38291,6 +38291,17 @@
                       "enum": [
                         true
                       ]
+                    },
+                    "planPricesReset": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "STUDENT",
+                          "TEACHER"
+                        ]
+                      },
+                      "minItems": 1
                     }
                   },
                   "required": [

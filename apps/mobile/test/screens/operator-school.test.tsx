@@ -337,6 +337,21 @@ describe("one school, for the operator", () => {
     expect(await screen.findByText("School restored")).toBeTruthy();
   });
 
+  it.each([
+    ["the Student plan", ["STUDENT"], "The school's own price or discount for the Student plan no longer stood against our price, so the school now has our price for it. Its price or discount before is kept in the operator's log."],
+    ["the Teacher plan", ["TEACHER"], "The school's own price or discount for the Teacher plan no longer stood against our price, so the school now has our price for it. Its price or discount before is kept in the operator's log."],
+    ["both plans", ["STUDENT", "TEACHER"], "The school's own prices or discounts for the Student and Teacher plans no longer stood against our prices, so the school now has our price for each. Its prices or discounts before are kept in the operator's log."],
+  ] as const)("a restore that took a plan price of the school's own off: the restored toast says so, naming %s", async (_plans, planPricesReset, sentence) => {
+    const { calls } = await mount({
+      "GET /api/v1/operator/schools/s1": () => json(REMOVED),
+      "POST /api/v1/operator/schools/s1/restore": () => json({ ok: true, planPricesReset }),
+    });
+    await fireEvent.press(await screen.findByRole("button", { name: "Restore school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/operator/schools/s1/restore")).toBe(true));
+    expect(await screen.findByText(`School restored · ${sentence}`)).toBeTruthy();
+  });
+
   it("with no school id: an empty state whose door goes back", async () => {
     mockRouter.params = {};
     await mount();

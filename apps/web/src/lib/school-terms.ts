@@ -521,8 +521,9 @@ export async function plansOpenForSchools(session: ActiveContext, schoolIds: str
 
 /**
  * WHO MAY ENROLL HERE, AND THE SCHOOL'S PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and
- * 26): the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a fence test
- * holds (tests/plans-open-columns-fence.test.ts). The operator's alone. Tied to nothing else (invariant 4): it reads the
+ * 26): this file is the one writer of School.studentPlanOpen, teacherPlanOpen and the six plan-price columns, which a
+ * fence test holds (tests/plans-open-columns-fence.test.ts): this function sets them, and at a restore
+ * takeOffPlanPricesAtRestore takes off a setting that no longer stands against our price. The operator's alone. Tied to nothing else (invariant 4): it reads the
  * school's kind and nothing of its status, its recording, its terms or its renewal, so a school whose terms are not
  * set, or that is Suspended or Ended, takes it as any other. A college has no Teachers switch and no Teacher price.
  * Each price refusal is named before the database's CHECK could answer. Compared and set against what the form read; a
@@ -577,7 +578,8 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as typeof db;
       // Our price is judged again under the plans' lock, read through this transaction (the test seam still first), so a
-      // change of ours committed since the read above is seen, and no school's price is left above ours (lockPlanPrices).
+      // change of ours committed since the read above is seen, and this school's price is not left above ours
+      // (lockPlanPrices); a removed school's settings are judged at its restore (takeOffPlanPricesAtRestore).
       const pricedPlans = Object.keys(priced) as OpenPlan[];
       if (pricedPlans.length > 0) {
         await lockPlanPrices(t, pricedPlans);
@@ -614,6 +616,55 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   }
   const fresh = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: PLANS_OPEN_SELECT });
   return { preview: false, changed: true, plansOpen: plansOpenView(fresh, ours) };
+}
+
+/** A plan whose setting a restore took off: the setting as it stood, and the refusal it met against our price. */
+export type PlanPriceTakenOff = { plan: OpenPlan; before: PlanPrice; refusal: PlanPriceRefusal };
+
+/** Thrown inside a restore's transaction where the school's removal is not the one the restore read; nothing is written. */
+export class RemovalMovedOn extends Error {
+  constructor() {
+    super("the school's removal is not the one the restore read");
+  }
+}
+
+/**
+ * A SCHOOL'S PLAN PRICES AT ITS RESTORE (decision 0012, point 18 and invariant 5; the owner's ruling of 5 December 2026,
+ * "Give it our price"). The writer of our price judges every school's setting against it but reads no removed school
+ * (refuseBreakingSchoolPrices, person-plans.ts), so a school removed may come back with a setting that no longer stands.
+ * Run inside restoreSchool's transaction, given its client and the removal's stamp the restore read: under the plans'
+ * lock (lockPlanPrices, both plans), each of the school's settings, a college's Teacher columns among them, is judged
+ * against our prices as read under the lock (planPriceProblem); a setting that does not stand is taken off whole, its
+ * three columns set to null, so that the school has our price for that plan, whatever it meets: an own price above ours
+ * in one period or both, a discount that would leave under ₹1, or any setting while a period of ours is at ₹0. A setting
+ * that stands is left as it is, and so is every switch. The write is compared and set on the removal's stamp, and where
+ * the row is not as the restore read it, RemovalMovedOn is thrown and the restore writes nothing. One row in the
+ * operator's log for the plans taken off, in the shape setSchoolPlansOpen writes, through the transaction's client.
+ * Answers every plan taken off, and the plans a restore names to the operator: at a college, the Student plan alone.
+ */
+export async function takeOffPlanPricesAtRestore(tx: unknown, session: ActiveContext, schoolId: string, removedAt: Date): Promise<{ takenOff: PlanPriceTakenOff[]; named: OpenPlan[] }> {
+  const t = tx as typeof db;
+  await lockPlanPrices(t, ["STUDENT", "TEACHER"]);
+  const ours = await ourPlanPrices(t);
+  const row = await t.school.findUnique({ where: { id: schoolId }, select: PLANS_OPEN_SELECT });
+  if (!row || row.removedAt?.getTime() !== removedAt.getTime()) throw new RemovalMovedOn();
+  const takenOff: PlanPriceTakenOff[] = [];
+  const data: Prisma.SchoolUncheckedUpdateManyInput = {};
+  for (const [plan, setting] of [["STUDENT", studentPriceOf(row)], ["TEACHER", teacherPriceOf(row)]] as const) {
+    const refusal = planPriceProblem(ours[plan], setting);
+    if (!refusal) continue;
+    takenOff.push({ plan, before: setting, refusal });
+    if (plan === "STUDENT") Object.assign(data, { studentPlanDiscountBps: null, studentPlanMonthPaise: null, studentPlanYearPaise: null });
+    else Object.assign(data, { teacherPlanDiscountBps: null, teacherPlanMonthPaise: null, teacherPlanYearPaise: null });
+  }
+  const named = takenOff.map((p) => p.plan).filter((plan) => !(plan === "TEACHER" && isCollegeKind(row.kind)));
+  if (takenOff.length === 0) return { takenOff, named };
+  const moved = await t.school.updateMany({ where: { id: schoolId, removedAt }, data });
+  if (moved.count !== 1) throw new RemovalMovedOn();
+  const priced = Object.fromEntries(takenOff.map((p) => [p.plan, { before: p.before, after: OUR_PLAN_PRICE, refusal: p.refusal }]));
+  // The operator's log alone (point 26, invariant 8), as a price the operator saves is logged; nobody is told.
+  await audit({ schoolId: null, actorUserId: session.user.id, action: "superuser.school.planPrice", targetType: "School", targetId: schoolId, meta: { schoolId, name: row.name, ...priced, reason: null, atRestore: true } }, tx as AuditTx);
+  return { takenOff, named };
 }
 
 /**

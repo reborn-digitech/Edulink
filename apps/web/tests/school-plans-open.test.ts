@@ -1,14 +1,16 @@
 /**
  * WHO MAY ENROLL AT A SCHOOL, AND ITS PRICE FOR EACH PLAN (decision 0012, decisions 2, 6 and 7 and points 13, 18 and 26;
- * src/lib/school-terms.ts setSchoolPlansOpen and bulkPlansOpen, src/lib/person-plans.ts setPersonPlan).
+ * src/lib/school-terms.ts setSchoolPlansOpen, bulkPlansOpen and takeOffPlanPricesAtRestore, src/lib/person-plans.ts
+ * setPersonPlan, src/lib/superuser.ts restoreSchool).
  *
  * The switches are tied to nothing else; a college has no Teachers switch; every price refusal is named by the writer,
  * never answered by the database's CHECK; a save drawn before another is refused; a switch and a price go to the
  * operator's log alone, and nobody is told; what the read door answers is what a save is compared with, at a college
- * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it then
- * stands. Our plan prices are the platform's rows on the database the owner tests by hand: no suite saves them. The
- * writer reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview
- * alone, which writes nothing, its schools limited to the suite's own by a scope.
+ * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it
+ * then stands, and so is a removed school's at its restore (its other cases are in tests/restore-plan-price.test.ts).
+ * Our plan prices are the platform's rows on the database the owner tests by hand: no suite saves them. The writer
+ * reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview alone,
+ * which writes nothing, its schools limited to the suite's own by a scope.
  *
  * As the database's owner (tests/setup.ts), signed in through minted sessions as the subscriptions suite does. ZZ
  * schools and people of the suite's own, removed after.
@@ -19,6 +21,7 @@ import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies } from "../tests/stubs/next-headers";
 import { bulkPlansOpen, setOurPlanPricesForTests, setSchoolPlansOpen } from "@/lib/school-terms";
 import { setPersonPlan } from "@/lib/person-plans";
+import { removeSchool, restoreSchool } from "@/lib/superuser";
 import { changePersonPlan, type PlanAskRefusal } from "@/lib/plan-ask";
 import { operatorRefused } from "@/lib/api-reads/operator-school";
 import { GET as plansOpenGet, PUT as plansOpenPut } from "@/app/api/v1/operator/schools/[schoolId]/plans-open/route";
@@ -89,6 +92,8 @@ beforeAll(async () => {
   ids.sentence = await school("Sentence");
   ids.locked = await school("Locked");
   ids.drawn = await school("Drawn");
+  ids.restored = await school("Restored");
+  ids.overtaken = await school("Overtaken");
   ids.teacher = (await db.user.create({ data: { name: `${PREFIX} Teacher`, email: `zz-plopen-teacher-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.plain, role: "TEACHER", status: "ACTIVE" } });
   for (const role of ["ADMIN", "PRINCIPAL"] as const) {
@@ -105,7 +110,7 @@ beforeEach(() => setOurPlanPricesForTests(OURS));
 afterAll(async () => {
   try {
     __resetCookies();
-    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.drawn].filter(Boolean) as string[];
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.drawn, ids.restored, ids.overtaken].filter(Boolean) as string[];
     const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
     await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
     await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -294,6 +299,79 @@ describe("our price and a school's price, judged under one lock for each plan", 
     expect(await saving).toEqual({ ok: false, errorKey: "root.planPriceOwnAboveOurs" });
     expect(await expectOf(ids.locked!)).toEqual(drawn);
     expect(await db.auditLog.count({ where: { targetId: ids.locked, action: "superuser.school.planPrice" } })).toBe(0);
+  }, 30_000);
+});
+
+describe("a removed school's settings, judged at its restore under the plans' lock", () => {
+  /** A transaction of the case's own holding the Student plan's lock, as a save of our Student price holds it, until the case lets it commit. */
+  async function holdStudentLock(): Promise<{ release: () => void; done: Promise<void> }> {
+    let release: () => void = () => undefined;
+    const released = new Promise<void>((resolve) => (release = resolve));
+    let held: () => void = () => undefined;
+    const holding = new Promise<void>((resolve) => (held = resolve));
+    const done = db.$transaction(
+      async (tx) => {
+        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${"plan-price:STUDENT"}))`;
+        held();
+        await released;
+      },
+      { maxWait: 10_000, timeout: 30_000 },
+    );
+    await holding;
+    return { release, done };
+  }
+
+  it("the restore's last step waits for the plans' lock, the school still removed while it waits, and then judges the school's setting against our price as it then stands: taken off, the answer naming the plan", async () => {
+    const op = await asOperator();
+    // ₹90 a month and ₹900 a year, which stand against ours as the restore begins, ₹99 and ₹999.
+    await db.school.update({ where: { id: ids.restored! }, data: { studentPlanMonthPaise: 9_000, studentPlanYearPaise: 90_000 } });
+    expect(await removeSchool(op, ids.restored!)).toEqual({ ok: true });
+    const lock = await holdStudentLock();
+    let restoring: Promise<unknown> = Promise.resolve("not sent");
+    try {
+      restoring = restoreSchool(op, ids.restored!);
+      restoring.catch(() => undefined);
+      expect(await waitersOnPlanLock("STUDENT"), "the restore's last step waits for the plan's lock").toBeGreaterThan(0);
+      const flag = await db.school.findUniqueOrThrow({ where: { id: ids.restored! }, select: { removedAt: true } });
+      expect(flag.removedAt, "the school is still removed while the restore waits").not.toBeNull();
+      // The holder's save leaves our Student price at ₹80 a month and ₹800 a year, below the school's, and commits.
+      setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
+    } finally {
+      lock.release();
+      await lock.done;
+    }
+    expect(await restoring).toEqual({ ok: true, planPricesReset: ["STUDENT"] });
+    expect(await expectOf(ids.restored!)).toMatchObject({ studentPrice: OUR_PLAN_PRICE });
+  }, 30_000);
+
+  it("a restore that finds at its last step the school removed under another stamp than the one it read writes nothing and answers that it did not work: the school stays removed, its setting as it was", async () => {
+    const op = await asOperator();
+    await db.school.update({ where: { id: ids.overtaken! }, data: { studentPlanMonthPaise: 9_000, studentPlanYearPaise: 90_000 } });
+    expect(await removeSchool(op, ids.overtaken!)).toEqual({ ok: true });
+    const { removedAt } = await db.school.findUniqueOrThrow({ where: { id: ids.overtaken! }, select: { removedAt: true } });
+    const later = new Date(removedAt!.getTime() + 60_000);
+    // Our Student price below the school's, so that a restore that went on would take its setting off.
+    setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
+    const lock = await holdStudentLock();
+    let restoring: Promise<unknown> = Promise.resolve("not sent");
+    try {
+      restoring = restoreSchool(op, ids.overtaken!);
+      restoring.catch(() => undefined);
+      expect(await waitersOnPlanLock("STUDENT"), "the restore's last step waits for the plan's lock").toBeGreaterThan(0);
+      // Written by the case while the restore waits, as a restore and a removal made since the restore's first read
+      // would leave it: removed again, under a later stamp.
+      await db.school.update({ where: { id: ids.overtaken! }, data: { removedAt: later } });
+    } finally {
+      lock.release();
+      await lock.done;
+    }
+    expect(await restoring).toEqual({ ok: false, errorKey: "root.didNotWork" });
+    expect(await db.school.findUniqueOrThrow({ where: { id: ids.overtaken! }, select: { removedAt: true, studentPlanMonthPaise: true, studentPlanYearPaise: true } })).toEqual({
+      removedAt: later,
+      studentPlanMonthPaise: 9_000,
+      studentPlanYearPaise: 90_000,
+    });
+    expect(await db.auditLog.count({ where: { targetId: ids.overtaken, action: { in: ["superuser.school.restore", "superuser.school.planPrice"] } } })).toBe(0);
   }, 30_000);
 });
 

@@ -14,6 +14,7 @@ import {
   type OperatorSchoolVerification,
   type OperatorInviteAdminBody,
   type OperatorSchoolDetail,
+  type OperatorSchoolRestoreAnswer,
   type OperatorSchoolSupport,
   type OperatorSchoolUpdateBody,
   type OperatorSubscriptionBody,
@@ -562,17 +563,26 @@ function Remove({ schoolId, name, onDone }: { schoolId: string; name: string; on
   );
 }
 
-/** Restore is the safe direction, so a plain confirm, as on the web: a mistaken restore is undone by removing again. */
+/**
+ * Restore is the safe direction, so a plain confirm, as on the web: a mistaken restore is undone by removing again, but
+ * for a plan price of the school's own that no longer stood against ours and was taken off at the restore, which removing
+ * does not put back; the toast says so.
+ */
 function Restore({ schoolId, onDone }: { schoolId: string; onDone: () => void }) {
   const t = useT();
   const th = useTheme();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
   const restore = useMutation({
-    mutationFn: () => send(api().post(`/api/v1/operator/schools/${schoolId}/restore`), t("root.didNotWork")),
-    onSuccess: () => {
+    mutationFn: async () => {
+      const result = await api().post<OperatorSchoolRestoreAnswer>(`/api/v1/operator/schools/${schoolId}/restore`);
+      if (!result.ok) throw new Error(errorText(result, t("root.didNotWork")));
+      return result.data.planPricesReset ?? [];
+    },
+    onSuccess: (reset) => {
       setConfirming(false);
-      toast.show(t("root.schoolRestoredToast"));
+      const notice = reset.length === 0 ? null : reset.length > 1 ? t("root.restoredPlanPriceBoth") : reset[0] === "TEACHER" ? t("root.restoredPlanPriceTeacher") : t("root.restoredPlanPriceStudent");
+      toast.show(notice ? `${t("root.schoolRestoredToast")} · ${notice}` : t("root.schoolRestoredToast"));
       onDone();
     },
     onError: (e) => toast.show(e.message, "danger"),

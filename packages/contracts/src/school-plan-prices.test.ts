@@ -1,9 +1,11 @@
 /**
  * A school's price for a person's plan (decision 0012, decision 2 and point 18): the one price function every
- * reader takes the price from, and the refusals the writer names, each before the database's CHECK could answer.
+ * reader takes the price from, and the refusals the writer names, each before the database's CHECK could answer; and a
+ * restore's answer, which names the plans whose setting no longer stood against our price and was taken off.
  */
 import { describe, expect, it } from "vitest";
 import { OUR_PLAN_PRICE, planPriceProblem, schoolPlanPrices, type PlanPrice } from "./v1/school-offer";
+import { operatorSchoolRestoreAnswerSchema } from "./v1/operator";
 
 const ours = (monthPaise: number, yearPaise: number) => ({ monthPaise, yearPaise });
 const discount = (discountBps: number): PlanPrice => ({ discountBps, monthPaise: null, yearPaise: null });
@@ -60,5 +62,15 @@ describe("the refusals, each by name", () => {
   it("refuses any setting on a plan of ours with a period at ₹0", () => {
     expect([own(100, 100), discount(1000)].map((s) => planPriceProblem(ours(9_900, 0), s))).toEqual(["oursHasNoPrice", "oursHasNoPrice"]);
     expect(planPriceProblem(ours(9_900, 0), OUR_PLAN_PRICE)).toBeNull();
+  });
+});
+
+describe("a restore's answer", () => {
+  it("names the plans whose setting was taken off, one or both and no other; an answer that names none, as from a server without the field, still parses", () => {
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true, planPricesReset: ["STUDENT"] })).toEqual({ ok: true, planPricesReset: ["STUDENT"] });
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true, planPricesReset: ["STUDENT", "TEACHER"] })).toEqual({ ok: true, planPricesReset: ["STUDENT", "TEACHER"] });
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true })).toEqual({ ok: true });
+    expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, planPricesReset: [] }).success).toBe(false);
+    expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, planPricesReset: ["PARENT"] }).success).toBe(false);
   });
 });
