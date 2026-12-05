@@ -42,9 +42,15 @@ export const SESSION_FEATURES: readonly FeatureCode[] = ["EXPERT_SESSIONS", "TEA
  */
 export const FEATURES_BEFORE_SWITCHES: readonly FeatureCode[] = PLATFORM_FEATURES.filter((code) => code !== "QUESTION_GIG");
 
-/** The features this person may use, from /me; an older server's answer reads as FEATURES_BEFORE_SWITCHES. */
-export function featuresOf(me: { features?: readonly FeatureCode[] } | null | undefined): readonly FeatureCode[] {
-  return me?.features ?? FEATURES_BEFORE_SWITCHES;
+/**
+ * The features this person may use, from /me: the platform's switches, less those hidden from them at their school
+ * (decision 0012, decision 3; /me's `hidden`), whose tabs, entries and screens go as a switched-off feature's do. An
+ * older server's answer reads as FEATURES_BEFORE_SWITCHES, and one that sends no `hidden` hides nothing.
+ */
+export function featuresOf(me: { features?: readonly FeatureCode[]; hidden?: { features: readonly FeatureCode[] } } | null | undefined): readonly FeatureCode[] {
+  const on = me?.features ?? FEATURES_BEFORE_SWITCHES;
+  const hidden = me?.hidden?.features ?? [];
+  return hidden.length > 0 ? on.filter((code) => !hidden.includes(code)) : on;
 }
 
 /** Whether an entry's feature (any of a list) is among `on`; an entry with none always is. */

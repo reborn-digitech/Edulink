@@ -51,4 +51,25 @@ describe("the phone's menus follow the platform's features", () => {
     const now = meSchema.parse({ ...old, features: ["JOB_BOARD"] });
     expect(featuresOf(now)).toEqual(["JOB_BOARD"]);
   });
+
+  it("drops what /me names hidden at the person's school (decision 0012): a pupil's practice tab and a teacher's practice, vacancies and gig entries go as a switched-off feature's do, and nothing else; an answer with no hidden field hides nothing", () => {
+    const user = { id: "u", name: "A", preferredName: null, email: null, avatarKey: null, isMinor: false, locale: "en" };
+    const pupil = meSchema.parse({ user, active: { schoolId: "s1", role: "STUDENT", membershipId: "m1" }, contexts: [], features: [...PLATFORM_FEATURES] });
+    const pupilHidden = ["QUESTION_BANK", "ASSISTANT", "COMPETITIONS"] as const;
+    const hiddenPupil = meSchema.parse({ ...pupil, hidden: { features: pupilHidden, onceSets: false } });
+    expect(featuresOf(hiddenPupil)).toEqual(PLATFORM_FEATURES.filter((code) => !(pupilHidden as readonly string[]).includes(code)));
+    expect(featuresOf(pupil)).toEqual(PLATFORM_FEATURES);
+    const tabs = (me: typeof pupil) => TABS.STUDENT.filter((tab) => tabShown(tab, [], [], featuresOf(me))).map((tab) => tab.name);
+    expect(tabs(hiddenPupil)).not.toContain("practice");
+    expect(tabs(pupil)).toContain("practice");
+    const teacher = meSchema.parse({ ...pupil, active: { schoolId: "s1", role: "TEACHER", membershipId: "m2" } });
+    const hiddenTeacher = meSchema.parse({ ...teacher, hidden: { features: ["QUESTION_BANK", "JOB_BOARD", "QUESTION_GIG"], onceSets: false } });
+    for (const screen of ["/(app)/practice", "/(app)/vacancies", "/(app)/contributions"]) {
+      expect(screens("TEACHER", featuresOf(hiddenTeacher))).not.toContain(screen);
+      expect(screens("TEACHER", featuresOf(teacher))).toContain(screen);
+    }
+    expect(screens("TEACHER", featuresOf(hiddenTeacher))).toContain("/(app)/experts");
+    // An empty list hides nothing.
+    expect(featuresOf(meSchema.parse({ ...pupil, hidden: { features: [], onceSets: false } }))).toEqual(PLATFORM_FEATURES);
+  });
 });

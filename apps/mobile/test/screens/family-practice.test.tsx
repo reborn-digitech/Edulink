@@ -251,6 +251,15 @@ describe("one-time practice for a pupil without the plan", () => {
     expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: "/(app)/quiz", params: { mode: "once", assignmentId: SET } });
   });
 
+  it("a door hidden from the pupil at their school answers 404 FEATURE_OFF (decision 0012), and the screen draws its sentence and nothing of a plan: no card, no plan's name (a guard)", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    await renderFamily(<FamilyPractice />, ME_STUDENT, { [PATH]: hidden, "/api/v1/practice/once": () => sets });
+    expect(await screen.findByText("This is not open yet.")).toBeTruthy();
+    expect(screen.queryByTestId("plan-lock")).toBeNull();
+    expect(screen.queryByText("Question bank practice needs a plan")).toBeNull();
+    expect(screen.queryByText("Student plan")).toBeNull();
+  });
+
   it("a pupil with the plan (the read answers) sees no one-time card", async () => {
     await renderFamily(<FamilyPractice />, ME_STUDENT, { [PATH]: () => PRACTICE, "/api/v1/practice/once": () => sets });
     expect(await screen.findByText("Continue where you left off")).toBeTruthy();

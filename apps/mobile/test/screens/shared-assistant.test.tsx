@@ -362,6 +362,13 @@ describe("the round button", () => {
     expect(viduraAccess(null)).toBeNull();
   });
 
+  it("draws no button where /me names the assistant hidden at the person's school (decision 0012), and still draws it where only another feature is hidden", () => {
+    const base = { active: { schoolId: "s1", role: "STUDENT" as const, membershipId: "m1" }, modules: ["ASSISTANT" as const], features: ["ASSISTANT" as const, "QUESTION_BANK" as const], locked: [] };
+    expect(viduraAccess({ ...base, hidden: { features: ["ASSISTANT"], onceSets: false } } as never)).toBeNull();
+    expect(viduraAccess({ ...base, hidden: { features: ["QUESTION_BANK"], onceSets: false } } as never)).toBe("open");
+    expect(viduraAccess({ ...base, locked: ["ASSISTANT"], hidden: { features: [], onceSets: false } } as never)).toBe("plan");
+  });
+
   it("is no longer in More for any role", () => {
     for (const [role, items] of Object.entries(MENU)) expect({ role, has: items.some((i) => i.screen === "/(app)/assistant") }).toEqual({ role, has: false });
   });

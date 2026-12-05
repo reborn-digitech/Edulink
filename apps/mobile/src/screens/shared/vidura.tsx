@@ -24,12 +24,14 @@ import { Conversation, Offline, isOffline } from "./assistant";
  */
 export type ViduraAccess = "open" | "plan" | null;
 
-export function viduraAccess(me: Pick<Me, "active" | "modules" | "features" | "locked"> | null): ViduraAccess {
+export function viduraAccess(me: Pick<Me, "active" | "modules" | "features" | "locked" | "hidden"> | null): ViduraAccess {
   // The roles the assistant is not for (lib/nav.ts): the expert, the recruiter, and support staff (owner-batch-item2a).
   if (!me?.active.role || ASSISTANT_NOT_FOR.includes(me.active.role)) return null;
   // An older server that sends no `features` predates the switches: the module alone decides, as before.
   const on = (me.features ?? ["ASSISTANT"]).includes("ASSISTANT") && (me.modules ?? []).includes("ASSISTANT");
   if (!on) return null;
+  // Hidden from this person at their school (decision 0012, decision 3; /me's `hidden`): no button, as when it is off.
+  if ((me.hidden?.features ?? []).includes("ASSISTANT")) return null;
   return (me.locked ?? []).includes("ASSISTANT") ? "plan" : "open";
 }
 
