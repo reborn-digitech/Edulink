@@ -2,13 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "@/lib/navigation";
-import { GRANT_MONTHS, PERSON_PLANS, type PlanCode } from "@edulink/contracts";
+import { GRANT_LIST_MAX, GRANT_MONTHS, PERSON_PLANS, type PlanCode } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
-import { SelectField, TextField } from "@/components/ui/field";
+import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
-import { grantPlanAction, previewPlanAction, revokeEntitlementAction, setPlanAction } from "./actions";
+import { ROLE_META, type Role } from "@/lib/constants";
+import { grantLinesAction, lookupPersonAction, previewPlanAction, revokeEntitlementAction, setPlanAction } from "./actions";
 
 /**
  * THE OPERATOR'S PLAN CONTROLS on /root/features (16 October 2026; src/lib/person-plans.ts): one plan's prices in
@@ -100,41 +101,84 @@ export function PlanPrices({ code, pricePaise, yearlyPricePaise, active }: { cod
   );
 }
 
-/** The grant: a person by email, a plan, a period and a note. */
-export function GrantForm({ email: initialEmail }: { email: string }) {
+type LinesAnswer = Awaited<ReturnType<typeof grantLinesAction>>;
+type ShownLine = Extract<LinesAnswer, { ok: true }>["lines"][number];
+
+/**
+ * THE GRANT BY EMAIL ADDRESS OR PHONE NUMBER (R1.8): one line for one person, or a list of up to GRANT_LIST_MAX. The
+ * preview names whom each line finds, with their roles and schools, before anything is given; changing a line or a
+ * choice sets the preview aside, so the plan is given only after a preview of what is sent. A number is sent in the
+ * action's body and never put in the address.
+ */
+export function GrantLinesForm() {
   const t = useT();
   const router = useRouter();
-  const { pending, error, run } = useResult();
-  const [email, setEmail] = useState(initialEmail);
+  const { toast } = useToast();
+  const [pending, startTransition] = useTransition();
+  const [text, setText] = useState("");
   const [plan, setPlan] = useState<PlanCode>("STUDENT");
   const [months, setMonths] = useState<number>(12);
   const [note, setNote] = useState("");
-
+  const [error, setError] = useState<string | null>(null);
+  const [shown, setShown] = useState<{ preview: boolean; message: string; lines: ShownLine[] } | null>(null);
+  const changed = () => setShown((s) => (s?.preview ? null : s));
+  const place = (p: { role: string; school: string; left: boolean }) => {
+    const role = p.role in ROLE_META ? t(ROLE_META[p.role as Role].labelKey) : p.role;
+    return t(p.left ? "plans.grantPlaceLeft" : "plans.grantPlace", { role, school: p.school || "—" });
+  };
+  function send(preview: boolean) {
+    setError(null);
+    startTransition(async () => {
+      const r = await grantLinesAction({ text, plan, months, note, preview });
+      if (!r.ok) {
+        setError(r.error);
+        return;
+      }
+      setShown({ preview: r.preview, message: r.message, lines: r.lines });
+      if (!r.preview) {
+        toast({ tone: "ok", title: r.message });
+        setNote("");
+        router.refresh();
+      }
+    });
+  }
+  const gives = Boolean(shown?.preview && shown.lines.some((l) => l.found && !l.refused));
   return (
-    <form
-      className="space-y-3"
-      onSubmit={(e) => {
-        e.preventDefault();
-        run(
-          () => grantPlanAction({ email, plan, months, note }),
-          () => {
-            setNote("");
-            router.push(`/root/features?email=${encodeURIComponent(email.trim().toLowerCase())}#entitlements`);
-          },
-        );
-      }}
-      data-testid="grant-form"
-    >
-      <div className="grid gap-3 sm:grid-cols-2">
-        <TextField label={t("plans.grantEmail")} type="email" required autoCapitalize="none" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} />
-        <SelectField label={t("plans.grantPlan")} value={plan} onChange={(e) => setPlan(e.target.value as PlanCode)}>
+    <div className="space-y-3" data-testid="grant-lines">
+      <TextAreaField
+        label={t("plans.grantLinesLabel")}
+        hint={t("plans.grantLinesHint", { max: GRANT_LIST_MAX })}
+        rows={4}
+        autoCapitalize="none"
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          changed();
+        }}
+      />
+      <div className="grid gap-3 sm:grid-cols-3">
+        <SelectField
+          label={t("plans.grantPlan")}
+          value={plan}
+          onChange={(e) => {
+            setPlan(e.target.value as PlanCode);
+            changed();
+          }}
+        >
           {PERSON_PLANS.map((p) => (
             <option key={p} value={p}>
               {t(NAME_KEY[p])}
             </option>
           ))}
         </SelectField>
-        <SelectField label={t("plans.grantPeriod")} value={String(months)} onChange={(e) => setMonths(Number(e.target.value))}>
+        <SelectField
+          label={t("plans.grantPeriod")}
+          value={String(months)}
+          onChange={(e) => {
+            setMonths(Number(e.target.value));
+            changed();
+          }}
+        >
           {GRANT_MONTHS.map((m) => (
             <option key={m} value={m}>
               {t(MONTHS_KEY[m])}
@@ -143,15 +187,108 @@ export function GrantForm({ email: initialEmail }: { email: string }) {
         </SelectField>
         <TextField label={t("plans.grantNote")} value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
       </div>
-      <Button type="submit" loading={pending}>
-        {t("plans.grantButton")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="secondary" loading={pending} disabled={!text.trim()} onClick={() => send(true)} data-testid="grant-preview">
+          {t("plans.grantPreviewButton")}
+        </Button>
+        <Button type="button" loading={pending} disabled={!gives} onClick={() => send(false)} data-testid="grant-give">
+          {t("plans.grantButton")}
+        </Button>
+      </div>
       {error && (
         <p role="alert" className="text-sm font-medium text-danger">
           {error}
         </p>
       )}
-    </form>
+      {shown && (
+        <div className="space-y-1" data-testid="grant-lines-result">
+          <p className="text-sm font-medium text-fg">{shown.message}</p>
+          <ul className="divide-y divide-border">
+            {shown.lines.map((l) => (
+              <li key={l.n} className="py-2 text-sm">
+                <span className="tabular-nums text-fg-subtle">{l.n}.</span>{" "}
+                {l.found ? <span className="font-medium text-fg">{l.found.name}</span> : null}
+                {l.found ? <span className="text-fg-muted"> · {l.found.places.length > 0 ? l.found.places.map(place).join("; ") : t("plans.grantNoPlaces")}</span> : null}
+                {l.refused ? <p className="text-xs text-warn">{l.refused}</p> : null}
+                {l.granted ? <p className="text-xs text-ok">{t("plans.grantLineGiven", { from: l.granted.from, to: l.granted.to })}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+type LookupAnswer = Extract<Awaited<ReturnType<typeof lookupPersonAction>>, { ok: true }>;
+
+/**
+ * A person's entitlements by phone number (R1.8): looked up through an action, so the number is never in the address.
+ * An email address is looked up as before, by the page's own form.
+ */
+export function PhoneLookup() {
+  const t = useT();
+  const [pending, startTransition] = useTransition();
+  const [number, setNumber] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [found, setFound] = useState<LookupAnswer | null>(null);
+  return (
+    <div className="space-y-3" data-testid="phone-lookup">
+      <form
+        className="flex flex-wrap items-end gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setError(null);
+          startTransition(async () => {
+            const r = await lookupPersonAction(number);
+            if (!r.ok) {
+              setError(r.error);
+              setFound(null);
+              return;
+            }
+            setFound(r);
+          });
+        }}
+      >
+        <div className="min-w-0 flex-1">
+          <TextField label={t("plans.lookupPhone")} inputMode="tel" autoComplete="off" required value={number} onChange={(e) => setNumber(e.target.value)} maxLength={40} />
+        </div>
+        <Button type="submit" variant="secondary" loading={pending}>
+          {t("plans.lookupButton")}
+        </Button>
+      </form>
+      {error && (
+        <p role="alert" className="text-sm font-medium text-danger">
+          {error}
+        </p>
+      )}
+      {found?.nobody ? <p className="text-sm text-fg-muted">{found.nobody}</p> : null}
+      {found?.person ? (
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-fg">{found.person.email ? `${found.person.name} · ${found.person.email}` : found.person.name}</p>
+          {found.entitlements.length === 0 ? (
+            <p className="text-sm text-fg-muted">{t("plans.lookupNone")}</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {found.entitlements.map((e) => (
+                <li key={e.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
+                      <span className="font-medium">{e.feature}</span>
+                      {e.plan ? <span className="text-fg-muted">{e.plan}</span> : null}
+                      <span className="text-xs text-fg-muted">{e.state}</span>
+                    </p>
+                    <p className="text-xs text-fg-subtle">{e.window}</p>
+                    {e.note ? <p className="text-xs text-fg-muted">{e.note}</p> : null}
+                  </div>
+                  {e.open ? <RevokeButton id={e.id} /> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 }
 

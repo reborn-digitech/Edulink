@@ -4,6 +4,7 @@ import {
   liveCover,
   entitledFromRows,
   featuresOfPlanRow,
+  GRANT_LIST_MAX,
   PERSON_PLANS,
   PLAN_FEATURES,
   PLATFORM_FEATURES,
@@ -20,6 +21,7 @@ import { audit, type AuditTx } from "./audit";
 import { notify } from "./notify";
 import { AccessError } from "./access-error";
 import { forUser } from "./tenant-context";
+import { identifierKind, normalisePhone } from "./phone";
 import type { Role } from "./constants";
 import type { ActiveContext } from "./session";
 
@@ -363,6 +365,17 @@ export async function grantPlan(ctx: ActiveContext, input: GrantInput, now: Date
   if (![1, 3, 6, 12].includes(input.months)) throw new AccessError("plans.monthsInvalid");
   const person = await personByEmail(input.email);
   if (!person) throw new AccessError("plans.grantNoAccount", "NOT_FOUND");
+  return grantWindow(ctx, person.id, input.plan, input.months, input.note ?? null, {}, now);
+}
+
+/**
+ * One grant's window: one GRANT row per feature of the plan, starting where the person's latest window of it ends,
+ * written under the holder's lock; audited "operator.entitlement.grant" (with `more`, how the person was found and a
+ * list's size, never the address or the number); the person told in the app.
+ */
+async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode, months: number, rawNote: string | null, more: Record<string, string | number>, now: Date): Promise<{ userId: string; plan: PlanCode; validFrom: Date; validTo: Date; created: number }> {
+  const person = { id: personId };
+  const input = { plan, months, note: rawNote };
   const row = (await planRows()).find((r) => r.code === input.plan);
   const features = row ? featuresOfRow(row) : [...PLAN_FEATURES[input.plan]];
   const note = input.note?.trim() ? input.note.trim().slice(0, 300) : null;
@@ -386,11 +399,84 @@ export async function grantPlan(ctx: ActiveContext, input: GrantInput, now: Date
     action: "operator.entitlement.grant",
     targetType: "User",
     targetId: person.id,
-    meta: { plan: input.plan, months: input.months, validFrom: validFrom.toISOString(), validTo: validTo.toISOString(), features, note },
+    meta: { plan: input.plan, months: input.months, validFrom: validFrom.toISOString(), validTo: validTo.toISOString(), features, note, ...more },
   });
   // A notice that belongs to no school, written as the person (expert-kyc.ts's way); a failed notice never fails the grant.
   await forUser(person.id, () => notify({ userId: person.id, schoolId: null, kind: "SYSTEM", titleKey: GRANTED_KEY[input.plan], url: "/account/plan" })).catch((error) => console.error("[person-plans] grant notice failed", error));
   return { userId: person.id, plan: input.plan, validFrom, validTo, created: count };
+}
+
+/** A place a person holds, for the operator to see whom a line found: a role at a school or college, held or left. */
+export type GrantPlace = { role: string; school: string; left: boolean };
+/** One line of a grant: whom it found, or why it gives nothing; and, once given, the window. */
+export type GrantLine = { n: number; found: { userId: string; name: string; places: GrantPlace[] } | null; refusedKey: TranslationKey | null; granted: { validFrom: Date; validTo: Date } | null };
+
+/** The account a line names: an email address, or a phone number in any form `normalisePhone` reads. A closed account is nobody. */
+async function personByLine(raw: string): Promise<{ id: string; name: string; email: string | null; how: "email" | "phone" } | { refusedKey: TranslationKey }> {
+  const text = raw.trim();
+  const kind = identifierKind(text);
+  const phone = kind === "PHONE" ? normalisePhone(text) : null;
+  const where = kind === "EMAIL" ? { email: text.toLowerCase() } : phone ? { phone } : null;
+  if (!where) return { refusedKey: "plans.grantNotAnAddress" };
+  const person = await db.user.findUnique({ where, select: { id: true, name: true, email: true, disabledAt: true } });
+  if (!person || person.disabledAt) return { refusedKey: "plans.grantNobody" };
+  return { id: person.id, name: person.name, email: person.email, how: kind === "EMAIL" ? "email" : "phone" };
+}
+
+/**
+ * Where a person belongs, for the preview: each membership's role and school (left or not), read as that person's own
+ * rows, and each guardianship as a guardian at the child's school. A plan given to a guardian's account does nothing
+ * for the child, and this is how the operator sees whose account a family's number found.
+ */
+async function placesOf(userId: string): Promise<GrantPlace[]> {
+  const memberships = await forUser(userId, () => db.membership.findMany({ where: { userId }, select: { role: true, schoolId: true, leftAt: true }, orderBy: { joinedAt: "asc" } }));
+  const guardianships = await db.guardianship.findMany({ where: { parentUserId: userId }, select: { studentSchoolId: true, status: true } });
+  const ids = [...new Set([...memberships.map((m) => m.schoolId), ...guardianships.map((g) => g.studentSchoolId)])];
+  const names = new Map((ids.length ? await db.school.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } }) : []).map((s) => [s.id, s.name]));
+  return [
+    ...memberships.map((m) => ({ role: m.role, school: names.get(m.schoolId) ?? "", left: m.leftAt !== null })),
+    ...guardianships.map((g) => ({ role: "PARENT", school: names.get(g.studentSchoolId) ?? "", left: g.status !== "ACTIVE" })),
+  ];
+}
+
+/**
+ * THE GRANT BY EMAIL OR PHONE, TO ONE PERSON OR A LIST (R1.8, decision 0012 point 12): each line an email address
+ * or a phone number, at most GRANT_LIST_MAX. The preview names, for each line, the person found with their roles and
+ * schools, or why the line gives nothing (no such account, not an address or a number, the same person again), and
+ * writes nothing. The grant then gives each person found the plan as the email grant does: its own transaction, its
+ * own audit row (saying how the person was found and the list's size, never the address or the number) and its own
+ * notice. A line that gives nothing never stops the others.
+ */
+export async function grantByLines(
+  ctx: ActiveContext,
+  input: { lines: readonly string[]; plan: PlanCode; months: number; note?: string | null; preview?: boolean },
+  now: Date = new Date(),
+): Promise<{ preview: boolean; lines: GrantLine[]; granted: number }> {
+  assertOperator(ctx);
+  if (!isPlan(input.plan)) throw new AccessError("plans.unknownPlan", "NOT_FOUND");
+  if (![1, 3, 6, 12].includes(input.months)) throw new AccessError("plans.monthsInvalid");
+  if (input.lines.length === 0 || input.lines.length > GRANT_LIST_MAX) throw new AccessError("plans.grantListTooLong", "FORBIDDEN", { max: GRANT_LIST_MAX });
+  const seen = new Set<string>();
+  const lines: (GrantLine & { how: "email" | "phone" | null })[] = [];
+  for (const [i, raw] of input.lines.entries()) {
+    const found = await personByLine(raw);
+    if ("refusedKey" in found) {
+      lines.push({ n: i + 1, found: null, refusedKey: found.refusedKey, granted: null, how: null });
+      continue;
+    }
+    const person = { userId: found.id, name: found.name, places: await placesOf(found.id) };
+    const again = seen.has(found.id);
+    seen.add(found.id);
+    lines.push({ n: i + 1, found: person, refusedKey: again ? "plans.grantDuplicate" : null, granted: null, how: found.how });
+  }
+  if (!input.preview) {
+    for (const line of lines) {
+      if (!line.found || line.refusedKey || !line.how) continue;
+      const g = await grantWindow(ctx, line.found.userId, input.plan, input.months, input.note ?? null, { found: line.how, ...(input.lines.length > 1 ? { list: input.lines.length } : {}) }, now);
+      line.granted = { validFrom: g.validFrom, validTo: g.validTo };
+    }
+  }
+  return { preview: Boolean(input.preview), lines: lines.map((l) => ({ n: l.n, found: l.found, refusedKey: l.refusedKey, granted: l.granted })), granted: lines.filter((l) => l.granted).length };
 }
 
 const GRANTED_KEY: Record<PlanCode, TranslationKey> = { STUDENT: "plans.notifGrantedStudent", TEACHER: "plans.notifGrantedTeacher", EXPERT: "plans.notifGrantedExpert" };
@@ -401,12 +487,26 @@ export async function listEntitlements(ctx: ActiveContext, email: string, now: D
   assertOperator(ctx);
   const person = await personByEmail(email);
   if (!person) return { person: null, entitlements: [] };
-  const rows = await db.entitlement.findMany({ where: { userId: person.id }, orderBy: [{ createdAt: "desc" }, { feature: "asc" }], take: 200 });
+  return { person: { id: person.id, name: person.name, email: person.email ?? email }, entitlements: await entitlementViews(person.id, now) };
+}
+
+/**
+ * One person's entitlements found by an email address or a phone number (R1.8): a phone number is looked up by a
+ * POST and never put in an address, so the console's lookup takes it here. `person` is null with the reason where
+ * the line names nobody or is neither.
+ */
+export async function lookupEntitlements(ctx: ActiveContext, identifier: string, now: Date = new Date()): Promise<{ person: { id: string; name: string; email: string | null } | null; refusedKey: TranslationKey | null; entitlements: EntitlementView[] }> {
+  assertOperator(ctx);
+  const found = await personByLine(identifier);
+  if ("refusedKey" in found) return { person: null, refusedKey: found.refusedKey, entitlements: [] };
+  return { person: { id: found.id, name: found.name, email: found.email }, refusedKey: null, entitlements: await entitlementViews(found.id, now) };
+}
+
+async function entitlementViews(userId: string, now: Date): Promise<EntitlementView[]> {
+  const rows = await db.entitlement.findMany({ where: { userId }, orderBy: [{ createdAt: "desc" }, { feature: "asc" }], take: 200 });
   const granters = [...new Set(rows.map((r) => r.grantedByUserId).filter((id): id is string => Boolean(id)))];
   const names = new Map((granters.length ? await db.user.findMany({ where: { id: { in: granters } }, select: { id: true, name: true } }) : []).map((u) => [u.id, u.name]));
-  return {
-    person: { id: person.id, name: person.name, email: person.email ?? email },
-    entitlements: rows
+  return rows
       .filter((r) => isFeature(r.feature))
       .map((r) => ({
         id: r.id,
@@ -420,8 +520,7 @@ export async function listEntitlements(ctx: ActiveContext, email: string, now: D
         revokedAt: r.revokedAt ? r.revokedAt.toISOString() : null,
         createdAt: r.createdAt.toISOString(),
         live: covers(r, now),
-      })),
-  };
+      }));
 }
 
 /** End one entitlement now. Revoking a revoked row changes nothing and writes nothing. Audited "operator.entitlement.revoke". */

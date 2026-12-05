@@ -47163,7 +47163,8 @@
                           "type": "string"
                         },
                         "email": {
-                          "type": "string"
+                          "type": "string",
+                          "nullable": true
                         }
                       },
                       "required": [
@@ -47470,6 +47471,238 @@
                 },
                 "required": [
                   "email",
+                  "plan",
+                  "months"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operator/entitlements/lines": {
+      "post": {
+        "summary": "Give a plan to people named by email address or phone number, one a line, at most 100: with preview, whom each line finds, with their roles and schools, or why it gives nothing, writing nothing; then each person found is given the plan as the email grant gives it, each with an audit row saying how they were found and a notice. A number travels in the body, never in the address",
+        "description": "The server operator.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": "operator",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preview": {
+                      "type": "boolean"
+                    },
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "n": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "found": {
+                            "type": "object",
+                            "properties": {
+                              "userId": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "places": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "role": {
+                                      "type": "string"
+                                    },
+                                    "school": {
+                                      "type": "string"
+                                    },
+                                    "left": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "role",
+                                    "school",
+                                    "left"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "userId",
+                              "name",
+                              "places"
+                            ],
+                            "additionalProperties": false,
+                            "nullable": true
+                          },
+                          "refused": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "granted": {
+                            "type": "object",
+                            "properties": {
+                              "validFrom": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "validTo": {
+                                "$ref": "#/properties/lines/items/properties/granted/properties/validFrom"
+                              }
+                            },
+                            "required": [
+                              "validFrom",
+                              "validTo"
+                            ],
+                            "additionalProperties": false,
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "n",
+                          "found",
+                          "refused",
+                          "granted"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "granted": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "preview",
+                    "lines",
+                    "granted"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 254
+                    },
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "plan": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENT",
+                      "TEACHER",
+                      "EXPERT"
+                    ]
+                  },
+                  "months": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          3
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          6
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          12
+                        ]
+                      }
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "preview": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "lines",
                   "plan",
                   "months"
                 ],

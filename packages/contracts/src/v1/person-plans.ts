@@ -179,8 +179,8 @@ export const entitlementSchema = z.object({
   live: z.boolean(),
 });
 export const operatorEntitlementsSchema = z.object({
-  /** Null when no account has the address. */
-  person: z.object({ id: z.string(), name: z.string(), email: z.string() }).nullable(),
+  /** Null when no account has the address. An account found by its phone number may have no email address. */
+  person: z.object({ id: z.string(), name: z.string(), email: z.string().nullable() }).nullable(),
   entitlements: z.array(entitlementSchema),
 });
 export type Entitlement = z.infer<typeof entitlementSchema>;
@@ -203,6 +203,36 @@ export const operatorGrantSchema = z.object({
   /** One entitlement row per feature of the plan. */
   created: count,
 });
+
+/** The most lines one grant may carry (R1.8). */
+export const GRANT_LIST_MAX = 100;
+/**
+ * POST /api/v1/operator/entitlements/lines: a plan to people named by email address or phone number, one a line, at
+ * most GRANT_LIST_MAX; `preview` names whom each line finds and writes nothing. A phone number goes in a body, never in
+ * an address.
+ */
+export const operatorGrantLinesBodySchema = z
+  .object({
+    lines: z.array(z.string().trim().min(1).max(254)).min(1).max(GRANT_LIST_MAX),
+    plan: personPlanSchema,
+    months: z.union([z.literal(1), z.literal(3), z.literal(6), z.literal(12)]),
+    note: z.string().trim().max(300).optional(),
+    preview: z.boolean().optional(),
+  })
+  .strict();
+export const operatorGrantLineSchema = z.object({
+  /** The line's number in what was sent, from 1. */
+  n: z.number().int().min(1),
+  /** Whom the line found: their name, and each role at a school or college, held or left (a guardian's at the child's school). */
+  found: z.object({ userId: z.string(), name: z.string(), places: z.array(z.object({ role: z.string(), school: z.string(), left: z.boolean() })) }).nullable(),
+  /** Why the line gives nothing, in the reader's words; null where it gives (or would give) the plan. */
+  refused: z.string().nullable(),
+  /** The window given; null in a preview and on a line that gives nothing. */
+  granted: z.object({ validFrom: iso, validTo: iso }).nullable(),
+});
+export const operatorGrantLinesSchema = z.object({ preview: z.boolean(), lines: z.array(operatorGrantLineSchema), granted: count });
+export type OperatorGrantLines = z.infer<typeof operatorGrantLinesSchema>;
+export type OperatorGrantLine = z.infer<typeof operatorGrantLineSchema>;
 
 /** POST /api/v1/operator/entitlements/{id}/revoke: ends one entitlement now. Revoking a revoked row changes nothing. Audited. */
 export const operatorRevokeSchema = z.object({ id: z.string(), revokedAt: iso, changed: z.boolean() });

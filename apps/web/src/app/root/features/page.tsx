@@ -16,7 +16,7 @@ import { getLocale } from "@/lib/i18n/server";
 import { fieldClass } from "@/components/ui/field-class";
 import { Button } from "@/components/ui/button";
 import { CardHeader } from "@/components/ui/card";
-import { GrantForm, PlanPrices, RevokeButton } from "./plans";
+import { GrantLinesForm, PhoneLookup, PlanPrices, RevokeButton } from "./plans";
 // end plans
 // plans-pay (17 Oct 2026)
 import { operatorPassOrders, operatorPassOrdersOf } from "@/lib/pass-orders";
@@ -156,7 +156,7 @@ export default async function FeaturesPage({ searchParams }: { searchParams: Pro
         </h2>
         <Card>
           <CardBody className="pt-5">
-            <GrantForm email={asked.success ? asked.data.email : ""} />
+            <GrantLinesForm />
           </CardBody>
         </Card>
         <Card data-testid="entitlement-lookup">
@@ -171,11 +171,13 @@ export default async function FeaturesPage({ searchParams }: { searchParams: Pro
                 {t("plans.lookupButton")}
               </Button>
             </form>
+            {/* A phone number is looked up through an action, never in the address (R1.8). */}
+            <PhoneLookup />
             {lookup && !lookup.person && <p className="text-sm text-fg-muted">{t("plans.lookupNobody")}</p>}
             {lookup?.person && (
               <div className="space-y-2">
                 <p className="text-sm font-semibold text-fg">
-                  {lookup.person.name} · {lookup.person.email}
+                  {lookup.person.email ? `${lookup.person.name} · ${lookup.person.email}` : lookup.person.name}
                 </p>
                 {lookup.entitlements.length === 0 ? (
                   <p className="text-sm text-fg-muted">{t("plans.lookupNone")}</p>

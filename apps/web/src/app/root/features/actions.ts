@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { operatorGrantBodySchema, operatorPersonPlanBodySchema, platformFeatureSchema } from "@edulink/contracts";
+import { GRANT_LIST_MAX, operatorGrantLinesBodySchema, operatorPersonPlanBodySchema, platformFeatureSchema } from "@edulink/contracts";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatInZone } from "@/lib/dates";
-import { grantPlan, PLAN_NAME_KEY, revokeEntitlement } from "@/lib/person-plans";
+import { grantByLines, lookupEntitlements, PLAN_NAME_KEY, revokeEntitlement } from "@/lib/person-plans";
 import { askConfirmation, changePersonPlan } from "@/lib/plan-ask";
 import { requireApiUser, AccessError } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
@@ -90,20 +90,74 @@ export async function setPlanAction(input: PlanInput): Promise<Result> {
   }
 }
 
-/** The operator's grant: a plan to a person by email for 1, 3, 6 or 12 months, with a note. */
-export async function grantPlanAction(input: { email: string; plan: string; months: number; note?: string }): Promise<Result> {
+/**
+ * The grant by email address or phone number, to one person or a list (R1.8): the lines as typed, one a line. A
+ * preview first, which names whom each line finds; then the grant. The numbers travel in this action's body, never in
+ * an address.
+ */
+/** One line as the console shows it: whom it found, why it gives nothing, and the window given, as words. */
+type GrantLineShown = { n: number; found: { userId: string; name: string; places: { role: string; school: string; left: boolean }[] } | null; refused: string | null; granted: { from: string; to: string } | null };
+
+export async function grantLinesAction(input: { text: string; plan: string; months: number; note?: string; preview: boolean }): Promise<{ ok: true; preview: boolean; message: string; lines: GrantLineShown[] } | { ok: false; error: string }> {
   const t = await getT();
   try {
     const session = await requireApiUser();
     assertSuperuser(session);
-    const parsed = operatorGrantBodySchema.safeParse({ ...input, note: input.note?.trim() ? input.note : undefined });
-    if (!parsed.success) return { ok: false, error: t("plans.grantInvalid") };
-    const g = await grantPlan(session, parsed.data);
-    revalidatePath("/root/features");
-    return { ok: true, message: t("plans.granted", { name: t(PLAN_NAME_KEY[g.plan]), until: formatInZone(g.validTo, "Asia/Kolkata", { dateStyle: "medium" }, await getLocale()) }) };
+    const lines = input.text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length > GRANT_LIST_MAX) return { ok: false, error: t("plans.grantListTooLong", { max: GRANT_LIST_MAX }) };
+    const parsed = operatorGrantLinesBodySchema.safeParse({ lines, plan: input.plan, months: input.months, note: input.note?.trim() ? input.note : undefined, preview: input.preview });
+    if (!parsed.success) return { ok: false, error: t("plans.grantLinesInvalid", { max: GRANT_LIST_MAX }) };
+    const r = await grantByLines(session, parsed.data);
+    if (!r.preview) revalidatePath("/root/features");
+    const locale = await getLocale();
+    const until = (d: Date) => formatInZone(d, "Asia/Kolkata", { dateStyle: "medium" }, locale);
+    const found = r.lines.filter((l) => l.found && !l.refusedKey).length;
+    return {
+      ok: true,
+      preview: r.preview,
+      message: r.preview ? t(found === 1 ? "plans.grantWouldGiveOne" : "plans.grantWouldGive", { count: found }) : t(r.granted === 1 ? "plans.grantGaveOne" : "plans.grantGave", { count: r.granted }),
+      lines: r.lines.map((l) => ({ n: l.n, found: l.found, refused: l.refusedKey ? t(l.refusedKey) : null, granted: l.granted ? { from: until(l.granted.validFrom), to: until(l.granted.validTo) } : null })),
+    };
   } catch (error) {
     if (error instanceof AccessError) return { ok: false, error: t(error.key, error.vars) };
-    console.error("[root/features grant]", error);
+    console.error("[root/features grant lines]", error);
+    return { ok: false, error: t("common.tryAgainMoment") };
+  }
+}
+
+/** One person's entitlements found by an email address or a phone number, the number in this action's body (R1.8). */
+export async function lookupPersonAction(identifier: string): Promise<
+  | { ok: true; person: { name: string; email: string | null } | null; nobody: string | null; entitlements: { id: string; feature: string; plan: string | null; window: string; note: string | null; state: string; live: boolean; open: boolean }[] }
+  | { ok: false; error: string }
+> {
+  const t = await getT();
+  try {
+    const session = await requireApiUser();
+    assertSuperuser(session);
+    const text = identifier.trim();
+    if (!text || text.length > 254) return { ok: false, error: t("plans.grantNotAnAddress") };
+    const locale = await getLocale();
+    const day = (iso: string) => formatInZone(new Date(iso), "Asia/Kolkata", { dateStyle: "medium" }, locale);
+    const r = await lookupEntitlements(session, text);
+    const now = new Date();
+    return {
+      ok: true,
+      person: r.person ? { name: r.person.name, email: r.person.email } : null,
+      nobody: r.refusedKey ? t(r.refusedKey) : null,
+      entitlements: r.entitlements.map((e) => ({
+        id: e.id,
+        feature: t(FEATURE_META[e.feature].nameKey),
+        plan: e.planCode ? t(PLAN_NAME_KEY[e.planCode]) : null,
+        window: `${t("plans.window", { from: day(e.validFrom), to: day(e.validTo) })}${e.grantedByName ? ` · ${t("plans.grantedBy", { name: e.grantedByName })}` : ""}`,
+        note: e.note,
+        state: e.revokedAt ? t("plans.stateRevoked") : e.live ? t("plans.stateLive") : t("plans.stateNotLive"),
+        live: e.live,
+        open: !e.revokedAt && new Date(e.validTo) > now,
+      })),
+    };
+  } catch (error) {
+    if (error instanceof AccessError) return { ok: false, error: t(error.key, error.vars) };
+    console.error("[root/features lookup]", error);
     return { ok: false, error: t("common.tryAgainMoment") };
   }
 }
