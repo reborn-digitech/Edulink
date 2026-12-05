@@ -7,6 +7,7 @@ import { institutionKindOf, isModuleOn } from "@/lib/modules";
 import { getApplication } from "@/lib/college-admissions";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { db } from "@/lib/db";
+import { formatDateKey } from "@/lib/dates";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
@@ -15,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { SelectField, TextField } from "@/components/ui/field";
 import { ModuleOff } from "@/components/module-off";
 import { APP_STATUS_KEY, CATEGORY_KEY, DOC_KEY, Flash, Hidden, NotCollege, QUOTA_KEY, Table, money } from "@/components/college-office/parts";
-import { admissionFeeAction, admitAction, cancelAdmissionAction, documentAction, offerAction, refundAction, supernumeraryAction, undertakingAction } from "../../../accounts/actions";
+import { admissionFeeAction, admitAction, applicationBirthdateAction, cancelAdmissionAction, documentAction, offerAction, refundAction, supernumeraryAction, undertakingAction } from "../../../accounts/actions";
 import { askRefundExceptionAction, decideRefundExceptionAction } from "../refunds/actions";
 import { ActionForm } from "@/components/ui/action-form";
 
@@ -63,6 +64,23 @@ export default async function ApplicationPage({ params, searchParams }: { params
           {a.meritRank ? <span className="text-sm text-fg-muted">{t("collegeOffice.colMerit")}: {a.meritRank}</span> : null}
           {a.admittedMembershipId ? <span className="text-sm text-ok">{t("collegeOffice.admittedOn")}</span> : null}
           {a.supernumeraryAt ? <Badge tone="info">{t("collegeOffice.supernumeraryApproved", { reason: a.supernumeraryReason ?? "—" })}</Badge> : null}
+        </CardBody>
+      </Card>
+      {/* The applicant's date of birth, which admission needs (decision 0012, (i)): said from the start where it is missing. */}
+      <Card>
+        <CardHeader title={t("collegeOffice.dob")} />
+        <CardBody className="space-y-2" data-testid="application-birthdate">
+          {write && (open || a.status === "FEE_DUE") ? (
+            <ActionForm action={applicationBirthdateAction} className="flex flex-wrap items-end gap-3">
+              <Hidden fields={{ back, applicationId: a.id }} />
+              <TextField name="birthdateKey" type="date" required label={t("collegeOffice.dob")} defaultValue={a.birthdateKey ?? ""} hint={a.birthdateKey ? undefined : t("collegeOffice.birthdateMissing")} />
+              <Button type="submit" size="sm" variant="secondary">{t("collegeOffice.save")}</Button>
+            </ActionForm>
+          ) : (
+            <p className="text-sm">{a.birthdateKey ? formatDateKey(a.birthdateKey, { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"}</p>
+          )}
+          {!write && !a.birthdateKey && a.status !== "ADMITTED" && a.status !== "CANCELLED" && a.status !== "REFUNDED" ? <p className="text-sm text-warn">{t("collegeOffice.birthdateMissing")}</p> : null}
+          {a.status === "ADMITTED" ? <p className="text-xs text-fg-muted">{t("collegeOffice.refuseBirthdateAdmitted")}</p> : null}
         </CardBody>
       </Card>
       {ctx.role === "PRINCIPAL" && !a.supernumeraryAt && (open || a.status === "FEE_DUE") ? (
@@ -185,7 +203,8 @@ export default async function ApplicationPage({ params, searchParams }: { params
                 <TextField name="prn" label={t("collegeOffice.prn")} />
                 <TextField name="apaarId" inputMode="numeric" pattern="\d{12}" label={t("collegeOffice.apaar")} />
                 <TextField name="abcId" inputMode="numeric" pattern="\d{12}" label={t("collegeOffice.abc")} />
-                <Button type="submit">{t("collegeOffice.admit")}</Button>
+                <Button type="submit" disabled={!a.birthdateKey}>{t("collegeOffice.admit")}</Button>
+                {!a.birthdateKey ? <p className="w-full text-xs text-warn" data-testid="admit-needs-birthdate">{t("collegeOffice.refuseNoBirthdate")}</p> : null}
               </ActionForm>
             ) : null}
             {write && a.status !== "CANCELLED" && a.status !== "REFUNDED" ? (

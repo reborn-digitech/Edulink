@@ -79,7 +79,7 @@ beforeAll(async () => {
   const last = await db.collegeApplication.aggregate({ where: { roundId: round.id }, _max: { number: true } });
   id.application = (
     await db.collegeApplication.create({
-      data: { schoolId: id.vidya, roundId: round.id, programmeId: A.programme(1), number: (last._max.number ?? 0) + 1000 + Number(SUFFIX.slice(-3)), applicantName: `${TAG} Student`, category: "OPEN", quota: "INSTITUTE", status: "FEE_DUE", antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date() },
+      data: { schoolId: id.vidya, roundId: round.id, programmeId: A.programme(1), number: (last._max.number ?? 0) + 1000 + Number(SUFFIX.slice(-3)), applicantName: `${TAG} Student`, category: "OPEN", quota: "INSTITUTE", status: "FEE_DUE", birthdate: new Date("2006-05-20T00:00:00Z"), antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date() },
       select: { id: true },
     })
   ).id;

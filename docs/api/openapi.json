@@ -197890,6 +197890,371 @@
         }
       }
     },
+    "/api/v1/college/admissions/applications/{applicationId}/birthdate": {
+      "post": {
+        "summary": "Set or correct the applicant's date of birth on an application not yet admitted, which admission needs; a date in the future or under the college's lowest age is refused, and an admitted applicant's date is changed on the People page",
+        "description": "Roles: ADMIN. Only while the school has ADMISSIONS switched on.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "ADMIN"
+        ],
+        "x-module": "ADMISSIONS",
+        "x-college": true,
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "roundId": {
+                      "type": "string"
+                    },
+                    "roundName": {
+                      "type": "string"
+                    },
+                    "programmeId": {
+                      "type": "string"
+                    },
+                    "number": {
+                      "type": "integer"
+                    },
+                    "applicantName": {
+                      "type": "string"
+                    },
+                    "birthdateKey": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                      "nullable": true
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "OPEN",
+                        "SC",
+                        "ST",
+                        "OBC",
+                        "VJNT",
+                        "SBC",
+                        "EWS",
+                        "NRI",
+                        "INSTITUTE",
+                        "MANAGEMENT"
+                      ]
+                    },
+                    "quota": {
+                      "type": "string",
+                      "enum": [
+                        "CAP",
+                        "INSTITUTE",
+                        "MANAGEMENT",
+                        "NRI",
+                        "MINORITY",
+                        "TFWS"
+                      ]
+                    },
+                    "gender": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "phone": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "email": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "cetApplicationId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "meritRank": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "doc": {
+                            "type": "string",
+                            "enum": [
+                              "caste",
+                              "income",
+                              "domicile",
+                              "gap",
+                              "migration",
+                              "marksheets"
+                            ]
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "fileId": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "PENDING",
+                              "VERIFIED",
+                              "REJECTED"
+                            ]
+                          },
+                          "note": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "doc",
+                          "required",
+                          "fileId",
+                          "status",
+                          "note"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "scrutinyComplete": {
+                      "type": "boolean"
+                    },
+                    "antiRaggingStudentAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "antiRaggingParentAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "APPLIED",
+                        "SCRUTINY",
+                        "OFFERED",
+                        "FEE_DUE",
+                        "ADMITTED",
+                        "CANCELLED",
+                        "REFUNDED"
+                      ]
+                    },
+                    "admissionFeePaise": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "nullable": true
+                    },
+                    "admissionFeePaidAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "admittedMembershipId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "admittedAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "cancelledAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "cancelReason": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "refundPaise": {
+                      "allOf": [
+                        {
+                          "$ref": "#/properties/admissionFeePaise"
+                        }
+                      ],
+                      "nullable": true
+                    },
+                    "refundSlab": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "refundRecordedAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "supernumeraryAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    },
+                    "supernumeraryReason": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "refundAsk": {
+                      "type": "object",
+                      "properties": {
+                        "paise": {
+                          "$ref": "#/properties/admissionFeePaise"
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ASKED",
+                            "APPROVED",
+                            "REFUSED"
+                          ]
+                        },
+                        "askedAt": {
+                          "$ref": "#/properties/antiRaggingStudentAt"
+                        },
+                        "decidedAt": {
+                          "$ref": "#/properties/antiRaggingStudentAt"
+                        },
+                        "note": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "slabPaise": {
+                          "allOf": [
+                            {
+                              "$ref": "#/properties/admissionFeePaise"
+                            }
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "paise",
+                        "reason",
+                        "status",
+                        "askedAt",
+                        "decidedAt",
+                        "note",
+                        "slabPaise"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    },
+                    "createdAt": {
+                      "$ref": "#/properties/antiRaggingStudentAt"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "roundId",
+                    "roundName",
+                    "programmeId",
+                    "number",
+                    "applicantName",
+                    "birthdateKey",
+                    "category",
+                    "quota",
+                    "gender",
+                    "phone",
+                    "email",
+                    "cetApplicationId",
+                    "meritRank",
+                    "documents",
+                    "scrutinyComplete",
+                    "antiRaggingStudentAt",
+                    "antiRaggingParentAt",
+                    "status",
+                    "admissionFeePaise",
+                    "admissionFeePaidAt",
+                    "admittedMembershipId",
+                    "admittedAt",
+                    "cancelledAt",
+                    "cancelReason",
+                    "refundPaise",
+                    "refundSlab",
+                    "refundRecordedAt",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "birthdateKey": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "birthdateKey"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/college/admissions/applications/{applicationId}/undertaking": {
       "post": {
         "summary": "Record the anti-ragging undertaking as given by the student or a parent (the UGC portal remains the legal record)",

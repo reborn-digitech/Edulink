@@ -263,6 +263,8 @@ export const collegeApplicationCreateSchema = z.object({
   extraDocuments: z.array(z.enum(["gap", "migration"])).max(2).optional(),
 });
 export const collegeDocumentBodySchema = z.object({ doc: scrutinyDocumentSchema, fileId: id.nullable().optional(), status: scrutinyStatusSchema.optional(), note: z.string().trim().max(300).optional() });
+/** The applicant's date of birth on an application not yet admitted (admission needs it). */
+export const collegeApplicationBirthdateBodySchema = z.object({ birthdateKey: dateKey });
 export const antiRaggingBodySchema = z.object({ by: z.enum(["STUDENT", "PARENT"]) });
 export const admissionFeeBodySchema = z.object({ amountPaise: z.number().int().min(100).max(10_000_000_000), method: z.enum(["CASH", "CHEQUE", "BANK", "UPI"]), reference: trimmed(3, 80) });
 export const collegeOfferBodySchema = z.object({ feeStructureId: id.optional() });

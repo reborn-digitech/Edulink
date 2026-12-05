@@ -19,6 +19,9 @@ export const OFFICE_FIXTURE = {
   applicationFeeDue: pad("zzcapp", 2),
   applicationAdmitted: pad("zzcapp", 3),
   applicationCancelled: pad("zzcapp", 4),
+  /** The dates of birth the two applications not yet admitted carry, which admission needs. */
+  scrutinyBirthdateKey: "2008-01-15",
+  feeDueBirthdateKey: "2007-11-02",
   /** cstudent01's SANCTIONED claim and cstudent03's LAPSED one. */
   claimSanctioned: pad("zzcclaim", 1),
   claimLapsed: pad("zzcclaim", 2),

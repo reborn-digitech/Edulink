@@ -792,6 +792,7 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "college.admissions.apply": "audit.collegeAdmissionsApply",
   "college.admissions.scrutiny": "audit.collegeAdmissionsScrutiny",
   "college.admissions.undertaking": "audit.collegeAdmissionsUndertaking",
+  "college.admissions.birthdate": "audit.collegeAdmissionsBirthdate",
   "college.admissions.offer": "audit.collegeAdmissionsOffer",
   "college.admissions.fee": "audit.collegeAdmissionsFee",
   "college.admissions.admit": "audit.collegeAdmissionsAdmit",

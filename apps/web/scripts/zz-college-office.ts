@@ -159,8 +159,8 @@ export async function buildCollegeOffice(db: PrismaClient): Promise<OfficeFixtur
   const verified = (docs: string[]) => JSON.stringify(Object.fromEntries(docs.map((d) => [d, { required: true, fileId: `zzfixturedoc${d}`, status: "VERIFIED", note: null }])));
   const openFee = 2_500_000 / 2 + 500_000 / 2 + 150_000 / 2 + 100_000 / 2 + 200_000;
   const APPS: [string, number, string, string, Record<string, unknown>][] = [
-    [F.applicationScrutiny, 1, "ZZ Rohan Deshmukh", "OPEN", { status: "SCRUTINY", documentsJson: JSON.stringify({ domicile: { required: true, fileId: "zzfixturedocdomicile", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: null, status: "PENDING", note: null } }) }],
-    [F.applicationFeeDue, 2, "ZZ Sneha Kulkarni", "OPEN", { status: "FEE_DUE", documentsJson: verified(["domicile", "marksheets"]), antiRaggingStudentAt: day("2026-06-28"), antiRaggingParentAt: day("2026-06-28"), feeStructureId: structureOf.OPEN, admissionFeePaise: openFee }],
+    [F.applicationScrutiny, 1, "ZZ Rohan Deshmukh", "OPEN", { status: "SCRUTINY", birthdate: day(F.scrutinyBirthdateKey), documentsJson: JSON.stringify({ domicile: { required: true, fileId: "zzfixturedocdomicile", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: null, status: "PENDING", note: null } }) }],
+    [F.applicationFeeDue, 2, "ZZ Sneha Kulkarni", "OPEN", { status: "FEE_DUE", birthdate: day(F.feeDueBirthdateKey), documentsJson: verified(["domicile", "marksheets"]), antiRaggingStudentAt: day("2026-06-28"), antiRaggingParentAt: day("2026-06-28"), feeStructureId: structureOf.OPEN, admissionFeePaise: openFee }],
     [F.applicationAdmitted, 3, "ZZ Prachi Shinde", "OBC", { status: "ADMITTED", documentsJson: verified(["caste", "income", "domicile", "marksheets"]), antiRaggingStudentAt: day("2026-06-27"), antiRaggingParentAt: day("2026-06-27"), feeStructureId: structureOf.OBC, admissionFeePaise: 1_250_000 / 2 + 500_000 / 2 + 150_000 / 2 + 100_000 / 2 + 200_000, admissionFeeMethod: "BANK", admissionFeeRef: "ZZUTR20260701003", admissionFeePaidAt: day("2026-07-01"), admittedAt: day("2026-07-02") }],
     [F.applicationCancelled, 4, "ZZ Aditya More", "OPEN", { status: "CANCELLED", documentsJson: verified(["domicile", "marksheets"]), antiRaggingStudentAt: day("2026-06-29"), antiRaggingParentAt: day("2026-06-29"), feeStructureId: structureOf.OPEN, admissionFeePaise: openFee, admissionFeeMethod: "BANK", admissionFeeRef: "ZZUTR20260703004", admissionFeePaidAt: day("2026-07-03"), cancelledAt: day("2026-07-08"), cancelReason: "ZZ took a seat at another college", refundPaise: Math.round(openFee * 0.9), refundSlab: "BEFORE_LAST", refundRecordedAt: day("2026-07-08") }],
   ];
@@ -173,6 +173,11 @@ export async function buildCollegeOffice(db: PrismaClient): Promise<OfficeFixtur
     const exists = await db.collegeApplication.findUnique({ where: { id }, select: { id: true } });
     if (exists) continue;
     await db.collegeApplication.create({ data: { id, schoolId: s, roundId: F.round, programmeId: programme.id, number: n, applicantName: name, category, quota: "CAP", capAllotmentId: F.allotment(n), meritRank: ROWS[n - 1]![4], createdByUserId: admin.userId, ...(id === F.applicationAdmitted ? { admittedMembershipId: admitted.id } : {}), ...extra } });
+  }
+  // Admission needs a date of birth (decision 0012, (i)): a copy made before then holds the two applications not yet
+  // admitted with none, and is given the same dates, where the application still has none.
+  for (const [id, key] of [[F.applicationScrutiny, F.scrutinyBirthdateKey], [F.applicationFeeDue, F.feeDueBirthdateKey]] as const) {
+    await db.collegeApplication.updateMany({ where: { id, schoolId: s, birthdate: null }, data: { birthdate: day(key) } });
   }
 
   // The library at a college: its terms, an e-resource, and cstudent02's counter fine for a late book.

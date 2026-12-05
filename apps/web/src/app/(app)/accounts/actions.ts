@@ -3,6 +3,7 @@
 import {
   admissionRoundDatesSchema,
   admissionRoundSaveSchema,
+  collegeApplicationBirthdateBodySchema,
   collegeApplicationCreateSchema,
   collegeConcessionBodySchema,
   collegeFeeStructureBodySchema,
@@ -21,7 +22,7 @@ import { answerForm } from "@/lib/form-action";
 import type { FieldMap, FormState } from "@/lib/form-state";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import type { ActiveContext } from "@/lib/session";
-import { admitStudent, approveSupernumerary, cancelAdmission, createApplication, importAllotments, offerSeat, recordAdmissionFee, recordRefund, recordUndertaking, saveRound, saveRoundDates, setDocument } from "@/lib/college-admissions";
+import { admitStudent, approveSupernumerary, cancelAdmission, createApplication, importAllotments, offerSeat, recordAdmissionFee, recordRefund, recordUndertaking, saveRound, saveRoundDates, setApplicationBirthdate, setDocument } from "@/lib/college-admissions";
 import { billMess, createCollegeStructure, decideConcession, grantCollegeConcession, raiseDemands, raiseRouteFees, saveOfficeSettings } from "@/lib/college-fees";
 import { addClaimDocument, createClaim, updateClaim } from "@/lib/scholarships";
 import { clearLine } from "@/lib/no-dues";
@@ -111,7 +112,7 @@ export async function createApplicationAction(previous: FormState, formData: For
     const extra = formData.getAll("extra").map(String).filter((x) => x === "gap" || x === "migration");
     const fromAllotment = str(formData, "capAllotmentId");
     const input = fromAllotment
-      ? { roundId: str(formData, "roundId"), capAllotmentId: fromAllotment, ...(str(formData, "programmeId") ? { programmeId: str(formData, "programmeId") } : {}), extraDocuments: extra }
+      ? { roundId: str(formData, "roundId"), capAllotmentId: fromAllotment, ...(str(formData, "programmeId") ? { programmeId: str(formData, "programmeId") } : {}), ...(str(formData, "birthdateKey") ? { birthdateKey: str(formData, "birthdateKey") } : {}), extraDocuments: extra }
       : { roundId: str(formData, "roundId"), programmeId: str(formData, "programmeId"), applicantName: str(formData, "applicantName"), category: str(formData, "category"), quota: str(formData, "quota"), ...(str(formData, "meritRank") ? { meritRank: int(formData, "meritRank") } : {}), ...(str(formData, "birthdateKey") ? { birthdateKey: str(formData, "birthdateKey") } : {}), extraDocuments: extra };
     const a = await createApplication(ctx, parsed(collegeApplicationCreateSchema.safeParse(input)));
     return { key: "collegeOffice.applicationSaved", vars: { name: a.applicantName } };
@@ -135,6 +136,20 @@ export async function documentAction(previous: FormState, formData: FormData): P
     await setDocument(ctx, str(formData, "applicationId"), { doc: str(formData, "doc") as never, ...(status ? { status: status as "PENDING" | "VERIFIED" | "REJECTED" } : {}), ...(str(formData, "note") ? { note: str(formData, "note") } : {}) }, { fileId: fileId ?? null });
     return "collegeOffice.documentSaved";
   });
+}
+
+/** The applicant's date of birth on an application not yet admitted, which admission needs. */
+export async function applicationBirthdateAction(previous: FormState, formData: FormData): Promise<FormState> {
+  return run(
+    previous,
+    formData,
+    async (ctx) => {
+      const b = parsed(collegeApplicationBirthdateBodySchema.safeParse({ birthdateKey: str(formData, "birthdateKey") }));
+      await setApplicationBirthdate(ctx, str(formData, "applicationId"), b.birthdateKey);
+      return "collegeOffice.birthdateSaved";
+    },
+    { "collegeOffice.refuseDates": "birthdateKey", "collegeOffice.refuseBirthdate": "birthdateKey" },
+  );
 }
 
 export async function undertakingAction(previous: FormState, formData: FormData): Promise<FormState> {

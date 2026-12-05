@@ -169,6 +169,7 @@ export default async function CollegeAdmissionsPage({ searchParams }: { searchPa
                               ))}
                             </SelectField>
                           ) : null}
+                          <TextField name="birthdateKey" type="date" label={t("collegeOffice.dob")} />
                           <Button type="submit" size="sm">{t("collegeOffice.makeApplication")}</Button>
                         </ActionForm>
                       </td>

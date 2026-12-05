@@ -534,6 +534,34 @@ export async function createApplication(
 
 const OPEN_STEPS: readonly string[] = ["APPLIED", "SCRUTINY", "OFFERED"];
 
+/**
+ * The applicant's date of birth on an application not yet admitted, set or corrected by the office and held to the
+ * checks the application's making holds it to: a real date, not in the future, not under the college's lowest age.
+ * Admission needs it (decision 0012, the amendment to point 32, (i)). Once the seat is given the date is the student's
+ * account's, which the office changes with its own writer (birthdate.ts), so an admitted application's is closed.
+ * Under the seat lock the admission takes, so a correction and an admission of one applicant do not cross.
+ */
+export async function setApplicationBirthdate(ctx: ActiveContext, id: string, birthdateKey: string): Promise<CollegeApplicationView> {
+  const d = await desk(ctx);
+  if (!isDateKey(birthdateKey)) throw new AccessError("collegeOffice.refuseDates");
+  const birthdate = new Date(`${birthdateKey}T00:00:00Z`);
+  if (collegeBirthdateProblem(birthdate)) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
+  const written = await db.$tenantTransaction(async (raw) => {
+    const tx = raw as typeof db;
+    await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`college-seats:${d.schoolId}`}))`;
+    const a = await tx.collegeApplication.findFirst({ where: { id, schoolId: d.schoolId }, select: { id: true, status: true, birthdate: true } });
+    if (!a) throw new AccessError("collegeOffice.notFound", "NOT_FOUND");
+    if (a.status === "ADMITTED") throw new AccessError("collegeOffice.refuseBirthdateAdmitted");
+    if (a.status === "CANCELLED" || a.status === "REFUNDED") throw new AccessError("collegeOffice.refuseStep");
+    const from = a.birthdate ? dateToDay(a.birthdate) : null;
+    if (from === birthdateKey) return null;
+    await tx.collegeApplication.update({ where: { id: a.id }, data: { birthdate } });
+    return { from };
+  });
+  if (written) await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.admissions.birthdate", targetType: "CollegeApplication", targetId: id, meta: { from: written.from, to: birthdateKey } });
+  return applicationView(await officeApp(d, id));
+}
+
 /** A document's file and its scrutiny. VERIFIED needs a file; the first touch moves the application into scrutiny. */
 export async function setDocument(ctx: ActiveContext, id: string, input: { doc: ScrutinyDocument; fileId?: string | null; status?: "PENDING" | "VERIFIED" | "REJECTED"; note?: string }, stored: { fileId?: string | null } = {}): Promise<CollegeApplicationView> {
   const d = await desk(ctx);
@@ -663,7 +691,6 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
   const { locale, timezone } = await db.school.findUniqueOrThrow({ where: { id: d.schoolId }, select: { locale: true, timezone: true } });
   const code = studentCode();
   const handle = handleFor(a.applicantName, code);
-  const age = a.birthdate ? ageInYears(a.birthdate) : null;
   const apaarId = input.apaarId?.trim() || null;
   const abcId = input.abcId?.trim() || null;
   const prn = input.prn?.trim() || null;
@@ -676,9 +703,15 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
     // the lock, and the second, taking its turn, made a second student; a cancel committed meanwhile was overwritten.
     // The cancel takes this lock too, so what is read here stands until the admission commits; anything but FEE_DUE
     // is answered below as the application now stands.
-    const fresh = await tx.collegeApplication.findFirst({ where: { id: a.id, schoolId: d.schoolId }, select: { status: true, supernumeraryAt: true, admissionFeePaise: true, admissionFeePaidAt: true, admissionFeeMethod: true, admissionFeeRef: true } });
+    const fresh = await tx.collegeApplication.findFirst({ where: { id: a.id, schoolId: d.schoolId }, select: { status: true, supernumeraryAt: true, admissionFeePaise: true, admissionFeePaidAt: true, admissionFeeMethod: true, admissionFeeRef: true, birthdate: true } });
     if (!fresh || fresh.status !== "FEE_DUE") return null;
     if ((fresh.admissionFeePaise ?? 0) > 0 && !fresh.admissionFeePaidAt) throw new AccessError("collegeOffice.refuseFeeUnpaid");
+    // A college records the applicant's date of birth before it admits from an application (decision 0012, the
+    // amendment to point 32, (i)): refused before anything is written, and the office enters it on the application.
+    // Read under the lock, which a correction of the date also takes, so the account is given the date the
+    // application holds now.
+    const birthdate = fresh.birthdate;
+    if (!birthdate) throw new AccessError("collegeOffice.refuseNoBirthdate");
     await assertSeatFree(tx, d.schoolId, { ...a, supernumeraryAt: fresh.supernumeraryAt });
     // One PRN per student (TA-081), as the academic seat's own writer keeps it (academics.ts saveSeat): the result
     // file is matched by PRN, case-folded, so a PRN already on another seat or record of the college refuses all of it.
@@ -687,7 +720,7 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
       const [onSeat, onRecord] = await Promise.all([tx.studentProgramme.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } }), tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } })]);
       if (onSeat || onRecord) throw new AccessError("academics.refusePrnTaken");
     }
-    const user = await tx.user.create({ data: { name: a.applicantName, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate: a.birthdate, isMinor: age === null ? false : age < 18, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
+    const user = await tx.user.create({ data: { name: a.applicantName, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: ageInYears(birthdate) < 18, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     const membership = await tx.membership.create({ data: { userId: user.id, schoolId: d.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code }, select: { id: true } });
     // One APAAR id and one ABC id per person: a number already on another student of the college undoes the whole admission.
     if (apaarId && (await tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, apaarId, studentMembershipId: { not: membership.id } }, select: { id: true } }))) throw new AccessError("collegeOffice.refuseApaarTaken");

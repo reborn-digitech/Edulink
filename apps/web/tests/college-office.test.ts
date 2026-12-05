@@ -354,7 +354,8 @@ describe("admissions", () => {
     expect(scrutinyComplete({ domicile: { required: true, fileId: "f", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: null, status: "VERIFIED", note: null } })).toBe(false);
     await as(ids.admin, ids.college, "ADMIN");
     const row = await db.capAllotment.findFirstOrThrow({ where: { roundId, cetApplicationId: "ZZEN0002" }, select: { id: true } });
-    const app = await body<{ id: string; documents: { doc: string }[] }>(await appsPost(json("/x", { roundId, capAllotmentId: row.id })));
+    // Admission needs the applicant's date of birth (decision 0012, (i)): the office gives it as it makes the application.
+    const app = await body<{ id: string; documents: { doc: string }[] }>(await appsPost(json("/x", { roundId, capAllotmentId: row.id, birthdateKey: "2006-05-20" })));
     expect(app.documents.map((d) => d.doc)).toEqual(["caste", "income", "domicile", "marksheets"]);
     // The same row again is the same application.
     expect((await body(await appsPost(json("/x", { roundId, capAllotmentId: row.id })))).id).toBe(app.id);
@@ -409,7 +410,7 @@ describe("admissions", () => {
 
   it("refuses an admission past the round's seats or the programme's intake 409 with the limit named, until the principal approves it as supernumerary (LIFECYCLE-4)", async () => {
     // OBC had one seat in this round, and the admission above took it.
-    const make = (n: number, category: string) => db.collegeApplication.create({ data: { schoolId: ids.college, roundId, programmeId: ids.programme, number: n, applicantName: `ZZ Over ${n}`, category, quota: "CAP", status: "FEE_DUE" }, select: { id: true } });
+    const make = (n: number, category: string) => db.collegeApplication.create({ data: { schoolId: ids.college, roundId, programmeId: ids.programme, number: n, applicantName: `ZZ Over ${n}`, category, quota: "CAP", status: "FEE_DUE", birthdate: new Date("2006-05-20T00:00:00Z") }, select: { id: true } });
     const over = await make(901, "OBC");
     await as(ids.admin, ids.college, "ADMIN");
     const users = await db.user.count();

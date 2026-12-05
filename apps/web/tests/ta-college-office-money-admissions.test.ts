@@ -55,6 +55,8 @@ async function application(status: string, opts: { roundId?: string; programmeId
     await db.collegeApplication.create({
       data: {
         schoolId: ids.college!, roundId: opts.roundId ?? ids.round!, programmeId: opts.programmeId ?? ids.p1!, number: 5000 + n, applicantName: `ZZ COM Applicant ${n}`, category: "OPEN", quota: "INSTITUTE", status,
+        // Admission needs the applicant's date of birth (decision 0012, (i)).
+        birthdate: new Date("2006-05-20T00:00:00Z"),
         antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date(),
         documentsJson: JSON.stringify({ domicile: { required: true, fileId: "f1", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: "f2", status: "VERIFIED", note: null } }),
         ...(feeDue ? { feeStructureId: ids.structure!, admissionFeePaise: 1_000_000 } : {}),
