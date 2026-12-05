@@ -98,7 +98,7 @@ Anyone can instead join with the school code or a class code; they then wait on 
 3. Press "Admit {count} pupils".
 4. Press "Download this list": it carries each pupil's "Student code", "Sign-in handle" and "Sign-in code", and the codes are shown only here.
 
-Parents get a link to accept; the guardianship exists when they do. A pupil with no email signs in at /first-signin with the handle and code and chooses a password. A row with a PEN and date of birth of a pupil already known on Shalaghar transfers that pupil in ("Transferred in"), once the server's operator has checked your school.
+Parents get a link to accept; the guardianship exists when they do. A pupil with no email signs in at /first-signin with the handle and code and chooses a password. A row with a PEN and date of birth of a pupil already known on Shalaghar transfers that pupil in ("Transferred in"), once Shalaghar has checked your school. Until then, a row's PEN is left off for a returning pupil who is or was at another school or college here, or who has a child at one, and the office does not set, change or remove the date of birth, the legal name or the PEN of any person who is or was at another school or college here, or who has a child at one.
 
 ## How do I look after the directory?
 

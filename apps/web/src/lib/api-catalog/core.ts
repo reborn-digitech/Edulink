@@ -12,7 +12,7 @@ export const CORE: Endpoint[] = [
   { method: "POST", path: "/api/v1/auth/totp", summary: "The second step of a two-step sign-in: the challenge and a code from the authenticator app, or one recovery code, for the session the first step would have minted", access: "anyone", request: c.totpSignInSchema, response: c.sessionResponseSchema, emptyBodyStatus: 422 },
   { method: "POST", path: "/api/v1/auth/logout", summary: "Revoke this session", access: "signed-in", limitedRoles: c.ALL_LIMITED_ROLES, response: c.okSchema },
   // ---- me -----------------------------------------------------------------
-  { method: "GET", path: "/api/v1/me", summary: "Who I am, where I belong, what is active", access: "signed-in", limitedRoles: c.ALL_LIMITED_ROLES, response: c.meSchema },
+  { method: "GET", path: "/api/v1/me", summary: "Who I am, where I belong, what is active, and whether the active school has been checked", access: "signed-in", limitedRoles: c.ALL_LIMITED_ROLES, response: c.meSchema },
   { method: "POST", path: "/api/v1/me/context", summary: "Switch the active school and role", access: "signed-in", limitedRoles: c.ALL_LIMITED_ROLES, request: c.switchContextSchema, response: c.meSchema, emptyBodyStatus: 422 },
   { method: "GET", path: "/api/v1/me/sessions", summary: "My signed-in devices", access: "signed-in", limitedRoles: c.ALL_LIMITED_ROLES, response: c.sessionsListSchema },
   // The sweep's sample is a session minted for its office actor alone (scripts/api-sweep.ts doorFixture): the ADMIN signs it out (200), every other role is told it is not theirs (404), and the run deletes it at the end.

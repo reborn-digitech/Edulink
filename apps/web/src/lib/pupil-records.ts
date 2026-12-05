@@ -13,6 +13,7 @@ import { REQUIRED_RECORD_FIELDS } from "./certificate-rules";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { assignPen, normalisePen } from "./pen";
+import { uncheckedSchoolRefusal } from "./unchecked-school";
 import { pendingPenChange } from "./pen-changes";
 import { pendingRecordChange } from "./record-changes";
 
@@ -217,6 +218,11 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
         const onRecord = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null;
         if (wanted !== onRecord) throw new RuleRefusal("pupilRecord.penPupilLeft", 409, undefined, "penNumber");
       } else {
+        // A school the operator has not checked does not enter a first PEN for a person who is or was at another school
+        // or college here, or who has a child at one (decision 0013, rule 1): the whole save is refused at the PEN, before
+        // anything is written.
+        const unchecked = await uncheckedSchoolRefusal(viewer.schoolId, viewer.studentUserId);
+        if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "penNumber");
         await assignPen(viewer.studentUserId, wanted);
         await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
         pen = wanted;

@@ -21,6 +21,7 @@ import { runIntake, type IntakeState } from "./actions";
 import { actionError } from "@/lib/action-error";
 import { useT } from "@/lib/i18n";
 import type { IntakeOutcome } from "@/lib/intake";
+import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { FIRST_SIGNIN_TTL_DAYS } from "@/lib/first-signin-constants";
 import { TableScroll } from "@/components/ui/table-scroll";
 import { fieldClass } from "@/components/ui/field-class";
@@ -105,6 +106,16 @@ export function IntakeForm({
     });
   }
 
+  /**
+   * An admitted row's notes: the class's, where its cohort has already moved up, and what became of the row's PEN where it
+   * was not written onto the account (`penNoteKey`, or the PEN's note in `warnKey` from a server that sends no other).
+   */
+  function rowNotes(o: IntakeOutcome): { promoted: boolean; pen: TranslationKey | undefined; words: string[] } {
+    const promoted = o.warnKey === "intake.classWasPromoted";
+    const pen = o.penNoteKey ?? (o.warnKey && !promoted ? o.warnKey : undefined);
+    return { promoted, pen, words: [...(promoted ? [t("intake.classWasPromoted")] : []), ...(pen ? [t(pen)] : [])] };
+  }
+
   function download(outcomes: IntakeOutcome[]) {
     const rows = outcomes.map((o) => ({
       line: o.line,
@@ -116,6 +127,7 @@ export function IntakeForm({
       "sign-in handle": o.handle ?? "",
       "sign-in code": o.firstSignInCode ?? "",
       guardian: o.guardian ? t(guardianKey(o.guardian)) : "",
+      note: rowNotes(o).words.join(" "),
     }));
     const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -199,9 +211,15 @@ export function IntakeForm({
                       {o.linked && (
                         <span className="ml-2 align-middle"><Badge tone="info" size="sm">{t("intake.linkedBadge")}</Badge></span>
                       )}
-                      {o.warnKey && (
-                        <span className="ml-2 align-middle" title={t(o.warnKey)}><Badge tone="warn" size="sm">{t(o.warnKey === "intake.classWasPromoted" ? "intake.promotedBadge" : "intake.penBadge")}</Badge></span>
+                      {rowNotes(o).promoted && (
+                        <span className="ml-2 align-middle" title={t("intake.classWasPromoted")}><Badge tone="warn" size="sm">{t("intake.promotedBadge")}</Badge></span>
                       )}
+                      {rowNotes(o).pen && (
+                        <span className="ml-2 align-middle" title={t(rowNotes(o).pen!)}><Badge tone="warn" size="sm">{t("intake.penBadge")}</Badge></span>
+                      )}
+                      {rowNotes(o).words.map((words) => (
+                        <p key={words} className="mt-1 text-xs font-normal text-warn">{words}</p>
+                      ))}
                     </td>
                     <td className="px-3 py-2 text-fg-muted">{o.className ?? "—"}</td>
                     <td className="px-3 py-2 font-mono text-fg">{o.studentCode}</td>

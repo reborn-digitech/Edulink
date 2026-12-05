@@ -210,6 +210,8 @@ export const intakeResultSchema = z.object({
       guardianReasonKey: z.string().optional(),
       linked: z.boolean().optional(),
       warnKey: z.string().optional(),
+      /** What became of the row's PEN where it was not written onto the account, beside any class note; absent from an older server. */
+      penNoteKey: z.string().optional(),
     }),
   ),
   problems: z.array(csvProblemSchema),

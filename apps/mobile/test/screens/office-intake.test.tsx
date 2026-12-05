@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { adminClassesSchema, intakeResultSchema, officeIntakePreviewSchema } from "@edulink/contracts";
 import { ToastProvider } from "@/components";
 import { Intake } from "@/screens/staff/intake";
-import { gated, json, mountStaff, refused, type Answers } from "./staff-harness";
+import { gated, json, me, mountStaff, refused, type Answers } from "./staff-harness";
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
 jest.mock("expo-router", () => ({ useRouter: () => mockRouter, useLocalSearchParams: () => mockRouter.params }));
@@ -34,14 +34,19 @@ const RESULT = intakeResultSchema.parse({
 });
 const LIST = "name,date of birth,class,guardian email\nZZ Aarav,14/06/2019,ZZ Class A,rekha@zz.test\nZZ Gita,,ZZ Class 9,\n,,,";
 const BASE: Answers = { "GET /api/v1/admin/classes": () => json(CLASSES) };
-const mount = (answers: Answers = {}) =>
+const mount = (answers: Answers = {}, who?: Record<string, unknown>) =>
   mountStaff(
     <ToastProvider>
       <Intake />
     </ToastProvider>,
     "ADMIN",
     { ...BASE, ...answers },
+    who ? { me: { ...me("ADMIN"), ...who } } : {},
   );
+const AWAITING = "Shalaghar has not checked your school yet. Until it does, a pupil who already has an account from another school cannot be brought over by PEN, and a row's PEN is left off for a returning pupil who is or was at another school or college here, or who has a child at one. New pupils are added as usual.";
+const AWAITING_COLLEGE = "Shalaghar has not checked your college yet. Until it does, a student who already has an account from another school or college cannot be brought over by PEN, and a row's PEN is left off for a returning student who is or was at another school or college here, or who has a child at one. New students are added as usual.";
+const PROMOTED = "This class’s cohort has already moved up a year — check this is really the class you mean.";
+const PEN_NOT_CHECKED = "The row's PEN was not written, because Shalaghar has not checked this school yet; the pupil was linked without it.";
 
 beforeEach(() => mockRouter.push.mockClear());
 
@@ -86,6 +91,47 @@ describe("admitting pupils from a list", () => {
     expect(share).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining("ABCD-2345") }));
     await fireEvent.press(screen.getByRole("button", { name: "See the directory" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/people");
+    share.mockRestore();
+  });
+
+  it("while the operator has not checked the school, the screen says what waits for that check", async () => {
+    await mount({}, { schoolChecked: false });
+    expect(await screen.findByText(AWAITING)).toBeTruthy();
+  });
+
+  it("while the operator has not checked a college, the screen says so in the college's own words", async () => {
+    await mount({}, { schoolChecked: false, institutionKind: "COLLEGE" });
+    expect(await screen.findByText(AWAITING_COLLEGE)).toBeTruthy();
+  });
+
+  it("a checked school shows no such line (a guard)", async () => {
+    await mount({}, { schoolChecked: true });
+    expect(await screen.findByText("ZZ Class A")).toBeTruthy();
+    expect(screen.queryByText(AWAITING)).toBeNull();
+  });
+
+  it("a server that does not say whether the school is checked shows no such line (a guard)", async () => {
+    await mount();
+    expect(await screen.findByText("ZZ Class A")).toBeTruthy();
+    expect(screen.queryByText(AWAITING)).toBeNull();
+  });
+
+  it("an admitted row says its notes in words, the class's and what became of its PEN, and the shared list holds them", async () => {
+    const share = jest.spyOn(Share, "share").mockResolvedValue({ action: "sharedAction" } as never);
+    const noted = intakeResultSchema.parse({
+      admitted: 1,
+      guardiansInvited: 0,
+      outcomes: [{ line: 3, name: "ZZ Gita", status: "admitted", studentCode: "STU-7K2M-9QDX", className: "ZZ Class A", guardian: "none", linked: true, warnKey: "intake.classWasPromoted", penNoteKey: "intake.penNotChecked" }],
+      problems: [],
+    });
+    await mount({ "POST /api/v1/office/intake/preview": () => json(PREVIEW), "POST /api/v1/admin/people/intake": () => json(noted) });
+    await fireEvent.changeText(await screen.findByLabelText("Admission list"), LIST);
+    await fireEvent.press(screen.getByRole("button", { name: "Check the list" }));
+    await fireEvent.press(await screen.findByRole("button", { name: "Admit 2 pupils" }));
+    expect(await screen.findByText(`ZZ Class A · Student code: STU-7K2M-9QDX · Guardian: None given · ${PROMOTED} · ${PEN_NOT_CHECKED}`)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Share this list" }));
+    expect(share).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining(PEN_NOT_CHECKED) }));
+    expect(share).toHaveBeenCalledWith(expect.objectContaining({ message: expect.stringContaining(PROMOTED) }));
     share.mockRestore();
   });
 

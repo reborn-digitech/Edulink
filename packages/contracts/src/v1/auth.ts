@@ -105,6 +105,11 @@ export const meSchema = z.object({
    */
   institutionKind: institutionKindSchema.nullable().default(null),
   /**
+   * Whether the operator has checked the ACTIVE school (decision 0013): the intake screen says what waits for the check
+   * while it has not. Null with no school on the session; absent from an older server, which draws no line.
+   */
+  schoolChecked: z.boolean().nullable().optional(),
+  /**
    * The ACTIVE college's streams (5 Oct 2026), STREAMS order; empty at a school
    * or with no school. An older server says nothing, which reads as none.
    */

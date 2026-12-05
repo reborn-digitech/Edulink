@@ -2,7 +2,7 @@ import "server-only";
 import { writeDefaultModules } from "./modules";
 import { selfReadAgeDefault } from "./self-read";
 import { checkStreams, streamsToStore } from "./streams";
-import { adminDutiesHeld, INSTITUTION_KINDS, type InstitutionKind } from "@edulink/contracts";
+import { adminDutiesHeld, INSTITUTION_KINDS, isCollegeKind, type InstitutionKind } from "@edulink/contracts";
 import { cache } from "react";
 import type { Prisma } from "@prisma/client";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -863,8 +863,8 @@ export async function restoreSchool(
  *
  * WHAT THE MARK OPENS (decision 0013, rule 1): bringing over, by PEN and date
  * of birth, a pupil who has an account from another school (`mayBringOver` in
- * pen.ts); and setting, changing or removing the date of birth or the legal
- * name of a person who is or was at another school or college here, or who has
+ * pen.ts); and setting, changing or removing the date of birth, the legal name
+ * or the PEN of a person who is or was at another school or college here, or who has
  * a child at one (`uncheckedSchoolRefusal` in unchecked-school.ts). The
  * security assessment of 2026-09-24 put the check in; nothing in the app could
  * set the mark until this.
@@ -890,7 +890,7 @@ export async function setSchoolVerified(
 
   const school = await db.school.findUnique({
     where: { id: schoolId },
-    select: { id: true, name: true, removedAt: true, verifiedAt: true },
+    select: { id: true, name: true, removedAt: true, verifiedAt: true, kind: true },
   });
   if (!school) return { ok: false, errorKey: "root.noSuchSchool" };
   if (school.removedAt) return { ok: false, errorKey: "root.schoolWasRemoved" };
@@ -907,21 +907,25 @@ export async function setSchoolVerified(
     meta: { schoolId, name: school.name },
   });
 
-  if (verified) await tellSchoolVerified(session, schoolId, school.name);
+  if (verified) await tellSchoolVerified(session, schoolId, school.name, isCollegeKind(school.kind));
 
   return { ok: true };
 }
 
 /**
- * The school hears that it was verified: every active admin and head gets
- * one notification ("Shalaghar has verified <school>; the directory lists it
- * from today"). Bound to the school as the operator, because a Notification
+ * The school hears that it was checked: every active admin and head gets one
+ * notification ("Shalaghar has checked <school>"), naming two things the check
+ * decides: bringing over, by PEN and date of birth, a pupil who has an account
+ * from another school, and, by decision 0013, rule 1, setting, changing or
+ * removing the date of birth, the legal name or the PEN of a person who is or
+ * was at another school or college here, or who has a child at one; a college's
+ * in its own words. Bound to the school as the operator, because a Notification
  * row lives inside the tenant fence and the memberships do too; nothing of
  * the school is read but who its office is. Withdrawing the mark tells
  * nobody — it is a correction of the operator's own record. Best-effort:
  * a notification that fails to write must not undo the mark.
  */
-async function tellSchoolVerified(session: ActiveContext, schoolId: string, schoolName: string): Promise<void> {
+async function tellSchoolVerified(session: ActiveContext, schoolId: string, schoolName: string, college: boolean): Promise<void> {
   try {
     await asOperatorIn(session, schoolId, async () => {
       const office = await db.membership.findMany({
@@ -936,7 +940,7 @@ async function tellSchoolVerified(session: ActiveContext, schoolId: string, scho
           kind: "SYSTEM",
           titleKey: "notifTitle.schoolVerified",
           titleVars: { school: schoolName },
-          bodyKey: "notifBody.schoolVerified",
+          bodyKey: college ? "notifBody.collegeVerified" : "notifBody.schoolVerified",
           bodyVars: { school: schoolName },
           url: "/admin/directory",
           meta: { event: "school.verified" },

@@ -303,8 +303,8 @@ export function OperatorSchool() {
  * The operator's mark that the school has been checked, given or withdrawn
  * behind a plain confirm, as on the web: neither direction ends anything.
  * The mark lets a school bring over, by PEN and date of birth, a pupil who has
- * an account from another school, and set, change or remove the date of birth
- * or the legal name of a person who is or was at another school or college
+ * an account from another school, and set, change or remove the date of birth,
+ * the legal name or the PEN of a person who is or was at another school or college
  * here, or who has a child at one (decision 0013, rule 1).
  */
 function Verification({ schoolId, verifiedAt, onDone }: { schoolId: string; verifiedAt: string | null; onDone: () => void }) {

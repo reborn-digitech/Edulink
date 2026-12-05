@@ -9,6 +9,8 @@ import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
+import { useSession } from "@/lib/session";
+import { isCollegeKind } from "@edulink/contracts";
 import { formatDateKey, problemLine } from "./shared";
 
 type IntakeResult = ReturnType<typeof intakeResultSchema.parse>;
@@ -71,10 +73,20 @@ export function Intake() {
   });
   const fresh = preview && preview.csv === csv ? preview.data : null;
   const running = (classes.data?.classes ?? []).filter((k) => !k.archivedAt);
+  // The school's own state, said to the school, as the web's intake page says it: while the operator has not checked it,
+  // what waits for that check (decision 0013). An older server's /me says nothing, and no line is drawn.
+  const session = useSession();
+  const me = session.status === "signed-in" ? session.me : null;
+  const awaitingCheck = me?.schoolChecked === false ? t(isCollegeKind(me.institutionKind) ? "intake.awaitingCheckCollege" : "intake.awaitingCheck") : null;
   return (
     <Screen title={t("intake.title")} description={t("intake.subtitle")} refreshing={classes.isRefetching} onRefresh={() => void classes.refetch()}>
       {classes.isPending ? <Loading /> : null}
       {classes.isError ? <Failed message={classes.error.message} onRetry={() => void classes.refetch()} /> : null}
+      {awaitingCheck ? (
+        <Text variant="sm" tone="warn">
+          {awaitingCheck}
+        </Text>
+      ) : null}
       {result ? (
         <Admitted result={result} onMore={() => setResult(null)} onPeople={() => router.push("/(app)/people" as never)} />
       ) : classes.data ? (
@@ -148,13 +160,20 @@ function IntakePreview({ preview: p, locale }: { preview: OfficeIntakePreview; l
 function Admitted({ result, onMore, onPeople }: { result: IntakeResult; onMore: () => void; onPeople: () => void }) {
   const t = useT();
   const admitted = result.outcomes.filter((o) => o.status === "admitted");
+  // An admitted row's notes, each in words: the class's, and what became of the row's PEN where it was not written onto the
+  // account (`penNoteKey`, or the PEN's note in `warnKey` from a server that sends no other).
+  const notesOf = (o: IntakeResult["outcomes"][number]): string[] => {
+    const promoted = o.warnKey === "intake.classWasPromoted";
+    if (o.penNoteKey) return [...(promoted ? [t("intake.classWasPromoted")] : []), t(o.penNoteKey as TranslationKey)];
+    return o.warnKey ? [t(o.warnKey as TranslationKey)] : [];
+  };
   const missed = [
     ...result.problems.map((p) => problemLine(t, p)),
     ...result.outcomes.filter((o) => o.status !== "admitted").map((o) => ({ title: `${t("invites.line", { line: o.line })} · ${o.name}`, caption: o.reasonKey ? t(o.reasonKey as TranslationKey) : t(`intake.${o.status}` as TranslationKey) })),
   ];
   const share = () => {
-    const header = [t("intake.colName"), t("intake.colClass"), t("intake.colStudentCode"), t("intake.colHandle"), t("firstSignin.colCode"), t("intake.colGuardian"), t("intake.colOutcome")];
-    const rows = result.outcomes.map((o) => [o.name, o.className ?? "", o.studentCode ?? "", o.handle ?? "", o.firstSignInCode ?? "", o.guardian ? guardianWord(t, o) : "", t(`intake.${o.status}` as TranslationKey)]);
+    const header = [t("intake.colName"), t("intake.colClass"), t("intake.colStudentCode"), t("intake.colHandle"), t("firstSignin.colCode"), t("intake.colGuardian"), t("intake.colOutcome"), t("intake.colNote")];
+    const rows = result.outcomes.map((o) => [o.name, o.className ?? "", o.studentCode ?? "", o.handle ?? "", o.firstSignInCode ?? "", o.guardian ? guardianWord(t, o) : "", t(`intake.${o.status}` as TranslationKey), o.status === "admitted" ? notesOf(o).join(" ") : ""]);
     void Share.share({ title: t("intake.title"), message: [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n") }).catch(() => {});
   };
   return (
@@ -176,7 +195,7 @@ function Admitted({ result, onMore, onPeople }: { result: IntakeResult; onMore: 
         <Row
           key={o.line}
           title={o.linked ? `${o.name} · ${t("intake.linkedBadge")}` : o.name}
-          caption={[o.className, o.studentCode ? `${t("intake.colStudentCode")}: ${o.studentCode}` : null, o.handle ? `${t("intake.colHandle")}: ${o.handle}` : null, o.firstSignInCode ? `${t("firstSignin.colCode")}: ${o.firstSignInCode}` : null, `${t("intake.colGuardian")}: ${guardianWord(t, o)}`].filter(Boolean).join(" · ")}
+          caption={[o.className, o.studentCode ? `${t("intake.colStudentCode")}: ${o.studentCode}` : null, o.handle ? `${t("intake.colHandle")}: ${o.handle}` : null, o.firstSignInCode ? `${t("firstSignin.colCode")}: ${o.firstSignInCode}` : null, `${t("intake.colGuardian")}: ${guardianWord(t, o)}`, ...notesOf(o)].filter(Boolean).join(" · ")}
         />
       ))}
       {missed.length > 0 ? (

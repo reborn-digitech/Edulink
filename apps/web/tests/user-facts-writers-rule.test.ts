@@ -1,26 +1,38 @@
 /**
- * WHO WRITES A PERSON'S DATE OF BIRTH AND LEGAL NAME (decision 0013, rule 1). An update of these facts on an account
+ * WHO WRITES A PERSON'S DATE OF BIRTH, LEGAL NAME AND PEN (decision 0013, rule 1). An update of these facts on an account
  * stands only in the files listed here, each with its reason, so that a writer added later is seen. Read with
- * TypeScript's parser over apps/web/src: an update of User (update, updateMany or upsert,
- * through any client) whose data names `birthdate` or `name`, as a key whole, a shorthand or the key of a spread object,
+ * TypeScript's parser over apps/web/src: an update of User (update, updateMany or upsert, through any client, or nested
+ * in another model's write through one of User's relation fields, as its update or upsert) whose data names
+ * `birthdate`, `name` or `penNumber`, as a key whole, a shorthand or the key of a spread object,
  * stands only in the files listed here, each with its reason; outside them, no update of User builds its data where this
  * rule cannot read it (a variable, or a spread of anything but an object literal or a constant of the same file declared
  * as one), and an upsert's `create` and `update` are read as its data; and no raw statement updates "User" (a row lock,
- * SELECT … FOR UPDATE, is no update).
+ * SELECT … FOR UPDATE, is no update). A PEN reaches an account that exists through assignPen (src/lib/pen.ts) alone,
+ * which is called from three files besides its own, each of which asks the limit, and from no other way in its own file.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import ts from "typescript";
 
-const FACTS = new Set(["birthdate", "name"]);
+const FACTS = new Set(["birthdate", "name", "penNumber"]);
 
 /** The files that write these facts onto an account, and why each may. */
 const WRITERS: Record<string, string> = {
   "src/lib/birthdate.ts": "the office's writer of a date of birth (setMemberBirthdate) and the person's own (setOwnBirthdate)",
   "src/lib/legal-name.ts": "the office's correction of a legal name (correctLegalName)",
   "src/app/invite/[token]/actions.ts": "the invitation's acceptance",
+  "src/lib/pen.ts": "assignPen, the one writer of a PEN onto an account that exists",
 };
+
+/** The files that call assignPen besides its own, each of which asks rule 1's limit before it writes. */
+const PEN_CALLERS = ["src/lib/intake.ts", "src/lib/pen-changes.ts", "src/lib/pupil-records.ts"];
+const LIMIT_CALLS = new Set(["uncheckedSchoolRefusal", "uncheckedSchoolLimitHolds"]);
+
+/** User's relation fields on every model, read from the schema: a write through one of them is a write of User. */
+const USER_RELATIONS = new Set(
+  [...readFileSync(join(process.cwd(), "prisma/schema.prisma"), "utf8").matchAll(/^\s+(\w+)\s+User(?:\[\]|\?)?(?:\s|$)/gm)].map((m) => m[1]!),
+);
 
 const ROOT = process.cwd();
 
@@ -33,6 +45,7 @@ function sourceFiles(dir: string): string[] {
 }
 
 type Finding = { file: string; line: number; text: string };
+type Call = { file: string; name: string };
 type Write = Finding & { facts: string[]; unread: string[] };
 
 const all = (node: ts.Node): ts.Node[] => [node, ...node.getChildren().flatMap(all)];
@@ -44,7 +57,7 @@ function keyName(name: ts.PropertyName | undefined): string | null {
 }
 
 /** Reads one file: its updates of User, with the facts each names and what the rule could not read, and its raw updates. */
-function read(path: string): { writes: Write[]; raw: Finding[] } {
+function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } {
   const file = relative(ROOT, path);
   const sf = ts.createSourceFile(file, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const at = (node: ts.Node): Finding => ({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: node.getText().replace(/\s+/g, " ").slice(0, 100) });
@@ -77,7 +90,58 @@ function read(path: string): { writes: Write[]; raw: Finding[] } {
 
   const writes: Write[] = [];
   const raw: Finding[] = [];
+  const calls: Call[] = [];
+  // A write of User nested in another model's write, through one of User's relation fields: its `update` (its own
+  // `data`, or the object itself) or its `upsert` (its `create` and `update`), each read as an update of User's data.
+  const nested = (obj: ts.ObjectLiteralExpression, seen = new Set<ts.Node>()) => {
+    if (seen.has(obj)) return;
+    seen.add(obj);
+    for (const p of obj.properties) {
+      if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) continue;
+      const k = keyName(p.name);
+      if (k && USER_RELATIONS.has(k)) {
+        for (const q of p.initializer.properties) {
+          if (!ts.isPropertyAssignment(q)) continue;
+          const verb = keyName(q.name);
+          if (verb !== "update" && verb !== "upsert") continue;
+          const keys: string[] = [];
+          const unread: string[] = [];
+          const body = q.initializer;
+          if (!ts.isObjectLiteralExpression(body)) unread.push(`its nested ${verb} is ${body.getText().replace(/\s+/g, " ").slice(0, 60)}`);
+          else {
+            const parts = verb === "upsert" ? ["create", "update"] : dataOf(body, "data") ? ["data"] : [];
+            if (parts.length === 0) keysOf(body, keys, unread);
+            for (const part of parts) {
+              const d = dataOf(body, part);
+              if (!d) unread.push(`no ${part} it can find in its nested ${verb}`);
+              else if (ts.isObjectLiteralExpression(d.initializer)) keysOf(d.initializer, keys, unread);
+              else unread.push(`its nested ${verb}'s ${part} is ${d.initializer.getText().replace(/\s+/g, " ").slice(0, 60)}`);
+            }
+          }
+          writes.push({ ...at(q), facts: [...new Set(keys.filter((x) => FACTS.has(x)))], unread });
+        }
+      }
+      nested(p.initializer, seen);
+    }
+  };
   for (const n of all(sf)) {
+    // A call of assignPen or of the limit, by its name or as a member.
+    if (ts.isCallExpression(n)) {
+      const callee = n.expression;
+      const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : null;
+      if (name === "assignPen" || (name && LIMIT_CALLS.has(name))) calls.push({ file, name });
+    }
+    // Another model's write, whose data may hold a nested write of User.
+    if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ["create", "createMany", "update", "updateMany", "upsert"].includes(n.expression.name.text)) {
+      const on = n.expression.expression;
+      const arg = n.arguments[0];
+      if (!(ts.isPropertyAccessExpression(on) && on.name.text === "user") && arg && ts.isObjectLiteralExpression(arg)) {
+        for (const part of ["data", "create", "update"]) {
+          const d = dataOf(arg, part);
+          if (d && ts.isObjectLiteralExpression(d.initializer)) nested(d.initializer);
+        }
+      }
+    }
     if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ["update", "updateMany", "upsert"].includes(n.expression.name.text)) {
       const on = n.expression.expression;
       if (!(ts.isPropertyAccessExpression(on) && on.name.text === "user")) continue;
@@ -106,15 +170,16 @@ function read(path: string): { writes: Write[]; raw: Finding[] } {
           : null;
     if (rawText && /\bUPDATE\s+(("?\w+"?)\.)?"User"/i.test(rawText)) raw.push(at(n));
   }
-  return { writes, raw };
+  return { writes, raw, calls };
 }
 
 const files = sourceFiles(join(ROOT, "src"));
 const read_ = files.map(read);
 const writes = read_.flatMap((r) => r.writes);
 const raws = read_.flatMap((r) => r.raw);
+const calls = read_.flatMap((r) => r.calls);
 
-describe("who writes a person's date of birth and legal name (decision 0013, rule 1)", () => {
+describe("who writes a person's date of birth, legal name and PEN (decision 0013, rule 1)", () => {
   it("the rule reads what it holds: it finds the writes of the date of birth and of the legal name in their writers' files", () => {
     expect(writes.length).toBeGreaterThan(20);
     expect(writes.some((w) => w.file === "src/lib/birthdate.ts" && w.facts.includes("birthdate"))).toBe(true);
@@ -133,5 +198,18 @@ describe("who writes a person's date of birth and legal name (decision 0013, rul
 
   it("no raw statement updates User", () => {
     expect(raws.map((r) => `${r.file}:${r.line} ${r.text}`)).toEqual([]);
+  });
+
+  it("a PEN reaches an account that exists through assignPen alone, called from three files besides its own and from no other way in its own", () => {
+    expect(writes.some((w) => w.file === "src/lib/pen.ts" && w.facts.includes("penNumber"))).toBe(true);
+    const callers = [...new Set(calls.filter((c) => c.name === "assignPen").map((c) => c.file))].sort();
+    expect(callers).toEqual(PEN_CALLERS);
+    // The one write naming the PEN is assignPen's, in pen.ts.
+    expect(writes.filter((w) => w.facts.includes("penNumber")).map((w) => w.file)).toEqual(["src/lib/pen.ts"]);
+  });
+
+  it("each file that calls assignPen asks rule 1's limit", () => {
+    const asking = new Set(calls.filter((c) => LIMIT_CALLS.has(c.name)).map((c) => c.file));
+    expect(PEN_CALLERS.filter((file) => !asking.has(file))).toEqual([]);
   });
 });

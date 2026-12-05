@@ -1,12 +1,15 @@
 /**
  * THE INTAKE WRITES A FIRST PEN ON THE ACCOUNT IT LINKS WITH THE ROW, OR NOT AT ALL, AND THE SCHOOL'S LOG SAYS SO
  * (src/lib/intake.ts admitPupils, its link branch): the number goes onto the account in the row's own transaction, with
- * a pen.set row in the school's log as the record's save writes; a row whose transaction fails leaves no number on the
- * account; and a number another account holds is left off, the row admitted and saying so, as before.
+ * a pen.set row in the school's log as the record's save writes, a row that carries no PEN; a row whose transaction
+ * fails leaves no number on the account; a number another account is found to hold is left off, the row admitted and
+ * saying so, as before, with no pen.set row; and any other refusal at the PEN's write fails the row, and the number with
+ * it.
  *
  * The row's transaction is made to fail by the step that brings the pupil's grade in line with the class
  * (src/lib/grade-level.ts syncGradeLevel), which it runs after the PEN's write: stood in for by this suite, to throw for
- * the one row that asks it to.
+ * the one row that asks it to. The PEN's write (src/lib/pen.ts assignPen) is stood in for too, to write the number and
+ * then refuse with a refusal of another kind, for the one row that asks it to.
  *
  * As the database's owner (tests/setup.ts). A ZZ school, its office person, a class and ZZ pupils of the suite's own,
  * removed after.
@@ -14,6 +17,21 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 const FAIL = vi.hoisted(() => ({ next: false }));
+const PEN_REFUSES = vi.hoisted(() => ({ next: false }));
+vi.mock("@/lib/pen", async (importOriginal) => {
+  const original = (await importOriginal()) as typeof import("@/lib/pen");
+  const { RuleRefusal } = await import("@/lib/rule-refusal");
+  return {
+    ...original,
+    assignPen: async (...args: Parameters<typeof original.assignPen>) => {
+      await original.assignPen(...args);
+      if (PEN_REFUSES.next) {
+        PEN_REFUSES.next = false;
+        throw new RuleRefusal("pupilRecord.penFormat", 422, undefined, "penNumber");
+      }
+    },
+  };
+});
 vi.mock("@/lib/grade-level", async (importOriginal) => {
   const original = (await importOriginal()) as typeof import("@/lib/grade-level");
   return {
@@ -38,7 +56,7 @@ const STAMP = Date.now();
 const TAIL = String(STAMP).slice(-9);
 const PREFIX = `ZZ Intake PEN ${STAMP}`;
 const BORN = "2014-07-07";
-const PEN = { failed: `94${TAIL}`, admitted: `95${TAIL}`, taken: `96${TAIL}` };
+const PEN = { failed: `94${TAIL}`, admitted: `95${TAIL}`, taken: `96${TAIL}`, refused: `97${TAIL}` };
 const ids: Record<string, string> = {};
 const people: string[] = [];
 const codes: Record<string, string> = {};
@@ -79,6 +97,7 @@ beforeAll(async () => {
   await leaver("Failed");
   await leaver("Admitted");
   await leaver("Taken");
+  await leaver("Refused");
   // Another account already holds the third row's number.
   const holder = await db.user.create({ data: { name: `${PREFIX} Holder`, email: `zz-intake-pen-holder-${STAMP}@test.invalid`, prefs: "{}", penNumber: PEN.taken, isTestFixture: true }, select: { id: true } });
   people.push(holder.id);
@@ -86,6 +105,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   FAIL.next = false;
+  PEN_REFUSES.next = false;
   const school = ids.school ?? "none";
   await db.auditLog.deleteMany({ where: { OR: [{ schoolId: school }, { actorUserId: { in: people } }] } });
   await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -96,6 +116,7 @@ afterAll(async () => {
   await db.class.deleteMany({ where: { schoolId: school } });
   await db.membership.deleteMany({ where: { schoolId: school } });
   await db.school.deleteMany({ where: { id: school } });
+  await db.rateLimit.deleteMany({ where: { bucket: { in: [`intake:links:${school}`, `intake:lists:${school}`] } } });
   await db.user.deleteMany({ where: { id: { in: people } } });
   await db.$disconnect();
 });
@@ -109,16 +130,28 @@ describe("the intake writes a first PEN on the account it links with the row, or
     expect(await penRows("Failed")).toBe(0);
   });
 
-  it("a row admitted writes its first PEN with the row, and the school's log holds one pen.set row for it", async () => {
+  it("a row admitted writes its first PEN with the row, and the school's log holds one pen.set row for it, which carries no PEN", async () => {
     const res = await admitPupils(office, [row("Admitted", PEN.admitted)]);
     expect(res.outcomes[0]).toMatchObject({ status: "admitted" });
     expect(await accountPen("Admitted")).toBe(PEN.admitted);
     expect(await penRows("Admitted")).toBe(1);
+    const seats = (await db.membership.findMany({ where: { userId: ids.Admitted!, schoolId: ids.school! }, select: { id: true } })).map((m) => m.id);
+    const logged = await db.auditLog.findMany({ where: { action: "pen.set", schoolId: ids.school!, targetId: { in: seats } }, select: { meta: true } });
+    expect(JSON.stringify(logged)).not.toContain(PEN.admitted);
   });
 
-  it("a number another account holds is left off, the row admitted and saying so (a guard)", async () => {
+  it("a number another account holds is left off, the row admitted and saying so, and the school's log holds no pen.set row for it (a guard)", async () => {
     const res = await admitPupils(office, [row("Taken", PEN.taken)]);
     expect(res.outcomes[0]).toMatchObject({ status: "admitted", warnKey: "intake.penTaken" });
     expect(await accountPen("Taken")).toBeNull();
+    expect(await penRows("Taken")).toBe(0);
+  });
+
+  it("a refusal at the PEN's write other than a number another account holds fails the row, and the number with it", async () => {
+    PEN_REFUSES.next = true;
+    const res = await admitPupils(office, [row("Refused", PEN.refused)]);
+    expect(res.outcomes[0]).toMatchObject({ status: "failed", reasonKey: "intake.couldNotAdmit" });
+    expect(await accountPen("Refused")).toBeNull();
+    expect(await penRows("Refused")).toBe(0);
   });
 });

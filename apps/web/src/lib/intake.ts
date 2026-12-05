@@ -15,6 +15,7 @@ import { inviteParent } from "./parent-link";
 import { issueFirstSignIn } from "./first-signin";
 import { CONSENT_AGE } from "./constants";
 import { assignPen, matchPen, mayBringOver, normalisePen } from "./pen";
+import { uncheckedSchoolRefusal } from "./unchecked-school";
 import { consume, INTAKE_LISTS, INTAKE_RUNS, INTAKE_MAX_LINKS } from "./rate-limit";
 import type { IntakeRow } from "./csv";
 import type { ActiveContext } from "./session";
@@ -78,6 +79,12 @@ export type IntakeOutcome = {
    * landing mid-year-turn is a decision, not an accident.
    */
   warnKey?: TranslationKey;
+  /**
+   * What became of the row's PEN where it was not written onto the account: it differs from the one on file, another
+   * account holds it, or the school has not been checked (decision 0013, rule 1). A slot of its own, so that the class's
+   * note does not hide it; `warnKey` carries it as before where no class note does, for a reader that knows no other.
+   */
+  penNoteKey?: TranslationKey;
 };
 
 export type IntakeResult = {
@@ -332,7 +339,14 @@ export async function admitPupils(
       if (row.pen) {
         const onFile = (await db.user.findUnique({ where: { id: previous.userId }, select: { penNumber: true } }))?.penNumber ?? null;
         if (onFile && onFile !== normalisePen(row.pen)) penWarn = "intake.penDiffers";
-        else if (!onFile) penToWrite = normalisePen(row.pen);
+        else if (!onFile) {
+          // A school the operator has not checked does not enter a first PEN for a person who is or was at another school
+          // or college here, or who has a child at one (decision 0013, rule 1): the PEN is left off, the pupil is taken in,
+          // and the row says so.
+          const unchecked = await uncheckedSchoolRefusal(schoolId, previous.userId);
+          if (unchecked) penWarn = unchecked === "refusal.collegeNotCheckedYet" ? "intake.penNotCheckedCollege" : "intake.penNotChecked";
+          else penToWrite = normalisePen(row.pen);
+        }
       }
       let linkedMembershipId: string;
       try {
@@ -355,14 +369,17 @@ export async function admitPupils(
                   select: { id: true },
                 });
             // The row's first PEN goes onto the account with the row, and the school's log says so as the record's save
-            // does (pen.set). A number another account holds is left off and the row says so; anything else that fails
-            // here fails the row, and the number with it.
+            // does (pen.set). A number another account is found to hold is left off and the row says so; one that
+            // another account comes to hold while the row is taken in fails the row, as anything else that fails here
+            // does, and the number with it.
             if (penToWrite) {
               try {
-                await assignPen(previous.userId, penToWrite, tx);
+                await assignPen(previous.userId, penToWrite, { client: tx });
                 await audit({ schoolId, actorUserId: ctx.user.id, action: "pen.set", targetType: "Membership", targetId: membership.id }, tx as AuditTx);
               } catch (error) {
-                if (!(error instanceof RuleRefusal)) throw error;
+                // The one refusal kept, a number another account holds, is thrown before any statement fails, so the
+                // row's transaction goes on without the number; every other failure fails the row.
+                if (!(error instanceof RuleRefusal && error.key === "pupilRecord.penTaken")) throw error;
                 penWarn = "intake.penTaken";
               }
             }
@@ -405,6 +422,7 @@ export async function admitPupils(
       const promotedWarn = klass?.promotedAt ? ("intake.classWasPromoted" as const) : undefined;
       const linkedOutcome: IntakeOutcome = {
         warnKey: promotedWarn ?? penWarn,
+        ...(penWarn ? { penNoteKey: penWarn } : {}),
         line: row.line,
         name: row.name,
         status: "admitted",

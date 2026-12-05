@@ -6,6 +6,7 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { EVERY_GUARDIAN, notify, notifyGuardians } from "./notify";
 import { assignPen, normalisePen } from "./pen";
+import { uncheckedSchoolRefusal } from "./unchecked-school";
 import type { ActiveContext } from "./session";
 
 /**
@@ -85,6 +86,11 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
     const other = await db.user.findUnique({ where: { penNumber: toPen }, select: { id: true } });
     if (other && other.id !== pupil.userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "toPen");
   }
+  // A school the operator has not checked does not ask for the PEN of a person who is or was at another school or college
+  // here, or who has a child at one, to be changed or removed (decision 0013, rule 1). Asked last, before an open ask is read
+  // or anything is written; an ask already open is left as it stands.
+  const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, pupil.userId);
+  if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "toPen");
   const open = await db.penChangeRequest.findFirst({ where: { studentMembershipId, status: "PENDING" }, include: INCLUDE });
   if (open && open.toPen === toPen) return (await view(ctx, [open]))[0]!;
   if (open) await db.penChangeRequest.update({ where: { id: open.id }, data: { status: "WITHDRAWN", decisionReason: null } });
@@ -114,6 +120,14 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
   // A proposal made before the pupil left is not approved after (TA-204): the approval would write the shared
   // account's PEN for the school the pupil has left. A refusal still settles it; an undone leaving opens it again.
   if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
+  // At the ask's own school, where the operator has not checked it, a person who is or was at another school or college
+  // here, or who has a child at one, has no change of PEN decided or applied (decision 0013, rule 1): the head's yes and no
+  // are refused, and so is any yes, a guardian's included, before anything is written; the ask stays pending, and a
+  // guardian's no settles it as before. The mark is read under the ask's school's own binding.
+  if (head || input.approve) {
+    const unchecked = await uncheckedSchoolRefusal(row.schoolId, row.student.userId);
+    if (unchecked) throw new RuleRefusal(unchecked, 409);
+  }
   const now = new Date();
   const data = head
     ? { principalDecidedAt: now, principalUserId: ctx.user.id, principalApproved: input.approve }

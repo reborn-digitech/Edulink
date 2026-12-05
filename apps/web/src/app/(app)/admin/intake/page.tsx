@@ -5,6 +5,7 @@ import { getT } from "@/lib/i18n/server";
 import { todayKey } from "@/lib/dates";
 import { IntakeForm } from "./form";
 import { PageHeader } from "@/components/ui/page-header";
+import { isCollegeKind } from "@edulink/contracts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -21,7 +22,7 @@ export default async function IntakePage() {
       select: { name: true },
       orderBy: { name: "asc" },
     }),
-    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, verifiedAt: true } }),
+    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, verifiedAt: true, kind: true } }),
   ]);
 
   return (
@@ -34,7 +35,7 @@ export default async function IntakePage() {
           learns why a code or a PEN brings nobody over. */}
       {!school.verifiedAt && (
         <p className="mt-4 rounded-[var(--radius-md)] border border-warn/40 bg-surface-muted px-4 py-3 text-sm leading-relaxed text-fg-muted">
-          {t("intake.awaitingCheck")}
+          {t(isCollegeKind(school.kind) ? "intake.awaitingCheckCollege" : "intake.awaitingCheck")}
         </p>
       )}
 

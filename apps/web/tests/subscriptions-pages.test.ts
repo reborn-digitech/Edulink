@@ -190,6 +190,22 @@ describe("a school's card (§2.3)", () => {
   });
 });
 
+describe("what the operator's check decides, on a school's card (decision 0013, rule 1)", () => {
+  it("the card of a school not checked says what waits for the check, and a checked school's card what the check opens, each in the rule's words", async () => {
+    const was = (await db.school.findUniqueOrThrow({ where: { id: school.NotSet! }, select: { verifiedAt: true } })).verifiedAt;
+    try {
+      await db.school.update({ where: { id: school.NotSet! }, data: { verifiedAt: null } });
+      const waiting = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.NotSet! }), searchParams: Promise.resolve({}) })));
+      expect(waiting).toContain("Nobody has checked this school yet. Until somebody does, it cannot bring over a pupil who already has an account from another school, by PEN and date of birth, nor set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Make sure the school exists and that its contact is who they say before you approve it.");
+      await db.school.update({ where: { id: school.NotSet! }, data: { verifiedAt: new Date() } });
+      const checked = text(await shell(await SchoolPage({ params: Promise.resolve({ schoolId: school.NotSet! }), searchParams: Promise.resolve({}) })));
+      expect(checked).toContain("This school has been checked. It may bring over a pupil who has an account from another school, by PEN with the date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.");
+    } finally {
+      await db.school.update({ where: { id: school.NotSet! }, data: { verifiedAt: was } });
+    }
+  });
+});
+
 describe("the dashboard (§2.6)", () => {
   it("a school's premium badges, and the year billed as the Schools tab totals it", async () => {
     const html = text(await shell(await RootPage({ searchParams: Promise.resolve({ q: NAME, state: "test" }) })));

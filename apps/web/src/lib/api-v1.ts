@@ -283,6 +283,8 @@ export async function meBody(ctx: ActiveContext) {
     modules: ctx.role === "PARENT" ? await enabledModulesForFamily(ctx.user.id) : await enabledModules(ctx.schoolId),
     // What kind of institution the active school is (4 Oct 2026); null with none on the session.
     institutionKind: await institutionKindOf(ctx.schoolId),
+    // Whether the operator has checked the active school (decision 0013), for the line the intake screen draws; null with none.
+    schoolChecked: ctx.schoolId ? Boolean((await db.school.findUnique({ where: { id: ctx.schoolId }, select: { verifiedAt: true } }))?.verifiedAt) : null,
     // The active college's streams and the active membership's duties (5 Oct 2026); empty at a school and for every role but FACULTY and HOD.
     streams: await streamsOf(ctx.schoolId),
     duties: await myDuties(ctx),

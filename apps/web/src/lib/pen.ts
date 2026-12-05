@@ -53,25 +53,18 @@ export async function holderOf(pen: string): Promise<PenHolder | null> {
 
 /**
  * Put a PEN on an account. Another account already holding it is refused
- * by name of the rule, never by the other pupil's name. Through the caller's
- * transaction where it hands one, so that the number is written with the rest
- * of the act or not at all.
+ * by name of the rule, never by the other pupil's name, before any statement
+ * fails. Through the caller's transaction where it hands one (`client`), so
+ * that the number is written with the rest of the act or not at all.
  */
-export async function assignPen(userId: string, pen: string | null, client: Pick<typeof db, "user"> = db): Promise<void> {
+export async function assignPen(userId: string, pen: string | null, opts: { client?: Pick<typeof db, "user"> } = {}): Promise<void> {
+  const client = opts.client ?? db;
   if (pen) {
     const other = await client.user.findUnique({ where: { penNumber: pen }, select: { id: true } });
     // Another account's number: the state is in the way, a 409 (TA-602).
     if (other && other.id !== userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "penNumber");
   }
   await client.user.update({ where: { id: userId }, data: { penNumber: pen } });
-}
-
-/** The first entry only: an account already carrying a number keeps it. */
-export async function assignPenIfBlank(userId: string, pen: string): Promise<boolean> {
-  const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { penNumber: true } });
-  if (user.penNumber) return false;
-  await assignPen(userId, pen);
-  return true;
 }
 
 const OFFICE: readonly Role[] = ["ADMIN", "PRINCIPAL"];

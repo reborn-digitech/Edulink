@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n";
  * The operator's mark, given or withdrawn — a plain confirm either way, as
  * restore has. Neither direction ends anything: approving lets the school
  * bring over, by PEN and date of birth, a pupil who has an account from another
- * school, and set, change or remove the date of birth or the legal name of a
+ * school, and set, change or remove the date of birth, the legal name or the PEN of a
  * person who is or was at another school or college here, or who has a child at
  * one (decision 0013, rule 1); withdrawing stops both again without touching a
  * pupil already brought over. The typed-name ritual stays with removal, which

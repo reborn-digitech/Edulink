@@ -256,11 +256,11 @@ describe("as the operator", () => {
     expect(okSchema.parse(await given.json())).toEqual({ ok: true });
     const stamp = (await db.school.findUniqueOrThrow({ where: { id: targetSchoolId } })).verifiedAt;
     expect(stamp).not.toBeNull();
-    // The school is told, once each to its admin and its head: "Shalaghar has verified <school>; the directory lists it from today."
+    // The school is told, once each to its admin and its head, the two things the check decides.
     const toldVerified = (userId: string) => db.notification.findMany({ where: { userId, titleKey: "notifTitle.schoolVerified" } });
     const adminTold = await toldVerified(targetAdminUserId);
     expect(adminTold).toHaveLength(1);
-    expect(adminTold[0]).toMatchObject({ schoolId: targetSchoolId, kind: "SYSTEM", title: `Shalaghar has verified ${TARGET_NAME}`, body: `Shalaghar has verified ${TARGET_NAME}; the directory lists it from today.`, url: "/admin/directory" });
+    expect(adminTold[0]).toMatchObject({ schoolId: targetSchoolId, kind: "SYSTEM", title: `Shalaghar has checked ${TARGET_NAME}`, body: `Shalaghar has checked ${TARGET_NAME}. It may now bring over a pupil who has an account from another school, by PEN and date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.`, url: "/admin/directory" });
     expect(JSON.parse(adminTold[0]!.meta)).toEqual({ event: "school.verified" });
     expect(await toldVerified(targetHeadUserId)).toHaveLength(1);
     expect(await toldVerified(teacherUserId)).toHaveLength(0);
