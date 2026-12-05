@@ -234,6 +234,8 @@ describe("the gate and the envelope", () => {
         "GET /api/v1/expert/invoices",
         "GET /api/v1/expert/invoices/{invoiceId}/pdf",
         "GET /api/v1/expert/payout",
+        // decision 0012, decision 8: a guardian reads the sets a teacher assigned to their child, plan or not.
+        "GET /api/v1/family/practice/once",
         // seats (17 Oct 2026): the meeting link of a session already booked stays the provider's after their plan ends.
         "GET /api/v1/gigs/sessions/{bookingId}/join",
         "GET /api/v1/practice/once",

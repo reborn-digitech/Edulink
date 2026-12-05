@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MedalIcon, FlameIcon, SparkleIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
+import { featureHiddenHere } from "@/lib/feature-page";
 import { journey } from "@/lib/practice-insights";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
@@ -21,6 +22,8 @@ export default async function JourneyPage() {
   // The reader's language, not English under a Hindi or Marathi page (QA-20).
   const relativeTime = await getRelativeTime();
   const ctx = await requireRole("STUDENT");
+  // Hidden from this pupil at their school (decision 0012): the layout draws the assigned sets alone; this page draws nothing.
+  if (await featureHiddenHere("QUESTION_BANK")) return null;
   const t = await getT();
   const data = await journey(ctx);
 

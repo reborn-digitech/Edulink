@@ -1,6 +1,6 @@
 import "server-only";
 import { Prisma } from "@prisma/client";
-import type { PracticeOnceSet } from "@edulink/contracts";
+import type { FeatureCode, PracticeOnceSet } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError, assertGuardianAccess } from "./tenancy";
 import { assignmentForStudent, assignmentsForMembership, assignmentsForStudent } from "./practice-insights";
@@ -9,6 +9,7 @@ import { SERVED_QUESTION, servedTranslation } from "./quiz-served";
 import { servedFigure } from "./quiz-figure";
 import { normaliseLocale } from "./i18n/locales";
 import type { ActiveContext } from "./session";
+import { featuresShown, hiddenFor } from "./platform-features";
 
 /**
  * ONE-TIME PRACTICE (decision 0008, the owner's decision of 7 November 2026).
@@ -75,6 +76,23 @@ async function drawableOf(topicIds: string[]): Promise<Map<string, number>> {
   if (topicIds.length === 0) return new Map();
   const grouped = await db.quizQuestion.groupBy({ by: ["topicId"], where: { topicId: { in: topicIds }, ...SERVED_QUESTION }, _count: { _all: true } });
   return new Map(grouped.map((g) => [g.topicId, Math.min(ONCE_QUESTIONS, g._count._all)]));
+}
+
+/** Whether a teacher has assigned the pupil at least one set: what keeps a hidden pupil's Practice (decision 0012, decision 8; point 22). */
+export async function hasOnceSets(ctx: ActiveContext): Promise<boolean> {
+  return (await assignmentsForStudent(ctx)).length > 0;
+}
+
+/**
+ * The features whose menu entries and phone-width tabs this person is shown: the platform's, less those hidden from them
+ * at their school (platform-features.ts `featuresShown`), and the practice of a pupil from whom it is hidden kept while a
+ * teacher has assigned them a set, which they open there alone, with no card and no price (decision 0012, decision 8).
+ */
+export async function menuFeaturesFor(ctx: ActiveContext): Promise<FeatureCode[]> {
+  const shown = await featuresShown(ctx);
+  if (ctx.role !== "STUDENT" || shown.includes("QUESTION_BANK")) return shown;
+  if (!(await hiddenFor(ctx)).includes("QUESTION_BANK") || !(await hasOnceSets(ctx))) return shown;
+  return [...shown, "QUESTION_BANK"];
 }
 
 /** Every set assigned to the pupil's classes, with where its one-time attempt stands. */

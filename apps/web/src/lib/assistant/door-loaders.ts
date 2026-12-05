@@ -152,6 +152,7 @@ export const DOOR_LOADERS: Record<string, () => Promise<{ GET?: unknown }>> = {
   "/api/v1/family/pen-changes": () => import("@/app/api/v1/family/pen-changes/route"),
   "/api/v1/family/placement": () => import("@/app/api/v1/family/placement/route"),
   "/api/v1/family/practice": () => import("@/app/api/v1/family/practice/route"),
+  "/api/v1/family/practice/once": () => import("@/app/api/v1/family/practice/once/route"),
   "/api/v1/family/report-cards": () => import("@/app/api/v1/family/report-cards/route"),
   "/api/v1/family/report-cards/{cardId}": () => import("@/app/api/v1/family/report-cards/[cardId]/route"),
   "/api/v1/family/reviews": () => import("@/app/api/v1/family/reviews/route"),

@@ -53,6 +53,17 @@ export function featuresOf(me: { features?: readonly FeatureCode[]; hidden?: { f
   return hidden.length > 0 ? on.filter((code) => !hidden.includes(code)) : on;
 }
 
+/**
+ * The features whose TABS this person is shown: featuresOf, with a pupil's practice kept where it is hidden from them at
+ * their school and a teacher has assigned them a set, which they open there alone (decision 0012, decision 8; /me's
+ * `hidden.onceSets`). The More menu holds no pupil's practice, so it reads featuresOf.
+ */
+export function tabFeaturesOf(me: { features?: readonly FeatureCode[]; hidden?: { features: readonly FeatureCode[]; onceSets?: boolean } } | null | undefined): readonly FeatureCode[] {
+  const shown = featuresOf(me);
+  const keep = Boolean(me?.hidden?.onceSets) && (me?.hidden?.features ?? []).includes("QUESTION_BANK") && !shown.includes("QUESTION_BANK");
+  return keep ? [...shown, "QUESTION_BANK"] : shown;
+}
+
 /** Whether an entry's feature (any of a list) is among `on`; an entry with none always is. */
 export function featureShown(item: { feature?: FeatureField }, on: readonly string[]): boolean {
   if (!item.feature) return true;

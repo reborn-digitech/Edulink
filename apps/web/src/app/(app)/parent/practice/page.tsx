@@ -76,7 +76,7 @@ export default async function ParentPracticePage({
       <div className="space-y-5">
         {children.length > 1 && <ChildSwitcher pupils={children} selectedId={selectedId} basePath="/parent/practice" />}
         <PageHeader title={t("practice.parentPracticeTitle", { name: chosen.name })} />
-        <ChildOnceSetsCard parentUserId={session.user.id} studentMembershipId={selectedId} name={chosen.name} locale={session.user.prefs.locale} />
+        <ChildOnceSetsCard parentUserId={session.user.id} studentMembershipId={selectedId} name={chosen.name} locale={session.user.prefs.locale} hidden />
       </div>
     );
   }

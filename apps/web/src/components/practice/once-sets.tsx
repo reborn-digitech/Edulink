@@ -12,14 +12,15 @@ import { getT } from "@/lib/i18n/server";
  * by the practice layout. Each opens ONCE — a fixed draw, scored — and a finished one shows its score here and on
  * its page. A server component: the sets are read once with the page, by the pupil's own session.
  */
-export async function OnceSetsCard() {
+/** `hidden`: practice is hidden from the pupil at their school (decision 0012, decision 8): the sets alone, worded with nothing of a plan. */
+export async function OnceSetsCard({ hidden = false }: { hidden?: boolean } = {}) {
   const ctx = await requireRole("STUDENT");
   const t = await getT();
   const sets = await onceSets(ctx, normaliseLanguage(ctx.user.prefs.locale));
   if (sets.length === 0) return null;
   return (
     <Card data-testid="once-sets">
-      <CardHeader icon={<FlagIcon weight="duotone" className="size-5" />} title={t("practiceOnce.title")} description={t("practiceOnce.intro", { n: 10 })} />
+      <CardHeader icon={<FlagIcon weight="duotone" className="size-5" />} title={t("practiceOnce.title")} description={hidden ? t("practiceOnce.hiddenIntro") : t("practiceOnce.intro", { n: 10 })} />
       <CardBody>
         <ul className="divide-y divide-border">
           {sets.map((s) => (

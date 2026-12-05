@@ -9,7 +9,7 @@ import { enabledModules, enabledModulesForFamily, institutionKindOf } from "@/li
 import { streamsOf } from "@/lib/streams";
 import { myAdminDuties, myDuties } from "@/lib/duties";
 import { featuresFor, hiddenFor, lockedFor } from "@/lib/platform-features";
-import { assignmentsForStudent } from "@/lib/practice-insights";
+import { hasOnceSets } from "@/lib/practice-once";
 import type { ActiveContext } from "@/lib/session";
 import { createApiSession, listContexts, bearerToken, getSession } from "@/lib/session";
 import { resolveContext } from "@/lib/resolve-context";
@@ -305,7 +305,7 @@ export async function meBody(ctx: ActiveContext) {
 async function hiddenOf(ctx: ActiveContext): Promise<{ features: FeatureCode[]; onceSets: boolean }> {
   const features = await hiddenFor(ctx);
   const practiceHidden = ctx.role === "STUDENT" && features.includes("QUESTION_BANK");
-  return { features, onceSets: practiceHidden ? (await assignmentsForStudent(ctx)).length > 0 : false };
+  return { features, onceSets: practiceHidden ? await hasOnceSets(ctx) : false };
 }
 
 /** The session row behind this request, for logout and device listing. */

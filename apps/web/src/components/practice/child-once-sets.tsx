@@ -12,13 +12,14 @@ import { getT } from "@/lib/i18n/server";
  * no link opens a set, since the attempt is the pupil's own. A server component; the guardian's reach is proved by
  * childOnceSets itself (assertGuardianAccess), never by the id alone.
  */
-export async function ChildOnceSetsCard({ parentUserId, studentMembershipId, name, locale }: { parentUserId: string; studentMembershipId: string; name: string; locale: string | undefined }) {
+/** `hidden`: practice is hidden from the child at their school (decision 0012, decision 8): the sets alone, worded with nothing of a plan. */
+export async function ChildOnceSetsCard({ parentUserId, studentMembershipId, name, locale, hidden = false }: { parentUserId: string; studentMembershipId: string; name: string; locale: string | undefined; hidden?: boolean }) {
   const t = await getT();
   const sets = await childOnceSets(parentUserId, studentMembershipId, normaliseLanguage(locale));
   if (sets.length === 0) return null;
   return (
     <Card data-testid="child-once-sets">
-      <CardHeader icon={<FlagIcon weight="duotone" className="size-5" />} title={t("practiceOnce.guardianTitle", { name })} description={t("practiceOnce.guardianIntro", { name })} />
+      <CardHeader icon={<FlagIcon weight="duotone" className="size-5" />} title={t("practiceOnce.guardianTitle", { name })} description={t(hidden ? "practiceOnce.guardianHiddenIntro" : "practiceOnce.guardianIntro", { name })} />
       <CardBody>
         <ul className="divide-y divide-border">
           {sets.map((s) => (

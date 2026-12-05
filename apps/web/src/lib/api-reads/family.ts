@@ -26,6 +26,7 @@ import { discard, MAX_ATTACHMENTS } from "@/lib/uploads";
 import { spendTickets } from "@/lib/api-reads/teaching";
 import { mayEditOwnBirthdate, setOwnBirthdate } from "@/lib/birthdate";
 import { listTopics, normaliseLanguage, schoolQuizBoard } from "@/lib/quiz";
+import { childOnceSets } from "@/lib/practice-once";
 import { practiceTenantOf } from "@/lib/practice-audience"; // college-content (12 Oct 2026)
 import {
   enrolledGradeLevel,
@@ -694,6 +695,18 @@ export async function parentPractice(ctx: ActiveContext, childId?: string | null
   // quiz-board (11 Oct 2026): every chapter with its board, and the child's school's board for the phone's switch.
   // college-content (12 Oct 2026): and the child's school's kind of page, each chapter's section at a college.
   return { children: childRows(children), childName, weeklyCount, topics, schoolBoard, practiceKind };
+}
+
+/**
+ * GET /api/v1/family/practice/once — the sets a teacher assigned to the chosen child and how each went, read-only, as the
+ * web's practice page shows a guardian (decision 0008; decision 0012, decision 8): beside the plan card where the child's
+ * school is enabled, alone where it is not. Plan-free (the catalog's planFree): the platform's switch alone decides, so a
+ * guardian reads them whether the child holds the plan or not. The child is chosen as the practice door chooses it, under
+ * RESULTS, and childOnceSets proves the reach again.
+ */
+export async function parentPracticeOnce(ctx: ActiveContext, childId?: string | null) {
+  const { selectedId } = await selectChild(ctx, childId, "RESULTS");
+  return { sets: await childOnceSets(ctx.user.id, selectedId, normaliseLanguage(ctx.user.prefs.locale)) };
 }
 
 /** /parent/meetings — the open windows of the children's teachers, and the family's own bookings. */

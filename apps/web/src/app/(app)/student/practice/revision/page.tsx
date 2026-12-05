@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
+import { featureHiddenHere } from "@/lib/feature-page";
 import { normaliseLanguage } from "@/lib/quiz";
 import { revisionQueue } from "@/lib/practice-insights";
 import { EmptyState } from "@/components/ui/states";
@@ -20,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function RevisionPage() {
   const ctx = await requireRole("STUDENT");
+  // Hidden from this pupil at their school (decision 0012): the layout draws the assigned sets alone; this page draws nothing.
+  if (await featureHiddenHere("QUESTION_BANK")) return null;
   const t = await getT();
   const language = normaliseLanguage(ctx.user.prefs.locale);
   const queue = await revisionQueue(ctx, { language });

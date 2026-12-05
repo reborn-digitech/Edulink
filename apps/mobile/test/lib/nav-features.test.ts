@@ -1,5 +1,5 @@
 import { meSchema, PLATFORM_FEATURES } from "@edulink/contracts";
-import { FEATURES_BEFORE_SWITCHES, featuresOf, menuFor, TABS, tabShown } from "@/lib/nav";
+import { FEATURES_BEFORE_SWITCHES, featuresOf, menuFor, TABS, tabFeaturesOf, tabShown } from "@/lib/nav";
 
 /**
  * The platform's feature switches on the phone (15 Oct 2026): a tab or a More entry carrying `feature` is drawn only
@@ -71,5 +71,18 @@ describe("the phone's menus follow the platform's features", () => {
     expect(screens("TEACHER", featuresOf(hiddenTeacher))).toContain("/(app)/experts");
     // An empty list hides nothing.
     expect(featuresOf(meSchema.parse({ ...pupil, hidden: { features: [], onceSets: false } }))).toEqual(PLATFORM_FEATURES);
+  });
+
+  it("keeps a hidden pupil's Practice tab while a teacher has assigned them a set (decision 0012, decision 8), and only the tab", () => {
+    const user = { id: "u", name: "A", preferredName: null, email: null, avatarKey: null, isMinor: false, locale: "en" };
+    const pupil = meSchema.parse({ user, active: { schoolId: "s1", role: "STUDENT", membershipId: "m1" }, contexts: [], features: [...PLATFORM_FEATURES] });
+    const withSets = meSchema.parse({ ...pupil, hidden: { features: ["QUESTION_BANK", "ASSISTANT"], onceSets: true } });
+    const withoutSets = meSchema.parse({ ...pupil, hidden: { features: ["QUESTION_BANK", "ASSISTANT"], onceSets: false } });
+    const tabs = (me: typeof pupil) => TABS.STUDENT.filter((tab) => tabShown(tab, [], [], tabFeaturesOf(me))).map((tab) => tab.name);
+    expect(tabs(withSets)).toContain("practice");
+    expect(tabs(withoutSets)).not.toContain("practice");
+    // The features the screens ask stay without practice: the sets open by their own doors.
+    expect(featuresOf(withSets)).not.toContain("QUESTION_BANK");
+    expect(tabFeaturesOf(withSets)).not.toContain("ASSISTANT");
   });
 });

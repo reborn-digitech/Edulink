@@ -9,6 +9,7 @@ import {
   PlayIcon,
 } from "@phosphor-icons/react/ssr";
 import { requireRole } from "@/lib/tenancy";
+import { featureHiddenHere } from "@/lib/feature-page";
 import {
   listTopics,
   normaliseLanguage,
@@ -61,6 +62,8 @@ export default async function PracticePage({
   searchParams: Promise<{ subject?: string; grade?: string; page?: string; board?: string; section?: string; programme?: string; term?: string }>;
 }) {
   const ctx = await requireRole("STUDENT");
+  // Hidden from this pupil at their school (decision 0012): the layout draws the assigned sets alone; this page draws nothing.
+  if (await featureHiddenHere("QUESTION_BANK")) return null;
   const { subject, grade, page: pageParam, board: boardParam, section, programme, term } = await searchParams;
   // college-content (12 Oct 2026): a college draws its two sections below the same header; a school's page goes on exactly as before.
   const tenant = await practiceTenantOf(ctx.schoolId);

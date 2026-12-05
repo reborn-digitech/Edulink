@@ -5,10 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { collegeTermParts, familyParentPracticeSchema, familyStudentPracticeSchema, isCollegeClassLevel, practiceOnceListSchema, quizBoardOrder, QUIZ_BOARD_BOTH, sortCollegeTerms, STREAMS, topicOnBoard, type CollegeTerm, type PracticeSection, type QuizBoard, type QuizBoardChoice } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Icon, Loading, Row, Screen, Text } from "@/components";
 import { api } from "@/lib/api";
-import { planLockOf, unwrap } from "@/lib/query";
+import { ApiRefused, planLockOf, unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { useRole } from "@/lib/session";
+import { useRole, useSessionIfAny } from "@/lib/session";
 import { ChildSwitcher, childQuery, firstChild, Chips, levelName, Note, param, subjectName, useSwitcherChildren } from "./shared";
 
 /** "Class 8", or "College" for the placement bank at class 13 and above (integration, 11 Oct 2026). */
@@ -64,7 +64,10 @@ type QuizParams = { mode: "topic" | "revision" | "assigned" | "once"; slug?: str
  * still sees the sets a teacher assigned, each of which opens ONCE in the player's "once" mode, scored, and shows
  * its score here when done. Drawn above the plan card, as the web's practice layout draws it. The door is planFree.
  */
-function OnceSets({ play }: { play: (params: QuizParams) => void }) {
+/** A door's 404 FEATURE_OFF: a feature switched off for everyone, or hidden from this person at their school (decision 0012). */
+const featureOffAnswer = (error: unknown) => error instanceof ApiRefused && error.status === 404 && error.code === "FEATURE_OFF";
+
+function OnceSets({ play, hidden = false }: { play: (params: QuizParams) => void; hidden?: boolean }) {
   const t = useT();
   const query = useQuery({ queryKey: ["practice", "once"], queryFn: async () => practiceOnceListSchema.parse(unwrap(await api().get("/api/v1/practice/once"))) });
   const sets = query.data?.sets ?? [];
@@ -72,7 +75,7 @@ function OnceSets({ play }: { play: (params: QuizParams) => void }) {
   return (
     <Card title={t("practiceOnce.title")}>
       <Text variant="xs" tone="muted">
-        {t("practiceOnce.lockedNote")}
+        {t(hidden ? "practiceOnce.hiddenNote" : "practiceOnce.lockedNote")}
       </Text>
       {sets.map((s) => (
         <Row
@@ -106,6 +109,37 @@ function BoardChips({ schoolBoard, value, onChange }: { schoolBoard: QuizBoard |
 /** Whether the server told us the boards at all (a server from before 11 Oct 2026 did not). */
 const knowsBoards = (topics: { board?: string | null }[], schoolBoard: unknown) => schoolBoard !== undefined || topics.some((x) => x.board !== undefined);
 
+/**
+ * A CHILD'S ONE-TIME SETS for a guardian (decision 0008; decision 0012, decision 8), from the family's sets door: under the
+ * plan's lock where the child's school is enabled, and alone where practice is hidden from the child there. Read-only: only
+ * the child opens a set. `fallback` is drawn where the door does not answer (an older server, or the feature off for
+ * everyone) or answers no set.
+ */
+function ChildOnceSets({ childId, name, hidden, fallback = null }: { childId: string | null; name: string; hidden: boolean; fallback?: React.ReactNode }) {
+  const t = useT();
+  const query = useQuery({
+    queryKey: ["family", "practice", "once", childId],
+    queryFn: async () => practiceOnceListSchema.parse(unwrap(await api().get(`/api/v1/family/practice/once${childQuery(childId)}`))),
+  });
+  if (query.isPending) return hidden ? <Loading /> : null;
+  const sets = query.data?.sets ?? [];
+  if (query.isError || sets.length === 0) return <>{fallback}</>;
+  return (
+    <Card title={t("practiceOnce.guardianTitle", { name })}>
+      <Text variant="xs" tone="muted">
+        {t(hidden ? "practiceOnce.guardianHiddenIntro" : "practiceOnce.guardianIntro", { name })}
+      </Text>
+      {sets.map((s) => (
+        <Row
+          key={s.assignmentId}
+          title={s.topicName}
+          caption={`${t("practice.assignedTarget", { tier: s.targetTierName, level: s.targetLevel })} · ${s.state === "DONE" ? t("practiceOnce.stateDone", { correct: s.correct, total: s.total }) : s.state === "OPEN" ? t("practiceOnce.stateOpen", { answered: s.answered, total: s.total }) : t("practiceOnce.stateNotOpened")}`}
+        />
+      ))}
+    </Card>
+  );
+}
+
 function ChildPractice() {
   const t = useT();
   const router = useRouter();
@@ -120,6 +154,11 @@ function ChildPractice() {
   // TA-167: the switcher stays beside a refused child (a 402 for one without the plan), so the other can be reached.
   const pupils = useSwitcherChildren(d?.children, query.isError);
   const name = d?.childName ?? "";
+  // decision 0012 (decisions 3 and 8): a 404 FEATURE_OFF asks the family's sets door, which draws the sets alone where it
+  // answers (practice hidden from the child at their school) and today's answer where it does not.
+  const offAnswer = query.isError && featureOffAnswer(query.error);
+  const chosenId = childId ?? firstChild(pupils)?.studentMembershipId ?? null;
+  const chosenName = pupils.find((p) => p.studentMembershipId === chosenId)?.name ?? name;
   const childBoard = d?.schoolBoard ?? null;
   // college-content (12 Oct 2026): at a college no board chips; each card names its section (and a stream bank its programme).
   const college = d?.practiceKind === "COLLEGE";
@@ -142,7 +181,10 @@ function ChildPractice() {
         </Note>
       ) : null}
       {query.isPending ? <Loading /> : null}
-      {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
+      {query.isError && !offAnswer ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
+      {/* Under the plan's lock, the child's sets as the web draws them beside the card. */}
+      {query.isError && planLockOf(query.error) ? <ChildOnceSets childId={chosenId} name={chosenName} hidden={false} /> : null}
+      {offAnswer ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={<Failed error={query.error} onRetry={() => void query.refetch()} />} /> : null}
       {d ? (
         d.topics.length === 0 ? (
           <Empty title={t("feature.practice")} body={t("practice.parentPracticeEmpty", { name })} action={<Button label={t("nav.assignments")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/assignments", params: { child: childId ?? firstChild(d.children)?.studentMembershipId ?? "" } } as never)} />} />
@@ -189,6 +231,10 @@ function PupilPractice() {
     queryFn: async () => familyStudentPracticeSchema.parse(unwrap(await api().get("/api/v1/family/student/practice"))),
   });
   const d = query.data;
+  // The read's 404 FEATURE_OFF is hidden practice, not practice switched off, where /me names it hidden (decision 0012);
+  // an older server sends no `hidden`, and the answer stays as before.
+  const session = useSessionIfAny();
+  const hiddenHere = query.isError && featureOffAnswer(query.error) && session?.status === "signed-in" && (session.me.hidden?.features ?? []).includes("QUESTION_BANK");
   const college = d?.practiceKind === "COLLEGE";
   const schoolBoard = d?.schoolBoard ?? null;
   const showBoards = d ? !college && knowsBoards(d.topics, d.schoolBoard) : false;
@@ -211,9 +257,10 @@ function PupilPractice() {
   return (
     <Screen title={t("feature.practice")} description={t("practice.intro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
-      {/* decision 0008: a pupil without the plan sees the sets a teacher assigned above the plan card. */}
-      {query.isError && planLockOf(query.error) ? <OnceSets play={play} /> : null}
-      {query.isError ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
+      {/* decision 0008: a pupil without the plan sees the sets a teacher assigned above the plan card; decision 0012: where
+          practice is hidden from the pupil at their school, the sets alone, with no lock and no red error. */}
+      {query.isError && (planLockOf(query.error) || hiddenHere) ? <OnceSets play={play} hidden={hiddenHere} /> : null}
+      {query.isError && !hiddenHere ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
       {/* My own journey (A3-inventory-14): the web's link beside the page title, here the first thing under it. */}
       {d ? <Button variant="secondary" label={t("journey.title")} onPress={() => router.push("/(app)/practice-journey" as never)} /> : null}
       {d && college ? (

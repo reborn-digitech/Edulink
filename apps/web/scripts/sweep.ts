@@ -28,7 +28,7 @@ import { isLimitedRole, ROLE_HOME, type Role } from "@/lib/constants";
 import { dutiesForRole, MODULE_OF_ROLE } from "@edulink/contracts";
 import { todayKey } from "@/lib/dates";
 import { warmPlan, warmUp } from "./sweep-warm";
-import { describeGateState, gateFlags, pageGate, readGateState, runSwitches, type GateState } from "./sweep-features";
+import { describeGateState, featurePageOf, gateFlags, pageGate, readGateState, runSwitches, type GateState } from "./sweep-features";
 import { navWalkPlan } from "./sweep-nav";
 import { request as httpRequest } from "node:http";
 
@@ -196,11 +196,15 @@ async function check(actor: Actor | null, path: string, expected = 200, note = "
     expected = 404;
     note = `${note} [feature ${g.feature} ${g.state === "off" ? "off" : "hidden here"}: the app's not-found${alsoOk.length ? ", or the page's own redirect" : ""}]`.trim();
   }
+  // A pupil's Practice hidden at their school draws the sets a teacher assigned alone where any is assigned (decision 0012,
+  // decision 8): a 200 that is no plan card. The sweep does not read who has sets, so it takes that answer as well.
+  const setsAlone = g?.state === "hidden" && featurePageOf(path)?.prefix === "/student/practice";
+  if (setsAlone) alsoOk.push(200);
   const { status, loc, body } = await hit(actor, path);
   // A locked page is the layout's plan card in place of its children: a plain 200 that carries the card. The pages under
   // a plan return nothing while the person lacks it (website-two, 16 Oct 2026), so no not-found marker rides along.
   const planCard = g?.state === "plan" && expected === 200;
-  const ok = (status === expected || alsoOk.includes(status)) && (!planCard || (status === 200 && body.includes('data-testid="plan-card"')));
+  const ok = (status === expected || alsoOk.includes(status)) && (!planCard || (status === 200 && body.includes('data-testid="plan-card"'))) && !(setsAlone && status === 200 && body.includes('data-testid="plan-card"'));
   if (ok && (g?.state === "off" || g?.state === "hidden")) gatedLines.off++;
   if (ok && planCard) gatedLines.plan++;
   if (planCard) note = `${note} [${g.feature} locked: the ${g.plan} plan card]`.trim();

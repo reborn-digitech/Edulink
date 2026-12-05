@@ -63,7 +63,7 @@ afterAll(async () => {
 /** Every door of a feature, by path prefix (and the one method-specific door). */
 const FEATURE_DOORS: { feature: FeatureCode; match: (e: Endpoint) => boolean }[] = [
   { feature: "ASSISTANT", match: (e) => /^\/api\/v1\/(assistant|admin\/assistant\/|family\/assistant)/.test(e.path) || e.path === "/api/v1/teacher/assignments/{assignmentId}/assistant" },
-  { feature: "QUESTION_BANK", match: (e) => e.path.startsWith("/api/v1/practice/") || ["/api/v1/family/practice", "/api/v1/family/student/practice", "/api/v1/staff/practice", "/api/v1/staff/practice/archive", "/api/practice/answer"].includes(e.path) },
+  { feature: "QUESTION_BANK", match: (e) => e.path.startsWith("/api/v1/practice/") || ["/api/v1/family/practice", "/api/v1/family/practice/once", "/api/v1/family/student/practice", "/api/v1/staff/practice", "/api/v1/staff/practice/archive", "/api/practice/answer"].includes(e.path) },
   { feature: "QUESTION_GIG", match: (e) => e.path.startsWith("/api/v1/gigs/questions") || e.path === "/api/v1/gigs/payee" },
   {
     feature: "EXPERT_SESSIONS",

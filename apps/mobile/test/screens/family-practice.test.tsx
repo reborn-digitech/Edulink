@@ -260,6 +260,43 @@ describe("one-time practice for a pupil without the plan", () => {
     expect(screen.queryByText("Student plan")).toBeNull();
   });
 
+  it("practice hidden from the pupil at their school (decision 0012): on the read's 404 FEATURE_OFF, with /me naming practice hidden, the assigned sets are drawn alone, worded with nothing of a plan, with no lock and no red error", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    const me = { ...ME_STUDENT, hidden: { features: ["QUESTION_BANK"], onceSets: true } };
+    await renderFamily(<FamilyPractice />, me, { [PATH]: hidden, "/api/v1/practice/once": () => sets });
+    expect(await screen.findByText("Sets your teacher assigned")).toBeTruthy();
+    expect(screen.getByText("Each set below opens once, scored.")).toBeTruthy();
+    expect(screen.queryByText("Each set below opens once, scored. The chapter itself needs the Student plan.")).toBeNull();
+    expect(screen.queryByText("This is not open yet.")).toBeNull();
+    expect(screen.queryByTestId("plan-lock")).toBeNull();
+    await press(screen.getByRole("button", { name: "ZZ Decimals, Target: Learner · L2 · Not opened yet" }));
+    expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: "/(app)/quiz", params: { mode: "once", assignmentId: SET } });
+  });
+
+  it("a guardian (decision 0012): under the plan's lock of a child at an enabled school, the child's sets from the family's sets door, as the web draws them beside the card", async () => {
+    const lockedChild = () => new Response(JSON.stringify({ error: "This needs the Student plan, which you do not hold yet.", code: "PLAN_REQUIRED", plan: "STUDENT", feature: "QUESTION_BANK" }), { status: 402 });
+    await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": lockedChild, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": () => ({ children: [child(ID.child, "ZZ Asha")] }) });
+    expect(await screen.findByText("Sets ZZ Asha's teacher assigned")).toBeTruthy();
+    expect(screen.getByText("Student plan")).toBeTruthy();
+    expect(screen.getByText("ZZ Plants")).toBeTruthy();
+  });
+
+  it("a guardian of a child from whom practice is hidden: the sets alone, worded with nothing of a plan, and no red error", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": hidden, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": () => ({ children: [child(ID.child, "ZZ Asha")] }) });
+    expect(await screen.findByText("Sets ZZ Asha's teacher assigned")).toBeTruthy();
+    expect(screen.getByText("ZZ Asha opens each set once, scored. The score shows here when it is done; only ZZ Asha can open a set.")).toBeTruthy();
+    expect(screen.queryByText("This is not open yet.")).toBeNull();
+    expect(screen.queryByTestId("plan-lock")).toBeNull();
+  });
+
+  it("a guardian whose server has no family sets door (an older server): today's answer, the server's sentence", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": hidden, "/api/v1/family/children": () => ({ children: [child(ID.child, "ZZ Asha")] }) });
+    expect(await screen.findByText("This is not open yet.")).toBeTruthy();
+    expect(screen.queryByText("Sets ZZ Asha's teacher assigned")).toBeNull();
+  });
+
   it("a pupil with the plan (the read answers) sees no one-time card", async () => {
     await renderFamily(<FamilyPractice />, ME_STUDENT, { [PATH]: () => PRACTICE, "/api/v1/practice/once": () => sets });
     expect(await screen.findByText("Continue where you left off")).toBeTruthy();

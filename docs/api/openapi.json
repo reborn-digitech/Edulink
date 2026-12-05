@@ -22666,6 +22666,166 @@
         ]
       }
     },
+    "/api/v1/family/practice/once": {
+      "get": {
+        "summary": "The sets a teacher assigned to a child's classes and how each went, read-only (?childId=)",
+        "description": "Roles: PARENT.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-access": [
+          "PARENT"
+        ],
+        "x-feature": "QUESTION_BANK",
+        "x-plan-free": "a guardian reads the sets a teacher assigned to their child and how each went, as the web's practice page shows them, whether the child holds the plan or not and whatever their school's enrolment (decision 0008; decision 0012, decision 8)",
+        "x-reach": {
+          "PARENT": "ownChild"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "sets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "assignmentId": {
+                            "type": "string",
+                            "pattern": "^c[a-z0-9]{20,}$"
+                          },
+                          "topicSlug": {
+                            "type": "string"
+                          },
+                          "topicName": {
+                            "type": "string"
+                          },
+                          "subject": {
+                            "type": "string"
+                          },
+                          "classLevel": {
+                            "type": "integer"
+                          },
+                          "targetLevel": {
+                            "type": "integer"
+                          },
+                          "targetTierName": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "dueAt": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "NOT_OPENED",
+                              "OPEN",
+                              "DONE"
+                            ]
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "answered": {
+                            "type": "integer"
+                          },
+                          "correct": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "assignmentId",
+                          "topicSlug",
+                          "topicName",
+                          "subject",
+                          "classLevel",
+                          "targetLevel",
+                          "targetTierName",
+                          "note",
+                          "dueAt",
+                          "state",
+                          "total",
+                          "answered",
+                          "correct"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "sets"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid session",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This role may not",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found, or not yours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^c[a-z0-9]{20,}$"
+            }
+          }
+        ]
+      }
+    },
     "/api/v1/family/meetings": {
       "get": {
         "summary": "Open meeting windows of the children's teachers, and the family's own bookings",

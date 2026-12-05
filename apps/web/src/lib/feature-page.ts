@@ -27,6 +27,15 @@ export async function featurePageLock(feature: FeatureCode | readonly FeatureCod
 }
 
 /**
+ * Whether a feature is HIDDEN from the person on this request at their school (decision 0012, decision 3): for a layout
+ * that draws something of its own in that case (a pupil's Practice draws the sets a teacher assigned alone), and for the
+ * pages under it, which must not render then, since Next renders a page beside its layout.
+ */
+export async function featureHiddenHere(feature: FeatureCode): Promise<boolean> {
+  return (await accessTo([feature], await getSession())).state === "hidden";
+}
+
+/**
  * FOR A PAGE A LAPSED PLAN MUST KEEP OPEN (16 Oct 2026): the app's 404 while the platform switch is off, and nothing
  * more — an expert's earnings and the sessions already booked with them stay theirs to read after their plan ends
  * (the catalog's `planFree` doors say the same).
