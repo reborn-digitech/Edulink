@@ -16,6 +16,9 @@ import type { ActiveContext } from "@/lib/session";
  * NOT COVERED HERE: the row-level fence. This suite's connection is not
  * fenced, and the live walkthrough found the membership lookup reading
  * nothing behind RLS with no session — hence the `forSchool` in the lib.
+ *
+ * On a ZZ school of the suite's own, with its own ZZ admin, teacher and pupils; everything it writes is at that school, on
+ * those people, or on the ZZ school and people one case makes for itself, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -27,35 +30,48 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const HANDLE = "zzfirst.k9q2";
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const HANDLE = `zzfirst.${TAG}`;
+const EMAIL_PUPIL = `zz.first.email.${TAG}@test.invalid`;
 let admin: ActiveContext;
 let teacher: ActiveContext;
 let schoolId: string;
 let pupilUserId: string;
 let pupilMembershipId: string;
 let emailPupilMembershipId: string;
+/** Every person the suite makes outside a case, for the cleanup. */
+const people: string[] = [];
 
-async function cleanup() {
-  await db.user.deleteMany({ where: { email: { in: [`${HANDLE}@${HANDLE_DOMAIN}`, "zz.first.email@riverside.test"] } } });
+async function person(name: string, email: string, extra: Record<string, unknown> = {}) {
+  const made = await db.user.create({ data: { name, email, prefs: "{}", isTestFixture: true, ...extra }, select: { id: true } });
+  people.push(made.id);
+  return made.id;
 }
 
 beforeAll(async () => {
-  const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  schoolId = school.id;
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  admin = ctx({ userId: priya.id, membershipId: (await db.membership.findFirstOrThrow({ where: { userId: priya.id, schoolId, role: "ADMIN" } })).id, schoolId, role: "ADMIN" });
-  teacher = ctx({ userId: tom.id, membershipId: (await db.membership.findFirstOrThrow({ where: { userId: tom.id, schoolId, role: "TEACHER" } })).id, schoolId, role: "TEACHER" });
-  await cleanup();
-  const pupil = await db.user.create({ data: { name: "ZZ First Pupil", email: `${HANDLE}@${HANDLE_DOMAIN}`, prefs: "{}", isMinor: true } });
-  pupilUserId = pupil.id;
-  pupilMembershipId = (await db.membership.create({ data: { userId: pupil.id, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: "STU-ZZFIRST" } })).id;
-  const withEmail = await db.user.create({ data: { name: "ZZ First Email Pupil", email: "zz.first.email@riverside.test", prefs: "{}" } });
-  emailPupilMembershipId = (await db.membership.create({ data: { userId: withEmail.id, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: "STU-ZZFIRSTE" } })).id;
+  schoolId = (await db.school.create({ data: { name: `ZZ First Sign-in ${TAG}`, slug: `zz-first-signin-${TAG}`, code: `ZZFS${String(STAMP).slice(-6)}`, contactEmail: `zz-first-signin-${TAG}@test.invalid`, timezone: "Asia/Kolkata", isTestFixture: true, verifiedAt: new Date() }, select: { id: true } })).id;
+  const adminId = await person("ZZ First Admin", `zz-first-admin-${TAG}@test.invalid`);
+  const teacherId = await person("ZZ First Teacher", `zz-first-teacher-${TAG}@test.invalid`);
+  admin = ctx({ userId: adminId, membershipId: (await db.membership.create({ data: { userId: adminId, schoolId, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id, schoolId, role: "ADMIN" });
+  teacher = ctx({ userId: teacherId, membershipId: (await db.membership.create({ data: { userId: teacherId, schoolId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })).id, schoolId, role: "TEACHER" });
+  pupilUserId = await person("ZZ First Pupil", `${HANDLE}@${HANDLE_DOMAIN}`, { isMinor: true });
+  pupilMembershipId = (await db.membership.create({ data: { userId: pupilUserId, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: `STU-ZZFIRST${TAG}` } })).id;
+  const withEmail = await person("ZZ First Email Pupil", EMAIL_PUPIL);
+  emailPupilMembershipId = (await db.membership.create({ data: { userId: withEmail, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: `STU-ZZFIRSTE${TAG}` } })).id;
 });
 
 afterAll(async () => {
-  await cleanup();
+  // Scoped to the suite's own school and people: its log, the codes and sessions of its people, their places, the
+  // people and the school.
+  if (schoolId) await db.auditLog.deleteMany({ where: { schoolId } });
+  await db.auditLog.deleteMany({ where: { actorUserId: { in: people } } });
+  await db.authToken.deleteMany({ where: { userId: { in: people } } });
+  await db.session.deleteMany({ where: { userId: { in: people } } });
+  await db.notification.deleteMany({ where: { userId: { in: people } } });
+  if (schoolId) await db.membership.deleteMany({ where: { schoolId } });
+  await db.user.deleteMany({ where: { id: { in: people } } });
+  if (schoolId) await db.school.deleteMany({ where: { id: schoolId } });
   await db.$disconnect();
 });
 
@@ -79,7 +95,7 @@ describe("issuing a first sign-in", () => {
     let otherId: string | undefined;
     const ids: string[] = [];
     const mk = async (handle: string, extra: Record<string, unknown> = {}) => {
-      const made = await db.user.create({ data: { name: `ZZ First ${handle}`, email: `${handle}@${HANDLE_DOMAIN}`, prefs: "{}", isMinor: true, ...extra }, select: { id: true } });
+      const made = await db.user.create({ data: { name: `ZZ First ${handle}`, email: `${handle}@${HANDLE_DOMAIN}`, prefs: "{}", isMinor: true, isTestFixture: true, ...extra }, select: { id: true } });
       ids.push(made.id);
       return made;
     };
@@ -150,7 +166,7 @@ describe("redeeming it", () => {
     }
     expect(await redeemFirstSignIn(HANDLE, issued.issued.code, "Sunflower-2031")).toMatchObject({ ok: false, errorKey: "firstSignin.noMatch" });
     expect(await redeemFirstSignIn("nobody.0000", "AAAA-BBBB", "Sunflower-2031")).toMatchObject({ ok: false, errorKey: "firstSignin.noMatch" });
-    expect(await redeemFirstSignIn("zz.first.email@riverside.test", "AAAA-BBBB", "Sunflower-2031")).toMatchObject({ ok: false, errorKey: "firstSignin.noMatch" });
+    expect(await redeemFirstSignIn(EMAIL_PUPIL, "AAAA-BBBB", "Sunflower-2031")).toMatchObject({ ok: false, errorKey: "firstSignin.noMatch" });
   });
 
   it("⚠ twenty wrong tries arriving TOGETHER spend the code after five, and the right one is then refused", async () => {
