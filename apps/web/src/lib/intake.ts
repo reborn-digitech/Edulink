@@ -353,6 +353,13 @@ export async function admitPupils(
         const created = await forSchool(schoolId, () =>
           db.$tenantTransaction(async (rawTx) => {
             const tx = rawTx as typeof db;
+            // The account the row links is locked before the pupil's place is read or touched: the order in which a joining
+            // of two accounts takes them (account-merge.ts), so that the two never wait on each other in a circle. Read
+            // under that lock, an account that has been joined into another is not taken in: the row fails, as anything
+            // else that fails here does, with nothing written.
+            await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${previous.userId} FOR UPDATE`;
+            const linked = await tx.user.findUnique({ where: { id: previous.userId }, select: { mergedIntoUserId: true } });
+            if (!linked || linked.mergedIntoUserId) throw new Error("the account this row links is gone or has been joined into another");
             // A pupil who once left this school takes their old membership up again: one row per person and school.
             const prior = await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: previous.userId, schoolId, role: "STUDENT" } }, select: { id: true } });
             // Back on the roll: the departure record is closed (kept on the TC register, LIFECYCLE-7) and its scheduled leaving goes, so no certificate prints the old leaving date.

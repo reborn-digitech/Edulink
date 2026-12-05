@@ -5,15 +5,28 @@
  * and saying that the numbers differ, with no pen.set row; and an account that comes to hold a number while its record is
  * saved keeps it, the save refused as changed meanwhile, nothing of it written.
  *
- * The account is given its number at the moment the PEN's write is reached: src/lib/pen.ts assignPen is stood in for by
- * this suite, to write the number through the suite's own connection first, for the one call that asks it to.
+ * The account is given its number through the suite's own connection, for the one call that asks it to: for the record's
+ * save at the moment the PEN's write is reached (src/lib/pen.ts assignPen is stood in for), and for the intake's row as the
+ * row's PEN is weighed (src/lib/unchecked-school.ts uncheckedSchoolRefusal is stood in for).
  *
  * As the database's owner (tests/setup.ts). A ZZ school, its office person, a class and ZZ pupils of the suite's own,
  * removed after.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-const MEANWHILE = vi.hoisted(() => ({ write: null as null | (() => Promise<void>) }));
+const MEANWHILE = vi.hoisted(() => ({ write: null as null | (() => Promise<void>), beforeRow: null as null | (() => Promise<void>) }));
+vi.mock("@/lib/unchecked-school", async (importOriginal) => {
+  const original = (await importOriginal()) as typeof import("@/lib/unchecked-school");
+  return {
+    ...original,
+    uncheckedSchoolRefusal: async (...args: Parameters<typeof original.uncheckedSchoolRefusal>) => {
+      const write = MEANWHILE.beforeRow;
+      MEANWHILE.beforeRow = null;
+      if (write) await write();
+      return original.uncheckedSchoolRefusal(...args);
+    },
+  };
+});
 vi.mock("@/lib/pen", async (importOriginal) => {
   const original = (await importOriginal()) as typeof import("@/lib/pen");
   return {
@@ -57,6 +70,12 @@ function meanwhile(userId: string, pen: string): void {
     await db.user.update({ where: { id: userId }, data: { penNumber: pen } });
   };
 }
+/** The account given a number through the suite's own connection as the intake weighs the row's PEN. */
+function meanwhileBeforeRow(userId: string, pen: string): void {
+  MEANWHILE.beforeRow = async () => {
+    await db.user.update({ where: { id: userId }, data: { penNumber: pen } });
+  };
+}
 
 beforeAll(async () => {
   // A school the operator has checked, so that nothing here waits on that check.
@@ -86,6 +105,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   MEANWHILE.write = null;
+  MEANWHILE.beforeRow = null;
   const school = ids.school ?? "none";
   await db.auditLog.deleteMany({ where: { OR: [{ schoolId: school }, { actorUserId: { in: people } }] } });
   await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -102,9 +122,10 @@ afterAll(async () => {
 
 describe("a first PEN is written only where the account still holds none", () => {
   it("a first PEN from an intake row is written only where the account still holds none when the row is taken in: an account that comes to hold a number meanwhile keeps it, the row taken in and saying that the numbers differ, with no pen.set row", async () => {
-    meanwhile(ids.returning!, PEN.intakeMeanwhile);
+    meanwhileBeforeRow(ids.returning!, PEN.intakeMeanwhile);
     const row = { line: 2, name: `${PREFIX} Returning`, birthdateKey: BORN, className, pupilEmail: null, guardianEmail: null, guardianName: null, relation: "PARENT", studentCode: ids.returningCode!, pen: PEN.intake, admissionDateKey: null } as IntakeRow;
     const res = await admitPupils(office, [row]);
+    MEANWHILE.beforeRow = null;
     expect(res.outcomes[0]).toMatchObject({ status: "admitted", warnKey: "intake.penDiffers" });
     expect(await accountPen(ids.returning!)).toBe(PEN.intakeMeanwhile);
     expect(await penRows(ids.returning!)).toBe(0);
