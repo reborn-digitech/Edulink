@@ -368,19 +368,22 @@ export async function admitPupils(
                   data: { userId: previous.userId, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: newCode },
                   select: { id: true },
                 });
-            // The row's first PEN goes onto the account with the row, and the school's log says so as the record's save
-            // does (pen.set). A number another account is found to hold is left off and the row says so; one that
-            // another account comes to hold while the row is taken in fails the row, as anything else that fails here
-            // does, and the number with it.
+            // The row's first PEN goes onto the account with the row, and only where the account still holds none as the
+            // row is taken in; the school's log says so as the record's save does (pen.set). A number another account is
+            // found to hold is left off and the row says so; a number the account itself has come to hold is left as it
+            // is, and the row says so where it differs from the row's; one that another account comes to hold while the
+            // row is taken in fails the row, as anything else that fails here does, and the number with it.
             if (penToWrite) {
               try {
-                await assignPen(previous.userId, penToWrite, { client: tx });
+                await assignPen(previous.userId, penToWrite, { client: tx, holds: null });
                 await audit({ schoolId, actorUserId: ctx.user.id, action: "pen.set", targetType: "Membership", targetId: membership.id }, tx as AuditTx);
               } catch (error) {
-                // The one refusal kept, a number another account holds, is thrown before any statement fails, so the
-                // row's transaction goes on without the number; every other failure fails the row.
-                if (!(error instanceof RuleRefusal && error.key === "pupilRecord.penTaken")) throw error;
-                penWarn = "intake.penTaken";
+                // The two refusals kept, a number another account holds and a number the account has come to hold, are
+                // thrown before any statement fails, so the row's transaction goes on without the number; every other
+                // failure fails the row.
+                if (!(error instanceof RuleRefusal && (error.key === "pupilRecord.penTaken" || error.key === "pupilRecord.penChangedMeanwhile"))) throw error;
+                if (error.key === "pupilRecord.penTaken") penWarn = "intake.penTaken";
+                else if ((await tx.user.findUnique({ where: { id: previous.userId }, select: { penNumber: true } }))?.penNumber !== penToWrite) penWarn = "intake.penDiffers";
               }
             }
             if (klass) {

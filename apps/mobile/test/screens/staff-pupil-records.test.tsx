@@ -328,6 +328,24 @@ describe("one pupil's record for the office", () => {
     expect(calls().find((c) => c.line === DECIDE)!.body).toEqual({ approve: false, reason: "Not this one" });
   });
 
+  it("a decision refused because its correction was closed reads the record again, which no longer offers it, and the refusal stays in view", async () => {
+    const head = { ...CHANGE, can: { decide: true, withdraw: false } };
+    const closedWords = "The pupil\u2019s PEN has changed since this correction was proposed, so it can no longer be approved and has been closed.";
+    let closed = false;
+    const { calls } = await mount("PRINCIPAL", { ...LOCKED, penChange: head }, {
+      [`GET ${PATH}/${ASHA}`]: () => json(closed ? { ...LOCKED, penChange: null } : { ...LOCKED, penChange: head }),
+      [DECIDE]: () => {
+        closed = true;
+        return json({ error: closedWords, code: "CONFLICT" }, 409);
+      },
+    });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve" }));
+    await waitFor(() => expect(calls().filter((c) => c.line === `GET ${PATH}/${ASHA}`)).toHaveLength(2));
+    expect(await screen.findByText(closedWords)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText("PEN correction awaiting approval")).toBeNull());
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
+  });
+
   const ASKED = { ...ASK, studentMembershipId: ASHA, studentName: "ZZ Asha", className: "ZZ 5A" };
   const DECIDE_ASK = "POST /api/v1/office/record-changes/rc1/decide";
 

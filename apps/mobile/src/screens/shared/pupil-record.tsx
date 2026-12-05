@@ -437,7 +437,19 @@ export function PenChangeSection({ view, recordKey }: { view: PupilRecordView; r
       return penChangeRequestSchema.parse(must(await api().post(path, approve ? { approve: true } : { approve: false, ...(r ? { reason: r } : {}) }), t("common.somethingWrong")));
     },
     onSuccess: () => settle(t("pupilRecord.penChangeDecided")),
-    onError: fail,
+    // A decision refused for the state it found (among them a correction closed because the pupil's PEN had changed since
+    // it was proposed) reads the record and both lists again, so that a closed correction stops offering a decision. Where
+    // the correction no longer waits, this section is drawn afresh without it and its refusal with it: the sentence is
+    // then said in a notice, where it stays in view.
+    onError: (e: unknown, sent) => {
+      fail(e);
+      if (!(e instanceof Refusal) || e.status !== 409) return;
+      const message = e.message;
+      void Promise.all([qc.invalidateQueries({ queryKey: recordKey }), qc.invalidateQueries({ queryKey: OFFICE_CHANGES_KEY }), qc.invalidateQueries({ queryKey: FAMILY_CHANGES_KEY })]).then(() => {
+        const now = qc.getQueryData<PupilRecordView>(recordKey)?.penChange;
+        if (!now || now.id !== sent.id || now.status !== "PENDING") toast.show(message, "danger");
+      });
+    },
   });
   const withdraw = useMutation({
     mutationFn: async (id: string) => penChangeRequestSchema.parse(must(await api().post(`/api/v1/office/pen-changes/${id}/withdraw`, {}), t("common.somethingWrong"))),

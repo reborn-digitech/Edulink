@@ -103,7 +103,7 @@ afterAll(async () => {
   if (id.leave) await db.leaveRequest.deleteMany({ where: { id: id.leave } });
   if (id.session) await db.examSession.deleteMany({ where: { id: id.session } });
   if (id.course) await db.course.deleteMany({ where: { id: id.course } });
-  await db.collegeApplication.deleteMany({ where: { id: id.application } });
+  if (id.application) await db.collegeApplication.deleteMany({ where: { id: id.application } });
   if (user.student) {
     await db.session.deleteMany({ where: { userId: user.student } });
     await db.user.deleteMany({ where: { id: user.student } });

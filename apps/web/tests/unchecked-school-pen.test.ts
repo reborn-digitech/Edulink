@@ -4,8 +4,9 @@
  * PEN ALREADY ASKED IS NOT APPLIED THERE, WHOEVER GIVES THE LAST YES (decision 0013, rule 1; src/lib/pupil-records.ts,
  * src/lib/intake.ts, src/lib/pen-changes.ts). The record's save is refused at the PEN with nothing written; the intake
  * leaves a row's PEN off, takes the pupil in and says so in a note of its own; the ask is refused and none is made; the
- * head's yes and no and any yes are refused, the ask staying pending, while a guardian's no settles it and the office
- * takes an ask back as before. A checked school is as before.
+ * head's yes and no, the school's own stand-in's no and any yes are refused, the ask staying pending, while a guardian's
+ * no settles it, whatever else the guardian is at the school, and the office takes an ask back as before. A checked
+ * school is as before.
  *
  * As the database's owner (tests/setup.ts), signed in through minted sessions as tests/pen-changes.test.ts does: the
  * reads under the application's role are held by tests/unchecked-school-pen-app-role.test.ts. ZZ schools and people of
@@ -115,7 +116,14 @@ beforeAll(async () => {
   await place("AskedStandIn", "U");
   await place("AskedStandIn", "O", "STUDENT", { leftAt: new Date() });
   await db.guardianship.create({ data: { parentUserId: ids.StandIn!, studentMembershipId: seat.AskedStandIn!, studentSchoolId: ids.U!, relation: "SCHOOL", status: "ACTIVE" } });
-  // Pupils coming back by the code their school gave them, each with a place left at O.
+  // A pupil whose guardian is also on U's staff.
+  await person("GuardianStaff");
+  await place("GuardianStaff", "U", "TEACHER");
+  await person("AskedStaff", { penNumber: pen() });
+  await place("AskedStaff", "U");
+  await place("AskedStaff", "O", "STUDENT", { leftAt: new Date() });
+  await db.guardianship.create({ data: { parentUserId: ids.GuardianStaff!, studentMembershipId: seat.AskedStaff!, studentSchoolId: ids.U!, relation: "PARENT", status: "ACTIVE" } });
+  // Pupils coming back by the code their school gave them.
   ids.classU = (await db.class.create({ data: { schoolId: ids.U!, name: `${PREFIX} U 6A`, gradeLevel: "6", joinCode: `ZUP-U${TAIL.slice(-5)}` }, select: { id: true } })).id;
   await db.class.create({ data: { schoolId: ids.U!, name: `${PREFIX} U 6B moved up`, gradeLevel: "6", joinCode: `ZUP-P${TAIL.slice(-5)}`, promotedAt: new Date() } });
   await db.class.create({ data: { schoolId: ids.K!, name: `${PREFIX} K FY`, gradeLevel: "FY", joinCode: `ZUP-K${TAIL.slice(-5)}` } });
@@ -225,6 +233,7 @@ describe("a change of PEN asked while the school was checked is neither decided 
   let request = "";
   let standInRequest = "";
   let lastRequest = "";
+  let staffRequest = "";
   let fromPen: string | null = null;
   let lastFrom: string | null = null;
 
@@ -233,6 +242,7 @@ describe("a change of PEN asked while the school was checked is neither decided 
     fromPen = await accountPen("Asked");
     request = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.Asked!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
     standInRequest = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.AskedStandIn!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
+    staffRequest = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.AskedStaff!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
     lastFrom = await accountPen("AskedLast");
     lastRequest = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.AskedLast!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
     await decidePenChange(ctx("HeadU", "U", "PRINCIPAL"), lastRequest, { approve: true });
@@ -262,8 +272,13 @@ describe("a change of PEN asked while the school was checked is neither decided 
     expect(await accountPen("AskedLast")).toBe(lastFrom);
   });
 
-  it("the school's stand-in's no is read as a guardian's: it settles the ask", async () => {
-    const view = await decidePenChange(ctx("StandIn", null, "PARENT"), standInRequest, { approve: false, reason: "ZZ no" });
+  it("the school's own stand-in's no is refused as the head's is, and the ask stays pending", async () => {
+    await expect(decidePenChange(ctx("StandIn", null, "PARENT"), standInRequest, { approve: false, reason: "ZZ no" })).rejects.toMatchObject({ key: "refusal.schoolNotCheckedYet", status: 409 });
+    expect(await db.penChangeRequest.findUniqueOrThrow({ where: { id: standInRequest }, select: { status: true, guardianDecidedAt: true } })).toEqual({ status: "PENDING", guardianDecidedAt: null });
+  });
+
+  it("a guardian who is also on the school's staff decides as a guardian: their no settles the ask (a guard)", async () => {
+    const view = await decidePenChange(ctx("GuardianStaff", null, "PARENT"), staffRequest, { approve: false, reason: "ZZ no" });
     expect(view.status).toBe("REJECTED");
   });
 

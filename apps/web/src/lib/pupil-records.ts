@@ -223,7 +223,9 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
         // anything is written.
         const unchecked = await uncheckedSchoolRefusal(viewer.schoolId, viewer.studentUserId);
         if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "penNumber");
-        await assignPen(viewer.studentUserId, wanted);
+        // Written only where the account still holds none as the record is saved: a number it has come to hold since the
+        // record was read is left as it is, and the save is refused as changed meanwhile, before the rest is written.
+        await assignPen(viewer.studentUserId, wanted, { holds: null });
         await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
         pen = wanted;
       }

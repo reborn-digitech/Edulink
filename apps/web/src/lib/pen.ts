@@ -56,15 +56,28 @@ export async function holderOf(pen: string): Promise<PenHolder | null> {
  * by name of the rule, never by the other pupil's name, before any statement
  * fails. Through the caller's transaction where it hands one (`client`), so
  * that the number is written with the rest of the act or not at all.
+ *
+ * `holds` names the PEN the account must hold when the number is written: left
+ * out, no condition; null, the account must hold none; a number, it must hold
+ * that one. The condition is part of the write itself, so the number is written
+ * only onto an account that holds what the caller named. Where the write
+ * touches no row, it is said which condition failed: the account does not hold
+ * the PEN named (`pupilRecord.penChangedMeanwhile`), or there is no such account
+ * (a fault, never answered as a refusal).
  */
-export async function assignPen(userId: string, pen: string | null, opts: { client?: Pick<typeof db, "user"> } = {}): Promise<void> {
+export async function assignPen(userId: string, pen: string | null, opts: { client?: Pick<typeof db, "user">; holds?: string | null } = {}): Promise<void> {
   const client = opts.client ?? db;
   if (pen) {
     const other = await client.user.findUnique({ where: { penNumber: pen }, select: { id: true } });
     // Another account's number: the state is in the way, a 409 (TA-602).
     if (other && other.id !== userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "penNumber");
   }
-  await client.user.update({ where: { id: userId }, data: { penNumber: pen } });
+  const condition = opts.holds === undefined ? {} : { penNumber: opts.holds };
+  const { count } = await client.user.updateMany({ where: { id: userId, ...condition }, data: { penNumber: pen } });
+  if (count === 1) return;
+  const account = await client.user.findUnique({ where: { id: userId }, select: { id: true } });
+  if (!account) throw new Error(`assignPen: there is no account ${userId}`);
+  throw new RuleRefusal("pupilRecord.penChangedMeanwhile", 409, undefined, "penNumber");
 }
 
 const OFFICE: readonly Role[] = ["ADMIN", "PRINCIPAL"];

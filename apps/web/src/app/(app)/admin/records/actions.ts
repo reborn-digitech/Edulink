@@ -36,6 +36,16 @@ function refresh(studentMembershipId: string) {
   revalidatePath(`/admin/records/${studentMembershipId}`);
 }
 
+/** The same, where the refusal does not name the pupil: every pupil's record page. */
+function refreshEveryRecord() {
+  revalidatePath("/parent");
+  revalidatePath("/parent/record");
+  revalidatePath("/student/record");
+  revalidatePath("/principal");
+  revalidatePath("/admin/records");
+  revalidatePath("/admin/records/[membershipId]", "page");
+}
+
 /** The admin proposes the corrected number, or its removal, with a reason. */
 export async function proposePenChangeAction(studentMembershipId: string, input: unknown): Promise<PenChangeActionResult> {
   try {
@@ -60,6 +70,9 @@ export async function decidePenChangeAction(requestId: string, input: unknown): 
     refresh(decided.studentMembershipId);
     return { ok: true, id: decided.id };
   } catch (error) {
+    // A correction closed because the pupil's PEN had changed since it was proposed is no longer pending: the record's
+    // pages and the lists are drawn again, so that nothing goes on offering a decision on it.
+    if (error instanceof RuleRefusal && error.key === "pupilRecord.penChangeStale") refreshEveryRecord();
     return failure(error);
   }
 }

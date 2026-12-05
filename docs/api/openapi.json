@@ -88766,7 +88766,7 @@
     },
     "/api/v1/office/pen-changes/{requestId}/decide": {
       "post": {
-        "summary": "The head approves or rejects a PEN change; the same decision again changes nothing; an approval after the pupil has left is a 409; at a school Shalaghar has not checked, both are refused for a person who is or was at another school or college here, or who has a child at one",
+        "summary": "The head approves or rejects a PEN change; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction whose number the account no longer holds is a 409 and closes it, and the office and the family are told; at a school Shalaghar has not checked, both are refused for a person who is or was at another school or college here, or who has a child at one",
         "description": "Roles: PRINCIPAL.",
         "security": [
           {
@@ -89001,7 +89001,7 @@
     },
     "/api/v1/office/pen-changes/{requestId}/withdraw": {
       "post": {
-        "summary": "The admin takes a pending proposal back; a settled one is answered as it stands",
+        "summary": "The admin takes a pending proposal back; a settled one is answered as it stands, and so is one settled or applied while the withdrawal waited",
         "description": "Roles: ADMIN.",
         "security": [
           {
@@ -89432,7 +89432,7 @@
     },
     "/api/v1/family/pen-changes/{requestId}/decide": {
       "post": {
-        "summary": "A guardian approves or rejects a PEN change for their child; the same decision again changes nothing; an approval after the pupil has left is a 409; at a school Shalaghar has not checked, an approval is refused for a person who is or was at another school or college here, or who has a child at one, and a rejection settles the change as before",
+        "summary": "A guardian approves or rejects a PEN change for their child; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction whose number the account no longer holds is a 409 and closes it, and the office and the family are told; at a school Shalaghar has not checked, an approval, and the school's own stand-in's rejection, are refused for a person who is or was at another school or college here, or who has a child at one, and a guardian's rejection settles the change",
         "description": "Roles: PARENT.",
         "security": [
           {

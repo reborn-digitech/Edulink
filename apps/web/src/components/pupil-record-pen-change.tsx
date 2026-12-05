@@ -120,6 +120,13 @@ function PenChangeCard({ request }: { request: PenChangeRequestView }) {
     setError(null);
     startTransition(async () => {
       const result = await decidePenChangeAction(request.id, approve ? { approve: true } : { approve: false, reason: reason.trim() || undefined });
+      if (!result.ok && result.errorKey === "pupilRecord.penChangeStale") {
+        // Closed, because the pupil's PEN had changed since it was proposed: the sentence is said where it stays in view
+        // when this card goes, and the page is drawn again without the decision it offered.
+        toast({ tone: "danger", title: actionError(t, result, "common.tryAgain") });
+        router.refresh();
+        return;
+      }
       if (!result.ok) {
         setError(actionError(t, result, "common.tryAgain"));
         return;

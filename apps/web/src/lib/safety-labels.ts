@@ -215,6 +215,7 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "pen.decide": "audit.penDecide",
   "pen.apply": "audit.penApply",
   "pen.withdraw": "audit.penWithdraw",
+  "pen.stale": "audit.penStale",
   "certificate.request": "audit.certificateRequest",
   "certificate.requestCancel": "audit.certificateRequestCancel",
   "certificate.requestDecline": "audit.certificateRequestDecline",

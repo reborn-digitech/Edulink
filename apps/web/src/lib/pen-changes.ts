@@ -3,9 +3,10 @@ import type { PenChangeRequestView, PenChangeStatus } from "@edulink/contracts";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
-import { audit } from "./audit";
+import { audit, type AuditTx } from "./audit";
 import { EVERY_GUARDIAN, notify, notifyGuardians } from "./notify";
 import { assignPen, normalisePen } from "./pen";
+import { forSchool } from "./tenant-context";
 import { uncheckedSchoolRefusal } from "./unchecked-school";
 import type { ActiveContext } from "./session";
 
@@ -21,6 +22,12 @@ import type { ActiveContext } from "./session";
  * refusal settles it. One pending proposal per pupil; the same proposal
  * again is the same ask. A pupil with no active guardian has the head's word
  * alone, and the request says so.
+ *
+ * A decision and the change it makes are one transaction, and a correction is
+ * applied only where the account still holds the number it corrects. Where the
+ * account's PEN has changed since the ask was made, a yes closes the ask
+ * instead (WITHDRAWN, logged as `pen.stale`), and the office and the family
+ * are told, as when an ask is settled.
  */
 
 const INCLUDE = { student: { select: { userId: true, leftAt: true, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } } } as const;
@@ -92,11 +99,14 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
   const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, pupil.userId);
   if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "toPen");
   const open = await db.penChangeRequest.findFirst({ where: { studentMembershipId, status: "PENDING" }, include: INCLUDE });
-  if (open && open.toPen === toPen) return (await view(ctx, [open]))[0]!;
-  if (open) await db.penChangeRequest.update({ where: { id: open.id }, data: { status: "WITHDRAWN", decisionReason: null } });
+  // The same ask is the same number from the number the account holds now: an open ask whose account's PEN has changed
+  // since it was made is replaced, as an ask for a different number is.
+  if (open && open.toPen === toPen && open.fromPen === pupil.user.penNumber) return (await view(ctx, [open]))[0]!;
+  // Replaced only while it is still pending: an ask applied or settled meanwhile keeps its standing.
+  const replaced = open ? (await db.penChangeRequest.updateMany({ where: { id: open.id, status: "PENDING" }, data: { status: "WITHDRAWN", decisionReason: null } })).count === 1 : false;
   const hasGuardian = Boolean(await db.guardianship.findFirst({ where: { studentMembershipId, status: "ACTIVE" }, select: { id: true } }));
   const created = await db.penChangeRequest.create({ data: { schoolId: ctx.schoolId, studentMembershipId, fromPen: pupil.user.penNumber, toPen, reason: input.reason.trim(), requestedByUserId: ctx.user.id, guardianWaived: !hasGuardian }, include: INCLUDE });
-  await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.propose", targetType: "Membership", targetId: studentMembershipId, meta: { requestId: created.id, removes: toPen === null, guardianWaived: !hasGuardian, replaced: open?.id ?? null } });
+  await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.propose", targetType: "Membership", targetId: studentMembershipId, meta: { requestId: created.id, removes: toPen === null, guardianWaived: !hasGuardian, replaced: replaced ? open!.id : null } });
   const heads = await db.membership.findMany({ where: { schoolId: ctx.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null }, select: { userId: true } });
   const name = created.student.user.preferredName ?? created.student.user.name;
   await Promise.all(heads.map((h) => notify({ userId: h.userId, schoolId: ctx.schoolId!, kind: "SYSTEM", titleKey: "pupilRecord.notifPenProposed", titleVars: { name }, body: input.reason.trim(), url: `/admin/records/${studentMembershipId}` })));
@@ -104,12 +114,16 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
   return (await view(ctx, [created]))[0]!;
 }
 
-/** The head or a guardian decides. Both approvals apply the change; either refusal settles it. The same decision again changes nothing. */
+/** The head or a guardian decides. Both approvals apply the change; either refusal settles it, where it is not refused. The same decision again changes nothing. */
 export async function decidePenChange(ctx: ActiveContext, requestId: string, input: { approve: boolean; reason?: string }): Promise<PenChangeRequestView> {
   const row = await db.penChangeRequest.findFirst({ where: { id: requestId }, include: INCLUDE });
   if (!row) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
   const head = ctx.role === "PRINCIPAL" && ctx.schoolId === row.schoolId;
-  const guardian = ctx.role === "PARENT" && (await isGuardianOf(ctx.user.id, row.studentMembershipId));
+  // A guardian decides by an ACTIVE link to the pupil, whatever else the person is at the school. A link whose relation is
+  // SCHOOL is the school's own stand-in, the class teacher or an admin, and its decision is the school's.
+  const link = ctx.role === "PARENT" ? await db.guardianship.findFirst({ where: { parentUserId: ctx.user.id, studentMembershipId: row.studentMembershipId, status: "ACTIVE" }, select: { relation: true } }) : null;
+  const guardian = link !== null;
+  const standIn = link?.relation === "SCHOOL";
   if (!head && !guardian) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
   // R-7's four eyes (TA-237): an account holding ADMIN and PRINCIPAL (or the admin who is a pupil's stand-in guardian)
   // does not approve the change it proposed; the other approver decides.
@@ -121,34 +135,105 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
   // account's PEN for the school the pupil has left. A refusal still settles it; an undone leaving opens it again.
   if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
   // At the ask's own school, where the operator has not checked it, a person who is or was at another school or college
-  // here, or who has a child at one, has no change of PEN decided or applied (decision 0013, rule 1): the head's yes and no
-  // are refused, and so is any yes, a guardian's included, before anything is written; the ask stays pending, and a
-  // guardian's no settles it as before. The mark is read under the ask's school's own binding.
-  if (head || input.approve) {
+  // here, or who has a child at one, has no change of PEN decided or applied there (decision 0013, rule 1): the head's yes
+  // and no, the school's own stand-in's no, and any yes, a guardian's included, are refused before anything is written;
+  // the ask stays pending, and a guardian's no settles it. The mark is read under the ask's school's own binding.
+  if (head || standIn || input.approve) {
     const unchecked = await uncheckedSchoolRefusal(row.schoolId, row.student.userId);
     if (unchecked) throw new RuleRefusal(unchecked, 409);
   }
-  const now = new Date();
-  const data = head
-    ? { principalDecidedAt: now, principalUserId: ctx.user.id, principalApproved: input.approve }
-    : { guardianDecidedAt: now, guardianUserId: ctx.user.id, guardianApproved: input.approve };
-  let updated = await db.penChangeRequest.update({ where: { id: requestId }, data: { ...data, ...(input.approve ? {} : { status: "REJECTED", decisionReason: input.reason?.trim() || null }) }, include: INCLUDE });
-  await audit({ schoolId: row.schoolId, actorUserId: ctx.user.id, action: "pen.decide", targetType: "PenChangeRequest", targetId: requestId, meta: { as: head ? "principal" : "guardian", approved: input.approve } });
-  const name = row.student.user.preferredName ?? row.student.user.name;
-  const settled = updated.status === "REJECTED";
-  const bothApproved = updated.principalApproved === true && (updated.guardianWaived || updated.guardianApproved === true);
-  if (!settled && bothApproved) {
-    await assignPen(row.student.userId, updated.toPen);
-    await db.pupilRecord.updateMany({ where: { studentMembershipId: row.studentMembershipId }, data: { penNumber: updated.toPen } });
-    updated = await db.penChangeRequest.update({ where: { id: requestId }, data: { status: "APPLIED", appliedAt: new Date() }, include: INCLUDE });
-    await audit({ schoolId: row.schoolId, actorUserId: ctx.user.id, action: "pen.apply", targetType: "Membership", targetId: row.studentMembershipId, meta: { requestId, removes: updated.toPen === null } });
+  // The decision and the change in one transaction, bound to the ask's own school. Ten seconds where Prisma's default is
+  // five: the account's row may be held by a joining of two accounts, whose own transaction runs for up to Prisma's
+  // default five seconds (account-merge.ts), and a decision waiting behind it is not cut off on its way.
+  let outcome: Decided;
+  try {
+    outcome = await forSchool(row.schoolId, () => db.$tenantTransaction((raw) => decideUnderLock(raw as typeof db, ctx, requestId, input, head), { timeout: 10_000 }));
+  } catch (error) {
+    // At the decision a number another account holds names no field: the decision's body carries none. Where another
+    // account comes to hold the number while this yes is applied, the unique index refuses the write (P2002) and the
+    // transaction is rolled back: the same refusal, and this yes is not saved.
+    if ((error instanceof RuleRefusal && error.key === "pupilRecord.penTaken") || isPenNumberClash(error)) throw new RuleRefusal("pupilRecord.penTaken", 409);
+    throw error;
   }
-  if (settled || bothApproved) {
+  if (outcome.kind === "asItStands") return (await view(ctx, [outcome.row]))[0]!;
+  const name = row.student.user.preferredName ?? row.student.user.name;
+  if (outcome.kind === "stale") {
+    // Committed: the ask is closed and logged. The office and the family are told, never with the ask's reason, which
+    // may carry a number; a notice that fails is logged with the ask's id and the error's name alone, and does not turn
+    // the refusal into a fault.
+    try {
+      const titleKey = "pupilRecord.notifPenStale";
+      const bodyKey = "pupilRecord.notifPenStaleBody";
+      await notify({ userId: row.requestedByUserId, schoolId: row.schoolId, kind: "SYSTEM", titleKey, titleVars: { name }, bodyKey, bodyVars: { name }, url: `/admin/records/${row.studentMembershipId}` });
+      await notifyGuardians(row.studentMembershipId, () => ({ schoolId: row.schoolId, kind: "SYSTEM", titleKey, titleVars: { name }, bodyKey, bodyVars: { name }, url: `/parent/record?child=${row.studentMembershipId}` }), EVERY_GUARDIAN);
+    } catch (error) {
+      console.error("[pen-changes] a closed correction's notices were not all sent", { requestId, error: error instanceof Error ? error.name : "unknown" });
+    }
+    throw new RuleRefusal("pupilRecord.penChangeStale", 409);
+  }
+  const { updated, settled, applied } = outcome;
+  if (settled || applied) {
     const titleKey = settled ? "pupilRecord.notifPenRejected" : "pupilRecord.notifPenApplied";
     await notify({ userId: row.requestedByUserId, schoolId: row.schoolId, kind: "SYSTEM", titleKey, titleVars: { name }, body: input.reason?.trim() || row.reason, url: `/admin/records/${row.studentMembershipId}` });
     await notifyGuardians(row.studentMembershipId, () => ({ schoolId: row.schoolId, kind: "SYSTEM", titleKey, titleVars: { name }, url: `/parent/record?child=${row.studentMembershipId}` }), EVERY_GUARDIAN);
   }
   return (await view(ctx, [updated]))[0]!;
+}
+
+type Decided = { kind: "asItStands"; row: Row } | { kind: "stale" } | { kind: "decided"; updated: Row; settled: boolean; applied: boolean };
+
+/** A unique violation on User.penNumber (Prisma's P2002, which names the index's fields in `meta.target`). */
+function isPenNumberClash(error: unknown): boolean {
+  if (typeof error !== "object" || error === null || (error as { code?: string }).code !== "P2002") return false;
+  const target = (error as { meta?: { target?: unknown } }).meta?.target;
+  return Array.isArray(target) ? target.includes("penNumber") : typeof target === "string" && target.includes("penNumber");
+}
+
+/**
+ * The work of one decision, through the transaction's client alone. The ask is locked, then the account's row, whose
+ * lock alone puts in order two decisions on asks for one account; what was judged before the transaction is judged
+ * again on what is read under the locks. At every yes, the first as well as the last: where the account no longer holds
+ * the number the ask corrects (or the ask names none), the ask is closed and the caller is told so; where the account
+ * has been joined into another, the yes is refused and nothing is closed; and only then, at the last yes, is the number
+ * written, on the condition that the account still holds the number the ask corrects. A no that reaches this work settles
+ * the ask as before.
+ */
+async function decideUnderLock(tx: typeof db, ctx: ActiveContext, requestId: string, input: { approve: boolean; reason?: string }, head: boolean): Promise<Decided> {
+  await tx.$queryRaw`SELECT id FROM "PenChangeRequest" WHERE id = ${requestId} FOR UPDATE`;
+  const row = await tx.penChangeRequest.findFirst({ where: { id: requestId }, include: INCLUDE });
+  if (!row) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
+  await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${row.student.userId} FOR UPDATE`;
+  const account = await tx.user.findUniqueOrThrow({ where: { id: row.student.userId }, select: { penNumber: true, mergedIntoUserId: true } });
+  if (row.status !== "PENDING") return { kind: "asItStands", row };
+  if (head ? row.principalDecidedAt : row.guardianDecidedAt) return { kind: "asItStands", row };
+  if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
+  if (!head && !(await tx.guardianship.findFirst({ where: { parentUserId: ctx.user.id, studentMembershipId: row.studentMembershipId, status: "ACTIVE" }, select: { id: true } }))) {
+    throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
+  }
+  const as = head ? "principal" : "guardian";
+  if (input.approve) {
+    if (row.fromPen === null || account.penNumber !== row.fromPen) {
+      await tx.penChangeRequest.update({ where: { id: requestId }, data: { status: "WITHDRAWN", decisionReason: null } });
+      await audit({ schoolId: row.schoolId, actorUserId: ctx.user.id, action: "pen.stale", targetType: "PenChangeRequest", targetId: requestId, meta: { as, requestId } }, tx as AuditTx);
+      return { kind: "stale" };
+    }
+    if (account.mergedIntoUserId) throw new RuleRefusal("common.tryAgain", 409);
+  }
+  const now = new Date();
+  const data = head
+    ? { principalDecidedAt: now, principalUserId: ctx.user.id, principalApproved: input.approve }
+    : { guardianDecidedAt: now, guardianUserId: ctx.user.id, guardianApproved: input.approve };
+  let updated = await tx.penChangeRequest.update({ where: { id: requestId }, data: { ...data, ...(input.approve ? {} : { status: "REJECTED", decisionReason: input.reason?.trim() || null }) }, include: INCLUDE });
+  await audit({ schoolId: row.schoolId, actorUserId: ctx.user.id, action: "pen.decide", targetType: "PenChangeRequest", targetId: requestId, meta: { as, approved: input.approve } }, tx as AuditTx);
+  const settled = updated.status === "REJECTED";
+  const applied = !settled && updated.principalApproved === true && (updated.guardianWaived || updated.guardianApproved === true);
+  if (applied) {
+    await assignPen(row.student.userId, updated.toPen, { client: tx, holds: row.fromPen });
+    await tx.pupilRecord.updateMany({ where: { studentMembershipId: row.studentMembershipId }, data: { penNumber: updated.toPen } });
+    updated = await tx.penChangeRequest.update({ where: { id: requestId }, data: { status: "APPLIED", appliedAt: new Date() }, include: INCLUDE });
+    await audit({ schoolId: row.schoolId, actorUserId: ctx.user.id, action: "pen.apply", targetType: "Membership", targetId: row.studentMembershipId, meta: { requestId, removes: updated.toPen === null } }, tx as AuditTx);
+  }
+  return { kind: "decided", updated, settled, applied };
 }
 
 /** The admin takes a pending proposal back. A settled one is answered as it stands. */
@@ -157,8 +242,11 @@ export async function withdrawPenChange(ctx: ActiveContext, requestId: string): 
   const row = await db.penChangeRequest.findFirst({ where: { id: requestId, schoolId: ctx.schoolId }, include: INCLUDE });
   if (!row) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
   if (row.status !== "PENDING") return (await view(ctx, [row]))[0]!;
-  const updated = await db.penChangeRequest.update({ where: { id: requestId }, data: { status: "WITHDRAWN" }, include: INCLUDE });
-  await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.withdraw", targetType: "PenChangeRequest", targetId: requestId });
+  // Written only while the ask is still pending: a withdrawal that waited on a decision applying or settling it answers
+  // the ask as it then stands, and writes no log row.
+  const { count } = await db.penChangeRequest.updateMany({ where: { id: requestId, status: "PENDING" }, data: { status: "WITHDRAWN" } });
+  const updated = await db.penChangeRequest.findFirstOrThrow({ where: { id: requestId }, include: INCLUDE });
+  if (count === 1) await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.withdraw", targetType: "PenChangeRequest", targetId: requestId });
   return (await view(ctx, [updated]))[0]!;
 }
 
