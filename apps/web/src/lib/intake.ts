@@ -2,7 +2,8 @@ import "server-only";
 import { closeAlumnus } from "./alumni-membership";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
-import { audit } from "./audit";
+import { audit, type AuditTx } from "./audit";
+import { RuleRefusal } from "./rule-refusal";
 import { forSchool } from "./tenant-context";
 import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
@@ -326,16 +327,12 @@ export async function admitPupils(
       // used to swallow both, and the office read "admitted" over a PEN the
       // sheet had quietly dropped.
       let penWarn: TranslationKey | undefined;
+      // The first PEN is written in the row's own transaction below, with the row or not at all.
+      let penToWrite: string | null = null;
       if (row.pen) {
         const onFile = (await db.user.findUnique({ where: { id: previous.userId }, select: { penNumber: true } }))?.penNumber ?? null;
         if (onFile && onFile !== normalisePen(row.pen)) penWarn = "intake.penDiffers";
-        else if (!onFile) {
-          try {
-            await assignPen(previous.userId, row.pen);
-          } catch {
-            penWarn = "intake.penTaken";
-          }
-        }
+        else if (!onFile) penToWrite = normalisePen(row.pen);
       }
       let linkedMembershipId: string;
       try {
@@ -357,6 +354,18 @@ export async function admitPupils(
                   data: { userId: previous.userId, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: newCode },
                   select: { id: true },
                 });
+            // The row's first PEN goes onto the account with the row, and the school's log says so as the record's save
+            // does (pen.set). A number another account holds is left off and the row says so; anything else that fails
+            // here fails the row, and the number with it.
+            if (penToWrite) {
+              try {
+                await assignPen(previous.userId, penToWrite, tx);
+                await audit({ schoolId, actorUserId: ctx.user.id, action: "pen.set", targetType: "Membership", targetId: membership.id }, tx as AuditTx);
+              } catch (error) {
+                if (!(error instanceof RuleRefusal)) throw error;
+                penWarn = "intake.penTaken";
+              }
+            }
             if (klass) {
               // Upsert, not create: a pupil back on the roll may have sat in this class before, and the unique index is on (classId, studentMembershipId).
               await tx.enrollment.upsert({

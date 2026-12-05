@@ -53,15 +53,17 @@ export async function holderOf(pen: string): Promise<PenHolder | null> {
 
 /**
  * Put a PEN on an account. Another account already holding it is refused
- * by name of the rule, never by the other pupil's name.
+ * by name of the rule, never by the other pupil's name. Through the caller's
+ * transaction where it hands one, so that the number is written with the rest
+ * of the act or not at all.
  */
-export async function assignPen(userId: string, pen: string | null): Promise<void> {
+export async function assignPen(userId: string, pen: string | null, client: Pick<typeof db, "user"> = db): Promise<void> {
   if (pen) {
-    const other = await db.user.findUnique({ where: { penNumber: pen }, select: { id: true } });
+    const other = await client.user.findUnique({ where: { penNumber: pen }, select: { id: true } });
     // Another account's number: the state is in the way, a 409 (TA-602).
     if (other && other.id !== userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "penNumber");
   }
-  await db.user.update({ where: { id: userId }, data: { penNumber: pen } });
+  await client.user.update({ where: { id: userId }, data: { penNumber: pen } });
 }
 
 /** The first entry only: an account already carrying a number keeps it. */
