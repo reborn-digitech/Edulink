@@ -26,6 +26,9 @@ import type { ActiveContext } from "@/lib/session";
  *
  * So there is a describe block below whose entire job is: change the marks
  * AFTER publishing, and check the card did not move.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -58,20 +61,24 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const LEAD_EMAIL = "card.lead.unit@riverside.test";
-const CO_EMAIL = "card.co.unit@riverside.test";
-const MADE = [LEAD_EMAIL, CO_EMAIL];
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug and code, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Report Cards ${TAG}`;
+/** Every school and person the suite makes, and the two papers its cards are built from, for its clean-ups. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+const madeAssignments: string[] = [];
 
-/** Borrowed from the seed, so the cleanup can name them. See the note there. */
+/** The suite's own pupil and parent, whose notices the cases read. */
 let pupilUserId: string;
 let guardianUserId: string;
 const TITLE = "Term 1";
 
-let riversideId: string;
-let oakfieldId: string;
+let aId: string;
+let bId: string;
 let classId: string;
 let assignmentA: string;
-let seriesId: string;
 let assignmentB: string;
 
 let admin: ActiveContext;
@@ -85,88 +92,105 @@ let principal: ActiveContext;
 let leadMembershipId: string;
 let pupilMembershipId: string;
 
-async function makeStaff(email: string, name: string, schoolId: string) {
-  const user =
-    (await db.user.findUnique({ where: { email } })) ??
-    (await db.user.create({ data: { email, name, prefs: "{}" } }));
-  const membership = await db.membership.upsert({
-    where: { userId_schoolId_role: { userId: user.id, schoolId, role: "TEACHER" } },
-    create: { userId: user.id, schoolId, role: "TEACHER", status: "ACTIVE" },
-    update: { status: "ACTIVE" },
-  });
-  return { userId: user.id, membershipId: membership.id };
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-report-cards-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZRC${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-report-cards-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-report-cards-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
+
+async function makeStaff(tag: string, schoolId: string) {
+  const userId = await person(tag);
+  return { userId, membershipId: await place(userId, schoolId, "TEACHER") };
 }
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({
-    where: { name: "Riverside Primary School" },
-  });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  riversideId = riverside.id;
-  oakfieldId = oakfield.id;
+  aId = await school("A", "Europe/London");
+  bId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfieldId, role: "ADMIN" },
-  });
+  const adminUserId = await person("Admin");
+  const adminMembershipId = await place(adminUserId, aId, "ADMIN");
+  const otherAdminUserId = await person("Other Admin");
+  const otherAdminMembershipId = await place(otherAdminUserId, bId, "ADMIN");
 
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId: riversideId, role: "ADMIN" });
+  admin = ctx({ userId: adminUserId, membershipId: adminMembershipId, schoolId: aId, role: "ADMIN" });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfieldId,
+    userId: otherAdminUserId,
+    membershipId: otherAdminMembershipId,
+    schoolId: bId,
     role: "ADMIN",
   });
   principal = ctx({
-    userId: priya.id,
-    membershipId: priyaAdmin.id,
-    schoolId: riversideId,
+    userId: adminUserId,
+    membershipId: adminMembershipId,
+    schoolId: aId,
     role: "PRINCIPAL",
   });
 
-  const l = await makeStaff(LEAD_EMAIL, "Lead Teacher", riversideId);
-  const c = await makeStaff(CO_EMAIL, "Co Teacher", riversideId);
+  const l = await makeStaff("Lead Teacher", aId);
+  const c = await makeStaff("Co Teacher", aId);
   leadMembershipId = l.membershipId;
   lead = ctx({
     userId: l.userId,
     membershipId: l.membershipId,
-    schoolId: riversideId,
+    schoolId: aId,
     role: "TEACHER",
   });
   coTeacher = ctx({
     userId: c.userId,
     membershipId: c.membershipId,
-    schoolId: riversideId,
+    schoolId: aId,
     role: "TEACHER",
   });
 
-  // This suite's own class, roll and assessments. Nothing seeded is touched.
-  const klass = await db.class.upsert({
-    where: { joinCode: "ZZZ-CARDS" },
-    create: {
-      schoolId: riversideId,
+  // This suite's own class, roll and assessments, at its own school.
+  const klass = await db.class.create({
+    data: {
+      schoolId: aId,
       name: "ZZ Report Card Test Class",
       gradeLevel: "5",
-      joinCode: "ZZZ-CARDS",
+      joinCode: `ZZRCC${String(STAMP).slice(-6)}`,
     },
-    update: {},
   });
   classId = klass.id;
 
   await db.classTeacher.upsert({
     where: { classId_teacherMembershipId: { classId, teacherMembershipId: l.membershipId } },
-    create: { classId, schoolId: riversideId, teacherMembershipId: l.membershipId, role: "LEAD" },
+    create: { classId, schoolId: aId, teacherMembershipId: l.membershipId, role: "LEAD" },
     update: { role: "LEAD" },
   });
   await db.classTeacher.upsert({
     where: { classId_teacherMembershipId: { classId, teacherMembershipId: c.membershipId } },
     create: {
       classId,
-      schoolId: riversideId,
+      schoolId: aId,
       teacherMembershipId: c.membershipId,
       role: "CO",
       canTakeAttendance: false,
@@ -174,30 +198,31 @@ beforeAll(async () => {
     update: { role: "CO" },
   });
 
-  // A pupil with a guardian, so the read rules can be tested from both sides.
-  const guardianship = await db.guardianship.findFirstOrThrow({
-    where: { status: "ACTIVE", studentSchoolId: riversideId },
-    select: { parentUserId: true, studentMembershipId: true },
+  // A pupil with a guardian, so the read rules can be tested from both sides; a second pupil of the school whom that
+  // guardian does not guard; and the guardian's other child, at the second school.
+  pupilUserId = await person("Pupil");
+  pupilMembershipId = await place(pupilUserId, aId, "STUDENT");
+  guardianUserId = await person("Parent");
+  await db.guardianship.create({
+    data: { parentUserId: guardianUserId, studentMembershipId: pupilMembershipId, studentSchoolId: aId, status: "ACTIVE" },
   });
-  pupilMembershipId = guardianship.studentMembershipId;
-  guardianUserId = guardianship.parentUserId;
+  await place(await person("Other Pupil"), aId, "STUDENT");
+  const otherChildMembershipId = await place(await person("Other Child"), bId, "STUDENT");
+  await db.guardianship.create({
+    data: { parentUserId: guardianUserId, studentMembershipId: otherChildMembershipId, studentSchoolId: bId, status: "ACTIVE" },
+  });
 
-  const pupilRow = await db.membership.findUniqueOrThrow({
-    where: { id: pupilMembershipId },
-    select: { userId: true },
-  });
-  pupilUserId = pupilRow.userId;
   pupil = ctx({
-    userId: pupilRow.userId,
+    userId: pupilUserId,
     membershipId: pupilMembershipId,
-    schoolId: riversideId,
+    schoolId: aId,
     role: "STUDENT",
   });
-  guardian = ctx({ userId: guardianship.parentUserId, schoolId: riversideId, role: "PARENT" });
+  guardian = ctx({ userId: guardianUserId, schoolId: aId, role: "PARENT" });
 
   await db.enrollment.upsert({
     where: { classId_studentMembershipId: { classId, studentMembershipId: pupilMembershipId } },
-    create: { classId, schoolId: riversideId, studentMembershipId: pupilMembershipId, status: "ACTIVE" },
+    create: { classId, schoolId: aId, studentMembershipId: pupilMembershipId, status: "ACTIVE" },
     update: { status: "ACTIVE", removedAt: null },
   });
 
@@ -212,23 +237,22 @@ beforeAll(async () => {
    */
   const series = await db.examSeries.create({
     data: {
-      schoolId: riversideId,
+      schoolId: aId,
       name: "ZZ Report-card exams",
       gradeLevel: "5",
       kind: "MID_TERM",
       publishedAt: new Date(),
     },
   });
-  seriesId = series.id;
   const slotA = await db.examSlot.create({
-    data: { schoolId: riversideId, seriesId: series.id, subject: "ZZ Maths", dateKey: "2026-03-02", pointsMilli: 100_000, position: 0 },
+    data: { schoolId: aId, seriesId: series.id, subject: "ZZ Maths", dateKey: "2026-03-02", pointsMilli: 100_000, position: 0 },
   });
   const slotB = await db.examSlot.create({
-    data: { schoolId: riversideId, seriesId: series.id, subject: "ZZ Science", dateKey: "2026-03-03", pointsMilli: 100_000, position: 1 },
+    data: { schoolId: aId, seriesId: series.id, subject: "ZZ Science", dateKey: "2026-03-03", pointsMilli: 100_000, position: 1 },
   });
   const a = await db.assignment.create({
     data: {
-      schoolId: riversideId,
+      schoolId: aId,
       classId,
       authorMembershipId: l.membershipId,
       title: "ZZ Report-card exams · ZZ Maths",
@@ -240,7 +264,7 @@ beforeAll(async () => {
   });
   const b = await db.assignment.create({
     data: {
-      schoolId: riversideId,
+      schoolId: aId,
       classId,
       authorMembershipId: l.membershipId,
       title: "ZZ Report-card exams · ZZ Science",
@@ -252,37 +276,63 @@ beforeAll(async () => {
   });
   assignmentA = a.id;
   assignmentB = b.id;
+  madeAssignments.push(a.id, b.id);
+
+  // A second class of the school, with one assessment of its own: its sitting of the suite's Maths paper, so that
+  // nothing but its class keeps it off the suite's class's cards.
+  const otherClass = await db.class.create({
+    data: { schoolId: aId, name: `${PREFIX} Other Class`, gradeLevel: "5", joinCode: `ZZRCO${String(STAMP).slice(-6)}` },
+    select: { id: true },
+  });
+  await db.assignment.create({
+    data: {
+      schoolId: aId,
+      classId: otherClass.id,
+      authorMembershipId: c.membershipId,
+      title: "ZZ Another class's assessment",
+      category: "Exam",
+      pointsMilli: 100_000,
+      examSlotId: slotA.id,
+      publishedAt: new Date(),
+    },
+  });
 });
 
 afterEach(async () => {
-  await db.reportCard.deleteMany({ where: { classId } });
-  await db.grade.deleteMany({ where: { assignmentId: { in: [assignmentA, assignmentB] } } });
+  if (classId) await db.reportCard.deleteMany({ where: { classId } });
+  await db.grade.deleteMany({ where: { assignmentId: { in: madeAssignments } } });
   /**
-   * ⚠ THE RECIPIENTS, NOT THE SCHOOL. This used to be
-   * `{ schoolId: riversideId, kind: "GRADE" }`, which deletes every grade
-   * notification in a real seeded school — including ones this suite never
-   * sent. `npm test` runs against the dev database. Same fix, and same
-   * reasoning, as `ownMemberships` in leave.test.ts.
-   *
-   * The pupil and their guardian are BORROWED from the seed rather than
-   * created here, so they cannot be matched by email the way `MADE` is; their
-   * user ids are what this suite actually knows about them.
+   * ⚠ THE RECIPIENTS, NOT THE SCHOOL. A delete by `{ schoolId, kind: "GRADE" }`
+   * would rest on a field that is no relation, and could take a notice of
+   * somebody who is not the suite's. The suite's own people are what it knows
+   * about.
    */
   await db.notification.deleteMany({
-    where: { userId: { in: [pupilUserId, guardianUserId] }, kind: "GRADE" },
+    where: { userId: { in: madePeople }, kind: "GRADE" },
   });
 });
 
 afterAll(async () => {
-  await db.reportCard.deleteMany({ where: { classId } });
-  await db.grade.deleteMany({ where: { assignmentId: { in: [assignmentA, assignmentB] } } });
-  await db.assignment.deleteMany({ where: { classId } });
-  await db.examSeries.deleteMany({ where: { id: seriesId } });
-  await db.enrollment.deleteMany({ where: { classId } });
-  await db.classTeacher.deleteMany({ where: { classId } });
-  await db.class.deleteMany({ where: { id: classId } });
-  await db.membership.deleteMany({ where: { user: { email: { in: MADE } } } });
-  await db.user.deleteMany({ where: { email: { in: MADE } } });
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, then the signatures, cards, marks, papers, years and guardianships at its schools, what hangs on its places
+  // and classes, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.paperSignature.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.reportCard.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.grade.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.assignment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.examSlot.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.examSeries.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.term.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.academicYear.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -292,7 +342,7 @@ async function mark(assignmentId: string, scoreMilli: number) {
       assignmentId_studentMembershipId: { assignmentId, studentMembershipId: pupilMembershipId },
     },
     create: {
-      schoolId: riversideId,
+      schoolId: aId,
       assignmentId,
       studentMembershipId: pupilMembershipId,
       gradedByMembershipId: leadMembershipId,
@@ -340,7 +390,7 @@ describe("choosing what counts", () => {
 
   it("⚠ refuses to include an assessment from another class", async () => {
     const elsewhere = await db.assignment.findFirstOrThrow({
-      where: { schoolId: riversideId, classId: { not: classId } },
+      where: { schoolId: aId, classId: { not: classId } },
     });
     const result = await generateCards(lead, classId, {
       ...INPUT,
@@ -352,7 +402,7 @@ describe("choosing what counts", () => {
   it("⚠ refuses a homework assignment — only scheduled exam papers go on a card", async () => {
     const homework = await db.assignment.create({
       data: {
-        schoolId: riversideId,
+        schoolId: aId,
         classId,
         authorMembershipId: leadMembershipId,
         title: "ZZ Homework that must not count",
@@ -444,10 +494,8 @@ describe("generating", () => {
   });
 
   it("refuses when nobody is on the roll", async () => {
-    const empty = await db.class.upsert({
-      where: { joinCode: "ZZZ-EMPTY" },
-      create: { schoolId: riversideId, name: "ZZ Empty", joinCode: "ZZZ-EMPTY" },
-      update: {},
+    const empty = await db.class.create({
+      data: { schoolId: aId, name: "ZZ Empty", joinCode: `ZZRCE${String(STAMP).slice(-6)}` },
     });
     try {
       const result = await generateCards(admin, empty.id, {
@@ -464,11 +512,11 @@ describe("generating", () => {
 describe("built from a term", () => {
   it("⚠ the term fixes the title and the attendance window, and the card carries it", async () => {
     const year = await db.academicYear.create({
-      data: { schoolId: riversideId, name: "ZZ RC TERMS 1998", startDate: new Date("1998-06-01T00:00:00Z"), endDate: new Date("1999-04-30T00:00:00Z") },
+      data: { schoolId: aId, name: "ZZ RC TERMS 1998", startDate: new Date("1998-06-01T00:00:00Z"), endDate: new Date("1999-04-30T00:00:00Z") },
     });
     try {
       const term = await db.term.create({
-        data: { schoolId: riversideId, academicYearId: year.id, name: "ZZ Half-yearly", startDate: new Date("1998-06-01T00:00:00Z"), endDate: new Date("1998-11-30T00:00:00Z") },
+        data: { schoolId: aId, academicYearId: year.id, name: "ZZ Half-yearly", startDate: new Date("1998-06-01T00:00:00Z"), endDate: new Date("1998-11-30T00:00:00Z") },
       });
       await mark(assignmentA, 80_000);
       const result = await generateCards(lead, classId, { title: "typed title is ignored", assignmentIds: [assignmentA], termId: term.id });
@@ -622,14 +670,12 @@ describe("⚠ a draft is invisible outside the staff room", () => {
 
   it("⚠ a guardian cannot read somebody else's child's cards", async () => {
     // "Somebody else's child" must mean it: a pupil this guardian holds NO
-    // guardianship over, of any relation. Picking merely "another pupil"
-    // broke twice — once on the seeded two-child parent, and once when
-    // standin-guardian.ts started giving unclaimed pupils a SCHOOL-relation
-    // guardian, so row order could hand this test a child the guardian
-    // legitimately reads.
+    // guardianship over, of any relation. Merely "another pupil" could be a
+    // child the guardian legitimately reads: a second child of theirs, or a
+    // pupil standin-guardian.ts gave a SCHOOL-relation guardian.
     const otherPupil = await db.membership.findFirstOrThrow({
       where: {
-        schoolId: riversideId,
+        schoolId: aId,
         role: "STUDENT",
         status: "ACTIVE",
         id: { not: pupilMembershipId },
@@ -665,7 +711,7 @@ describe("⚠ a draft is invisible outside the staff room", () => {
 
     const elsewhere = ctx({
       userId: guardian.user.id,
-      schoolId: oakfieldId,
+      schoolId: bId,
       role: "PARENT",
     });
     const cards = await cardsForChild(elsewhere, pupilMembershipId);
@@ -712,7 +758,7 @@ describe("the card itself", () => {
     await generateCards(lead, classId, { title: TITLE, assignmentIds: [assignmentA] });
     const cards = await cardsForClass(lead, classId, TITLE);
     const card = await getCard(lead, cards[0]!.id);
-    expect(card!.school.name).toBe("Riverside Primary School");
+    expect(card!.school.name).toBe(`${PREFIX} A`);
     expect(card!.school).toHaveProperty("logoPath");
   });
 
@@ -720,7 +766,7 @@ describe("the card itself", () => {
     await generateCards(lead, classId, { title: TITLE, assignmentIds: [assignmentA] });
     const cards = await cardsForClass(lead, classId, TITLE);
     const card = await getCard(lead, cards[0]!.id);
-    expect(card!.authorName).toBe("Lead Teacher");
+    expect(card!.authorName).toBe(`${PREFIX} Lead Teacher`);
     expect(card!.fromDateKey).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(card!.toDateKey).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
