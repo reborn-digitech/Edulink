@@ -520,8 +520,10 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
 
           // Judged again under the lock (decision 0013, rule 2): the two User rows are locked in the order of their ids and
           // read again. Both must still be open (the account in use may have been joined into a third in another tab), and
-          // the three facts must still match; otherwise nothing moves.
-          for (const id of [keeperId, other.userId].sort()) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${id} FOR UPDATE`;
+          // the three facts must still match; otherwise nothing moves. The lock holds off every other writer of either row
+          // and every other such lock, so that no writer of a legal name, a date of birth or a PEN gets past it; it does not
+          // hold off a row that only names an account, such as a notice.
+          for (const id of [keeperId, other.userId].sort()) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${id} FOR NO KEY UPDATE`;
           const rows = await tx.user.findMany({ where: { id: { in: [keeperId, other.userId] } }, select: { id: true, name: true, birthdate: true, penNumber: true, disabledAt: true, mergedIntoUserId: true } });
           const keptRow = rows.find((row) => row.id === keeperId);
           const otherRow = rows.find((row) => row.id === other.userId);

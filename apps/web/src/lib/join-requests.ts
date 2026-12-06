@@ -375,11 +375,18 @@ export async function decideJoin(session: ActiveContext, requestId: string, deci
  * leaving goes with the leaving.
  */
 async function admit(schoolId: string, userId: string, classId: string | null): Promise<string> {
-  const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { birthdate: true } });
-  const age = user.birthdate ? ageInYears(user.birthdate) : null;
   return forSchool(schoolId, () =>
     db.$tenantTransaction(async (rawTx) => {
       const tx = rawTx as typeof db;
+      // The account's row is locked before the pupil's place is read or touched, as a joining of two accounts and an
+      // intake row lock it (account-merge.ts, intake.ts), so that none of them waits on another in a circle; the lock
+      // holds off every other writer of the row and no row that only names the account. Read under it, the date of birth
+      // is the account's as it stands, and an account that has been joined into another is not admitted: the approval
+      // fails, as its other failures do, with nothing written.
+      await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR NO KEY UPDATE`;
+      const user = await tx.user.findUnique({ where: { id: userId }, select: { birthdate: true, mergedIntoUserId: true } });
+      if (!user || user.mergedIntoUserId) throw new Error("the account this request names is gone or has been joined into another");
+      const age = user.birthdate ? ageInYears(user.birthdate) : null;
       const existing = await tx.membership.findFirst({
         where: { userId, schoolId, role: "STUDENT" },
         select: { id: true, status: true, leftAt: true },
