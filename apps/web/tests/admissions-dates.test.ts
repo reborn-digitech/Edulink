@@ -10,6 +10,10 @@
  * A3-journeys-24: the entrance-test score took "-40" and "abc; excellent!!",
  * and a result was recorded a fortnight before its sitting.
  *
+ * A date of birth before 1900 is refused by the family's application and the
+ * office's, for any grade, and by the admission; a date that cannot be read is
+ * refused by both applications.
+ *
  * Through the /api/v1 handlers as the office and a guardian, at a ZZ school of
  * this suite's own in Asia/Kolkata.
  */
@@ -201,5 +205,58 @@ describe("the answer-by day printed west of UTC (R-62)", () => {
     } finally {
       await db.school.update({ where: { id: schoolId }, data: { timezone: TZ } });
     }
+  }, 30_000);
+});
+
+describe("a date of birth before 1900 is refused by a school application and by its admission", () => {
+  let floorCycle = "";
+  let floorClass = "";
+  const child = (name: string) => `ZZ AdmDates ${STAMP} ${name}`;
+  const made = (name: string) => db.application.count({ where: { schoolId, childName: child(name) } });
+  async function office(name: string, childBirthdate: string | null, gradeApplied: string): Promise<Response> {
+    await as("ADMIN");
+    return walkInPost(json("/api/v1/office/admissions/applications", { cycleId: floorCycle, childName: child(name), childBirthdate, gradeApplied, applicantName: `ZZ AdmDates Family ${name}` }));
+  }
+  async function family(name: string, childBirthdate: string | null, gradeApplied: string): Promise<Response> {
+    await as("PARENT");
+    return applyPost(json("/api/v1/family/applications", { schoolId, cycleId: floorCycle, childName: child(name), childBirthdate, gradeApplied }));
+  }
+  const answer = async (res: Response) => [res.status, (await res.json()).error];
+
+  beforeAll(async () => {
+    const yearId = (await db.academicYear.findFirstOrThrow({ where: { schoolId }, select: { id: true } })).id;
+    floorCycle = (await db.admissionCycle.create({ data: { schoolId, academicYearId: yearId, name: "ZZ Admissions floor", gradesJson: JSON.stringify([{ grade: "3", seats: 5 }, { grade: "Class I", seats: 5 }]), testRequired: false, status: "OPEN" }, select: { id: true } })).id;
+    floorClass = (await db.class.create({ data: { schoolId, name: "ZZ Class I", gradeLevel: "Class I", joinCode: `ZDI${SUFFIX}` }, select: { id: true } })).id;
+  });
+
+  it("a date that cannot be read is refused by the family's application and the office's, and no application is made", async () => {
+    for (const [i, date] of ["0001-01-01", "2026-02-30"].entries()) {
+      expect(await answer(await family(`Unread Family ${i}`, date, "Class I"))).toEqual([403, "Use a real date."]);
+      expect(await answer(await office(`Unread Office ${i}`, date, "Class I"))).toEqual([403, "Use a real date."]);
+      expect([await made(`Unread Family ${i}`), await made(`Unread Office ${i}`)]).toEqual([0, 0]);
+    }
+  }, 30_000);
+
+  it("a date of birth before 1900 is refused by the family's application and the office's with the sentence, for a grade the ladder knows and one it does not, and no application is made", async () => {
+    for (const grade of ["3", "Class I"]) {
+      expect(await answer(await family(`Early Family ${grade}`, "1899-12-31", grade))).toEqual([403, "A date of birth cannot be before 1900."]);
+      expect(await answer(await office(`Early Office ${grade}`, "1899-12-31", grade))).toEqual([403, "A date of birth cannot be before 1900."]);
+      expect([await made(`Early Family ${grade}`), await made(`Early Office ${grade}`)]).toEqual([0, 0]);
+    }
+  }, 30_000);
+
+  it("1 January 1900 is taken for a grade the ladder does not know (a guard)", async () => {
+    expect((await family("First Family", "1900-01-01", "Class I")).status).toBe(201);
+    expect((await office("First Office", "1900-01-01", "Class I")).status).toBe(201);
+  }, 30_000);
+
+  it("an admission refuses an application that holds a date of birth before 1900", async () => {
+    const id = (await (await office("Held", "2019-04-12", "Class I")).json()).id as string;
+    await db.application.update({ where: { id }, data: { status: "ACCEPTED", childBirthdate: new Date("1850-01-01T00:00:00Z") } });
+    await as("ADMIN");
+    const res = await admitPost(json(`/api/v1/office/admissions/applications/${id}/admit`, { classId: floorClass }), params({ applicationId: id }));
+    expect(await answer(res)).toEqual([403, "A date of birth cannot be before 1900."]);
+    expect(await db.user.count({ where: { name: child("Held") } }), "accounts made").toBe(0);
+    expect((await db.application.findUniqueOrThrow({ where: { id }, select: { status: true } })).status).toBe("ACCEPTED");
   }, 30_000);
 });

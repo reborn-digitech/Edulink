@@ -11,6 +11,7 @@
  */
 
 import type { TranslationKey } from "./i18n/dictionary";
+import { isBeforeBirthdateFloor } from "./birthdate-rules";
 
 export type CsvRow = Record<string, string>;
 
@@ -450,6 +451,15 @@ export function parseIntakeCsv(input: string, today: string): IntakeCsvResult {
     if (dobRaw && !birthdateKey) {
       problems.push({ line, value: `${name} · ${dobRaw}`, reasonKey: "intake.badDate" });
       return;
+    }
+    // A date of birth before 1900 is refused, asked of the year as it was typed (the key's year as a number), before the
+    // date is compared with today.
+    if (birthdateKey) {
+      const [y, m, d] = birthdateKey.split("-").map(Number);
+      if (isBeforeBirthdateFloor(y!, m!, d!)) {
+        problems.push({ line, value: `${name} · ${dobRaw}`, reasonKey: "common.birthdateBefore1900" });
+        return;
+      }
     }
     if (birthdateKey && birthdateKey > today) {
       problems.push({ line, value: `${name} · ${dobRaw}`, reasonKey: "intake.dateInFuture" });

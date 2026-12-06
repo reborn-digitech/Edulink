@@ -104,7 +104,7 @@ beforeAll(async () => {
   const inst = await db.feeInstalment.create({ data: { schoolId: ids.college, structureId: structure.id, label: "ZZ Term 1", sortOrder: 0, dueDate: new Date("2026-07-15T00:00:00Z") }, select: { id: true } });
   await db.feeLine.create({ data: { schoolId: ids.college, instalmentId: inst.id, headId: head.id, amountPaise: 1_000_000 } });
   ids.structure = structure.id;
-  ids.round = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.programme, intakeYear: 2026, kind: "MERIT", name: `ZZ Merit ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: JSON.stringify({ OPEN: 50 }) }, select: { id: true } })).id;
+  ids.round = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.programme, intakeYear: 2026, kind: "MERIT", name: `ZZ Merit ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date(Date.now() + 365 * 86_400_000), seatsJson: JSON.stringify({ OPEN: 50 }) }, select: { id: true } })).id;
   ids.capRound = (await db.admissionRound.create({ data: { schoolId: ids.college, programmeId: ids.programme, intakeYear: 2026, kind: "CAP_1", name: `ZZ CAP 1 ${STAMP}`, opensAt: new Date("2026-06-01T00:00:00Z"), closesAt: new Date("2027-05-31T23:59:59Z"), seatsJson: JSON.stringify({ OPEN: 50 }) }, select: { id: true } })).id;
 });
 
@@ -211,5 +211,45 @@ describe("what stays as it was", () => {
     const row = await db.capAllotment.findFirstOrThrow({ where: { roundId: ids.capRound, cetApplicationId: `ZZDOB${SUFFIX}01` }, select: { id: true } });
     const app = await createApplication(admin(), { roundId: ids.capRound!, capAllotmentId: row.id });
     expect(app.birthdateKey).toBeNull();
+  });
+});
+
+describe("a date of birth before 1900 is refused by a college application, its correction and its admission", () => {
+  const applicant = (tag: string) => `ZZ CDOB Floor ${tag} ${STAMP}`;
+  const make = (tag: string, birthdateKey: string) =>
+    createApplication(admin(), { roundId: ids.round!, programmeId: ids.programme!, applicantName: applicant(tag), birthdateKey, category: "OPEN", quota: "INSTITUTE" });
+
+  it("a college application with a date of birth before 1900 is refused with the sentence, and none is made", async () => {
+    try {
+      expect(await refusal(make("Early", "1899-12-31"))).toBe("common.birthdateBefore1900");
+      expect(await db.collegeApplication.count({ where: { schoolId: ids.college, applicantName: applicant("Early") } })).toBe(0);
+    } finally {
+      // An application made here would hold the next number, which the suite's own applications take in turn.
+      await db.collegeApplication.deleteMany({ where: { schoolId: ids.college, applicantName: applicant("Early") } });
+    }
+  });
+
+  it("a correction to a date of birth before 1900 is refused with the sentence, and the application keeps its date", async () => {
+    const app = await application("SCRUTINY", { birthdateKey: "2008-01-15" });
+    expect(await refusal(setApplicationBirthdate(admin(), app, "1899-12-31"))).toBe("common.birthdateBefore1900");
+    expect((await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { birthdate: true } })).birthdate?.toISOString().slice(0, 10)).toBe("2008-01-15");
+  });
+
+  it("1 January 1900 is taken by a college application and by a correction (a guard)", async () => {
+    const made = await make("First", "1900-01-01");
+    expect(made.birthdateKey).toBe("1900-01-01");
+    // Its number is the next one, which the suite's own applications take in turn: it goes once read.
+    await db.collegeApplication.delete({ where: { id: made.id } });
+    const app = await application("SCRUTINY");
+    await setApplicationBirthdate(admin(), app, "1900-01-01");
+    expect((await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { birthdate: true } })).birthdate?.toISOString().slice(0, 10)).toBe("1900-01-01");
+  });
+
+  it("an admission refuses an application that holds a date of birth before 1900", async () => {
+    const app = await application("FEE_DUE", { birthdateKey: "1850-01-01" });
+    const name = (await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { applicantName: true } })).applicantName;
+    expect(await refusal(admitStudent(admin(), app))).toBe("common.birthdateBefore1900");
+    expect(await madeFor(name)).toMatchObject({ accounts: 0 });
+    expect((await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { status: true } })).status).toBe("FEE_DUE");
   });
 });

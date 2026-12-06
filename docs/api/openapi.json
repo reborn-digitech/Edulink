@@ -198914,7 +198914,7 @@
     },
     "/api/v1/college/admissions/applications/{applicationId}/birthdate": {
       "post": {
-        "summary": "Set or correct the applicant's date of birth on an application not yet admitted, which admission needs; a date in the future or under the college's lowest age is refused, and an admitted applicant's date is changed on the People page",
+        "summary": "Set or correct the applicant's date of birth on an application not yet admitted, which admission needs; a date in the future, before 1900 or under the college's lowest age is refused, and an admitted applicant's date is changed on the People page",
         "description": "Roles: ADMIN. Only while the school has ADMISSIONS switched on.",
         "security": [
           {

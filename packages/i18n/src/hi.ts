@@ -5725,6 +5725,7 @@ export const hi: Dictionary = {
     withdrawConfirm: "वापस लें",
   },
   common: {
+    birthdateBefore1900: "जन्मतिथि 1900 से पहले की नहीं हो सकती।",
     bodyTooLarge: "यह एक अनुरोध में इस द्वार की क्षमता से अधिक है।",
     showMore: "{count} और दिखाएँ",
     officeSetsThis: "इसे स्कूल कार्यालय तय करता है। आप इसे यहाँ पढ़ सकते हैं, बदल नहीं सकते।",

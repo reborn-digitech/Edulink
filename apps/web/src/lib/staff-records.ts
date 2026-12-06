@@ -7,6 +7,7 @@ import { audit } from "./audit";
 import { notify } from "./notify";
 import { dateKeyRange, isDateKey, isTeachingDay, parseTeachingDays, todayKey, DEFAULT_TEACHING_DAYS } from "./dates";
 import type { ActiveContext } from "./session";
+import { birthdateBeforeFloor } from "./birthdate-rules";
 import type { TranslationKey } from "./i18n/dictionary";
 import { closedDayKeys, listHolidays } from "./holidays";
 
@@ -176,10 +177,13 @@ export async function setStaffRecord(
 
   const trim = (v: string | null | undefined, max: number) => (v?.trim().slice(0, max) || null);
   for (const k of [input.joinedOnKey, input.birthdateKey, input.serviceJoinedOnKey]) if (k && !isDateKey(k)) return { ok: false, errorKey: "staff.badDate" };
+  if (input.birthdateKey && birthdateBeforeFloor(new Date(`${input.birthdateKey}T00:00:00.000Z`))) return { ok: false, errorKey: "common.birthdateBefore1900" };
   if (input.birthdateKey || input.serviceJoinedOnKey) {
     const school = await db.school.findUnique({ where: { id: schoolId }, select: { timezone: true } });
     const today = todayKey(school?.timezone ?? "UTC");
-    if ((input.birthdateKey && input.birthdateKey > today) || (input.serviceJoinedOnKey && input.serviceJoinedOnKey > today)) return { ok: false, errorKey: "staff.joinedInFuture" };
+    // A date of birth in the future has its own sentence; a joining date's is the joining date's.
+    if (input.birthdateKey && input.birthdateKey > today) return { ok: false, errorKey: "admissions.refuseBirthdateFuture" };
+    if (input.serviceJoinedOnKey && input.serviceJoinedOnKey > today) return { ok: false, errorKey: "staff.joinedInFuture" };
   }
   if (input.joinedOnKey) {
     // Today in the school's zone, not the server's: at 02:00 IST on the 1st a

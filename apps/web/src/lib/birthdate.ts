@@ -7,6 +7,7 @@ import { uncheckedSchoolRefusal } from "./unchecked-school";
 import { forSchool, forUser } from "./tenant-context";
 import { isCollegeKind } from "@edulink/contracts";
 import { ageInYears, parseDateOnly } from "./dates";
+import { birthdateBeforeFloor } from "./birthdate-rules";
 import { adultCutoff } from "./adulthood";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
@@ -33,18 +34,16 @@ import type { TranslationKey } from "./i18n/dictionary";
 
 export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey };
 
-const EARLIEST = new Date("1900-01-01T00:00:00.000Z");
-
 /**
  * A typed date of birth, as the office's writer, the person's own and the invitation's read it: blank is none; otherwise a
- * real date, not in the future and not before 1900, or the key that says why not.
+ * real date, not in the future and not before 1900 (birthdate-rules.ts), or the key that says why not.
  */
 export function checkBirthdate(dateKey: string | null): { date: Date | null } | { errorKey: TranslationKey } {
   if (dateKey === null || dateKey.trim() === "") return { date: null };
   const date = parseDateOnly(dateKey);
   if (!date) return { errorKey: "invite.useRealDate" };
   if (date.getTime() > Date.now()) return { errorKey: "invite.dateInFuture" };
-  if (date.getTime() < EARLIEST.getTime()) return { errorKey: "invite.useRealDate" };
+  if (birthdateBeforeFloor(date)) return { errorKey: "common.birthdateBefore1900" };
   return { date };
 }
 

@@ -9,7 +9,6 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { generateToken, hashToken } from "@/lib/crypto";
 import { acceptInvite } from "@/app/invite/[token]/actions";
-import { en } from "@/lib/i18n/en";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 
 const db = new PrismaClient();
@@ -52,7 +51,7 @@ afterAll(async () => {
 describe.sequential("an invitation reads a date of birth as the office's writer and the person's own do", () => {
   it("a date of birth before 1900 is refused at the date with the office's sentence, and the invitation makes nothing", async () => {
     const { id, token } = await invite("early");
-    expect(await acceptInvite({ token, name: "ZZ Invite Early", password: PASSWORD, birthdate: "1899-12-31" })).toEqual({ ok: false, errors: { birthdate: en.invite.useRealDate } });
+    expect(await acceptInvite({ token, name: "ZZ Invite Early", password: PASSWORD, birthdate: "1899-12-31" })).toEqual({ ok: false, errors: { birthdate: "A date of birth cannot be before 1900." } });
     expect(await db.user.count({ where: { email: MAIL("early") } })).toBe(0);
     expect((await db.invite.findUniqueOrThrow({ where: { id }, select: { status: true } })).status).toBe("PENDING");
   });

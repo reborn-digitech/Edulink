@@ -22,7 +22,7 @@ import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { readJson, writeJson } from "./json";
 import { ageInYears, formatDateKey, isDateKey, todayKey } from "./dates";
-import { COLLEGE_MIN_AGE, collegeBirthdateProblem } from "./birthdate-rules";
+import { COLLEGE_MIN_AGE, birthdateBeforeFloor, collegeBirthdateProblem } from "./birthdate-rules";
 import { parseCsvRecords, toCsv } from "./csv";
 import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
@@ -491,8 +491,10 @@ export async function createApplication(
   if (round.programmeId && base.programmeId !== round.programmeId) throw new AccessError("collegeOffice.refuseRoundProgramme");
   if (!(ADMISSION_QUOTAS as readonly string[]).includes(base.quota)) throw new AccessError("collegeOffice.refuseIncomplete");
   if (input.birthdateKey && !isDateKey(input.birthdateKey)) throw new AccessError("collegeOffice.refuseDates");
-  // Not in the future, and at least fourteen (A3-journeys-5; birthdate-rules.ts).
-  if (input.birthdateKey && collegeBirthdateProblem(new Date(`${input.birthdateKey}T00:00:00Z`))) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
+  // Not in the future, not before 1900, and at least fourteen (A3-journeys-5; birthdate-rules.ts).
+  const birthdateProblem = input.birthdateKey ? collegeBirthdateProblem(new Date(`${input.birthdateKey}T00:00:00Z`)) : null;
+  if (birthdateProblem?.kind === "beforeFloor") throw new AccessError("common.birthdateBefore1900");
+  if (birthdateProblem) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
   const docs: Docs = {};
   for (const doc of requiredDocuments(base.category, input.extraDocuments ?? [])) docs[doc] = { required: true, fileId: null, status: "PENDING", note: null };
   const created = await db.$tenantTransaction(async (raw) => {
@@ -545,7 +547,9 @@ export async function setApplicationBirthdate(ctx: ActiveContext, id: string, bi
   const d = await desk(ctx);
   if (!isDateKey(birthdateKey)) throw new AccessError("collegeOffice.refuseDates");
   const birthdate = new Date(`${birthdateKey}T00:00:00Z`);
-  if (collegeBirthdateProblem(birthdate)) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
+  const problem = collegeBirthdateProblem(birthdate);
+  if (problem?.kind === "beforeFloor") throw new AccessError("common.birthdateBefore1900");
+  if (problem) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
   const written = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`college-seats:${d.schoolId}`}))`;
@@ -712,6 +716,8 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
     // application holds now.
     const birthdate = fresh.birthdate;
     if (!birthdate) throw new AccessError("collegeOffice.refuseNoBirthdate");
+    // An application that holds a date of birth before 1900 is refused, before anything is written.
+    if (birthdateBeforeFloor(birthdate)) throw new AccessError("common.birthdateBefore1900");
     await assertSeatFree(tx, d.schoolId, { ...a, supernumeraryAt: fresh.supernumeraryAt });
     // One PRN per student (TA-081), as the academic seat's own writer keeps it (academics.ts saveSeat): the result
     // file is matched by PRN, case-folded, so a PRN already on another seat or record of the college refuses all of it.

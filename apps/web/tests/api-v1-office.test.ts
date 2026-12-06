@@ -302,6 +302,13 @@ describe("invitations and intake", () => {
     expect(await db.membership.count({ where: { schoolId, role: "STUDENT" } })).toBe(before);
     expect((await intakePreviewPost(json({}))).status).toBe(422);
   });
+
+  it("intake preview: a date of birth before 1900 is refused on its row with its reason", async () => {
+    const res = await intakePreviewPost(json({ csv: `name,date of birth\nZZ Office Intake Early ${STAMP},01/01/0201` }));
+    expect(res.status).toBe(200);
+    const body = officeIntakePreviewSchema.parse(await res.json());
+    expect([body.valid.length, body.problems.map((p) => [p.line, p.reasonKey])]).toEqual([0, [[2, "common.birthdateBefore1900"]]]);
+  });
 });
 
 describe("the directory profile and the logo", () => {

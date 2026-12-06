@@ -447,6 +447,7 @@ function checkBirthdate(birthdate: Date | null, grade: string, yearStart: Date):
   const problem = schoolBirthdateProblem(birthdate, grade, yearStart);
   if (!problem) return;
   if (problem.kind === "grade") throw new AccessError("admissions.refuseBirthdateGrade", "FORBIDDEN", { grade: problem.grade, min: problem.min, max: problem.max });
+  if (problem.kind === "beforeFloor") throw new AccessError("common.birthdateBefore1900");
   throw new AccessError("admissions.refuseBirthdateFuture");
 }
 
@@ -492,7 +493,10 @@ export async function apply(ctx: ActiveContext, input: ApplicationSave & { schoo
     const openNow = await db.admissionCycle.count({ where: { id: cycle.id, ...openTodayWhere(school.id, await schoolToday(school.id)) } });
     if (openNow === 0) throw new AccessError("admissions.refuseClosed");
     if (!parseGrades(cycle.gradesJson).some((g) => g.grade === input.gradeApplied)) throw new AccessError("admissions.refuseGrade");
-    checkBirthdate(input.childBirthdate ? parseDateOnly(input.childBirthdate) : null, input.gradeApplied, cycle.academicYear.startDate);
+    // A date that is given and cannot be read is refused, not saved as none.
+    const childBirthdate = input.childBirthdate ? parseDateOnly(input.childBirthdate) : null;
+    if (input.childBirthdate && !childBirthdate) throw new AccessError("invite.useRealDate");
+    checkBirthdate(childBirthdate, input.gradeApplied, cycle.academicYear.startDate);
     const made = await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
       const { number, serial } = await nextSerial(tx, cycle.id, cycle.academicYear.name);
@@ -535,7 +539,10 @@ export async function officeApply(ctx: ActiveContext, input: ApplicationSave): P
   const cycle = await openCycleForApplying(caller.schoolId, input.cycleId);
   if (cycle.status === "CLOSED") throw new AccessError("admissions.refuseClosed");
   if (!parseGrades(cycle.gradesJson).some((g) => g.grade === input.gradeApplied)) throw new AccessError("admissions.refuseGrade");
-  checkBirthdate(input.childBirthdate ? parseDateOnly(input.childBirthdate) : null, input.gradeApplied, cycle.academicYear.startDate);
+  // A date that is given and cannot be read is refused, not saved as none.
+  const childBirthdate = input.childBirthdate ? parseDateOnly(input.childBirthdate) : null;
+  if (input.childBirthdate && !childBirthdate) throw new AccessError("invite.useRealDate");
+  checkBirthdate(childBirthdate, input.gradeApplied, cycle.academicYear.startDate);
   const applicantName = input.applicantName.trim();
   const created = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;

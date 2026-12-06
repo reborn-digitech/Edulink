@@ -215,6 +215,19 @@ describe("parseIntakeCsv — an admission list", () => {
     expect(result.problems.map((p) => p.reasonKey)).toEqual(["intake.badDate", "intake.badDate", "intake.dateInFuture"]);
   });
 
+  it("a date of birth before 1900 is refused by the intake's reader, in each year typed", () => {
+    for (const typed of ["01/01/0050", "01/01/0300", "01/01/0001", "01/01/0201", "01/01/1850", "31/12/1899"]) {
+      const result = parseIntakeCsv(`name,dob\nZZ Floor,${typed}\n`, TODAY);
+      expect(`${typed}: ${result.problems.map((p) => p.reasonKey).join(", ") || "taken"}`).toBe(`${typed}: common.birthdateBefore1900`);
+      expect(result.valid).toEqual([]);
+    }
+  });
+
+  it("the intake's reader takes 01/01/1900 (a guard)", () => {
+    const result = parseIntakeCsv("name,dob\nZZ Floor,01/01/1900\n", TODAY);
+    expect([result.valid.map((r) => r.birthdateKey), result.problems]).toEqual([["1900-01-01"], []]);
+  });
+
   it("⚠ a lone \"email\" column on an admission list is the guardian's, not the child's", () => {
     const result = parseIntakeCsv("name,email\nAarav,rekha@example.com\n", TODAY);
     expect(result.valid[0]).toMatchObject({ guardianEmail: "rekha@example.com", pupilEmail: null });

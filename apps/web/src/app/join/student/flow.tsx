@@ -140,6 +140,8 @@ export function StudentJoinFlow() {
       if (!result.ok) {
         setErrors(result.errors);
         if (result.errors.schoolCode) setStep("code");
+        // The date's own refusal is shown on the step that asks the date.
+        else if (result.errors.birthdate) setStep("name");
         toast({
           tone: "danger",
           title: t("join.didNotWork"),

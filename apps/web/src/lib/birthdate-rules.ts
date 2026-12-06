@@ -22,7 +22,27 @@ import { ageInYears } from "./dates";
  *
  * A COLLEGE: at least 14 years old on the day the application is made — a
  * floor, with no ceiling, because adults return to study.
+ *
+ * NOT BEFORE 1900, wherever a typed date of birth is stored: 1 January 1900
+ * itself is taken, the day before it is not. One function holds it, asked of
+ * the date's year, month and day as numbers: the intake's reader asks it of
+ * the year as it was typed, every other place of the UTC parts of its date.
  */
+
+/** The earliest date of birth taken: 1 January 1900. */
+const EARLIEST_BIRTHDATE = { year: 1900, month: 1, day: 1 } as const;
+
+/** Whether a date of birth, given as its year, its month (1 to 12) and its day, falls before 1 January 1900. */
+export function isBeforeBirthdateFloor(year: number, month: number, day: number): boolean {
+  if (year !== EARLIEST_BIRTHDATE.year) return year < EARLIEST_BIRTHDATE.year;
+  if (month !== EARLIEST_BIRTHDATE.month) return month < EARLIEST_BIRTHDATE.month;
+  return day < EARLIEST_BIRTHDATE.day;
+}
+
+/** The same, of a date-only date of birth as it is stored, by its UTC parts. */
+export function birthdateBeforeFloor(birthdate: Date): boolean {
+  return isBeforeBirthdateFloor(birthdate.getUTCFullYear(), birthdate.getUTCMonth() + 1, birthdate.getUTCDate());
+}
 
 const EARLY_YEARS: Record<string, number> = {
   PLAYGROUP: -2, NURSERY: -2, "PRE-NURSERY": -2, "PRE-KG": -2,
@@ -53,6 +73,7 @@ export function isFutureBirthdate(birthdate: Date, now: Date = new Date()): bool
 
 export type BirthdateProblem =
   | { kind: "future" }
+  | { kind: "beforeFloor" }
   | { kind: "grade"; grade: string; min: number; max: number }
   | { kind: "tooYoung"; min: number };
 
@@ -60,6 +81,7 @@ export type BirthdateProblem =
 export function schoolBirthdateProblem(birthdate: Date | null, grade: string, yearStart: Date, now: Date = new Date()): BirthdateProblem | null {
   if (!birthdate) return null;
   if (isFutureBirthdate(birthdate, now)) return { kind: "future" };
+  if (birthdateBeforeFloor(birthdate)) return { kind: "beforeFloor" };
   const band = gradeAgeBand(grade);
   if (!band) return null;
   const age = ageInYears(birthdate, yearStart);
@@ -69,9 +91,10 @@ export function schoolBirthdateProblem(birthdate: Date | null, grade: string, ye
 /** The youngest a college applicant may be. */
 export const COLLEGE_MIN_AGE = 14;
 
-/** A college applicant's date of birth: not in the future, and at least fourteen today. */
+/** A college applicant's date of birth: not in the future, not before 1900, and at least fourteen today. */
 export function collegeBirthdateProblem(birthdate: Date | null, now: Date = new Date()): BirthdateProblem | null {
   if (!birthdate) return null;
   if (isFutureBirthdate(birthdate, now)) return { kind: "future" };
+  if (birthdateBeforeFloor(birthdate)) return { kind: "beforeFloor" };
   return ageInYears(birthdate, now) < COLLEGE_MIN_AGE ? { kind: "tooYoung", min: COLLEGE_MIN_AGE } : null;
 }

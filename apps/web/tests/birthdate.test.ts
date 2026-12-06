@@ -28,6 +28,7 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
 
 const PUPIL_EMAIL = "pupil.dob.unit@riverside.test";
 const PARENT_EMAIL = "parent.dob.unit@riverside.test";
+const STAFF_EMAIL = "staff.dob.unit@riverside.test";
 let riversideId: string;
 let admin: ActiveContext;
 let teacher: ActiveContext;
@@ -35,6 +36,9 @@ let pupil: ActiveContext;
 let pupilUserId: string;
 let pupilMembershipId: string;
 let parentUserId: string;
+/** A member of staff of the suite's own, for the case of a person's own date before 1900. */
+let staff: ActiveContext;
+let staffMembershipId: string;
 
 beforeAll(async () => {
   const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
@@ -64,13 +68,25 @@ beforeAll(async () => {
     (await db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Dob Parent", prefs: "{}" } }));
   parentUserId = parent.id;
   await db.guardianship.deleteMany({ where: { studentMembershipId: pupilMembershipId } });
+
+  const staffUser =
+    (await db.user.findUnique({ where: { email: STAFF_EMAIL } })) ??
+    (await db.user.create({ data: { email: STAFF_EMAIL, name: "ZZ Dob Staff", prefs: "{}" } }));
+  await db.user.update({ where: { id: staffUser.id }, data: { birthdate: null } });
+  const sm = await db.membership.upsert({
+    where: { userId_schoolId_role: { userId: staffUser.id, schoolId: riversideId, role: "TEACHER" } },
+    create: { userId: staffUser.id, schoolId: riversideId, role: "TEACHER", status: "ACTIVE" },
+    update: { status: "ACTIVE", leftAt: null },
+  });
+  staffMembershipId = sm.id;
+  staff = ctx({ userId: staffUser.id, membershipId: sm.id, schoolId: riversideId, role: "TEACHER" });
 });
 
 afterAll(async () => {
-  await db.guardianship.deleteMany({ where: { studentMembershipId: pupilMembershipId } });
-  await db.notification.deleteMany({ where: { userId: pupilUserId } });
-  await db.membership.deleteMany({ where: { id: pupilMembershipId } });
-  await db.user.deleteMany({ where: { email: { in: [PUPIL_EMAIL, PARENT_EMAIL] } } });
+  if (pupilMembershipId) await db.guardianship.deleteMany({ where: { studentMembershipId: pupilMembershipId } });
+  await db.notification.deleteMany({ where: { userId: { in: [pupilUserId, staff?.user.id].filter((id): id is string => Boolean(id)) } } });
+  await db.membership.deleteMany({ where: { id: { in: [pupilMembershipId, staffMembershipId].filter(Boolean) } } });
+  await db.user.deleteMany({ where: { email: { in: [PUPIL_EMAIL, PARENT_EMAIL, STAFF_EMAIL] } } });
   await db.$disconnect();
 });
 
@@ -100,8 +116,8 @@ describe("the pupil's own date", () => {
     expect(await mayEditOwnBirthdate(teacher)).toBe(true);
   });
 
-  it("a person's own date before 1900 is refused (a guard)", async () => {
-    expect(await setOwnBirthdate(teacher, "1899-12-31")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
+  it("a person's own date before 1900 is refused", async () => {
+    expect(await setOwnBirthdate(staff, "1899-12-31")).toMatchObject({ ok: false, errorKey: "common.birthdateBefore1900" });
   });
 });
 
@@ -112,7 +128,7 @@ describe("the office", () => {
 
   it("refuses a future date, a date before 1900 and a nonsense one", async () => {
     expect(await setMemberBirthdate(admin, pupilMembershipId, "2099-01-01")).toMatchObject({ ok: false, errorKey: "invite.dateInFuture" });
-    expect(await setMemberBirthdate(admin, pupilMembershipId, "1899-12-31")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
+    expect(await setMemberBirthdate(admin, pupilMembershipId, "1899-12-31")).toMatchObject({ ok: false, errorKey: "common.birthdateBefore1900" });
     expect(await setMemberBirthdate(admin, pupilMembershipId, "12/05/2015")).toMatchObject({ ok: false, errorKey: "invite.useRealDate" });
   });
 

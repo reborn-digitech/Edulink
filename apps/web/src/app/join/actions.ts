@@ -18,6 +18,7 @@ import {
   SIGNUPS,
 } from "@/lib/rate-limit";
 import { joinWithAccount, lookupJoinCode, type CodeLookup } from "@/lib/join";
+import { birthdateBeforeFloor } from "@/lib/birthdate-rules";
 import {
   fieldErrors,
   parentSignupSchema,
@@ -151,6 +152,9 @@ export async function joinAsStudent(input: unknown): Promise<JoinState> {
   }
   if (birthDate && birthDate.getTime() > Date.now()) {
     return { ok: false, errors: { birthdate: t("join.dateInFuture") } };
+  }
+  if (birthDate && birthdateBeforeFloor(birthDate)) {
+    return { ok: false, errors: { birthdate: t("common.birthdateBefore1900") } };
   }
 
   // Under the consent age gets the stricter defaults: no global-feed posting
