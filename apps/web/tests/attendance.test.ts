@@ -11,14 +11,15 @@ import {
 import { todayKey } from "@/lib/dates";
 
 /**
- * Integration tests against the real seeded database.
+ * Integration tests against the development database.
  *
  * These exist because the attendance write path is the one place where a
  * plausible-looking implementation silently corrupts data: a replayed offline
  * batch double-writing, or a late replay resurrecting a mark the teacher
  * already corrected. Neither is visible from the UI until a parent complains.
  *
- * Run `npm run db:reset` first — these assume the seed.
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -36,37 +37,73 @@ type Fixture = {
 
 let fx: Fixture;
 
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Attendance ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
+async function school(tag: string, timezone: string) {
+  const row = await db.school.create({
+    data: {
+      name: `${PREFIX} ${tag}`,
+      slug: `zz-attendance-${tag.toLowerCase()}-${TAG}`,
+      code: `ZZAT${tag}${String(STAMP).slice(-6)}`,
+      contactEmail: `zz-attendance-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+      timezone,
+      isTestFixture: true,
+      verifiedAt: new Date(),
+    },
+    select: { id: true, timezone: true },
+  });
+  madeSchools.push(row.id);
+  return row;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-attendance-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
+
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
+  const a = await school("A", "Europe/London");
+  const b = await school("B", "America/New_York");
 
-  const klass = await db.class.findFirstOrThrow({
-    where: { schoolId: riverside.id },
-    orderBy: { name: "asc" },
-  });
-
-  const teacher = await db.membership.findFirstOrThrow({
-    where: { schoolId: riverside.id, role: "TEACHER" },
-  });
-
-  const enrollments = await db.enrollment.findMany({
-    where: { classId: klass.id, status: "ACTIVE" },
-    select: { studentMembershipId: true },
-  });
-
-  const otherStudent = await db.membership.findFirstOrThrow({
-    where: { schoolId: oakfield.id, role: "STUDENT" },
-  });
+  // On the first school: the register's taker, a class of four pupils on its roll, and a fifth pupil of the school on
+  // no roll of that class. On the second: a pupil.
+  const teacherUserId = await person("Teacher");
+  const teacherMembershipId = await place(teacherUserId, a.id, "TEACHER");
+  const classId = (await db.class.create({ data: { schoolId: a.id, name: `${PREFIX} 5A`, joinCode: `ZZATC${String(STAMP).slice(-6)}` }, select: { id: true } })).id;
+  const students: string[] = [];
+  for (const n of [1, 2, 3, 4]) {
+    const id = await place(await person(`Pupil ${n}`), a.id, "STUDENT");
+    await db.enrollment.create({ data: { classId, schoolId: a.id, studentMembershipId: id } });
+    students.push(id);
+  }
+  await place(await person("Pupil 5"), a.id, "STUDENT");
+  const otherStudentId = await place(await person("Other Pupil"), b.id, "STUDENT");
 
   fx = {
-    schoolId: riverside.id,
-    classId: klass.id,
-    teacherMembershipId: teacher.id,
-    teacherUserId: teacher.userId,
-    students: enrollments.map((e) => e.studentMembershipId),
-    otherSchoolId: oakfield.id,
-    otherStudentId: otherStudent.id,
-    timezone: riverside.timezone,
+    schoolId: a.id,
+    classId,
+    teacherMembershipId,
+    teacherUserId,
+    students,
+    otherSchoolId: b.id,
+    otherStudentId,
+    timezone: a.timezone,
   };
 
   expect(fx.students.length).toBeGreaterThan(3);
@@ -76,25 +113,36 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await cleanSyntheticData();
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, then what hangs on its places and class, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.attendanceRecord.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.attendanceSession.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
 /**
- * Removes everything these tests write.
+ * Removes the registers and marks these tests write; the last clean-up removes the rest.
  *
  * Necessary because the suite runs against the shared dev database rather than
  * a throwaway one, and an earlier failing run used to leave rows behind that
  * made the NEXT run fail for the wrong reason — the worst kind of flake, since
- * it implicates innocent code. Synthetic sessions all sit in 2025-XX, well
- * clear of the seed's rolling two-week window.
+ * it implicates innocent code. Synthetic sessions all sit in 2025-XX, the dates
+ * `freshDate` and the cases give them.
  */
 async function cleanSyntheticData() {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" }, select: { id: true } });
-  // Scoped to this suite's school: an unscoped delete by date once took every school's 2025 registers with it (2026-09-24).
+  if (!fx) return;
+  // Scoped to the suite's own school: an unscoped delete by date would take every school's 2025 registers with it.
   await db.attendanceRecord.deleteMany({
-    where: { session: { schoolId: riverside.id, dateKey: { startsWith: "2025-" } } },
+    where: { session: { schoolId: fx.schoolId, dateKey: { startsWith: "2025-" } } },
   });
-  await db.attendanceSession.deleteMany({ where: { schoolId: riverside.id, dateKey: { startsWith: "2025-" } } });
+  await db.attendanceSession.deleteMany({ where: { schoolId: fx.schoolId, dateKey: { startsWith: "2025-" } } });
   // Belt and braces: any cross-tenant row a regression might have written.
   await db.attendanceRecord.deleteMany({
     where: { schoolId: fx.schoolId, student: { schoolId: fx.otherSchoolId } },
@@ -265,7 +313,7 @@ describe("saveAttendanceBatch — tenant isolation", () => {
         enrollments: { none: { classId: fx.classId } },
       },
     });
-    // The seed spreads students across classes, so this should exist.
+    // The suite's fifth pupil is on no roll of this class, so this exists.
     expect(outsider).not.toBeNull();
 
     const result = await save(dateKey, [
@@ -277,7 +325,7 @@ describe("saveAttendanceBatch — tenant isolation", () => {
 
   it("never returns another school's roster from getRegister", async () => {
     const register = await getRegister(fx.otherSchoolId, fx.classId, todayKey(fx.timezone));
-    // Riverside's class id, queried with Oakfield's school id -> nothing.
+    // The first school's class id, queried with the second school's id -> nothing.
     expect(register).toBeNull();
   });
 });
