@@ -20,6 +20,9 @@ import type { ActiveContext } from "@/lib/session";
  * adult approves it. If that leaks, an unreviewed post from a nine-year-old is
  * readable by the whole school — which is the exact thing moderation exists to
  * prevent.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -52,7 +55,7 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-let author: ActiveContext; // student in Priya's class
+let author: ActiveContext; // student in the suite's class
 let classmate: ActiveContext; // another student in the SAME class
 let owningTeacher: ActiveContext; // teaches that class
 let otherTeacher: ActiveContext; // same school, different class
@@ -62,35 +65,94 @@ let parent: ActiveContext;
 
 let classId: string;
 
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Bulletin ${TAG}`;
+/** Every school, person and place the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+const madePlaces: string[] = [];
+
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-bulletin-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZBL${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-bulletin-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-bulletin-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  const id = (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+  madePlaces.push(id);
+  return id;
+}
+
+async function classLedBy(schoolId: string, teacherMembershipId: string, tag: string) {
+  const id = (
+    await db.class.create({
+      data: { schoolId, name: `${PREFIX} ${tag}`, joinCode: `ZZBL${tag}${String(STAMP).slice(-6)}` },
+      select: { id: true },
+    })
+  ).id;
+  await db.classTeacher.create({ data: { classId: id, schoolId, teacherMembershipId, role: "LEAD" } });
+  return id;
+}
+
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
+  const aId = await school("A", "Europe/London");
+  const bId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
-  const parentUser = await db.user.findUniqueOrThrow({ where: { email: "parent@example.com" } });
-
-  const priyaTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riverside.id, role: "TEACHER" },
+  // On the first school: one person who is its admin and the teacher leading its class, two pupils in that class, a
+  // second teacher leading a second class, and a parent who guards a third pupil of that class. On the second: an admin.
+  const headUserId = await person("Head");
+  const headTeacherMembershipId = await place(headUserId, aId, "TEACHER");
+  const headAdminMembershipId = await place(headUserId, aId, "ADMIN");
+  classId = await classLedBy(aId, headTeacherMembershipId, "CA");
+  const classPupils: string[] = [];
+  for (const tag of ["Author", "Classmate"]) {
+    const pupilMembershipId = await place(await person(tag), aId, "STUDENT");
+    await db.enrollment.create({ data: { classId, schoolId: aId, studentMembershipId: pupilMembershipId } });
+    classPupils.push(pupilMembershipId);
+  }
+  const otherTeacherUserId = await person("Other Teacher");
+  const otherTeacherMembershipId = await place(otherTeacherUserId, aId, "TEACHER");
+  await classLedBy(aId, otherTeacherMembershipId, "CB");
+  const parentUserId = await person("Parent");
+  const thirdPupilMembershipId = await place(await person("Third Pupil"), aId, "STUDENT");
+  // On the class's roll too, so that the parent reads that class's posts and a pending one is held from them for
+  // being pending.
+  await db.enrollment.create({ data: { classId, schoolId: aId, studentMembershipId: thirdPupilMembershipId } });
+  await db.guardianship.create({
+    data: { parentUserId, studentMembershipId: thirdPupilMembershipId, studentSchoolId: aId, status: "ACTIVE" },
   });
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riverside.id, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId: riverside.id, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfield.id, role: "ADMIN" },
-  });
-
-  const priyaClass = await db.classTeacher.findFirstOrThrow({
-    where: { teacherMembershipId: priyaTeacher.id },
-  });
-  classId = priyaClass.classId;
+  const otherAdminUserId = await person("Other Admin");
+  const otherAdminMembershipId = await place(otherAdminUserId, bId, "ADMIN");
 
   const enrolled = await db.enrollment.findMany({
-    where: { classId, status: "ACTIVE" },
+    where: { classId, status: "ACTIVE", studentMembershipId: { in: classPupils } },
     include: { student: { select: { id: true, userId: true } } },
     take: 2,
   });
@@ -99,55 +161,71 @@ beforeAll(async () => {
   author = ctx({
     userId: enrolled[0]!.student.userId,
     membershipId: enrolled[0]!.studentMembershipId,
-    schoolId: riverside.id,
+    schoolId: aId,
     role: "STUDENT",
   });
   classmate = ctx({
     userId: enrolled[1]!.student.userId,
     membershipId: enrolled[1]!.studentMembershipId,
-    schoolId: riverside.id,
+    schoolId: aId,
     role: "STUDENT",
   });
   owningTeacher = ctx({
-    userId: priya.id,
-    membershipId: priyaTeacher.id,
-    schoolId: riverside.id,
+    userId: headUserId,
+    membershipId: headTeacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
   otherTeacher = ctx({
-    userId: tom.id,
-    membershipId: tomTeacher.id,
-    schoolId: riverside.id,
+    userId: otherTeacherUserId,
+    membershipId: otherTeacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
   admin = ctx({
-    userId: priya.id,
-    membershipId: priyaAdmin.id,
-    schoolId: riverside.id,
+    userId: headUserId,
+    membershipId: headAdminMembershipId,
+    schoolId: aId,
     role: "ADMIN",
   });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfield.id,
+    userId: otherAdminUserId,
+    membershipId: otherAdminMembershipId,
+    schoolId: bId,
     role: "ADMIN",
   });
-  parent = ctx({ userId: parentUser.id, role: "PARENT", schoolId: riverside.id });
+  parent = ctx({ userId: parentUserId, role: "PARENT", schoolId: aId });
 
   await cleanup();
 });
 
 afterAll(async () => {
   await cleanup();
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, the post buckets of its places by their names, the posts at its schools with their comments and
+  // reactions, then the guardianships and what hangs on its places and classes, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.rateLimit.deleteMany({ where: { bucket: { in: madePlaces.map((id) => `post:${id}`) } } });
+  const posts = (await db.post.findMany({ where: { schoolId: { in: madeSchools } }, select: { id: true } })).map((p) => p.id);
+  await db.reaction.deleteMany({ where: { postId: { in: posts } } });
+  await db.comment.deleteMany({ where: { postId: { in: posts } } });
+  await db.post.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
 /**
  * The posting ceiling (access.youArePostingALot) counts per membership per
  * hour, and this suite's one pupil posts far more than five times across its
- * tests — each of which is about MODERATION, not about the limiter, which
- * has its own suite. The bucket is cleared before each test, scoped to this
- * suite's own actors so a parallel file's buckets are untouched.
+ * tests — each of which is about MODERATION, not about the limiter. The bucket
+ * is cleared before each test, by the names of this suite's own places alone.
  */
 beforeEach(async () => {
   const ids = [author, classmate, owningTeacher, otherTeacher, admin, otherSchoolAdmin]
@@ -159,8 +237,10 @@ beforeEach(async () => {
 });
 
 async function cleanup() {
+  const schoolId = madeSchools[0];
+  if (!schoolId) return;
   const doomed = await db.post.findMany({
-    where: { title: { startsWith: "TEST post" } },
+    where: { schoolId, title: { startsWith: "TEST post" } },
     select: { id: true },
   });
   const ids = doomed.map((p) => p.id);
@@ -365,7 +445,7 @@ describe("pendingCount", () => {
 
     expect(await pendingCount(owningTeacher)).toBe(2);
     expect(await pendingCount(admin)).toBe(2);
-    // Tom teaches a different class.
+    // The other teacher teaches a different class.
     expect(await pendingCount(otherTeacher)).toBe(0);
     expect(await pendingCount(otherSchoolAdmin)).toBe(0);
     // Students and parents have no queue.
