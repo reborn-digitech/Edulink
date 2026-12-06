@@ -43,8 +43,8 @@ const mount = (answers: Answers = {}, who?: Record<string, unknown>) =>
     { ...BASE, ...answers },
     who ? { me: { ...me("ADMIN"), ...who } } : {},
   );
-const AWAITING = "Shalaghar has not checked your school yet. Until it does, a pupil who already has an account from another school cannot be brought over by PEN, and a row's PEN is left off for a returning pupil who is or was at another school or college here, or who has a child at one. New pupils are added as usual.";
-const AWAITING_COLLEGE = "Shalaghar has not checked your college yet. Until it does, a student who already has an account from another school or college cannot be brought over by PEN, and a row's PEN is left off for a returning student who is or was at another school or college here, or who has a child at one. New students are added as usual.";
+const AWAITING = "Shalaghar has not checked your school yet. Until it does, a pupil who already has an account from another school cannot be brought over by PEN, and a row's PEN is left off for a returning pupil who is or was at another school or college here, or who has a child at one. A PEN on a row for any other pupil is kept on the school\u2019s own record until then.";
+const AWAITING_COLLEGE = "Shalaghar has not checked your college yet. Until it does, a student who already has an account from another school or college cannot be brought over by PEN, and a row's PEN is left off for a returning student who is or was at another school or college here, or who has a child at one. A PEN on a row for any other student is kept on the college\u2019s own record until then.";
 const PROMOTED = "This class’s cohort has already moved up a year — check this is really the class you mean.";
 const PEN_NOT_CHECKED = "The row's PEN was not written, because Shalaghar has not checked this school yet; the pupil was linked without it.";
 

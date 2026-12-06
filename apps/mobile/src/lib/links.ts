@@ -58,6 +58,9 @@ const FLAT: Record<string, string> = {
   "/admin/settings": "/(app)/settings",
   "/parent/settings": "/(app)/settings",
   "/admin/people": "/(app)/people",
+  // The office's records with the list of every pupil whose record holds a PEN that is not on their account (?keptBack=1,
+  // decision 0013), as the notice sent at the check opens them.
+  "/admin/records": "/(app)/pupil-records",
   "/teacher/profile": "/(app)/profile",
   "/student/profile": "/(app)/profile",
   "/expert/profile": "/(app)/profile",

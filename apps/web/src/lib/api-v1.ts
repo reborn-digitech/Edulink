@@ -19,6 +19,7 @@ import { forOwnSchools } from "@/lib/tenant-context";
 import { audit } from "@/lib/audit";
 import { clientAddress, consume } from "@/lib/rate-limit";
 import { getT } from "@/lib/i18n/server";
+import { schoolMark } from "@/lib/unchecked-school";
 import { DICTIONARIES, type Translate, type TranslationKey } from "@/lib/i18n/dictionary";
 import { lookup } from "@/lib/i18n/core";
 import { kindOfStatus, recordError, reportError } from "@/lib/metrics";
@@ -284,7 +285,7 @@ export async function meBody(ctx: ActiveContext) {
     // What kind of institution the active school is (4 Oct 2026); null with none on the session.
     institutionKind: await institutionKindOf(ctx.schoolId),
     // Whether the operator has checked the active school (decision 0013), for the line the intake screen draws; null with none.
-    schoolChecked: ctx.schoolId ? Boolean((await db.school.findUnique({ where: { id: ctx.schoolId }, select: { verifiedAt: true } }))?.verifiedAt) : null,
+    schoolChecked: ctx.schoolId ? (await schoolMark(ctx.schoolId)).checked : null,
     // The active college's streams and the active membership's duties (5 Oct 2026); empty at a school and for every role but FACULTY and HOD.
     streams: await streamsOf(ctx.schoolId),
     duties: await myDuties(ctx),

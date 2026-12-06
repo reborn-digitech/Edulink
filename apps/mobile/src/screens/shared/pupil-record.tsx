@@ -215,17 +215,23 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
     );
   };
   const input = (field: PupilRecordField, optional: boolean) => {
+    // A number this school keeps on its own record until Shalaghar has checked it (decision 0013) is said so under the
+    // field to the office, in place of its hint and of its locked note; a pupil and a guardian read only that the office
+    // entered it.
+    const keptHere = field === "penNumber" && view.penOnRecordOnly ? t(view.penOnRecordAtCollege ? "pupilRecord.penOnRecordOnlyCollege" : "pupilRecord.penOnRecordOnly") : null;
     if (field === "penNumber" && !view.penEditable) {
       // The PEN is the admin's to enter once; after that it is shown, never
       // typed, and a correction goes through the change below.
-      return readOnly(field, form.penNumber ? t(role === "ADMIN" ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin"), "record-pen-locked");
+      const office = role === "ADMIN" || role === "PRINCIPAL";
+      const kept = keptHere ? (office ? keptHere : t(view.penOnRecordAtCollege ? "pupilRecord.penOnRecordFamilyCollege" : "pupilRecord.penOnRecordFamily")) : null;
+      return readOnly(field, kept ?? (form.penNumber ? t(role === "ADMIN" ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin")), "record-pen-locked");
     }
     if (reads(field)) return read(field);
     if (field === "category" || field === "religion" || field === "motherTongue" || field === "nationality") return coded(field);
     const isDate = DATE_FIELDS.includes(field);
     const isDigits = DIGIT_FIELDS.includes(field);
     const hintKey = HINT[field];
-    const hint = [optional ? t("pupilRecord.optional") : null, hintKey ? t(hintKey) : null, isDate ? "YYYY-MM-DD" : null].filter(Boolean).join(" · ") || undefined;
+    const hint = keptHere ?? ([optional ? t("pupilRecord.optional") : null, hintKey ? t(hintKey) : null, isDate ? "YYYY-MM-DD" : null].filter(Boolean).join(" · ") || undefined);
     const ownDateBad = isDate ? dateProblem(t, form[field]) : undefined;
     return (
       <Field

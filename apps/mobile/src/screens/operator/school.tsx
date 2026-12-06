@@ -9,6 +9,9 @@ import {
   operatorPlansSchema,
   operatorSchoolDetailSchema,
   operatorSchoolSupportSchema,
+  operatorSchoolVerificationSchema,
+  type KeptPenReason,
+  type OperatorSchoolVerification,
   type OperatorInviteAdminBody,
   type OperatorSchoolDetail,
   type OperatorSchoolSupport,
@@ -307,17 +310,33 @@ export function OperatorSchool() {
  * the legal name or the PEN of a person who is or was at another school or college
  * here, or who has a child at one (decision 0013, rule 1).
  */
+/** Why a kept PEN was left out at the check, in the operator's words (decision 0013). */
+const KEPT_PEN_REASON: Record<KeptPenReason, TranslationKey> = {
+  LEFT: "root.keptPenLeft",
+  ACCOUNT_HOLDS_ANOTHER: "root.keptPenAccountHoldsAnother",
+  HELD_ELSEWHERE: "root.keptPenHeldElsewhere",
+  SHARED_HERE: "root.keptPenSharedHere",
+  COULD_NOT_WRITE: "root.keptPenCouldNotWrite",
+};
+
 function Verification({ schoolId, verifiedAt, onDone }: { schoolId: string; verifiedAt: string | null; onDone: () => void }) {
   const t = useT();
   const th = useTheme();
   const { locale } = useLocale();
   const toast = useToast();
   const [confirming, setConfirming] = useState(false);
+  // What the check did with the PENs the school kept on its own records (decision 0013): the counts, and each left out.
+  const [answer, setAnswer] = useState<OperatorSchoolVerification | null>(null);
   const verified = verifiedAt !== null;
   const set = useMutation({
-    mutationFn: (next: boolean) => send(api().post(`/api/v1/operator/schools/${schoolId}/verification`, { verified: next }), t("root.didNotWork")),
-    onSuccess: (_data, next) => {
+    mutationFn: async (next: boolean) => {
+      const result = await api().post(`/api/v1/operator/schools/${schoolId}/verification`, { verified: next });
+      if (!result.ok) throw new Error(errorText(result, t("root.didNotWork")));
+      return operatorSchoolVerificationSchema.parse(result.data);
+    },
+    onSuccess: (data, next) => {
       setConfirming(false);
+      setAnswer(next ? data : null);
       toast.show(t(next ? "root.schoolVerifiedToast" : "root.schoolUnverifiedToast"));
       onDone();
     },
@@ -331,6 +350,27 @@ function Verification({ schoolId, verifiedAt, onDone }: { schoolId: string; veri
       <Text variant="sm" tone="muted">
         {verified ? t("root.verifiedExplainer") : t("root.verifyExplainer")}
       </Text>
+      {answer ? (
+        <View testID="check-answer" style={{ gap: th.space[1] }}>
+          <Text variant="sm" tone={answer.moveFailed ? "danger" : undefined}>
+            {answer.moveFailed
+              ? t(answer.atCollege ? "root.pensMoveFailedCollege" : "root.pensMoveFailed")
+              : answer.moved === 1
+                ? t(answer.atCollege ? "root.pensMovedCollegeOne" : "root.pensMovedOne")
+                : t(answer.atCollege ? "root.pensMovedCollege" : "root.pensMoved", { count: answer.moved ?? 0 })}
+          </Text>
+          {answer.leftOut && answer.leftOut.length > 0 ? (
+            <>
+              <Text variant="sm">{answer.leftOut.length === 1 ? t("root.pensLeftOutOne") : t("root.pensLeftOut", { count: answer.leftOut.length })}</Text>
+              {answer.leftOut.map((line) => (
+                <Text key={line.membershipId} variant="sm" tone="muted">
+                  {t("root.keptPenLine", { name: line.name, code: line.studentCode ?? "—", reason: t(KEPT_PEN_REASON[line.reason]) })}
+                </Text>
+              ))}
+            </>
+          ) : null}
+        </View>
+      ) : null}
       {confirming ? (
         <Note tone={verified ? "danger" : "accent"}>
           <Text variant="sm" bold>

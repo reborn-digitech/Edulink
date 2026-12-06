@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { officeRecordsSchema, penLookupSchema, recordRequestedSchema, type PenLookup } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, Text, useToast } from "@/components";
@@ -39,10 +39,16 @@ export function PupilRecords() {
   const qc = useQueryClient();
   const { locale } = useLocale();
   const [filter, setFilter] = useState<Filter>("missing");
+  // Opened by the notice sent at the check (decision 0013): the list too, of every pupil whose record holds a PEN that is
+  // not on their account.
+  const keptBack = useLocalSearchParams<{ keptBack?: string }>().keptBack === "1";
   const query = useQuery({
-    queryKey: ["office", "pupil-records", filter],
+    queryKey: ["office", "pupil-records", filter, keptBack],
     placeholderData: keepPreviousData,
-    queryFn: async () => officeRecordsSchema.parse(unwrap(await api().get(`${PATH}${filter === "missing" ? "?missing=1" : ""}`))),
+    queryFn: async () => {
+      const params = [filter === "missing" ? "missing=1" : null, keptBack ? "keptBack=1" : null].filter(Boolean).join("&");
+      return officeRecordsSchema.parse(unwrap(await api().get(`${PATH}${params ? `?${params}` : ""}`)));
+    },
   });
   const ask = useMutation({
     mutationFn: async (membershipIds?: string[]) => recordRequestedSchema.parse(unwrap(await api().post(`${PATH}/request`, membershipIds ? { membershipIds } : {}))),
@@ -112,6 +118,18 @@ export function PupilRecords() {
               </Text>
             ) : null}
           </Card>
+          {d.keptBack ? (
+            <Card title={t("pupilRecord.penKeptBackList")} testID="kept-back">
+              <Text variant="sm" tone="muted">
+                {t(college ? "pupilRecord.penKeptBackIntroCollege" : "pupilRecord.penKeptBackIntro")}
+              </Text>
+              {d.keptBack.map((p) => (
+                <Text key={p.studentMembershipId} variant="sm">
+                  {[p.studentName, p.className, p.left ? t("root.keptPenLeft") : null].filter(Boolean).join(" · ")}
+                </Text>
+              ))}
+            </Card>
+          ) : null}
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat label={t("pupilRecord.allPupils")} value={d.total} />
             <Stat label={t("pupilRecord.complete")} value={d.complete} tone={d.complete > 0 ? "ok" : "fg"} />
@@ -144,6 +162,11 @@ export function PupilRecords() {
                   <Text variant="xs" tone="muted">
                     {[row.className, when].filter(Boolean).join(" · ")}
                   </Text>
+                  {row.penKeptBack ? (
+                    <Text variant="xs" tone="warn" testID="pen-kept-back">
+                      {t("pupilRecord.penKeptBackMark")}
+                    </Text>
+                  ) : null}
                   {!complete ? (
                     <Text variant="sm" tone="warn">
                       {t("pupilRecord.missingList", { fields: fieldList(t, row.missing) })}

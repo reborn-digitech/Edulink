@@ -45,7 +45,7 @@ async function as(who: "ADMIN" | "PRINCIPAL" | "PARENT" | "PUPIL" | null) {
 
 beforeAll(async () => {
   const suffix = String(STAMP).slice(-6);
-  schoolId = (await db.school.create({ data: { name: `ZZ PenChg School ${STAMP}`, slug: `zz-penchg-${STAMP}`, code: `ZC${suffix}`, contactEmail: `zz-penchg-${STAMP}@test.invalid`, timezone: "Asia/Kolkata" }, select: { id: true } })).id;
+  schoolId = (await db.school.create({ data: { name: `ZZ PenChg School ${STAMP}`, slug: `zz-penchg-${STAMP}`, code: `ZC${suffix}`, contactEmail: `zz-penchg-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", verifiedAt: new Date() }, select: { id: true } })).id;
   const mk = (who: string) => db.user.create({ data: { name: `ZZ PenChg ${who}`, email: `zz-penchg-${who.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid` }, select: { id: true } });
   const [admin, principal, parent, p, o] = await Promise.all([mk("Admin"), mk("Principal"), mk("Parent"), mk("Riya Rane"), mk("Orphan Child")]);
   adminUserId = admin.id; principalUserId = principal.id; parentUserId = parent.id; pupilUserId = p.id;

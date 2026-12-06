@@ -149,9 +149,13 @@ export default async function PersonPage({
   // The UDISE+ PEN is the pupil's own and the office's business — the
   // number the filing and the certificates print — so it shows to the
   // office and to the pupil, and to nobody else on the portrait.
+  // The account's number, and then this school's record's, as the record's own view reads it: at a school the operator has
+  // not checked, a first PEN stands on the record alone until the check (decision 0013).
   const penNumber =
     role === "STUDENT" && (self || me === "ADMIN" || me === "PRINCIPAL")
-      ? ((await db.user.findUnique({ where: { id: member.userId }, select: { penNumber: true } }))?.penNumber ?? null)
+      ? ((await db.user.findUnique({ where: { id: member.userId }, select: { penNumber: true } }))?.penNumber ??
+        (await db.pupilRecord.findUnique({ where: { studentMembershipId: member.id }, select: { penNumber: true } }))?.penNumber ??
+        null)
       : null;
   // The pupil's record — the admission number, the category, what the
   // certificates and the filings print — is the office's page. The portrait

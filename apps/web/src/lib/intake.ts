@@ -15,7 +15,7 @@ import { inviteParent } from "./parent-link";
 import { issueFirstSignIn } from "./first-signin";
 import { CONSENT_AGE } from "./constants";
 import { assignPen, matchPen, mayBringOver, normalisePen } from "./pen";
-import { uncheckedSchoolRefusal } from "./unchecked-school";
+import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 import { consume, INTAKE_LISTS, INTAKE_RUNS, INTAKE_MAX_LINKS } from "./rate-limit";
 import type { IntakeRow } from "./csv";
 import type { ActiveContext } from "./session";
@@ -147,6 +147,10 @@ export async function admitPupils(
 ): Promise<IntakeResult> {
   const schoolId = requireAdmin(ctx);
   if (rows.length > INTAKE_MAX_ROWS) throw new AccessError("access.tooManyPupilsAtOnce", "FORBIDDEN", { max: INTAKE_MAX_ROWS });
+  // The school's mark, read once for the list, before its first write and any transaction (decision 0013): at a school
+  // the operator has not checked, a first PEN stays on the school's own record of the pupil until the check.
+  const mark = await schoolMark(schoolId);
+  const keptNote: TranslationKey = mark.college ? "intake.penKeptOnRecordCollege" : "intake.penKeptOnRecord";
 
   /**
    * ⚠ LINKING ROWS ARE COUNTED BEFORE ANY ROW IS READ. A row carrying a
@@ -280,7 +284,8 @@ export async function admitPupils(
       continue;
     }
     // A PEN with the date of birth names an account the same way a transfer
-    // code does; a PEN nobody on Shalaghar holds goes on the new account below.
+    // code does; a PEN nobody on Shalaghar holds goes on the new account below, or, at a school the operator has not
+    // checked, on the school's record of the pupil alone (decision 0013).
     let previous: { userId: string } | null = null;
     if (row.studentCode) {
       // ONLY A CODE THIS SCHOOL GAVE. Read with this school bound, so the
@@ -332,15 +337,18 @@ export async function admitPupils(
       }
 
       const newCode = studentCode();
-      // A transfer row that carries the PEN puts it on the account it links —
-      // only onto an account that has none: a different number on file is a
+      // A transfer row that carries the PEN puts it on the account it links (at a
+      // school the operator has not checked, on the school's record of the pupil
+      // instead) — only where the account has none: a different number on file is a
       // correction, which needs the head and the family; a number already on
       // another pupil's account is refused. Either way the row SAYS SO: this
       // used to swallow both, and the office read "admitted" over a PEN the
       // sheet had quietly dropped.
       let penWarn: TranslationKey | undefined;
-      // The first PEN is written in the row's own transaction below, with the row or not at all.
+      // The first PEN is written in the row's own transaction below, with the row or not at all: on the account at a
+      // checked school, on the school's own record at one not checked.
       let penToWrite: string | null = null;
+      let penForRecord: string | null = null;
       if (row.pen) {
         const onFile = (await db.user.findUnique({ where: { id: previous.userId }, select: { penNumber: true } }))?.penNumber ?? null;
         if (onFile && onFile !== normalisePen(row.pen)) penWarn = "intake.penDiffers";
@@ -350,7 +358,18 @@ export async function admitPupils(
           // and the row says so.
           const unchecked = await uncheckedSchoolRefusal(schoolId, previous.userId);
           if (unchecked) penWarn = unchecked === "refusal.collegeNotCheckedYet" ? "intake.penNotCheckedCollege" : "intake.penNotChecked";
-          else penToWrite = normalisePen(row.pen);
+          else if (mark.checked) penToWrite = normalisePen(row.pen);
+          else {
+            // Kept on the school's own record of the pupil, not on the account; a number another account holds is read
+            // before the row's transaction, not written on the record, and the row says so as before.
+            const wanted = normalisePen(row.pen);
+            const other = wanted ? await db.user.findUnique({ where: { penNumber: wanted }, select: { id: true } }) : null;
+            if (other && other.id !== previous.userId) penWarn = "intake.penTaken";
+            else if (wanted) {
+              penForRecord = wanted;
+              penWarn = keptNote;
+            }
+          }
         }
       }
       let linkedMembershipId: string;
@@ -410,7 +429,11 @@ export async function admitPupils(
             }
             // R-61 Q1: a dated row puts the day on the record a pupil brought back or over; an undated one writes nothing.
             const admittedOn = admissionDateOf(row);
-            if (admittedOn) await tx.pupilRecord.upsert({ where: { studentMembershipId: membership.id }, create: { schoolId, studentMembershipId: membership.id, admissionDate: admittedOn, updatedByUserId: ctx.user.id }, update: { admissionDate: admittedOn, updatedByUserId: ctx.user.id } });
+            // A number kept on the school's own record goes onto it in the same write, the record made where there is none.
+            if (admittedOn || penForRecord) {
+              const written = { ...(admittedOn ? { admissionDate: admittedOn } : {}), ...(penForRecord ? { penNumber: penForRecord } : {}), updatedByUserId: ctx.user.id };
+              await tx.pupilRecord.upsert({ where: { studentMembershipId: membership.id }, create: { schoolId, studentMembershipId: membership.id, ...written }, update: written });
+            }
             return { membershipId: membership.id };
           }),
         );
@@ -429,7 +452,7 @@ export async function admitPupils(
         action: "student.admit",
         targetType: "Membership",
         targetId: linkedMembershipId,
-        meta: { line: row.line, classId: klass?.id ?? null, hasBirthdate: true, ownAddress: false, linkedByCode: true },
+        meta: { line: row.line, classId: klass?.id ?? null, hasBirthdate: true, ownAddress: false, linkedByCode: true, ...(penForRecord ? { penKeptOnRecord: true } : {}) },
       });
       await syncStandinGuardian({ schoolId, studentMembershipId: linkedMembershipId, actorUserId: ctx.user.id }).catch(
         (error) => console.error("[admitPupils] standin sync failed", error),
@@ -490,7 +513,8 @@ export async function admitPupils(
               passwordHash: null,
               birthdate,
               isMinor,
-              penNumber: row.pen || null,
+              // At a school the operator has not checked, the row's PEN stays on the school's record alone (decision 0013).
+              penNumber: mark.checked ? row.pen || null : null,
               prefs: writeJson({ theme: "system", locale: opts.locale }),
             },
             select: { id: true },
@@ -499,8 +523,9 @@ export async function admitPupils(
             data: { userId: user.id, schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code },
             select: { id: true },
           });
-          // The record mirrors the PEN the account now carries, and the admission date the row carried (R-61 Q1: a row
-          // with none writes no date, and no record at all unless it has a PEN).
+          // The record holds the row's PEN, which the account carries too at a checked school (at a school the operator has
+          // not checked, the record alone: decision 0013), and the admission date the row carried (R-61 Q1: a row with none
+          // writes no date, and no record at all unless it has a PEN).
           const admittedOn = admissionDateOf(row);
           if (row.pen || admittedOn) await tx.pupilRecord.create({ data: { schoolId, studentMembershipId: membership.id, penNumber: row.pen || null, admissionDate: admittedOn, updatedByUserId: ctx.user.id } });
           if (klass) {
@@ -533,6 +558,7 @@ export async function admitPupils(
         hasBirthdate: birthdate !== null,
         ownAddress: row.pupilEmail !== null,
         needsConsent: age !== null && age < CONSENT_AGE,
+        ...(!mark.checked && row.pen ? { penKeptOnRecord: true } : {}),
       },
     });
 
@@ -543,7 +569,8 @@ export async function admitPupils(
     );
 
     const outcome: IntakeOutcome = {
-      warnKey: klass?.promotedAt ? "intake.classWasPromoted" : undefined,
+      warnKey: klass?.promotedAt ? "intake.classWasPromoted" : !mark.checked && row.pen ? keptNote : undefined,
+      ...(!mark.checked && row.pen ? { penNoteKey: keptNote } : {}),
       line: row.line,
       name: row.name,
       status: "admitted",

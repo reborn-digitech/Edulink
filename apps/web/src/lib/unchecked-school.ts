@@ -27,6 +27,21 @@ export async function hasLifeElsewhere(userId: string, schoolId: string): Promis
 }
 
 /**
+ * THE SCHOOL'S MARK (decision 0013): whether the operator has checked the school at this moment (School.verifiedAt), and
+ * whether it is a college, in one read under the school's own binding (forSchool), whatever binding the caller runs
+ * under. Every reader of the mark that decides what a school may write asks this one function; none reads verifiedAt for
+ * itself. A school whose row cannot be read is a fault, thrown, and is never taken as checked or as not checked. Asked
+ * before a writer's first write and before any transaction it opens: it refuses to be asked from inside a tenant
+ * transaction's work.
+ */
+export async function schoolMark(schoolId: string): Promise<{ checked: boolean; college: boolean }> {
+  if (isInTenantTransaction()) throw new Error("schoolMark: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
+  const school = await forSchool(schoolId, () => db.school.findUnique({ where: { id: schoolId }, select: { verifiedAt: true, kind: true } }));
+  if (!school) throw new Error(`schoolMark: the school ${schoolId} could not be read`);
+  return { checked: school.verifiedAt !== null, college: isCollegeKind(school.kind) };
+}
+
+/**
  * RULE 1'S LIMIT (decision 0013): true where the school holds no check from the operator at this moment
  * (School.verifiedAt) and the person has a life elsewhere (hasLifeElsewhere). Such a school does not set, change or
  * remove that person's date of birth, legal name or PEN, and the person does not enter or change their own date of birth
@@ -51,9 +66,8 @@ export type UncheckedSchoolRefusalKey = "refusal.schoolNotCheckedYet" | "refusal
  */
 export async function uncheckedSchoolRefusal(schoolId: string, userId: string): Promise<UncheckedSchoolRefusalKey | null> {
   if (isInTenantTransaction()) throw new Error("uncheckedSchoolRefusal: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
-  const school = await forSchool(schoolId, () => db.school.findUnique({ where: { id: schoolId }, select: { verifiedAt: true, kind: true } }));
-  if (!school) throw new Error(`uncheckedSchoolRefusal: the school ${schoolId} could not be read`);
-  if (school.verifiedAt) return null;
+  const mark = await schoolMark(schoolId);
+  if (mark.checked) return null;
   if (!(await hasLifeElsewhere(userId, schoolId))) return null;
-  return isCollegeKind(school.kind) ? "refusal.collegeNotCheckedYet" : "refusal.schoolNotCheckedYet";
+  return mark.college ? "refusal.collegeNotCheckedYet" : "refusal.schoolNotCheckedYet";
 }

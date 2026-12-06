@@ -158,7 +158,7 @@ describe("the limit: a school the operator has not checked, and a person with a 
 
   it("stops holding once the operator checks the school, and holds again from the moment the check is withdrawn", async () => {
     expect(typeof lib?.uncheckedSchoolLimitHolds, "the limit is one function").toBe("function");
-    expect(await setSchoolVerified(operator(), ids.acting!, true)).toEqual({ ok: true });
+    expect(await setSchoolVerified(operator(), ids.acting!, true)).toEqual({ ok: true, moved: 0, leftOut: [] });
     expect(await lib!.uncheckedSchoolLimitHolds(ids.acting!, ids.OnRoll!)).toBe(false);
     expect(await setSchoolVerified(operator(), ids.acting!, false)).toEqual({ ok: true });
     expect(await lib!.uncheckedSchoolLimitHolds(ids.acting!, ids.OnRoll!)).toBe(true);

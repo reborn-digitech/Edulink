@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react-nativ
 import { ToastProvider } from "@/components";
 import { PupilRecords } from "@/screens/staff/pupil-records";
 import { OfficePupilRecord } from "@/screens/staff/pupil-record";
-import { json, mountStaff, refused, type Answers } from "./staff-harness";
+import { json, me, mountStaff, refused, type Answers } from "./staff-harness";
 
 /** The screens' doors go into the app's own routes; the router is the harness's, so a test can read where it went. */
 const mockRouter = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), params: {} as Record<string, string> };
@@ -201,6 +201,41 @@ const VIEW = {
   penChange: null,
 };
 
+describe("the pupils whose record holds a PEN that is not on their account", () => {
+  const KEPT = [
+    { studentMembershipId: ASHA, studentName: "ZZ Asha", className: "ZZ 5A", left: false },
+    { studentMembershipId: "czz000000000000000pupil9", studentName: "ZZ Dev", className: null, left: true },
+  ];
+  /** The door marks Asha's row, as a checked school's does, and answers ?keptBack=1 with its list. */
+  const keptAnswers = (): Answers => ({
+    [`GET ${PATH}`]: ({ url }) =>
+      json({
+        rows: ROWS.map((r) => (r.studentMembershipId === ASHA ? { ...r, penKeptBack: true } : r)),
+        total: 3,
+        complete: 1,
+        incomplete: 2,
+        ...(url.searchParams.get("keptBack") === "1" ? { keptBack: KEPT } : {}),
+      }),
+  });
+
+  it("opened by the notice, the screen asks for the list and names each such pupil, one who has left among them, and marks the row", async () => {
+    mockRouter.params = { keptBack: "1" };
+    const { calls } = await mountStaff(compose(), "ADMIN", keptAnswers());
+    expect(await screen.findByText("PENs not on pupils\u2019 accounts")).toBeTruthy();
+    expect(screen.getByText("Pupils for whom this school\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
+    expect(screen.getByText("ZZ Asha \u00b7 ZZ 5A")).toBeTruthy();
+    expect(screen.getByText("ZZ Dev \u00b7 the pupil has left")).toBeTruthy();
+    expect(calls().some((c) => c.line === `GET ${PATH}?missing=1&keptBack=1`)).toBe(true);
+    expect(screen.getAllByText("PEN not on the account")).toHaveLength(1);
+  });
+
+  it("at a college, the list's sentence names the college", async () => {
+    mockRouter.params = { keptBack: "1" };
+    await mountStaff(compose(), "ADMIN", keptAnswers(), { me: { ...me("ADMIN"), institutionKind: "COLLEGE" } });
+    expect(await screen.findByText("Students for whom this college\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
+  });
+});
+
 describe("one pupil's record for the office", () => {
   it("shows the form the family has with the office's sentence, saves it as a whole, and offers to issue a certificate", async () => {
     mockRouter.params = { membershipId: ASHA };
@@ -326,6 +361,17 @@ describe("one pupil's record for the office", () => {
     await fireEvent.press(screen.getAllByRole("button", { name: "Reject" }).at(-1)!);
     await waitFor(() => expect(calls().filter((c) => c.line === DECIDE)).toHaveLength(1));
     expect(calls().find((c) => c.line === DECIDE)!.body).toEqual({ approve: false, reason: "Not this one" });
+  });
+
+  it("a PEN kept on the school's own record until the check is said so under the field, to the admin and the head; at a checked school the field's own hint stands", async () => {
+    const kept = "The PEN is kept on this school\u2019s own record for now. When Shalaghar has checked this school, it is put on the pupil\u2019s account if the pupil is still on the roll and no other account and no other pupil of this school holds the same number.";
+    const keptView = { ...VIEW, record: { ...RECORD, penNumber: "27250100101" }, missing: [], complete: true, penEditable: true, penOnRecordOnly: true, penOnRecordAtCollege: false };
+    await mount("ADMIN", keptView);
+    expect((await screen.findByLabelText("UDISE+ PEN")).props.accessibilityHint).toBe(kept);
+    await mount("PRINCIPAL", { ...keptView, penEditable: false });
+    expect(await screen.findByText(kept)).toBeTruthy();
+    await mount("ADMIN", { ...keptView, penOnRecordOnly: false });
+    expect((await screen.findByLabelText("UDISE+ PEN")).props.accessibilityHint).toContain("The eleven-digit Permanent Education Number from the UDISE+ portal. It is the pupil\u2019s for life and follows them to the next school.");
   });
 
   it("a decision refused because its correction was closed reads the record again, which no longer offers it, and the refusal stays in view", async () => {

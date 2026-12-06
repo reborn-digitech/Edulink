@@ -189,7 +189,7 @@ describe("where the limit does not hold, the office's writers are as before", ()
 
 describe("the operator's check, given and withdrawn", () => {
   it("once the operator checks the school its office sets the date and corrects the legal name, and from the moment the check is withdrawn both are refused again", async () => {
-    expect(await setSchoolVerified(operator(), ids.U!, true)).toEqual({ ok: true });
+    expect(await setSchoolVerified(operator(), ids.U!, true)).toEqual({ ok: true, moved: 0, leftOut: [] });
     expect(await setMemberBirthdate(ctxOf("officeU"), who.placed!.membershipId, "2015-05-05")).toEqual({ ok: true });
     expect(await correctLegalName(ctxOf("officeU"), who.placed!.membershipId, "ZZ Date And Name Checked", "SPELLING")).toEqual({ ok: true, changed: true });
     expect(await setSchoolVerified(operator(), ids.U!, false)).toEqual({ ok: true });

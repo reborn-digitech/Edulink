@@ -5,6 +5,7 @@ import { AccessError, requireRole } from "@/lib/tenancy";
 import { RuleRefusal } from "@/lib/rule-refusal";
 import { db } from "@/lib/db";
 import { officeRecords } from "@/lib/pupil-records";
+import { schoolMark } from "@/lib/unchecked-school";
 import { lookupPen, type PenLookup } from "@/lib/pen";
 import { officePenChanges } from "@/lib/pen-changes";
 import { officeRecordChanges } from "@/lib/record-changes";
@@ -28,12 +29,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * The office's view of the pupil records: how many are complete enough to
  * issue a certificate, which are not and what each lacks, when the family
  * was asked and when they answered. One button asks every incomplete
- * family; each row can ask its own.
+ * family; each row can ask its own. At a school the operator has checked, a
+ * row whose record holds a PEN that is not on the pupil's account is marked,
+ * and ?keptBack=1 lists every such pupil, those who have left among them, with
+ * no number (decision 0013): the notice sent at the check opens it.
  */
-export default async function PupilRecordsPage({ searchParams }: { searchParams: Promise<{ missing?: string; pen?: string }> }) {
+export default async function PupilRecordsPage({ searchParams }: { searchParams: Promise<{ missing?: string; pen?: string; keptBack?: string }> }) {
   const ctx = await requireRole("ADMIN", "PRINCIPAL");
   const t = await getT();
-  const { missing, pen } = await searchParams;
+  const { missing, pen, keptBack } = await searchParams;
   // ?pen=: who holds a UDISE+ PEN — a pupil here with a door to the record,
   // a pupil elsewhere on Shalaghar by state alone, or nobody. A wrong shape is
   // the format sentence, not a broken page.
@@ -52,11 +56,15 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
   // ?missing=filing: the pupils the UDISE+ sheet cannot be filled for — a
   // different set from the certificate's, cut here from the same rows.
   const filingOnly = missing === "filing";
+  // ?keptBack=1: the pupils whose record here holds a PEN that is not on their account, worked out on read (decision
+  // 0013). The tab that opens it stands at a checked school alone: at one not checked every number waits for the check.
+  const keptBackAsked = keptBack === "1";
+  const mark = ctx.schoolId ? await schoolMark(ctx.schoolId) : { checked: false, college: false };
   // The corrections to PENs the head and a guardian have yet to settle: a
   // card only while there are any, each row a door to the record page
   // where the head decides.
   // And what families have asked to have changed: the same kind of card, each row a door to the record where the office decides.
-  const [all, penChanges, recordChanges] = await Promise.all([officeRecords(ctx, missingOnly), officePenChanges(ctx, "PENDING"), officeRecordChanges(ctx, "PENDING")]);
+  const [all, penChanges, recordChanges] = await Promise.all([officeRecords(ctx, missingOnly, { keptBack: keptBackAsked }), officePenChanges(ctx, "PENDING"), officeRecordChanges(ctx, "PENDING")]);
   const view = filingOnly ? { ...all, rows: all.rows.filter((r) => r.missingForFiling.length > 0) } : all;
   const filingIds = view.rows.filter((r) => r.missingForFiling.length > 0).map((r) => r.studentMembershipId);
   // The PEN each row carries: the account's, or the record's mirror of it.
@@ -197,7 +205,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
       <Card>
         <CardBody className="space-y-4 pt-5">
           <nav className="flex flex-wrap gap-1" aria-label={t("common.activeFilters")}>
-            <Link href="/admin/records" className={tab(!missingOnly && !filingOnly)} aria-current={!missingOnly && !filingOnly ? "page" : undefined}>
+            <Link href="/admin/records" className={tab(!missingOnly && !filingOnly && !keptBackAsked)} aria-current={!missingOnly && !filingOnly && !keptBackAsked ? "page" : undefined}>
               {t("pupilRecord.allPupils")}
             </Link>
             <Link href="/admin/records?missing=1" className={tab(missingOnly)} aria-current={missingOnly ? "page" : undefined}>
@@ -206,9 +214,29 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
             <Link href="/admin/records?missing=filing" className={tab(filingOnly)} aria-current={filingOnly ? "page" : undefined}>
               {t("filings.onlyMissingFiling")}
             </Link>
+            {mark.checked && (
+              <Link href="/admin/records?keptBack=1" className={tab(keptBackAsked)} aria-current={keptBackAsked ? "page" : undefined}>
+                {t("pupilRecord.penKeptBackList")}
+              </Link>
+            )}
           </nav>
 
-          {view.rows.length === 0 ? (
+          {keptBackAsked ? (
+            <div className="space-y-2" data-testid="kept-back">
+              <p className="text-sm text-fg-muted">{t(mark.college ? "pupilRecord.penKeptBackIntroCollege" : "pupilRecord.penKeptBackIntro")}</p>
+              {(all.keptBack ?? []).length > 0 && (
+                <ul className="divide-y divide-border">
+                  {(all.keptBack ?? []).map((p) => (
+                    <li key={p.studentMembershipId} className="flex flex-wrap items-center gap-2 py-2 text-sm">
+                      <PersonLink membershipId={p.studentMembershipId} name={p.studentName} className="font-semibold text-fg" />
+                      {p.className && <span className="text-xs text-fg-muted">{p.className}</span>}
+                      {p.left && <Badge size="sm">{t("root.keptPenLeft")}</Badge>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ) : view.rows.length === 0 ? (
             <EmptyState className="border-0 bg-transparent py-6" icon={<UsersThreeIcon weight="duotone" className="size-6" />} title={t("pupilRecord.noPupils")} description={t("pupilRecord.noPupilsBody")} />
           ) : (
             <ul className="divide-y divide-border" data-testid="pupil-records">
@@ -227,6 +255,11 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
                         <Badge tone="ok" size="sm">{t("pupilRecord.complete")}</Badge>
                       ) : (
                         <Badge tone="warn" size="sm">{t("pupilRecord.incomplete", { count: row.missing.length })}</Badge>
+                      )}
+                      {row.penKeptBack && (
+                        <Badge tone="warn" size="sm">
+                          {t("pupilRecord.penKeptBackMark")}
+                        </Badge>
                       )}
                     </p>
                     {row.missing.length > 0 && <p className="mt-0.5 text-xs text-fg-muted">{t("pupilRecord.missingList", { fields: row.missing.map(fieldLabel).join(", ") })}</p>}

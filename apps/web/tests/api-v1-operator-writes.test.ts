@@ -237,7 +237,7 @@ describe("as the operator", () => {
     expect(await again.json()).toMatchObject({ error: "That invitation is no longer pending." });
   });
 
-  it("marks a school checked and withdraws the mark: the door for bringing a pupil over opens and shuts with it, a repeat moves nothing, and each change is in the server log once", async () => {
+  it("marks a school checked and withdraws the mark: the door for bringing a pupil over opens and shuts with it, a repeat leaves the mark as it stands, and each change is in the server log once", async () => {
     const school = params({ schoolId: targetSchoolId });
     const verify = (verified: unknown) => verificationPost(send("POST", `/schools/${targetSchoolId}/verification`, verified === undefined ? {} : { verified }), school);
     const logged = (action: string) => db.auditLog.count({ where: { action, targetId: targetSchoolId } });
@@ -260,7 +260,7 @@ describe("as the operator", () => {
     const toldVerified = (userId: string) => db.notification.findMany({ where: { userId, titleKey: "notifTitle.schoolVerified" } });
     const adminTold = await toldVerified(targetAdminUserId);
     expect(adminTold).toHaveLength(1);
-    expect(adminTold[0]).toMatchObject({ schoolId: targetSchoolId, kind: "SYSTEM", title: `Shalaghar has checked ${TARGET_NAME}`, body: `Shalaghar has checked ${TARGET_NAME}. It may now bring over a pupil who has an account from another school, by PEN and date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.`, url: "/admin/directory" });
+    expect(adminTold[0]).toMatchObject({ schoolId: targetSchoolId, kind: "SYSTEM", title: `Shalaghar has checked ${TARGET_NAME}`, body: `Shalaghar has checked ${TARGET_NAME}. It may now bring over a pupil who has an account from another school, by PEN and date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Any PEN your office kept on the school’s own records has been put on its pupil’s account where the pupil is still on the roll and no other account and no other pupil of the school holds the same number; the school’s records show any that were not.`, url: "/admin/directory" });
     expect(JSON.parse(adminTold[0]!.meta)).toEqual({ event: "school.verified" });
     expect(await toldVerified(targetHeadUserId)).toHaveLength(1);
     expect(await toldVerified(teacherUserId)).toHaveLength(0);

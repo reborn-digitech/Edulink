@@ -13,7 +13,7 @@ import { REQUIRED_RECORD_FIELDS } from "./certificate-rules";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { assignPen, normalisePen } from "./pen";
-import { uncheckedSchoolRefusal } from "./unchecked-school";
+import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 import { pendingPenChange } from "./pen-changes";
 import { pendingRecordChange } from "./record-changes";
 
@@ -119,11 +119,16 @@ export async function pupilRecordFor(ctx: ActiveContext, studentMembershipId: st
     db.pupilRecord.findUnique({ where: { studentMembershipId } }),
     db.enrollment.findFirst({ where: { studentMembershipId, status: "ACTIVE" }, select: { rollNumber: true, repeating: true, class: { select: { name: true } } } }),
   ]);
-  // The PEN is the account's; a record that has not caught up shows it anyway.
+  // The PEN shown is the account's, and where the account holds none the record's: at a school the operator has not
+  // checked, a first PEN stands on the record alone until the check (decision 0013).
   const merged = record ? { ...record, penNumber: viewer.accountPen ?? record.penNumber } : viewer.accountPen ? ({ ...EMPTY_RECORD, penNumber: viewer.accountPen } as RecordRow) : null;
   const missing = missingFields(merged);
   const penChange = await pendingPenChange(ctx, studentMembershipId);
-  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null), missing, missingForFiling: missingFilingFields(merged), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange };
+  // A number on this school's record with none on the account, at a school the operator has not checked: kept there until
+  // the check (decision 0013), which the form says under the field.
+  const mark = !viewer.accountPen && record?.penNumber ? await schoolMark(viewer.schoolId) : null;
+  const penOnRecordOnly = mark !== null && !mark.checked;
+  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null), missing, missingForFiling: missingFilingFields(merged), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: penOnRecordOnly && mark!.college };
 }
 
 /**
@@ -197,7 +202,8 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
     const clash = classIds.length ? await db.enrollment.findFirst({ where: { classId: { in: classIds }, rollNumber: roll, status: "ACTIVE", NOT: { studentMembershipId } }, select: { id: true } }) : null;
     if (clash) throw new RuleRefusal("pupilRecord.refuseRollTaken", 409, { roll }, "rollNumber");
   }
-  // The PEN is the admin's to enter, once: the family's form shows it and never sends it, a
+  // The PEN is the admin's to enter, once (at a school the operator has not checked, onto this record alone until
+  // the check: decision 0013): the family's form shows it and never sends it, a
   // principal reads it, and a correction after the first entry goes through a change request
   // the head and a guardian both approve (pen-changes.ts).
   let pen: string | null | undefined = undefined;
@@ -209,24 +215,32 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
       // The account already holds a number: its state is in the way, a 409 (TA-602).
       throw new RuleRefusal("pupilRecord.penChangeNeedsApproval", 409, undefined, "penNumber");
     } else if (!viewer.accountPen && wanted) {
-      // A first PEN goes onto the account only from a school where the pupil's place has not been left, as the office's
-      // writers of a date of birth and a legal name, and a change of PEN, already ask. The office's form sends the record's
-      // number back on every save: for a pupil who has left, a save that sends back the number this school's record already
-      // holds enters nothing and leaves it as it stands, and any other number is refused before anything is written.
-      const placeHere = await db.membership.findFirst({ where: { id: studentMembershipId, schoolId: viewer.schoolId, status: { not: "REMOVED" }, leftAt: null }, select: { id: true } });
-      if (!placeHere) {
-        const onRecord = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null;
-        if (wanted !== onRecord) throw new RuleRefusal("pupilRecord.penPupilLeft", 409, undefined, "penNumber");
-      } else {
+      // The office's form sends the record's number back on every save: a save that sends back, unchanged, the number this
+      // school's record already holds while the account holds none enters nothing, at a school checked or not; nothing of
+      // the PEN is read against the accounts, refused or written, and the rest of the save goes on.
+      const onRecord = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null;
+      if (wanted !== onRecord) {
+        // A first PEN is entered only from a school where the pupil's place has not been left, as the office's writers of a
+        // date of birth and a legal name, and a change of PEN, already ask; otherwise it is refused before anything is written.
+        const placeHere = await db.membership.findFirst({ where: { id: studentMembershipId, schoolId: viewer.schoolId, status: { not: "REMOVED" }, leftAt: null }, select: { id: true } });
+        if (!placeHere) throw new RuleRefusal("pupilRecord.penPupilLeft", 409, undefined, "penNumber");
         // A school the operator has not checked does not enter a first PEN for a person who is or was at another school
         // or college here, or who has a child at one (decision 0013, rule 1): the whole save is refused at the PEN, before
         // anything is written.
         const unchecked = await uncheckedSchoolRefusal(viewer.schoolId, viewer.studentUserId);
         if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "penNumber");
-        // Written only where the account still holds none as the record is saved: a number it has come to hold since the
-        // record was read is left as it is, and the save is refused as changed meanwhile, before the rest is written.
-        await assignPen(viewer.studentUserId, wanted, { holds: null });
-        await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
+        if ((await schoolMark(viewer.schoolId)).checked) {
+          // Written only where the account still holds none as the record is saved: a number it has come to hold since the
+          // record was read is left as it is, and the save is refused as changed meanwhile, before the rest is written.
+          await assignPen(viewer.studentUserId, wanted, { holds: null });
+          await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.set", targetType: "Membership", targetId: studentMembershipId });
+        } else {
+          // At a school the operator has not checked, a first PEN stays on this school's own record of the pupil and goes
+          // onto the account when the school is checked, where the check's conditions hold (decision 0013); a number another
+          // account holds is refused as assignPen refuses it, before anything is written.
+          const other = await db.user.findUnique({ where: { penNumber: wanted }, select: { id: true } });
+          if (other && other.id !== viewer.studentUserId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "penNumber");
+        }
         pen = wanted;
       }
     } else {
@@ -269,11 +283,13 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
 }
 
 /** Every pupil on the roll with what is still blank, for the office. */
-export async function officeRecords(ctx: ActiveContext, missingOnly: boolean) {
+export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, opts: { keptBack?: boolean } = {}) {
   if (!ctx.schoolId || !ctx.role || !OFFICE.includes(ctx.role)) throw new AccessError("access.notAllowed");
+  // At a checked school, a record whose PEN is not on its pupil's account is marked (decision 0013): worked out on read.
+  const checked = (await schoolMark(ctx.schoolId)).checked;
   const pupils = await db.membership.findMany({
     where: { schoolId: ctx.schoolId, role: "STUDENT", status: "ACTIVE", leftAt: null },
-    select: { id: true, user: { select: { name: true, preferredName: true } }, pupilRecord: true, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
+    select: { id: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: true, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
     // The whole roll, with no cap (TA-508): a cap of 2,000 was reported as the total, and requestRecords refused a
     // named pupil sorting past it. A school's roll is the bound.
     orderBy: [{ user: { name: "asc" } }],
@@ -286,9 +302,33 @@ export async function officeRecords(ctx: ActiveContext, missingOnly: boolean) {
     missingForFiling: missingFilingFields(p.pupilRecord),
     requestedAt: p.pupilRecord?.requestedAt?.toISOString() ?? null,
     familyFilledAt: p.pupilRecord?.familyFilledAt?.toISOString() ?? null,
+    ...(checked && p.pupilRecord?.penNumber && p.pupilRecord.penNumber !== p.user.penNumber ? { penKeptBack: true } : {}),
   }));
   const incomplete = rows.filter((r) => r.missing.length > 0).length;
-  return { rows: missingOnly ? rows.filter((r) => r.missing.length > 0) : rows, total: rows.length, complete: rows.length - incomplete, incomplete };
+  return {
+    rows: missingOnly ? rows.filter((r) => r.missing.length > 0) : rows,
+    total: rows.length,
+    complete: rows.length - incomplete,
+    incomplete,
+    ...(opts.keptBack ? { keptBack: checked ? await keptBackPupils(ctx.schoolId) : [] } : {}),
+  };
+}
+
+/**
+ * The pupils whose record at a school holds a PEN that is not on their account (decision 0013): every STUDENT place,
+ * a pupil who has left and one paused among them, named and never numbered. Worked out on read under the caller's
+ * binding of the school; its callers ask it only where the school is checked, since at a school not checked every
+ * number waits for the check.
+ */
+export async function keptBackPupils(schoolId: string): Promise<{ studentMembershipId: string; studentName: string; className: string | null; left: boolean }[]> {
+  const places = await db.membership.findMany({
+    where: { schoolId, role: "STUDENT", pupilRecord: { penNumber: { not: null } } },
+    select: { id: true, leftAt: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: { select: { penNumber: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
+    orderBy: [{ user: { name: "asc" } }],
+  });
+  return places
+    .filter((p) => p.pupilRecord?.penNumber && p.pupilRecord.penNumber !== p.user.penNumber)
+    .map((p) => ({ studentMembershipId: p.id, studentName: p.user.preferredName ?? p.user.name, className: p.enrollments[0]?.class.name ?? null, left: p.leftAt !== null }));
 }
 
 /**

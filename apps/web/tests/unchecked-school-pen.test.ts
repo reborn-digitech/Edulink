@@ -170,22 +170,27 @@ describe("a school the operator has not checked does not enter a first PEN for a
     await expect(savePupilRecord(ctx("OfficeK", "K", "ADMIN"), seat.PlacedK!, { penNumber: pen() })).rejects.toMatchObject({ key: "refusal.collegeNotCheckedYet", status: 409, field: "penNumber" });
   });
 
-  it("at a checked school, a pupil with a place at another school is given a first PEN as before (a guard)", async () => {
+  it("at a school not checked, a pupil with no life elsewhere has a first PEN kept on the school's record, and at a checked school a pupil with a place at another school is given it on the account", async () => {
     const plainPen = pen();
     await savePupilRecord(ctx("OfficeU", "U", "ADMIN"), seat.Plain!, { penNumber: plainPen });
-    expect(await accountPen("Plain")).toBe(plainPen);
+    // At a school the operator has not checked, a first PEN stands on the school's record alone until the check.
+    expect(await accountPen("Plain")).toBeNull();
+    expect((await db.pupilRecord.findUniqueOrThrow({ where: { studentMembershipId: seat.Plain! }, select: { penNumber: true } })).penNumber).toBe(plainPen);
+    expect(await db.auditLog.count({ where: { action: "pen.set", targetId: seat.Plain! } })).toBe(0);
+    // So does one an intake row brings for the school's own returning pupil, and the row says so.
     const backPen = pen();
     const back = (await admitPupils(ctx("OfficeU", "U", "ADMIN"), [{ line: 2, name: `${PREFIX} BackPlain`, birthdateKey: BORN, className: `${PREFIX} U 6A`, pupilEmail: null, guardianEmail: null, guardianName: null, relation: "PARENT", studentCode: codes.BackPlain!, pen: backPen, admissionDateKey: null } as IntakeRow])).outcomes[0];
-    expect(back).toMatchObject({ status: "admitted" });
-    expect(back?.penNoteKey).toBeUndefined();
-    expect(await accountPen("BackPlain")).toBe(backPen);
+    expect(back).toMatchObject({ status: "admitted", penNoteKey: "intake.penKeptOnRecord" });
+    expect(await accountPen("BackPlain")).toBeNull();
+    const backSeats = (await db.membership.findMany({ where: { userId: ids.BackPlain!, schoolId: ids.U! }, select: { id: true } })).map((m) => m.id);
+    expect((await db.pupilRecord.findMany({ where: { studentMembershipId: { in: backSeats } }, select: { penNumber: true } })).map((r) => r.penNumber)).toEqual([backPen]);
     const atC = pen();
     await savePupilRecord(ctx("OfficeC", "C", "ADMIN"), seat.PlacedC!, { penNumber: atC });
     expect(await accountPen("PlacedC")).toBe(atC);
   });
 
   it("once the operator checks the school its office enters the first PEN, and from the moment the check is withdrawn it is refused again", async () => {
-    expect(await check(true)).toEqual({ ok: true });
+    expect(await check(true)).toEqual({ ok: true, moved: 2, leftOut: [] });
     const taken = pen();
     await savePupilRecord(ctx("OfficeU", "U", "ADMIN"), seat.Placed!, { penNumber: taken });
     expect(await accountPen("Placed")).toBe(taken);
@@ -238,7 +243,7 @@ describe("a change of PEN asked while the school was checked is neither decided 
   let lastFrom: string | null = null;
 
   beforeAll(async () => {
-    expect(await check(true)).toEqual({ ok: true });
+    expect(await check(true)).toEqual({ ok: true, moved: 0, leftOut: [] });
     fromPen = await accountPen("Asked");
     request = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.Asked!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
     standInRequest = (await proposePenChange(ctx("OfficeU", "U", "ADMIN"), seat.AskedStandIn!, { toPen: pen(), reason: "ZZ a typing slip" })).id;
@@ -283,7 +288,7 @@ describe("a change of PEN asked while the school was checked is neither decided 
   });
 
   it("with the school checked again, the head's and the guardian's yes are taken and the PEN changes (a guard)", async () => {
-    expect(await check(true)).toEqual({ ok: true });
+    expect(await check(true)).toEqual({ ok: true, moved: 0, leftOut: [] });
     await decidePenChange(ctx("HeadU", "U", "PRINCIPAL"), request, { approve: true });
     const view = await decidePenChange(ctx("Guardian", null, "PARENT"), request, { approve: true });
     expect(view.status).toBe("APPLIED");
@@ -324,13 +329,13 @@ describe("a checked school takes each act as before", () => {
 
 describe("the notice when the operator checks a school", () => {
   it("a college's office is told what the check opens in the college's own words", async () => {
-    expect(await setSchoolVerified(ctx("Operator", null, "ADMIN"), ids.K!, true)).toEqual({ ok: true });
+    expect(await setSchoolVerified(ctx("Operator", null, "ADMIN"), ids.K!, true)).toEqual({ ok: true, moved: 0, leftOut: [], atCollege: true });
     const told = await db.notification.findMany({ where: { userId: ids.OfficeK!, titleKey: "notifTitle.schoolVerified" }, select: { bodyKey: true, title: true, body: true } });
     expect(told).toEqual([
       {
         bodyKey: "notifBody.collegeVerified",
         title: `Shalaghar has checked ${PREFIX} K`,
-        body: `Shalaghar has checked ${PREFIX} K. It may now bring over a student who has an account from another school or college, by PEN and date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.`,
+        body: `Shalaghar has checked ${PREFIX} K. It may now bring over a student who has an account from another school or college, by PEN and date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Any PEN your office kept on the college’s own records has been put on its student’s account where the student is still on the roll and no other account and no other student of the college holds the same number; the college’s records show any that were not.`,
       },
     ]);
   });

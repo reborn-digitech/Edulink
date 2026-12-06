@@ -2,7 +2,8 @@ import "server-only";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
-import { forJoinCode, forUser } from "./tenant-context";
+import { forJoinCode, forSchool, forUser } from "./tenant-context";
+import { schoolMark } from "./unchecked-school";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -10,9 +11,11 @@ import type { Role } from "./constants";
  * The UDISE+ Permanent Education Number.
  *
  * Eleven digits the portal assigns once to a pupil, for life. It is the one
- * identifier a child carries from school to school, which is why it lives
- * on the ACCOUNT (User.penNumber, unique across the platform) and the pupil
- * record only mirrors it for the certificate and the filing that print it.
+ * identifier a child carries from school to school. It lives on the ACCOUNT
+ * (User.penNumber, unique across the platform), and the pupil record mirrors
+ * it for the certificate and the filing that print it. At a school the
+ * operator has not checked, a first PEN stands on that school's record of the
+ * pupil alone until the check (decision 0013).
  *
  * WHAT IT OPENS. Bound the way a student code is — `forJoinCode(pen)` — the
  * PEN lets the office see whether a pupil is known on Shalaghar before they are
@@ -90,13 +93,32 @@ export type PenLookup =
   | { pen: string; found: "HERE"; pupil: { membershipId: string; name: string; className: string | null; studentCode: string | null } }
   | { pen: string; found: "ELSEWHERE_ACTIVE" | "ELSEWHERE_LEFT" | "NONE"; pupil: null };
 
+/**
+ * At a school the operator has not checked, its own pupil on the roll (ACTIVE, not left) whose number stands on the
+ * school's record alone (decision 0013), read under the school's own binding with the school in the where: the first by
+ * name where two records hold it. Null at a checked school, and where no such pupil is found. No other school finds the
+ * pupil by it: holderOf, matchPen and mayBringOver read the account alone.
+ */
+async function keptOnOwnRecord(schoolId: string, pen: string): Promise<PenLookup | null> {
+  if ((await schoolMark(schoolId)).checked) return null;
+  const kept = await forSchool(schoolId, () =>
+    db.pupilRecord.findFirst({
+      where: { schoolId, penNumber: pen, student: { status: "ACTIVE", leftAt: null } },
+      orderBy: { student: { user: { name: "asc" } } },
+      select: { studentMembershipId: true, student: { select: { studentCode: true, user: { select: { name: true, preferredName: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } } },
+    }),
+  );
+  if (!kept) return null;
+  return { pen, found: "HERE", pupil: { membershipId: kept.studentMembershipId, name: kept.student.user.preferredName ?? kept.student.user.name, className: kept.student.enrollments[0]?.class.name ?? null, studentCode: kept.student.studentCode } };
+}
+
 /** The office asks who holds a PEN: a pupil here in full, a pupil elsewhere by state alone, or nobody. */
 export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLookup> {
   if (!ctx.schoolId || !ctx.role || !OFFICE.includes(ctx.role)) throw new AccessError("access.notAllowed");
   const pen = normalisePen(raw, "pen");
   if (!pen) throw new RuleRefusal("pupilRecord.penFormat", 422, undefined, "pen");
   const holder = await holderOf(pen);
-  if (!holder) return { pen, found: "NONE", pupil: null };
+  if (!holder) return (await keptOnOwnRecord(ctx.schoolId, pen)) ?? { pen, found: "NONE", pupil: null };
   const here = holder.memberships.find((m) => m.schoolId === ctx.schoolId && !m.leftAt && m.status === "ACTIVE");
   if (here) {
     const row = await db.membership.findUniqueOrThrow({ where: { id: here.id }, select: { studentCode: true, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } } });
@@ -108,8 +130,9 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
 
 /**
  * For intake and admissions: the account a PEN and a date of birth together
- * name, or a reason they do not. `null` means no account holds the PEN and
- * a new one may carry it.
+ * name, or a reason they do not. `null` means no account holds the PEN: a new
+ * account may carry it at a checked school, and at a school the operator has
+ * not checked the school's record carries it (decision 0013).
  *
  * ⚠ ONE REFUSAL FOR EVERY WAY THE PAIR CAN FAIL. A PEN that nobody holds, a
  * PEN whose birthdate does not match, and (in `mayBringOver`) a pupil still
@@ -164,6 +187,5 @@ export async function mayBringOver(schoolId: string, userId: string): Promise<bo
   const onARollElsewhere = memberships.some((m) => m.schoolId !== schoolId && !m.leftAt && (m.status === "ACTIVE" || m.status === "SUSPENDED"));
   if (onARollElsewhere) return false;
   if (memberships.some((m) => m.schoolId === schoolId)) return true;
-  const school = await db.school.findUnique({ where: { id: schoolId }, select: { verifiedAt: true } });
-  return Boolean(school?.verifiedAt);
+  return (await schoolMark(schoolId)).checked;
 }

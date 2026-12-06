@@ -237,10 +237,10 @@ describe("one school, for the operator", () => {
     const { calls } = await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true }) });
     expect(await screen.findByText("Has this school been checked?")).toBeTruthy();
     expect(screen.getByText("Awaiting check")).toBeTruthy();
-    expect(screen.getByText("Nobody has checked this school yet. Until somebody does, it cannot bring over a pupil who already has an account from another school, by PEN and date of birth, nor set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Make sure the school exists and that its contact is who they say before you approve it.")).toBeTruthy();
+    expect(screen.getByText("Nobody has checked this school yet. Until somebody does, it cannot bring over a pupil who already has an account from another school, by PEN and date of birth, nor set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Make sure the school exists and that its contact is who they say before you approve it. Until it is checked, PENs its office enters are kept on its own records; when you check it, each is put on its pupil’s account where the pupil is still on its roll and no other account and no other pupil of the school holds the same number, and you are shown those left out.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Withdraw approval" })).toBeNull();
     await fireEvent.press(screen.getByRole("button", { name: "Approve school" }));
-    expect(screen.getByText("Approve this school? It will be able to bring over a pupil who has an account from another school, by PEN and date of birth, and to set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.")).toBeTruthy();
+    expect(screen.getByText("Approve this school? It will be able to bring over a pupil who has an account from another school, by PEN and date of birth, and to set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Until it is checked, PENs its office enters are kept on its own records; when you check it, each is put on its pupil’s account where the pupil is still on its roll and no other account and no other pupil of the school holds the same number, and you are shown those left out.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Keep" }));
     expect(calls().some((c) => c.line === "POST /api/v1/operator/schools/s1/verification")).toBe(false);
     await fireEvent.press(screen.getByRole("button", { name: "Approve school" }));
@@ -251,16 +251,41 @@ describe("one school, for the operator", () => {
     await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1").length).toBeGreaterThanOrEqual(2));
   });
 
+  it("approving a school says how many PENs it kept went onto accounts, and names each left out by name, code and why, with no number", async () => {
+    const leftOut = [{ membershipId: "m1", name: "ZZ Asha", studentCode: "STU-ZZ01", left: true, reason: "LEFT" }, { membershipId: "m2", name: "ZZ Ravi", studentCode: "STU-ZZ02", left: false, reason: "SHARED_HERE" }];
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 3, leftOut }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("3 PENs kept on the school\u2019s records were put on pupils\u2019 accounts.")).toBeTruthy();
+    expect(screen.getByText("2 were left out:")).toBeTruthy();
+    expect(screen.getByText("ZZ Asha (STU-ZZ01): the pupil has left")).toBeTruthy();
+    expect(screen.getByText("ZZ Ravi (STU-ZZ02): another record here holds it")).toBeTruthy();
+  });
+
+  it("approving a college says how many PENs it kept went onto its students' accounts", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 2, leftOut: [], atCollege: true }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("2 PENs kept on the college\u2019s records were put on students\u2019 accounts.")).toBeTruthy();
+  });
+
+  it("approving a college whose records could not be read says so in the college's words", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [], moveFailed: true, atCollege: true }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("The college\u2019s records could not be read, so no PEN was moved.")).toBeTruthy();
+  });
+
   it("a checked school: says when, and withdraws the approval after a confirm; a refusal is a toast with the server's sentence", async () => {
     const { calls } = await mount({
       "GET /api/v1/operator/schools/s1": () => json(CHECKED),
       "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true }),
     });
     expect(await screen.findByText("Checked 2 days ago")).toBeTruthy();
-    expect(screen.getByText("This school has been checked. It may bring over a pupil who has an account from another school, by PEN with the date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.")).toBeTruthy();
+    expect(screen.getByText("This school has been checked. It may bring over a pupil who has an account from another school, by PEN with the date of birth, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. Its office puts PENs on pupils’ accounts as any checked school does; any it had kept on its own records went onto accounts when it was checked, where the pupil was still on its roll and no other account and no other pupil of the school held the same number, and its records show the rest.")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Approve school" })).toBeNull();
     await fireEvent.press(screen.getByRole("button", { name: "Withdraw approval" }));
-    expect(screen.getByText("Withdraw this school's approval? Pupils it has already brought over stay. From now on it cannot bring over any more, nor set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one.")).toBeTruthy();
+    expect(screen.getByText("Withdraw this school's approval? Pupils it has already brought over stay. From now on it cannot bring over any more, nor set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one. PENs already on pupils’ accounts stay; from then, PENs its office enters are kept on its own records until it is checked again.")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
     await waitFor(() => expect(calls().find((c) => c.line === "POST /api/v1/operator/schools/s1/verification")?.body).toEqual({ verified: false }));
     expect(await screen.findByText("Approval withdrawn")).toBeTruthy();

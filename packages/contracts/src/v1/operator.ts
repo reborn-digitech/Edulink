@@ -3,6 +3,7 @@ import { institutionKindSchema } from "./modules";
 import { streamListSchema } from "./streams";
 import { expertKycDocumentSchema, expertKycStatusSchema } from "./experts";
 import { operatorCommissionSchema, operatorContactSchema, operatorSubscriptionSchema } from "./operator-dashboard";
+import { keptBackPupilSchema } from "./certificates";
 
 /**
  * operator: the server operator's pages (the web's /root) and the content
@@ -250,6 +251,8 @@ export const operatorSchoolDetailSchema = z.object({
   subscription: operatorSubscriptionSchema.default({ status: null, startsAt: null, dueAt: null, daysToDue: null, invoicedAt: null, invoiceRef: null, paidAt: null, paidRef: null }),
   contact: operatorContactSchema.default({ name: null, role: null, phone: null, email: null }),
   commission: operatorCommissionSchema.default(null),
+  /** At a checked school, the pupils whose record's PEN is not on their account (decision 0013); absent from an older server. */
+  keptBack: z.array(keptBackPupilSchema).optional(),
 });
 export type OperatorSchoolDetail = z.infer<typeof operatorSchoolDetailSchema>;
 
@@ -268,6 +271,30 @@ export type OperatorSchoolRemoveBody = z.infer<typeof operatorSchoolRemoveBodySc
  */
 export const operatorSchoolVerificationBodySchema = z.object({ verified: z.boolean() });
 export type OperatorSchoolVerificationBody = z.infer<typeof operatorSchoolVerificationBodySchema>;
+
+/**
+ * Why a PEN a school kept on its own record was not put on the pupil's account when the school was checked (decision
+ * 0013): the pupil has left; the account holds another PEN; another account holds the number; another record of the
+ * school holds it; or the write was refused or failed.
+ */
+export const keptPenReasonSchema = z.enum(["LEFT", "ACCOUNT_HOLDS_ANOTHER", "HELD_ELSEWHERE", "SHARED_HERE", "COULD_NOT_WRITE"]);
+export type KeptPenReason = z.infer<typeof keptPenReasonSchema>;
+/** One record whose number was kept back: the pupil by name and code, whether they have left, and why; never the number. */
+export const keptPenLineSchema = z.object({ membershipId: z.string(), name: z.string(), studentCode: z.string().nullable(), left: z.boolean(), reason: keptPenReasonSchema });
+export type KeptPenLine = z.infer<typeof keptPenLineSchema>;
+/**
+ * The check's answer. Where the mark was given: how many kept PENs went onto accounts, and the records left out; where the
+ * school's records could not be read, moveFailed; and, at a college, atCollege, so that the words name the college and its
+ * students. Each optional, so that an older phone still parses.
+ */
+export const operatorSchoolVerificationSchema = z.object({
+  ok: z.literal(true),
+  moved: z.number().int().min(0).optional(),
+  leftOut: z.array(keptPenLineSchema).optional(),
+  moveFailed: z.boolean().optional(),
+  atCollege: z.boolean().optional(),
+});
+export type OperatorSchoolVerification = z.infer<typeof operatorSchoolVerificationSchema>;
 
 export const operatorInviteAdminBodySchema = z.object({
   email: z.string().trim().max(320),

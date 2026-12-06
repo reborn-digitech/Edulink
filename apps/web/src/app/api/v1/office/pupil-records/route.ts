@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     const ctx = await requireApiRole("ADMIN", "PRINCIPAL");
     const parsed = officeRecordsQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
     if (!parsed.success) return apiInvalid(parsed);
-    return ok(officeRecordsSchema.parse(await officeRecords(ctx, parsed.data.missing === "1")));
+    return ok(officeRecordsSchema.parse(await officeRecords(ctx, parsed.data.missing === "1", { keptBack: parsed.data.keptBack === "1" })));
   } catch (error) {
     return apiFailure(error, "api/v1/office/pupil-records");
   }

@@ -5,7 +5,7 @@ import { getT } from "@/lib/i18n/server";
 import { todayKey } from "@/lib/dates";
 import { IntakeForm } from "./form";
 import { PageHeader } from "@/components/ui/page-header";
-import { isCollegeKind } from "@edulink/contracts";
+import { schoolMark } from "@/lib/unchecked-school";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -22,8 +22,9 @@ export default async function IntakePage() {
       select: { name: true },
       orderBy: { name: "asc" },
     }),
-    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true, verifiedAt: true, kind: true } }),
+    db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { timezone: true } }),
   ]);
+  const mark = await schoolMark(ctx.schoolId);
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -33,9 +34,9 @@ export default async function IntakePage() {
       {/* The school's own state, said to the school: the refusal a linking
           row gets is uniform on purpose, so this is the only place the office
           learns why a code or a PEN brings nobody over. */}
-      {!school.verifiedAt && (
+      {!mark.checked && (
         <p className="mt-4 rounded-[var(--radius-md)] border border-warn/40 bg-surface-muted px-4 py-3 text-sm leading-relaxed text-fg-muted">
-          {t(isCollegeKind(school.kind) ? "intake.awaitingCheckCollege" : "intake.awaitingCheck")}
+          {t(mark.college ? "intake.awaitingCheckCollege" : "intake.awaitingCheck")}
         </p>
       )}
 

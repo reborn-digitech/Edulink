@@ -437,8 +437,18 @@ export const pupilRecordViewSchema = z.object({
   canRequest: z.boolean().default(false),
   /** The request waiting on this pupil's record, if any, and what this reader may do about it. */
   change: recordChangeSchema.nullable().default(null),
-  /** True only for an admin while the account has no PEN: the first entry. A correction goes through a change request. */
+  /**
+   * True only for an admin while the account has no PEN: the first entry, which at a school the operator has not checked
+   * stands on the school's record alone until the check. A correction goes through a change request.
+   */
   penEditable: z.boolean(),
+  /**
+   * True where the PEN shown stands on this school's own record and not on the pupil's account, at a school the operator
+   * has not checked (decision 0013): the form says so under the field. Absent from an older server.
+   */
+  penOnRecordOnly: z.boolean().optional(),
+  /** With penOnRecordOnly: whether the school is a college, for the sentence's own form. */
+  penOnRecordAtCollege: z.boolean().optional(),
   /** The pending correction to the PEN, if any, and what this reader may do about it. */
   penChange: penChangeRequestSchema.nullable(),
 });
@@ -447,7 +457,13 @@ export type PupilRecordView = z.infer<typeof pupilRecordViewSchema>;
 export const familyRecordQuerySchema = z.object({ childId: cuid.optional() });
 
 /** GET /api/v1/office/pupil-records?missing=1 — every pupil with what is still blank. */
-export const officeRecordsQuerySchema = z.object({ missing: z.enum(["1"]).optional() });
+export const officeRecordsQuerySchema = z.object({
+  missing: z.enum(["1"]).optional(),
+  /** "1": also the list of pupils whose record holds a PEN that is not on their account (decision 0013). */
+  keptBack: z.enum(["1"]).optional(),
+});
+/** A pupil whose record holds a PEN that is not on their account, at a checked school: named, never the number. */
+export const keptBackPupilSchema = z.object({ studentMembershipId: z.string(), studentName: z.string(), className: z.string().nullable(), left: z.boolean() });
 export const officeRecordsSchema = z.object({
   rows: z.array(
     z.object({
@@ -459,11 +475,15 @@ export const officeRecordsSchema = z.object({
       missingForFiling: z.array(pupilRecordFieldSchema),
       requestedAt: iso.nullable(),
       familyFilledAt: iso.nullable(),
+      /** True where, at a checked school, the record's PEN is not on the pupil's account (decision 0013). */
+      penKeptBack: z.boolean().optional(),
     }),
   ),
   total: count,
   complete: count,
   incomplete: count,
+  /** With ?keptBack=1: every pupil, a pupil who has left among them, whose record's PEN is not on their account. */
+  keptBack: z.array(keptBackPupilSchema).optional(),
 });
 
 /** POST /api/v1/office/pupil-records/request — ask the families to fill what is blank; every incomplete pupil when none are named. */

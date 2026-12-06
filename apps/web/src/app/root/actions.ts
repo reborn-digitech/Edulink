@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getT } from "@/lib/i18n/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
+import type { KeptPenLine } from "@edulink/contracts";
 import { requireApiUser, AccessError } from "@/lib/tenancy";
 import {
   createSchool,
@@ -38,7 +39,7 @@ import { operatorOnboardBodySchema, operatorSubscriptionBodySchema, type Operato
  */
 
 /** An answer; `stale` marks a correction refused because the record changed since its form was drawn, so the page draws itself again. */
-type Result = { ok: boolean; error?: string; schoolId?: string; code?: string; stale?: true };
+type Result = { ok: boolean; error?: string; schoolId?: string; code?: string; stale?: true; moved?: number; leftOut?: KeptPenLine[]; moveFailed?: boolean; atCollege?: boolean };
 
 async function failure(error: unknown): Promise<Result> {
   if (error instanceof AccessError)
@@ -177,7 +178,8 @@ export async function setSchoolVerifiedAction(schoolId: string, verified: boolea
     if (!result.ok && result.errorKey) return { ok: false, error: (await getT())(result.errorKey) };
     revalidatePath("/root");
     revalidatePath(`/root/${schoolId}`);
-    return { ok: true };
+    // The kept PENs moved at the check, and those left out (decision 0013), for the card to say.
+    return { ok: true, moved: result.moved, leftOut: result.leftOut, moveFailed: result.moveFailed, atCollege: result.atCollege };
   } catch (error) {
     return failure(error);
   }

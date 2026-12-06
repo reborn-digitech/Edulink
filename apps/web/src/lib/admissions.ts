@@ -29,6 +29,7 @@ import { syncStandinGuardian } from "./standin-guardian";
 import { tellAdultStudentOfNewGuardian } from "./guardianship";
 import { sendAdmissionOffer } from "./email";
 import { matchPen, mayBringOver } from "./pen";
+import { schoolMark } from "./unchecked-school";
 import { wordsFor } from "./certificate-rules";
 import { normaliseLocale } from "./i18n/locales";
 import { readJson } from "./json";
@@ -1022,7 +1023,8 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // A PEN with the date of birth names an account already on Shalaghar: the seat
   // goes to that pupil, as a transfer by student code would give it, and
   // their certificates and records follow them. A PEN nobody holds goes on
-  // the new account.
+  // the new account at a checked school, and on the school's record alone at
+  // one the operator has not checked (decision 0013).
   //
   // ⚠ THE SAME HANDSHAKE AS INTAKE (pen.ts, `mayBringOver`): the child is on
   // no other school's roll and this school is verified by the operator. A
@@ -1050,6 +1052,9 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // link carries the consents a claim's approval would set; a stranger applicant still claims.
   const priorGuardian = applicantUser && existingUserId ? await db.guardianship.findFirst({ where: { parentUserId: applicantUser.id, status: "ACTIVE", student: { userId: existingUserId, role: "STUDENT" } }, select: { id: true } }) : null;
   const guardianLinked = Boolean(applicantUser) && (!existingUserId || priorGuardian !== null);
+  // The school's mark, read once before the admission's transaction (decision 0013): at a school the operator has not
+  // checked, the account it makes holds no PEN, and the application's number stands on the school's record alone.
+  const checked = (await schoolMark(caller.schoolId)).checked;
   const minted = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     // ⚠ LOCK, THEN READ AGAIN (QA-04, QA campaign of 24 October 2026). The office and the head pressing Admit on one
@@ -1067,7 +1072,7 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     if ((await tx.application.count({ where: { cycleId: a.cycle.id, gradeApplied: a.gradeApplied, status: "ADMITTED" } })) >= seats) throw new AccessError("admissions.refuseSeatsFull", "FORBIDDEN", { grade: a.gradeApplied, seats });
     const user = existingUserId
       ? { id: existingUserId }
-      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: a.penNumber, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
+      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per person and school, as the schema says.
     const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
     // Back on the roll: the departure record is closed (kept on the TC register, LIFECYCLE-7) and its scheduled leaving goes, as the join-code path does, so no certificate prints the old leaving date.

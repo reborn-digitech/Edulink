@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddressBookIcon, ArrowLeftIcon, BuildingsIcon, ChartBarIcon, EraserIcon, LifebuoyIcon, PuzzlePieceIcon, ShieldCheckIcon, TagIcon, TrashIcon, UserPlusIcon } from "@phosphor-icons/react/ssr";
 import { requireSuperuser } from "@/lib/tenancy";
-import { getSchool, listAdminInvites, listSchoolAdmins } from "@/lib/superuser";
+import { getSchool, keptBackAt, listAdminInvites, listSchoolAdmins } from "@/lib/superuser";
 import { listPlans, schoolUsage } from "@/lib/plans";
 import { PlanPanel } from "./plan-panel";
 import { ContactPanel, SubscriptionPanel } from "./subscription-panel";
@@ -40,6 +40,8 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
   const sheet = asked === "subscription" || asked === "premium" || asked === "payment" ? asked : null;
 
   const school = await getSchool(session, schoolId);
+  // Read inside the school through the operator's recorded visit, at a checked school alone (decision 0013).
+  const keptBack = school ? await keptBackAt(session, school.id, Boolean(school.verifiedAt)) : [];
   if (!school) notFound();
 
   const invites = await listAdminInvites(session, schoolId);
@@ -118,8 +120,22 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
               : t("root.verifyExplainer")
           }
         />
-        <CardBody>
+        <CardBody className="space-y-4">
           <VerifySchool schoolId={school.id} verified={Boolean(school.verifiedAt)} />
+          {/* The pupils whose record's PEN is not on their account (decision 0013), named and never numbered. */}
+          {keptBack.length > 0 && (
+            <div data-testid="kept-back">
+              <p className="text-sm font-semibold text-fg">{t("root.keptPensTitle")}</p>
+              <ul className="mt-1 list-disc pl-5 text-sm text-fg-muted">
+                {keptBack.map((p) => (
+                  <li key={p.studentMembershipId}>
+                    {p.studentName}
+                    {p.left ? ` · ${t("root.keptPenLeft")}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </CardBody>
       </Card>
 

@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import type { ActiveContext } from "@/lib/session";
 import { AccessError } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
+import { schoolMark } from "@/lib/unchecked-school";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { getChecklist } from "@/lib/onboarding";
 import { currentAcademicYear, listAcademicYears } from "@/lib/academic-year";
@@ -176,6 +177,8 @@ export async function adminPeople(
     ? await db.class.findFirst({ where: { id: filters.classId, schoolId: ctx.schoolId }, select: { id: true, name: true } })
     : null;
 
+  const penQuery = /^\d{11}$/.test(query.replace(/[\s-]/g, "")) ? query.replace(/[\s-]/g, "") : null;
+  const checkedHere = penQuery ? (await schoolMark(ctx.schoolId)).checked : true;
   // schoolId first and always — the filters below only ever narrow it. (§6) One member asked for by id is that row of this
   // school alone, whatever the other filters: a paused pupil's too, and an id of another school is nobody's.
   const where: Prisma.MembershipWhereInput = filters.member ? { schoolId: ctx.schoolId, id: filters.member } : {
@@ -183,27 +186,32 @@ export async function adminPeople(
     ...(filters.status === "LEFT" ? { leftAt: { not: null } } : { status: filters.status, leftAt: null }),
     // Everyone but the alumni, who have a chip of their own: a school's leavers would otherwise outnumber its roll (3 Oct 2026).
     ...(roleFilter ? { role: roleFilter } : { role: { not: "ALUMNUS" } }),
-    ...(classFilter
-      ? {
-          OR: [
-            { enrollments: { some: { classId: classFilter.id, status: "ACTIVE" } } },
-            { classTeachers: { some: { classId: classFilter.id } } },
-          ],
-        }
-      : {}),
-    ...(query
-      ? {
-          user: {
+    // The class filter and the search each stand as a clause of their own, so that neither replaces the other.
+    AND: [
+      ...(classFilter
+        ? [{ OR: [{ enrollments: { some: { classId: classFilter.id, status: "ACTIVE" } } }, { classTeachers: { some: { classId: classFilter.id } } }] }]
+        : []),
+      ...(query
+        ? [{
             OR: [
-              { name: { contains: query, mode: "insensitive" } },
-              { preferredName: { contains: query, mode: "insensitive" } },
-              { email: { contains: query, mode: "insensitive" } },
-              // Eleven digits is a UDISE+ PEN: the one pupil who holds it.
-              ...(/^\d{11}$/.test(query.replace(/[\s-]/g, "")) ? [{ penNumber: query.replace(/[\s-]/g, "") }] : []),
+              {
+                user: {
+                  OR: [
+                    { name: { contains: query, mode: "insensitive" as const } },
+                    { preferredName: { contains: query, mode: "insensitive" as const } },
+                    { email: { contains: query, mode: "insensitive" as const } },
+                    // Eleven digits is a UDISE+ PEN: the one pupil who holds it.
+                    ...(penQuery ? [{ penNumber: penQuery }] : []),
+                  ],
+                },
+              },
+              // At a school the operator has not checked, also the pupil whose number stands on this school's record
+              // alone (decision 0013).
+              ...(penQuery && !checkedHere ? [{ pupilRecord: { penNumber: penQuery } }] : []),
             ],
-          },
-        }
-      : {}),
+          }]
+        : []),
+    ],
   };
 
   const [parentInvites, members, total, classes, roleCounts, suspendedCount, leftCount] = await Promise.all([

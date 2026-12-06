@@ -11,6 +11,10 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
 import { forTenant } from "./tenant-context";
+import { assignPen } from "./pen";
+import { keptBackPupils } from "./pupil-records";
+import { RuleRefusal } from "./rule-refusal";
+import type { KeptPenReason, KeptPenLine } from "@edulink/contracts";
 import { generateToken, hashToken } from "./crypto";
 import { schoolCode, slugify } from "./codes";
 import { localeForAddress, localeForUser, sendMagicLink, sendTeacherInvite } from "./email";
@@ -878,14 +882,15 @@ export async function restoreSchool(
  * log says what changed, not what was pressed. A removed school is refused,
  * since every door that would grow it again is shut until it is restored.
  *
- * The School table is one of the two the superuser flag opens, so this needs
- * no tenant binding and records no visit: nothing inside the school is read.
+ * The mark itself is on the School table, one of the two the superuser flag opens. Giving it also moves the PENs the
+ * school kept on its own records onto its pupils' accounts (decision 0013; moveKeptPens), which reads inside the school:
+ * that goes through withSchoolAccess, and so records the operator's visit (decision 0009).
  */
 export async function setSchoolVerified(
   session: ActiveContext,
   schoolId: string,
   verified: boolean,
-): Promise<{ ok: boolean; errorKey?: TranslationKey }> {
+): Promise<{ ok: boolean; errorKey?: TranslationKey; moved?: number; leftOut?: KeptPenLine[]; moveFailed?: boolean; atCollege?: boolean }> {
   assertSuperuser(session);
 
   const school = await db.school.findUnique({
@@ -907,9 +912,96 @@ export async function setSchoolVerified(
     meta: { schoolId, name: school.name },
   });
 
+  // The numbers the school kept on its own records move after the mark and its row, and before the school is told.
+  const move = verified ? await moveKeptPens(session, schoolId, school.name, isCollegeKind(school.kind)) : null;
+
   if (verified) await tellSchoolVerified(session, schoolId, school.name, isCollegeKind(school.kind));
 
-  return { ok: true };
+  // At a college the answer says so, so that its words name the college and its students.
+  return { ok: true, ...(move ?? {}), ...(move && isCollegeKind(school.kind) ? { atCollege: true } : {}) };
+}
+
+/**
+ * The pupils of a checked school whose record holds a PEN that is not on their account (decision 0013), named and never
+ * numbered, for the operator's page of the school: read inside the school, so through withSchoolAccess, which records the
+ * operator's visit (decision 0009). At a school not checked it names nobody and reads nothing.
+ */
+export async function keptBackAt(session: ActiveContext, schoolId: string, checked: boolean) {
+  if (!checked) return [];
+  return withSchoolAccess(session, schoolId, () => keptBackPupils(schoolId));
+}
+
+/**
+ * AT THE CHECK (decision 0013): the PENs a school kept on its own records while it was not checked go onto its pupils'
+ * accounts. Each record that holds a number and whose pupil is still on the roll (a STUDENT row not left, ACTIVE or
+ * SUSPENDED) moves where the account holds no PEN, no other account holds the number and no record of another pupil of
+ * the school holds it, through assignPen on the condition, in the write itself, that the account still holds none and
+ * has not been joined into another. Every other number stays where it is and is listed with the reason it was kept back,
+ * by the pupil's name and code and never the number; one where the account already holds that same number is neither.
+ * Pupil by pupil, each number's write and its row in a try of its own, the others going on; one log row at the school for
+ * each number moved, with no actor and no address. A failure of the reads
+ * before the first number moves nothing and the answer says so. Each admin is told where something was left out.
+ */
+async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName: string, college: boolean): Promise<{ moved: number; leftOut: KeptPenLine[]; moveFailed?: boolean }> {
+  try {
+    return await withSchoolAccess(session, schoolId, async () => {
+      const records = await db.pupilRecord.findMany({
+        where: { schoolId, penNumber: { not: null } },
+        select: { studentMembershipId: true, penNumber: true, student: { select: { userId: true, role: true, status: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true, penNumber: true } } } } },
+        orderBy: { student: { user: { name: "asc" } } },
+      });
+      const shared = new Map<string, number>();
+      for (const r of records) shared.set(r.penNumber!, (shared.get(r.penNumber!) ?? 0) + 1);
+      const holders = new Map((await db.user.findMany({ where: { penNumber: { in: [...shared.keys()] } }, select: { id: true, penNumber: true } })).map((u) => [u.penNumber!, u.id]));
+      let moved = 0;
+      const leftOut: KeptPenLine[] = [];
+      for (const r of records) {
+        const pen = r.penNumber!;
+        const pupil = r.student;
+        if (pupil.user.penNumber === pen) continue;
+        const line = (reason: KeptPenReason): KeptPenLine => ({ membershipId: r.studentMembershipId, name: pupil.user.preferredName ?? pupil.user.name, studentCode: pupil.studentCode, left: pupil.leftAt !== null, reason });
+        const onRoll = pupil.role === "STUDENT" && pupil.leftAt === null && (pupil.status === "ACTIVE" || pupil.status === "SUSPENDED");
+        const holder = holders.get(pen);
+        const reason: KeptPenReason | null = !onRoll ? "LEFT" : pupil.user.penNumber ? "ACCOUNT_HOLDS_ANOTHER" : holder && holder !== pupil.userId ? "HELD_ELSEWHERE" : (shared.get(pen) ?? 0) > 1 ? "SHARED_HERE" : null;
+        if (reason) {
+          leftOut.push(line(reason));
+          continue;
+        }
+        try {
+          await assignPen(pupil.userId, pen, { holds: null });
+        } catch (error) {
+          if (!(error instanceof RuleRefusal)) console.error("[superuser] a kept PEN could not be moved at the check", { schoolId, membershipId: r.studentMembershipId, error: error instanceof Error ? error.name : "unknown" });
+          leftOut.push(line("COULD_NOT_WRITE"));
+          continue;
+        }
+        moved += 1;
+        await audit({ schoolId, actorUserId: null, action: "pen.movedAtCheck", targetType: "Membership", targetId: r.studentMembershipId, withoutAddress: true });
+      }
+      if (leftOut.length > 0) {
+        const admins = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true }, distinct: ["userId"] });
+        for (const admin of admins) {
+          try {
+            await notify({
+              userId: admin.userId,
+              schoolId,
+              kind: "SYSTEM",
+              titleKey: college ? "notifTitle.pensKeptBackCollege" : "notifTitle.pensKeptBack",
+              titleVars: { school: schoolName },
+              bodyKey: leftOut.length === 1 ? (college ? "notifBody.pensKeptBackCollegeOne" : "notifBody.pensKeptBackOne") : college ? "notifBody.pensKeptBackCollege" : "notifBody.pensKeptBack",
+              bodyVars: { count: leftOut.length },
+              url: "/admin/records?keptBack=1",
+            });
+          } catch (error) {
+            console.error("[superuser] an admin was not told of the PENs kept back at the check", { schoolId, error: error instanceof Error ? error.name : "unknown" });
+          }
+        }
+      }
+      return { moved, leftOut };
+    });
+  } catch (error) {
+    console.error("[superuser] the kept PENs could not be read at the check", { schoolId, error: error instanceof Error ? error.name : "unknown" });
+    return { moved: 0, leftOut: [], moveFailed: true };
+  }
 }
 
 /**

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import type { KeptPenLine, KeptPenReason } from "@edulink/contracts";
+import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { useRouter } from "@/lib/navigation";
 import { ShieldCheckIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
@@ -18,12 +20,23 @@ import { useT } from "@/lib/i18n";
  * pupil already brought over. The typed-name ritual stays with removal, which
  * does end things.
  */
+/** Why a kept PEN was left out at the check, in the operator's words (decision 0013). */
+export const KEPT_PEN_REASON: Record<KeptPenReason, TranslationKey> = {
+  LEFT: "root.keptPenLeft",
+  ACCOUNT_HOLDS_ANOTHER: "root.keptPenAccountHoldsAnother",
+  HELD_ELSEWHERE: "root.keptPenHeldElsewhere",
+  SHARED_HERE: "root.keptPenSharedHere",
+  COULD_NOT_WRITE: "root.keptPenCouldNotWrite",
+};
+
 export function VerifySchool({ schoolId, verified }: { schoolId: string; verified: boolean }) {
   const t = useT();
   const router = useRouter();
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  // What the check did with the PENs the school kept on its own records: how many moved, and each left out, by name.
+  const [answer, setAnswer] = useState<{ moved: number; leftOut: KeptPenLine[]; moveFailed: boolean; atCollege: boolean } | null>(null);
 
   function set(next: boolean) {
     if (!window.confirm(t(next ? "root.verifyConfirm" : "root.unverifyConfirm"))) return;
@@ -35,12 +48,32 @@ export function VerifySchool({ schoolId, verified }: { schoolId: string; verifie
         return;
       }
       toast({ tone: "ok", title: t(next ? "root.schoolVerifiedToast" : "root.schoolUnverifiedToast") });
+      setAnswer(next ? { moved: result.moved ?? 0, leftOut: result.leftOut ?? [], moveFailed: result.moveFailed === true, atCollege: result.atCollege === true } : null);
       router.refresh();
     });
   }
 
   return (
     <div className="space-y-2">
+      {answer && (
+        <div className="space-y-1 text-sm" data-testid="check-answer">
+          {answer.moveFailed ? (
+            <p className="font-medium text-danger">{t(answer.atCollege ? "root.pensMoveFailedCollege" : "root.pensMoveFailed")}</p>
+          ) : (
+            <p>{answer.moved === 1 ? t(answer.atCollege ? "root.pensMovedCollegeOne" : "root.pensMovedOne") : t(answer.atCollege ? "root.pensMovedCollege" : "root.pensMoved", { count: answer.moved })}</p>
+          )}
+          {answer.leftOut.length > 0 && (
+            <>
+              <p>{answer.leftOut.length === 1 ? t("root.pensLeftOutOne") : t("root.pensLeftOut", { count: answer.leftOut.length })}</p>
+              <ul className="list-disc pl-5 text-fg-muted">
+                {answer.leftOut.map((line) => (
+                  <li key={line.membershipId}>{t("root.keptPenLine", { name: line.name, code: line.studentCode ?? "—", reason: t(KEPT_PEN_REASON[line.reason]) })}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
       {error && (
         <p role="alert" className="text-sm font-medium text-danger">
           {error}

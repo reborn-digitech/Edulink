@@ -5511,7 +5511,7 @@
     },
     "/api/v1/admin/people/intake": {
       "post": {
-        "summary": "Admit pupils from a pasted CSV; at a school Shalaghar has not checked, a row's PEN is left off, and the row says so, for a returning pupil who is or was at another school or college here, or who has a child at one",
+        "summary": "Admit pupils from a pasted CSV; at a school Shalaghar has not checked, a row's PEN is left off, and the row says so, for a returning pupil who is or was at another school or college here, or who has a child at one, and for any other pupil is kept on the school's record until the check, the row saying so",
         "description": "Roles: ADMIN.",
         "security": [
           {
@@ -37561,7 +37561,7 @@
     },
     "/api/v1/operator/schools/{schoolId}": {
       "get": {
-        "summary": "One school: its details, its admin invitations, and every time the operator opened it",
+        "summary": "One school: its details, its admin invitations, and every time the operator opened it; at a checked school, the pupils whose record's PEN is not on their account, read through a recorded visit",
         "description": "The server operator.",
         "security": [
           {
@@ -37873,6 +37873,34 @@
                       "additionalProperties": false,
                       "nullable": true,
                       "default": null
+                    },
+                    "keptBack": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "studentName": {
+                            "type": "string"
+                          },
+                          "className": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "left": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "studentName",
+                          "className",
+                          "left"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -38317,7 +38345,7 @@
     },
     "/api/v1/operator/schools/{schoolId}/verification": {
       "post": {
-        "summary": "Mark a school checked, or withdraw the mark; a checked school may bring over, by PEN and date of birth, a pupil who has an account from another school, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one",
+        "summary": "Mark a school checked, or withdraw the mark; a checked school may bring over, by PEN and date of birth, a pupil who has an account from another school, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one; giving the mark moves the PENs the school kept on its own records onto its pupils' accounts where they may go, and answers how many moved and which records were left out, by name and code and why, with no number",
         "description": "The server operator.",
         "security": [
           {
@@ -38338,6 +38366,55 @@
                       "enum": [
                         true
                       ]
+                    },
+                    "moved": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "leftOut": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "membershipId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "studentCode": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "left": {
+                            "type": "boolean"
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "LEFT",
+                              "ACCOUNT_HOLDS_ANOTHER",
+                              "HELD_ELSEWHERE",
+                              "SHARED_HERE",
+                              "COULD_NOT_WRITE"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "membershipId",
+                          "name",
+                          "studentCode",
+                          "left",
+                          "reason"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "moveFailed": {
+                      "type": "boolean"
+                    },
+                    "atCollege": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -81529,7 +81606,7 @@
     },
     "/api/v1/office/pupil-records": {
       "get": {
-        "summary": "Every pupil with the certificate fields still blank on their record (?missing=1 for the incomplete only)",
+        "summary": "Every pupil with the certificate fields still blank on their record (?missing=1 for the incomplete only); at a checked school a record whose PEN is not on the pupil's account is marked, and ?keptBack=1 adds the list of every such pupil, those who have left among them, with no number",
         "description": "Roles: ADMIN, PRINCIPAL.",
         "security": [
           {
@@ -81631,6 +81708,9 @@
                               }
                             ],
                             "nullable": true
+                          },
+                          "penKeptBack": {
+                            "type": "boolean"
                           }
                         },
                         "required": [
@@ -81654,6 +81734,34 @@
                     },
                     "incomplete": {
                       "$ref": "#/properties/total"
+                    },
+                    "keptBack": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "studentMembershipId": {
+                            "type": "string"
+                          },
+                          "studentName": {
+                            "type": "string"
+                          },
+                          "className": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "left": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "studentMembershipId",
+                          "studentName",
+                          "className",
+                          "left"
+                        ],
+                        "additionalProperties": false
+                      }
                     }
                   },
                   "required": [
@@ -81711,6 +81819,17 @@
         "parameters": [
           {
             "name": "missing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "keptBack",
             "in": "query",
             "required": false,
             "schema": {
@@ -82202,6 +82321,12 @@
                     "penEditable": {
                       "type": "boolean"
                     },
+                    "penOnRecordOnly": {
+                      "type": "boolean"
+                    },
+                    "penOnRecordAtCollege": {
+                      "type": "boolean"
+                    },
                     "penChange": {
                       "type": "object",
                       "properties": {
@@ -82414,7 +82539,7 @@
         ]
       },
       "post": {
-        "summary": "The office corrects a pupil's record; at a school Shalaghar has not checked, a first PEN is refused for a person who is or was at another school or college here, or who has a child at one",
+        "summary": "The office corrects a pupil's record; at a school Shalaghar has not checked, a first PEN is refused for a person who is or was at another school or college here, or who has a child at one, and for anyone else is kept on the school's record until the check; the record's number sent back unchanged while the account holds none enters nothing",
         "description": "Roles: ADMIN, PRINCIPAL.",
         "security": [
           {
@@ -82889,6 +83014,12 @@
                       "default": null
                     },
                     "penEditable": {
+                      "type": "boolean"
+                    },
+                    "penOnRecordOnly": {
+                      "type": "boolean"
+                    },
+                    "penOnRecordAtCollege": {
                       "type": "boolean"
                     },
                     "penChange": {
@@ -85555,6 +85686,12 @@
                       "default": null
                     },
                     "penEditable": {
+                      "type": "boolean"
+                    },
+                    "penOnRecordOnly": {
+                      "type": "boolean"
+                    },
+                    "penOnRecordAtCollege": {
                       "type": "boolean"
                     },
                     "penChange": {
@@ -89678,7 +89815,7 @@
     },
     "/api/v1/office/pupils/by-pen/{pen}": {
       "get": {
-        "summary": "Who holds a UDISE+ PEN: a pupil on the roll here with their class and code, a pupil elsewhere on Shalaghar by state alone (on a roll, or left), or nobody; anything but eleven digits is a 422 naming pen",
+        "summary": "Who holds a UDISE+ PEN: a pupil on the roll here with their class and code, a pupil elsewhere on Shalaghar by state alone (on a roll, or left), or nobody; at a school Shalaghar has not checked, also its own pupil on the roll whose PEN stands on its record alone; anything but eleven digits is a 422 naming pen",
         "description": "Roles: ADMIN, PRINCIPAL.",
         "security": [
           {
@@ -97780,7 +97917,7 @@
     },
     "/api/v1/office/admissions/applications/{applicationId}/admit": {
       "post": {
-        "summary": "Give the seat: pupil account, membership, enrolment, the applicant as guardian, the pupil record and the fee plan in one transaction; already admitted is answered as it stands",
+        "summary": "Give the seat: pupil account, membership, enrolment, the applicant as guardian, the pupil record and the fee plan in one transaction; already admitted is answered as it stands; at a school Shalaghar has not checked, the application's PEN is kept on the school's record and not put on the account it makes",
         "description": "Roles: ADMIN, PRINCIPAL. Only at an institution of kind SCHOOL or JUNIOR_COLLEGE; elsewhere 404.",
         "security": [
           {

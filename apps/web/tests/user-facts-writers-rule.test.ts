@@ -8,7 +8,9 @@
  * rule cannot read it (a variable, or a spread of anything but an object literal or a constant of the same file declared
  * as one), and an upsert's `create` and `update` are read as its data; and no raw statement updates "User" (a row lock,
  * SELECT … FOR UPDATE, is no update). A PEN reaches an account that exists through assignPen (src/lib/pen.ts) alone,
- * which is called from three files besides its own, each of which asks the limit, and from no other way in its own file.
+ * which is called from four files besides its own, each of which asks the limit but the move at the check
+ * (src/lib/superuser.ts), which runs only at a school just checked, where the limit never holds, and from no other way
+ * in its own file.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -25,8 +27,16 @@ const WRITERS: Record<string, string> = {
   "src/lib/pen.ts": "assignPen, the one writer of a PEN onto an account that exists",
 };
 
-/** The files that call assignPen besides its own, each of which asks rule 1's limit before it writes. */
-const PEN_CALLERS = ["src/lib/intake.ts", "src/lib/pen-changes.ts", "src/lib/pupil-records.ts"];
+/** The files that call assignPen besides its own, each with its reason. */
+const PEN_CALLERS: Record<string, string> = {
+  "src/lib/intake.ts": "the intake's first PEN on an account it links, asking rule 1's limit",
+  "src/lib/pen-changes.ts": "a correction of a PEN, its head and guardian having agreed, asking rule 1's limit",
+  "src/lib/pupil-records.ts": "the record's first PEN, asking rule 1's limit",
+  // Exempt from asking the limit: the move runs only at a school just checked, where the limit never holds.
+  "src/lib/superuser.ts": "the move at the check (decision 0013): a school's kept PENs onto its pupils' accounts, made only after the mark is written",
+};
+/** The callers exempt from asking rule 1's limit, each for the reason its line above gives, and the one function of each whose calls the exemption covers. */
+const LIMIT_EXEMPT: Record<string, string> = { "src/lib/superuser.ts": "moveKeptPens" };
 const LIMIT_CALLS = new Set(["uncheckedSchoolRefusal", "uncheckedSchoolLimitHolds"]);
 
 /** User's relation fields on every model, read from the schema: a write through one of them is a write of User. */
@@ -45,7 +55,16 @@ function sourceFiles(dir: string): string[] {
 }
 
 type Finding = { file: string; line: number; text: string };
-type Call = { file: string; name: string };
+type Call = { file: string; name: string; fn: string | null };
+/** The name of the function a node stands in: a declared function, a method, or an arrow or function expression given to a variable. */
+function enclosing(node: ts.Node): string | null {
+  for (let p = node.parent; p; p = p.parent) {
+    if (ts.isFunctionDeclaration(p) && p.name) return p.name.text;
+    if (ts.isMethodDeclaration(p) && ts.isIdentifier(p.name)) return p.name.text;
+    if ((ts.isArrowFunction(p) || ts.isFunctionExpression(p)) && ts.isVariableDeclaration(p.parent) && ts.isIdentifier(p.parent.name)) return p.parent.name.text;
+  }
+  return null;
+}
 type Write = Finding & { facts: string[]; unread: string[] };
 
 const all = (node: ts.Node): ts.Node[] => [node, ...node.getChildren().flatMap(all)];
@@ -129,7 +148,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } 
     if (ts.isCallExpression(n)) {
       const callee = n.expression;
       const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : null;
-      if (name === "assignPen" || (name && LIMIT_CALLS.has(name))) calls.push({ file, name });
+      if (name === "assignPen" || (name && LIMIT_CALLS.has(name))) calls.push({ file, name, fn: enclosing(n) });
     }
     // Another model's write, whose data may hold a nested write of User.
     if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ["create", "createMany", "update", "updateMany", "upsert"].includes(n.expression.name.text)) {
@@ -200,16 +219,18 @@ describe("who writes a person's date of birth, legal name and PEN (decision 0013
     expect(raws.map((r) => `${r.file}:${r.line} ${r.text}`)).toEqual([]);
   });
 
-  it("a PEN reaches an account that exists through assignPen alone, called from three files besides its own and from no other way in its own", () => {
+  it("a PEN reaches an account that exists through assignPen alone, called from the four listed files besides its own and from no other way in its own", () => {
     expect(writes.some((w) => w.file === "src/lib/pen.ts" && w.facts.includes("penNumber"))).toBe(true);
     const callers = [...new Set(calls.filter((c) => c.name === "assignPen").map((c) => c.file))].sort();
-    expect(callers).toEqual(PEN_CALLERS);
+    expect(callers).toEqual(Object.keys(PEN_CALLERS).sort());
     // The one write naming the PEN is assignPen's, in pen.ts.
     expect(writes.filter((w) => w.facts.includes("penNumber")).map((w) => w.file)).toEqual(["src/lib/pen.ts"]);
   });
 
-  it("each file that calls assignPen asks rule 1's limit", () => {
+  it("each file that calls assignPen asks rule 1's limit, but the move at the check", () => {
     const asking = new Set(calls.filter((c) => LIMIT_CALLS.has(c.name)).map((c) => c.file));
-    expect(PEN_CALLERS.filter((file) => !asking.has(file))).toEqual([]);
+    // Exempt only where every call of assignPen in the file stands in the one function its exemption names.
+    const exempt = (file: string) => file in LIMIT_EXEMPT && calls.filter((c) => c.file === file && c.name === "assignPen").every((c) => c.fn === LIMIT_EXEMPT[file]);
+    expect(Object.keys(PEN_CALLERS).filter((file) => !exempt(file) && !asking.has(file))).toEqual([]);
   });
 });

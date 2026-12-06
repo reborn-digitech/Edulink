@@ -5,7 +5,7 @@ import type { OperatorAuditQuery } from "@edulink/contracts";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { AccessError } from "@/lib/tenancy";
 import { db } from "@/lib/db";
-import { accessHistory, getSchool, listAdminInvites, listAppAdmins, listServerAudit } from "@/lib/superuser";
+import { accessHistory, getSchool, keptBackAt, listAdminInvites, listAppAdmins, listServerAudit } from "@/lib/superuser";
 import { actionKey } from "@/lib/safety-labels";
 import { subscriptionViews } from "@/lib/subscriptions";
 import { apiRefused } from "@/lib/api-reads/admin";
@@ -28,14 +28,17 @@ const text = (v: unknown): string | null => (typeof v === "string" && v.trim() ?
 export async function operatorSchoolDetail(ctx: ActiveContext, schoolId: string) {
   const school = await getSchool(ctx, schoolId);
   if (!school) return null;
-  // Read without binding the school: the OperatorAccess policy lets the
-  // operator read these rows directly, so opening this page records no visit —
-  // the web's school page records none either; only looking inside does.
+  // Read without binding the school: the OperatorAccess policy lets the operator read
+  // these rows directly, and reading them records no visit; the list of pupils below is
+  // read inside a checked school, and that records one.
   const [invites, access] = await Promise.all([listAdminInvites(ctx, schoolId), accessHistory(schoolId, 20)]);
   // The commercial record (2026-10-02): the subscription, the contact and the partner, from the same row.
   const partner = school.commissionPartnerId ? await db.commissionPartner.findUnique({ where: { id: school.commissionPartnerId }, select: { id: true, name: true, percentTenths: true } }) : null;
   const views = subscriptionViews({ ...school, commissionPartner: partner });
+  // Read inside the school through the operator's recorded visit, at a checked school alone (decision 0013).
+  const keptBack = await keptBackAt(ctx, school.id, Boolean(school.verifiedAt));
   return {
+    keptBack,
     school: {
       id: school.id,
       name: school.name,

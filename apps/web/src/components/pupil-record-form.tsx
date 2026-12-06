@@ -156,11 +156,17 @@ export function PupilRecordForm({ view, required, optional, filing = [], admin =
 
   const readOnly = office ? !view.canEdit : !asking;
 
-  const field = (f: PupilRecordField, hint: string | undefined) => {
+  const field = (f: PupilRecordField, given: string | undefined) => {
     const label = t(`pupilRecord.${f}` as TranslationKey);
+    // A number this school keeps on its own record until Shalaghar has checked it (decision 0013) is said so under the
+    // field to the office, in place of the field's hint and of its locked note.
+    const keptHere = f === "penNumber" && view.penOnRecordOnly ? t(view.penOnRecordAtCollege ? "pupilRecord.penOnRecordOnlyCollege" : "pupilRecord.penOnRecordOnly") : null;
+    const hint = keptHere ?? given;
     if (f === "penNumber" && !view.penEditable) {
-      // Shown, never typed: the office entered it once, or has yet to.
-      const locked = values.penNumber ? t(admin ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin");
+      // Shown, never typed: the office entered it once, or has yet to. Of a number kept on the school's own record, a pupil
+      // and a guardian read only that the office entered it.
+      const familyKept = view.penOnRecordAtCollege ? "pupilRecord.penOnRecordFamilyCollege" : "pupilRecord.penOnRecordFamily";
+      const locked = keptHere ? (office ? keptHere : t(familyKept)) : values.penNumber ? t(admin ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin");
       return <TextField key={f} label={label} hint={locked} value={values.penNumber || "—"} readOnly disabled autoComplete="off" data-testid={`record-${f}`} data-locked="true" />;
     }
     const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setValues((v) => ({ ...v, [f]: e.target.value }));

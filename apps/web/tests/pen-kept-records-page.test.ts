@@ -1,0 +1,146 @@
+/**
+ * THE OFFICE'S RECORDS PAGE MARKS AND LISTS THE PUPILS WHOSE RECORD HOLDS A PEN THAT IS NOT ON THEIR ACCOUNT
+ * (src/app/(app)/admin/records/page.tsx, decision 0013). At a checked school a row whose record holds a PEN that is not on
+ * the pupil's account is marked, and a tab opens ?keptBack=1, the address the notice sent at the check opens: that view
+ * names every such pupil, one who has left among them, with no number. At a school the operator has not checked there is
+ * no tab and no mark. At a college the list's sentence names the college.
+ *
+ * As the database's owner, under an office's session of the suite's own (the cookies stood in for); the page is rendered
+ * whole, as tests/people-member-filter.test.ts renders the People list. ZZ schools and people of this suite's own, removed
+ * afterwards.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import * as React from "react";
+import { prerenderToNodeStream } from "react-dom/static";
+import { PrismaClient } from "@prisma/client";
+import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
+(globalThis as { React?: typeof React }).React = React;
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
+  usePathname: () => "/admin/records",
+  useSearchParams: () => new URLSearchParams(),
+}));
+import { createSession } from "@/lib/session";
+import RecordsPage from "@/app/(app)/admin/records/page";
+import { ToastProvider } from "@/components/ui/toast";
+import { I18nProvider } from "@/lib/i18n/provider";
+import { dictionaryAsset } from "@/lib/i18n/asset";
+
+const db = new PrismaClient();
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Kept Records ${TAG}`;
+const ids: Record<string, string> = {};
+const users: string[] = [];
+/** An eleven-digit number of this run's own. */
+const pen = (n: number) => `9${String(STAMP).slice(-8)}${String(n).padStart(2, "0")}`;
+const MARK = "PEN not on the account";
+const TAB = "PENs not on pupils’ accounts";
+const INTRO = "Pupils for whom this school’s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.";
+const INTRO_COLLEGE = "Students for whom this college’s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.";
+
+async function shell(child: React.ReactNode): Promise<string> {
+  const { prelude } = await prerenderToNodeStream(
+    React.createElement(I18nProvider, { locale: "en", href: dictionaryAsset("en").href } as Parameters<typeof I18nProvider>[0], React.createElement(ToastProvider, null, child)),
+  );
+  const chunks: Buffer[] = [];
+  for await (const chunk of prelude) chunks.push(Buffer.from(chunk as Uint8Array));
+  return Buffer.concat(chunks).toString("utf8").replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+}
+async function user(tag: string, data: Record<string, unknown> = {}): Promise<string> {
+  const id = (await db.user.create({ data: { name: `${PREFIX} ${tag}`, email: `zz-kept-records-${tag.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true, ...data }, select: { id: true } })).id;
+  users.push(id);
+  return (ids[tag] = id);
+}
+const school = async (tag: string, data: Record<string, unknown> = {}) =>
+  (ids[tag] = (
+    await db.school.create({
+      data: { isTestFixture: true, name: `${PREFIX} ${tag}`, slug: `zz-kept-records-${tag.toLowerCase()}-${STAMP}`, code: `ZKR${tag}${String(STAMP).slice(-6)}`, contactEmail: `zz-kept-records-${tag.toLowerCase()}-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", ...data },
+      select: { id: true },
+    })
+  ).id);
+const seat = async (userId: string, schoolId: string, role: string, data: Record<string, unknown> = {}) =>
+  (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE", ...data }, select: { id: true } })).id;
+/** A pupil of a school with the PEN `onRecord` on the school's record (none: no record) and `onAccount` on the account. */
+async function pupil(tag: string, at: string, onRecord: string | null, onAccount: string | null, data: Record<string, unknown> = {}) {
+  const membershipId = await seat(await user(tag, { penNumber: onAccount }), ids[at]!, "STUDENT", { studentCode: `STU-ZKR${tag.toUpperCase()}${TAG}`, ...data });
+  if (onRecord) await db.pupilRecord.create({ data: { schoolId: ids[at]!, studentMembershipId: membershipId, penNumber: onRecord } });
+  return (ids[`${tag}Seat`] = membershipId);
+}
+async function asOffice(tag: string, at: string) {
+  __resetCookies();
+  __setHeaders({});
+  await createSession(ids[tag]!, { schoolId: ids[at]!, role: "ADMIN" });
+}
+const page = async (params: Record<string, string>) => shell(await RecordsPage({ searchParams: Promise.resolve(params) }));
+/** The row of the records list that names the pupil. */
+const rowOf = (html: string, tag: string) => html.split("<li").find((li) => li.includes(`${PREFIX} ${tag}<`)) ?? "";
+
+beforeAll(async () => {
+  await school("C", { verifiedAt: new Date() });
+  await school("U");
+  await school("K", { verifiedAt: new Date(), kind: "COLLEGE" });
+  for (const [office, at] of [["OfficeC", "C"], ["OfficeU", "U"], ["OfficeK", "K"]] as const) await seat(await user(office), ids[at]!, "ADMIN");
+  await pupil("OnRoll", "C", pen(1), null);
+  await pupil("Left", "C", pen(2), null, { leftAt: new Date("2026-05-31T00:00:00.000Z") });
+  await pupil("Same", "C", pen(3), pen(3));
+  await pupil("Plain", "C", null, null);
+  await pupil("Waiting", "U", pen(4), null);
+  await pupil("Student", "K", pen(5), null);
+});
+
+afterAll(async () => {
+  __resetCookies();
+  __setHeaders({});
+  await db.session.deleteMany({ where: { userId: { in: users } } });
+  const schools = ["C", "U", "K"].map((k) => ids[k]).filter((id): id is string => Boolean(id));
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: users } }] } });
+  await db.pupilRecord.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.school.deleteMany({ where: { id: { in: schools } } });
+  await db.user.deleteMany({ where: { id: { in: users } } });
+  await db.$disconnect();
+});
+
+describe("the office's records page names the pupils whose record holds a PEN that is not on their account", () => {
+  it("at a checked school, a row whose record holds a PEN that is not on the pupil's account is marked, and a tab opens the list", async () => {
+    await asOffice("OfficeC", "C");
+    const html = await page({});
+    expect(rowOf(html, "OnRoll")).toContain(MARK);
+    expect([rowOf(html, "Same"), rowOf(html, "Plain")].map((row) => [row !== "", row.includes(MARK)])).toEqual([
+      [true, false],
+      [true, false],
+    ]);
+    expect(html.split(MARK).length - 1).toBe(1);
+    expect(html).toContain(`href="/admin/records?keptBack=1"`);
+    expect(html).toContain(TAB);
+  });
+
+  it("the list names every such pupil, one who has left among them, with no number", async () => {
+    await asOffice("OfficeC", "C");
+    const html = await page({ keptBack: "1" });
+    const list = html.slice(html.indexOf('data-testid="kept-back"'));
+    expect(html).toContain('data-testid="kept-back"');
+    expect(list).toContain(INTRO);
+    expect([`${PREFIX} OnRoll`, `${PREFIX} Left`, `${PREFIX} Same`, `${PREFIX} Plain`].map((name) => list.includes(`${name}<`))).toEqual([true, true, false, false]);
+    expect(rowOf(list, "Left")).toContain("the pupil has left");
+    expect(rowOf(list, "OnRoll")).not.toContain("the pupil has left");
+    expect([pen(1), pen(2)].filter((number) => html.includes(number))).toEqual([]);
+    expect(html.match(/<a [^>]*href="\/admin\/records\?keptBack=1"[^>]*>/)?.[0] ?? "").toContain('aria-current="page"');
+  });
+
+  it("at a school the operator has not checked, no tab opens such a list and no row is marked", async () => {
+    await asOffice("OfficeU", "U");
+    const html = await page({});
+    expect(rowOf(html, "Waiting")).not.toBe("");
+    expect([html.includes(MARK), html.includes("keptBack=1"), html.includes(TAB)]).toEqual([false, false, false]);
+  });
+
+  it("at a college, the list's sentence names the college", async () => {
+    await asOffice("OfficeK", "K");
+    const html = await page({ keptBack: "1" });
+    expect(html).toContain(INTRO_COLLEGE);
+    expect(html.slice(html.indexOf('data-testid="kept-back"'))).toContain(`${PREFIX} Student<`);
+  });
+});
