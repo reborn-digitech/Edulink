@@ -22,6 +22,9 @@ import type { ActiveContext } from "@/lib/session";
  *   * a report whose target no longer exists must still be listed and still be
  *     closable. A dangling row that cannot be cleared clogs the queue forever
  *     and trains admins to ignore it.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -54,6 +57,14 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Safety ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
 let admin: ActiveContext;
 let teacher: ActiveContext;
 let student: ActiveContext;
@@ -62,51 +73,79 @@ let otherSchoolAdmin: ActiveContext;
 let classId: string;
 let schoolId: string;
 
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-safety-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZSY${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-safety-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-safety-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, at: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId: at, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
+
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  schoolId = riverside.id;
+  schoolId = await school("A", "Europe/London");
+  const otherSchoolId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
+  // One person who is both the school's admin and the class's teacher.
+  const headUserId = await person("Admin Teacher");
+  const adminMembershipId = await place(headUserId, schoolId, "ADMIN");
+  const teacherMembershipId = await place(headUserId, schoolId, "TEACHER");
+  const otherAdminUserId = await person("Other Admin");
+  const otherAdminMembershipId = await place(otherAdminUserId, otherSchoolId, "ADMIN");
 
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId, role: "ADMIN" },
-  });
-  const priyaTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfield.id, role: "ADMIN" },
-  });
+  classId = (await db.class.create({ data: { schoolId, name: `${PREFIX} 5A`, joinCode: `ZZSY${String(STAMP).slice(-6)}` }, select: { id: true } })).id;
+  await db.classTeacher.create({ data: { classId, schoolId, teacherMembershipId, role: "LEAD", canTakeAttendance: true } });
+  const enrolled: { userId: string; membershipId: string }[] = [];
+  for (const n of [1, 2]) {
+    const userId = await person(`Pupil ${n}`);
+    const membershipId = await place(userId, schoolId, "STUDENT");
+    await db.enrollment.create({ data: { classId, schoolId, studentMembershipId: membershipId } });
+    enrolled.push({ userId, membershipId });
+  }
 
-  classId = (await db.classTeacher.findFirstOrThrow({ where: { teacherMembershipId: priyaTeacher.id } }))
-    .classId;
-
-  const enrolled = await db.enrollment.findMany({
-    where: { classId, status: "ACTIVE" },
-    include: { student: { select: { userId: true } } },
-    take: 2,
-  });
-
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId, role: "ADMIN" });
-  teacher = ctx({ userId: priya.id, membershipId: priyaTeacher.id, schoolId, role: "TEACHER" });
+  admin = ctx({ userId: headUserId, membershipId: adminMembershipId, schoolId, role: "ADMIN" });
+  teacher = ctx({ userId: headUserId, membershipId: teacherMembershipId, schoolId, role: "TEACHER" });
   student = ctx({
-    userId: enrolled[0]!.student.userId,
-    membershipId: enrolled[0]!.studentMembershipId,
+    userId: enrolled[0]!.userId,
+    membershipId: enrolled[0]!.membershipId,
     schoolId,
     role: "STUDENT",
   });
   otherStudent = ctx({
-    userId: enrolled[1]!.student.userId,
-    membershipId: enrolled[1]!.studentMembershipId,
+    userId: enrolled[1]!.userId,
+    membershipId: enrolled[1]!.membershipId,
     schoolId,
     role: "STUDENT",
   });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfield.id,
+    userId: otherAdminUserId,
+    membershipId: otherAdminMembershipId,
+    schoolId: otherSchoolId,
     role: "ADMIN",
   });
 
@@ -115,23 +154,38 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await cleanup();
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, the buckets its people and school used, by name, then what hangs on its places and classes, the places, the
+  // schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  const buckets = [
+    ...(student ? [`report:${student.user.id}`] : []),
+    ...(otherStudent ? [`report:${otherStudent.user.id}`] : []),
+    ...(teacher?.membershipId ? [`post:${teacher.membershipId}`] : []),
+    ...(schoolId ? [`report-urgent:${schoolId}`] : []),
+  ];
+  await db.rateLimit.deleteMany({ where: { bucket: { in: buckets } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
 /**
- * Removes ALL reports for the test school, not just ones pointing at TEST posts.
- *
- * Narrower cleanup was not enough: these tests assert on *counts*, so a single
- * stray report left by manual poking around — including one whose target was
- * deleted, which no title-based filter can find — silently inflates every count
- * and fails the suite for the wrong reason. The seed creates no reports, so
- * clearing the school's reports is safe and makes the suite self-contained.
+ * Removes ALL reports at the suite's own school, not just ones pointing at TEST posts: these tests assert on *counts*,
+ * and a report whose target was deleted is found by no title-based filter. The school is the suite's own, so clearing
+ * its reports touches nothing else; the posts it clears are the suite's own posts at that school.
  */
 async function cleanup() {
+  if (!schoolId) return;
   await db.report.deleteMany({ where: { schoolId } });
 
   const posts = await db.post.findMany({
-    where: { title: { startsWith: "TEST safety" } },
+    where: { schoolId, title: { startsWith: "TEST safety" } },
     select: { id: true },
   });
   const ids = posts.map((p) => p.id);
@@ -370,7 +424,7 @@ describe("tenant isolation", () => {
   });
 
   it("refuses a cross-school takedown even with a real post id", async () => {
-    const postId = (await db.post.findFirstOrThrow({ where: { title: "TEST safety isolation" } })).id;
+    const postId = (await db.post.findFirstOrThrow({ where: { schoolId, title: "TEST safety isolation" } })).id;
     await expect(
       removeContent(otherSchoolAdmin, { targetType: "POST", targetId: postId, note: "nope" }),
     ).rejects.toBeInstanceOf(AccessError);
@@ -381,7 +435,7 @@ describe("tenant isolation", () => {
   });
 
   it("does not let a cross-school dismiss close the reports", async () => {
-    const postId = (await db.post.findFirstOrThrow({ where: { title: "TEST safety isolation" } })).id;
+    const postId = (await db.post.findFirstOrThrow({ where: { schoolId, title: "TEST safety isolation" } })).id;
     await dismissReports(otherSchoolAdmin, {
       targetType: "POST",
       targetId: postId,
@@ -394,6 +448,15 @@ describe("tenant isolation", () => {
 });
 
 describe("audit log", () => {
+  // The school's own trail, made to hold what these cases read: more rows than a page may hold, and, after them, a row
+  // whose actor no longer exists.
+  beforeAll(async () => {
+    await db.auditLog.createMany({ data: Array.from({ length: 501 }, (_, i) => ({ schoolId, action: "zz.safety.filler", targetId: `zz-safety-filler-${STAMP}-${i}` })) });
+    const goneUserId = await person("Gone");
+    await db.auditLog.create({ data: { schoolId, actorUserId: goneUserId, action: "zz.safety.gone", targetId: `zz-safety-gone-${STAMP}` } });
+    await db.user.delete({ where: { id: goneUserId } });
+  });
+
   it("records the resolution and is school-scoped", async () => {
     await cleanup();
     const postId = await makePost("TEST safety audited");
