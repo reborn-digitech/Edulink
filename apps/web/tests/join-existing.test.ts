@@ -11,6 +11,10 @@ import { SCHOOL_CODE_JOINS } from "@/lib/rate-limit";
  * their own id; asking and being let in twice makes no second membership; a
  * parent's account and a staff account at that school are refused with a
  * sentence.
+ *
+ * On a ZZ school of the suite's own, with its own ZZ people; everything it writes is at that school, on those people or
+ * on the account its sign-up wizard case makes, which it finds by the stamped name it gives, and all of it is removed
+ * afterwards.
  */
 
 const db = new PrismaClient();
@@ -43,15 +47,38 @@ function ctx(over: Partial<ActiveContext> & { userId: string; name: string }): A
   };
 }
 
-const PUPIL_EMAIL = "pupil.jx.unit@riverside.test";
-const PARENT_EMAIL = "parent.jx.unit@riverside.test";
-let riversideId: string;
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug and code, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Join Existing ${TAG}`;
+/** The name the wizard's case gives its child: "ZZ Wizard Pupil", whose first twelve letters make the handle the case expects, then the run's tag. */
+const WIZARD_NAME = `ZZ Wizard Pupil ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
+let aId: string;
 let classId: string;
 let classCode: string;
 let pupilUserId: string;
 let parentUserId: string;
-let tomUserId: string;
+let teacherUserId: string;
 let office: ActiveContext;
+
+async function person(tag: string, extra: { birthdate?: Date } = {}) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-join-existing-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true, ...extra },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
 
 /** Asks with the code, as the pupil, and has the office let them in. */
 async function joinAndBeLetIn(): Promise<void> {
@@ -64,50 +91,63 @@ async function joinAndBeLetIn(): Promise<void> {
 }
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  riversideId = riverside.id;
-  const klass = await db.class.upsert({
-    where: { joinCode: "ZZZ-JOIN" },
-    create: { schoolId: riversideId, name: "ZZ Join Test Class", gradeLevel: "5", joinCode: "ZZZ-JOIN" },
-    update: { archivedAt: null },
+  aId = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} A`,
+        slug: `zz-join-existing-a-${TAG}`,
+        code: `ZZJXA${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-join-existing-a-${STAMP}@test.invalid`,
+        timezone: "Europe/London",
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(aId);
+  const klass = await db.class.create({
+    data: { schoolId: aId, name: "ZZ Join Test Class", gradeLevel: "5", joinCode: `ZZJXC${String(STAMP).slice(-6)}` },
   });
   classId = klass.id;
   classCode = klass.joinCode;
 
-  const pupil =
-    (await db.user.findUnique({ where: { email: PUPIL_EMAIL } })) ??
-    (await db.user.create({ data: { email: PUPIL_EMAIL, name: "ZZ Join Pupil", prefs: "{}", birthdate: new Date("2014-02-02T00:00:00Z") } }));
-  pupilUserId = pupil.id;
-  await db.membership.deleteMany({ where: { userId: pupil.id } });
+  // The pupil, on an account of their own with no place anywhere.
+  pupilUserId = await person("Pupil", { birthdate: new Date("2014-02-02T00:00:00Z") });
 
-  const parent =
-    (await db.user.findUnique({ where: { email: PARENT_EMAIL } })) ??
-    (await db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Join Parent", prefs: "{}" } }));
-  parentUserId = parent.id;
-  // The parent guards some real pupil at Riverside.
-  const anyPupil = await db.membership.findFirstOrThrow({ where: { schoolId: riversideId, role: "STUDENT", status: "ACTIVE" } });
-  await db.guardianship.upsert({
-    where: { parentUserId_studentMembershipId: { parentUserId: parent.id, studentMembershipId: anyPupil.id } },
-    create: { parentUserId: parent.id, studentMembershipId: anyPupil.id, studentSchoolId: riversideId, status: "ACTIVE" },
-    update: { status: "ACTIVE" },
+  // A parent's account: it guards a pupil of the school.
+  parentUserId = await person("Parent");
+  const guardedPupilId = await place(await person("Guarded Pupil"), aId, "STUDENT");
+  await db.guardianship.create({
+    data: { parentUserId, studentMembershipId: guardedPupilId, studentSchoolId: aId, status: "ACTIVE" },
   });
 
-  tomUserId = (await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } })).id;
-
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const priyaAdmin = await db.membership.findFirstOrThrow({ where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" } });
-  office = ctx({ userId: priya.id, name: "Priya", membershipId: priyaAdmin.id, schoolId: riversideId, role: "ADMIN" });
-  await db.joinRequest.deleteMany({ where: { userId: { in: [pupil.id, parent.id] } } });
+  // A teacher of the school, and the office: its admin.
+  teacherUserId = await person("Teacher");
+  await place(teacherUserId, aId, "TEACHER");
+  const officeUserId = await person("Office");
+  const officeMembershipId = await place(officeUserId, aId, "ADMIN");
+  office = ctx({ userId: officeUserId, name: `${PREFIX} Office`, membershipId: officeMembershipId, schoolId: aId, role: "ADMIN" });
 });
 
 afterAll(async () => {
-  await db.notification.deleteMany({ where: { OR: [{ userId: pupilUserId }, { titleKey: { startsWith: "joinRequests." }, titleVars: { contains: "ZZ Join" } }] } });
-  await db.joinRequest.deleteMany({ where: { userId: { in: [pupilUserId, parentUserId, tomUserId] } } });
-  await db.enrollment.deleteMany({ where: { classId } });
-  await db.membership.deleteMany({ where: { userId: pupilUserId } });
-  await db.guardianship.deleteMany({ where: { parentUserId } });
-  await db.user.deleteMany({ where: { email: { in: [PUPIL_EMAIL, PARENT_EMAIL] } } });
-  await db.class.deleteMany({ where: { id: classId } });
+  // The suite's own alone, by its lists, with the accounts its wizard case made, found by the stamped name it gave them:
+  // its school's log and the rows with no school whose actor is one of those people, their notices, the pupil's join
+  // bucket, then the join requests, records, guardianships, enrolments, class and places at its school, the school and
+  // the people.
+  const wizard = (await db.user.findMany({ where: { name: WIZARD_NAME }, select: { id: true } })).map((u) => u.id);
+  const everyone = [...madePeople, ...wizard];
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: everyone } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: everyone } } });
+  if (pupilUserId) await db.rateLimit.deleteMany({ where: { bucket: `join-school:${pupilUserId}` } });
+  await db.joinRequest.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.schoolRecord.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: everyone } } });
   await db.$disconnect();
 });
 
@@ -127,7 +167,7 @@ describe("joining with a code on an existing account", () => {
     await joinAndBeLetIn();
     expect(await db.user.count()).toBe(before);
 
-    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: riversideId, role: "STUDENT" } });
+    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: aId, role: "STUDENT" } });
     expect(m.status).toBe("ACTIVE");
     expect(m.studentCode).toMatch(/^STU-/);
     expect(await db.enrollment.count({ where: { classId, studentMembershipId: m.id, status: "ACTIVE" } })).toBe(1);
@@ -136,13 +176,13 @@ describe("joining with a code on an existing account", () => {
 
   it("asking and being let in again enrols again without a second membership", async () => {
     await joinAndBeLetIn();
-    expect(await db.membership.count({ where: { userId: pupilUserId, schoolId: riversideId, role: "STUDENT" } })).toBe(1);
+    expect(await db.membership.count({ where: { userId: pupilUserId, schoolId: aId, role: "STUDENT" } })).toBe(1);
   });
 
   it("⚠ coming back after leaving withdraws the old certificate, so a later departure can be recorded", async () => {
     const { recordDeparture } = await import("@/lib/school-record");
     const admin = office;
-    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: riversideId, role: "STUDENT" } });
+    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: aId, role: "STUDENT" } });
 
     expect((await recordDeparture(admin, m.id, { reason: "LEFT" })).ok).toBe(true);
     expect(await db.schoolRecord.count({ where: { studentMembershipId: m.id } })).toBe(1);
@@ -161,12 +201,12 @@ describe("joining with a code on an existing account", () => {
   });
 
   it("⚠ coming back after a suspension clears the stamp and the reason with the status", async () => {
-    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: riversideId, role: "STUDENT" } });
+    const m = await db.membership.findFirstOrThrow({ where: { userId: pupilUserId, schoolId: aId, role: "STUDENT" } });
     await db.membership.update({ where: { id: m.id }, data: { status: "SUSPENDED", suspendedAt: new Date(), suspendedReason: "test" } });
 
     // A paused pupil can no longer ask (TA-178): the request was filed before the pause, and the office lets them in.
     const { decideJoin } = await import("@/lib/join-requests");
-    const request = await db.joinRequest.create({ data: { schoolId: riversideId, userId: pupilUserId, classId, via: "CLASS" } });
+    const request = await db.joinRequest.create({ data: { schoolId: aId, userId: pupilUserId, classId, via: "CLASS" } });
     await decideJoin(office, request.id, "APPROVE");
     const after = await db.membership.findUniqueOrThrow({ where: { id: m.id } });
     expect(after.status).toBe("ACTIVE");
@@ -185,18 +225,18 @@ describe("joining with a code on an existing account", () => {
 
   it("⚠ refuses a member of staff at that school", async () => {
     const { joinWithMyAccount } = await import("@/app/join/actions");
-    // Tom guards a seeded pupil too, so the parent rule fires first for him;
-    // the staff rule is tested on a user who only holds a post here.
-    current = ctx({ userId: tomUserId, name: "Tom" });
+    // A teacher of the school is refused; then the office, whose sentence
+    // names the parent rule if they guard a child and the staff rule if not.
+    current = ctx({ userId: teacherUserId, name: `${PREFIX} Teacher` });
     expect((await joinWithMyAccount(classCode)).ok).toBe(false);
 
-    const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-    const priyaGuards = await db.guardianship.count({ where: { parentUserId: priya.id, status: "ACTIVE" } });
-    current = ctx({ userId: priya.id, name: "Priya" });
+    const officeUser = await db.user.findUniqueOrThrow({ where: { id: office.user.id } });
+    const officeGuards = await db.guardianship.count({ where: { parentUserId: officeUser.id, status: "ACTIVE" } });
+    current = ctx({ userId: officeUser.id, name: office.user.name });
     const result = await joinWithMyAccount(classCode);
     expect(result.ok).toBe(false);
-    expect(result.errors._form).toMatch(priyaGuards > 0 ? /parent/i : /staff post/i);
-    expect(await db.membership.count({ where: { userId: priya.id, schoolId: riversideId, role: "STUDENT" } })).toBe(0);
+    expect(result.errors._form).toMatch(officeGuards > 0 ? /parent/i : /staff post/i);
+    expect(await db.membership.count({ where: { userId: officeUser.id, schoolId: aId, role: "STUDENT" } })).toBe(0);
   });
 
   it("⚠ refuses when nobody is signed in", async () => {
@@ -210,11 +250,11 @@ describe("⚠ the sign-up wizard, for a child with no account", () => {
   it("makes the account and a request — and no membership, no enrolment, nothing of the school", async () => {
     const { joinAsStudent } = await import("@/app/join/actions");
     current = null;
-    const result = await joinAsStudent({ schoolCode: classCode, name: "ZZ Wizard Pupil", avatarKey: "preset:fox-sunset", birthdate: "2015-06-01", password: "Plum-Kettle-Orbit-42" });
+    const result = await joinAsStudent({ schoolCode: classCode, name: WIZARD_NAME, avatarKey: "preset:fox-sunset", birthdate: "2015-06-01", password: "Plum-Kettle-Orbit-42" });
     expect(result.ok, JSON.stringify(result.errors)).toBe(true);
     expect(result.redirectTo).toMatch(/^\/join\/waiting\?handle=zzwizardpupi\./);
 
-    const made = await db.user.findFirstOrThrow({ where: { name: "ZZ Wizard Pupil" }, orderBy: { createdAt: "desc" } });
+    const made = await db.user.findFirstOrThrow({ where: { name: WIZARD_NAME }, orderBy: { createdAt: "desc" } });
     try {
       expect(made.isMinor).toBe(true);
       expect(await db.membership.count({ where: { userId: made.id } })).toBe(0);
@@ -222,11 +262,11 @@ describe("⚠ the sign-up wizard, for a child with no account", () => {
         status: "PENDING",
         via: "CLASS",
         classId,
-        schoolId: riversideId,
+        schoolId: aId,
       });
     } finally {
-      await db.notification.deleteMany({ where: { titleVars: { contains: "ZZ Wizard" } } });
-      await db.auditLog.deleteMany({ where: { actorUserId: made.id } });
+      await db.notification.deleteMany({ where: { userId: { in: madePeople }, titleVars: { contains: "ZZ Wizard" } } });
+      await db.auditLog.deleteMany({ where: { actorUserId: made.id, OR: [{ schoolId: aId }, { schoolId: null }] } });
       await db.user.deleteMany({ where: { id: made.id } });
     }
   });
@@ -241,7 +281,7 @@ describe("⚠ a school code", () => {
 
   it("is limited per ACCOUNT, not only per address: the fifth join in a day is the last", async () => {
     const { joinWithMyAccount } = await import("@/app/join/actions");
-    const riverside = await db.school.findFirstOrThrow({ where: { id: riversideId }, select: { code: true } });
+    const ownSchool = await db.school.findFirstOrThrow({ where: { id: aId }, select: { code: true } });
     const bucket = `join-school:${pupilUserId}`;
     await db.rateLimit.deleteMany({ where: { bucket } });
     // Not on the roll: a pupil already there is told so, and asks for nothing.
@@ -251,9 +291,9 @@ describe("⚠ a school code", () => {
     current = ctx({ userId: pupilUserId, name: "ZZ Join Pupil" });
     try {
       for (let i = 0; i < SCHOOL_CODE_JOINS.limit; i += 1) {
-        expect(await joinWithMyAccount(riverside.code)).toMatchObject({ ok: true });
+        expect(await joinWithMyAccount(ownSchool.code)).toMatchObject({ ok: true });
       }
-      const refused = await joinWithMyAccount(riverside.code);
+      const refused = await joinWithMyAccount(ownSchool.code);
       expect(refused.ok).toBe(false);
       expect(refused.errors.code).toMatch(/too many/i);
     } finally {
