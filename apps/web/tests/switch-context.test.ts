@@ -16,9 +16,20 @@ import { hashToken, generateToken } from "@/lib/crypto";
  * constants.ts) and is proved by an ACTIVE Guardianship instead. That means it
  * takes a *different* branch from every other role — one that had no test.
  * A branch that grants a role and has never run is worth pinning.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
+
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Switch ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
 
 let teacherUserId: string;
 let teacherSchoolId: string;
@@ -27,24 +38,66 @@ let parentUserId: string;
 let sessionId: string;
 let parentSessionId: string;
 
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-switch-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZSW${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-switch-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-switch-${tag.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  teacherSchoolId = riverside.id;
-  otherSchoolId = oakfield.id;
+  teacherSchoolId = await school("A", "Europe/London");
+  // The second school, where the teacher holds no place.
+  otherSchoolId = await school("B", "America/New_York");
 
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  teacherUserId = tom.id;
+  teacherUserId = await person("Teacher");
+  await db.membership.create({ data: { userId: teacherUserId, schoolId: teacherSchoolId, role: "TEACHER", status: "ACTIVE" } });
 
-  const parent = await db.user.findUniqueOrThrow({ where: { email: "parent@example.com" } });
-  parentUserId = parent.id;
+  // A parent whose one ACTIVE guardianship is of a pupil at the first school.
+  const pupilUserId = await person("Pupil");
+  const pupilMembershipId = (
+    await db.membership.create({ data: { userId: pupilUserId, schoolId: teacherSchoolId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })
+  ).id;
+  parentUserId = await person("Parent");
+  await db.guardianship.create({ data: { parentUserId, studentMembershipId: pupilMembershipId, studentSchoolId: teacherSchoolId, status: "ACTIVE" } });
 
   sessionId = (await session(teacherUserId)).id;
   parentSessionId = (await session(parentUserId)).id;
 });
 
 afterAll(async () => {
-  await db.session.deleteMany({ where: { id: { in: [sessionId, parentSessionId] } } });
+  // The suite's own alone, by its lists: the sessions of its people, its schools' log and the rows with no school written
+  // by its people, their notices, the guardianships and places at its schools, then the schools and the people.
+  await db.session.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -72,7 +125,7 @@ describe("roles proved by a membership", () => {
   });
 
   it("⚠ refuses a role the user does not hold", async () => {
-    // Tom teaches. He is not an admin, and asking nicely must not make him one.
+    // The teacher teaches, is not an admin, and asking nicely must not make them one.
     const ok = await setActiveContext(sessionId, teacherUserId, {
       schoolId: teacherSchoolId,
       role: "ADMIN",
@@ -84,7 +137,7 @@ describe("roles proved by a membership", () => {
   });
 
   it("⚠ refuses the right role at the wrong school", async () => {
-    // The whole point of the second seeded school: "is a teacher somewhere" must
+    // The whole point of the second school: "is a teacher somewhere" must
     // never be enough.
     const ok = await setActiveContext(sessionId, teacherUserId, {
       schoolId: otherSchoolId,
@@ -118,15 +171,15 @@ describe("PARENT, which no membership proves", () => {
   });
 
   it("⚠ refuses someone with no active guardianship", async () => {
-    // A fresh account with no guardianship of ANY kind. This used to be Tom
-    // the teacher — until standin-guardian.ts made class teachers guardians of
-    // their unclaimed pupils, at which point Tom holding PARENT became the
-    // feature working rather than the check failing. The claim under test is
-    // unchanged: no active guardianship, no PARENT role.
+    // A fresh account with no guardianship of ANY kind. A class teacher is the
+    // stand-in guardian of their unclaimed pupils (standin-guardian.ts), so a
+    // teacher holding PARENT would be that feature working rather than the check
+    // failing. The claim under test: no active guardianship, no PARENT role.
     const nobody = await db.user.create({
-      data: { name: "ZZ No Guardianship", email: `zz-noguard-${Date.now()}@test.invalid` },
+      data: { name: "ZZ No Guardianship", email: `zz-switch-noguard-${STAMP}@test.invalid`, isTestFixture: true },
       select: { id: true },
     });
+    madePeople.push(nobody.id);
     const strayId = `zz-noguard-session-${Date.now()}`;
     await db.session.create({
       data: {
