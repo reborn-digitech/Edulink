@@ -25,6 +25,9 @@ import type { ActiveContext } from "@/lib/session";
  *   * a school can never end up with no admin;
  *   * a suspension is school-scoped and touches nothing else;
  *   * nothing is deleted.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -57,11 +60,17 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const SECOND_ADMIN_EMAIL = "second.admin.unit@riverside.test";
-const TWO_SCHOOL_EMAIL = "works.at.both.unit@example.test";
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Membership ${TAG}`;
+/** Every school, person and place the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+const madePlaces: string[] = [];
 
-let riversideId: string;
-let oakfieldId: string;
+let aId: string;
+let bId: string;
 let admin: ActiveContext;
 let otherSchoolAdmin: ActiveContext;
 let teacher: ActiveContext;
@@ -69,131 +78,126 @@ let teacherMembershipId: string;
 let studentMembershipId: string;
 let studentUserId: string;
 let adminMembershipId: string;
-let samMembershipId: string;
+let otherAdminMembershipId: string;
 
-/** A second admin, so the last-admin guard is not tripping on the seed's one. */
+/** A second admin, so the last-admin guard is not tripping on the first one alone. */
 let secondAdminMembershipId: string;
 
 /** Somebody with a membership in BOTH schools, for the blast-radius tests. */
 let bothSchoolsUserId: string;
-let bothAtRiverside: string;
-let bothAtOakfield: string;
+let bothAtA: string;
+let bothAtB: string;
+
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-membership-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZMB${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-membership-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-membership-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  const id = (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+  madePlaces.push(id);
+  return id;
+}
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({
-    where: { name: "Riverside Primary School" },
-  });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  riversideId = riverside.id;
-  oakfieldId = oakfield.id;
+  aId = await school("A", "Europe/London");
+  bId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
+  const adminUserId = await person("Admin");
+  const teacherUserId = await person("Teacher");
+  const otherAdminUserId = await person("Other Admin");
+  studentUserId = await person("Pupil");
 
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId: riversideId, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfieldId, role: "ADMIN" },
-  });
-  const someStudent = await db.membership.findFirstOrThrow({
-    where: { schoolId: riversideId, role: "STUDENT", status: "ACTIVE" },
-  });
+  adminMembershipId = await place(adminUserId, aId, "ADMIN");
+  teacherMembershipId = await place(teacherUserId, aId, "TEACHER");
+  otherAdminMembershipId = await place(otherAdminUserId, bId, "ADMIN");
+  studentMembershipId = await place(studentUserId, aId, "STUDENT");
 
-  adminMembershipId = priyaAdmin.id;
-  teacherMembershipId = tomTeacher.id;
-  samMembershipId = samAdmin.id;
-  studentMembershipId = someStudent.id;
-  studentUserId = someStudent.userId;
+  // The pupil's enrolment, one attendance mark and one mark, so that what "nothing is deleted" counts is there to count.
+  const classId = (await db.class.create({ data: { schoolId: aId, name: `${PREFIX} 5A`, joinCode: `ZZMB${String(STAMP).slice(-6)}` }, select: { id: true } })).id;
+  await db.enrollment.create({ data: { classId, schoolId: aId, studentMembershipId } });
+  const sessionId = (await db.attendanceSession.create({ data: { schoolId: aId, classId, dateKey: "2026-11-02" }, select: { id: true } })).id;
+  await db.attendanceRecord.create({ data: { sessionId, schoolId: aId, studentMembershipId, status: "PRESENT" } });
+  const assignmentId = (await db.assignment.create({ data: { schoolId: aId, classId, authorMembershipId: teacherMembershipId, title: `${PREFIX} paper` }, select: { id: true } })).id;
+  await db.grade.create({ data: { schoolId: aId, assignmentId, studentMembershipId } });
 
   admin = ctx({
-    userId: priya.id,
-    membershipId: priyaAdmin.id,
-    schoolId: riversideId,
+    userId: adminUserId,
+    membershipId: adminMembershipId,
+    schoolId: aId,
     role: "ADMIN",
   });
   teacher = ctx({
-    userId: tom.id,
-    membershipId: tomTeacher.id,
-    schoolId: riversideId,
+    userId: teacherUserId,
+    membershipId: teacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfieldId,
+    userId: otherAdminUserId,
+    membershipId: otherAdminMembershipId,
+    schoolId: bId,
     role: "ADMIN",
   });
 
-  // A second Riverside admin. Without one, every admin-suspension test would be
+  // A second admin at the first school. Without one, every admin-suspension test would be
   // testing the last-admin guard rather than the thing it meant to test.
-  const second =
-    (await db.user.findUnique({ where: { email: SECOND_ADMIN_EMAIL } })) ??
-    (await db.user.create({
-      data: { email: SECOND_ADMIN_EMAIL, name: "Second Admin", prefs: "{}" },
-    }));
-  secondAdminMembershipId = (
-    await db.membership.upsert({
-      where: {
-        userId_schoolId_role: { userId: second.id, schoolId: riversideId, role: "ADMIN" },
-      },
-      create: { userId: second.id, schoolId: riversideId, role: "ADMIN", status: "ACTIVE" },
-      update: { status: "ACTIVE", suspendedAt: null, suspendedReason: null },
-    })
-  ).id;
+  secondAdminMembershipId = await place(await person("Second Admin"), aId, "ADMIN");
 
   // One person, two schools. This is the case the whole design turns on.
-  const both =
-    (await db.user.findUnique({ where: { email: TWO_SCHOOL_EMAIL } })) ??
-    (await db.user.create({
-      data: { email: TWO_SCHOOL_EMAIL, name: "Works At Both", prefs: "{}" },
-    }));
-  bothSchoolsUserId = both.id;
-  bothAtRiverside = (
-    await db.membership.upsert({
-      where: { userId_schoolId_role: { userId: both.id, schoolId: riversideId, role: "TEACHER" } },
-      create: { userId: both.id, schoolId: riversideId, role: "TEACHER", status: "ACTIVE" },
-      update: { status: "ACTIVE", suspendedAt: null, suspendedReason: null },
-    })
-  ).id;
-  bothAtOakfield = (
-    await db.membership.upsert({
-      where: { userId_schoolId_role: { userId: both.id, schoolId: oakfieldId, role: "TEACHER" } },
-      create: { userId: both.id, schoolId: oakfieldId, role: "TEACHER", status: "ACTIVE" },
-      update: { status: "ACTIVE", suspendedAt: null, suspendedReason: null },
-    })
-  ).id;
+  bothSchoolsUserId = await person("Works At Both");
+  bothAtA = await place(bothSchoolsUserId, aId, "TEACHER");
+  bothAtB = await place(bothSchoolsUserId, bId, "TEACHER");
 });
 
-/** Everything back to ACTIVE, so no test can depend on another's leftovers. */
+/** Everything back to ACTIVE, so no test can depend on another's leftovers: the suite's own places alone. */
 afterEach(async () => {
   await db.membership.updateMany({
-    where: {
-      id: {
-        in: [
-          teacherMembershipId,
-          studentMembershipId,
-          adminMembershipId,
-          secondAdminMembershipId,
-          samMembershipId,
-          bothAtRiverside,
-          bothAtOakfield,
-        ],
-      },
-    },
+    where: { id: { in: madePlaces } },
     data: { status: "ACTIVE", suspendedAt: null, suspendedReason: null },
   });
 });
 
 afterAll(async () => {
-  await db.membership.deleteMany({
-    where: { user: { email: { in: [SECOND_ADMIN_EMAIL, TWO_SCHOOL_EMAIL] } } },
-  });
-  await db.user.deleteMany({ where: { email: { in: [SECOND_ADMIN_EMAIL, TWO_SCHOOL_EMAIL] } } });
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, then what hangs on its places and classes, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.grade.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.attendanceRecord.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.attendanceSession.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.assignment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -260,7 +264,7 @@ describe("⚠ a school can never end up with no admin", () => {
   });
 
   it("⚠ refuses to pause the last remaining admin", async () => {
-    // Take the second admin out first, so the seed's admin is genuinely alone.
+    // Take the second admin out first, so the first admin is genuinely alone.
     await db.membership.update({
       where: { id: secondAdminMembershipId },
       data: { status: "SUSPENDED", suspendedAt: new Date() },
@@ -270,7 +274,7 @@ describe("⚠ a school can never end up with no admin", () => {
       userId: (await db.membership.findUniqueOrThrow({ where: { id: secondAdminMembershipId } }))
         .userId,
       membershipId: secondAdminMembershipId,
-      schoolId: riversideId,
+      schoolId: aId,
       role: "ADMIN",
     });
 
@@ -313,7 +317,7 @@ describe("⚠ a school can never end up with no admin", () => {
     // So it blocks exactly one thing: the explicit lock in `suspendMembership`.
     const holder = db.$transaction(
       async (tx) => {
-        await tx.$queryRaw`SELECT id FROM "School" WHERE id = ${riversideId} FOR NO KEY UPDATE`;
+        await tx.$queryRaw`SELECT id FROM "School" WHERE id = ${aId} FOR NO KEY UPDATE`;
         await gate;
       },
       { timeout: 10_000 },
@@ -347,7 +351,7 @@ describe("⚠ a school can never end up with no admin", () => {
     const secondAdminCtx = ctx({
       userId: secondUserId,
       membershipId: secondAdminMembershipId,
-      schoolId: riversideId,
+      schoolId: aId,
       role: "ADMIN",
     });
 
@@ -359,7 +363,7 @@ describe("⚠ a school can never end up with no admin", () => {
     expect([a.ok, b.ok].filter(Boolean)).toHaveLength(1);
 
     const remaining = await db.membership.count({
-      where: { schoolId: riversideId, role: "ADMIN", status: "ACTIVE", leftAt: null },
+      where: { schoolId: aId, role: "ADMIN", status: "ACTIVE", leftAt: null },
     });
     expect(remaining).toBeGreaterThanOrEqual(1);
   });
@@ -369,26 +373,26 @@ describe("⚠ it is school-scoped, and nothing wider", () => {
   it("refuses a membership belonging to another school", async () => {
     // The id is real; it is simply not this admin's to touch. It must read as
     // "not in this school", never as somebody else's teacher.
-    const result = await suspendMembership(admin, samMembershipId, REASON);
+    const result = await suspendMembership(admin, otherAdminMembershipId, REASON);
     expect(result.ok).toBe(false);
 
-    const row = await db.membership.findUniqueOrThrow({ where: { id: samMembershipId } });
+    const row = await db.membership.findUniqueOrThrow({ where: { id: otherAdminMembershipId } });
     expect(row.status).toBe("ACTIVE");
   });
 
   it("⚠ pausing at one school leaves the same person's other school untouched", async () => {
-    // The reason `User.disabledAt` is not reachable from here. Riverside must
-    // not be able to lock somebody out of Oakfield.
-    await suspendMembership(admin, bothAtRiverside, REASON);
+    // The reason `User.disabledAt` is not reachable from here. One school must
+    // not be able to lock somebody out of another.
+    await suspendMembership(admin, bothAtA, REASON);
 
-    const atRiverside = await db.membership.findUniqueOrThrow({ where: { id: bothAtRiverside } });
-    const atOakfield = await db.membership.findUniqueOrThrow({ where: { id: bothAtOakfield } });
-    expect(atRiverside.status).toBe("SUSPENDED");
-    expect(atOakfield.status).toBe("ACTIVE");
+    const atA = await db.membership.findUniqueOrThrow({ where: { id: bothAtA } });
+    const atB = await db.membership.findUniqueOrThrow({ where: { id: bothAtB } });
+    expect(atA.status).toBe("SUSPENDED");
+    expect(atB.status).toBe("ACTIVE");
   });
 
   it("⚠ never touches the user account itself", async () => {
-    await suspendMembership(admin, bothAtRiverside, REASON);
+    await suspendMembership(admin, bothAtA, REASON);
     const user = await db.user.findUniqueOrThrow({ where: { id: bothSchoolsUserId } });
     // disabledAt is the global kill switch and belongs to whoever runs the
     // server. A school admin reaching it would be a privilege escalation.
@@ -472,13 +476,13 @@ describe("restoring", () => {
 
   it("⚠ refuses across a school boundary, same as pausing", async () => {
     await db.membership.update({
-      where: { id: samMembershipId },
+      where: { id: otherAdminMembershipId },
       data: { status: "SUSPENDED", suspendedAt: new Date() },
     });
-    const result = await reinstateMembership(admin, samMembershipId);
+    const result = await reinstateMembership(admin, otherAdminMembershipId);
     expect(result.ok).toBe(false);
 
-    const row = await db.membership.findUniqueOrThrow({ where: { id: samMembershipId } });
+    const row = await db.membership.findUniqueOrThrow({ where: { id: otherAdminMembershipId } });
     expect(row.status).toBe("SUSPENDED");
   });
 
@@ -492,18 +496,18 @@ describe("restoring", () => {
 
 describe("what the paused person is told", () => {
   it("names the school that paused them", async () => {
-    await suspendMembership(admin, bothAtRiverside, REASON);
+    await suspendMembership(admin, bothAtA, REASON);
     const schools = await suspendedSchoolsFor(bothSchoolsUserId);
 
     expect(schools).toHaveLength(1);
-    expect(schools[0]!.schoolName).toBe("Riverside Primary School");
+    expect(schools[0]!.schoolName).toBe(`${PREFIX} A`);
     expect(schools[0]!.at).not.toBeNull();
   });
 
   it("⚠ lists only the schools that paused them, not the ones that did not", async () => {
-    await suspendMembership(admin, bothAtRiverside, REASON);
+    await suspendMembership(admin, bothAtA, REASON);
     const schools = await suspendedSchoolsFor(bothSchoolsUserId);
-    expect(schools.map((s) => s.schoolId)).not.toContain(oakfieldId);
+    expect(schools.map((s) => s.schoolId)).not.toContain(bId);
   });
 
   it("says nothing at all for somebody who was never paused", async () => {
@@ -511,8 +515,8 @@ describe("what the paused person is told", () => {
   });
 
   it("goes quiet again once access is restored", async () => {
-    await suspendMembership(admin, bothAtRiverside, REASON);
-    await reinstateMembership(admin, bothAtRiverside);
+    await suspendMembership(admin, bothAtA, REASON);
+    await reinstateMembership(admin, bothAtA);
     expect(await suspendedSchoolsFor(bothSchoolsUserId)).toEqual([]);
   });
 });
