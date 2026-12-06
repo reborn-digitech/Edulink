@@ -70,8 +70,9 @@ export default async function DirectoryPage({
   // lose the difference between "we paused them" and "they moved school".
   const status =
     params.status === "SUSPENDED" ? "SUSPENDED" : params.status === "LEFT" ? "LEFT" : "ACTIVE";
-  // Page is user input; clamp it rather than trusting it into a skip.
-  const page = Math.max(1, Math.min(1000, Number.parseInt(params.page ?? "1", 10) || 1));
+  // Page is user input; clamp it rather than trusting it into a skip. At one member the list is that row, read from the
+  // first, whatever page was asked.
+  const page = typeof params.member === "string" && params.member.length > 0 ? 1 : Math.max(1, Math.min(1000, Number.parseInt(params.page ?? "1", 10) || 1));
 
   const classFilter = params.classId
     ? await db.class.findFirst({

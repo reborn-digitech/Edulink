@@ -87,6 +87,15 @@ describe("the office's People list opens at one member by id", () => {
     expect((await readWith({ member: ids.rowSeat!, status: "LEFT", role: "TEACHER", q: "nomatch" })).members.map((m) => m.membershipId)).toEqual([ids.rowSeat]);
   });
 
+  it("at the door and on the web's page, a member asked with a later page is found, on page 1", async () => {
+    const read2 = await readWith({ member: ids.rowSeat!, page: "2" });
+    expect([read2.members.length, read2.page], "the rows read, and the page answered").toEqual([1, 1]);
+    expect(read2.members[0]?.membershipId).toBe(ids.rowSeat);
+    const html = await shell(await DirectoryPage({ searchParams: Promise.resolve({ member: ids.rowSeat!, page: "2" }) }));
+    expect(html).toContain(`${PREFIX} Pupil`);
+    expect(html).toContain("Showing 1–1 of 1");
+  });
+
   it("on the web: the page opened at a member shows that row alone, a paused pupil's too, and at an id of another school shows nobody", async () => {
     let html = await shell(await DirectoryPage({ searchParams: Promise.resolve({ member: ids.rowSeat! }) }));
     expect(html).toContain(`${PREFIX} Pupil`);

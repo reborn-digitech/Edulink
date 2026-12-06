@@ -219,7 +219,8 @@ export async function adminPeople(
         scheduledDeparture: { select: { leaveOnKey: true } },
       },
       orderBy: filters.sort === "recent" ? { joinedAt: "desc" } : [{ user: { name: "asc" } }],
-      skip: (filters.page - 1) * PEOPLE_PAGE_SIZE,
+      // At one member the list is that row, read from the first, whatever page was asked.
+      skip: filters.member ? 0 : (filters.page - 1) * PEOPLE_PAGE_SIZE,
       take: PEOPLE_PAGE_SIZE,
     }),
     db.membership.count({ where }),
@@ -258,7 +259,7 @@ export async function adminPeople(
       pendingParentInvites: parentInvites.get(m.id) ?? [],
     })),
     total,
-    page: filters.page,
+    page: filters.member ? 1 : filters.page,
     pages: Math.max(1, Math.ceil(total / PEOPLE_PAGE_SIZE)),
     pageSize: PEOPLE_PAGE_SIZE,
     classes,
