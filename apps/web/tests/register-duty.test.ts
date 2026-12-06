@@ -26,6 +26,9 @@ import { formatDateKey } from "@/lib/dates";
  * So the tests below are in two halves that pull against each other: what must
  * be refused, and what must never be refusable. The second half is the one that
  * is easy to forget and expensive to get wrong.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -62,8 +65,16 @@ const TODAY = "2026-03-10";
 const YESTERDAY = "2026-03-09";
 const NEXT_WEEK = "2026-03-17";
 
-let riversideId: string;
-let oakfieldId: string;
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug and code, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Register Duty ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
+let aId: string;
+let bId: string;
 let classId: string;
 let otherSchoolClassId: string;
 
@@ -79,168 +90,165 @@ let otherTeacherMembershipId: string;
 let principalMembershipId: string;
 let otherSchoolMembershipId: string;
 
-const PRINCIPAL_EMAIL = "principal.duty.unit@riverside.test";
-const SPARE_TEACHER_EMAIL = "spare.teacher.duty.unit@riverside.test";
+const PRINCIPAL_EMAIL = `zz-register-duty-principal-${STAMP}@test.invalid`;
+const SPARE_TEACHER_EMAIL = `zz-register-duty-spare-teacher-${STAMP}@test.invalid`;
+
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-register-duty-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZRD${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-register-duty-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-register-duty-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({
-    where: { name: "Riverside Primary School" },
-  });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  riversideId = riverside.id;
-  oakfieldId = oakfield.id;
+  aId = await school("A", "Europe/London");
+  bId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
+  const adminUserId = await person("Admin");
+  const classTeacherUserId = await person("Class Teacher");
+  const otherAdminUserId = await person("Other Admin");
+  const adminMembershipId = await place(adminUserId, aId, "ADMIN");
+  classTeacherMembershipId = await place(classTeacherUserId, aId, "TEACHER");
+  otherSchoolMembershipId = await place(otherAdminUserId, bId, "ADMIN");
 
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId: riversideId, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfieldId, role: "ADMIN" },
-  });
-
-  classTeacherMembershipId = tomTeacher.id;
-  otherSchoolMembershipId = samAdmin.id;
-
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId: riversideId, role: "ADMIN" });
+  admin = ctx({ userId: adminUserId, membershipId: adminMembershipId, schoolId: aId, role: "ADMIN" });
   classTeacher = ctx({
-    userId: tom.id,
-    membershipId: tomTeacher.id,
-    schoolId: riversideId,
+    userId: classTeacherUserId,
+    membershipId: classTeacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfieldId,
+    userId: otherAdminUserId,
+    membershipId: otherSchoolMembershipId,
+    schoolId: bId,
     role: "ADMIN",
   });
 
   // A principal, so "senior but not on the register" can actually be tested.
-  const principalUser =
-    (await db.user.findUnique({ where: { email: PRINCIPAL_EMAIL } })) ??
-    (await db.user.create({
-      data: { email: PRINCIPAL_EMAIL, name: "The Principal", prefs: "{}" },
-    }));
-  const principalMembership = await db.membership.upsert({
-    where: {
-      userId_schoolId_role: {
-        userId: principalUser.id,
-        schoolId: riversideId,
-        role: "PRINCIPAL",
-      },
-    },
-    create: {
-      userId: principalUser.id,
-      schoolId: riversideId,
-      role: "PRINCIPAL",
-      status: "ACTIVE",
-    },
-    update: { status: "ACTIVE" },
-  });
-  principalMembershipId = principalMembership.id;
+  const principalUserId = await person("Principal");
+  principalMembershipId = await place(principalUserId, aId, "PRINCIPAL");
   principal = ctx({
-    userId: principalUser.id,
-    membershipId: principalMembership.id,
-    schoolId: riversideId,
+    userId: principalUserId,
+    membershipId: principalMembershipId,
+    schoolId: aId,
     role: "PRINCIPAL",
   });
 
-  // A class of this suite's OWN. Nothing here touches a seeded one.
+  // A class of this suite's OWN, at its own school.
   //
-  // THE SECOND TIME THIS FILE BROKE FOUR OTHERS. First it DELETED a seeded
-  // ClassTeacher row to get a teacher who was not on the class; then, fixed, it
-  // still ADDED Tom as class teacher of the first seeded class and never took
-  // him off — so `bulletin` and `files`, which use Tom as "a teacher of a
-  // different class", started letting him read what he should not. Adding is as
-  // destructive as deleting when the row is shared. The rule that actually holds
-  // is: make your own fixtures, touch nobody else's.
-  const klass = await db.class.upsert({
-    where: { joinCode: "ZZZ-DUTY" },
-    create: {
-      schoolId: riversideId,
+  // Adding a row to data the suite did not make is as destructive as deleting
+  // one: a class teacher added to a class that is not the suite's own changes
+  // who may read that class, as surely as a row taken away changes it. The rule
+  // that actually holds is: make your own fixtures, touch nobody else's.
+  const klass = await db.class.create({
+    data: {
+      schoolId: aId,
       name: "ZZ Register Duty Test Class",
       gradeLevel: "5",
-      joinCode: "ZZZ-DUTY",
+      joinCode: `ZZRDC${String(STAMP).slice(-6)}`,
     },
-    update: {},
+    select: { id: true },
   });
   classId = klass.id;
+  // Two more classes of the school, one live and one archived, so that the classes an admin may take are more than
+  // one, and an archived one is there to be left out.
+  await db.class.create({ data: { schoolId: aId, name: `${PREFIX} Second Class`, joinCode: `ZZRDE${String(STAMP).slice(-6)}` } });
+  await db.class.create({ data: { schoolId: aId, name: `${PREFIX} Archived Class`, joinCode: `ZZRDF${String(STAMP).slice(-6)}`, archivedAt: new Date() } });
 
-  const otherKlass = await db.class.findFirstOrThrow({ where: { schoolId: oakfieldId } });
+  // The other school's class, and a teacher there.
+  const otherKlass = await db.class.create({
+    data: { schoolId: bId, name: `${PREFIX} B Class`, joinCode: `ZZRDD${String(STAMP).slice(-6)}` },
+    select: { id: true },
+  });
   otherSchoolClassId = otherKlass.id;
+  await place(await person("Other Teacher"), bId, "TEACHER");
 
-  // Tom is the class teacher, with register duty.
-  const row = await db.classTeacher.upsert({
-    where: { classId_teacherMembershipId: { classId, teacherMembershipId: tomTeacher.id } },
-    create: {
+  // The class teacher, with register duty.
+  const row = await db.classTeacher.create({
+    data: {
       classId,
-      schoolId: riversideId,
-      teacherMembershipId: tomTeacher.id,
+      schoolId: aId,
+      teacherMembershipId: classTeacherMembershipId,
       role: "LEAD",
       canTakeAttendance: true,
     },
-    update: { canTakeAttendance: true, role: "LEAD" },
+    select: { id: true },
   });
   classTeacherRowId = row.id;
 
   // A teacher who is deliberately NOT on this class.
   //
-  // MADE, NOT BORROWED, and that was a real bug before it was a comment: this
-  // used to delete the seeded ClassTeacher row linking Priya to the class, which
-  // is shared fixture data. Four other suites read it, vitest runs files in
-  // parallel, and they started failing with "Student not found in your classes"
-  // — a failure in files that had not changed, caused by a setup step here.
-  // Test fixtures may add; deleting somebody else's is how a suite becomes
+  // MADE, NOT BORROWED: taking a teacher off a class that is not the suite's own,
+  // to get one who is not on it, changes a row the suite did not make.
+  // Fixtures are made; changing somebody else's is how a suite becomes
   // order-dependent.
-  const spare =
-    (await db.user.findUnique({ where: { email: SPARE_TEACHER_EMAIL } })) ??
-    (await db.user.create({
-      data: { email: SPARE_TEACHER_EMAIL, name: "Spare Teacher", prefs: "{}" },
-    }));
-  const spareMembership = await db.membership.upsert({
-    where: {
-      userId_schoolId_role: { userId: spare.id, schoolId: riversideId, role: "TEACHER" },
-    },
-    create: { userId: spare.id, schoolId: riversideId, role: "TEACHER", status: "ACTIVE" },
-    update: { status: "ACTIVE" },
-  });
-  otherTeacherMembershipId = spareMembership.id;
+  const spareUserId = await person("Spare Teacher");
+  otherTeacherMembershipId = await place(spareUserId, aId, "TEACHER");
   otherTeacher = ctx({
-    userId: spare.id,
-    membershipId: spareMembership.id,
-    schoolId: riversideId,
+    userId: spareUserId,
+    membershipId: otherTeacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
+
+  // A pupil of the school, for the case that refuses to name one.
+  await place(await person("Pupil"), aId, "STUDENT");
 });
 
 afterEach(async () => {
-  await db.attendanceCover.deleteMany({ where: { schoolId: { in: [riversideId, oakfieldId] } } });
+  await db.attendanceCover.deleteMany({ where: { schoolId: { in: madeSchools } } });
   // Cover now notifies the person covering, so the rows accumulate across tests
   // in this file and a count assertion would read its neighbours' work.
   await db.notification.deleteMany({
     where: { user: { email: { in: [PRINCIPAL_EMAIL, SPARE_TEACHER_EMAIL] } } },
   });
-  await db.classTeacher.update({
-    where: { id: classTeacherRowId },
-    data: { canTakeAttendance: true },
-  });
+  if (classTeacherRowId) {
+    await db.classTeacher.update({
+      where: { id: classTeacherRowId },
+      data: { canTakeAttendance: true },
+    });
+  }
 });
 
 afterAll(async () => {
-  await db.attendanceCover.deleteMany({ where: { schoolId: { in: [riversideId, oakfieldId] } } });
-  const made = [PRINCIPAL_EMAIL, SPARE_TEACHER_EMAIL];
-  await db.notification.deleteMany({ where: { user: { email: { in: made } } } });
-  await db.classTeacher.deleteMany({ where: { classId } });
-  await db.classTeacher.deleteMany({ where: { teacher: { user: { email: { in: made } } } } });
-  await db.membership.deleteMany({ where: { user: { email: { in: made } } } });
-  await db.user.deleteMany({ where: { email: { in: made } } });
-  await db.class.deleteMany({ where: { id: classId } });
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, then what hangs on its places and classes, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.attendanceCover.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -426,12 +434,12 @@ describe("⚠ cover", () => {
   });
 
   it("⚠ refuses to name somebody who is not staff at this school", async () => {
-    const oakfieldTeacher = await db.membership.findFirstOrThrow({
-      where: { schoolId: oakfieldId, role: "TEACHER" },
+    const otherSchoolTeacher = await db.membership.findFirstOrThrow({
+      where: { schoolId: bId, role: "TEACHER" },
     });
     const result = await arrangeCover(admin, {
       classId,
-      coveringMembershipId: oakfieldTeacher.id,
+      coveringMembershipId: otherSchoolTeacher.id,
       fromDateKey: TODAY,
       toDateKey: TODAY,
     });
@@ -440,7 +448,7 @@ describe("⚠ cover", () => {
 
   it("⚠ refuses to name a pupil", async () => {
     const pupil = await db.membership.findFirstOrThrow({
-      where: { schoolId: riversideId, role: "STUDENT", status: "ACTIVE" },
+      where: { schoolId: aId, role: "STUDENT", status: "ACTIVE" },
     });
     const result = await arrangeCover(admin, {
       classId,
@@ -554,19 +562,15 @@ describe("⚠ cover", () => {
   it("does not notify when the cover was refused", async () => {
     // A membership from another school: refused, and nobody hears about it.
     //
-    // ⚠ A REAL MEMBERSHIP OF OAKFIELD, not a mangled id. This used to be
-    // `principalMembershipId.replace(/.$/, "x")` — the principal's own id with
-    // its last character overwritten — on the assumption that the result names
-    // nobody. A cuid ends in a random base36 character, so roughly one run in
-    // thirty-six it already ended in "x", the "bogus" id WAS the principal's,
-    // cover was arranged for real, and this test failed on both of its
-    // assertions in a file nobody had touched. The odds were the only thing
-    // holding it up.
+    // ⚠ A REAL MEMBERSHIP OF THE OTHER SCHOOL, not a mangled id. An id made by
+    // changing a character of a real one can name a real row, and then cover is
+    // arranged for real and the test is about something else.
     //
-    // Sam's Oakfield membership is refused for the reason the test is actually
-    // about — `arrangeCover` looks the covering member up `schoolId`-scoped, so
-    // somebody else's staff cannot be put on this register — rather than for
-    // the incidental reason that a made-up string matches no row.
+    // The other school's admin's membership is refused for the reason the test
+    // is actually about — `arrangeCover` looks the covering member up
+    // `schoolId`-scoped, so somebody else's staff cannot be put on this register
+    // — rather than for the incidental reason that a made-up string matches no
+    // row.
     const result = await arrangeCover(admin, {
       classId,
       coveringMembershipId: otherSchoolMembershipId,
@@ -602,14 +606,14 @@ describe("the lists the pages are built from", () => {
       toDateKey: TODAY,
     });
 
-    const takers = await registerTakersFor(riversideId, classId, TODAY);
+    const takers = await registerTakersFor(aId, classId, TODAY);
     expect(takers.classTeachers).toContain(classTeacherMembershipId);
     expect(takers.covering).toContain(otherTeacherMembershipId);
   });
 
   it("leaves a withdrawn teacher out of the list", async () => {
     await setAttendanceRight(admin, classTeacherRowId, false);
-    const takers = await registerTakersFor(riversideId, classId, TODAY);
+    const takers = await registerTakersFor(aId, classId, TODAY);
     expect(takers.classTeachers).not.toContain(classTeacherMembershipId);
   });
 
@@ -633,7 +637,7 @@ describe("the lists the pages are built from", () => {
   });
 
   it("gives an admin every class in their school", async () => {
-    const all = await db.class.count({ where: { schoolId: riversideId, archivedAt: null } });
+    const all = await db.class.count({ where: { schoolId: aId, archivedAt: null } });
     expect(await classesIMayTake(admin, TODAY)).toHaveLength(all);
   });
 
