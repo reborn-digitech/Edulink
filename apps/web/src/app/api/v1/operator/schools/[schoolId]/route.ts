@@ -1,4 +1,4 @@
-import { okSchema, operatorSchoolDetailSchema, operatorSchoolUpdateBodySchema } from "@edulink/contracts";
+import { okSchema, operatorSchoolDetailQuerySchema, operatorSchoolDetailSchema, operatorSchoolUpdateBodySchema } from "@edulink/contracts";
 import { AccessError, requireApiOperator } from "@/lib/tenancy";
 import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { updateSchool } from "@/lib/superuser";
@@ -6,12 +6,18 @@ import { operatorRefused, operatorSchoolDetail } from "@/lib/api-reads/operator-
 
 type Params = { params: Promise<{ schoolId: string }> };
 
-/** GET /api/v1/operator/schools/{schoolId} — one school: its details, its admin invitations, and who has opened it. */
-export async function GET(_request: Request, { params }: Params) {
+/**
+ * GET /api/v1/operator/schools/{schoolId} — one school: its details, its admin invitations, and who has opened it; with
+ * ?keptBack=1, at a checked school, the pupils whose record holds a PEN that is not on their account (decision 0013), read
+ * through the operator's recorded visit.
+ */
+export async function GET(request: Request, { params }: Params) {
   try {
     const ctx = await requireApiOperator();
     const { schoolId } = await params;
-    const detail = await operatorSchoolDetail(ctx, schoolId);
+    const query = operatorSchoolDetailQuerySchema.safeParse(Object.fromEntries(new URL(request.url).searchParams));
+    if (!query.success) return apiInvalid(query);
+    const detail = await operatorSchoolDetail(ctx, schoolId, { keptBack: query.data.keptBack === "1" });
     if (!detail) throw new AccessError("root.noSuchSchool", "NOT_FOUND");
     return ok(operatorSchoolDetailSchema.parse(detail));
   } catch (error) {

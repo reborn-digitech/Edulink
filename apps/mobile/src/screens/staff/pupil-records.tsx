@@ -12,9 +12,10 @@ import { Pill, Tabs } from "../family/shared";
 import { fieldList, useOfficeRecordChanges } from "../shared/pupil-record";
 import { formatDateKey } from "./shared";
 import { useCollege } from "@/lib/institution";
+import { useSessionIfAny } from "@/lib/session";
 
 const PATH = "/api/v1/office/pupil-records";
-type Filter = "all" | "missing";
+type Filter = "all" | "missing" | "keptBack";
 const PEN_RE = /^\d{11}$/;
 
 /**
@@ -38,16 +39,19 @@ export function PupilRecords() {
   const router = useRouter();
   const qc = useQueryClient();
   const { locale } = useLocale();
-  const [filter, setFilter] = useState<Filter>("missing");
-  // Opened by the notice sent at the check (decision 0013): the list too, of every pupil whose record holds a PEN that is
-  // not on their account.
-  const keptBack = useLocalSearchParams<{ keptBack?: string }>().keptBack === "1";
+  // At a checked school a third filter opens the list of every pupil whose record holds a PEN that is not on their account
+  // (decision 0013), and the notice sent at the check opens the screen on it; the list is drawn at a checked school alone.
+  const session = useSessionIfAny();
+  const checked = session?.status === "signed-in" && session.me.schoolChecked === true;
+  const fromNotice = useLocalSearchParams<{ keptBack?: string }>().keptBack === "1";
+  const [chosen, setFilter] = useState<Filter>(fromNotice ? "keptBack" : "missing");
+  const filter: Filter = chosen === "keptBack" && !checked ? "missing" : chosen;
   const query = useQuery({
-    queryKey: ["office", "pupil-records", filter, keptBack],
+    queryKey: ["office", "pupil-records", filter],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const params = [filter === "missing" ? "missing=1" : null, keptBack ? "keptBack=1" : null].filter(Boolean).join("&");
-      return officeRecordsSchema.parse(unwrap(await api().get(`${PATH}${params ? `?${params}` : ""}`)));
+      const params = filter === "missing" ? "?missing=1" : filter === "keptBack" ? "?keptBack=1" : "";
+      return officeRecordsSchema.parse(unwrap(await api().get(`${PATH}${params}`)));
     },
   });
   const ask = useMutation({
@@ -118,18 +122,6 @@ export function PupilRecords() {
               </Text>
             ) : null}
           </Card>
-          {d.keptBack ? (
-            <Card title={t("pupilRecord.penKeptBackList")} testID="kept-back">
-              <Text variant="sm" tone="muted">
-                {t(college ? "pupilRecord.penKeptBackIntroCollege" : "pupilRecord.penKeptBackIntro")}
-              </Text>
-              {d.keptBack.map((p) => (
-                <Text key={p.studentMembershipId} variant="sm">
-                  {[p.studentName, p.className, p.left ? t("root.keptPenLeft") : null].filter(Boolean).join(" · ")}
-                </Text>
-              ))}
-            </Card>
-          ) : null}
           <View style={{ flexDirection: "row", gap: th.space[3], flexWrap: "wrap" }}>
             <Stat label={t("pupilRecord.allPupils")} value={d.total} />
             <Stat label={t("pupilRecord.complete")} value={d.complete} tone={d.complete > 0 ? "ok" : "fg"} />
@@ -142,10 +134,32 @@ export function PupilRecords() {
             tabs={[
               { key: "missing", label: t("pupilRecord.onlyMissing"), count: d.incomplete },
               { key: "all", label: t("pupilRecord.allPupils"), count: d.total },
+              ...(checked ? [{ key: "keptBack" as const, label: t(college ? "pupilRecord.penKeptBackListCollege" : "pupilRecord.penKeptBackList") }] : []),
             ]}
           />
-          {d.incomplete > 0 ? <Button label={t("pupilRecord.askFamilies")} variant="secondary" busy={ask.isPending} onPress={() => ask.mutate(undefined)} /> : null}
-          {d.total === 0 ? (
+          {filter === "keptBack" ? (
+            <Card title={t(college ? "pupilRecord.penKeptBackListCollege" : "pupilRecord.penKeptBackList")} testID="kept-back">
+              <Text variant="sm" tone="muted">
+                {t(college ? "pupilRecord.penKeptBackIntroCollege" : "pupilRecord.penKeptBackIntro")}
+              </Text>
+              {/* The answer before this filter's carries no list: the card waits for its own. */}
+              {d.keptBack === undefined ? (
+                <Loading />
+              ) : d.keptBack.length === 0 ? (
+                <Text variant="sm" testID="kept-back-none">
+                  {t(college ? "pupilRecord.penKeptBackNoneCollege" : "pupilRecord.penKeptBackNone")}
+                </Text>
+              ) : (
+                d.keptBack.map((p) => (
+                  <Text key={p.studentMembershipId} variant="sm">
+                    {[p.studentName, p.className, p.left ? t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft") : null].filter(Boolean).join(" · ")}
+                  </Text>
+                ))
+              )}
+            </Card>
+          ) : null}
+          {filter !== "keptBack" && d.incomplete > 0 ? <Button label={t("pupilRecord.askFamilies")} variant="secondary" busy={ask.isPending} onPress={() => ask.mutate(undefined)} /> : null}
+          {filter === "keptBack" ? null : d.total === 0 ? (
             <Empty icon="users" title={t("pupilRecord.noPupils")} body={t("pupilRecord.noPupilsBody")} action={<Button label={t(college ? "qaInterface.admitStudents" : "action.admitPupils")} variant="secondary" onPress={() => router.push("/(app)/intake" as never)} />} />
           ) : d.rows.length === 0 ? (
             <Empty icon="checkCircle" title={t("pupilRecord.complete")} body={t("pupilRecord.officeIntro")} action={<Button label={t("pupilRecord.allPupils")} variant="secondary" onPress={() => setFilter("all")} />} />

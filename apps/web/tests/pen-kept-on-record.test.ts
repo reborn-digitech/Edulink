@@ -8,12 +8,14 @@
  * school's certificate and filing print the record's number; the record's number sent back unchanged while the account
  * holds none enters nothing (at a checked school, in tests/pen-move-at-check-app-role.test.ts); and at a checked school the
  * save, the intake's new account and an admission put the number on the account as before (the intake's link, in
- * tests/intake-first-pen-with-row.test.ts).
+ * tests/intake-first-pen-with-row.test.ts). A save that enters a first PEN reads the school's mark once before its
+ * first write, and an intake list once for the whole list.
  *
  * As the database's owner (tests/setup.ts). ZZ schools and people of this suite's own, removed afterwards.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";
+import { db as appDb } from "@/lib/db";
 import { savePupilRecord, pupilRecordFor } from "@/lib/pupil-records";
 import { admitPupils } from "@/lib/intake";
 import { admit } from "@/lib/admissions";
@@ -59,6 +61,26 @@ const recordPen = async (membershipId: string) => (await db.pupilRecord.findUniq
 const penSet = (membershipId: string) => db.auditLog.count({ where: { action: "pen.set", targetId: membershipId } });
 const row = (name: string, className: string, extra: Partial<IntakeRow>): IntakeRow =>
   ({ line: 2, name, birthdateKey: BORN, className, pupilEmail: null, guardianEmail: null, guardianName: null, relation: "PARENT", studentCode: null, pen: null, admissionDateKey: null, ...extra }) as IntakeRow;
+/**
+ * The library's reads of a school's mark (src/lib/unchecked-school.ts's schoolMark, its one select), counted, with the
+ * count at each write of a pupil record. `stop` leaves both spies in place handing every call to the client's own method:
+ * a spy restored on the client's model method leaves that method undefined for the cases after it.
+ */
+function markReads() {
+  const read = appDb.school.findUnique.bind(appDb.school);
+  const write = appDb.pupilRecord.upsert.bind(appDb.pupilRecord);
+  const mark = JSON.stringify({ verifiedAt: true, kind: true });
+  const seen = { count: 0, atWrite: [] as number[] };
+  const reads = vi.spyOn(appDb.school, "findUnique").mockImplementation(((args: { select?: unknown }) => {
+    if (JSON.stringify(args?.select) === mark) seen.count += 1;
+    return read(args as never);
+  }) as never);
+  const writes = vi.spyOn(appDb.pupilRecord, "upsert").mockImplementation(((args: unknown) => {
+    seen.atWrite.push(seen.count);
+    return write(args as never);
+  }) as never);
+  return { seen, stop: () => { reads.mockImplementation(read as never); writes.mockImplementation(write as never); } };
+}
 
 beforeAll(async () => {
   await school("U");
@@ -126,6 +148,33 @@ describe("at a school the operator has not checked, a first PEN stays on the sch
     expect([await accountPen(ids.First!), await recordPen(seat.First!)]).toEqual([null, null]);
     await expect(savePupilRecord(ctx("HeadU", "U", "PRINCIPAL"), seat.First!, { penNumber: pen() })).rejects.toMatchObject({ key: "pupilRecord.penOnlyAdmin" });
     expect([await accountPen(ids.First!), await recordPen(seat.First!)]).toEqual([null, null]);
+  });
+
+  it("a save that enters a first PEN reads the school's mark once before its first write, for the limit and for where the PEN goes", async () => {
+    await person("Once");
+    await place("Once", "U");
+    const counted = markReads();
+    try {
+      await savePupilRecord(ctx("OfficeU", "U", "ADMIN"), seat.Once!, { penNumber: pen() });
+    } finally {
+      counted.stop();
+    }
+    expect(counted.seen.atWrite).toEqual([1]);
+  });
+
+  it("an intake list reads the school's mark once, and hands it to each row's limit", async () => {
+    await person("BackOnce");
+    await place("BackOnce", "U", "STUDENT", { studentCode: `STU-ZKBKON${String(STAMP).slice(-5)}`, leftAt: new Date("2026-04-30T00:00:00.000Z") });
+    const counted = markReads();
+    let outcomes: string[] = [];
+    try {
+      const res = await admitPupils(ctx("OfficeU", "U", "ADMIN"), [row(`${PREFIX} BackOnce`, `${PREFIX} U 6A`, { pen: pen(), studentCode: `STU-ZKBKON${String(STAMP).slice(-5)}` })]);
+      outcomes = res.outcomes.map((o) => o.status);
+    } finally {
+      counted.stop();
+    }
+    expect(outcomes).toEqual(["admitted"]);
+    expect(counted.seen.count).toBe(1);
   });
 
   it("the record's view says the number stands on the record alone, and the head reads it so too", async () => {

@@ -290,7 +290,7 @@ A teacher of the class reads the card; the office and the head write it. A pupil
 
 "Pupil records" at `/admin/records` says which records are complete enough to issue a certificate or cut a filing ("Complete", "{count} missing", "Still blank: {fields}", "Still blank for the filing: {fields}").
 
-1. Filter "All pupils", "Complete", "Only incomplete" or "Missing for the filing".
+1. Filter "All pupils", "Complete", "Only incomplete" or "Missing for the filing". Once your school is checked, "PENs not on pupils’ accounts" lists every pupil whose record holds a PEN that is not on the pupil's account, those who have left among them, and says so when there is none; at a college, "PENs not on students’ accounts".
 2. Press "Ask the families" to ask every incomplete pupil's family, or "Ask this family" on one row. They send the details from their phone.
 3. Under "Changes families have asked for" read each change ("{field}: {from} → {to}") and press "Approve and update" or "Decline" with "A sentence for the family (optional)". A family cannot change a record itself.
 4. "Edit the record" on a pupil (`/admin/records/{membershipId}`) corrects it yourself: the parents, the place of birth, "Category", "Religion", the admission register, the last school and the UDISE+ fields; "Save the record".

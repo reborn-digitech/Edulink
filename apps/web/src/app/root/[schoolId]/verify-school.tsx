@@ -28,6 +28,8 @@ export const KEPT_PEN_REASON: Record<KeptPenReason, TranslationKey> = {
   SHARED_HERE: "root.keptPenSharedHere",
   COULD_NOT_WRITE: "root.keptPenCouldNotWrite",
 };
+/** The reason's words, a pupil who has left being a student who has left at a college. */
+export const keptPenReason = (reason: KeptPenReason, atCollege: boolean): TranslationKey => (reason === "LEFT" && atCollege ? "root.keptPenLeftCollege" : KEPT_PEN_REASON[reason]);
 
 export function VerifySchool({ schoolId, verified }: { schoolId: string; verified: boolean }) {
   const t = useT();
@@ -67,7 +69,7 @@ export function VerifySchool({ schoolId, verified }: { schoolId: string; verifie
               <p>{answer.leftOut.length === 1 ? t("root.pensLeftOutOne") : t("root.pensLeftOut", { count: answer.leftOut.length })}</p>
               <ul className="list-disc pl-5 text-fg-muted">
                 {answer.leftOut.map((line) => (
-                  <li key={line.membershipId}>{t("root.keptPenLine", { name: line.name, code: line.studentCode ?? "—", reason: t(KEPT_PEN_REASON[line.reason]) })}</li>
+                  <li key={line.membershipId}>{t("root.keptPenLine", { name: line.name, code: line.studentCode ?? "—", reason: t(keptPenReason(line.reason, answer.atCollege)) })}</li>
                 ))}
               </ul>
             </>

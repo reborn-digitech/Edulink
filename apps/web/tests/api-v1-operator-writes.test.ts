@@ -31,11 +31,15 @@ const STAMP = Date.now();
 const HOME_NAME = `ZZ V1OW Home ${STAMP}`;
 const TARGET_NAME = `ZZ V1OW Target ${STAMP}`;
 const CREATED_NAME = `ZZ V1OW Created ${STAMP}`;
+const LIST_NAME = `ZZ V1OW Listed ${STAMP}`;
 const CANDIDATE_EMAIL = `zz-v1ow-candidate-${STAMP}@test.invalid`;
 
 let homeSchoolId = "";
 let targetSchoolId = "";
 let createdSchoolId = "";
+// A checked school of this file's own whose one pupil's record holds a PEN that is not on the pupil's account.
+let listSchoolId = "";
+let listPupilUserId = "";
 let teacherUserId = "";
 let operatorUserId = "";
 let candidateUserId = "";
@@ -111,13 +115,13 @@ beforeAll(async () => {
 
 afterAll(async () => {
   __resetCookies();
-  const users = [teacherUserId, operatorUserId, candidateUserId, expertUserId, blankExpertUserId, targetAdminUserId, targetHeadUserId].filter(Boolean);
+  const users = [teacherUserId, operatorUserId, candidateUserId, expertUserId, blankExpertUserId, targetAdminUserId, targetHeadUserId, listPupilUserId].filter(Boolean);
   await db.session.deleteMany({ where: { userId: { in: users } } });
   await db.expertProfile.deleteMany({ where: { userId: { in: users } } });
   await db.membership.deleteMany({ where: { userId: { in: users } } });
   await db.user.deleteMany({ where: { id: { in: users } } });
   // Invitations and the operator's visits cascade with their school.
-  await db.school.deleteMany({ where: { OR: [{ id: { in: [homeSchoolId, targetSchoolId, createdSchoolId].filter(Boolean) } }, { name: CREATED_NAME }] } });
+  await db.school.deleteMany({ where: { OR: [{ id: { in: [homeSchoolId, targetSchoolId, createdSchoolId, listSchoolId].filter(Boolean) } }, { name: CREATED_NAME }] } });
   await db.$disconnect();
 });
 
@@ -172,6 +176,26 @@ describe("as the operator", () => {
     expect(body.invites).toEqual([]);
     expect(Array.isArray(body.access)).toBe(true);
     expect((await schoolGet(get("/schools/nope"), params({ schoolId: "nope" }))).status).toBe(404);
+  });
+
+  it("at a checked school the pupils whose record holds a PEN that is not on their account are read only when asked, and only that read records a visit", async () => {
+    listSchoolId = (await db.school.create({ data: { name: LIST_NAME, slug: `zz-v1ow-l-${STAMP}`, code: `ZL${String(STAMP).slice(-6)}`, contactEmail: `zz-v1ow-l-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", verifiedAt: new Date() }, select: { id: true } })).id;
+    listPupilUserId = (await db.user.create({ data: { name: "ZZ V1OW Listed Pupil", email: `zz-v1ow-listed-${STAMP}@test.invalid` }, select: { id: true } })).id;
+    const seat = (await db.membership.create({ data: { userId: listPupilUserId, schoolId: listSchoolId, role: "STUDENT", status: "ACTIVE", studentCode: `ZV1OW-L-${String(STAMP).slice(-5)}` }, select: { id: true } })).id;
+    await db.pupilRecord.create({ data: { schoolId: listSchoolId, studentMembershipId: seat, penNumber: `9${String(STAMP).slice(-10)}` } });
+    const visits = () => db.operatorAccess.count({ where: { schoolId: listSchoolId, userId: operatorUserId } });
+    const school = params({ schoolId: listSchoolId });
+    const plain = await schoolGet(get(`/schools/${listSchoolId}`), school);
+    expect(plain.status).toBe(200);
+    expect(operatorSchoolDetailSchema.parse(await plain.json()).keptBack).toBeUndefined();
+    expect(await visits()).toBe(0);
+    const asked = await schoolGet(get(`/schools/${listSchoolId}?keptBack=1`), school);
+    expect(asked.status).toBe(200);
+    expect(operatorSchoolDetailSchema.parse(await asked.json()).keptBack).toEqual([{ studentMembershipId: seat, studentName: "ZZ V1OW Listed Pupil", className: null, left: false }]);
+    expect(await visits()).toBe(1);
+    // A value of the flag other than 1 is refused, and reads nothing.
+    expect((await schoolGet(get(`/schools/${listSchoolId}?keptBack=yes`), school)).status).toBe(422);
+    expect(await visits()).toBe(1);
   });
 
   it("corrects the details; a grade range upside down is a 422 with the lib's sentence", async () => {

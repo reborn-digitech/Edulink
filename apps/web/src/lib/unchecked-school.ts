@@ -62,11 +62,12 @@ export type UncheckedSchoolRefusalKey = "refusal.schoolNotCheckedYet" | "refusal
 /**
  * The limit, answered as the refusal its writers give (decision 0013, rule 1): null where it does not hold, and where it
  * holds the sentence that Shalaghar has not checked this school, or this college, yet, and that this cannot be done here
- * until it has, which says nothing of the person. The school's kind is read with its mark, in the one read.
+ * until it has, which says nothing of the person. The school's kind is read with its mark, in the one read. A writer that
+ * has read the mark for the same write hands it in, and it is used in place of a read of its own.
  */
-export async function uncheckedSchoolRefusal(schoolId: string, userId: string): Promise<UncheckedSchoolRefusalKey | null> {
+export async function uncheckedSchoolRefusal(schoolId: string, userId: string, given?: { checked: boolean; college: boolean }): Promise<UncheckedSchoolRefusalKey | null> {
   if (isInTenantTransaction()) throw new Error("uncheckedSchoolRefusal: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
-  const mark = await schoolMark(schoolId);
+  const mark = given ?? (await schoolMark(schoolId));
   if (mark.checked) return null;
   if (!(await hasLifeElsewhere(userId, schoolId))) return null;
   return mark.college ? "refusal.collegeNotCheckedYet" : "refusal.schoolNotCheckedYet";

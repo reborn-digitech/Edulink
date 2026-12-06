@@ -36,8 +36,9 @@ export const OPERATOR: Endpoint[] = [
   {
     method: "GET",
     path: "/api/v1/operator/schools/{schoolId}",
-    summary: "One school: its details, its admin invitations, and every time the operator opened it; at a checked school, the pupils whose record's PEN is not on their account, read through a recorded visit",
+    summary: "One school: its details, its admin invitations, and every time the operator opened it; with ?keptBack=1, at a checked school, the pupils whose record's PEN is not on their account, read through a recorded visit",
     access: "operator",
+    request: c.operatorSchoolDetailQuerySchema,
     response: c.operatorSchoolDetailSchema,
     // A read: every sweep role expects 403, and nothing changes if one did not.
     sample: (f) => `/api/v1/operator/schools/${f.schoolId}`,

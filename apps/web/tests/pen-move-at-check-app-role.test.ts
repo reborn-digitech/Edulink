@@ -6,14 +6,15 @@
  * named, by the pupil's name and code and why, never by the number. The school's admins are told where any was left out;
  * the office's list and the operator's page name them, the operator's read recorded as a visit. Withdrawing takes
  * nothing back; and the write goes onto an account only where, at the write itself, the account still holds no PEN and
- * no other account holds the number.
+ * no other account holds the number. The mark is written on the condition, in the write itself, that it is not yet as
+ * asked, and the check's answer counts the numbers moved and names the records left out as the move itself found them.
  *
  * Most suites connect as the OWNER (tests/setup.ts), where the unbound read of a school's pupils passes. Here src/lib/db.ts
  * connects as the app role (DATABASE_URL put back to it before anything imports db.ts); fixtures are written and read back
  * through a second, owner client. Skipped where the configuration has one role. Each case that reads the first school's
  * check gives that check itself where it has not been given, so that it runs alone too; the two cases of a write that
- * meets another's wait until pg_blocking_pids names a backend waiting on the other's, or three seconds at most. ZZ
- * schools and people of this suite's own, removed afterwards.
+ * meets another's wait until a backend is seen waiting on the other's (pg_blocking_pids), or three seconds at most, and
+ * require that it was seen. ZZ schools and people of this suite's own, removed afterwards.
  */
 import { inspect } from "node:util";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -34,6 +35,7 @@ const ENV = await vi.hoisted(async () => {
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { __setHeaders } from "../tests/stubs/next-headers";
 import { forTenant } from "@/lib/tenant-context";
+import { db } from "@/lib/db";
 import { keptBackAt, setSchoolVerified } from "@/lib/superuser";
 import { officeRecords, savePupilRecord } from "@/lib/pupil-records";
 import type { ActiveContext } from "@/lib/session";
@@ -84,17 +86,42 @@ const checked = async (at: string) => {
 /** The backend of a transaction, read inside it. */
 const backendOf = async (tx: Prisma.TransactionClient) => (await tx.$queryRaw<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`)[0]!.pid;
 /**
- * Until pg_blocking_pids names a backend waiting on `pid`, the other's (the move's write behind the other's row), or three
- * seconds at most: then the case goes on and its own checks say what the move did, so that where no write waits (as where
- * no move is made) it fails at them, and never passes for a write that did not meet the other's.
+ * Whether a backend is seen waiting on `pid`, the other's (the move's write behind the other's row): one whose
+ * pg_blocking_pids names `pid`. Read every 50 ms for three seconds at most; each of the two cases of a write that meets
+ * another's requires, as its last line, that it was seen.
  */
-async function waitsOnLock(pid: number): Promise<void> {
+async function waitsOnLock(pid: number): Promise<boolean> {
   const until = Date.now() + 3_000;
   while (Date.now() < until) {
     const [seen] = await owner.$queryRaw<{ n: number }[]>`SELECT count(*)::int AS n FROM pg_stat_activity WHERE ${pid} = ANY(pg_blocking_pids(pid))`;
-    if ((seen?.n ?? 0) > 0) return;
+    if ((seen?.n ?? 0) > 0) return true;
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
+  return false;
+}
+/**
+ * Whether `n` backends are seen waiting behind `pid`, the other's, each on it or on a backend that waits behind it (a
+ * second write behind the first), as pg_blocking_pids names what each one waits on. Read every 50 ms for three seconds
+ * at most; the case requires, as its last line, that they were seen.
+ */
+async function waitsBehind(pid: number, n: number): Promise<boolean> {
+  const until = Date.now() + 3_000;
+  while (Date.now() < until) {
+    const rows = await owner.$queryRaw<{ pid: number; blockers: number[] }[]>`SELECT pid, pg_blocking_pids(pid) AS blockers FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0`;
+    const behind = new Set<number>([pid]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const row of rows) {
+        if (!behind.has(row.pid) && row.blockers.some((blocker) => behind.has(blocker))) {
+          behind.add(row.pid);
+          grew = true;
+        }
+      }
+    }
+    if (behind.size - 1 >= n) return true;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  return false;
 }
 
 beforeAll(async () => {
@@ -251,10 +278,11 @@ describe.skipIf(!ENV.appUser)("at the check, a school's kept PENs go onto its pu
     let errors: string[] = [];
     let lines: string[] = [];
     let answer: Awaited<ReturnType<typeof check>>;
+    let waited = false;
     try {
       const checking = check("W", true);
       try {
-        await waitsOnLock(racerPid);
+        waited = await waitsOnLock(racerPid);
       } finally {
         release();
       }
@@ -274,6 +302,7 @@ describe.skipIf(!ENV.appUser)("at the check, a school's kept PENs go onto its pu
     expect(errors.filter((line) => line.includes(seat.Raced!))).toHaveLength(1);
     expect(lines.filter((line) => line.includes(x))).toEqual([]);
     expect(lines.filter((line) => line.includes(second))).toEqual([]);
+    expect(waited).toBe(true);
   });
 
   it("at the check a number goes onto an account only where the account still holds no PEN and no other account holds it: the account comes to hold a PEN as the move writes it", async () => {
@@ -294,16 +323,98 @@ describe.skipIf(!ENV.appUser)("at the check, a school's kept PENs go onto its pu
       await released;
     }, { maxWait: 10_000, timeout: 60_000 });
     await holding;
-    const checking = check("X", true);
+    // The lines are copied before the spy is restored.
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    let lines: string[] = [];
+    let answer: Awaited<ReturnType<typeof check>>;
+    let waited = false;
     try {
-      await waitsOnLock(otherPid);
+      const checking = check("X", true);
+      try {
+        waited = await waitsOnLock(otherPid);
+      } finally {
+        release();
+      }
+      await other;
+      answer = await checking;
     } finally {
-      release();
+      lines = logged.mock.calls.map((call) => inspect(call, { depth: 5 }));
+      logged.mockRestore();
     }
-    await other;
-    const answer = await checking;
     expect(answer).toMatchObject({ ok: true, moved: 0 });
     expect(answer.leftOut?.map((l) => l.reason)).toEqual(["COULD_NOT_WRITE"]);
     expect(await accountPen("Overtaken")).toBe(y);
+    expect(lines.filter((line) => line.includes(seat.Overtaken!) && line.includes("pupilRecord.penChangedMeanwhile"))).toHaveLength(1);
+    expect(lines.filter((line) => line.includes(x) || line.includes(y))).toEqual([]);
+    expect(waited).toBe(true);
+  });
+
+  it("the check's answer counts the numbers moved and names the records left out, as the move itself found them", async () => {
+    await school("S");
+    await person("AdminS");
+    await place("AdminS", "S", "ADMIN");
+    const [moves, stays] = [pen(), pen()];
+    await kept("MovesS", "S", moves);
+    await kept("LeftS", "S", stays, { left: true });
+    // A seam: the admins' read throws. The lines are copied before the spies are restored.
+    const original = db.membership.findMany.bind(db.membership);
+    const seam = vi.spyOn(db.membership, "findMany").mockImplementation(((args: { where?: { role?: unknown } }) =>
+      args?.where?.role === "ADMIN" ? Promise.reject(new Error("ZZ seam: the admins cannot be read")) : original(args as never)) as never);
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    let lines: string[] = [];
+    let answer: Awaited<ReturnType<typeof check>>;
+    try {
+      answer = await check("S", true);
+    } finally {
+      lines = logged.mock.calls.map((call) => inspect(call, { depth: 5 }));
+      logged.mockRestore();
+      // Left in place, handing every call to the client's own method: a spy restored on the client's model method leaves
+      // that method undefined for the cases after it.
+      seam.mockImplementation(original as never);
+    }
+    expect(answer).toEqual({ ok: true, moved: 1, leftOut: [{ membershipId: seat.LeftS, name: `${PREFIX} LeftS`, studentCode: `ZMV-LeftS-${String(STAMP).slice(-5)}`, left: true, reason: "LEFT" }] });
+    expect(await accountPen("MovesS")).toBe(moves);
+    expect(await owner.notification.count({ where: { userId: ids.AdminS!, titleKey: "notifTitle.pensKeptBack" } })).toBe(0);
+    expect(lines.filter((line) => line.includes(ids.S!))).toHaveLength(1);
+    expect(lines.filter((line) => line.includes(moves) || line.includes(stays))).toEqual([]);
+  });
+
+  it("the school's mark is written on the condition, in the write itself, that it is not yet as asked", async () => {
+    await school("Q");
+    for (const [tag, role] of [["AdminQ", "ADMIN"], ["HeadQ", "PRINCIPAL"]] as const) {
+      await person(tag);
+      await place(tag, "Q", role);
+    }
+    const q = pen();
+    await kept("MovesQ", "Q", q);
+    let release: () => void = () => undefined;
+    const released = new Promise<void>((resolve) => (release = resolve));
+    let held: () => void = () => undefined;
+    const holding = new Promise<void>((resolve) => (held = resolve));
+    // The school's row held by another transaction: two checks read it, and each waits to write it.
+    let holderPid = 0;
+    const holder = owner.$transaction(async (tx: Prisma.TransactionClient) => {
+      holderPid = await backendOf(tx);
+      await tx.$queryRaw`SELECT id FROM "School" WHERE id = ${ids.Q!} FOR UPDATE`;
+      held();
+      await released;
+    }, { maxWait: 10_000, timeout: 60_000 });
+    await holding;
+    const both = Promise.all([check("Q", true), check("Q", true)]);
+    let waited = false;
+    try {
+      waited = await waitsBehind(holderPid, 2);
+    } finally {
+      release();
+    }
+    await holder;
+    const answers = await both;
+    expect(answers.filter((a) => "moved" in a)).toEqual([{ ok: true, moved: 1, leftOut: [] }]);
+    expect(answers.filter((a) => !("moved" in a))).toEqual([{ ok: true }]);
+    expect(await owner.auditLog.count({ where: { action: "superuser.school.verify", targetId: ids.Q! } })).toBe(1);
+    expect(await owner.auditLog.count({ where: { schoolId: ids.Q!, action: "pen.movedAtCheck" } })).toBe(1);
+    for (const tag of ["AdminQ", "HeadQ"]) expect(await owner.notification.count({ where: { userId: ids[tag]!, titleKey: "notifTitle.schoolVerified" } })).toBe(1);
+    expect(await accountPen("MovesQ")).toBe(q);
+    expect(waited).toBe(true);
   });
 });

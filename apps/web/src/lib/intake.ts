@@ -147,8 +147,9 @@ export async function admitPupils(
 ): Promise<IntakeResult> {
   const schoolId = requireAdmin(ctx);
   if (rows.length > INTAKE_MAX_ROWS) throw new AccessError("access.tooManyPupilsAtOnce", "FORBIDDEN", { max: INTAKE_MAX_ROWS });
-  // The school's mark, read once for the list, before its first write and any transaction (decision 0013): at a school
-  // the operator has not checked, a first PEN stays on the school's own record of the pupil until the check.
+  // The school's mark, read once for the list, before its first write and any transaction (decision 0013), and handed to
+  // each row's limit: at a school the operator has not checked, a first PEN stays on the school's own record of the pupil
+  // until the check.
   const mark = await schoolMark(schoolId);
   const keptNote: TranslationKey = mark.college ? "intake.penKeptOnRecordCollege" : "intake.penKeptOnRecord";
 
@@ -356,7 +357,7 @@ export async function admitPupils(
           // A school the operator has not checked does not enter a first PEN for a person who is or was at another school
           // or college here, or who has a child at one (decision 0013, rule 1): the PEN is left off, the pupil is taken in,
           // and the row says so.
-          const unchecked = await uncheckedSchoolRefusal(schoolId, previous.userId);
+          const unchecked = await uncheckedSchoolRefusal(schoolId, previous.userId, mark);
           if (unchecked) penWarn = unchecked === "refusal.collegeNotCheckedYet" ? "intake.penNotCheckedCollege" : "intake.penNotChecked";
           else if (mark.checked) penToWrite = normalisePen(row.pen);
           else {

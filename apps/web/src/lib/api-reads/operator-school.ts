@@ -24,21 +24,26 @@ const iso = (d: Date) => d.toISOString();
 const isoOrNull = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 const text = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);
 
-/** The web's /root/[schoolId]: the school's details, its admin invitations, and the visitor book the inside page shows. Null when there is no such school. */
-export async function operatorSchoolDetail(ctx: ActiveContext, schoolId: string) {
+/**
+ * The operator's school door (GET /api/v1/operator/schools/{schoolId}): the school's details, its admin invitations,
+ * and the visitor book the inside page shows; and, where asked (`keptBack`), at a checked school the list of pupils
+ * whose record holds a PEN that is not on their account, and at one not checked an empty list. Null when there is no
+ * such school.
+ */
+export async function operatorSchoolDetail(ctx: ActiveContext, schoolId: string, opts: { keptBack?: boolean } = {}) {
   const school = await getSchool(ctx, schoolId);
   if (!school) return null;
   // Read without binding the school: the OperatorAccess policy lets the operator read
-  // these rows directly, and reading them records no visit; the list of pupils below is
-  // read inside a checked school, and that records one.
+  // these rows directly, and reading them records no visit; the list of pupils below, read
+  // only when asked, is read inside a checked school, and that records one.
   const [invites, access] = await Promise.all([listAdminInvites(ctx, schoolId), accessHistory(schoolId, 20)]);
   // The commercial record (2026-10-02): the subscription, the contact and the partner, from the same row.
   const partner = school.commissionPartnerId ? await db.commissionPartner.findUnique({ where: { id: school.commissionPartnerId }, select: { id: true, name: true, percentTenths: true } }) : null;
   const views = subscriptionViews({ ...school, commissionPartner: partner });
-  // Read inside the school through the operator's recorded visit, at a checked school alone (decision 0013).
-  const keptBack = await keptBackAt(ctx, school.id, Boolean(school.verifiedAt));
+  // Read only when asked, inside the school through the operator's recorded visit, at a checked school alone (decision 0013).
+  const keptBack = opts.keptBack ? await keptBackAt(ctx, school.id, Boolean(school.verifiedAt)) : undefined;
   return {
-    keptBack,
+    ...(keptBack ? { keptBack } : {}),
     school: {
       id: school.id,
       name: school.name,

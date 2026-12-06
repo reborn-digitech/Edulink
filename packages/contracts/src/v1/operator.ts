@@ -210,6 +210,9 @@ export type OperatorSchoolUpdateBody = z.infer<typeof operatorSchoolUpdateBodySc
 export const operatorSchoolCreatedSchema = z.object({ ok: z.literal(true), schoolId: id, code: z.string() });
 export type OperatorSchoolCreated = z.infer<typeof operatorSchoolCreatedSchema>;
 
+/** GET /api/v1/operator/schools/{schoolId}?keptBack=1 — "1": also the list of pupils whose record holds a PEN that is not on their account (decision 0013). */
+export const operatorSchoolDetailQuerySchema = z.object({ keptBack: z.enum(["1"]).optional() });
+
 export const operatorSchoolDetailSchema = z.object({
   school: z.object({
     id,
@@ -251,7 +254,7 @@ export const operatorSchoolDetailSchema = z.object({
   subscription: operatorSubscriptionSchema.default({ status: null, startsAt: null, dueAt: null, daysToDue: null, invoicedAt: null, invoiceRef: null, paidAt: null, paidRef: null }),
   contact: operatorContactSchema.default({ name: null, role: null, phone: null, email: null }),
   commission: operatorCommissionSchema.default(null),
-  /** At a checked school, the pupils whose record's PEN is not on their account (decision 0013); absent from an older server. */
+  /** With ?keptBack=1: at a checked school, the pupils whose record's PEN is not on their account (decision 0013), and at one not checked an empty list; absent without the flag, and from an older server. */
   keptBack: z.array(keptBackPupilSchema).optional(),
 });
 export type OperatorSchoolDetail = z.infer<typeof operatorSchoolDetailSchema>;

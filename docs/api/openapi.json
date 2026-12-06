@@ -37561,7 +37561,7 @@
     },
     "/api/v1/operator/schools/{schoolId}": {
       "get": {
-        "summary": "One school: its details, its admin invitations, and every time the operator opened it; at a checked school, the pupils whose record's PEN is not on their account, read through a recorded visit",
+        "summary": "One school: its details, its admin invitations, and every time the operator opened it; with ?keptBack=1, at a checked school, the pupils whose record's PEN is not on their account, read through a recorded visit",
         "description": "The server operator.",
         "security": [
           {
@@ -37961,6 +37961,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "keptBack",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
             }
           }
         ]

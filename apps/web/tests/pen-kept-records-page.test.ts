@@ -2,8 +2,11 @@
  * THE OFFICE'S RECORDS PAGE MARKS AND LISTS THE PUPILS WHOSE RECORD HOLDS A PEN THAT IS NOT ON THEIR ACCOUNT
  * (src/app/(app)/admin/records/page.tsx, decision 0013). At a checked school a row whose record holds a PEN that is not on
  * the pupil's account is marked, and a tab opens ?keptBack=1, the address the notice sent at the check opens: that view
- * names every such pupil, one who has left among them, with no number. At a school the operator has not checked there is
- * no tab and no mark. At a college the list's sentence names the college.
+ * names every such pupil, one who has left among them, with no number, and an empty list says so. At a school the operator
+ * has not checked there is no tab, no mark and no list. At a college the tab, the list's sentence and a student who has
+ * left are in the college's words. And the words themselves: the log row of a number moved at the check names neither a
+ * school nor a college, and the Hindi college forms that the suite's own case reads say महाविद्यालय where they name the
+ * college, and none of them says कॉलेज.
  *
  * As the database's owner, under an office's session of the suite's own (the cookies stood in for); the page is rendered
  * whole, as tests/people-member-filter.test.ts renders the People list. ZZ schools and people of this suite's own, removed
@@ -26,6 +29,9 @@ import RecordsPage from "@/app/(app)/admin/records/page";
 import { ToastProvider } from "@/components/ui/toast";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { dictionaryAsset } from "@/lib/i18n/asset";
+import { en } from "@edulink/i18n/en";
+import { hi } from "@edulink/i18n/hi";
+import { mr } from "@edulink/i18n/mr";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -37,6 +43,8 @@ const users: string[] = [];
 const pen = (n: number) => `9${String(STAMP).slice(-8)}${String(n).padStart(2, "0")}`;
 const MARK = "PEN not on the account";
 const TAB = "PENs not on pupils’ accounts";
+const TAB_COLLEGE = "PENs not on students’ accounts";
+const NONE = "No pupil’s record holds a PEN that is not on their account.";
 const INTRO = "Pupils for whom this school’s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.";
 const INTRO_COLLEGE = "Students for whom this college’s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.";
 
@@ -88,13 +96,18 @@ beforeAll(async () => {
   await pupil("Plain", "C", null, null);
   await pupil("Waiting", "U", pen(4), null);
   await pupil("Student", "K", pen(5), null);
+  await pupil("Gone", "K", pen(6), null, { leftAt: new Date("2026-05-31T00:00:00.000Z") });
+  // A checked school where no record holds a PEN that is not on its pupil's account.
+  await school("E", { verifiedAt: new Date() });
+  await seat(await user("OfficeE"), ids.E!, "ADMIN");
+  await pupil("Clear", "E", pen(7), pen(7));
 });
 
 afterAll(async () => {
   __resetCookies();
   __setHeaders({});
   await db.session.deleteMany({ where: { userId: { in: users } } });
-  const schools = ["C", "U", "K"].map((k) => ids[k]).filter((id): id is string => Boolean(id));
+  const schools = ["C", "U", "K", "E"].map((k) => ids[k]).filter((id): id is string => Boolean(id));
   await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: users } }] } });
   await db.pupilRecord.deleteMany({ where: { schoolId: { in: schools } } });
   await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
@@ -142,5 +155,39 @@ describe("the office's records page names the pupils whose record holds a PEN th
     const html = await page({ keptBack: "1" });
     expect(html).toContain(INTRO_COLLEGE);
     expect(html.slice(html.indexOf('data-testid="kept-back"'))).toContain(`${PREFIX} Student<`);
+  });
+
+  it("the list is drawn only where the school is checked, and an empty list says so", async () => {
+    await asOffice("OfficeU", "U");
+    const unchecked = await page({ keptBack: "1" });
+    expect([unchecked.includes('data-testid="kept-back"'), unchecked.includes(INTRO), rowOf(unchecked, "Waiting") !== ""]).toEqual([false, false, true]);
+    await asOffice("OfficeE", "E");
+    const clear = await page({ keptBack: "1" });
+    expect(clear.slice(clear.indexOf('data-testid="kept-back"'))).toContain(NONE);
+  });
+
+  it("at a college, the tab, the list and a student who has left are in the college's words", async () => {
+    await asOffice("OfficeK", "K");
+    const html = await page({ keptBack: "1" });
+    expect([html.includes(TAB_COLLEGE), html.includes(TAB)]).toEqual([true, false]);
+    const list = html.slice(html.indexOf('data-testid="kept-back"'));
+    expect(rowOf(list, "Gone")).toContain("the student has left");
+    expect(list).not.toContain("the pupil has left");
+  });
+});
+
+describe("the words of a PEN kept on a school's record, at a college and in the log", () => {
+  it("the log row of a number moved at the check is labelled in words that name neither a school nor a college", () => {
+    expect(en.audit.penMovedAtCheck).toBe("A PEN kept on this record was put on the account at the check");
+    for (const label of [hi.audit.penMovedAtCheck, mr.audit.penMovedAtCheck]) expect(["स्कूल", "विद्यालय", "कॉलेज", "शाळा"].filter((word) => label.includes(word))).toEqual([]);
+  });
+
+  it("the Hindi college forms of these sentences name the college महाविद्यालय, never कॉलेज", () => {
+    const at = (path: string) => path.split(".").reduce<unknown>((node, key) => (node as Record<string, unknown> | undefined)?.[key], hi);
+    const naming = ["pupilRecord.penKeptBackIntroCollege", "pupilRecord.penOnRecordOnlyCollege", "pupilRecord.penOnRecordFamilyCollege", "root.pensMovedCollege", "root.pensMovedCollegeOne", "root.pensMoveFailedCollege", "root.keptPenLeftCollege", "notifBody.pensKeptBackCollege", "notifBody.pensKeptBackCollegeOne", "intake.penKeptOnRecordCollege"];
+    const other = ["pupilRecord.penKeptBackListCollege", "pupilRecord.penKeptBackNoneCollege", "root.keptPensTitleCollege", "notifTitle.pensKeptBackCollege"];
+    const sentence = (path: string) => (typeof at(path) === "string" ? (at(path) as string) : null);
+    expect([...naming, ...other].filter((path) => sentence(path) === null || sentence(path)!.includes("कॉलेज"))).toEqual([]);
+    expect(naming.filter((path) => !sentence(path)?.includes("महाविद्यालय"))).toEqual([]);
   });
 });

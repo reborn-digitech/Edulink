@@ -35,14 +35,17 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
   const relativeTime = await getRelativeTime();
   const session = await requireSuperuser();
   const { schoolId } = await params;
+  const query = await searchParams;
   // A sheet opened from the Schools tab's cells (/root/{id}?sheet=subscription|premium), or Record payment.
-  const asked = (await searchParams).sheet;
+  const asked = query.sheet;
   const sheet = asked === "subscription" || asked === "premium" || asked === "payment" ? asked : null;
 
   const school = await getSchool(session, schoolId);
-  // Read inside the school through the operator's recorded visit, at a checked school alone (decision 0013).
-  const keptBack = school ? await keptBackAt(session, school.id, Boolean(school.verifiedAt)) : [];
+  // The list of pupils whose record holds a PEN that is not on their account (decision 0013), read only when the operator
+  // opens it (?keptBack=1), inside the school through the operator's recorded visit, at a checked school alone.
+  const keptBack = school && query.keptBack === "1" ? await keptBackAt(session, school.id, Boolean(school.verifiedAt)) : null;
   if (!school) notFound();
+  const college = isCollegeKind(school.kind);
 
   const invites = await listAdminInvites(session, schoolId);
   const [admins, plans, usage, partners, record] = school.removedAt
@@ -122,20 +125,30 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
         />
         <CardBody className="space-y-4">
           <VerifySchool schoolId={school.id} verified={Boolean(school.verifiedAt)} />
-          {/* The pupils whose record's PEN is not on their account (decision 0013), named and never numbered. */}
-          {keptBack.length > 0 && (
-            <div data-testid="kept-back">
-              <p className="text-sm font-semibold text-fg">{t("root.keptPensTitle")}</p>
-              <ul className="mt-1 list-disc pl-5 text-sm text-fg-muted">
-                {keptBack.map((p) => (
-                  <li key={p.studentMembershipId}>
-                    {p.studentName}
-                    {p.left ? ` · ${t("root.keptPenLeft")}` : ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {/* The pupils whose record's PEN is not on their account (decision 0013), named and never numbered: at a checked
+              school, a link opens the list, and only that read records a visit. */}
+          {school.verifiedAt &&
+            (keptBack === null ? (
+              <Link href={`/root/${school.id}?keptBack=1`} data-testid="kept-back-open" className="inline-flex text-sm font-medium text-fg-muted underline hover:text-fg">
+                {t(college ? "root.keptPensTitleCollege" : "root.keptPensTitle")}
+              </Link>
+            ) : (
+              <div data-testid="kept-back">
+                <p className="text-sm font-semibold text-fg">{t(college ? "root.keptPensTitleCollege" : "root.keptPensTitle")}</p>
+                {keptBack.length === 0 ? (
+                  <p className="mt-1 text-sm text-fg-muted">{t(college ? "pupilRecord.penKeptBackNoneCollege" : "pupilRecord.penKeptBackNone")}</p>
+                ) : (
+                  <ul className="mt-1 list-disc pl-5 text-sm text-fg-muted">
+                    {keptBack.map((p) => (
+                      <li key={p.studentMembershipId}>
+                        {p.studentName}
+                        {p.left ? ` · ${t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft")}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
         </CardBody>
       </Card>
 

@@ -269,6 +269,13 @@ describe("one school, for the operator", () => {
     expect(await screen.findByText("2 PENs kept on the college\u2019s records were put on students\u2019 accounts.")).toBeTruthy();
   });
 
+  it("approving a college names a student who has left in the college's words", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [{ membershipId: "m9", name: "ZZ Dev", studentCode: "ZZ-9", left: true, reason: "LEFT" }], atCollege: true }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("ZZ Dev (ZZ-9): the student has left")).toBeTruthy();
+  });
+
   it("approving a college whose records could not be read says so in the college's words", async () => {
     await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [], moveFailed: true, atCollege: true }) });
     await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));

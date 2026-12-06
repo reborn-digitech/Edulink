@@ -58,8 +58,9 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
   const filingOnly = missing === "filing";
   // ?keptBack=1: the pupils whose record here holds a PEN that is not on their account, worked out on read (decision
   // 0013). The tab that opens it stands at a checked school alone: at one not checked every number waits for the check.
-  const keptBackAsked = keptBack === "1";
   const mark = ctx.schoolId ? await schoolMark(ctx.schoolId) : { checked: false, college: false };
+  // The list is drawn at a checked school alone, and an empty list says so.
+  const keptBackAsked = keptBack === "1" && mark.checked;
   // The corrections to PENs the head and a guardian have yet to settle: a
   // card only while there are any, each row a door to the record page
   // where the head decides.
@@ -216,7 +217,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
             </Link>
             {mark.checked && (
               <Link href="/admin/records?keptBack=1" className={tab(keptBackAsked)} aria-current={keptBackAsked ? "page" : undefined}>
-                {t("pupilRecord.penKeptBackList")}
+                {t(mark.college ? "pupilRecord.penKeptBackListCollege" : "pupilRecord.penKeptBackList")}
               </Link>
             )}
           </nav>
@@ -224,13 +225,15 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
           {keptBackAsked ? (
             <div className="space-y-2" data-testid="kept-back">
               <p className="text-sm text-fg-muted">{t(mark.college ? "pupilRecord.penKeptBackIntroCollege" : "pupilRecord.penKeptBackIntro")}</p>
-              {(all.keptBack ?? []).length > 0 && (
+              {(all.keptBack ?? []).length === 0 ? (
+                <p className="text-sm text-fg-muted" data-testid="kept-back-none">{t(mark.college ? "pupilRecord.penKeptBackNoneCollege" : "pupilRecord.penKeptBackNone")}</p>
+              ) : (
                 <ul className="divide-y divide-border">
                   {(all.keptBack ?? []).map((p) => (
                     <li key={p.studentMembershipId} className="flex flex-wrap items-center gap-2 py-2 text-sm">
                       <PersonLink membershipId={p.studentMembershipId} name={p.studentName} className="font-semibold text-fg" />
                       {p.className && <span className="text-xs text-fg-muted">{p.className}</span>}
-                      {p.left && <Badge size="sm">{t("root.keptPenLeft")}</Badge>}
+                      {p.left && <Badge size="sm">{t(mark.college ? "root.keptPenLeftCollege" : "root.keptPenLeft")}</Badge>}
                     </li>
                   ))}
                 </ul>

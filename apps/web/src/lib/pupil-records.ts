@@ -220,6 +220,8 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
       // the PEN is read against the accounts, refused or written, and the rest of the save goes on.
       const onRecord = (await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null;
       if (wanted !== onRecord) {
+        // The school's mark, read once here, before the save's first write (decision 0013), decides both the limit below and where the number goes.
+        const mark = await schoolMark(viewer.schoolId);
         // A first PEN is entered only from a school where the pupil's place has not been left, as the office's writers of a
         // date of birth and a legal name, and a change of PEN, already ask; otherwise it is refused before anything is written.
         const placeHere = await db.membership.findFirst({ where: { id: studentMembershipId, schoolId: viewer.schoolId, status: { not: "REMOVED" }, leftAt: null }, select: { id: true } });
@@ -227,9 +229,9 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
         // A school the operator has not checked does not enter a first PEN for a person who is or was at another school
         // or college here, or who has a child at one (decision 0013, rule 1): the whole save is refused at the PEN, before
         // anything is written.
-        const unchecked = await uncheckedSchoolRefusal(viewer.schoolId, viewer.studentUserId);
+        const unchecked = await uncheckedSchoolRefusal(viewer.schoolId, viewer.studentUserId, mark);
         if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "penNumber");
-        if ((await schoolMark(viewer.schoolId)).checked) {
+        if (mark.checked) {
           // Written only where the account still holds none as the record is saved: a number it has come to hold since the
           // record was read is left as it is, and the save is refused as changed meanwhile, before the rest is written.
           await assignPen(viewer.studentUserId, wanted, { holds: null });

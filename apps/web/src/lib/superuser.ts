@@ -901,7 +901,9 @@ export async function setSchoolVerified(
   if (school.removedAt) return { ok: false, errorKey: "root.schoolWasRemoved" };
   if (Boolean(school.verifiedAt) === verified) return { ok: true };
 
-  await db.school.update({ where: { id: schoolId }, data: { verifiedAt: verified ? new Date() : null } });
+  // Written on the condition, in the write itself, that the mark is not yet as asked.
+  const { count } = await db.school.updateMany({ where: { id: schoolId, verifiedAt: verified ? null : { not: null } }, data: { verifiedAt: verified ? new Date() : null } });
+  if (count === 0) return { ok: true };
 
   await audit({
     schoolId: null,
@@ -923,8 +925,9 @@ export async function setSchoolVerified(
 
 /**
  * The pupils of a checked school whose record holds a PEN that is not on their account (decision 0013), named and never
- * numbered, for the operator's page of the school: read inside the school, so through withSchoolAccess, which records the
- * operator's visit (decision 0009). At a school not checked it names nobody and reads nothing.
+ * numbered, for the operator's page and door of the school, when the operator opens the list: read inside the school, so
+ * through withSchoolAccess, which records the operator's visit (decision 0009). At a school not checked it names nobody and
+ * reads nothing.
  */
 export async function keptBackAt(session: ActiveContext, schoolId: string, checked: boolean) {
   if (!checked) return [];
@@ -970,7 +973,7 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
         try {
           await assignPen(pupil.userId, pen, { holds: null });
         } catch (error) {
-          if (!(error instanceof RuleRefusal)) console.error("[superuser] a kept PEN could not be moved at the check", { schoolId, membershipId: r.studentMembershipId, error: error instanceof Error ? error.name : "unknown" });
+          console.error("[superuser] a kept PEN could not be moved at the check", { schoolId, membershipId: r.studentMembershipId, error: error instanceof RuleRefusal ? error.key : error instanceof Error ? error.name : "unknown" });
           leftOut.push(line("COULD_NOT_WRITE"));
           continue;
         }
@@ -978,22 +981,27 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
         await audit({ schoolId, actorUserId: null, action: "pen.movedAtCheck", targetType: "Membership", targetId: r.studentMembershipId, withoutAddress: true });
       }
       if (leftOut.length > 0) {
-        const admins = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true }, distinct: ["userId"] });
-        for (const admin of admins) {
-          try {
-            await notify({
-              userId: admin.userId,
-              schoolId,
-              kind: "SYSTEM",
-              titleKey: college ? "notifTitle.pensKeptBackCollege" : "notifTitle.pensKeptBack",
-              titleVars: { school: schoolName },
-              bodyKey: leftOut.length === 1 ? (college ? "notifBody.pensKeptBackCollegeOne" : "notifBody.pensKeptBackOne") : college ? "notifBody.pensKeptBackCollege" : "notifBody.pensKeptBack",
-              bodyVars: { count: leftOut.length },
-              url: "/admin/records?keptBack=1",
-            });
-          } catch (error) {
-            console.error("[superuser] an admin was not told of the PENs kept back at the check", { schoolId, error: error instanceof Error ? error.name : "unknown" });
+        // The admins' read and their notices stand in a try of their own, so that the answer is the move's own count and list.
+        try {
+          const admins = await db.membership.findMany({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true }, distinct: ["userId"] });
+          for (const admin of admins) {
+            try {
+              await notify({
+                userId: admin.userId,
+                schoolId,
+                kind: "SYSTEM",
+                titleKey: college ? "notifTitle.pensKeptBackCollege" : "notifTitle.pensKeptBack",
+                titleVars: { school: schoolName },
+                bodyKey: leftOut.length === 1 ? (college ? "notifBody.pensKeptBackCollegeOne" : "notifBody.pensKeptBackOne") : college ? "notifBody.pensKeptBackCollege" : "notifBody.pensKeptBack",
+                bodyVars: { count: leftOut.length },
+                url: "/admin/records?keptBack=1",
+              });
+            } catch (error) {
+              console.error("[superuser] an admin was not told of the PENs kept back at the check", { schoolId, error: error instanceof Error ? error.name : "unknown" });
+            }
           }
+        } catch (error) {
+          console.error("[superuser] the admins could not be told of the PENs left out at the check", { schoolId, error: error instanceof Error ? error.name : "unknown" });
         }
       }
       return { moved, leftOut };

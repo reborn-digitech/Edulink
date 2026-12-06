@@ -218,21 +218,56 @@ describe("the pupils whose record holds a PEN that is not on their account", () 
       }),
   });
 
+  /** A checked school's office, as /api/v1/me says it. */
+  const checkedMe = (kind?: "COLLEGE") => ({ me: { ...me("ADMIN"), schoolChecked: true, ...(kind ? { institutionKind: kind } : {}) } });
+
   it("opened by the notice, the screen asks for the list and names each such pupil, one who has left among them, and marks the row", async () => {
     mockRouter.params = { keptBack: "1" };
-    const { calls } = await mountStaff(compose(), "ADMIN", keptAnswers());
-    expect(await screen.findByText("PENs not on pupils\u2019 accounts")).toBeTruthy();
-    expect(screen.getByText("Pupils for whom this school\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
-    expect(screen.getByText("ZZ Asha \u00b7 ZZ 5A")).toBeTruthy();
-    expect(screen.getByText("ZZ Dev \u00b7 the pupil has left")).toBeTruthy();
-    expect(calls().some((c) => c.line === `GET ${PATH}?missing=1&keptBack=1`)).toBe(true);
-    expect(screen.getAllByText("PEN not on the account")).toHaveLength(1);
+    const { calls } = await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe());
+    const list = await screen.findByTestId("kept-back");
+    expect(within(list).getByText("PENs not on pupils\u2019 accounts")).toBeTruthy();
+    expect(within(list).getByText("Pupils for whom this school\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
+    expect(within(list).getByText("ZZ Asha \u00b7 ZZ 5A")).toBeTruthy();
+    expect(within(list).getByText("ZZ Dev \u00b7 the pupil has left")).toBeTruthy();
+    expect(calls().some((c) => c.line === `GET ${PATH}?keptBack=1`)).toBe(true);
+    await fireEvent.press(screen.getByRole("tab", { name: "Only incomplete (2)" }));
+    await waitFor(() => expect(screen.getAllByText("PEN not on the account")).toHaveLength(1));
   });
 
   it("at a college, the list's sentence names the college", async () => {
     mockRouter.params = { keptBack: "1" };
-    await mountStaff(compose(), "ADMIN", keptAnswers(), { me: { ...me("ADMIN"), institutionKind: "COLLEGE" } });
+    await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe("COLLEGE"));
     expect(await screen.findByText("Students for whom this college\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
+  });
+
+  it("at a checked school a third filter opens the list: pressing it asks for ?keptBack=1 and draws the list", async () => {
+    const { calls } = await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe());
+    await fireEvent.press(await screen.findByRole("tab", { name: "PENs not on pupils\u2019 accounts" }));
+    const list = await screen.findByTestId("kept-back");
+    expect(await within(list).findByText("ZZ Dev \u00b7 the pupil has left")).toBeTruthy();
+    expect(calls().some((c) => c.line === `GET ${PATH}?keptBack=1`)).toBe(true);
+  });
+
+  it("the list is drawn only where the school is checked, and an empty list says so", async () => {
+    // Not checked: opened by the notice, the screen asks for no list, draws none and offers no filter for it.
+    mockRouter.params = { keptBack: "1" };
+    const first = await mountStaff(compose(), "ADMIN", keptAnswers(), { me: { ...me("ADMIN"), schoolChecked: false } });
+    expect(await screen.findByRole("tab", { name: "Only incomplete (2)" })).toBeTruthy();
+    expect(screen.queryByTestId("kept-back")).toBeNull();
+    expect(screen.queryByRole("tab", { name: "PENs not on pupils\u2019 accounts" })).toBeNull();
+    expect(first.calls().some((c) => c.line.includes("keptBack"))).toBe(false);
+    // Checked, with nobody listed: the list says so.
+    const empty = (): Answers => ({ [`GET ${PATH}`]: ({ url }) => json({ rows: ROWS, total: 3, complete: 1, incomplete: 2, ...(url.searchParams.get("keptBack") === "1" ? { keptBack: [] } : {}) }) });
+    await mountStaff(compose(), "ADMIN", empty(), checkedMe());
+    expect(await within(await screen.findByTestId("kept-back")).findByText("No pupil\u2019s record holds a PEN that is not on their account.")).toBeTruthy();
+  });
+
+  it("at a college the filter, the list's title and a student who has left are in the college's words", async () => {
+    await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe("COLLEGE"));
+    await fireEvent.press(await screen.findByRole("tab", { name: "PENs not on students\u2019 accounts" }));
+    const list = await screen.findByTestId("kept-back");
+    expect(within(list).getByText("PENs not on students\u2019 accounts")).toBeTruthy();
+    expect(await within(list).findByText("ZZ Dev \u00b7 the student has left")).toBeTruthy();
   });
 });
 
