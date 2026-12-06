@@ -25,32 +25,62 @@ import { expireInvites } from "@/lib/invites";
  * put a session in. So the state changes are made here the way those actions
  * make them, and what is verified is the thing that matters — what the accept
  * path does when it meets that state.
+ *
+ * On a ZZ school of the suite's own; its invitations go to addresses under test.invalid that carry the suite's stamp, so
+ * the people their acceptance makes are found by them. Everything it writes is at that school or on those people, and all
+ * of it is removed afterwards, but for the count of acceptances the accept path keeps by caller, which is not the suite's
+ * alone.
  */
 
 const db = new PrismaClient();
 const PASSWORD = "sundial-copper-14-mist";
 
+/** One stamp per run: the school's name, slug, code and address, and every invitation's address, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const madeSchools: string[] = [];
+
 let schoolId: string;
 const createdUserEmails: string[] = [];
 
 beforeAll(async () => {
-  const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  schoolId = school.id;
+  schoolId = (
+    await db.school.create({
+      data: {
+        name: `ZZ Invite Lifecycle ${TAG}`,
+        slug: `zz-invite-lifecycle-${TAG}`,
+        code: `ZZIL${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-invite-lifecycle-${STAMP}@test.invalid`,
+        timezone: "Europe/London",
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(schoolId);
   await cleanup();
 });
 
 afterAll(async () => {
   await cleanup();
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
   await db.$disconnect();
 });
 
+/**
+ * The suite's own alone: the invitations at its school, and the people their acceptance made, found by this run's stamped
+ * addresses, with their log rows, notices, sessions and places.
+ */
 async function cleanup() {
-  await db.invite.deleteMany({ where: { email: { startsWith: "test-invite-" } } });
   const users = await db.user.findMany({
-    where: { email: { startsWith: "test-invite-" } },
+    where: { email: { startsWith: "zz-invite-", endsWith: `-${STAMP}@test.invalid` } },
     select: { id: true },
   });
   const ids = users.map((u) => u.id);
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: ids } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: ids } } });
+  await db.invite.deleteMany({ where: { schoolId: { in: madeSchools } } });
   if (ids.length > 0) {
     await db.membership.deleteMany({ where: { userId: { in: ids } } });
     await db.session.deleteMany({ where: { userId: { in: ids } } });
@@ -65,7 +95,7 @@ async function invite(
   overrides: { status?: string; expiresAt?: Date } = {},
 ): Promise<{ id: string; token: string; email: string }> {
   const token = generateToken();
-  const email = `test-invite-${label}@riverside.school`;
+  const email = `zz-invite-${label}-${STAMP}@test.invalid`;
   const row = await db.invite.create({
     data: {
       schoolId,
@@ -80,7 +110,7 @@ async function invite(
   return { id: row.id, token, email };
 }
 
-function accept(token: string, name = "Test Invitee") {
+function accept(token: string, name = `ZZ Invitee ${TAG}`) {
   return acceptInvite({ token, name, password: PASSWORD });
 }
 
@@ -99,7 +129,7 @@ describe("an invitation that was withdrawn", () => {
     expect(result.errors._form).toMatch(/no longer valid/i);
 
     // And nothing was created for them.
-    const user = await db.user.findUnique({ where: { email: `test-invite-revoked@riverside.school` } });
+    const user = await db.user.findUnique({ where: { email: `zz-invite-revoked-${STAMP}@test.invalid` } });
     expect(user).toBeNull();
   });
 
@@ -140,11 +170,11 @@ describe("resending", () => {
       data: { tokenHash: hashToken(second) },
     });
 
-    const accepted = await accept(second, "Resent Teacher");
+    const accepted = await accept(second, `ZZ Resent Teacher ${TAG}`);
     expect(accepted.ok).toBe(true);
 
     // Single use: the same link again is refused.
-    const again = await accept(second, "Resent Teacher");
+    const again = await accept(second, `ZZ Resent Teacher ${TAG}`);
     expect(again.ok).toBe(false);
 
     const row = await db.invite.findUniqueOrThrow({ where: { id: first.id } });
@@ -171,12 +201,12 @@ describe("expiry", () => {
   it("⚠ the nightly job marks every lapsed invitation nobody followed, counts it per school, and leaves the live ones alone", async () => {
     const lapsed = await invite("lapsed-nightly", { expiresAt: new Date(Date.now() - 3_600_000) });
     const live = await invite("live-nightly");
-    const out = await expireInvites();
+    const out = await expireInvites(new Date(), { schoolIds: [schoolId] });
     expect(out.expired).toBeGreaterThanOrEqual(1);
     expect(out.perSchool[schoolId]?.invitesExpired).toBeGreaterThanOrEqual(1);
     expect((await db.invite.findUniqueOrThrow({ where: { id: lapsed.id } })).status).toBe("EXPIRED");
     expect((await db.invite.findUniqueOrThrow({ where: { id: live.id } })).status).toBe("PENDING");
     // Nothing left to do: the second run reports nothing for this school.
-    expect((await expireInvites()).perSchool[schoolId]).toBeUndefined();
+    expect((await expireInvites(new Date(), { schoolIds: [schoolId] })).perSchool[schoolId]).toBeUndefined();
   });
 });
