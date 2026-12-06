@@ -6,6 +6,11 @@
  * declares it readonly, but vitest needs it set before Prisma initialises.
  */
 import { config } from "dotenv";
+import { vi } from "vitest";
+
+// Every PrismaClient that a test file, or the code it imports, makes, this file's own below among them, refuses a top-level
+// deleteMany, updateMany or updateManyAndReturn whose filter is no condition before sending it (tests/bulk-write-guard.ts).
+vi.mock("@prisma/client", async (importOriginal) => (await import("./bulk-write-guard")).guardedPrismaClientModule(importOriginal));
 
 config({ path: ".env" });
 
