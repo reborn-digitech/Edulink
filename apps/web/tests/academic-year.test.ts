@@ -25,6 +25,9 @@ import type { ActiveContext } from "@/lib/session";
  * recalculated against a fresh year, reads as unearned, and the archive records
  * that a school's children achieved nothing — silently, once a year, in the one
  * operation nobody runs twice to check.
+ *
+ * On a ZZ school of the suite's own, which holds no year until the suite makes one, with its own ZZ people; everything it
+ * writes is at that school or on those people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -57,6 +60,14 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Academic Year ${TAG}`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
 let admin: ActiveContext;
 let teacher: ActiveContext;
 let schoolId: string;
@@ -64,7 +75,19 @@ let timezone: string;
 let subjectMembershipId: string;
 const sessionIds: string[] = [];
 
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-academic-year-${tag.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
 async function cleanup() {
+  if (!schoolId) return;
   await db.earnedBadge.deleteMany({ where: { schoolId } });
   await db.academicYear.deleteMany({ where: { schoolId, name: { startsWith: "TEST " } } });
   await db.examSeries.deleteMany({ where: { schoolId, name: { startsWith: "TEST " } } });
@@ -72,23 +95,38 @@ async function cleanup() {
 }
 
 beforeAll(async () => {
-  const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
+  const school = await db.school.create({
+    data: {
+      name: PREFIX,
+      slug: `zz-academic-year-${TAG}`,
+      code: `ZZAY${String(STAMP).slice(-6)}`,
+      contactEmail: `zz-academic-year-${STAMP}@test.invalid`,
+      timezone: "Europe/London",
+      isTestFixture: true,
+      verifiedAt: new Date(),
+    },
+    select: { id: true, timezone: true },
+  });
   schoolId = school.id;
+  madeSchools.push(school.id);
   timezone = school.timezone;
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId, role: "TEACHER" },
-  });
+  const adminUserId = await person("Admin");
+  const teacherUserId = await person("Teacher");
+  const adminMembershipId = (await db.membership.create({ data: { userId: adminUserId, schoolId, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id;
+  const classTeacherMembershipId = (await db.membership.create({ data: { userId: teacherUserId, schoolId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })).id;
 
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId, role: "ADMIN" });
-  teacher = ctx({ userId: tom.id, membershipId: tomTeacher.id, schoolId, role: "TEACHER" });
+  admin = ctx({ userId: adminUserId, membershipId: adminMembershipId, schoolId, role: "ADMIN" });
+  teacher = ctx({ userId: teacherUserId, membershipId: classTeacherMembershipId, schoolId, role: "TEACHER" });
 
-  // A child with a clean month, in a class the seed records no attendance for,
+  // The suite's class, its teacher the class teacher, and one ACTIVE pupil on its roll.
+  const ownClassId = (await db.class.create({ data: { schoolId, name: `${PREFIX} 6A`, joinCode: `ZZAYC${String(STAMP).slice(-6)}` }, select: { id: true } })).id;
+  await db.classTeacher.create({ data: { classId: ownClassId, schoolId, teacherMembershipId: classTeacherMembershipId, role: "LEAD", canTakeAttendance: true } });
+  const pupilMembershipId = (await db.membership.create({ data: { userId: await person("Pupil"), schoolId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })).id;
+  await db.enrollment.create({ data: { classId: ownClassId, schoolId, studentMembershipId: pupilMembershipId } });
+  await db.membership.create({ data: { userId: await person("Pupil2"), schoolId, role: "STUDENT", status: "ACTIVE" } });
+
+  // A child with a clean month, in a class with no attendance before this suite writes it,
   // so the only history is the history written here.
   const enrollment = await db.enrollment.findFirstOrThrow({
     where: { status: "ACTIVE", class: { schoolId, archivedAt: null, attendance: { none: {} } } },
@@ -132,6 +170,22 @@ afterAll(async () => {
   await db.attendanceRecord.deleteMany({ where: { sessionId: { in: sessionIds } } });
   await db.attendanceSession.deleteMany({ where: { id: { in: sessionIds } } });
   await cleanup();
+  // The suite's own alone, by its lists: its school's log and the rows with no school written by its people, their notices,
+  // then what hangs on its school, its places and its class, the places, the school and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.earnedBadge.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.reviewRound.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.examSeries.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.academicYear.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.attendanceRecord.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.attendanceSession.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
