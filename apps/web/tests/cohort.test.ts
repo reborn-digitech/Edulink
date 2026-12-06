@@ -19,6 +19,9 @@ import type { ActiveContext } from "@/lib/session";
  * mark in that class hangs off, so a `delete` here would tidy a list by removing
  * a term of somebody's history — and would do it silently, because nothing else
  * would fail. That has its own describe block below.
+ *
+ * On two ZZ schools of the suite's own, with its own ZZ people; everything it writes is at those schools or on those
+ * people, and all of it is removed afterwards.
  */
 
 const db = new PrismaClient();
@@ -51,94 +54,135 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const SPARE_CLASS = "ZZ Cohort Test Class";
+/** One stamp per run: every name, address, slug and code the suite makes carries it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Cohort ${TAG}`;
+const SPARE_CLASS = `${PREFIX} Test Class`;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
 
-let riversideId: string;
-let oakfieldId: string;
+let aId: string;
+let bId: string;
 let classId: string;
 let admin: ActiveContext;
 let teacher: ActiveContext;
 let otherSchoolAdmin: ActiveContext;
 let teacherMembershipId: string;
-let oakfieldStudentId: string;
+let otherSchoolPupilId: string;
 
-/** Riverside pupils, borrowed for the roll and put back afterwards. */
-let pupilIds: string[] = [];
+/** The suite's own pupils, for the roll. */
+const pupilIds: string[] = [];
+
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-cohort-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZCH${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-cohort-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-cohort-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  return (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+}
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({
-    where: { name: "Riverside Primary School" },
-  });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-  riversideId = riverside.id;
-  oakfieldId = oakfield.id;
+  aId = await school("A", "Europe/London");
+  bId = await school("B", "America/New_York");
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
+  const adminUserId = await person("Admin");
+  const teacherUserId = await person("Teacher");
+  const otherAdminUserId = await person("Other Admin");
+  const adminMembershipId = await place(adminUserId, aId, "ADMIN");
+  teacherMembershipId = await place(teacherUserId, aId, "TEACHER");
+  const otherAdminMembershipId = await place(otherAdminUserId, bId, "ADMIN");
 
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId: riversideId, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfieldId, role: "ADMIN" },
-  });
-  teacherMembershipId = tomTeacher.id;
-
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId: riversideId, role: "ADMIN" });
+  admin = ctx({ userId: adminUserId, membershipId: adminMembershipId, schoolId: aId, role: "ADMIN" });
   teacher = ctx({
-    userId: tom.id,
-    membershipId: tomTeacher.id,
-    schoolId: riversideId,
+    userId: teacherUserId,
+    membershipId: teacherMembershipId,
+    schoolId: aId,
     role: "TEACHER",
   });
   otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfieldId,
+    userId: otherAdminUserId,
+    membershipId: otherAdminMembershipId,
+    schoolId: bId,
     role: "ADMIN",
   });
 
-  // A class of this suite's OWN, so nothing here touches a seeded roll that four
-  // other suites read. Learned the hard way in register-duty.test.ts.
-  const created = await db.class.upsert({
-    where: { joinCode: "ZZZ-COHORT" },
-    create: {
-      schoolId: riversideId,
-      name: SPARE_CLASS,
-      gradeLevel: "5",
-      section: "Z",
-      joinCode: "ZZZ-COHORT",
-    },
-    update: {},
-  });
-  classId = created.id;
+  // A class of the suite's OWN, so nothing here touches a roll it did not make.
+  classId = (
+    await db.class.create({
+      data: { schoolId: aId, name: SPARE_CLASS, gradeLevel: "5", section: "Z", joinCode: `ZZCH${String(STAMP).slice(-6)}` },
+      select: { id: true },
+    })
+  ).id;
 
-  const pupils = await db.membership.findMany({
-    where: { schoolId: riversideId, role: "STUDENT", status: "ACTIVE" },
-    select: { id: true },
-    take: 3,
-  });
-  pupilIds = pupils.map((p) => p.id);
+  // Three pupils who already sit in another class of the school, so that the candidates name the classes they are in.
+  const otherClassId = (
+    await db.class.create({
+      data: { schoolId: aId, name: `${PREFIX} Other Class`, gradeLevel: "4", section: "Y", joinCode: `ZZCHO${String(STAMP).slice(-6)}` },
+      select: { id: true },
+    })
+  ).id;
+  for (const n of [1, 2, 3]) {
+    const pupil = await place(await person(`Pupil ${n}`), aId, "STUDENT");
+    await db.enrollment.create({ data: { classId: otherClassId, schoolId: aId, studentMembershipId: pupil } });
+    pupilIds.push(pupil);
+  }
+  // A fourth pupil, of grade 4 and in the grade-4 class alone, whose name sorts first: the class is grade 5, so the
+  // offer must still list this pupil, and after the grade-5 ones.
+  const fourth = await place(await person("A Pupil"), aId, "STUDENT");
+  await db.membership.update({ where: { id: fourth }, data: { gradeLevel: "4" } });
+  await db.enrollment.create({ data: { classId: otherClassId, schoolId: aId, studentMembershipId: fourth } });
 
-  const oakPupil = await db.membership.findFirstOrThrow({
-    where: { schoolId: oakfieldId, role: "STUDENT", status: "ACTIVE" },
-  });
-  oakfieldStudentId = oakPupil.id;
+  otherSchoolPupilId = await place(await person("Other Pupil"), bId, "STUDENT");
+  await place(await person("Other Teacher"), bId, "TEACHER");
 });
 
 afterEach(async () => {
-  await db.enrollment.deleteMany({ where: { classId } });
-  await db.classTeacher.deleteMany({ where: { classId } });
+  if (classId) {
+    await db.enrollment.deleteMany({ where: { classId } });
+    await db.classTeacher.deleteMany({ where: { classId } });
+  }
 });
 
 afterAll(async () => {
-  await db.enrollment.deleteMany({ where: { classId } });
-  await db.classTeacher.deleteMany({ where: { classId } });
-  await db.class.deleteMany({ where: { id: classId } });
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, then what hangs on its places and classes, the places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -157,7 +201,7 @@ describe("building a class roll", () => {
   });
 
   it("⚠ refuses a pupil from another school", async () => {
-    const result = await enrolStudents(admin, classId, [oakfieldStudentId]);
+    const result = await enrolStudents(admin, classId, [otherSchoolPupilId]);
     expect(result.ok).toBe(false);
     expect(await listCohort(admin, classId)).toHaveLength(0);
   });
@@ -169,7 +213,7 @@ describe("building a class roll", () => {
   });
 
   it("adds the valid ones and ignores the rest of a mixed list", async () => {
-    const result = await enrolStudents(admin, classId, [...pupilIds, oakfieldStudentId]);
+    const result = await enrolStudents(admin, classId, [...pupilIds, otherSchoolPupilId]);
     expect(result.ok).toBe(true);
     expect(result.added).toBe(pupilIds.length);
   });
@@ -280,7 +324,7 @@ describe("who is offered", () => {
 
   it("⚠ never offers a pupil from another school", async () => {
     const candidates = await candidatesFor(admin, classId);
-    expect(candidates.map((c) => c.membershipId)).not.toContain(oakfieldStudentId);
+    expect(candidates.map((c) => c.membershipId)).not.toContain(otherSchoolPupilId);
   });
 });
 
@@ -319,10 +363,10 @@ describe("assigning staff to a class", () => {
     const pupil = pupilIds[0]!;
     expect((await assignTeacher(admin, classId, pupil)).ok).toBe(false);
 
-    const oakTeacher = await db.membership.findFirstOrThrow({
-      where: { schoolId: oakfieldId, role: "TEACHER" },
+    const otherTeacher = await db.membership.findFirstOrThrow({
+      where: { schoolId: bId, role: "TEACHER" },
     });
-    expect((await assignTeacher(admin, classId, oakTeacher.id)).ok).toBe(false);
+    expect((await assignTeacher(admin, classId, otherTeacher.id)).ok).toBe(false);
   });
 
   it("takes somebody off the class", async () => {
