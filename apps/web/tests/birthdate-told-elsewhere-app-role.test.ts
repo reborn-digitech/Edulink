@@ -1,19 +1,23 @@
 /**
  * A CHECKED SCHOOL IS TOLD WHEN ANOTHER SCHOOL CHANGES ITS PUPIL'S DATE OF BIRTH (decision 0013, rule 3;
  * src/lib/birthdate.ts setMemberBirthdate), AS THE APPLICATION ROLE. Where an office adds, changes or removes the date of
- * birth of a person who is a pupil, on the roll or paused, at another school the operator has checked, each admin of that
+ * birth of a person who is a pupil, on the roll or paused, at another school the operator has checked and has not removed,
+ * each admin of that
  * school is sent a notice that names the pupil, says to check the date against the school's admission papers and to
  * correct it from People, and links to the pupil's row there; and that school's log gains one row with no actor and no
  * address. Nothing of the school that made the change is said. A school not checked, a pupil who has left, a staff post
  * with no student place, the school that made the change, a head and an admin who has left or is paused are told
- * nothing; a failure in the telling leaves the change standing and is logged, its lines naming neither the pupil nor the
- * date.
+ * nothing, and so are a school where the place was asked for and not yet accepted and a school that has been removed,
+ * though the place there was not left. A notice that fails to send leaves the
+ * change standing, the other schools told and that school's row written, and is logged; a failure to read the pupil's
+ * name leaves the change standing, tells nobody and is logged; and those lines name neither the pupil nor the date.
  *
  * Most suites connect as the OWNER (tests/setup.ts), where a notice written under the wrong binding passes. Here
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts); fixtures are written
  * and read back through a second, owner client. Skipped, and says so, where the configuration has one role. ZZ schools
  * and people of this suite's own, removed afterwards.
  */
+import { inspect } from "node:util";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const ENV = await vi.hoisted(async () => {
@@ -36,7 +40,8 @@ vi.mock("@/lib/notify", async (importOriginal) => {
   const real = (await importOriginal()) as typeof import("@/lib/notify");
   return { ...real, notify: async (input: Parameters<typeof real.notify>[0]) => {
     seam.inputs.push({ ...input });
-    if (seam.failFor && input.schoolId === seam.failFor) throw new Error("ZZ seam: this school's notice fails");
+    // The failure's message carries the notice's input, as a validation error's message carries the call's arguments.
+    if (seam.failFor && input.schoolId === seam.failFor) throw new Error(`ZZ seam: this school's notice fails, ${JSON.stringify(input)}`);
     return real.notify(input);
   } };
 });
@@ -95,6 +100,7 @@ beforeAll(async () => {
   await school("Btwo", true);
   await school("U", false);
   await school("Col", true, { kind: "COLLEGE" });
+  await school("Gone", true, { removedAt: new Date() });
   ids.officeSeat = await place(await user("Office"), ids.A!, "ADMIN");
   await place(await user("AdminB"), ids.B!, "ADMIN");
   await place(await user("AdminBb"), ids.B!, "ADMIN");
@@ -104,6 +110,7 @@ beforeAll(async () => {
   await place(await user("AdminBtwo"), ids.Btwo!, "ADMIN");
   await place(await user("AdminU"), ids.U!, "ADMIN");
   await place(await user("AdminCol"), ids.Col!, "ADMIN");
+  await place(await user("AdminGone"), ids.Gone!, "ADMIN");
 });
 
 afterEach(() => {
@@ -238,9 +245,41 @@ describe.skipIf(!ENV.appUser)("a checked school is told when another school chan
     // The school whose admins' notices failed still has its row.
     expect((await rows(ids.B!)).filter((r) => r.targetId === p.places[0])).toHaveLength(1);
     expect(logged.mock.calls.some((call) => String(call[0]).includes("was not told of a changed date of birth"))).toBe(true);
-    // Its lines carry neither the pupil's name nor the date.
-    const lines = JSON.stringify(logged.mock.calls);
+    // Its lines carry neither the pupil's name nor the date, read as node prints them, an error with its message.
+    const lines = inspect(logged.mock.calls, { depth: 6, breakLength: Infinity });
     expect(lines).not.toContain(`${PREFIX} Fails`);
     expect(lines).not.toContain("2010-10-10");
+  });
+
+  it("a place asked for and not yet accepted tells its school nothing (a guard)", async () => {
+    const p = await person("Asked", [ids.B!], { status: "PENDING" });
+    expect(await write(p.seatA, "2005-05-05")).toEqual({ ok: true });
+    expect((await told(ids.AdminB!)).filter((n) => n.url?.endsWith(p.places[0]!))).toHaveLength(0);
+    expect((await rows(ids.B!)).filter((r) => r.targetId === p.places[0])).toHaveLength(0);
+  });
+
+  it("a school that has been removed is not told, though the pupil's place there was not left", async () => {
+    const p = await person("GoneTo", [ids.Gone!]);
+    expect(await write(p.seatA, "2007-07-07")).toEqual({ ok: true });
+    expect((await told(ids.AdminGone!)).filter((n) => n.url?.endsWith(p.places[0]!))).toHaveLength(0);
+    expect((await rows(ids.Gone!)).filter((r) => r.targetId === p.places[0])).toHaveLength(0);
+  });
+
+  it("a failure to read the pupil's name answers the office as a save, the date written, and is logged, and nobody is told", async () => {
+    const p = await person("Nameless", [ids.B!]);
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const original = db.user.findUnique.bind(db.user);
+    // The failure names the pupil in its message, so that the case can show what the line prints of it.
+    vi.spyOn(db.user, "findUnique").mockImplementation(((args: { select?: Record<string, unknown> }) =>
+      JSON.stringify(args?.select) === JSON.stringify({ name: true, preferredName: true }) ? Promise.reject(new Error(`ZZ seam: the name of ${PREFIX} Nameless cannot be read`)) : original(args as never)) as never);
+    expect(await write(p.seatA, "2006-01-02")).toEqual({ ok: true });
+    expect((await owner.user.findUniqueOrThrow({ where: { id: p.userId }, select: { birthdate: true } })).birthdate?.toISOString().slice(0, 10)).toBe("2006-01-02");
+    expect(logged.mock.calls.some((call) => String(call[0]).includes("could not be read for the telling"))).toBe(true);
+    expect((await told(ids.AdminB!)).filter((n) => n.url?.endsWith(p.places[0]!))).toHaveLength(0);
+    expect((await rows(ids.B!)).filter((r) => r.targetId === p.places[0])).toHaveLength(0);
+    // Its line carries neither the pupil's name nor the date, read as node prints it, an error with its message.
+    const lines = inspect(logged.mock.calls, { depth: 6, breakLength: Infinity });
+    expect(lines).not.toContain(`${PREFIX} Nameless`);
+    expect(lines).not.toContain("2006-01-02");
   });
 });

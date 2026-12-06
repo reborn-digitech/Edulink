@@ -56,6 +56,30 @@ describe("people for the office", () => {
     }
   });
 
+  it("opened at one member, a chip pressed asks the door without the member", async () => {
+    mockRouter.params = { member: "m7" };
+    try {
+      const { calls } = await mountStaff(<People />, "ADMIN", { "GET /api/v1/admin/people": () => json({ ...DIRECTORY, members: [DIRECTORY.members[1]], total: 1 }) });
+      expect(await screen.findByText("ZZ Pupil")).toBeTruthy();
+      await fireEvent.press(screen.getByRole("radio", { name: "Teachers" }));
+      await waitFor(() => expect(calls().some((c) => c.line === "GET /api/v1/admin/people?role=TEACHER&status=ACTIVE&page=1")).toBe(true));
+    } finally {
+      mockRouter.params = {};
+    }
+  });
+
+  it("opened at a member the list does not hold, it says that nobody matches, and Clear asks the door without the member", async () => {
+    mockRouter.params = { member: "m9" };
+    try {
+      const { calls } = await mountStaff(<People />, "ADMIN", { "GET /api/v1/admin/people": () => json(EMPTY) });
+      expect(await screen.findByText("Nobody matches those filters")).toBeTruthy();
+      await fireEvent.press(screen.getByRole("button", { name: "Clear filters" }));
+      await waitFor(() => expect(calls().some((c) => c.line === "GET /api/v1/admin/people?status=ACTIVE&page=1")).toBe(true));
+    } finally {
+      mockRouter.params = {};
+    }
+  });
+
   it("inviting people and admitting pupils are their own screens", async () => {
     await mountStaff(<People />, "ADMIN", { "GET /api/v1/admin/people": () => json(DIRECTORY) });
     await screen.findByText("ZZ Teacher");

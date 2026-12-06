@@ -1,8 +1,9 @@
 /**
  * THE OFFICE'S PEOPLE LIST OPENS AT ONE MEMBER BY ID (src/app/(app)/admin/people/page.tsx, and the door GET
  * /api/v1/admin/people through src/lib/api-reads/admin.ts adminPeople), the row a checked school's notice of a pupil's
- * changed date of birth links to (decision 0013, rule 3). The member's row of the caller's school, whatever the list's
- * status and role filters, a paused pupil's included; an id of another school shows nothing.
+ * changed date of birth links to (decision 0013, rule 3). The member's row of the caller's school, whatever the status,
+ * the role and the search given beside it, a paused pupil's included; an id of another school shows nothing, and the page
+ * then says that nobody matches and offers to clear, not to invite. At one member the page offers no export of the roll.
  *
  * As the database's owner, under an office's session of the suite's own (the cookies stood in for); the page is rendered
  * whole, as tests/subscriptions-pages.test.ts renders the operator's pages. ZZ schools and people of this suite's own,
@@ -27,6 +28,7 @@ import DirectoryPage from "@/app/(app)/admin/people/page";
 import { ToastProvider } from "@/components/ui/toast";
 import { I18nProvider } from "@/lib/i18n/provider";
 import { dictionaryAsset } from "@/lib/i18n/asset";
+import { en } from "@/lib/i18n/en";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -98,5 +100,19 @@ describe("the office's People list opens at one member by id", () => {
     // A status, a role and a search that would each hide the row change nothing.
     html = await shell(await DirectoryPage({ searchParams: Promise.resolve({ member: ids.rowSeat!, status: "LEFT", role: "TEACHER", q: "nomatch" }) }));
     expect(html).toContain(`${PREFIX} Pupil`);
+  });
+
+  it("on the web, an id the list does not hold says that nobody matches and offers to clear, not to invite", async () => {
+    const html = await shell(await DirectoryPage({ searchParams: Promise.resolve({ member: ids.elsewhereSeat! }) }));
+    expect(html).toContain(en.people.noMatches);
+    expect(html).toContain(en.people.noMatchesBody);
+    expect(html).toContain(en.people.clearFilters);
+    expect(html).not.toContain(en.people.nobodyHereYet);
+    expect(html).not.toContain('href="/admin/invites/new"');
+  });
+
+  it("on the web, the page at one member offers no export of the roll; without a member it does", async () => {
+    expect(await shell(await DirectoryPage({ searchParams: Promise.resolve({ member: ids.rowSeat! }) }))).not.toContain("/admin/people/export");
+    expect(await shell(await DirectoryPage({ searchParams: Promise.resolve({}) }))).toContain("/admin/people/export");
   });
 });

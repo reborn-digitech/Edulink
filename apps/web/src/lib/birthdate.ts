@@ -110,7 +110,10 @@ export async function setMemberBirthdate(
     url: member.role === "STUDENT" ? "/student/profile" : "/teacher/profile",
   }).catch(() => {});
 
-  await tellCheckedSchools(member.userId, ctx.schoolId);
+  // Nothing the telling throws reaches the office's answer: the date is written, and a failure there is logged.
+  await tellCheckedSchools(member.userId, ctx.schoolId).catch((error: unknown) => {
+    console.error("[birthdate] the telling of other schools failed", { userId: member.userId, error: errorName(error) });
+  });
 
   return { ok: true };
 }
@@ -120,41 +123,43 @@ export async function setMemberBirthdate(
  * birth of a pupil on its roll. The pupil's student places at other schools, not left, on the roll or paused, are read
  * under the pupil's own binding; each school is then read, and told, under its own binding: a school not checked is told
  * nothing; each of its admins is sent a notice that names the pupil and nothing of the school that made the change, and
- * its log gains one row with no actor and no address. Best-effort and never silent: a failure for one school is logged
- * and stops none of the others; a failure for one of its admins is logged and stops neither the other admins nor that
- * school's row; nothing of it undoes the change.
+ * its log gains one row with no actor and no address. A school that has been removed is told nothing. Best-effort and
+ * never silent: a failure to read the pupil's places or name is logged and tells nobody; a failure for one school is
+ * logged and stops none of the others; a failure for one of its admins is logged and stops neither the other admins nor
+ * that school's row; nothing of it undoes the change.
  */
 async function tellCheckedSchools(userId: string, actingSchoolId: string): Promise<void> {
   let places: { id: string; schoolId: string }[];
+  let name = "";
   try {
     places = await forUser(userId, () =>
       db.membership.findMany({ where: { userId, role: "STUDENT", leftAt: null, status: { in: ["ACTIVE", "SUSPENDED"] }, schoolId: { not: actingSchoolId } }, select: { id: true, schoolId: true } }),
     );
+    if (places.length === 0) return;
+    const person = await db.user.findUnique({ where: { id: userId }, select: { name: true, preferredName: true } });
+    name = person ? (person.preferredName ?? person.name) : "";
   } catch (error) {
-    console.error("[birthdate] the schools to tell of a changed date of birth could not be read", { userId, error: error instanceof Error ? error.message : "unknown" });
+    console.error("[birthdate] the pupil's student places at other schools, or the pupil's name, could not be read for the telling", { userId, error: errorName(error) });
     return;
   }
-  if (places.length === 0) return;
-  const person = await db.user.findUnique({ where: { id: userId }, select: { name: true, preferredName: true } });
-  const name = person ? (person.preferredName ?? person.name) : "";
   for (const place of places) {
     try {
       await forSchool(place.schoolId, async () => {
-        const school = await db.school.findUnique({ where: { id: place.schoolId }, select: { verifiedAt: true, kind: true } });
-        if (!school?.verifiedAt) return;
+        const school = await db.school.findUnique({ where: { id: place.schoolId }, select: { verifiedAt: true, kind: true, removedAt: true } });
+        if (!school?.verifiedAt || school.removedAt) return;
         const admins = await db.membership.findMany({ where: { schoolId: place.schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true } });
         const bodyKey = isCollegeKind(school.kind) ? "notifBody.birthdateChangedElsewhereCollege" : "notifBody.birthdateChangedElsewhere";
         for (const admin of admins) {
           try {
             await notify({ userId: admin.userId, schoolId: place.schoolId, kind: "SYSTEM", titleKey: "notifTitle.birthdateChangedElsewhere", titleVars: { name }, bodyKey, url: `/admin/people?member=${place.id}` });
           } catch (error) {
-            console.error("[birthdate] an admin of a checked school was not told of a changed date of birth", { schoolId: place.schoolId, adminUserId: admin.userId, error: error instanceof Error ? error.message : "unknown" });
+            console.error("[birthdate] an admin of a checked school was not told of a changed date of birth", { schoolId: place.schoolId, adminUserId: admin.userId, error: errorName(error) });
           }
         }
         await audit({ schoolId: place.schoolId, actorUserId: null, action: "user.birthdate.changedElsewhere", targetType: "Membership", targetId: place.id, withoutAddress: true });
       });
     } catch (error) {
-      console.error("[birthdate] a checked school was not told of a changed date of birth", { schoolId: place.schoolId, error: error instanceof Error ? error.message : "unknown" });
+      console.error("[birthdate] a checked school was not told of a changed date of birth", { schoolId: place.schoolId, error: errorName(error) });
     }
   }
 }
@@ -223,4 +228,14 @@ export async function refreshMinority(now: Date = new Date(), scope: { userIds?:
   const adults = await db.user.updateMany({ where: { ...only, isMinor: true, birthdate: { not: null, lte: cutoff } }, data: { isMinor: false } });
   const minors = await db.user.updateMany({ where: { ...only, isMinor: false, birthdate: { not: null, gt: cutoff } }, data: { isMinor: true } });
   return { adults: adults.count, minors: minors.count };
+}
+
+/**
+ * What a failure's line in the log carries of an error: its name and, for a database error, its code; never its message,
+ * which can hold the call's arguments, such as a notice's title with the pupil's name.
+ */
+function errorName(error: unknown): string {
+  if (!(error instanceof Error)) return "unknown";
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" ? `${error.name} ${code}` : error.name;
 }

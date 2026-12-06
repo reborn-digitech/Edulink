@@ -57,16 +57,26 @@ function Directory() {
   const [role, setRole] = useState<PeopleRole>("");
   const [status, setStatus] = useState<Status>("ACTIVE");
   const [page, setPage] = useState(1);
-  const { member } = useLocalSearchParams<{ member?: string }>();
+  const params = useLocalSearchParams<{ member?: string }>();
+  // The member a notice's link opens the list at; any choice on the screen drops it, as the web page's controls do.
+  const linked = typeof params.member === "string" && params.member ? params.member : undefined;
+  const [member, setMember] = useState<string | undefined>(linked);
+  // A new link names another member: taken while rendering, as React's pattern for a value that changes from outside.
+  const [seenLink, setSeenLink] = useState<string | undefined>(linked);
+  if (linked !== seenLink) {
+    setSeenLink(linked);
+    setMember(linked);
+  }
   const query = useQuery({
     queryKey: ["admin", "people", q, role, status, page, member ?? null],
     placeholderData: keepPreviousData,
     queryFn: async () => adminPeopleSchema.parse(unwrap(await api().get(peoplePath(q, role, status, page, member)))),
   });
   const d = query.data;
-  const filtered = Boolean(q || role || status !== "ACTIVE");
+  const filtered = Boolean(member || q || role || status !== "ACTIVE");
   const invite = () => router.push("/(app)/invites" as never);
   const clear = () => {
+    setMember(undefined);
     setTyped("");
     setQ("");
     setRole("");
@@ -79,7 +89,7 @@ function Directory() {
         <Button label={t("people.invitePeople")} icon={<Icon name="userPlus" size={20} color={th.accentFg} />} onPress={invite} style={{ flexGrow: 1 }} />
         <Button label={t(college ? "qaInterface.admitStudents" : "intake.fromPeople")} variant="secondary" onPress={() => router.push("/(app)/intake" as never)} style={{ flexGrow: 1 }} />
       </View>
-      <Field label={t("people.searchLabel")} placeholder={t("people.searchPlaceholder")} value={typed} onChangeText={setTyped} onSubmitEditing={() => { setQ(typed.trim()); setPage(1); }} returnKeyType="search" autoCapitalize="none" />
+      <Field label={t("people.searchLabel")} placeholder={t("people.searchPlaceholder")} value={typed} onChangeText={setTyped} onSubmitEditing={() => { setMember(undefined); setQ(typed.trim()); setPage(1); }} returnKeyType="search" autoCapitalize="none" />
       <Chips
         label={t("invites.roleFilter")}
         value={role}
@@ -90,7 +100,7 @@ function Directory() {
           { value: "ADMIN", label: t("role.adminPlural") },
           { value: "PRINCIPAL", label: t("role.principalPlural") },
         ]}
-        onChange={(next) => { setRole(next); setPage(1); }}
+        onChange={(next) => { setMember(undefined); setRole(next); setPage(1); }}
       />
       <Chips
         label={t("invites.filter")}
@@ -100,7 +110,7 @@ function Directory() {
           { value: "SUSPENDED", label: t("people.pausedCount", { count: d?.suspendedCount ?? 0 }) },
           { value: "LEFT", label: t("people.leftCount", { count: d?.leftCount ?? 0 }) },
         ]}
-        onChange={(next) => { setStatus(next); setPage(1); }}
+        onChange={(next) => { setMember(undefined); setStatus(next); setPage(1); }}
       />
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
@@ -127,11 +137,11 @@ function Directory() {
             ))}
             {d.pages > 1 ? (
               <View accessibilityLabel={t("people.pagination")} style={{ flexDirection: "row", alignItems: "center", gap: th.space[2] }}>
-                <Button label={t("people.previous")} variant="secondary" disabled={d.page <= 1} onPress={() => setPage(d.page - 1)} />
+                <Button label={t("people.previous")} variant="secondary" disabled={d.page <= 1} onPress={() => { setMember(undefined); setPage(d.page - 1); }} />
                 <Text variant="sm" tone="muted" style={{ flex: 1, textAlign: "center" }}>
                   {t("people.pageOf", { page: d.page, pages: d.pages })}
                 </Text>
-                <Button label={t("people.next")} variant="secondary" disabled={d.page >= d.pages} onPress={() => setPage(d.page + 1)} />
+                <Button label={t("people.next")} variant="secondary" disabled={d.page >= d.pages} onPress={() => { setMember(undefined); setPage(d.page + 1); }} />
               </View>
             ) : null}
           </Card>

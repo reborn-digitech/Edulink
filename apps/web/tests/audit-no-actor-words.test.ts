@@ -1,7 +1,8 @@
 /**
- * A ROW WITH NO ACTOR IN A SCHOOL'S LOG IS DRAWN IN THE READER'S LANGUAGE (src/lib/safety.ts listAudit), by the key the
- * operator's log draws it by (root.systemActor), on the web's table and, through the door's answer, in the phone's
- * entries: decision 0013, rule 3's row, written with no actor, among them. "Removed user" stays as it was.
+ * A ROW WITH NO ACTOR IN A SCHOOL'S LOG IS DRAWN IN THE READER'S LANGUAGE by src/lib/safety.ts listAudit, by the key the
+ * operator's log draws it by (root.systemActor), in Hindi and in Marathi: decision 0013, rule 3's row, written with no
+ * actor, among them. The web's table and the door's answer, and through it the phone's entries, take that name from
+ * listAudit, by reading; this suite runs listAudit alone. "Removed user" stays as it was, by reading.
  *
  * As the database's owner; the reader's language is the cookie's (tests/stubs/next-headers), as for a reader signed out.
  * A ZZ school and people of this suite's own, removed afterwards.

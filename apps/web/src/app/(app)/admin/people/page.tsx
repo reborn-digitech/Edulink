@@ -194,12 +194,17 @@ export default async function DirectoryPage({
           <Button asChild variant="secondary" icon={<BroomIcon weight="bold" />}>
             <Link href="/admin/people/support">{t("supportStaff.addButton")}</Link>
           </Button>
-          <Button asChild variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
-            <a href={exportHref}>{t("people.exportCsv")}</a>
-          </Button>
-          <Button asChild variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
-            <a href={`${exportHref}&format=xlsx`}>{t("people.exportXlsx")}</a>
-          </Button>
+          {/* At one member the list on screen is that member's row, so the roll is not offered for export there. */}
+          {member ? null : (
+            <>
+              <Button asChild variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
+                <a href={exportHref}>{t("people.exportCsv")}</a>
+              </Button>
+              <Button asChild variant="secondary" icon={<DownloadSimpleIcon weight="bold" />}>
+                <a href={`${exportHref}&format=xlsx`}>{t("people.exportXlsx")}</a>
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
@@ -240,17 +245,17 @@ export default async function DirectoryPage({
         <EmptyState
           icon={<UsersThreeIcon weight="duotone" className="size-8" />}
           title={
-            query || roleFilter || classFilter
+            member || query || roleFilter || classFilter
               ? t("people.noMatches")
               : t("people.nobodyHereYet")
           }
           description={
-            query || roleFilter || classFilter
+            member || query || roleFilter || classFilter
               ? t("people.noMatchesBody")
               : t("people.nobodyHereBody")
           }
           action={
-            query || roleFilter || classFilter ? (
+            member || query || roleFilter || classFilter ? (
               <Button asChild variant="secondary">
                 <Link href="/admin/people">{t("people.clearFilters")}</Link>
               </Button>
