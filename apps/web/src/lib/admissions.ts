@@ -1024,10 +1024,11 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // goes to that pupil, as a transfer by student code would give it, and
   // their certificates and records follow them. A PEN nobody holds goes on
   // the new account at a checked school, and on the school's record alone at
-  // one the operator has not checked (decision 0013). At such a school the PEN
-  // on the school's own record of a pupil of its own, with the date of birth on
-  // that pupil's account, names that pupil too (matchPen, handed the school's
-  // mark): the seat goes to a pupil who has left on the place they had.
+  // one the operator has not checked (decision 0013). A PEN that stands on the
+  // school's own record of a pupil of its own and on no account, with the date
+  // of birth on that pupil's account, names that pupil too, at a school checked
+  // or not (matchPen, handed the school's mark): the seat goes to a pupil who
+  // has left on the place they had.
   //
   // ⚠ THE SAME HANDSHAKE AS INTAKE (pen.ts, `mayBringOver`): the child is on
   // no other school's roll and this school is verified by the operator. A
@@ -1039,9 +1040,9 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // the child's existing guardians are told instead, and the office is shown
   // why the family is not linked.
 
-  // The school's mark, read once before the admission's transaction (decision 0013): at a school the operator has not
-  // checked, the match by PEN reads the school's own records too, the account the admission makes holds no PEN, and the
-  // application's number stands on the school's record alone.
+  // The school's mark, read once before the admission's transaction (decision 0013): it names the school whose own
+  // records the match by PEN reads, and at a school the operator has not checked the account the admission makes holds
+  // no PEN, the application's number standing on the school's record alone.
   const mark = await schoolMark(caller.schoolId);
   let existingUserId: string | null = null;
   if (a.penNumber) {

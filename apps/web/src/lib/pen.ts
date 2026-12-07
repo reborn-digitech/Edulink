@@ -15,9 +15,10 @@ import type { Role } from "./constants";
  * (User.penNumber, unique across the platform), and the pupil record mirrors
  * it for the certificate and the filing that print it. At a school the
  * operator has not checked, a first PEN stands on that school's record of the
- * pupil alone until the check (decision 0013); such a school's intake and
- * admissions find its own pupil by the number on that record with the date of
- * birth on the account, and no other school does.
+ * pupil alone until the check (decision 0013). A school's intake and
+ * admissions find a pupil of its own by a number that stands on its own record
+ * of them and on no account, with the date of birth on the account; no other
+ * school does.
  *
  * WHAT IT OPENS. Bound the way a student code is — `forJoinCode(pen)` — the
  * PEN lets the office see whether a pupil is known on Shalaghar before they are
@@ -140,9 +141,9 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
  * account may carry it at a checked school, and at a school the operator has
  * not checked the school's record carries it (decision 0013).
  *
- * `own` is the mark of the school that asks (`schoolMark`). Where it says the
- * operator has not checked that school, and no account holds the PEN, the
- * school's own records are read as well (decision 0013): the pupil of that
+ * `own` names the school that asks, by its mark (`schoolMark`). Where no
+ * account holds the PEN, that school's own records are read as well, at a
+ * school the operator has checked as at one it has not: the pupil of that
  * school whom the number on its record of them and the date of birth on their
  * account together name, whatever their place there is now, so that the
  * school's intake and admissions take back a pupil of its own who has left. The
@@ -163,10 +164,10 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
  */
 export type PenMatch = { userId: string } | { reasonKey: "intake.penNeedsBirthdate" | "intake.identityRefused" } | null;
 
-export async function matchPen(pen: string, birthdate: Date | null, own?: { schoolId: string; checked: boolean }): Promise<PenMatch> {
+export async function matchPen(pen: string, birthdate: Date | null, own?: { schoolId: string }): Promise<PenMatch> {
   if (!birthdate) return { reasonKey: "intake.penNeedsBirthdate" };
   const holder = await holderOf(pen);
-  if (!holder) return own && !own.checked ? keptPupilOf(own.schoolId, pen, birthdate) : null;
+  if (!holder) return own ? keptPupilOf(own.schoolId, pen, birthdate) : null;
   const known = holder.birthdate?.toISOString().slice(0, 10);
   if (!known || known !== birthdate.toISOString().slice(0, 10)) return { reasonKey: "intake.identityRefused" };
   return { userId: holder.userId };

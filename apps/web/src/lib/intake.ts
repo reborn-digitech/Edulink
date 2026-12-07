@@ -291,9 +291,9 @@ export async function admitPupils(
     }
     // A PEN with the date of birth names an account the same way a transfer
     // code does; a PEN nobody on Shalaghar holds goes on the new account below, or, at a school the operator has not
-    // checked, on the school's record of the pupil alone (decision 0013). At such a school the PEN on the school's own
-    // record of a pupil of its own, with the date of birth on that pupil's account, names that pupil too (matchPen, handed
-    // the list's mark): a pupil who has left is taken back on the place they had.
+    // checked, on the school's record of the pupil alone (decision 0013). A PEN that stands on the school's own record of
+    // a pupil of its own and on no account, with the date of birth on that pupil's account, names that pupil too, at a
+    // school checked or not (matchPen, handed the list's mark): a pupil who has left is taken back on the place they had.
     let previous: { userId: string } | null = null;
     if (row.studentCode) {
       // ONLY A CODE THIS SCHOOL GAVE. Read with this school bound, so the
