@@ -1055,6 +1055,8 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // The school's mark, read once before the admission's transaction (decision 0013): at a school the operator has not
   // checked, the account it makes holds no PEN, and the application's number stands on the school's record alone.
   const checked = (await schoolMark(caller.schoolId)).checked;
+  // A number another account holds cannot go onto the account the admission makes: it stays on the school's own record.
+  const penHeld = checked && a.penNumber && !existingUserId ? (await db.user.findUnique({ where: { penNumber: a.penNumber }, select: { id: true } })) !== null : false;
   const minted = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     // ⚠ LOCK, THEN READ AGAIN (QA-04, QA campaign of 24 October 2026). The office and the head pressing Admit on one
@@ -1072,7 +1074,7 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     if ((await tx.application.count({ where: { cycleId: a.cycle.id, gradeApplied: a.gradeApplied, status: "ADMITTED" } })) >= seats) throw new AccessError("admissions.refuseSeatsFull", "FORBIDDEN", { grade: a.gradeApplied, seats });
     const user = existingUserId
       ? { id: existingUserId }
-      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
+      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked && !penHeld ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per person and school, as the schema says.
     const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
     // ONE ORDER OF A RETURNING PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving

@@ -9236,6 +9236,8 @@ export const en = {
     couldNotAdmit: "Could not be admitted",
     penDiffers: "The row's PEN differs from the one on the account, which was kept; a change needs the head and a guardian.",
     penTaken: "The row's PEN is already on another pupil's account; the pupil was linked without it.",
+    penTakenAdmitted: "The row's PEN is already on another pupil's account; the pupil was admitted without it, and the number is kept on the school's own record.",
+    penTakenAdmittedCollege: "The row's PEN is already on another student's account; the student was admitted without it, and the number is kept on the college's own record.",
     penNotChecked: "The row's PEN was not written, because Shalaghar has not checked this school yet; the pupil was linked without it.",
     penNotCheckedCollege: "The row's PEN was not written, because Shalaghar has not checked this college yet; the student was linked without it.",
     penKeptOnRecord: "The row\u2019s PEN was kept on the school\u2019s own record and not put on the pupil\u2019s account. It goes onto the account when Shalaghar has checked the school, if the pupil is still on its roll and no other account and no other pupil of the school holds it.",

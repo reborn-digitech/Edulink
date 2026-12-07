@@ -46,9 +46,12 @@ export function penOrNull(raw: string | null | undefined): string | null | false
 
 export type PenHolder = { userId: string; name: string; birthdate: Date | null; memberships: { id: string; schoolId: string; leftAt: Date | null; status: string }[] };
 
-/** The account behind a PEN and its pupil memberships everywhere — read under the code binding, so the caller needs no school in common. */
+/**
+ * The account behind a PEN and its pupil memberships everywhere — read under the code binding, so the caller needs no
+ * school in common. Only an account that is open: one that has been joined into another, or is disabled, is not found.
+ */
 export async function holderOf(pen: string): Promise<PenHolder | null> {
-  const user = await db.user.findUnique({ where: { penNumber: pen }, select: { id: true, name: true, preferredName: true, birthdate: true } });
+  const user = await db.user.findFirst({ where: { penNumber: pen, disabledAt: null, mergedIntoUserId: null }, select: { id: true, name: true, preferredName: true, birthdate: true } });
   if (!user) return null;
   const memberships = await forJoinCode(pen, () => db.membership.findMany({ where: { userId: user.id, role: "STUDENT" }, select: { id: true, schoolId: true, leftAt: true, status: true } }));
   return { userId: user.id, name: user.preferredName ?? user.name, birthdate: user.birthdate, memberships };

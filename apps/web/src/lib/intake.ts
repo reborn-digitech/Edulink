@@ -152,6 +152,7 @@ export async function admitPupils(
   // until the check.
   const mark = await schoolMark(schoolId);
   const keptNote: TranslationKey = mark.college ? "intake.penKeptOnRecordCollege" : "intake.penKeptOnRecord";
+  const heldNote: TranslationKey = mark.college ? "intake.penTakenAdmittedCollege" : "intake.penTakenAdmitted";
 
   /**
    * ⚠ LINKING ROWS ARE COUNTED BEFORE ANY ROW IS READ. A row carrying a
@@ -496,6 +497,8 @@ export async function admitPupils(
     const isMinor = age === null ? true : age < 18;
     const code = studentCode();
     const handle = handleFor(row.name, code);
+    // A number another account holds cannot go onto the new account: it stays on the school's own record, and the row says so.
+    const penHeld = mark.checked && row.pen ? (await db.user.findUnique({ where: { penNumber: row.pen }, select: { id: true } })) !== null : false;
 
     let membershipId: string;
     try {
@@ -515,7 +518,7 @@ export async function admitPupils(
               birthdate,
               isMinor,
               // At a school the operator has not checked, the row's PEN stays on the school's record alone (decision 0013).
-              penNumber: mark.checked ? row.pen || null : null,
+              penNumber: mark.checked && !penHeld ? row.pen || null : null,
               prefs: writeJson({ theme: "system", locale: opts.locale }),
             },
             select: { id: true },
@@ -559,7 +562,7 @@ export async function admitPupils(
         hasBirthdate: birthdate !== null,
         ownAddress: row.pupilEmail !== null,
         needsConsent: age !== null && age < CONSENT_AGE,
-        ...(!mark.checked && row.pen ? { penKeptOnRecord: true } : {}),
+        ...((!mark.checked && row.pen) || penHeld ? { penKeptOnRecord: true } : {}),
       },
     });
 
@@ -570,8 +573,8 @@ export async function admitPupils(
     );
 
     const outcome: IntakeOutcome = {
-      warnKey: klass?.promotedAt ? "intake.classWasPromoted" : !mark.checked && row.pen ? keptNote : undefined,
-      ...(!mark.checked && row.pen ? { penNoteKey: keptNote } : {}),
+      warnKey: klass?.promotedAt ? "intake.classWasPromoted" : !mark.checked && row.pen ? keptNote : penHeld ? heldNote : undefined,
+      ...(!mark.checked && row.pen ? { penNoteKey: keptNote } : penHeld ? { penNoteKey: heldNote } : {}),
       line: row.line,
       name: row.name,
       status: "admitted",
