@@ -245,9 +245,12 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
         }
         pen = wanted;
       }
-    } else {
-      pen = viewer.accountPen ?? null;
+    } else if (!viewer.accountPen) {
+      // A blank where the account holds none clears the number this school's own record holds.
+      pen = null;
     }
+    // Where the save sends back the number the account holds, nothing of the PEN is written: this school's copy is
+    // written by the first entry above and by the decision on a change (pen-changes.ts), and by no other save.
   }
   const data = {
     fatherName: text(input.fatherName), motherName: text(input.motherName), placeOfBirth: text(input.placeOfBirth), nationality, religion: text(input.religion), caste: text(input.caste), category: text(input.category), motherTongue,
