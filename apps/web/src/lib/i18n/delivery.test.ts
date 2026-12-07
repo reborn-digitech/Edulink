@@ -106,6 +106,13 @@ describe("GET /i18n/<file> precompressed (campaign LOAD-11)", () => {
   const get = (file: string, acceptEncoding?: string) =>
     GET(new Request(`http://localhost/i18n/${file}`, { headers: acceptEncoding === undefined ? {} : { "accept-encoding": acceptEncoding } }), { params: Promise.resolve({ file }) });
   const decode = { identity: (b: Buffer) => b, gzip: gunzipSync, br: brotliDecompressSync } as const;
+  // A LIMIT OF THEIR OWN for the cases that compress a dictionary in brotli. The route compresses at brotli's best
+  // quality (11), once for each language. On 4 December 2026 that one compression took 5.5 and 5.7 seconds for the Hindi
+  // and the Marathi file on a development machine, and both languages' cases timed out at the default limit of 5 seconds,
+  // run alone and with every other file; on 7 December 2026 the whole case took 1.9 seconds on the same machine. Thirty
+  // seconds is five times the slowest of those. The quality is the route's, what a browser is sent, and is not this
+  // file's to lower.
+  const BROTLI_LIMIT = 30_000;
 
   it.each(codes)("answers %s in identity, gzip and brotli with the same words, address, ETag and cache", async (locale) => {
     const asset = dictionaryAsset(locale);
@@ -129,7 +136,7 @@ describe("GET /i18n/<file> precompressed (campaign LOAD-11)", () => {
       expect(words).toBe(asset.json);
       if (encoding !== "identity") expect(bytes.length).toBeLessThan(Buffer.byteLength(asset.json) / 2);
     }
-  });
+  }, BROTLI_LIMIT);
 
   it("compresses once per language and encoding, then hands out the same bytes", async () => {
     const first = encodedDictionary("mr", "br");
@@ -137,7 +144,7 @@ describe("GET /i18n/<file> precompressed (campaign LOAD-11)", () => {
     expect(encodedDictionary("mr", "gzip")).not.toBe(first);
     const again = await get(dictionaryAsset("mr").href.slice("/i18n/".length), "br");
     expect(Buffer.from(await again.arrayBuffer()).equals(Buffer.from(await first))).toBe(true);
-  });
+  }, BROTLI_LIMIT);
 
   it("compresses an older name too, still uncached", async () => {
     const response = await get("hi.0000000000000000.json", "gzip");
