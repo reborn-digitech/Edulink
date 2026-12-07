@@ -19,16 +19,24 @@ import type { ActiveContext } from "@/lib/session";
  * Term exams end to end: an admin writes the date sheet, a family sees it once
  * it is published, a teacher fills the marks grid, and the marks land as
  * ordinary Grade rows on a published category-"Exam" Assignment — which is
- * exactly what the report-card builder picks up. Disposable ZZ fixtures in the
- * seeded school; deletion asserted in afterAll.
+ * exactly what the report-card builder picks up. On a ZZ school of the suite's
+ * own, with its own ZZ people; their deletion is asserted in afterAll.
  */
 
 const db = new PrismaClient();
-const PUPIL_EMAIL = "zz.pupil.exams@riverside.test";
-const TEACHER_EMAIL = "zz.teacher.exams@riverside.test";
-const ADMIN_EMAIL = "zz.admin.exams@riverside.test";
-const PARENT_EMAIL = "zz.parent.exams@riverside.test";
+/** One stamp per run: the name of the school the suite makes, and every address, slug and code it gives, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+/** The school's name: one expectation reads it. */
+const SCHOOL_NAME = `ZZ Exams ${TAG} A`;
+const PUPIL_EMAIL = `zz-exams-pupil-${STAMP}@test.invalid`;
+const TEACHER_EMAIL = `zz-exams-teacher-${STAMP}@test.invalid`;
+const ADMIN_EMAIL = `zz-exams-admin-${STAMP}@test.invalid`;
+const PARENT_EMAIL = `zz-exams-parent-${STAMP}@test.invalid`;
 const GRADE = "3";
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
 
 let schoolId: string;
 let classId: string;
@@ -37,7 +45,6 @@ let teacher: ActiveContext;
 let pupil: ActiveContext;
 let parent: ActiveContext;
 let pupilMembershipId: string;
-let parentUserId: string;
 let seriesId: string;
 let slotId: string;
 
@@ -50,8 +57,8 @@ function ctxFor(
   return {
     sessionId: "test-session",
     membershipId,
-    // The real shape: a guardian's session carries no school (see the note in
-    // bulletin-circulars.test.ts). dateSheetsFor must resolve it itself.
+    // The real shape: a guardian's session carries no school. dateSheetsFor
+    // must resolve it itself.
     schoolId: role === "PARENT" ? null : schoolId,
     role,
     user: {
@@ -76,47 +83,32 @@ function ctxFor(
   };
 }
 
-/**
- * Holidays quarantined for the suite's two date windows and put back after.
- *
- * ⚠ THE SUITE USED TO ASSUME RIVERSIDE'S CALENDAR WAS EMPTY where it
- * scheduled papers — and `npm run demo:seed` puts Ganesh Chaturthi on the
- * exact September day the first paper lands, so running the documented demo
- * seed broke six exam tests with "paperOnHoliday". A test that depends on
- * another tool never having run is a test that fails on somebody else's
- * machine first. Rows are captured and restored, not deleted: the demo
- * content is not this suite's to discard.
- */
-type ParkedHoliday = { name: string; startDateKey: string; endDateKey: string; kind: string };
-let parkedHolidays: ParkedHoliday[] = [];
-
 beforeAll(async () => {
-  const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  schoolId = school.id;
-
-  const colliding = await db.holiday.findMany({
-    where: {
-      schoolId,
-      OR: [
-        { startDateKey: { lte: "2026-09-20" }, endDateKey: { gte: "2026-09-10" } },
-        { startDateKey: { lte: "2026-11-20" }, endDateKey: { gte: "2026-11-05" } },
-      ],
-      NOT: { name: "ZZ Guard Break" },
-    },
-    select: { name: true, startDateKey: true, endDateKey: true, kind: true },
-  });
-  parkedHolidays = colliding;
-  if (colliding.length > 0) {
-    await db.holiday.deleteMany({ where: { schoolId, name: { in: colliding.map((h) => h.name) } } });
-  }
+  // A school of the suite's own: its calendar holds no holiday but the one a case makes, and it teaches Monday to
+  // Saturday, a new school's default.
+  schoolId = (
+    await db.school.create({
+      data: {
+        name: SCHOOL_NAME,
+        slug: `zz-exams-a-${TAG}`,
+        code: `ZZEXA${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-exams-a-${STAMP}@test.invalid`,
+        timezone: "Europe/London",
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(schoolId);
 
   const [pupilUser, teacherUser, adminUser, parentUser] = await Promise.all([
-    db.user.create({ data: { email: PUPIL_EMAIL, name: "ZZ Exams Pupil", prefs: "{}" } }),
-    db.user.create({ data: { email: TEACHER_EMAIL, name: "ZZ Exams Teacher", prefs: "{}" } }),
-    db.user.create({ data: { email: ADMIN_EMAIL, name: "ZZ Exams Admin", prefs: "{}" } }),
-    db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Exams Parent", prefs: "{}" } }),
+    db.user.create({ data: { email: PUPIL_EMAIL, name: "ZZ Exams Pupil", prefs: "{}", isTestFixture: true } }),
+    db.user.create({ data: { email: TEACHER_EMAIL, name: "ZZ Exams Teacher", prefs: "{}", isTestFixture: true } }),
+    db.user.create({ data: { email: ADMIN_EMAIL, name: "ZZ Exams Admin", prefs: "{}", isTestFixture: true } }),
+    db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Exams Parent", prefs: "{}", isTestFixture: true } }),
   ]);
-  parentUserId = parentUser.id;
+  madePeople.push(pupilUser.id, teacherUser.id, adminUser.id, parentUser.id);
 
   const pupilMembership = await db.membership.create({
     data: { userId: pupilUser.id, schoolId, role: "STUDENT", status: "ACTIVE" },
@@ -130,7 +122,7 @@ beforeAll(async () => {
   });
 
   const klass = await db.class.create({
-    data: { schoolId, name: "ZZ Exams Class", gradeLevel: GRADE, joinCode: "ZZEXAM0001" },
+    data: { schoolId, name: "ZZ Exams Class", gradeLevel: GRADE, joinCode: `ZZEXC${String(STAMP).slice(-6)}` },
   });
   classId = klass.id;
   await db.classTeacher.create({
@@ -154,34 +146,35 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  for (const h of parkedHolidays) {
-    await db.holiday.create({ data: { schoolId, ...h } }).catch(() => {});
+  // The suite's own alone, by its lists: its school's log and the rows with no school written by its people, their
+  // notices, then the marks, sittings, series, holidays, years, guardianships, enrolments, class teachers, classes
+  // and places at its school, and the people. The school goes last, after the three checks below.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  // Marks outlive the sheet by design; the fixture removes its own.
+  await db.grade.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.assignment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.examSeries.deleteMany({ where: { schoolId: { in: madeSchools } } }); // slots cascade
+  await db.holiday.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.academicYear.deleteMany({ where: { schoolId: { in: madeSchools } } }); // terms cascade
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
+  try {
+    expect(await db.class.count({ where: { id: classId } })).toBe(0);
+    expect(await db.examSeries.count({ where: { schoolId, name: "ZZ Term 1" } })).toBe(0);
+    expect(
+      await db.user.count({
+        where: { email: { in: [PUPIL_EMAIL, TEACHER_EMAIL, ADMIN_EMAIL, PARENT_EMAIL] } },
+      }),
+    ).toBe(0);
+  } finally {
+    await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+    await db.$disconnect();
   }
-  if (seriesId) {
-    // Marks outlive the sheet by design; the fixture removes its own.
-    await db.grade.deleteMany({ where: { assignment: { classId } } });
-    await db.assignment.deleteMany({ where: { classId } });
-    await db.examSeries.deleteMany({ where: { id: seriesId } }); // slots cascade
-  }
-  await db.guardianship.deleteMany({ where: { parentUserId } });
-  await db.enrollment.deleteMany({ where: { classId } });
-  await db.classTeacher.deleteMany({ where: { classId } });
-  await db.class.deleteMany({ where: { id: classId } });
-  for (const email of [PUPIL_EMAIL, TEACHER_EMAIL, ADMIN_EMAIL, PARENT_EMAIL]) {
-    const user = await db.user.findUnique({ where: { email }, select: { id: true } });
-    if (user) {
-      await db.membership.deleteMany({ where: { userId: user.id } });
-      await db.user.delete({ where: { id: user.id } });
-    }
-  }
-  expect(await db.class.count({ where: { id: classId } })).toBe(0);
-  expect(await db.examSeries.count({ where: { schoolId, name: "ZZ Term 1" } })).toBe(0);
-  expect(
-    await db.user.count({
-      where: { email: { in: [PUPIL_EMAIL, TEACHER_EMAIL, ADMIN_EMAIL, PARENT_EMAIL] } },
-    }),
-  ).toBe(0);
-  await db.$disconnect();
 });
 
 describe("term exams", () => {
@@ -212,7 +205,7 @@ describe("term exams", () => {
     expect(parentSheets).toHaveLength(1);
     expect(parentSheets[0]!.slots[0]!.subject).toBe("Maths");
     expect(parentSheets[0]!.slots[0]!.maxMarks).toBe(80);
-    expect(parentSheets[0]!.schoolName).toBe("Riverside Primary School");
+    expect(parentSheets[0]!.schoolName).toBe(SCHOOL_NAME);
     expect((await dateSheetsFor(pupil))[0]!.name).toBe("ZZ Term 1");
   });
 
@@ -298,6 +291,7 @@ describe("a series name comes round every year", () => {
 describe("the date sheet warns like the register", () => {
   let guardSeriesId: string;
   const cleanup = async () => {
+    if (!schoolId) return;
     await db.holiday.deleteMany({ where: { schoolId, name: "ZZ Guard Break" } });
     if (guardSeriesId) await db.examSeries.deleteMany({ where: { id: guardSeriesId } });
     await db.examSeries.deleteMany({ where: { schoolId, name: { in: ["ZZ Guard Round", "ZZ Guard Rival"] } } });
@@ -373,9 +367,9 @@ describe("the date sheet warns like the register", () => {
 });
 
 describe("the term and the sittings follow the sheet", () => {
-  // A year of its own, far in the past, so no seeded term and no holiday
-  // touches it. Riverside teaches Monday to Saturday; every date below is a
-  // weekday. Terms cascade with the year.
+  // A year of its own, far in the past, so that no other term and no holiday
+  // of the school touches it. The school teaches Monday to Saturday; every
+  // date below is a weekday. Terms cascade with the year.
   const YEAR_NAME = "ZZ EXAMS TERMS 1997";
   const SERIES_NAME = "ZZ Termed Round";
   let yearId: string;
@@ -386,6 +380,7 @@ describe("the term and the sittings follow the sheet", () => {
   const termOf = async (id: string) =>
     (await db.examSeries.findUniqueOrThrow({ where: { id }, select: { termId: true } })).termId;
   const cleanup = async () => {
+    if (!schoolId) return;
     const series = await db.examSeries.findMany({
       where: { schoolId, gradeLevel: GRADE, name: { startsWith: SERIES_NAME } },
       select: { id: true },
