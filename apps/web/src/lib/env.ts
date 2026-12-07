@@ -442,7 +442,8 @@ function isDeployed(): boolean {
 }
 
 /**
- * Whether a HOSTNAME is a loopback number, read as the framework reads an address (4 December 2026): trimmed, put in
+ * Whether a HOSTNAME is a loopback number (4 December 2026). The value is trimmed first, which is this check's own
+ * doing: the packaged server takes the variable as it stands. It is then read as the framework reads an address, put in
  * brackets when it holds a ":" and has none, and parsed by the global URL parser, so that every spelling of an
  * address is the address it stands for (127.1 is 127.0.0.1, 0:0:0:0:0:0:0:1 is ::1). A name (localhost, a machine's)
  * is not one, nor is 0.0.0.0; a value the parser refuses is not one either: by reading, a server named by one (a

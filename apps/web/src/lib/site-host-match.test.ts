@@ -193,7 +193,7 @@ describe("the middleware's rewrite (src/middleware.ts)", () => {
 // THE START COMMAND'S NAME AND THE ROUTER'S OWN ADDRESS (4 December 2026). The router knows each request by an origin
 // built from the name the server was started with (resolve-routes.js:103-105: https on an encrypted socket or an
 // X-Forwarded-Proto holding https, else http; then formatHostname of that name and the port), and next-server builds
-// the middleware's URL from the same name (next-server.js:1186-1188, its protocol from :1312, after base-server.js
+// the middleware's URL from the same name (next-server.js:1186-1189, its protocol from :1312, after base-server.js
 // :561-564 has filled a missing X-Forwarded-Proto from the socket). Next's own URL class then writes 127.x.x.x and
 // [::1] as localhost (next-url.js:15-17), so for a server started by such a number siteRewrite's destination is on
 // localhost while the router's origin keeps the number, and the router sends the rewrite out as another site's
@@ -211,7 +211,7 @@ describe("the start command's name and the router's own address (apps/web/packag
   /** The router's origin (resolve-routes.js:103-105), on a plain socket. */
   const routerOrigin = (name: string, forwardedProto?: string) => `${forwardedProto?.includes("https") ? "https" : "http"}://${formatHostname(name)}:${PORT}`;
 
-  /** The middleware's origin (next-server.js:1186-1188 and :1312), after base-server.js:561-564 on a plain socket. */
+  /** The middleware's origin (next-server.js:1186-1189 and :1312), after base-server.js:561-564 on a plain socket. */
   const middlewareOrigin = (name: string, forwardedProto?: string) => `${(forwardedProto ?? "http").includes("https") ? "https" : "http"}://${formatHostname(name)}:${PORT}`;
 
   /** Where the router takes a site host's request: the middleware's rewrite through Next's adapter, by getRelativeURL. */

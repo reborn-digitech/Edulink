@@ -51,9 +51,10 @@ const nextConfig: NextConfig = {
    * be raised from NODE_OPTIONS, and at 184 models and 668 endpoints that
    * worker ran out of memory on the type check (4 Oct 2026, "Ineffective
    * mark-compacts near heap limit" at 4,085 MB with --max-old-space-size=8192
-   * set). The battery, CI and the image build all run `tsc --noEmit` (web and
-   * scripts, 4 GB heap) and `eslint .` before `next build`, so nothing is
-   * unchecked; the build only stops checking it twice.
+   * set). The battery and CI's first job run `tsc --noEmit` (web and scripts,
+   * each with a 12 GB heap since 4 December 2026) and `eslint .`, and CI's
+   * other jobs, the image's among them, build only after that job has passed,
+   * so nothing is unchecked; the build only stops checking it twice.
    */
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
