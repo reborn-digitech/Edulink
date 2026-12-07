@@ -210,13 +210,13 @@ describe.sequential("guards: what the answers carry besides their Location", () 
  * neither the request nor that origin; each file writes at least one, so that the rule cannot pass on a file it no longer
  * describes.
  *
- * Those three read the Location a file writes, and the request's address parts where they are read with a dot from
- * `request` itself. Two more (7 December 2026) read what reaches a Location another way. The request's `nextUrl` is
- * counted by its name, however it is reached (a dot, a key, a destructuring, a copy of the request): it may be read for
- * its query (`.searchParams`) and as the Origin check's binding, and nowhere else. And `byPath`, which writes whatever
- * path it is handed, is called by name alone and handed one of three things: a literal path; the refusals' template, a
- * path's start followed by `reason`, which stays a path of this site whatever the reason holds; or
- * `context.redirectTo`, `context` being resolveContext's answer.
+ * Three more read what reaches a Location another way. The request's `nextUrl` is counted by its name, however it is
+ * reached (a dot, a key, a destructuring, a copy of the request): it may be read for its query (`.searchParams`) and as
+ * the Origin check's binding, and nowhere else. `byPath`, which writes whatever path it is handed, is called by name
+ * alone and handed one of three things: a literal path; the refusals' template, a path's start followed by `reason`,
+ * which stays a path of this site whatever the reason holds; or `context.redirectTo`, `context` being resolveContext's
+ * answer, which the route only reads. And every Location either file writes is a literal path of this site or, inside
+ * `byPath`, the path it is handed.
  */
 describe("rule: no Location in sign-out or the sign-in link is built from the request", () => {
   const MAGIC = "src/app/magic/route.ts";
@@ -330,6 +330,18 @@ describe("rule: no Location in sign-out or the sign-in link is built from the re
     // `context` is declared once, as resolveContext's answer.
     const contexts = all(magic.sf).filter((n): n is ts.VariableDeclaration | ts.ParameterDeclaration | ts.BindingElement => (ts.isVariableDeclaration(n) || ts.isParameter(n) || ts.isBindingElement(n)) && ts.isIdentifier(n.name) && n.name.text === "context");
     expect(contexts.map((n) => n.getText().replace(/\s+/g, " ").replace(/\(.*$/, "("))).toEqual(["context = await resolveContext("]);
+    // `context` is only read: each use is a property read that nothing assigns, so that `context.redirectTo` stays
+    // resolveContext's answer.
+    const written = (n: ts.Node): boolean => {
+      const p = n.parent;
+      return (
+        (ts.isBinaryExpression(p) && p.left === n && p.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && p.operatorToken.kind <= ts.SyntaxKind.LastAssignment) ||
+        ts.isDeleteExpression(p) ||
+        ((ts.isPrefixUnaryExpression(p) || ts.isPostfixUnaryExpression(p)) && (p.operator === ts.SyntaxKind.PlusPlusToken || p.operator === ts.SyntaxKind.MinusMinusToken))
+      );
+    };
+    const contextUses = all(magic.sf).filter((n): n is ts.Identifier => ts.isIdentifier(n) && n.text === "context" && !contexts.some((d) => d.name === n) && !isPropertyName(n));
+    expect(contextUses.filter((u) => !(ts.isPropertyAccessExpression(u.parent) && u.parent.expression === u) || written(u.parent)).map((u) => at(u.parent))).toEqual([]);
     const form = (path: ts.Expression | undefined): string => {
       if (!path) return "other";
       // A slash that neither a second slash nor a backslash follows: a path of this site, not another site's address.
@@ -342,5 +354,17 @@ describe("rule: no Location in sign-out or the sign-in link is built from the re
     expect(calls.filter((c) => form(c.arguments[0]) === "other").map(at)).toEqual([]);
     // Each of the three is found, so that no form's reading can pass by matching nothing.
     expect([...new Set(calls.map((c) => form(c.arguments[0])))].sort()).toEqual(["a literal path", "a template on reason", "context.redirectTo"]);
+  });
+
+  it("every Location is a literal path or byPath's own path", () => {
+    const insideByPath = (n: ts.Node): boolean => {
+      for (let p: ts.Node | undefined = n.parent; p; p = p.parent) if (ts.isFunctionDeclaration(p) && p.name?.text === "byPath") return true;
+      return false;
+    };
+    const values = parsed.flatMap(({ file, sf }) => [
+      ...all(sf).filter(ts.isPropertyAssignment).filter((p) => isLocation(p.name)).map((p) => ({ file, sf, value: p.initializer as ts.Node })),
+      ...all(sf).filter(ts.isCallExpression).filter((c) => ts.isPropertyAccessExpression(c.expression) && ["set", "append"].includes(c.expression.name.text) && c.arguments.length >= 2 && isLocation(c.arguments[0])).map((c) => ({ file, sf, value: c.arguments[1] as ts.Node })),
+    ]);
+    expect(values.filter(({ value }) => !(ts.isStringLiteralLike(value) && /^\/(?![/\\])/.test(value.text)) && !(ts.isIdentifier(value) && value.text === "path" && insideByPath(value))).map(({ file, sf, value }) => where(file, sf, value))).toEqual([]);
   });
 });
