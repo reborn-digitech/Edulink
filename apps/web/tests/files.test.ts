@@ -50,10 +50,7 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
 const STAMP = Date.now();
 const TAG = STAMP.toString(36);
 const PREFIX = `ZZ Files ${TAG}`;
-/**
- * The stamp as twelve hex digits, the last group of every file id the suite names. A file is found by the row that
- * names it, in whatever school that row is, so no row but this run's may name these.
- */
+/** The stamp as twelve hex digits, the end of each of the suite's own file ids, so that no row but this run's names them. */
 const HEX = STAMP.toString(16).padStart(12, "0");
 const SUB_FILE = `aaaaaaaa-1111-2222-3333-${HEX}.pdf`;
 const ASSIGN_FILE = `bbbbbbbb-1111-2222-3333-${HEX}.pdf`;
@@ -150,7 +147,7 @@ beforeAll(async () => {
   await classLedBy(aId, otherTeacherPlace, "CB");
 
   // On the second school: an admin, a teacher leading a class, and a pupil in that class whom the admin guards. So
-  // the admin, asked as a parent, is a parent who guards a child, and not the pupil whose work it is.
+  // the admin, asked as a parent, is a parent who guards a child, but not the pupil whose work it is.
   const otherAdminUserId = await person("Other Admin");
   const otherAdminPlace = await place(otherAdminUserId, bId, "ADMIN");
   const bTeacherUserId = await person("B Teacher");
