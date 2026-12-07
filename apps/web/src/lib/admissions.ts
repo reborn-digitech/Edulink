@@ -1082,13 +1082,22 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     const user = existingUserId
       ? { id: existingUserId }
       : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked && !penHeld ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
-    // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per person and school, as the schema says.
-    const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
     // ONE ORDER OF A RETURNING PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving
     // record, the order in which a joining of two accounts takes them (account-merge.ts), so that neither waits on the
     // other in a circle. The lock holds off every other writer of the account's row and every other such lock; it holds
-    // off no row that only names the account. An admission that makes a new place takes no such lock.
-    if (prior && existingUserId) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${existingUserId} FOR NO KEY UPDATE`;
+    // off no row that only names the account. An admission that makes a new account takes no such lock.
+    if (existingUserId) {
+      await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${existingUserId} FOR NO KEY UPDATE`;
+      // Under that lock the account is asked again what the match asked of it (holderOf, pen.ts). One that has since been
+      // joined into another account, or closed, is no longer an account the match would name: nothing is written, and the
+      // admission is to be tried again, when it matches afresh.
+      const open = await tx.user.findFirst({ where: { id: existingUserId, disabledAt: null, mergedIntoUserId: null }, select: { id: true } });
+      if (!open) throw new AccessError("common.tryAgain");
+    }
+    // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per
+    // person and school, as the schema says. The place is read under the account's lock, and so as it stands once a
+    // joining that held the account has ended.
+    const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
     const membership = prior
       ? await tx.membership.update({ where: { id: prior.id }, data: { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, studentCode: code, joinedAt: todayIso }, select: { id: true } })
       : await tx.membership.create({ data: { userId: user.id, schoolId: caller.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: todayIso }, select: { id: true } });

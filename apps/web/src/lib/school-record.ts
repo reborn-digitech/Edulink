@@ -61,7 +61,7 @@ type TenantTx = {
   };
   issuedCertificate: { findFirst(args: unknown): Promise<{ serial: string; number?: number } | null> };
   $queryRaw(query: TemplateStringsArray, ...values: unknown[]): Promise<unknown>;
-  membership: { update(args: unknown): Promise<unknown> };
+  membership: { update(args: unknown): Promise<unknown>; findFirst(args: unknown): Promise<{ userId: string } | null> };
   enrollment: { updateMany(args: unknown): Promise<unknown> };
   guardianship: { updateMany(args: unknown): Promise<unknown> };
   feeDemand: { updateMany(args: unknown): Promise<{ count: number }> };
@@ -954,13 +954,18 @@ export async function undoDeparture(
   let restoredLines = 0;
   let settlementRemoved = false;
   let restoredRegistrations = 0;
-  await db.$tenantTransaction(async (tx: unknown) => {
+  const placeMoved = await db.$tenantTransaction(async (tx: unknown) => {
     const t = tx as TenantTx;
     // ONE ORDER OF THE PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving record, the
     // order in which a joining of two accounts takes them (account-merge.ts), so that neither waits on the other in a
     // circle. The lock holds off every other writer of the account's row and every other such lock; it holds off no row
     // that only names the account.
     await t.$queryRaw`SELECT id FROM "User" WHERE id = ${membership.userId} FOR NO KEY UPDATE`;
+    // Under that lock the place is read again, by its id at this school. Where it is no longer the place of the account
+    // read before the lock, as after a joining of two accounts that waited for nobody, nothing is written: the undo is to
+    // be tried again, and then reads the place as it stands.
+    const placeNow = await t.membership.findFirst({ where: { id: membership.id, schoolId }, select: { userId: true } });
+    if (!placeNow || placeNow.userId !== membership.userId) return true;
     // THE COURSES THE LEAVING DROPPED ARE TAKEN AGAIN (TA-003). recordDeparture set a college student's registrations
     // of a running term to DROPPED and named them in its audit row; the row of this leaving is the one naming the live
     // record, read before the record is closed below. Only those ids, and only while still DROPPED, go back to
@@ -1018,7 +1023,9 @@ export async function undoDeparture(
       await t.leavingSettlement.delete({ where: { id: settlement.id } });
       settlementRemoved = true;
     }
+    return false;
   });
+  if (placeMoved) return { ok: false, errorKey: "common.tryAgain" };
 
   await audit({
     schoolId,

@@ -3,7 +3,10 @@
  * undoDeparture, src/lib/admissions.ts admit). Undoing a pupil's leaving, and an admission that takes back a pupil who once
  * left the school, lock the pupil's account's row before they write any of the pupil's rows, and write the pupil's place and
  * the alumnus place before the leaving record: the order in which a joining of two accounts takes them
- * (src/lib/account-merge.ts), so that none of them waits on another in a circle.
+ * (src/lib/account-merge.ts), so that none of them waits on another in a circle. Under the account's lock each reads the
+ * pupil's rows again as they stand. The undo writes nothing where the place is no longer that account's. An admission takes
+ * that lock wherever its PEN named an account, writes nothing where the account has since been joined into another or
+ * closed, and reads the pupil's place at the school only then. A work refused so is to be tried again.
  *
  * As the database's owner (tests/setup.ts). Each wait is held by a real lock: a transaction of the case's own holds one of the
  * pupil's rows until the case lets it go, the account's row by the lock a joining takes on it and a place by the lock a
@@ -219,5 +222,111 @@ describe("an admission that takes back a pupil who once left takes the pupil's a
     expect(seen.free, "the leaving record, held by nobody while the admission waited").toEqual({ record: true });
     expect(seen.ended).toMatchObject({ studentMembershipId: pupil.place.id });
     expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
+  }, 30_000);
+});
+
+describe("under the account's lock the pupil's rows are read again as they stand", () => {
+  /** Another account of the suite's own, with the pupils' date of birth and no place at the school; with a PEN where `n` is given. */
+  async function another(tag: string, n?: number): Promise<string> {
+    const id = (await db.user.create({ data: { name: `${PREFIX} ${tag}`, email: MAIL(tag.toLowerCase()), prefs: "{}", isTestFixture: true, birthdate: day(BORN), isMinor: true, penNumber: n === undefined ? null : PEN(n) }, select: { id: true } })).id;
+    people.push(id);
+    return id;
+  }
+  /** A pupil who left the school whose number stands on the school's own record of them, the account holding none. */
+  async function leaverByRecord(tag: string, n: number): Promise<Pupil> {
+    const pupil = await leaver(tag, n);
+    await db.user.update({ where: { id: pupil.account.id }, data: { penNumber: null } });
+    await db.pupilRecord.create({ data: { schoolId: ids.school!, studentMembershipId: pupil.place.id, penNumber: PEN(n) } });
+    return pupil;
+  }
+  /** The pupil's rows as a joining of two accounts leaves them: the two places and the leaving record with the account kept, the other account closed and marked as joined into it. */
+  const joinedInto = (pupil: Pupil, kept: string): Write => async (tx) => {
+    await tx.membership.update({ where: { id: pupil.place.id }, data: { userId: kept } });
+    await tx.membership.update({ where: { id: pupil.alumnus.id }, data: { userId: kept } });
+    await tx.schoolRecord.update({ where: { id: pupil.record.id }, data: { studentUserId: kept } });
+    const now = new Date();
+    await tx.user.update({ where: { id: pupil.account.id }, data: { disabledAt: now, mergedIntoUserId: kept, mergedAt: now } });
+  };
+  /**
+   * `begin`'s work, begun while a transaction of the case's own holds the account's row `held`. Before the holder lets go,
+   * and so while the work still waits, it writes `meanwhile`: how many sessions waited, and how the work ended, its answer or
+   * the key of the refusal that ended it.
+   */
+  async function whileItWaits<T>(held: Row, meanwhile: Write, begin: () => Promise<T>): Promise<{ waited: number; ended: T | string }> {
+    const lock = await hold((tx) => take(tx, held, "FOR NO KEY UPDATE"));
+    let work: Promise<T | string> = Promise.resolve("not begun");
+    let waited = 0;
+    try {
+      work = begin().catch((error: unknown) => `refused: ${(error as { key?: string }).key ?? (error instanceof Error ? error.message : String(error))}`);
+      waited = await waitBehind(lock.pid, 1, watch(work));
+    } finally {
+      await lock.release(meanwhile).finally(() => work);
+    }
+    return { waited, ended: await work };
+  }
+  /**
+   * What stands afterwards: whose the pupil's place is; the pupils' places and the school's records of pupils over the two
+   * accounts; the rows of the school's log that name the place or the application; and the application.
+   */
+  async function after(pupil: Pupil, other: string, application?: string) {
+    const both = [pupil.account.id, other];
+    return {
+      place: (await db.membership.findUniqueOrThrow({ where: { id: pupil.place.id }, select: { userId: true } })).userId,
+      places: await db.membership.count({ where: { schoolId: ids.school!, role: "STUDENT", userId: { in: both } } }),
+      records: await db.pupilRecord.count({ where: { schoolId: ids.school!, student: { userId: { in: both } } } }),
+      logged: await db.auditLog.count({ where: { schoolId: ids.school!, targetId: { in: application ? [pupil.place.id, application] : [pupil.place.id] } } }),
+      application: application ? await db.application.findUniqueOrThrow({ where: { id: application }, select: { status: true, admittedMembershipId: true } }) : null,
+    };
+  }
+  const WAITING = { status: "ACCEPTED", admittedMembershipId: null };
+
+  it("an undo of a leaving whose pupil's place has gone to another account while it waited is to be tried again, and writes nothing", async () => {
+    const pupil = await leaver("Moved", 77);
+    const kept = await another("MovedTo");
+    const seen = await whileItWaits(pupil.account, joinedInto(pupil, kept), () => undoDeparture(office(), pupil.place.id));
+    expect(seen).toEqual({ waited: 1, ended: { ok: false, errorKey: "common.tryAgain" } });
+    expect(await stands(pupil)).toEqual({ onRoll: false, alumnusClosed: false, record: "live" });
+    expect(await after(pupil, kept)).toEqual({ place: kept, places: 1, records: 0, logged: 0, application: null });
+  }, 30_000);
+
+  it("an admission whose PEN named an account that was joined into another while it waited is to be tried again, and writes nothing", async () => {
+    const pupil = await leaver("Joined", 78);
+    const kept = await another("JoinedTo");
+    const application = await accepted("Joined", 78);
+    const seen = await whileItWaits(pupil.account, joinedInto(pupil, kept), () => admit(office(), application, { classId: ids.class! }));
+    expect(seen).toEqual({ waited: 1, ended: "refused: common.tryAgain" });
+    expect(await stands(pupil)).toEqual({ onRoll: false, alumnusClosed: false, record: "live" });
+    expect(await after(pupil, kept, application)).toEqual({ place: kept, places: 1, records: 0, logged: 0, application: WAITING });
+  }, 30_000);
+
+  it("so is an admission that named the account by the number on the school's own record of the pupil", async () => {
+    const pupil = await leaverByRecord("JoinedByRecord", 79);
+    const kept = await another("JoinedByRecordTo");
+    const application = await accepted("JoinedByRecord", 79);
+    const seen = await whileItWaits(pupil.account, joinedInto(pupil, kept), () => admit(office(), application, { classId: ids.class! }));
+    expect(seen).toEqual({ waited: 1, ended: "refused: common.tryAgain" });
+    expect(await stands(pupil)).toEqual({ onRoll: false, alumnusClosed: false, record: "live" });
+    expect(await after(pupil, kept, application)).toEqual({ place: kept, places: 1, records: 1, logged: 0, application: WAITING });
+  }, 30_000);
+
+  it("an admission whose PEN named an account that was closed while it waited is to be tried again, and writes nothing", async () => {
+    const pupil = await leaver("Closed", 80);
+    const nobody = await another("ClosedBeside");
+    const application = await accepted("Closed", 80);
+    const seen = await whileItWaits(pupil.account, (tx) => tx.user.update({ where: { id: pupil.account.id }, data: { disabledAt: new Date() } }), () => admit(office(), application, { classId: ids.class! }));
+    expect(seen).toEqual({ waited: 1, ended: "refused: common.tryAgain" });
+    expect(await stands(pupil)).toEqual({ onRoll: false, alumnusClosed: false, record: "live" });
+    expect(await after(pupil, nobody, application)).toEqual({ place: pupil.account.id, places: 1, records: 0, logged: 0, application: WAITING });
+  }, 30_000);
+
+  it("an admission reads the pupil's place at the school under the account's lock: a place that came to the account while it waited is taken up again", async () => {
+    const gives = await leaver("Gives", 81);
+    const takes = await another("Takes", 82);
+    const application = await accepted("Takes", 82);
+    const seen = await whileItWaits({ table: "User", id: takes }, joinedInto(gives, takes), () => admit(office(), application, { classId: ids.class! }));
+    expect(seen.waited, "sessions waiting behind the holder of the account's row").toBe(1);
+    expect(seen.ended).toMatchObject({ studentMembershipId: gives.place.id });
+    expect(await stands(gives)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
+    expect(await after(gives, takes, application)).toMatchObject({ place: takes, places: 1, application: { status: "ADMITTED", admittedMembershipId: gives.place.id } });
   }, 30_000);
 });
