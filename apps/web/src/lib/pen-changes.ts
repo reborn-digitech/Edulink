@@ -1,6 +1,7 @@
 import "server-only";
 import type { PenChangeRequestView, PenChangeStatus } from "@edulink/contracts";
 import { db } from "./db";
+import { pastItsTimeLimit } from "./db-transaction-options";
 import { AccessError } from "./tenancy";
 import { RuleRefusal } from "./rule-refusal";
 import { audit, type AuditTx } from "./audit";
@@ -73,6 +74,19 @@ async function view(ctx: ActiveContext, rows: Row[]): Promise<PenChangeRequestVi
   return out;
 }
 
+/**
+ * A write that waits on the ask's row, which a decision on the ask holds while it works. One that ran past its
+ * transaction's time limit wrote nothing, and is answered with the sentence to try again: a refusal, not a fault.
+ */
+async function orTryAgain<T>(write: () => Promise<T>): Promise<T> {
+  try {
+    return await write();
+  } catch (error) {
+    if (pastItsTimeLimit(error)) throw new RuleRefusal("common.tryAgain", 409);
+    throw error;
+  }
+}
+
 /** The pending proposal on a pupil, for the record view. */
 export async function pendingPenChange(ctx: ActiveContext, studentMembershipId: string): Promise<PenChangeRequestView | null> {
   const row = await db.penChangeRequest.findFirst({ where: { studentMembershipId, status: "PENDING" }, include: INCLUDE });
@@ -87,12 +101,18 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
   if (!pupil) throw new AccessError("access.notYourPupil", "NOT_FOUND");
   // A refused value is a 422 naming `toPen`, a state in the way a 409 (TA-602); the role above stays a 403.
   const toPen = normalisePen(input.toPen, "toPen");
-  if (!pupil.user.penNumber) throw new RuleRefusal("pupilRecord.penChangeNotNeeded", 409, undefined, "toPen");
-  if (toPen === pupil.user.penNumber) throw new RuleRefusal("pupilRecord.penChangeSame", 422, undefined, "toPen");
-  if (toPen) {
-    const other = await db.user.findUnique({ where: { penNumber: toPen }, select: { id: true } });
-    if (other && other.id !== pupil.userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "toPen");
-  }
+  // What is judged of the number the account holds: that there is one, that the ask is for another, and that no other
+  // account holds the one asked for. Answered with the number judged.
+  const judged = async (onAccount: string | null): Promise<string> => {
+    if (!onAccount) throw new RuleRefusal("pupilRecord.penChangeNotNeeded", 409, undefined, "toPen");
+    if (toPen === onAccount) throw new RuleRefusal("pupilRecord.penChangeSame", 422, undefined, "toPen");
+    if (toPen) {
+      const other = await db.user.findUnique({ where: { penNumber: toPen }, select: { id: true } });
+      if (other && other.id !== pupil.userId) throw new RuleRefusal("pupilRecord.penTaken", 409, undefined, "toPen");
+    }
+    return onAccount;
+  };
+  let fromPen = await judged(pupil.user.penNumber);
   // A school the operator has not checked does not ask for a PEN already on a pupil's account to be changed or removed,
   // for any pupil, until the check (decision 0013, rule 1). Asked last, before an open ask is read or anything is
   // written; an ask already open is left as it stands, and waits for the check.
@@ -101,11 +121,14 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
   const open = await db.penChangeRequest.findFirst({ where: { studentMembershipId, status: "PENDING" }, include: INCLUDE });
   // The same ask is the same number from the number the account holds now: an open ask whose account's PEN has changed
   // since it was made is replaced, as an ask for a different number is.
-  if (open && open.toPen === toPen && open.fromPen === pupil.user.penNumber) return (await view(ctx, [open]))[0]!;
+  if (open && open.toPen === toPen && open.fromPen === fromPen) return (await view(ctx, [open]))[0]!;
   // Replaced only while it is still pending: an ask applied or settled meanwhile keeps its standing.
-  const replaced = open ? (await db.penChangeRequest.updateMany({ where: { id: open.id, status: "PENDING" }, data: { status: "WITHDRAWN", decisionReason: null } })).count === 1 : false;
+  const replaced = open ? (await orTryAgain(() => db.penChangeRequest.updateMany({ where: { id: open.id, status: "PENDING" }, data: { status: "WITHDRAWN", decisionReason: null } }))).count === 1 : false;
+  // Where the open ask was applied or settled while its replacement waited, the account's number is read again and
+  // judged again, so that the new ask starts from the number the account holds now.
+  if (open && !replaced) fromPen = await judged((await db.user.findUniqueOrThrow({ where: { id: pupil.userId }, select: { penNumber: true } })).penNumber);
   const hasGuardian = Boolean(await db.guardianship.findFirst({ where: { studentMembershipId, status: "ACTIVE" }, select: { id: true } }));
-  const created = await db.penChangeRequest.create({ data: { schoolId: ctx.schoolId, studentMembershipId, fromPen: pupil.user.penNumber, toPen, reason: input.reason.trim(), requestedByUserId: ctx.user.id, guardianWaived: !hasGuardian }, include: INCLUDE });
+  const created = await db.penChangeRequest.create({ data: { schoolId: ctx.schoolId, studentMembershipId, fromPen, toPen, reason: input.reason.trim(), requestedByUserId: ctx.user.id, guardianWaived: !hasGuardian }, include: INCLUDE });
   await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.propose", targetType: "Membership", targetId: studentMembershipId, meta: { requestId: created.id, removes: toPen === null, guardianWaived: !hasGuardian, replaced: replaced ? open!.id : null } });
   const heads = await db.membership.findMany({ where: { schoolId: ctx.schoolId, role: "PRINCIPAL", status: "ACTIVE", leftAt: null }, select: { userId: true } });
   const name = created.student.user.preferredName ?? created.student.user.name;
@@ -244,7 +267,7 @@ export async function withdrawPenChange(ctx: ActiveContext, requestId: string): 
   if (row.status !== "PENDING") return (await view(ctx, [row]))[0]!;
   // Written only while the ask is still pending: a withdrawal that waited on a decision applying or settling it answers
   // the ask as it then stands, and writes no log row.
-  const { count } = await db.penChangeRequest.updateMany({ where: { id: requestId, status: "PENDING" }, data: { status: "WITHDRAWN" } });
+  const { count } = await orTryAgain(() => db.penChangeRequest.updateMany({ where: { id: requestId, status: "PENDING" }, data: { status: "WITHDRAWN" } }));
   const updated = await db.penChangeRequest.findFirstOrThrow({ where: { id: requestId }, include: INCLUDE });
   if (count === 1) await audit({ schoolId: ctx.schoolId, actorUserId: ctx.user.id, action: "pen.withdraw", targetType: "PenChangeRequest", targetId: requestId });
   return (await view(ctx, [updated]))[0]!;

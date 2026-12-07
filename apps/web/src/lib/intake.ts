@@ -1,6 +1,7 @@
 import "server-only";
 import { closeAlumnus } from "./alumni-membership";
 import { db } from "./db";
+import { pastItsTimeLimit } from "./db-transaction-options";
 import { AccessError } from "./tenancy";
 import { audit, type AuditTx } from "./audit";
 import { RuleRefusal } from "./rule-refusal";
@@ -121,9 +122,6 @@ export class IntakeLimited extends AccessError {
 
 /** Thrown in a linking row's transaction where the account, read under its lock, is gone or has been joined into another. */
 class LinkedAccountChanged extends Error {}
-
-/** Whether an error is a transaction's time limit: one that ran past it, or could not begin within it (Prisma's P2028). */
-const pastItsTimeLimit = (error: unknown): boolean => typeof error === "object" && error !== null && (error as { code?: unknown }).code === "P2028";
 
 /** A row that would LINK an existing account rather than mint one. */
 export function isLinkingRow(row: Pick<IntakeRow, "studentCode" | "pen">): boolean {

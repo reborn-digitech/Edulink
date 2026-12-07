@@ -11,6 +11,12 @@
  */
 export const DEV_TRANSACTION_OPTIONS = { maxWait: 10_000, timeout: 30_000 } as const;
 
+/**
+ * Whether an error is a transaction's time limit: one that ran past it, or could not begin within it (Prisma's P2028).
+ * Nothing such a transaction wrote stands, so what was asked of it may be asked again.
+ */
+export const pastItsTimeLimit = (error: unknown): boolean => typeof error === "object" && error !== null && (error as { code?: unknown }).code === "P2028";
+
 export function transactionOptionsFor(nodeEnv: string | undefined): { maxWait: number; timeout: number } | undefined {
   return nodeEnv === "development" ? { ...DEV_TRANSACTION_OPTIONS } : undefined;
 }
