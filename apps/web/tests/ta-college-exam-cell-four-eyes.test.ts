@@ -65,6 +65,8 @@ describe("TA-237: one person does not sign both halves", () => {
     const before = `3${String(c.stamp).slice(-10)}`;
     const after = `4${String(c.stamp).slice(-10)}`;
     await db.user.update({ where: { id: pupilUser }, data: { penNumber: before } });
+    // The college is checked by the operator here: one not checked asks for no change of a PEN already on an account.
+    await db.school.update({ where: { id: c.id }, data: { verifiedAt: new Date() } });
     const admin = c.ctx("dual", "ADMIN");
     admin.membershipId = (await db.membership.findFirstOrThrow({ where: { userId: c.user.dual!, schoolId: c.id, role: "ADMIN" }, select: { id: true } })).id;
     const asked = await proposePenChange(admin, c.students[2]!, { toPen: after, reason: "ZZ the UDISE+ record says otherwise" });

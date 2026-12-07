@@ -74,3 +74,17 @@ export async function uncheckedSchoolRefusal(schoolId: string, userId: string, g
   if (!(await hasLifeElsewhere(userId, schoolId))) return null;
   return mark.college ? "refusal.collegeNotCheckedYet" : "refusal.schoolNotCheckedYet";
 }
+
+/**
+ * A PEN ALREADY ON AN ACCOUNT, AT A SCHOOL NOT CHECKED (decision 0013, rule 1): such a school neither asks for a PEN
+ * already on a pupil's account to be changed or removed, nor decides such an ask, for any pupil, until the operator
+ * checks it. Null at a checked school; at one not checked, the sentence that Shalaghar has not checked this school, or
+ * this college, yet, and that this cannot be done here until it has. The mark is read under the school's own binding
+ * (schoolMark), which refuses to be asked from inside a tenant transaction's work: asked before the writer's first write
+ * and before any transaction it opens.
+ */
+export async function notCheckedRefusal(schoolId: string): Promise<UncheckedSchoolRefusalKey | null> {
+  const mark = await schoolMark(schoolId);
+  if (mark.checked) return null;
+  return mark.college ? "refusal.collegeNotCheckedYet" : "refusal.schoolNotCheckedYet";
+}

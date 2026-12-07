@@ -136,6 +136,8 @@ describe("TA-204: the school a pupil has left cannot rewrite the pupil's legal n
   it("TA-204: a PEN proposal made before the leaving is not approved after it, by the head or a guardian, and a refusal still settles it", async () => {
     const adminA = ctx("adminA", "ADMIN", "a");
     const headA = ctx("headA", "PRINCIPAL", "a");
+    // The school is checked by the operator from here: one not checked asks for no change of a PEN already on an account.
+    await db.school.update({ where: { id: ids.a! }, data: { verifiedAt: new Date() } });
     // Two pupils with a PEN, both proposed for removal while on A's roll: one with no family (the head's word alone
     // applies it), one whose mother approves after the head has.
     const pens: Record<string, string> = { alone: `8${String(STAMP).slice(-10)}`, family: `9${String(STAMP).slice(-10)}` };

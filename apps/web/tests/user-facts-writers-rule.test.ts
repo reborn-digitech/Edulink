@@ -37,7 +37,8 @@ const PEN_CALLERS: Record<string, string> = {
 };
 /** The callers exempt from asking rule 1's limit, each for the reason its line above gives, and the one function of each whose calls the exemption covers. */
 const LIMIT_EXEMPT: Record<string, string> = { "src/lib/superuser.ts": "moveKeptPens" };
-const LIMIT_CALLS = new Set(["uncheckedSchoolRefusal", "uncheckedSchoolLimitHolds"]);
+/** Rule 1's limit, as a writer asks it: for a person with a life elsewhere, or, for a PEN already on an account, for every pupil (notCheckedRefusal). */
+const LIMIT_CALLS = new Set(["uncheckedSchoolRefusal", "uncheckedSchoolLimitHolds", "notCheckedRefusal"]);
 
 /** User's relation fields on every model, read from the schema: a write through one of them is a write of User. */
 const USER_RELATIONS = new Set(
