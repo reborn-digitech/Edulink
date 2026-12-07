@@ -290,6 +290,22 @@ describe("one school, for the operator", () => {
     expect(await screen.findByText("ZZ Tara (ZZ-4): the student is not on the roll")).toBeTruthy();
   });
 
+  it("approving a school answered with no counts, as a check that found the mark already as asked is answered, draws no card of counts", async () => {
+    const { calls } = await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    // The page is read again once the check has answered.
+    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/operator/schools/s1").length).toBeGreaterThanOrEqual(2));
+    expect(screen.queryByTestId("check-answer")).toBeNull();
+  });
+
+  it("guard: approving a school answered with a count of zero draws its zero", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [] }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("0 PENs kept on the school\u2019s records were put on pupils\u2019 accounts.")).toBeTruthy();
+  });
+
   it("approving a college whose records could not be read says so in the college's words", async () => {
     await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [], moveFailed: true, atCollege: true }) });
     await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));

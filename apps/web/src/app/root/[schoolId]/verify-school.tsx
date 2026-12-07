@@ -52,7 +52,8 @@ export function VerifySchool({ schoolId, verified }: { schoolId: string; verifie
         return;
       }
       toast({ tone: "ok", title: t(next ? "root.schoolVerifiedToast" : "root.schoolUnverifiedToast") });
-      setAnswer(next ? { moved: result.moved ?? 0, leftOut: result.leftOut ?? [], moveFailed: result.moveFailed === true, atCollege: result.atCollege === true } : null);
+      // The card is set only for an answer that carries the move's counts: a check that found the mark already as asked answers with none.
+      setAnswer(next && result.moved !== undefined ? { moved: result.moved, leftOut: result.leftOut ?? [], moveFailed: result.moveFailed === true, atCollege: result.atCollege === true } : null);
       router.refresh();
     });
   }

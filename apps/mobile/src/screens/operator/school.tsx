@@ -341,7 +341,8 @@ function Verification({ schoolId, verifiedAt, onDone }: { schoolId: string; veri
     },
     onSuccess: (data, next) => {
       setConfirming(false);
-      setAnswer(next ? data : null);
+      // The card is set only for an answer that carries the move's counts: a check that found the mark already as asked answers with none.
+      setAnswer(next && data.moved !== undefined ? data : null);
       toast.show(t(next ? "root.schoolVerifiedToast" : "root.schoolUnverifiedToast"));
       onDone();
     },
