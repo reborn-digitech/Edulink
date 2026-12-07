@@ -5,12 +5,12 @@ import { nextClassName, nextGrade, promoteSchool, promotionPlan } from "@/lib/pr
 import type { ActiveContext } from "@/lib/session";
 
 /**
- * The year-end move. Three classes of this suite's own in Riverside: a 4
- * that goes up into an existing 5, a 5 that goes up into a class made on the
- * spot, and a 10 at the school's top grade that leaves. One pupil is held
- * back. Everything is checked on the rows afterwards: old enrolments closed
- * and dated, new ones active, the emptied classes archived, the graduate
- * recorded as having left with a certificate, the repeater untouched.
+ * The year-end move. Three classes of this suite's own, at a ZZ school of its
+ * own: a 4 that goes up into an existing 5, a 5 that goes up into a class made
+ * on the spot, and a 10 at the school's top grade that leaves. One pupil is
+ * held back. Everything is checked on the rows afterwards: old enrolments
+ * closed and dated, new ones active, the emptied classes archived, the
+ * graduate recorded as having left with a certificate, the repeater untouched.
  */
 
 const db = new PrismaClient();
@@ -29,10 +29,17 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const EMAILS = ["p1.promo.unit@riverside.test", "p2.promo.unit@riverside.test", "p3.promo.unit@riverside.test", "p4.promo.unit@riverside.test", "p5.promo.unit@riverside.test", "p6.promo.unit@riverside.test", "p7.promo.unit@riverside.test"];
-const CODES = ["ZZZ-PRM4", "ZZZ-PRM5", "ZZZ-PRMX", "ZZZ-PRM8A", "ZZZ-PRM8B"];
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug and code it gives, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Promotion ${TAG}`;
+const EMAILS = [1, 2, 3, 4, 5, 6, 7].map((n) => `zz-promotion-p${n}-${STAMP}@test.invalid`);
+const CODES = ["4", "5", "X", "8A", "8B"].map((c) => `ZZPRM${c}${String(STAMP).slice(-6)}`);
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
 
-let riversideId: string;
+let aId: string;
 let admin: ActiveContext;
 let teacher: ActiveContext;
 let four: string;
@@ -41,43 +48,47 @@ let ten: string;
 let eightA: string;
 let eightB: string;
 let pupils: string[] = [];
-let previousGradeHigh: string | null = null;
-let madeYearId: string | null = null;
+
+async function person(tag: string, email: string) {
+  const id = (await db.user.create({ data: { name: `${PREFIX} ${tag}`, email, prefs: "{}", isTestFixture: true }, select: { id: true } })).id;
+  madePeople.push(id);
+  return id;
+}
 
 beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  riversideId = riverside.id;
-  previousGradeHigh = riverside.gradeHigh;
-  await db.school.update({ where: { id: riversideId }, data: { gradeHigh: "10" } });
-  // The certificate's serial names the academic year that covers the leaving
-  // day. The seed gives Riverside no year (a laptop's Riverside has one from
-  // using the app; CI's fresh database does not), so the year this suite
-  // leaves pupils in is made here when it is missing — not current, so no
-  // other suite's idea of Riverside's year moves — and removed afterwards.
-  const covering = await db.academicYear.findFirst({
-    where: { schoolId: riversideId, startDate: { lte: new Date("2027-04-30T00:00:00Z") }, endDate: { gte: new Date("2027-04-30T00:00:00Z") } },
-    select: { id: true },
-  });
-  if (!covering) {
-    madeYearId = (await db.academicYear.create({
-      data: { schoolId: riversideId, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: false },
+  // A school of the suite's own, its top grade 10 from its making, so that its 10 is the grade that leaves.
+  aId = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} A`,
+        slug: `zz-promotion-a-${TAG}`,
+        code: `ZZPRMA${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-promotion-a-${STAMP}@test.invalid`,
+        timezone: "Europe/London",
+        gradeHigh: "10",
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
       select: { id: true },
-    })).id;
-  }
+    })
+  ).id;
+  madeSchools.push(aId);
+  // The certificate's serial names the academic year that covers the leaving
+  // day, so the school is given a year that covers it. Not current: no year
+  // is current at this school.
+  await db.academicYear.create({
+    data: { schoolId: aId, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: false },
+  });
 
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const priyaAdmin = await db.membership.findFirstOrThrow({ where: { userId: priya.id, schoolId: riversideId, role: "ADMIN" } });
-  const tomTeacher = await db.membership.findFirstOrThrow({ where: { userId: tom.id, schoolId: riversideId, role: "TEACHER" } });
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId: riversideId, role: "ADMIN" });
-  teacher = ctx({ userId: tom.id, membershipId: tomTeacher.id, schoolId: riversideId, role: "TEACHER" });
+  const adminUserId = await person("Admin", `zz-promotion-admin-${STAMP}@test.invalid`);
+  const teacherUserId = await person("Teacher", `zz-promotion-teacher-${STAMP}@test.invalid`);
+  const adminPlace = await db.membership.create({ data: { userId: adminUserId, schoolId: aId, role: "ADMIN", status: "ACTIVE" }, select: { id: true } });
+  const teacherPlace = await db.membership.create({ data: { userId: teacherUserId, schoolId: aId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } });
+  admin = ctx({ userId: adminUserId, membershipId: adminPlace.id, schoolId: aId, role: "ADMIN" });
+  teacher = ctx({ userId: teacherUserId, membershipId: teacherPlace.id, schoolId: aId, role: "TEACHER" });
 
   const mk = async (code: string, name: string, grade: string) =>
-    (await db.class.upsert({
-      where: { joinCode: code },
-      create: { schoolId: riversideId, name, gradeLevel: grade, section: "A", joinCode: code },
-      update: { archivedAt: null },
-    })).id;
+    (await db.class.create({ data: { schoolId: aId, name, gradeLevel: grade, section: "A", joinCode: code }, select: { id: true } })).id;
   four = await mk(CODES[0]!, "ZZ Promo 4", "4");
   fiveExisting = await mk(CODES[1]!, "ZZ Promo 5", "5");
   ten = await mk(CODES[2]!, "ZZ Promo 10", "10");
@@ -85,24 +96,14 @@ beforeAll(async () => {
   eightB = await mk(CODES[4]!, "ZZ Promo 8B", "8");
 
   pupils = [];
-  for (const email of EMAILS) {
-    const user =
-      (await db.user.findUnique({ where: { email } })) ??
-      (await db.user.create({ data: { email, name: `ZZ ${email.split(".")[0]}`, prefs: "{}" } }));
-    const m = await db.membership.upsert({
-      where: { userId_schoolId_role: { userId: user.id, schoolId: riversideId, role: "STUDENT" } },
-      create: { userId: user.id, schoolId: riversideId, role: "STUDENT", status: "ACTIVE" },
-      update: { status: "ACTIVE", leftAt: null },
-    });
+  for (const [i, email] of EMAILS.entries()) {
+    const userId = await person(`Pupil ${i + 1}`, email);
+    const m = await db.membership.create({ data: { userId, schoolId: aId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } });
     pupils.push(m.id);
   }
   // p1, p2 in 4; p3 in the existing 5 (already there, stays by its own move); p4 in 10.
   const enrol = (classId: string, studentMembershipId: string) =>
-    db.enrollment.upsert({
-      where: { classId_studentMembershipId: { classId, studentMembershipId } },
-      create: { classId, schoolId: riversideId, studentMembershipId, status: "ACTIVE" },
-      update: { status: "ACTIVE", removedAt: null },
-    });
+    db.enrollment.create({ data: { classId, schoolId: aId, studentMembershipId, status: "ACTIVE" } });
   await enrol(four, pupils[0]!);
   await enrol(four, pupils[1]!);
   await enrol(fiveExisting, pupils[2]!);
@@ -113,17 +114,20 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await db.school.update({ where: { id: riversideId }, data: { gradeHigh: previousGradeHigh } });
-  const made = await db.class.findMany({ where: { schoolId: riversideId, name: { startsWith: "ZZ Promo" } }, select: { id: true } });
-  const ids = made.map((c) => c.id);
-  await db.enrollment.deleteMany({ where: { classId: { in: ids } } });
-  await db.classTeacher.deleteMany({ where: { classId: { in: ids } } });
-  await db.notification.deleteMany({ where: { user: { email: { in: EMAILS } } } });
-  await db.schoolRecord.deleteMany({ where: { OR: [{ studentMembershipId: { in: pupils } }, { formerMembershipId: { in: pupils } }] } });
-  await db.membership.deleteMany({ where: { user: { email: { in: EMAILS } } } });
-  await db.user.deleteMany({ where: { email: { in: EMAILS } } });
-  await db.class.deleteMany({ where: { id: { in: ids } } });
-  if (madeYearId) await db.academicYear.delete({ where: { id: madeYearId } });
+  // The suite's own alone, by its lists: its school's log and the rows with no school written by its people, their
+  // notices, then the leaving records, guardianships, enrolments, class teachers, classes, years and places at its
+  // school, the school and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.schoolRecord.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.academicYear.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -162,12 +166,13 @@ describe("the plan", () => {
       expect(rowFour.suggested).toMatchObject({ kind: "CLASS" });
       expect(rowFour.suggested).not.toEqual({ kind: "CLASS", classId: fiveExisting });
     } else {
-      // "ZZ Promo 5" is taken by the full class, so the fresh one wears the year.
+      // "ZZ Promo 5" is taken by the full class, so the fresh one's name carries a suffix: the current year's name, or
+      // "new" at a school where no year is current, as at the suite's.
       expect(rowFour.suggested).toMatchObject({ kind: "NEW", gradeLevel: "5" });
       expect((rowFour.suggested as { name: string }).name).toMatch(/^ZZ Promo 5 \(/);
     }
-    // Riverside's seed may or may not already hold a grade 6; either way the
-    // suggestion follows from it.
+    // The suite's school holds no grade 6, and its one grade 5 holds a pupil, so on it both suggestions are new
+    // classes; the other branches stand for a school that holds an empty class of the next grade.
     if (rowFive.candidates.some((c) => c.pupils === 0)) {
       expect(rowFive.suggested).toMatchObject({ kind: "CLASS" });
     } else {
@@ -211,7 +216,7 @@ describe("the move", () => {
     expect(p2[0]).toMatchObject({ classId: four, status: "ACTIVE", repeating: true });
 
     // p3 went 5 → the new 6, which carried the section.
-    const six = await db.class.findFirstOrThrow({ where: { schoolId: riversideId, name: "ZZ Promo 6" } });
+    const six = await db.class.findFirstOrThrow({ where: { schoolId: aId, name: "ZZ Promo 6" } });
     expect(six).toMatchObject({ gradeLevel: "6", section: "A", archivedAt: null });
     const p3 = await db.enrollment.findFirst({ where: { studentMembershipId: pupils[2], classId: six.id } });
     expect(p3).toMatchObject({ status: "ACTIVE" });
@@ -263,11 +268,11 @@ describe("sections and streams", () => {
     ]);
     expect(result).toMatchObject({ ok: true, moved: 3, created: 2, archived: 2, heldBack: 0 });
 
-    const nineA = await db.class.findFirstOrThrow({ where: { schoolId: riversideId, name: "ZZ Promo 9A", archivedAt: null } });
-    const nineB = await db.class.findFirstOrThrow({ where: { schoolId: riversideId, name: "ZZ Promo 9B", archivedAt: null } });
+    const nineA = await db.class.findFirstOrThrow({ where: { schoolId: aId, name: "ZZ Promo 9A", archivedAt: null } });
+    const nineB = await db.class.findFirstOrThrow({ where: { schoolId: aId, name: "ZZ Promo 9B", archivedAt: null } });
     expect(nineA).toMatchObject({ gradeLevel: "9", section: "A" });
     expect(nineB).toMatchObject({ gradeLevel: "9", section: "B" });
-    expect(await db.class.count({ where: { schoolId: riversideId, name: { startsWith: "ZZ Promo 9" }, archivedAt: null } })).toBe(2);
+    expect(await db.class.count({ where: { schoolId: aId, name: { startsWith: "ZZ Promo 9" }, archivedAt: null } })).toBe(2);
 
     const where = (id: string) => db.enrollment.findFirstOrThrow({ where: { studentMembershipId: id, status: "ACTIVE" }, select: { classId: true } });
     expect((await where(pupils[4]!)).classId).toBe(nineA.id);
@@ -277,9 +282,9 @@ describe("sections and streams", () => {
 
   it("⚠ a new class nobody lands in is never created — a STAY class can still send one pupil on", async () => {
     // 9A (from the split above) stays; its one pupil is sent to a NEW 10 stream.
-    const nineA = await db.class.findFirstOrThrow({ where: { schoolId: riversideId, name: "ZZ Promo 9A", archivedAt: null } });
-    const nineB = await db.class.findFirstOrThrow({ where: { schoolId: riversideId, name: "ZZ Promo 9B", archivedAt: null } });
-    const before = await db.class.count({ where: { schoolId: riversideId, name: { startsWith: "ZZ Promo 10" }, archivedAt: null } });
+    const nineA = await db.class.findFirstOrThrow({ where: { schoolId: aId, name: "ZZ Promo 9A", archivedAt: null } });
+    const nineB = await db.class.findFirstOrThrow({ where: { schoolId: aId, name: "ZZ Promo 9B", archivedAt: null } });
+    const before = await db.class.count({ where: { schoolId: aId, name: { startsWith: "ZZ Promo 10" }, archivedAt: null } });
     const result = await promoteSchool(admin, [
       {
         fromClassId: nineA.id,
@@ -296,8 +301,8 @@ describe("sections and streams", () => {
       },
     ]);
     expect(result).toMatchObject({ ok: true, moved: 3, created: 1 });
-    expect(await db.class.count({ where: { schoolId: riversideId, name: { startsWith: "ZZ Promo 10" }, archivedAt: null } })).toBe(before + 1);
-    expect(await db.class.count({ where: { schoolId: riversideId, name: "ZZ Promo 10 B" } })).toBe(0);
+    expect(await db.class.count({ where: { schoolId: aId, name: { startsWith: "ZZ Promo 10" }, archivedAt: null } })).toBe(before + 1);
+    expect(await db.class.count({ where: { schoolId: aId, name: "ZZ Promo 10 B" } })).toBe(0);
     // 9A stayed (STAY, empty now but not archived); 9B emptied and went.
     expect((await db.class.findUniqueOrThrow({ where: { id: nineA.id } })).archivedAt).toBeNull();
     expect((await db.class.findUniqueOrThrow({ where: { id: nineB.id } })).archivedAt).not.toBeNull();
