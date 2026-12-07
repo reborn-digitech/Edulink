@@ -170,7 +170,7 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
   // default five seconds (account-merge.ts), and a decision waiting behind it is not cut off on its way.
   let outcome: Decided;
   try {
-    outcome = await forSchool(row.schoolId, () => db.$tenantTransaction((raw) => decideUnderLock(raw as typeof db, ctx, requestId, input, head), { timeout: 10_000 }));
+    outcome = await forSchool(row.schoolId, () => db.$tenantTransaction((raw) => decideUnderLock(raw as typeof db, ctx, requestId, input, head, standIn), { timeout: 10_000 }));
   } catch (error) {
     // At the decision a number another account holds names no field: the decision's body carries none. Where another
     // account comes to hold the number while this yes is applied, the unique index refuses the write (P2002) and the
@@ -179,6 +179,9 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
     throw error;
   }
   if (outcome.kind === "asItStands") return (await view(ctx, [outcome.row]))[0]!;
+  // Closed by another decision while this one waited: this decider is told so too. The office and the family were told
+  // by the decision that closed it, and are not told again.
+  if (outcome.kind === "closed") throw new RuleRefusal("pupilRecord.penChangeStale", 409);
   const name = row.student.user.preferredName ?? row.student.user.name;
   if (outcome.kind === "stale") {
     // Committed: the ask is closed and logged. The office and the family are told, never with the ask's reason, which
@@ -203,7 +206,7 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
   return (await view(ctx, [updated]))[0]!;
 }
 
-type Decided = { kind: "asItStands"; row: Row } | { kind: "stale" } | { kind: "decided"; updated: Row; settled: boolean; applied: boolean };
+type Decided = { kind: "asItStands"; row: Row } | { kind: "stale" } | { kind: "closed" } | { kind: "decided"; updated: Row; settled: boolean; applied: boolean };
 
 /** A unique violation on User.penNumber (Prisma's P2002, which names the index's fields in `meta.target`). */
 function isPenNumberClash(error: unknown): boolean {
@@ -221,17 +224,28 @@ function isPenNumberClash(error: unknown): boolean {
  * written, on the condition that the account still holds the number the ask corrects. A no that reaches this work settles
  * the ask as before.
  */
-async function decideUnderLock(tx: typeof db, ctx: ActiveContext, requestId: string, input: { approve: boolean; reason?: string }, head: boolean): Promise<Decided> {
+async function decideUnderLock(tx: typeof db, ctx: ActiveContext, requestId: string, input: { approve: boolean; reason?: string }, head: boolean, standIn: boolean): Promise<Decided> {
   await tx.$queryRaw`SELECT id FROM "PenChangeRequest" WHERE id = ${requestId} FOR UPDATE`;
   const row = await tx.penChangeRequest.findFirst({ where: { id: requestId }, include: INCLUDE });
   if (!row) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
   await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${row.student.userId} FOR UPDATE`;
   const account = await tx.user.findUniqueOrThrow({ where: { id: row.student.userId }, select: { penNumber: true, mergedIntoUserId: true } });
-  if (row.status !== "PENDING") return { kind: "asItStands", row };
+  if (row.status !== "PENDING") {
+    // An ask that another decision closed while this one waited, as one whose number the account no longer holds: the
+    // closing's own log row says so, and this decider is told that it was closed. Any other ask no longer pending is
+    // answered as it stands.
+    const closed = row.status === "WITHDRAWN" && (await tx.auditLog.findFirst({ where: { action: "pen.stale", targetType: "PenChangeRequest", targetId: requestId }, select: { id: true } })) !== null;
+    return closed ? { kind: "closed" } : { kind: "asItStands", row };
+  }
   if (head ? row.principalDecidedAt : row.guardianDecidedAt) return { kind: "asItStands", row };
   if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
-  if (!head && !(await tx.guardianship.findFirst({ where: { parentUserId: ctx.user.id, studentMembershipId: row.studentMembershipId, status: "ACTIVE" }, select: { id: true } }))) {
-    throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
+  if (!head) {
+    const link = await tx.guardianship.findFirst({ where: { parentUserId: ctx.user.id, studentMembershipId: row.studentMembershipId, status: "ACTIVE" }, select: { relation: true } });
+    if (!link) throw new AccessError("pupilRecord.penChangeNotFound", "NOT_FOUND");
+    // Whose decision this is was judged before the transaction, by the link's relation as it then stood: a family's, or
+    // the school's own stand-in's. Read again under the locks, a link whose relation has moved from the one to the other
+    // is not decided on: the decision is to be given again, and is judged as what it now is.
+    if ((link.relation === "SCHOOL") !== standIn) throw new RuleRefusal("common.tryAgain", 409);
   }
   const as = head ? "principal" : "guardian";
   if (input.approve) {

@@ -62,7 +62,7 @@ async function pupil(tag: string, held: string, guardian: boolean): Promise<{ us
 
 beforeAll(async () => {
   if (!ENV.appUser) return;
-  ids.V = (await owner.school.create({ data: { name: `${PREFIX} School`, slug: `zz-pentx-role-${STAMP}`, code: `ZPR${TAIL.slice(-6)}`, contactEmail: `zz-pentx-role-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", verifiedAt: new Date() }, select: { id: true } })).id;
+  ids.V = (await owner.school.create({ data: { name: `${PREFIX} School`, slug: `zz-pentx-role-${STAMP}`, code: `ZPR${TAIL.slice(-6)}`, contactEmail: `zz-pentx-role-${STAMP}@test.invalid`, timezone: "Asia/Kolkata", verifiedAt: new Date(), isTestFixture: true }, select: { id: true } })).id;
   await place(await user("Office"), "ADMIN");
   await place(await user("Head"), "PRINCIPAL");
   await user("Parent");

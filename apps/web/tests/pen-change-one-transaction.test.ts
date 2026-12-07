@@ -5,7 +5,10 @@
  * no number it corrects), the ask is closed, WITHDRAWN and logged as pen.stale, and the office and the family are told; a
  * yes on an account joined into another is refused and closes nothing; and a last yes writes the number on the condition
  * that the account still holds the one corrected. A refusal inside the transaction saves no approval. A withdrawal, and a
- * proposal's replacement of an open ask, write only an ask still pending.
+ * proposal's replacement of an open ask, write only an ask still pending. A decision that waited while another's yes
+ * closed the ask is told that it was closed, and nobody is told a second time; one that waited while the office took the
+ * ask back is answered with the ask as it stands; and a guardian's decision whose link became the school's own
+ * stand-in's while it waited is to be given again, and settles nothing.
  *
  * Each race is held by a real lock: a transaction of the case's own holds a row's lock, and the case counts the sessions
  * waiting behind it (pg_blocking_pids, followed through waiters behind waiters) before it lets go. The stale asks are made
@@ -469,5 +472,69 @@ describe("decisions, withdrawals and proposals at the same moment", () => {
     expect(await db.penChangeRequest.findUniqueOrThrow({ where: { id }, select: { status: true, guardianDecidedAt: true } })).toEqual({ status: "PENDING", guardianDecidedAt: null });
     expect(await rows(id)).toEqual([]);
     expect((await db.user.findUniqueOrThrow({ where: { id: p.userId }, select: { penNumber: true } })).penNumber).toBe(a);
+  });
+
+  it("a yes waiting on a correction that the other side's yes closes, its number no longer the account's, is told that it was closed, and nobody is told a second time", async () => {
+    const [a, b, c] = [pen(), pen(), pen()];
+    const p = await pupil("C1", a);
+    const id = await ask(p.membershipId, a, b);
+    // The account's PEN has changed since the ask was made.
+    await db.user.update({ where: { id: p.userId }, data: { penNumber: c } });
+    const lock = await hold((tx) => tx.$queryRaw`SELECT id FROM "User" WHERE id = ${p.userId} FOR UPDATE`);
+    let first: Promise<unknown> = Promise.resolve();
+    let second: Promise<unknown> = Promise.resolve();
+    let waited = 0;
+    try {
+      first = decidePenChange(head, id, { approve: true });
+      first.catch(() => undefined);
+      expect(await waitBehind(lock.pid, 1), "the head's yes waits on the account").toBe(1);
+      second = decidePenChange(parent, id, { approve: true });
+      second.catch(() => undefined);
+      waited = await waitBehind(lock.pid, 2, watch(second));
+    } finally {
+      await lock.release();
+    }
+    expect([await refusal(first), await refusal(second)]).toMatchObject([{ key: "pupilRecord.penChangeStale", status: 409 }, { key: "pupilRecord.penChangeStale", status: 409 }]);
+    expect(waited, "the guardian's yes waited behind the head's").toBe(2);
+    expect((await rows(id)).map((r) => r.action)).toEqual(["pen.stale"]);
+    expect((await notices(ids.admin!, "pupilRecord.notifPenStale")).filter((n) => n.url?.endsWith(p.membershipId))).toHaveLength(1);
+    expect((await db.user.findUniqueOrThrow({ where: { id: p.userId }, select: { penNumber: true } })).penNumber).toBe(c);
+  });
+
+  it("a yes waiting on a correction that the office takes back is answered with the correction as it stands (a guard)", async () => {
+    const [a, b] = [pen(), pen()];
+    const p = await pupil("C2", a);
+    const id = await ask(p.membershipId, a, b);
+    // The holder takes the ask back in its own transaction, and holds the ask's row until the case lets it go.
+    const lock = await hold((tx) => tx.penChangeRequest.update({ where: { id }, data: { status: "WITHDRAWN" } }));
+    let deciding: Promise<unknown> = Promise.resolve();
+    try {
+      deciding = decidePenChange(head, id, { approve: true });
+      deciding.catch(() => undefined);
+      expect(await waitBehind(lock.pid, 1), "the yes waits on the correction").toBe(1);
+    } finally {
+      await lock.release();
+    }
+    expect(((await deciding) as { status: string }).status).toBe("WITHDRAWN");
+    expect(await rows(id)).toEqual([]);
+  });
+
+  it("a guardian's no waiting on the correction while the guardian's link becomes the school's own stand-in's is to be given again, and settles nothing", async () => {
+    const [a, b] = [pen(), pen()];
+    const p = await pupil("C3", a);
+    const id = await ask(p.membershipId, a, b);
+    const lock = await hold((tx) => tx.$queryRaw`SELECT id FROM "PenChangeRequest" WHERE id = ${id} FOR UPDATE`);
+    let deciding: Promise<unknown> = Promise.resolve();
+    try {
+      deciding = decidePenChange(parent, id, { approve: false, reason: "ZZ no" });
+      deciding.catch(() => undefined);
+      expect(await waitBehind(lock.pid, 1), "the no waits on the correction").toBe(1);
+      await db.guardianship.updateMany({ where: { parentUserId: ids.parent!, studentMembershipId: p.membershipId }, data: { relation: "SCHOOL" } });
+    } finally {
+      await lock.release();
+    }
+    expect(await refusal(deciding)).toMatchObject({ key: "common.tryAgain", status: 409 });
+    expect(await db.penChangeRequest.findUniqueOrThrow({ where: { id }, select: { status: true, guardianDecidedAt: true } })).toEqual({ status: "PENDING", guardianDecidedAt: null });
+    expect(await rows(id)).toEqual([]);
   });
 });
