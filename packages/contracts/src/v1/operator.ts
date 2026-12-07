@@ -270,11 +270,15 @@ export type OperatorSchoolRemoveBody = z.infer<typeof operatorSchoolRemoveBodySc
 /**
  * A restore's answer (decision 0012, point 18 and invariant 5): where the school's own price or discount for a plan no
  * longer stood against our price and was taken off at the restore, the plans so reset, so that the console can say the
- * school now has our price for them. Left out where none was; an answer without it still parses.
+ * school now has our price for them. Left out where none was; an answer without it still parses. And where pupils
+ * whose places the removal closed are on another school's roll now, and so stay recorded as left, how many
+ * (`pupilsOnOtherRolls`, left out where none), with `atCollege` where the restored school is a college.
  */
 export const operatorSchoolRestoreAnswerSchema = z.object({
   ok: z.literal(true),
   planPricesReset: z.array(z.enum(["STUDENT", "TEACHER"])).min(1).optional(),
+  pupilsOnOtherRolls: z.number().int().min(1).optional(),
+  atCollege: z.literal(true).optional(),
 });
 export type OperatorSchoolRestoreAnswer = z.infer<typeof operatorSchoolRestoreAnswerSchema>;
 

@@ -154,6 +154,22 @@ export async function matchPen(pen: string, birthdate: Date | null): Promise<Pen
   return { userId: holder.userId };
 }
 
+/** A pupil's place on a roll now at a school other than `schoolId`: not left, and ACTIVE or SUSPENDED. */
+const onARollOtherThan = (schoolId: string) => (m: { schoolId: string; status: string; leftAt: Date | null }) =>
+  m.schoolId !== schoolId && !m.leftAt && (m.status === "ACTIVE" || m.status === "SUSPENDED");
+
+/**
+ * Whether a pupil is on another school's roll now: mayBringOver's first test, by the same read, under `forUser`.
+ * Asked wherever a place the pupil has left at `schoolId` would be opened again without the pupil being brought
+ * over: a leaving undone (school-record.ts) and a removed school restored (superuser.ts).
+ */
+export async function onAnotherRoll(schoolId: string, userId: string): Promise<boolean> {
+  const memberships = await forUser(userId, () =>
+    db.membership.findMany({ where: { userId, role: "STUDENT" }, select: { schoolId: true, status: true, leftAt: true } }),
+  );
+  return memberships.some(onARollOtherThan(schoolId));
+}
+
 /**
  * THE HANDSHAKE. Whether `schoolId` may attach a membership to an existing
  * pupil's account by a code or a PEN it holds.
@@ -184,7 +200,7 @@ export async function mayBringOver(schoolId: string, userId: string): Promise<bo
   const memberships = await forUser(userId, () =>
     db.membership.findMany({ where: { userId, role: "STUDENT" }, select: { schoolId: true, status: true, leftAt: true } }),
   );
-  const onARollElsewhere = memberships.some((m) => m.schoolId !== schoolId && !m.leftAt && (m.status === "ACTIVE" || m.status === "SUSPENDED"));
+  const onARollElsewhere = memberships.some(onARollOtherThan(schoolId));
   if (onARollElsewhere) return false;
   if (memberships.some((m) => m.schoolId === schoolId)) return true;
   return (await schoolMark(schoolId)).checked;

@@ -8,6 +8,7 @@ import { audit } from "./audit";
 import { dateKeyInZone, isDateKey, todayKey } from "./dates";
 import { readJson } from "./json";
 import { notifyGuardians } from "./notify";
+import { onAnotherRoll } from "./pen";
 import { AccessError } from "./tenancy";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import { blankTextsOfLeavers, familyGuardiansOfPupil } from "./text-retention";
@@ -940,7 +941,12 @@ export async function undoDeparture(
   });
   if (!membership) return { ok: false, errorKey: "refusal.pupilNotHere" };
   if (!membership.leftAt) return { ok: false, errorKey: "refusal.notLeft" };
-  const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, timezone: true } });
+  const school = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: { name: true, timezone: true, kind: true } });
+  // A pupil who is on another school's roll now is not put back on this one: the test the intake and the admission ask
+  // before they bring a pupil over (onAnotherRoll, pen.ts). Refused before anything is written.
+  if (await onAnotherRoll(schoolId, membership.userId)) {
+    return { ok: false, errorKey: isCollegeKind(school.kind) ? "refusal.onAnotherRollCollege" : "refusal.onAnotherRoll" };
+  }
   // The leaving cancelled every later instalment nothing was paid against, counted from this day (recordDeparture).
   const leftOnKey = dateKeyInZone(membership.leftAt, school.timezone);
 

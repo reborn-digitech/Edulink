@@ -566,7 +566,7 @@ function Remove({ schoolId, name, onDone }: { schoolId: string; name: string; on
 /**
  * Restore is the safe direction, so a plain confirm, as on the web: a mistaken restore is undone by removing again, but
  * for a plan price of the school's own that no longer stood against ours and was taken off at the restore, which removing
- * does not put back; the toast says so.
+ * does not put back; the toast says so, and says how many pupils stay recorded as left, being on another school's roll now.
  */
 function Restore({ schoolId, onDone }: { schoolId: string; onDone: () => void }) {
   const t = useT();
@@ -577,12 +577,20 @@ function Restore({ schoolId, onDone }: { schoolId: string; onDone: () => void })
     mutationFn: async () => {
       const result = await api().post<OperatorSchoolRestoreAnswer>(`/api/v1/operator/schools/${schoolId}/restore`);
       if (!result.ok) throw new Error(errorText(result, t("root.didNotWork")));
-      return result.data.planPricesReset ?? [];
+      return result.data;
     },
-    onSuccess: (reset) => {
+    onSuccess: (answer) => {
       setConfirming(false);
+      const reset = answer.planPricesReset ?? [];
+      const stay = answer.pupilsOnOtherRolls ?? 0;
       const notice = reset.length === 0 ? null : reset.length > 1 ? t("root.restoredPlanPriceBoth") : reset[0] === "TEACHER" ? t("root.restoredPlanPriceTeacher") : t("root.restoredPlanPriceStudent");
-      toast.show(notice ? `${t("root.schoolRestoredToast")} · ${notice}` : t("root.schoolRestoredToast"));
+      const left =
+        stay === 0
+          ? null
+          : stay === 1
+            ? t(answer.atCollege ? "root.restoredOnOtherRollsCollegeOne" : "root.restoredOnOtherRollsOne")
+            : t(answer.atCollege ? "root.restoredOnOtherRollsCollege" : "root.restoredOnOtherRolls", { count: stay });
+      toast.show([t("root.schoolRestoredToast"), notice, left].filter((part): part is string => part !== null).join(" · "));
       onDone();
     },
     onError: (e) => toast.show(e.message, "danger"),

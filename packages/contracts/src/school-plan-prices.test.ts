@@ -1,7 +1,8 @@
 /**
  * A school's price for a person's plan (decision 0012, decision 2 and point 18): the one price function every
  * reader takes the price from, and the refusals the writer names, each before the database's CHECK could answer; and a
- * restore's answer, which names the plans whose setting no longer stood against our price and was taken off.
+ * restore's answer, which names the plans whose setting no longer stood against our price and was taken off, and says how
+ * many pupils stay recorded as left.
  */
 import { describe, expect, it } from "vitest";
 import { OUR_PLAN_PRICE, planPriceProblem, schoolPlanPrices, type PlanPrice } from "./v1/school-offer";
@@ -72,5 +73,13 @@ describe("a restore's answer", () => {
     expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true })).toEqual({ ok: true });
     expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, planPricesReset: [] }).success).toBe(false);
     expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, planPricesReset: ["PARENT"] }).success).toBe(false);
+  });
+
+  it("says how many pupils stay recorded as left, one or more, and whether at a college; an answer without them still parses", () => {
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true, pupilsOnOtherRolls: 1 })).toEqual({ ok: true, pupilsOnOtherRolls: 1 });
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true, planPricesReset: ["STUDENT"], pupilsOnOtherRolls: 3, atCollege: true })).toEqual({ ok: true, planPricesReset: ["STUDENT"], pupilsOnOtherRolls: 3, atCollege: true });
+    expect(operatorSchoolRestoreAnswerSchema.parse({ ok: true })).toEqual({ ok: true });
+    expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, pupilsOnOtherRolls: 0 }).success).toBe(false);
+    expect(operatorSchoolRestoreAnswerSchema.safeParse({ ok: true, pupilsOnOtherRolls: 1.5 }).success).toBe(false);
   });
 });

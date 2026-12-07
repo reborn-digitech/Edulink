@@ -3041,6 +3041,10 @@ export const en = {
     restoredPlanPriceStudent: "The school's own price or discount for the Student plan no longer stood against our price, so the school now has our price for it. Its price or discount before is kept in the operator's log.",
     restoredPlanPriceTeacher: "The school's own price or discount for the Teacher plan no longer stood against our price, so the school now has our price for it. Its price or discount before is kept in the operator's log.",
     restoredPlanPriceBoth: "The school's own prices or discounts for the Student and Teacher plans no longer stood against our prices, so the school now has our price for each. Its prices or discounts before are kept in the operator's log.",
+    restoredOnOtherRollsOne: "1 pupil is on the roll of another school or college now and stays recorded as left here.",
+    restoredOnOtherRolls: "{count} pupils are on the roll of another school or college now and stay recorded as left here.",
+    restoredOnOtherRollsCollegeOne: "1 student is on the roll of another college or school now and stays recorded as left here.",
+    restoredOnOtherRollsCollege: "{count} students are on the roll of another college or school now and stay recorded as left here.",
     stateUnverified: "Awaiting check",
     verifiedBadge: "Checked",
     verifyTitle: "Has this school been checked?",
@@ -3762,6 +3766,8 @@ export const en = {
     staffLeaveSelf: "You cannot record your own leaving. Another admin records it.", // TA-046
     sayStaffLeavingReason: "Choose why they are leaving.", // TA-046
     notLeft: "They are not recorded as having left.",
+    onAnotherRoll: "This pupil is on the roll of another school or college now, so their leaving here cannot be undone.",
+    onAnotherRollCollege: "This student is on the roll of another college or school now, so their leaving here cannot be undone.",
 
     /* ---------------------------- register duty --------------------------- */
     teacherNotOnClass: "That teacher is not on this class.",

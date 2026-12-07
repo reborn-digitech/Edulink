@@ -352,6 +352,27 @@ describe("one school, for the operator", () => {
     expect(await screen.findByText(`School restored · ${sentence}`)).toBeTruthy();
   });
 
+  it.each([
+    ["one pupil", { ok: true, pupilsOnOtherRolls: 1 }, "1 pupil is on the roll of another school or college now and stays recorded as left here."],
+    ["three pupils", { ok: true, pupilsOnOtherRolls: 3 }, "3 pupils are on the roll of another school or college now and stay recorded as left here."],
+    ["one student of a college", { ok: true, pupilsOnOtherRolls: 1, atCollege: true }, "1 student is on the roll of another college or school now and stays recorded as left here."],
+    ["two students of a college", { ok: true, pupilsOnOtherRolls: 2, atCollege: true }, "2 students are on the roll of another college or school now and stay recorded as left here."],
+    [
+      "one pupil, a plan price taken off too",
+      { ok: true, planPricesReset: ["STUDENT"], pupilsOnOtherRolls: 1 },
+      "The school's own price or discount for the Student plan no longer stood against our price, so the school now has our price for it. Its price or discount before is kept in the operator's log. · 1 pupil is on the roll of another school or college now and stays recorded as left here.",
+    ],
+  ] as const)("a restore that left pupils as left, being on another school's roll now: the restored toast says how many, for %s", async (_what, answer, sentence) => {
+    const { calls } = await mount({
+      "GET /api/v1/operator/schools/s1": () => json(REMOVED),
+      "POST /api/v1/operator/schools/s1/restore": () => json(answer),
+    });
+    await fireEvent.press(await screen.findByRole("button", { name: "Restore school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(calls().some((c) => c.line === "POST /api/v1/operator/schools/s1/restore")).toBe(true));
+    expect(await screen.findByText(`School restored · ${sentence}`)).toBeTruthy();
+  });
+
   it("with no school id: an empty state whose door goes back", async () => {
     mockRouter.params = {};
     await mount();

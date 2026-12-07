@@ -4557,7 +4557,7 @@
     },
     "/api/v1/admin/people/{membershipId}/leaving/undo": {
       "post": {
-        "summary": "Undo a leaving recorded by mistake: back on the roll, the certificate withdrawn",
+        "summary": "Undo a leaving recorded by mistake: back on the roll, the certificate withdrawn; refused for a pupil who is on another school's roll now",
         "description": "Roles: ADMIN.",
         "security": [
           {
@@ -38270,7 +38270,7 @@
     },
     "/api/v1/operator/schools/{schoolId}/restore": {
       "post": {
-        "summary": "Put a removed school back: exactly what removal ended; a plan price or discount of the school's own that no longer stands against our price is taken off, so that the school has our price for that plan, and the answer names the plans (planPricesReset)",
+        "summary": "Put a removed school back: exactly what removal ended; a plan price or discount of the school's own that no longer stands against our price is taken off, so that the school has our price for that plan, and the answer names the plans (planPricesReset); a pupil who is on another school's roll now stays recorded as left, and the answer says how many (pupilsOnOtherRolls)",
         "description": "The server operator.",
         "security": [
           {
@@ -38302,6 +38302,16 @@
                         ]
                       },
                       "minItems": 1
+                    },
+                    "pupilsOnOtherRolls": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "atCollege": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     }
                   },
                   "required": [

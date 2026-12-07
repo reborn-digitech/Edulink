@@ -150,7 +150,8 @@ export async function deleteSchoolsAction(schoolIds: string[], confirmPhrase: st
 
 /**
  * Puts a removed school back — the lib revives exactly what removal ended. Where a plan price of the school's own no
- * longer stood against our price and was taken off, the answer carries the sentence that says so (`notice`).
+ * longer stood against our price and was taken off, and where pupils on another school's roll now stay recorded as
+ * left, the answer carries the sentences that say so (`notice`).
  */
 export async function restoreSchoolAction(schoolId: string): Promise<Result> {
   try {
@@ -161,10 +162,14 @@ export async function restoreSchoolAction(schoolId: string): Promise<Result> {
     revalidatePath("/root");
     revalidatePath(`/root/${schoolId}`);
     const reset = result.planPricesReset ?? [];
-    if (reset.length === 0) return { ok: true };
+    const stay = result.pupilsOnOtherRolls ?? 0;
+    if (reset.length === 0 && stay === 0) return { ok: true };
     const t = await getT();
-    const notice = reset.length > 1 ? t("root.restoredPlanPriceBoth") : reset[0] === "TEACHER" ? t("root.restoredPlanPriceTeacher") : t("root.restoredPlanPriceStudent");
-    return { ok: true, notice };
+    const notices: string[] = [];
+    if (reset.length > 0) notices.push(reset.length > 1 ? t("root.restoredPlanPriceBoth") : reset[0] === "TEACHER" ? t("root.restoredPlanPriceTeacher") : t("root.restoredPlanPriceStudent"));
+    if (stay === 1) notices.push(t(result.atCollege ? "root.restoredOnOtherRollsCollegeOne" : "root.restoredOnOtherRollsOne"));
+    else if (stay > 1) notices.push(t(result.atCollege ? "root.restoredOnOtherRollsCollege" : "root.restoredOnOtherRolls", { count: stay }));
+    return { ok: true, notice: notices.join(" ") };
   } catch (error) {
     return failure(error);
   }

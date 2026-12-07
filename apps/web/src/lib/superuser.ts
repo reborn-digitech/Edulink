@@ -11,7 +11,7 @@ import { db } from "./db";
 import { audit, type AuditTx } from "./audit";
 import { AccessError } from "./tenancy";
 import { forTenant } from "./tenant-context";
-import { assignPen } from "./pen";
+import { assignPen, onAnotherRoll } from "./pen";
 import { keptBackPupils } from "./pupil-records";
 import { RemovalMovedOn, takeOffPlanPricesAtRestore } from "./school-terms";
 import { RuleRefusal } from "./rule-refusal";
@@ -735,6 +735,12 @@ export async function removeSchool(
  * lock, and one that no longer stands against our price is taken off, so that
  * the school has our price for that plan (takeOffPlanPricesAtRestore in
  * school-terms.ts, the one writer of those settings); the answer names the plans.
+ *
+ * A PUPIL WHO IS ON ANOTHER SCHOOL'S ROLL NOW STAYS LEFT. Each pupil whose
+ * place the removal closed is asked for by the test the intake and the
+ * admission ask (onAnotherRoll in pen.ts): one who is on another school's roll
+ * now keeps the place left, the removal's certificate and the closed class
+ * places, and the answer and the restore's row say how many.
  */
 /**
  * MANY SCHOOLS, ONE PRESS, TWO DOORS — the same two the single-school page
@@ -802,38 +808,54 @@ export async function deleteSchoolsEntirely(
 export async function restoreSchool(
   session: ActiveContext,
   schoolId: string,
-): Promise<{ ok: boolean; errorKey?: TranslationKey; planPricesReset?: ("STUDENT" | "TEACHER")[] }> {
+): Promise<{ ok: boolean; errorKey?: TranslationKey; planPricesReset?: ("STUDENT" | "TEACHER")[]; pupilsOnOtherRolls?: number; atCollege?: true }> {
   assertSuperuser(session);
 
   const school = await db.school.findUnique({
     where: { id: schoolId },
-    select: { id: true, name: true, removedAt: true },
+    select: { id: true, name: true, removedAt: true, kind: true },
   });
   if (!school) return { ok: false, errorKey: "root.noSuchSchool" };
   const removedAt = school.removedAt;
   if (!removedAt) return { ok: false, errorKey: "root.schoolNotRemoved" };
 
   const counts = await withSchoolAccess(session, schoolId, async () => {
-    const revived = await db.membership.findMany({
+    const ended = await db.membership.findMany({
       where: { schoolId, leftAt: removedAt },
-      select: { id: true, role: true },
+      select: { id: true, role: true, userId: true },
     });
+    // A pupil who is on another school's roll now stays as the removal left them: the place left, the removal's
+    // certificate standing, the class places closed, no stand-in guardian. The test is the one the intake and the
+    // admission ask before they bring a pupil over (onAnotherRoll, pen.ts), each pupil's other places read in turn.
+    const staysLeft: string[] = [];
+    for (const membership of ended) {
+      if (membership.role === "STUDENT" && (await onAnotherRoll(schoolId, membership.userId))) staysLeft.push(membership.id);
+    }
+    const revived = ended.filter((membership) => !staysLeft.includes(membership.id));
+    // With nobody staying left the three writes are filtered as they always were.
+    const others = staysLeft.length > 0 ? { notIn: staysLeft } : undefined;
 
-    const result = { members: revived.length, certificates: 0, enrollments: 0 };
+    const result: { members: number; certificates: number; enrollments: number; pupilsOnOtherRolls?: number } = {
+      members: revived.length,
+      certificates: 0,
+      enrollments: 0,
+      // In the answer and in the restore's row only where there is one, so that a restore with none reads as before.
+      ...(staysLeft.length > 0 ? { pupilsOnOtherRolls: staysLeft.length } : {}),
+    };
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as RestoreTx;
       result.certificates = (
         await t.schoolRecord.deleteMany({
-          where: { schoolId, leftAt: removedAt, note: REMOVAL_NOTE },
+          where: { schoolId, leftAt: removedAt, note: REMOVAL_NOTE, ...(others ? { OR: [{ studentMembershipId: null }, { studentMembershipId: others }] } : {}) },
         })
       ).count;
       await t.membership.updateMany({
-        where: { schoolId, leftAt: removedAt },
+        where: { schoolId, leftAt: removedAt, ...(others ? { id: others } : {}) },
         data: { leftAt: null },
       });
       result.enrollments = (
         await t.enrollment.updateMany({
-          where: { schoolId, status: "REMOVED", removedAt },
+          where: { schoolId, status: "REMOVED", removedAt, ...(others ? { studentMembershipId: others } : {}) },
           data: { status: "ACTIVE", removedAt: null },
         })
       ).count;
@@ -887,7 +909,11 @@ export async function restoreSchool(
     return { ok: false, errorKey: now && !now.removedAt ? "root.schoolNotRemoved" : "root.didNotWork" };
   }
 
-  return { ok: true, ...(named.length > 0 ? { planPricesReset: named } : {}) };
+  return {
+    ok: true,
+    ...(named.length > 0 ? { planPricesReset: named } : {}),
+    ...(counts.pupilsOnOtherRolls ? { pupilsOnOtherRolls: counts.pupilsOnOtherRolls, ...(isCollegeKind(school.kind) ? { atCollege: true as const } : {}) } : {}),
+  };
 }
 
 /**
