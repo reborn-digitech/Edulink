@@ -155,7 +155,8 @@ beforeAll(async () => {
     pupilIds.push(pupil);
   }
   // A fourth pupil, of grade 4 and in the grade-4 class alone, whose name sorts first: the class is grade 5, so the
-  // offer must still list this pupil, and after the grade-5 ones.
+  // offer must still list this pupil, which the count of grades holds, and an order by name alone would offer it
+  // first, where the grade-first order puts a grade-5 pupil first.
   const fourth = await place(await person("A Pupil"), aId, "STUDENT");
   await db.membership.update({ where: { id: fourth }, data: { gradeLevel: "4" } });
   await db.enrollment.create({ data: { classId: otherClassId, schoolId: aId, studentMembershipId: fourth } });
@@ -303,7 +304,7 @@ describe("who is offered", () => {
     const grades = new Set(candidates.map((c) => c.gradeLevel));
     expect(candidates.length).toBeGreaterThan(0);
     // The class is Grade 5, and pupils of other grades are still on the list.
-    expect(grades.size).toBeGreaterThanOrEqual(1);
+    expect(grades.size).toBeGreaterThanOrEqual(2);
     if (candidates.some((c) => c.gradeLevel === "5")) {
       expect(candidates[0]!.gradeLevel).toBe("5");
     }
