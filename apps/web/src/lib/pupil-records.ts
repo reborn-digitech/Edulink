@@ -312,7 +312,7 @@ export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, op
     total: rows.length,
     complete: rows.length - incomplete,
     incomplete,
-    ...(opts.keptBack ? { keptBack: checked ? await keptBackPupils(ctx.schoolId) : [] } : {}),
+    ...(opts.keptBack ? { keptBack: checked ? await keptBackPupils(ctx, ctx.schoolId) : [] } : {}),
   };
 }
 
@@ -321,9 +321,11 @@ export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, op
  * a pupil who has left and one paused among them, and one whose place is not on the roll though it has not been left,
  * marked so; named and never numbered. Worked out on read under the caller's
  * binding of the school; its callers ask it only where the school is checked, since at a school not checked every
- * number waits for the check.
+ * number waits for the check. It asks its own access: the school's own office, or the operator, who reads inside the
+ * school through withSchoolAccess; anybody else is refused.
  */
-export async function keptBackPupils(schoolId: string): Promise<{ studentMembershipId: string; studentName: string; className: string | null; left: boolean; notOnRoll: boolean }[]> {
+export async function keptBackPupils(ctx: ActiveContext, schoolId: string): Promise<{ studentMembershipId: string; studentName: string; className: string | null; left: boolean; notOnRoll: boolean }[]> {
+  if (!ctx.user.isSuperuser && !(ctx.schoolId === schoolId && ctx.role !== null && OFFICE.includes(ctx.role))) throw new AccessError("access.notAllowed");
   const places = await db.membership.findMany({
     where: { schoolId, role: "STUDENT", pupilRecord: { penNumber: { not: null } } },
     select: { id: true, leftAt: true, status: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: { select: { penNumber: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },

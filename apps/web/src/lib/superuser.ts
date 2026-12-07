@@ -990,7 +990,7 @@ export async function setSchoolVerified(
  */
 export async function keptBackAt(session: ActiveContext, schoolId: string, checked: boolean) {
   if (!checked) return [];
-  return withSchoolAccess(session, schoolId, () => keptBackPupils(schoolId));
+  return withSchoolAccess(session, schoolId, () => keptBackPupils(session, schoolId));
 }
 
 /** A pupil's place on the roll: a STUDENT row not left, ACTIVE or SUSPENDED. */
