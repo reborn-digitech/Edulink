@@ -11,25 +11,48 @@ import type { ActiveContext } from "@/lib/session";
  */
 
 const db = new PrismaClient();
-const EMAIL = "zz.notif.tidy@riverside.test";
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug and code it gives, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Notification Housekeeping ${TAG}`;
 const DAY = 86_400_000;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
 let userId: string;
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-notification-housekeeping-${tag.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+/** Clears the notices of the suite's own notice user; nothing until that user exists. */
+async function clearNotices() {
+  if (userId) await db.notification.deleteMany({ where: { userId } });
+}
 
 function at(daysAgo: number, now: Date) {
   return new Date(now.getTime() - daysAgo * DAY);
 }
 
 beforeAll(async () => {
-  const user =
-    (await db.user.findUnique({ where: { email: EMAIL } })) ??
-    (await db.user.create({ data: { email: EMAIL, name: "ZZ Notif Tidy", prefs: "{}" } }));
-  userId = user.id;
-  await db.notification.deleteMany({ where: { userId } });
+  userId = await person("Notice");
 });
 
 afterAll(async () => {
-  await db.notification.deleteMany({ where: { userId } });
-  await db.user.deleteMany({ where: { email: EMAIL } });
+  // The suite's own alone, by its lists: its school's log and the rows with no school written by its people, their
+  // notices, the places at its school, the school and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
 
@@ -64,7 +87,7 @@ describe("tidying one person's notifications", () => {
   });
 
   it("writes nothing when there is nothing to do", async () => {
-    await db.notification.deleteMany({ where: { userId } });
+    await clearNotices();
     await db.notification.create({ data: { userId, kind: "SYSTEM", title: "today", readAt: null } });
     expect(await tidyNotificationsFor(userId)).toEqual({ autoRead: 0, expired: 0 });
   });
@@ -82,16 +105,27 @@ describe("per-school thresholds", () => {
   });
 
   beforeAll(async () => {
-    const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-    schoolId = school.id;
-    const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-    const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-    admin = ctx(priya.id, (await db.membership.findFirstOrThrow({ where: { userId: priya.id, schoolId, role: "ADMIN" } })).id, "ADMIN");
-    teacher = ctx(tom.id, (await db.membership.findFirstOrThrow({ where: { userId: tom.id, schoolId, role: "TEACHER" } })).id, "TEACHER");
-  });
-
-  afterAll(async () => {
-    await db.school.update({ where: { id: schoolId }, data: { notifAutoReadDays: null, notifExpireDays: null } });
+    // A school of the suite's own, with an admin and a teacher. Its thresholds start unset, a new school's default,
+    // and nothing is put back afterwards: the school goes with the suite.
+    schoolId = (
+      await db.school.create({
+        data: {
+          name: `${PREFIX} A`,
+          slug: `zz-notification-housekeeping-a-${TAG}`,
+          code: `ZZNHA${String(STAMP).slice(-6)}`,
+          contactEmail: `zz-notification-housekeeping-a-${STAMP}@test.invalid`,
+          timezone: "Europe/London",
+          isTestFixture: true,
+          verifiedAt: new Date(),
+        },
+        select: { id: true },
+      })
+    ).id;
+    madeSchools.push(schoolId);
+    const adminUserId = await person("Admin");
+    const teacherUserId = await person("Teacher");
+    admin = ctx(adminUserId, (await db.membership.create({ data: { userId: adminUserId, schoolId, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id, "ADMIN");
+    teacher = ctx(teacherUserId, (await db.membership.create({ data: { userId: teacherUserId, schoolId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })).id, "TEACHER");
   });
 
   it("⚠ the setter validates, the teacher is refused, and null clears to defaults", async () => {
@@ -110,7 +144,7 @@ describe("per-school thresholds", () => {
     await db.school.update({ where: { id: schoolId }, data: { notifAutoReadDays: 30, notifExpireDays: 60 } });
     const mk = (title: string, daysAgo: number, school: boolean, read: boolean) =>
       db.notification.create({ data: { userId, schoolId: school ? schoolId : null, kind: "SYSTEM", title, createdAt: at(daysAgo, now), readAt: read ? at(daysAgo, now) : null } });
-    await db.notification.deleteMany({ where: { userId } });
+    await clearNotices();
     await mk("school stale 40d", 40, true, false);   // 40 > 30 → auto-read under the school's number
     await mk("school fresh 20d", 20, true, false);   // stays unread
     await mk("school old read 70d", 70, true, true); // 70 > 60 → expired
@@ -133,7 +167,7 @@ describe("per-school thresholds", () => {
     await db.school.update({ where: { id: schoolId }, data: { notifAutoReadDays: 30, notifExpireDays: 60 } });
     const mk = (title: string, daysAgo: number, school: boolean, read: boolean) =>
       db.notification.create({ data: { userId, schoolId: school ? schoolId : null, kind: "SYSTEM", title, createdAt: at(daysAgo, now), readAt: read ? at(daysAgo, now) : null } });
-    await db.notification.deleteMany({ where: { userId } });
+    await clearNotices();
     await mk("school stale 40d", 40, true, false);      // the school's 30 → auto-read
     await mk("school old read 70d", 70, true, true);    // the school's 60 → expired
     await mk("platform old read 400d", 400, false, true); // default 365 → expired, but belongs to no school
