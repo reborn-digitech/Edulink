@@ -13,8 +13,8 @@ import { refusalText } from "@/lib/i18n/refusal";
 import { formatDateKey } from "@/lib/dates";
 import { ROLE_META, type Role } from "@/lib/constants";
 
-/** A date of birth in a refusal's part, in the reader's form, as the house writes a day (src/lib/dates.ts, formatDateKey). */
-const BIRTH_DAY: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
+/** A date of birth in a refusal's part: dd/mm/yyyy, as the house writes a day (src/lib/dates.ts, formatDateKey). */
+const BIRTH_DAY: Intl.DateTimeFormatOptions = { day: "2-digit", month: "2-digit", year: "numeric" };
 
 /**
  * The two steps, and there are deliberately two.
