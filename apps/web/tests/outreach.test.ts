@@ -57,7 +57,7 @@ const TAG = "ZZ Outreach";
 /** One stamp per run: the name of every school the suite makes, and every address, slug and code it gives, carry it. */
 const STAMP = Date.now();
 const RUN = STAMP.toString(36);
-/** The first school's name: the directory's search and two expectations read it. */
+/** The first school's name: two expectations read it, and the directory's search word is its start in lower case. */
 const A_NAME = `${TAG} ${RUN} A`;
 /** Every school and person the suite makes, for its clean-up. */
 const madeSchools: string[] = [];
@@ -111,14 +111,15 @@ async function mkUser(name: string, locale: string) {
 }
 
 beforeAll(async () => {
-  // Two schools of the suite's own, both test fixtures: the directory lists a fixture school to a reader whose own
+  // Two schools of the suite's own, both test fixtures: the directory lists a fixture school to somebody whose own
   // school is one. The first has a country, so that the directory can be narrowed by it.
   aId = await school("A", "Europe/London", { country: "United Kingdom" });
   bId = await school("B", "America/New_York");
 
   // The first school's head holds a TEACHER and an ADMIN place there; the cases act as its admin.
   const headUser = await mkUser(`${TAG} Head`, "en");
-  await db.membership.create({ data: { userId: headUser.id, schoolId: aId, role: "TEACHER", status: "ACTIVE" } });
+  // Its TEACHER place joined first, so that only the picker's order by role keeps the ADMIN one.
+  await db.membership.create({ data: { userId: headUser.id, schoolId: aId, role: "TEACHER", status: "ACTIVE", joinedAt: new Date(STAMP - 60_000) } });
   const headAdmin = await db.membership.create({ data: { userId: headUser.id, schoolId: aId, role: "ADMIN", status: "ACTIVE" } });
   aAdmin = ctx({ userId: headUser.id, membershipId: headAdmin.id, schoolId: aId, role: "ADMIN" });
 
@@ -153,6 +154,11 @@ beforeAll(async () => {
 
   const parentUser = await mkUser(`${TAG} Parent`, "hi");
   parent = ctx({ userId: parentUser.id, role: "PARENT" });
+
+  // An admission enquiry at the first school, on no vacancy, from a person of the suite's own, so that a vacancy's
+  // count of its enquiries meets an enquiry that is not that vacancy's.
+  const askerUser = await mkUser(`${TAG} Asker`, "en");
+  await db.enquiry.create({ data: { schoolId: aId, kind: "ADMISSION", fromUserId: askerUser.id, schoolName: A_NAME, subject: "" } });
 });
 
 afterAll(async () => {
@@ -329,13 +335,13 @@ describe("⚠ a vacancy is posted by the office and read by every school", () =>
 
     // Close a SECOND posting so the main one stays open for the enquiry tests.
     const second = await createPosting(aAdmin, {
-      title: `${TAG} closes`, body: "x", subjects: [], employmentType: "FULL_TIME",
+      title: `${TAG} ${RUN} closes`, body: "x", subjects: [], employmentType: "FULL_TIME",
       hiringContactMembershipId: contactMembershipId,
     });
     const closed = await closePosting(aAdmin, (second as { postingId: string }).postingId);
     expect(closed.ok).toBe(true);
     const board = await listBoard(bTeacher);
-    expect(board.some((p) => p.title === `${TAG} closes`)).toBe(false);
+    expect(board.some((p) => p.title === `${TAG} ${RUN} closes`)).toBe(false);
   });
 });
 
