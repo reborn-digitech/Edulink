@@ -305,7 +305,7 @@ the server with `Refusing to start: N environment problem(s).` and the key names
 | --- | --- | --- | --- |
 | `DATABASE_URL` | required | unset | `postgresql://edulink_app:<password>@<host>:5432/edulink?sslmode=require`; the pool settings `&connection_limit=15&pool_timeout=20` from the first deploy (9.6: processes × 15 under Postgres's `max_connections`) — the scripts strip them for psql |
 | `DATABASE_ADMIN_URL` | required | unset on the jobs process | the owner connection, same database. Used by the release step and the jobs process only |
-| `NEXT_PUBLIC_APP_URL` | required | unset, or `http://` | `https://<host>`, no trailing slash. Magic links, invitations, the SSO redirect and Twilio's callback signature are built from it |
+| `NEXT_PUBLIC_APP_URL` | required | unset, or `http://` | `https://<host>`, no trailing slash. Magic links, invitations, the SSO redirect and Twilio's callback signature are built from it. Fixed at build time where the build's environment holds it: `next build` writes a `NEXT_PUBLIC_` value it finds into the server's code as well as the browser's, and a value set afterwards does not replace it. The image's build is given none (`apps/web/Dockerfile`), so the image reads this one from the environment it is started with (3.9) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | required | missing, wrong length, or not a pair (the public half built into the image is the one compared) | `npm run vapid`, one run. Never rotate casually. The public half is also a build argument (3.2, 3.3) |
 | `VAPID_SUBJECT` | required | the shipped placeholder, or not `mailto:`/`https:` | `mailto:<an address someone reads>` |
 | `EMAIL_TRANSPORT` | `smtp` | `devbox` when deployed | literal `smtp` |
@@ -662,6 +662,8 @@ deploys, two process groups (`web` serves on 3000; `jobs` runs `node scripts/job
 - [ ] **3.9 The public URL is the one in `NEXT_PUBLIC_APP_URL`** — engineer
 
   **What.** If 1.3 used a placeholder, set the real one now: `fly secrets set NEXT_PUBLIC_APP_URL=https://<host> -a edulink-web`.
+  The secret reaches the server because the image was built without the variable; a build made where the variable is
+  set keeps that value, whatever the server is later started with (1.3).
   The session cookie is `__Host-edulink_session`, bound to one host: changing the host later signs everybody out.
 
   **Verify.** `curl -s https://<host>/api/health` answers as in 3.6.
