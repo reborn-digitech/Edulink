@@ -2905,6 +2905,8 @@ export const mr: Dictionary = {
     keptPensTitleCollege: "विद्यार्थ्यांच्या खात्यांवर नसलेले PEN",
     keptPenLeft: "विद्यार्थ्याने शाळा सोडली आहे",
     keptPenLeftCollege: "विद्यार्थ्याने महाविद्यालय सोडले आहे",
+    keptPenNotOnRoll: "विद्यार्थी शाळेच्या पटावर नाही",
+    keptPenNotOnRollCollege: "विद्यार्थी महाविद्यालयाच्या पटावर नाही",
     keptPenAccountHoldsAnother: "खात्यात दुसरा PEN आहे",
     keptPenHeldElsewhere: "हा क्रमांक दुसऱ्या खात्याकडे आहे",
     keptPenSharedHere: "इथली दुसरी नोंद तो धरते",

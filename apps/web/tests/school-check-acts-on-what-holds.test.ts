@@ -180,4 +180,17 @@ describe("the check's write and its move act on what still holds", () => {
     expect(seen.answer).toEqual({ ok: true, moved: 1, leftOut: [{ membershipId: second.place, name: second.name, studentCode: second.code, left: true, reason: "LEFT" }] });
     expect({ first: await accountPen(first.userId), second: await accountPen(second.userId), moveRows: await rows("pen.movedAtCheck", second.place) }).toEqual({ first: PEN(83), second: null, moveRows: 0 });
   }, 30_000);
+
+  it("a pupil whose place is no longer on the roll before their number is written, though it has not been left, is not given it, and is kept back as not on the roll", async () => {
+    const at = await school("P");
+    // By name the first pupil's number is written first; the second's place is taken off the roll, with no leaving, while that write waits.
+    const first = await pupil("WaitingA", "P", 85);
+    const second = await pupil("WaitingB", "P", 86);
+    const seen = await checkWhileHeld(at, (tx) => tx.$queryRaw`SELECT id FROM "User" WHERE id = ${first.userId} FOR NO KEY UPDATE`, {
+      meanwhile: () => db.membership.update({ where: { id: second.place }, data: { status: "PENDING" } }),
+    });
+    expect(seen.waited, "sessions waiting behind the holder of the first pupil's row").toBe(1);
+    expect(seen.answer).toEqual({ ok: true, moved: 1, leftOut: [{ membershipId: second.place, name: second.name, studentCode: second.code, left: false, reason: "NOT_ON_ROLL" }] });
+    expect({ first: await accountPen(first.userId), second: await accountPen(second.userId) }).toEqual({ first: PEN(85), second: null });
+  }, 30_000);
 });

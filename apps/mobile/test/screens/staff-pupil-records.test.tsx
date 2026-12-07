@@ -205,6 +205,7 @@ describe("the pupils whose record holds a PEN that is not on their account", () 
   const KEPT = [
     { studentMembershipId: ASHA, studentName: "ZZ Asha", className: "ZZ 5A", left: false },
     { studentMembershipId: "czz000000000000000pupil9", studentName: "ZZ Dev", className: null, left: true },
+    { studentMembershipId: "czz000000000000000pupil8", studentName: "ZZ Mira", className: "ZZ 6B", left: false, notOnRoll: true },
   ];
   /** The door marks Asha's row, as a checked school's does, and answers ?keptBack=1 with its list. */
   const keptAnswers = (): Answers => ({
@@ -238,6 +239,20 @@ describe("the pupils whose record holds a PEN that is not on their account", () 
     mockRouter.params = { keptBack: "1" };
     await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe("COLLEGE"));
     expect(await screen.findByText("Students for whom this college\u2019s record holds a PEN that is not on their account, those who have left among them. Nothing here shows the number.")).toBeTruthy();
+  });
+
+  it("the list marks a pupil whose place is not on the roll, though it has not been left, in words of its own", async () => {
+    mockRouter.params = { keptBack: "1" };
+    await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe());
+    const list = await screen.findByTestId("kept-back");
+    expect(await within(list).findByText("ZZ Mira \u00b7 ZZ 6B \u00b7 the pupil is not on the roll")).toBeTruthy();
+  });
+
+  it("at a college such a student is marked in the college's words", async () => {
+    mockRouter.params = { keptBack: "1" };
+    await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe("COLLEGE"));
+    const list = await screen.findByTestId("kept-back");
+    expect(await within(list).findByText("ZZ Mira \u00b7 ZZ 6B \u00b7 the student is not on the roll")).toBeTruthy();
   });
 
   it("at a checked school a third filter opens the list: pressing it asks for ?keptBack=1 and draws the list", async () => {

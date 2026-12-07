@@ -276,6 +276,20 @@ describe("one school, for the operator", () => {
     expect(await screen.findByText("ZZ Dev (ZZ-9): the student has left")).toBeTruthy();
   });
 
+  it("approving a school tells a number kept back from a pupil whose place is not on the roll, though it has not been left, as that", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [{ membershipId: "m3", name: "ZZ Mira", studentCode: "STU-ZZ03", left: false, reason: "NOT_ON_ROLL" }] }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("ZZ Mira (STU-ZZ03): the pupil is not on the roll")).toBeTruthy();
+  });
+
+  it("approving a college tells such a student in the college's words", async () => {
+    await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [{ membershipId: "m4", name: "ZZ Tara", studentCode: "ZZ-4", left: false, reason: "NOT_ON_ROLL" }], atCollege: true }) });
+    await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));
+    await fireEvent.press(screen.getByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("ZZ Tara (ZZ-4): the student is not on the roll")).toBeTruthy();
+  });
+
   it("approving a college whose records could not be read says so in the college's words", async () => {
     await mount({ "POST /api/v1/operator/schools/s1/verification": () => json({ ok: true, moved: 0, leftOut: [], moveFailed: true, atCollege: true }) });
     await fireEvent.press(await screen.findByRole("button", { name: "Approve school" }));

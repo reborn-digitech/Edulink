@@ -1030,15 +1030,17 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
         const line = (reason: KeptPenReason, left = pupil.leftAt !== null): KeptPenLine => ({ membershipId: r.studentMembershipId, name: pupil.user.preferredName ?? pupil.user.name, studentCode: pupil.studentCode, left, reason });
         const onRoll = stillOnRoll(pupil);
         const holder = holders.get(pen);
-        const reason: KeptPenReason | null = !onRoll ? "LEFT" : pupil.user.penNumber ? "ACCOUNT_HOLDS_ANOTHER" : holder && holder !== pupil.userId ? "HELD_ELSEWHERE" : (shared.get(pen) ?? 0) > 1 ? "SHARED_HERE" : null;
+        const reason: KeptPenReason | null = pupil.leftAt !== null ? "LEFT" : !onRoll ? "NOT_ON_ROLL" : pupil.user.penNumber ? "ACCOUNT_HOLDS_ANOTHER" : holder && holder !== pupil.userId ? "HELD_ELSEWHERE" : (shared.get(pen) ?? 0) > 1 ? "SHARED_HERE" : null;
         if (reason) {
           leftOut.push(line(reason));
           continue;
         }
-        // The place is read again just before the write: a pupil who has left the roll since the records were read is kept back as left.
+        // The place is read again just before the write: a pupil who has left the roll since the records were read is kept back
+        // as left, and one whose place is no longer on the roll, though it has not been left, as that.
         const placeNow = await db.membership.findUnique({ where: { id: r.studentMembershipId }, select: { role: true, status: true, leftAt: true } });
         if (!placeNow || !stillOnRoll(placeNow)) {
-          leftOut.push(line("LEFT", placeNow ? placeNow.leftAt !== null : true));
+          const left = placeNow ? placeNow.leftAt !== null : false;
+          leftOut.push(line(left ? "LEFT" : "NOT_ON_ROLL", left));
           continue;
         }
         try {

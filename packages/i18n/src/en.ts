@@ -3067,6 +3067,8 @@ export const en = {
     keptPensTitleCollege: "PENs not on students\u2019 accounts",
     keptPenLeft: "the pupil has left",
     keptPenLeftCollege: "the student has left",
+    keptPenNotOnRoll: "the pupil is not on the roll",
+    keptPenNotOnRollCollege: "the student is not on the roll",
     keptPenAccountHoldsAnother: "the account holds another PEN",
     keptPenHeldElsewhere: "another account holds the number",
     keptPenSharedHere: "another record here holds it",

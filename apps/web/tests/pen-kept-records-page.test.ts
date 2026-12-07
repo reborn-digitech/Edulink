@@ -101,13 +101,22 @@ beforeAll(async () => {
   await school("E", { verifiedAt: new Date() });
   await seat(await user("OfficeE"), ids.E!, "ADMIN");
   await pupil("Clear", "E", pen(7), pen(7));
+  // A checked school, and a checked college, where a record holds a PEN for a pupil whose place is not on the roll,
+  // though it has not been left: one still waiting, and one off the roll with no leaving.
+  await school("N", { verifiedAt: new Date() });
+  await seat(await user("OfficeN"), ids.N!, "ADMIN");
+  await pupil("Pending", "N", pen(8), null, { status: "PENDING" });
+  await pupil("Removed", "N", pen(9), null, { status: "REMOVED" });
+  await school("M", { verifiedAt: new Date(), kind: "COLLEGE" });
+  await seat(await user("OfficeM"), ids.M!, "ADMIN");
+  await pupil("Held", "M", pen(10), null, { status: "PENDING" });
 });
 
 afterAll(async () => {
   __resetCookies();
   __setHeaders({});
   await db.session.deleteMany({ where: { userId: { in: users } } });
-  const schools = ["C", "U", "K", "E"].map((k) => ids[k]).filter((id): id is string => Boolean(id));
+  const schools = ["C", "U", "K", "E", "N", "M"].map((k) => ids[k]).filter((id): id is string => Boolean(id));
   await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: users } }] } });
   await db.pupilRecord.deleteMany({ where: { schoolId: { in: schools } } });
   await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
@@ -173,6 +182,32 @@ describe("the office's records page names the pupils whose record holds a PEN th
     const list = html.slice(html.indexOf('data-testid="kept-back"'));
     expect(rowOf(list, "Gone")).toContain("the student has left");
     expect(list).not.toContain("the pupil has left");
+  });
+});
+
+describe("the office's list marks a place that is neither on the roll nor left", () => {
+  it("a pupil whose place is not on the roll, though it has not been left, is marked in words of its own, and not as one who has left", async () => {
+    await asOffice("OfficeN", "N");
+    const html = await page({ keptBack: "1" });
+    const list = html.slice(html.indexOf('data-testid="kept-back"'));
+    expect([rowOf(list, "Pending"), rowOf(list, "Removed")].map((row) => [row.includes("the pupil is not on the roll"), row.includes("the pupil has left")])).toEqual([
+      [true, false],
+      [true, false],
+    ]);
+  });
+
+  it("at a college such a student is marked in the college's words", async () => {
+    await asOffice("OfficeM", "M");
+    const html = await page({ keptBack: "1" });
+    const list = html.slice(html.indexOf('data-testid="kept-back"'));
+    expect([rowOf(list, "Held").includes("the student is not on the roll"), rowOf(list, "Held").includes("the pupil is not on the roll")]).toEqual([true, false]);
+  });
+
+  it("the three languages each word it, for a school and for a college", () => {
+    const words = [en, hi, mr].map((d) => [d.root.keptPenNotOnRoll, d.root.keptPenNotOnRollCollege]);
+    expect(words[0]).toEqual(["the pupil is not on the roll", "the student is not on the roll"]);
+    expect(words.slice(1).flat().map((s) => typeof s === "string" && s.length > 0 && !/[A-Za-z]/.test(s))).toEqual([true, true, true, true]);
+    expect(new Set(words.flat()).size).toBe(6);
   });
 });
 

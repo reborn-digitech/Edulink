@@ -152,7 +152,7 @@ export function PupilRecords() {
               ) : (
                 d.keptBack.map((p) => (
                   <Text key={p.studentMembershipId} variant="sm">
-                    {[p.studentName, p.className, p.left ? t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft") : null].filter(Boolean).join(" · ")}
+                    {[p.studentName, p.className, p.left ? t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft") : p.notOnRoll ? t(college ? "root.keptPenNotOnRollCollege" : "root.keptPenNotOnRoll") : null].filter(Boolean).join(" · ")}
                   </Text>
                 ))
               )}

@@ -292,10 +292,11 @@ export type OperatorSchoolVerificationBody = z.infer<typeof operatorSchoolVerifi
 
 /**
  * Why a PEN a school kept on its own record was not put on the pupil's account when the school was checked (decision
- * 0013): the pupil has left; the account holds another PEN; another account holds the number; another record of the
- * school holds it; or the write was refused or failed.
+ * 0013): the pupil has left; the pupil's place is not on the roll, though it has not been left; the account holds
+ * another PEN; another account holds the number; another record of the school holds it; or the write was refused or
+ * failed.
  */
-export const keptPenReasonSchema = z.enum(["LEFT", "ACCOUNT_HOLDS_ANOTHER", "HELD_ELSEWHERE", "SHARED_HERE", "COULD_NOT_WRITE"]);
+export const keptPenReasonSchema = z.enum(["LEFT", "NOT_ON_ROLL", "ACCOUNT_HOLDS_ANOTHER", "HELD_ELSEWHERE", "SHARED_HERE", "COULD_NOT_WRITE"]);
 export type KeptPenReason = z.infer<typeof keptPenReasonSchema>;
 /** One record whose number was kept back: the pupil by name and code, whether they have left, and why; never the number. */
 export const keptPenLineSchema = z.object({ membershipId: z.string(), name: z.string(), studentCode: z.string().nullable(), left: z.boolean(), reason: keptPenReasonSchema });

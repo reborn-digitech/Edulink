@@ -2909,6 +2909,8 @@ export const hi: Dictionary = {
     keptPensTitleCollege: "जो PEN विद्यार्थियों के खातों पर नहीं हैं",
     keptPenLeft: "विद्यार्थी स्कूल छोड़ चुका है",
     keptPenLeftCollege: "विद्यार्थी महाविद्यालय छोड़ चुका है",
+    keptPenNotOnRoll: "विद्यार्थी स्कूल की नामावली में नहीं है",
+    keptPenNotOnRollCollege: "विद्यार्थी महाविद्यालय की नामावली में नहीं है",
     keptPenAccountHoldsAnother: "खाते में दूसरा PEN है",
     keptPenHeldElsewhere: "यह क्रमांक किसी दूसरे खाते में है",
     keptPenSharedHere: "यहाँ का कोई दूसरा रिकॉर्ड इसे रखता है",

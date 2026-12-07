@@ -234,6 +234,7 @@ export default async function PupilRecordsPage({ searchParams }: { searchParams:
                       <PersonLink membershipId={p.studentMembershipId} name={p.studentName} className="font-semibold text-fg" />
                       {p.className && <span className="text-xs text-fg-muted">{p.className}</span>}
                       {p.left && <Badge size="sm">{t(mark.college ? "root.keptPenLeftCollege" : "root.keptPenLeft")}</Badge>}
+                      {p.notOnRoll && <Badge size="sm">{t(mark.college ? "root.keptPenNotOnRollCollege" : "root.keptPenNotOnRoll")}</Badge>}
                     </li>
                   ))}
                 </ul>

@@ -37891,6 +37891,10 @@
                           },
                           "left": {
                             "type": "boolean"
+                          },
+                          "notOnRoll": {
+                            "type": "boolean",
+                            "default": false
                           }
                         },
                         "required": [
@@ -38425,6 +38429,7 @@
                             "type": "string",
                             "enum": [
                               "LEFT",
+                              "NOT_ON_ROLL",
                               "ACCOUNT_HOLDS_ANOTHER",
                               "HELD_ELSEWHERE",
                               "SHARED_HERE",
@@ -81784,6 +81789,10 @@
                           },
                           "left": {
                             "type": "boolean"
+                          },
+                          "notOnRoll": {
+                            "type": "boolean",
+                            "default": false
                           }
                         },
                         "required": [

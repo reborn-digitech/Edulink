@@ -462,8 +462,12 @@ export const officeRecordsQuerySchema = z.object({
   /** "1": also the list of pupils whose record holds a PEN that is not on their account (decision 0013). */
   keptBack: z.enum(["1"]).optional(),
 });
-/** A pupil whose record holds a PEN that is not on their account, at a checked school: named, never the number. */
-export const keptBackPupilSchema = z.object({ studentMembershipId: z.string(), studentName: z.string(), className: z.string().nullable(), left: z.boolean() });
+/**
+ * A pupil whose record holds a PEN that is not on their account, at a checked school: named, never the number; whether
+ * they have left, and whether their place is not on the roll though it has not been left (absent from an older server:
+ * taken as on the roll).
+ */
+export const keptBackPupilSchema = z.object({ studentMembershipId: z.string(), studentName: z.string(), className: z.string().nullable(), left: z.boolean(), notOnRoll: z.boolean().default(false) });
 export const officeRecordsSchema = z.object({
   rows: z.array(
     z.object({

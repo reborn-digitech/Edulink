@@ -142,7 +142,7 @@ export default async function SchoolPage({ params, searchParams }: { params: Pro
                     {keptBack.map((p) => (
                       <li key={p.studentMembershipId}>
                         {p.studentName}
-                        {p.left ? ` · ${t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft")}` : ""}
+                        {p.left ? ` · ${t(college ? "root.keptPenLeftCollege" : "root.keptPenLeft")}` : p.notOnRoll ? ` · ${t(college ? "root.keptPenNotOnRollCollege" : "root.keptPenNotOnRoll")}` : ""}
                       </li>
                     ))}
                   </ul>

@@ -314,13 +314,15 @@ export function OperatorSchool() {
 /** Why a kept PEN was left out at the check, in the operator's words (decision 0013). */
 const KEPT_PEN_REASON: Record<KeptPenReason, TranslationKey> = {
   LEFT: "root.keptPenLeft",
+  NOT_ON_ROLL: "root.keptPenNotOnRoll",
   ACCOUNT_HOLDS_ANOTHER: "root.keptPenAccountHoldsAnother",
   HELD_ELSEWHERE: "root.keptPenHeldElsewhere",
   SHARED_HERE: "root.keptPenSharedHere",
   COULD_NOT_WRITE: "root.keptPenCouldNotWrite",
 };
-/** The reason's words, a pupil who has left being a student who has left at a college. */
-const keptPenReason = (reason: KeptPenReason, atCollege: boolean): TranslationKey => (reason === "LEFT" && atCollege ? "root.keptPenLeftCollege" : KEPT_PEN_REASON[reason]);
+/** The reason's words, a pupil who has left, or who is not on the roll, being a student at a college. */
+const keptPenReason = (reason: KeptPenReason, atCollege: boolean): TranslationKey =>
+  reason === "LEFT" && atCollege ? "root.keptPenLeftCollege" : reason === "NOT_ON_ROLL" && atCollege ? "root.keptPenNotOnRollCollege" : KEPT_PEN_REASON[reason];
 
 function Verification({ schoolId, verifiedAt, onDone }: { schoolId: string; verifiedAt: string | null; onDone: () => void }) {
   const t = useT();

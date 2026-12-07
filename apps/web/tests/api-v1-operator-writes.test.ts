@@ -191,7 +191,7 @@ describe("as the operator", () => {
     expect(await visits()).toBe(0);
     const asked = await schoolGet(get(`/schools/${listSchoolId}?keptBack=1`), school);
     expect(asked.status).toBe(200);
-    expect(operatorSchoolDetailSchema.parse(await asked.json()).keptBack).toEqual([{ studentMembershipId: seat, studentName: "ZZ V1OW Listed Pupil", className: null, left: false }]);
+    expect(operatorSchoolDetailSchema.parse(await asked.json()).keptBack).toEqual([{ studentMembershipId: seat, studentName: "ZZ V1OW Listed Pupil", className: null, left: false, notOnRoll: false }]);
     expect(await visits()).toBe(1);
     // A value of the flag other than 1 is refused, and reads nothing.
     expect((await schoolGet(get(`/schools/${listSchoolId}?keptBack=yes`), school)).status).toBe(422);

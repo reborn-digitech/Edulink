@@ -318,19 +318,20 @@ export async function officeRecords(ctx: ActiveContext, missingOnly: boolean, op
 
 /**
  * The pupils whose record at a school holds a PEN that is not on their account (decision 0013): every STUDENT place,
- * a pupil who has left and one paused among them, named and never numbered. Worked out on read under the caller's
+ * a pupil who has left and one paused among them, and one whose place is not on the roll though it has not been left,
+ * marked so; named and never numbered. Worked out on read under the caller's
  * binding of the school; its callers ask it only where the school is checked, since at a school not checked every
  * number waits for the check.
  */
-export async function keptBackPupils(schoolId: string): Promise<{ studentMembershipId: string; studentName: string; className: string | null; left: boolean }[]> {
+export async function keptBackPupils(schoolId: string): Promise<{ studentMembershipId: string; studentName: string; className: string | null; left: boolean; notOnRoll: boolean }[]> {
   const places = await db.membership.findMany({
     where: { schoolId, role: "STUDENT", pupilRecord: { penNumber: { not: null } } },
-    select: { id: true, leftAt: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: { select: { penNumber: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
+    select: { id: true, leftAt: true, status: true, user: { select: { name: true, preferredName: true, penNumber: true } }, pupilRecord: { select: { penNumber: true } }, enrollments: { where: { status: "ACTIVE" }, select: { class: { select: { name: true } } }, take: 1 } },
     orderBy: [{ user: { name: "asc" } }],
   });
   return places
     .filter((p) => p.pupilRecord?.penNumber && p.pupilRecord.penNumber !== p.user.penNumber)
-    .map((p) => ({ studentMembershipId: p.id, studentName: p.user.preferredName ?? p.user.name, className: p.enrollments[0]?.class.name ?? null, left: p.leftAt !== null }));
+    .map((p) => ({ studentMembershipId: p.id, studentName: p.user.preferredName ?? p.user.name, className: p.enrollments[0]?.class.name ?? null, left: p.leftAt !== null, notOnRoll: p.leftAt === null && p.status !== "ACTIVE" && p.status !== "SUSPENDED" }));
 }
 
 /**
