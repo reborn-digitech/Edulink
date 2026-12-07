@@ -32,13 +32,13 @@ export async function hasLifeElsewhere(userId: string, schoolId: string): Promis
  * under. Every reader of the mark that decides what a school may write asks this one function; none reads verifiedAt for
  * itself. A school whose row cannot be read is a fault, thrown, and is never taken as checked or as not checked. Asked
  * before a writer's first write and before any transaction it opens: it refuses to be asked from inside a tenant
- * transaction's work.
+ * transaction's work. The answer names the school it was read for.
  */
-export async function schoolMark(schoolId: string): Promise<{ checked: boolean; college: boolean }> {
+export async function schoolMark(schoolId: string): Promise<{ schoolId: string; checked: boolean; college: boolean }> {
   if (isInTenantTransaction()) throw new Error("schoolMark: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
   const school = await forSchool(schoolId, () => db.school.findUnique({ where: { id: schoolId }, select: { verifiedAt: true, kind: true } }));
   if (!school) throw new Error(`schoolMark: the school ${schoolId} could not be read`);
-  return { checked: school.verifiedAt !== null, college: isCollegeKind(school.kind) };
+  return { schoolId, checked: school.verifiedAt !== null, college: isCollegeKind(school.kind) };
 }
 
 /**
@@ -46,11 +46,6 @@ export async function schoolMark(schoolId: string): Promise<{ checked: boolean; 
  * (School.verifiedAt) and the person has a life elsewhere (hasLifeElsewhere). Such a school does not set, change or
  * remove that person's date of birth, legal name or PEN, and the person does not enter or change their own date of birth
  * there. Rule 1's limit is answered by uncheckedSchoolRefusal, below, and this function is the yes or no of it.
- *
- * The school's mark is read first, under the school's own binding (forSchool), whatever binding the caller runs under,
- * and the read across schools is made only for a school that is not checked. A school whose row cannot be read is a
- * fault, thrown, and is never taken as checked or as not checked. Asked once, before the writer's first write and before
- * any transaction it opens.
  */
 export async function uncheckedSchoolLimitHolds(schoolId: string, userId: string): Promise<boolean> {
   return (await uncheckedSchoolRefusal(schoolId, userId)) !== null;
@@ -63,10 +58,17 @@ export type UncheckedSchoolRefusalKey = "refusal.schoolNotCheckedYet" | "refusal
  * The limit, answered as the refusal its writers give (decision 0013, rule 1): null where it does not hold, and where it
  * holds the sentence that Shalaghar has not checked this school, or this college, yet, and that this cannot be done here
  * until it has, which says nothing of the person. The school's kind is read with its mark, in the one read. A writer that
- * has read the mark for the same write hands it in, and it is used in place of a read of its own.
+ * has read the mark for the same write hands it in, and it is used in place of a read of its own: a mark names the school
+ * it was read for, and one handed in for another school is a fault, thrown.
+ *
+ * The school's mark is read first where none is handed in, under the school's own binding (forSchool), whatever binding
+ * the caller runs under, and the read across schools is made only for a school that is not checked. A school whose row
+ * cannot be read is a fault, thrown, and is never taken as checked or as not checked. Asked once, before the writer's
+ * first write and before any transaction it opens.
  */
-export async function uncheckedSchoolRefusal(schoolId: string, userId: string, given?: { checked: boolean; college: boolean }): Promise<UncheckedSchoolRefusalKey | null> {
+export async function uncheckedSchoolRefusal(schoolId: string, userId: string, given?: { schoolId: string; checked: boolean; college: boolean }): Promise<UncheckedSchoolRefusalKey | null> {
   if (isInTenantTransaction()) throw new Error("uncheckedSchoolRefusal: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
+  if (given && given.schoolId !== schoolId) throw new Error("uncheckedSchoolRefusal: handed the mark of another school");
   const mark = given ?? (await schoolMark(schoolId));
   if (mark.checked) return null;
   if (!(await hasLifeElsewhere(userId, schoolId))) return null;

@@ -156,6 +156,17 @@ describe("the limit: a school the operator has not checked, and a person with a 
     await expect(lib!.uncheckedSchoolLimitHolds(`zz-no-such-school-${STAMP}`, ids.OnRoll!)).rejects.toThrow(/could not be read/);
   });
 
+  it("a mark names the school it was read for, and the limit takes a mark handed to it only for that school: another school's is a fault, thrown", async () => {
+    expect(typeof lib?.uncheckedSchoolRefusal, "the refusal is one function").toBe("function");
+    const own = await lib!.schoolMark(ids.acting!);
+    expect((own as { schoolId?: string }).schoolId === ids.acting!, "the mark names the school it was read for").toBe(true);
+    // The school's own mark, handed in, answers as a read of its own does.
+    expect(await lib!.uncheckedSchoolRefusal(ids.acting!, ids.OnRoll!, own)).toBe(await lib!.uncheckedSchoolRefusal(ids.acting!, ids.OnRoll!));
+    expect(await lib!.uncheckedSchoolRefusal(ids.acting!, ids.OnRoll!, own)).toBe("refusal.schoolNotCheckedYet");
+    // A checked school's mark, handed in for the school that is not checked: thrown, and never taken as that school's.
+    await expect(lib!.uncheckedSchoolRefusal(ids.acting!, ids.OnRoll!, await lib!.schoolMark(ids.checked!))).rejects.toThrow(/the mark of another school/);
+  });
+
   it("stops holding once the operator checks the school, and holds again from the moment the check is withdrawn", async () => {
     expect(typeof lib?.uncheckedSchoolLimitHolds, "the limit is one function").toBe("function");
     expect(await setSchoolVerified(operator(), ids.acting!, true)).toEqual({ ok: true, moved: 0, leftOut: [] });
