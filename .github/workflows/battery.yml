@@ -689,7 +689,7 @@ jobs:
       # cookie, no Origin, and not followed: no -L, and not curl's %{redirect_url}, which makes a relative Location absolute.
       - name: Sign-out sends the browser to /login by path
         run: |
-          headers=$(curl -s -o /dev/null -D - -X POST http://localhost:3000/api/auth/logout | tr -d '\r')
+          headers=$(curl -sS -o /dev/null -D - -X POST http://localhost:3000/api/auth/logout | tr -d '\r')
           echo "$headers" | grep -iE '^(HTTP/|location:)'
           echo "$headers" | head -1 | grep -q ' 303'
           echo "$headers" | grep -qix 'location: /login'
