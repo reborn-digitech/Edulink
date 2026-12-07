@@ -106,7 +106,7 @@ describe("per-school thresholds", () => {
 
   beforeAll(async () => {
     // A school of the suite's own, with an admin and a teacher. Its thresholds start unset, a new school's default,
-    // and nothing is put back afterwards: the school goes with the suite.
+    // and no hook puts them back afterwards: the school goes with the suite.
     schoolId = (
       await db.school.create({
         data: {
