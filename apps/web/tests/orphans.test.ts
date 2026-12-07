@@ -32,15 +32,23 @@ const ROOT = resolve(process.cwd(), ".tmp-orphan-store");
 const REAL_STORAGE_DIR = process.env.STORAGE_DIR;
 process.env.STORAGE_DIR = ROOT;
 
-/** Distinctive ids so nothing here can collide with real seeded data. */
-const LOGO = "aaaa1111-2222-3333-4444-000000000001.png";
-const ASSIGNMENT_FILE = "aaaa1111-2222-3333-4444-000000000002.pdf";
-const SUBMISSION_FILE = "aaaa1111-2222-3333-4444-000000000003.pdf";
-const POST_FILE = "aaaa1111-2222-3333-4444-000000000004.png";
-const ORPHAN = "aaaa1111-2222-3333-4444-000000000005.png";
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug, code and file id it gives, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Orphans ${TAG}`;
+/**
+ * The stamp as twelve hex digits, the last group of every file id the suite names. The sweep reads every school's
+ * records for references, so no record but this run's may name these.
+ */
+const HEX = STAMP.toString(16).padStart(12, "0");
+const LOGO = `aaaa0001-2222-3333-4444-${HEX}.png`;
+const ASSIGNMENT_FILE = `aaaa0002-2222-3333-4444-${HEX}.pdf`;
+const SUBMISSION_FILE = `aaaa0003-2222-3333-4444-${HEX}.pdf`;
+const POST_FILE = `aaaa0004-2222-3333-4444-${HEX}.png`;
+const ORPHAN = `aaaa0005-2222-3333-4444-${HEX}.png`;
 /** Referenced by the assignment but never written to disk — the missing case. */
-const MISSING_FILE = "aaaa1111-2222-3333-4444-000000000007.pdf";
-const FRESH_ORPHAN = "aaaa1111-2222-3333-4444-000000000006.png";
+const MISSING_FILE = `aaaa0007-2222-3333-4444-${HEX}.pdf`;
+const FRESH_ORPHAN = `aaaa0006-2222-3333-4444-${HEX}.png`;
 const NOT_OURS = "notes.txt";
 
 const ALL = [LOGO, ASSIGNMENT_FILE, SUBMISSION_FILE, POST_FILE, ORPHAN, FRESH_ORPHAN];
@@ -49,9 +57,21 @@ let schoolId: string;
 let classId: string;
 let studentMembershipId: string;
 let teacherMembershipId: string;
-let previousLogo: string | null = null;
 let assignmentId: string;
-let postId: string;
+/** Every school and person the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-orphans-${tag.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
 
 function pathFor(fileId: string): string {
   return join(ROOT, fileId.slice(0, 2), fileId);
@@ -67,28 +87,44 @@ async function place(fileId: string, ageMs: number): Promise<void> {
 }
 
 beforeAll(async () => {
-  const school = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  schoolId = school.id;
-  previousLogo = school.logoPath;
-
-  const teacher = await db.membership.findFirstOrThrow({
-    where: { schoolId, role: "TEACHER", status: "ACTIVE" },
-  });
-  teacherMembershipId = teacher.id;
+  // A school of the suite's own, its logo the suite's file from its making, with a teacher leading a class and a
+  // pupil in that class.
+  schoolId = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} A`,
+        slug: `zz-orphans-a-${TAG}`,
+        code: `ZZORPA${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-orphans-a-${STAMP}@test.invalid`,
+        timezone: "Europe/London",
+        logoPath: LOGO,
+        isTestFixture: true,
+        verifiedAt: new Date(),
+      },
+      select: { id: true },
+    })
+  ).id;
+  madeSchools.push(schoolId);
+  const teacherUserId = await person("Teacher");
+  teacherMembershipId = (
+    await db.membership.create({ data: { userId: teacherUserId, schoolId, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })
+  ).id;
   classId = (
-    await db.classTeacher.findFirstOrThrow({ where: { teacherMembershipId: teacher.id } })
-  ).classId;
+    await db.class.create({ data: { schoolId, name: `${PREFIX} Class`, joinCode: `ZZORPC${String(STAMP).slice(-6)}` }, select: { id: true } })
+  ).id;
+  await db.classTeacher.create({ data: { classId, schoolId, teacherMembershipId, role: "LEAD" } });
+  const pupilUserId = await person("Pupil");
   studentMembershipId = (
-    await db.enrollment.findFirstOrThrow({ where: { classId, status: "ACTIVE" } })
-  ).studentMembershipId;
+    await db.membership.create({ data: { userId: pupilUserId, schoolId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })
+  ).id;
+  await db.enrollment.create({ data: { classId, schoolId, studentMembershipId } });
 
   const DAY = 24 * 60 * 60 * 1000;
   for (const id of ALL) await place(id, id === FRESH_ORPHAN ? 0 : DAY);
   await mkdir(join(ROOT, "zz"), { recursive: true });
   await writeFile(join(ROOT, "zz", NOT_OURS), Buffer.from("not a stored file"));
 
-  // One reference of each kind.
-  await db.school.update({ where: { id: schoolId }, data: { logoPath: LOGO } });
+  // One reference of each kind. The school's logo is the first, from its making.
 
   const assignment = await db.assignment.create({
     data: {
@@ -118,7 +154,7 @@ beforeAll(async () => {
     },
   });
 
-  const post = await db.post.create({
+  await db.post.create({
     data: {
       schoolId,
       classId,
@@ -132,14 +168,24 @@ beforeAll(async () => {
       media: JSON.stringify([{ fileId: POST_FILE, kind: "image", alt: "A picture" }]),
     },
   });
-  postId = post.id;
 });
 
 afterAll(async () => {
-  await db.school.update({ where: { id: schoolId }, data: { logoPath: previousLogo } });
-  await db.post.deleteMany({ where: { id: postId } });
-  await db.submission.deleteMany({ where: { assignmentId } });
-  await db.assignment.deleteMany({ where: { id: assignmentId } });
+  // The suite's own alone, by its lists: its school's log and the rows with no school written by its people, their
+  // notices, the post and the work at its school, then the enrolment, class teacher, class and places there, the
+  // school and the people; then the scratch store.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.post.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  const assignments = (await db.assignment.findMany({ where: { schoolId: { in: madeSchools } }, select: { id: true } })).map((a) => a.id);
+  await db.submission.deleteMany({ where: { assignmentId: { in: assignments } } });
+  await db.assignment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await rm(ROOT, { recursive: true, force: true });
   if (REAL_STORAGE_DIR === undefined) delete process.env.STORAGE_DIR;
   else process.env.STORAGE_DIR = REAL_STORAGE_DIR;
@@ -215,9 +261,9 @@ describe("what goes", () => {
 describe("⚠ a record whose bytes are gone is told to its school", () => {
   it("counts the referenced-but-absent file as missing, attributed per school, and never deletes for it", async () => {
     const report = await reclaimOrphans({ dryRun: true, graceMs: 0 });
-    // Everything the real database references is absent from this scratch
-    // store, so the totals are large; what is pinned is OUR file landing on
-    // OUR school, which is the attribution path.
+    // Everything else the database references is absent from this scratch
+    // store, so the totals are large; what is pinned is the suite's file
+    // landing on the suite's school, which is the attribution path.
     expect(report.missing).toBeGreaterThanOrEqual(1);
     expect(report.perSchool[schoolId]?.missing ?? 0).toBeGreaterThanOrEqual(1);
     // Missing is a report, never an action: nothing about it reaches deleted.
@@ -230,7 +276,7 @@ describe("⚠ an unreadable disk is not an empty one", () => {
     const saved = process.env.STORAGE_DIR;
     process.env.STORAGE_DIR = join(ROOT, "does-not-exist");
     try {
-      // The seed's school logos are on record, so the sweep must refuse.
+      // The suite's own school's logo is on record, so the sweep must refuse.
       expect(await db.school.count({ where: { logoPath: { not: null } } })).toBeGreaterThan(0);
       await expect(reclaimOrphans({ dryRun: true })).rejects.toThrow(/not readable/);
     } finally {
