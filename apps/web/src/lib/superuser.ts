@@ -1092,7 +1092,8 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
  * from another school, and, by decision 0013, rule 1, setting, changing or
  * removing the date of birth, the legal name or the PEN of a person who is or
  * was at another school or college here, or who has a child at one; a college's
- * in its own words. Bound to the school as the operator, because a Notification
+ * in its own words. It opens the office's intake page, where a pupil is brought
+ * over. Bound to the school as the operator, because a Notification
  * row lives inside the tenant fence and the memberships do too; nothing of
  * the school is read but who its office is. Withdrawing the mark tells
  * nobody — it is a correction of the operator's own record. Best-effort:
@@ -1115,7 +1116,7 @@ async function tellSchoolVerified(session: ActiveContext, schoolId: string, scho
           titleVars: { school: schoolName },
           bodyKey: college ? "notifBody.collegeVerified" : "notifBody.schoolVerified",
           bodyVars: { school: schoolName },
-          url: "/admin/directory",
+          url: "/admin/intake",
           meta: { event: "school.verified" },
         });
       }
