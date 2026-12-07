@@ -117,6 +117,20 @@ export function PupilRecordForm({ view, required, optional, filing = [], admin =
     });
   }
 
+  /** The admin clears this school's own copy of a PEN, where the view says it may be cleared: a save of a blank PEN alone. */
+  function clearCopy() {
+    setError(null);
+    startTransition(async () => {
+      const result = await savePupilRecordAction(view.studentMembershipId, { penNumber: "" });
+      if (!result.ok) {
+        setError(actionError(t, result, "common.tryAgain"));
+        return;
+      }
+      toast({ tone: "ok", title: t("pupilRecord.saved") });
+      router.refresh();
+    });
+  }
+
   /** The family's ask: only what differs from the record, and why. */
   function ask() {
     const changes: Record<string, string | null> = {};
@@ -167,7 +181,21 @@ export function PupilRecordForm({ view, required, optional, filing = [], admin =
       // and a guardian read only that the office entered it.
       const familyKept = view.penOnRecordAtCollege ? "pupilRecord.penOnRecordFamilyCollege" : "pupilRecord.penOnRecordFamily";
       const locked = keptHere ? (office ? keptHere : t(familyKept)) : values.penNumber ? t(admin ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin");
-      return <TextField key={f} label={label} hint={locked} value={values.penNumber || "—"} readOnly disabled autoComplete="off" data-testid={`record-${f}`} data-locked="true" />;
+      const shown = <TextField key={f} label={label} hint={locked} value={values.penNumber || "—"} readOnly disabled autoComplete="off" data-testid={`record-${f}`} data-locked="true" />;
+      // Where this school's own record holds another number than the account's, its admin may clear the school's copy, and
+      // nothing else of the PEN: the view says where (penCopyClearable).
+      if (!(admin && view.penCopyClearable)) return shown;
+      return (
+        <div key={f} className="space-y-2">
+          {shown}
+          <p className="text-sm text-fg-muted" data-testid="record-pen-copy-differs">
+            {t(view.penOnRecordAtCollege ? "pupilRecord.penCopyDiffersCollege" : "pupilRecord.penCopyDiffers")}
+          </p>
+          <Button type="button" variant="secondary" disabled={pending} onClick={clearCopy} data-testid="record-pen-copy-clear">
+            {t(view.penOnRecordAtCollege ? "pupilRecord.penCopyClearCollege" : "pupilRecord.penCopyClear")}
+          </Button>
+        </div>
+      );
     }
     const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setValues((v) => ({ ...v, [f]: e.target.value }));
     if (!office && (!asking || !ASKABLE.has(f))) {

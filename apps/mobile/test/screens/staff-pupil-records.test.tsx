@@ -449,6 +449,30 @@ describe("one pupil's record for the office", () => {
     expect((await screen.findByLabelText("UDISE+ PEN")).props.accessibilityHint).toContain("The eleven-digit Permanent Education Number from the UDISE+ portal. It is the pupil\u2019s for life and follows them to the next school.");
   });
 
+  it("where the school's own record holds another PEN than the account's, the admin reads the sentence under the locked number and the control posts a blank PEN alone", async () => {
+    const differs = "This school\u2019s own record holds another PEN than the one on the pupil\u2019s account. You can clear the school\u2019s copy; the number on the account stays as it is.";
+    const { calls } = await mount("ADMIN", { ...LOCKED, penCopyClearable: true }, { [`POST ${PATH}/${ASHA}`]: () => json(LOCKED) });
+    expect(await screen.findByText(differs)).toBeTruthy();
+    await fireEvent.press(screen.getByRole("button", { name: "Clear the school\u2019s copy" }));
+    await waitFor(() => expect(calls().some((c) => c.line === `POST ${PATH}/${ASHA}`)).toBe(true));
+    expect(calls().find((c) => c.line === `POST ${PATH}/${ASHA}`)!.body).toEqual({ penNumber: "" });
+  });
+
+  it("at a college the sentence and the control are the college's", async () => {
+    await mount("ADMIN", { ...LOCKED, penCopyClearable: true, penOnRecordAtCollege: true });
+    expect(await screen.findByText("This college\u2019s own record holds another PEN than the one on the student\u2019s account. You can clear the college\u2019s copy; the number on the account stays as it is.")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Clear the college\u2019s copy" })).toBeTruthy();
+  });
+
+  it("the head, and an admin where the record's view does not say so, are given neither the sentence nor the control", async () => {
+    await mount("PRINCIPAL", { ...LOCKED, penCopyClearable: true });
+    expect(await screen.findByText("27250100101")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Clear the school\u2019s copy" })).toBeNull();
+    await mount("ADMIN", LOCKED);
+    expect(await screen.findByText("27250100101")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Clear the school\u2019s copy" })).toBeNull();
+  });
+
   it("a decision refused because its correction was closed reads the record again, which no longer offers it, and the refusal stays in view", async () => {
     const head = { ...CHANGE, can: { decide: true, withdraw: false } };
     const closedWords = "The pupil\u2019s PEN has changed since this correction was proposed, so it can no longer be approved and has been closed.";

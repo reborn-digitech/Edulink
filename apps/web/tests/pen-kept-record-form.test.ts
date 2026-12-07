@@ -2,7 +2,9 @@
  * A PEN KEPT ON THE SCHOOL'S OWN RECORD UNTIL THE CHECK IS SAID SO UNDER THE FIELD (decision 0013's added words;
  * src/components/pupil-record-form.tsx): to the admin, in place of the field's hint, and to the head, in place of its
  * locked note; a pupil and a guardian read a sentence of their own, that the school office entered it; at a checked
- * school the field reads as before.
+ * school the field reads as before. And where the school's own record holds another PEN than the one on the pupil's
+ * account, the view saying that the copy may be cleared, the admin reads a sentence under the locked number and is given
+ * a control that saves a blank PEN alone; the head, and an admin where the view does not say so, are given neither.
  *
  * In jsdom, loaded through the phone's jest-expo, as tests/intake-form-notes.test.ts loads it, where a sentence is drawn
  * as its key; the form's actions and the router are stood in for.
@@ -87,5 +89,34 @@ describe("a PEN kept on the school's own record until the check is said so under
     const text = await draw({ ...VIEW, penOnRecordOnly: false, penEditable: false, canEdit: false }, { office: true });
     expect(text).toContain("pupilRecord.penLocked");
     expect(text).not.toContain("pupilRecord.penOnRecordOnly");
+  });
+});
+
+describe("where the school's own record holds another PEN than the account's, the admin is given the control that clears the school's copy", () => {
+  const DIFFERS = { ...VIEW, penEditable: false, penOnRecordOnly: false, penOnRecordAtCollege: false, penCopyClearable: true };
+  const control = () => mounted[mounted.length - 1]!.host.querySelector<HTMLButtonElement>('[data-testid="record-pen-copy-clear"]');
+
+  it("the admin reads the sentence under the locked number, and the control sends a save of a blank PEN alone", async () => {
+    const save = vi.mocked((await import("@/app/(app)/parent/record/actions")).savePupilRecordAction);
+    save.mockReset();
+    save.mockResolvedValue({ ok: true } as never);
+    const text = await draw(DIFFERS, { admin: true, office: true });
+    expect(text).toContain("pupilRecord.penCopyDiffers");
+    expect(control()?.textContent).toBe("pupilRecord.penCopyClear");
+    await React.act(async () => control()!.click());
+    expect(save.mock.calls).toEqual([["zz-pupil", { penNumber: "" }]]);
+  });
+
+  it("at a college the sentence and the control are the college's", async () => {
+    const text = await draw({ ...DIFFERS, penOnRecordAtCollege: true }, { admin: true, office: true });
+    expect(text).toContain("pupilRecord.penCopyDiffersCollege");
+    expect(control()?.textContent).toBe("pupilRecord.penCopyClearCollege");
+  });
+
+  it("the head, and an admin where the view does not say so, are given neither", async () => {
+    expect(await draw(DIFFERS, { office: true })).not.toContain("pupilRecord.penCopyDiffers");
+    expect(control()).toBeNull();
+    expect(await draw({ ...DIFFERS, penCopyClearable: undefined }, { admin: true, office: true })).not.toContain("pupilRecord.penCopyDiffers");
+    expect(control()).toBeNull();
   });
 });

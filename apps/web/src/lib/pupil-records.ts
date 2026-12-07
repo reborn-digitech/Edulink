@@ -126,9 +126,13 @@ export async function pupilRecordFor(ctx: ActiveContext, studentMembershipId: st
   const penChange = await pendingPenChange(ctx, studentMembershipId);
   // A number on this school's record with none on the account, at a school the operator has not checked: kept there until
   // the check (decision 0013), which the form says under the field.
-  const mark = !viewer.accountPen && record?.penNumber ? await schoolMark(viewer.schoolId) : null;
-  const penOnRecordOnly = mark !== null && !mark.checked;
-  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null), missing, missingForFiling: missingFilingFields(merged), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: penOnRecordOnly && mark!.college };
+  // And a number on this school's record other than the one the account holds, at a school the operator has checked:
+  // the school's own copy, which its admin may clear, as the form says under the field.
+  const copyDiffers = Boolean(viewer.accountPen && record?.penNumber && record.penNumber !== viewer.accountPen);
+  const mark = (!viewer.accountPen && record?.penNumber) || copyDiffers ? await schoolMark(viewer.schoolId) : null;
+  const penOnRecordOnly = mark !== null && !mark.checked && !viewer.accountPen;
+  const penCopyClearable = ctx.role === "ADMIN" && copyDiffers && mark !== null && mark.checked;
+  return { studentMembershipId, studentName: viewer.studentName, className: enrolment?.class.name ?? null, studentCode: viewer.studentCode, birthdate: viewer.birthdateKey, record: recordView(merged, enrolment?.rollNumber ?? null, enrolment?.repeating ?? null), missing, missingForFiling: missingFilingFields(merged), complete: missing.length === 0, canEdit: viewer.canEdit, canRequest: viewer.family, change: await pendingRecordChange(ctx, studentMembershipId), penEditable: ctx.role === "ADMIN" && !viewer.accountPen, penChange, penOnRecordOnly, penOnRecordAtCollege: (penOnRecordOnly || penCopyClearable) && mark!.college, ...(penCopyClearable ? { penCopyClearable: true } : {}) };
 }
 
 /**
@@ -207,13 +211,20 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
   // principal reads it, and a correction after the first entry goes through a change request
   // the head and a guardian both approve (pen-changes.ts).
   let pen: string | null | undefined = undefined;
+  let copyCleared = false;
   if (input.penNumber !== undefined) {
     const wanted = normalisePen(input.penNumber);
     if (ctx.role !== "ADMIN") {
       if ((wanted ?? null) !== (viewer.accountPen ?? null)) throw new AccessError("pupilRecord.penOnlyAdmin");
     } else if (viewer.accountPen && wanted !== viewer.accountPen) {
-      // The account already holds a number: its state is in the way, a 409 (TA-602).
-      throw new RuleRefusal("pupilRecord.penChangeNeedsApproval", 409, undefined, "penNumber");
+      // A blank clears this school's own copy where the copy holds another number than the account's, at a school the
+      // operator has checked: the account is not written, and the school's log says so. Any other number, and a blank
+      // where the copy holds the account's number or none, would change the account's number: its state is in the way,
+      // a 409 (TA-602).
+      const onRecord = wanted === null ? ((await db.pupilRecord.findUnique({ where: { studentMembershipId }, select: { penNumber: true } }))?.penNumber ?? null) : null;
+      if (!onRecord || onRecord === viewer.accountPen || !(await schoolMark(viewer.schoolId)).checked) throw new RuleRefusal("pupilRecord.penChangeNeedsApproval", 409, undefined, "penNumber");
+      pen = null;
+      copyCleared = true;
     } else if (!viewer.accountPen && wanted) {
       // The office's form sends the record's number back on every save: a save that sends back, unchanged, the number this
       // school's record already holds while the account holds none enters nothing, at a school checked or not; nothing of
@@ -282,6 +293,8 @@ export async function savePupilRecord(ctx: ActiveContext, studentMembershipId: s
   if (input.repeating !== undefined) {
     await db.enrollment.updateMany({ where: { studentMembershipId, status: "ACTIVE" }, data: { repeating: input.repeating === "yes" } });
   }
+  // The school's own copy of a PEN cleared: one row in the school's log, with no number in it.
+  if (copyCleared) await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pen.copyCleared", targetType: "Membership", targetId: studentMembershipId });
   // Which fields, never their values: a caste or an address is not for the audit log.
   await audit({ schoolId: viewer.schoolId, actorUserId: viewer.userId, action: "pupilRecord.update", targetType: "Membership", targetId: studentMembershipId, meta: { fields: Object.keys(input).filter((k) => (input as Record<string, unknown>)[k] !== undefined), family: opts.fromFamily === true } });
   return pupilRecordFor(ctx, studentMembershipId);

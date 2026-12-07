@@ -224,7 +224,19 @@ export function PupilRecordForm({ view, intro, busy, refusal, onSave, onAsk, ext
       // typed, and a correction goes through the change below.
       const office = role === "ADMIN" || role === "PRINCIPAL";
       const kept = keptHere ? (office ? keptHere : t(view.penOnRecordAtCollege ? "pupilRecord.penOnRecordFamilyCollege" : "pupilRecord.penOnRecordFamily")) : null;
-      return readOnly(field, kept ?? (form.penNumber ? t(role === "ADMIN" ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin")), "record-pen-locked");
+      const locked = readOnly(field, kept ?? (form.penNumber ? t(role === "ADMIN" ? "pupilRecord.penEnteredBy" : "pupilRecord.penLocked") : t("pupilRecord.penOnlyAdmin")), "record-pen-locked");
+      // Where this school's own record holds another number than the account's, its admin may clear the school's copy, and
+      // nothing else of the PEN: the view says where (penCopyClearable). The clear is a save of a blank PEN alone.
+      if (!(role === "ADMIN" && view.penCopyClearable)) return locked;
+      return (
+        <View key={field} style={{ gap: th.space[2] }}>
+          {locked}
+          <Text variant="xs" tone="subtle" testID="record-pen-copy-differs">
+            {t(view.penOnRecordAtCollege ? "pupilRecord.penCopyDiffersCollege" : "pupilRecord.penCopyDiffers")}
+          </Text>
+          <Button label={t(view.penOnRecordAtCollege ? "pupilRecord.penCopyClearCollege" : "pupilRecord.penCopyClear")} variant="secondary" disabled={busy} onPress={() => onSave?.({ penNumber: "" })} />
+        </View>
+      );
     }
     if (reads(field)) return read(field);
     if (field === "category" || field === "religion" || field === "motherTongue" || field === "nationality") return coded(field);

@@ -82368,6 +82368,9 @@
                     "penOnRecordAtCollege": {
                       "type": "boolean"
                     },
+                    "penCopyClearable": {
+                      "type": "boolean"
+                    },
                     "penChange": {
                       "type": "object",
                       "properties": {
@@ -82580,7 +82583,7 @@
         ]
       },
       "post": {
-        "summary": "The office corrects a pupil's record; at a school Shalaghar has not checked, a first PEN is refused for a person who is or was at another school or college here, or who has a child at one, and for anyone else is kept on the school's record until the check; the record's number sent back unchanged while the account holds none enters nothing",
+        "summary": "The office corrects a pupil's record; at a school Shalaghar has not checked, a first PEN is refused for a person who is or was at another school or college here, or who has a child at one, and for anyone else is kept on the school's record until the check; the record's number sent back unchanged while the account holds none enters nothing; at a checked school, an admin's blank PEN clears the school's own copy where the record holds another number than the pupil's account, and writes nothing on the account",
         "description": "Roles: ADMIN, PRINCIPAL.",
         "security": [
           {
@@ -83061,6 +83064,9 @@
                       "type": "boolean"
                     },
                     "penOnRecordAtCollege": {
+                      "type": "boolean"
+                    },
+                    "penCopyClearable": {
                       "type": "boolean"
                     },
                     "penChange": {
@@ -85733,6 +85739,9 @@
                       "type": "boolean"
                     },
                     "penOnRecordAtCollege": {
+                      "type": "boolean"
+                    },
+                    "penCopyClearable": {
                       "type": "boolean"
                     },
                     "penChange": {

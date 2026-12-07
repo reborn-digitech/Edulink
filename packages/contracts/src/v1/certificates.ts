@@ -447,8 +447,14 @@ export const pupilRecordViewSchema = z.object({
    * has not checked (decision 0013): the form says so under the field. Absent from an older server.
    */
   penOnRecordOnly: z.boolean().optional(),
-  /** With penOnRecordOnly: whether the school is a college, for the sentence's own form. */
+  /** With penOnRecordOnly or penCopyClearable: whether the school is a college, for the sentence's own form. */
   penOnRecordAtCollege: z.boolean().optional(),
+  /**
+   * True for an admin where this school's own record holds another PEN than the one on the pupil's account, at a school
+   * the operator has checked: the admin may clear the school's copy by saving a blank PEN, and nothing else of the PEN.
+   * The form says so under the field. Absent from an older server.
+   */
+  penCopyClearable: z.boolean().optional(),
   /** The pending correction to the PEN, if any, and what this reader may do about it. */
   penChange: penChangeRequestSchema.nullable(),
 });
