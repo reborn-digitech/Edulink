@@ -9234,6 +9234,7 @@ export const en = {
     linkedExisting: "Transferred in — their existing account, record and login carried over.",
     emailHasAccount: "That address already has an account — invite them instead",
     couldNotAdmit: "Could not be admitted",
+    accountChangedMeanwhile: "The account this row links changed while the row was being taken in. Send the row again.",
     penDiffers: "The row's PEN differs from the one on the account, which was kept; a change needs the head and a guardian.",
     penTaken: "The row's PEN is already on another pupil's account; the pupil was linked without it.",
     penTakenAdmitted: "The row's PEN is already on another pupil's account; the pupil was admitted without it, and the number is kept on the school's own record.",

@@ -4,12 +4,13 @@
  * joining locks the two accounts' rows and then moves the other account's places; the row's transaction locks the
  * account's row first, and only then takes the pupil's old place up again, so the two wait on each other in one order,
  * never in a circle that the database ends by cancelling one of them. Read under that lock, an account that has been
- * joined into another fails the row, with nothing written.
+ * joined into another fails the row, with nothing written, and the row says that the account changed while it was being
+ * taken in; so does a row whose transaction runs past its time limit while it waits for the account's row.
  *
  * As the database's owner (tests/setup.ts). The first case is held by a real lock: a transaction of the case's own holds
  * the pupil's place until the case lets it go, well within each transaction's own time limit, Prisma's default of five
  * seconds. The second case joins the account into another through a stand-in for mayBringOver (src/lib/pen.ts), the
- * function answering as it would. A ZZ school
+ * function answering as it would. The third holds the account's row for longer than that limit. A ZZ school
  * marked as a test fixture and checked by the operator, and ZZ-named @test.invalid accounts of this suite's own, removed
  * afterwards.
  */
@@ -44,10 +45,12 @@ const MAIL = (who: string) => `zz-lock-order-${who}-${STAMP}@test.invalid`;
 const PASSWORD = `Zz-lock-order-${STAMP}-Heron`;
 const NAME = `${PREFIX} Office`;
 /** Each pair its own legal name, so that one pupil back on the roll is never taken for the other. */
-const NAMES = { first: `${PREFIX} First`, second: `${PREFIX} Second` };
+const NAMES = { first: `${PREFIX} First`, second: `${PREFIX} Second`, third: `${PREFIX} Third` };
+/** The time a product transaction may run in a run of the cases: Prisma's default. */
+const LIMIT_MS = 5_000;
 const BORN = "2013-03-13";
 const PEN = `93${TAIL}`;
-const CODE = { first: `STU-ZLF${TAIL.slice(-6)}`, second: `STU-ZLS${TAIL.slice(-6)}` };
+const CODE = { first: `STU-ZLF${TAIL.slice(-6)}`, second: `STU-ZLS${TAIL.slice(-6)}`, third: `STU-ZLT${TAIL.slice(-6)}` };
 const ids: Record<string, string> = {};
 const people: string[] = [];
 let className = "";
@@ -122,6 +125,7 @@ function watch(p: Promise<unknown>): () => boolean {
 
 let first: Awaited<ReturnType<typeof leaverAndSecond>>;
 let second: Awaited<ReturnType<typeof leaverAndSecond>>;
+let third: Awaited<ReturnType<typeof leaverAndSecond>>;
 
 beforeAll(async () => {
   const hash = await hashPassword(PASSWORD);
@@ -133,6 +137,7 @@ beforeAll(async () => {
   await db.class.create({ data: { schoolId: ids.school, name: className, gradeLevel: "6", joinCode: `ZLO-${TAIL.slice(-6)}` } });
   first = await leaverAndSecond("first", hash);
   second = await leaverAndSecond("second", hash);
+  third = await leaverAndSecond("third", hash);
 });
 
 afterAll(async () => {
@@ -184,14 +189,34 @@ describe("an intake row that links an account takes the account's row before the
     expect(await db.user.findUniqueOrThrow({ where: { id: first.pupil }, select: { penNumber: true, mergedIntoUserId: true } })).toEqual({ penNumber: PEN, mergedIntoUserId: null });
   }, 30_000);
 
-  it("a row with no PEN to write, whose account has been joined into another, is not taken in, and the account joined away has no place at the school", async () => {
+  it("a row with no PEN to write, whose account has been joined into another, is not taken in and says that the account changed while the row was being taken in, and the account joined away has no place at the school", async () => {
     let joined: unknown = null;
     SEAM.afterBringOver = async () => {
       joined = await join("second", second.kept);
     };
     const res = await admitPupils(office(), [row("second", null)]);
-    expect({ status: res.outcomes[0]?.status, reasonKey: res.outcomes[0]?.reasonKey }).toEqual({ status: "failed", reasonKey: "intake.couldNotAdmit" });
+    expect({ status: res.outcomes[0]?.status, reasonKey: res.outcomes[0]?.reasonKey }).toEqual({ status: "failed", reasonKey: "intake.accountChangedMeanwhile" });
     expect(joined, "the joining went through").toMatchObject({ ok: true });
     expect(await db.membership.count({ where: { userId: second.pupil, schoolId: ids.school! } }), "places of the account joined away at the school").toBe(0);
   });
+
+  it("a row whose transaction runs past its time limit while it waits for the account's row is not taken in and says the same, and the pupil's place stays as it was", async () => {
+    // The account's row is held, as a decision on a change of PEN holds it, for longer than the row's transaction may run.
+    const lock = await hold((tx) => tx.$queryRaw`SELECT id FROM "User" WHERE id = ${third.pupil} FOR UPDATE`);
+    let intake: ReturnType<typeof admitPupils> = Promise.resolve({ outcomes: [] } as never);
+    let waited = 0;
+    try {
+      intake = admitPupils(office(), [row("third", null)]);
+      intake.catch(() => undefined);
+      waited = await waitBehind(lock.pid, 1, watch(intake));
+      await new Promise((resolve) => setTimeout(resolve, LIMIT_MS + 700));
+    } finally {
+      await lock.release();
+    }
+    expect(waited, "the row waits on the account's row").toBe(1);
+    const res = await intake;
+    expect({ status: res.outcomes[0]?.status, reasonKey: res.outcomes[0]?.reasonKey }).toEqual({ status: "failed", reasonKey: "intake.accountChangedMeanwhile" });
+    const place = await db.membership.findUniqueOrThrow({ where: { id: third.place }, select: { leftAt: true, studentCode: true } });
+    expect({ left: place.leftAt !== null, code: place.studentCode }, "the pupil's place, as it was").toEqual({ left: true, code: CODE.third });
+  }, 30_000);
 });

@@ -4,7 +4,8 @@
  * (decision 0013, rule 1: at a school the operator has not checked, a row's PEN is left off for a returning pupil who is
  * or was at another school or college here, or who has a child at one), each under the pupil's name and not only as a
  * badge's tooltip, and both in the result's download. A row from a server that sends the PEN's note in `warnKey` alone
- * says it in words too.
+ * says it in words too. A row that was not taken in says its reason beside its name, and the download's reason column
+ * holds it.
  *
  * In jsdom, loaded through the phone's jest-expo, as tests/terms-controls-plans-open.test.ts loads it, where a sentence is
  * drawn as its key; the intake's action is stood in for, and the download's rows are read where the form hands them to toCsv.
@@ -80,8 +81,11 @@ afterAll(() => {
 });
 
 /** The form, a list typed into it and admitted, the action answering with one admitted row carrying `notes`. */
-async function admitted(notes: { warnKey?: string; penNoteKey?: string }): Promise<HTMLElement> {
-  runIntake.mockResolvedValue({ ok: true, problems: [], result: { admitted: 1, guardiansInvited: 0, withoutAdmissionDate: 0, problems: [], outcomes: [{ line: 2, name: "ZZ Gita", status: "admitted", studentCode: "STU-7K2M-9QDX", className: "ZZ Class A", guardian: "none", linked: true, ...notes }] } });
+const admitted = (notes: { warnKey?: string; penNoteKey?: string }) => answered({ admitted: 1, outcome: { line: 2, name: "ZZ Gita", status: "admitted", studentCode: "STU-7K2M-9QDX", className: "ZZ Class A", guardian: "none", linked: true, ...notes } });
+
+/** The form, a list typed into it and sent, the action answering with the one row `outcome`. */
+async function answered(answer: { admitted: number; outcome: Record<string, unknown> }): Promise<HTMLElement> {
+  runIntake.mockResolvedValue({ ok: true, problems: [], result: { admitted: answer.admitted, guardiansInvited: 0, withoutAdmissionDate: 0, problems: [], outcomes: [answer.outcome] } });
   const host = dom.window.document.createElement("div");
   dom.window.document.body.appendChild(host);
   const root = createRoot(host);
@@ -121,5 +125,11 @@ describe("an admitted row says its notes in words on the web's intake page", () 
     const host = await admitted({ warnKey: "intake.penTaken" });
     expect(host.querySelector("tbody tr")!.textContent).toContain(PEN_TAKEN);
     expect((await download(host)).note).toBe(PEN_TAKEN);
+  });
+
+  it("a row that was not taken in says its reason beside its name, and the download's reason column holds it (a guard)", async () => {
+    const host = await answered({ admitted: 0, outcome: { line: 2, name: "ZZ Gita", status: "failed", reasonKey: "intake.accountChangedMeanwhile" } });
+    expect(host.textContent).toContain("intake.accountChangedMeanwhile");
+    expect(await download(host)).toMatchObject({ outcome: "intake.failed", reason: "intake.accountChangedMeanwhile" });
   });
 });

@@ -119,6 +119,12 @@ export class IntakeLimited extends AccessError {
   }
 }
 
+/** Thrown in a linking row's transaction where the account, read under its lock, is gone or has been joined into another. */
+class LinkedAccountChanged extends Error {}
+
+/** Whether an error is a transaction's time limit: one that ran past it, or could not begin within it (Prisma's P2028). */
+const pastItsTimeLimit = (error: unknown): boolean => typeof error === "object" && error !== null && (error as { code?: unknown }).code === "P2028";
+
 /** A row that would LINK an existing account rather than mint one. */
 export function isLinkingRow(row: Pick<IntakeRow, "studentCode" | "pen">): boolean {
   // `pen` is false for a malformed number: still a linking row, refused later by name.
@@ -385,10 +391,10 @@ export async function admitPupils(
             // of two accounts and the approval of a request to join take them (account-merge.ts, join-requests.ts), so that
             // none of them waits on another in a circle. The lock holds off every other writer of the account's row and every
             // other such lock; it holds off no row that only names the account. Read under that lock, an account that has been
-            // joined into another is not taken in: the row fails, as anything else that fails here does, with nothing written.
+            // joined into another is not taken in: the row fails with nothing written, and says that the account changed.
             await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${previous.userId} FOR NO KEY UPDATE`;
             const linked = await tx.user.findUnique({ where: { id: previous.userId }, select: { mergedIntoUserId: true } });
-            if (!linked || linked.mergedIntoUserId) throw new Error("the account this row links is gone or has been joined into another");
+            if (!linked || linked.mergedIntoUserId) throw new LinkedAccountChanged("the account this row links is gone or has been joined into another");
             // A pupil who once left this school takes their old membership up again: one row per person and school.
             const prior = await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: previous.userId, schoolId, role: "STUDENT" } }, select: { id: true } });
             // Back on the roll: the departure record is closed (kept on the TC register, LIFECYCLE-7) and its scheduled leaving goes, so no certificate prints the old leaving date.
@@ -445,7 +451,11 @@ export async function admitPupils(
         if (!row.admissionDateKey) withoutAdmissionDate++;
       } catch (error) {
         console.error("[admitPupils] transfer link failed for line", row.line, error);
-        outcomes.push({ line: row.line, name: row.name, status: "failed", reasonKey: "intake.couldNotAdmit" });
+        // A row whose account was found joined into another, and one whose transaction ran past its time limit, say that
+        // the account changed while the row was being taken in, and that the row may be sent again; any other failure
+        // says only that the row could not be admitted.
+        const changed = error instanceof LinkedAccountChanged || pastItsTimeLimit(error);
+        outcomes.push({ line: row.line, name: row.name, status: "failed", reasonKey: changed ? "intake.accountChangedMeanwhile" : "intake.couldNotAdmit" });
         continue;
       }
 
