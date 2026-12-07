@@ -46,13 +46,26 @@ function ctx(over: Partial<ActiveContext> & { userId: string }): ActiveContext {
   };
 }
 
-const SUB_FILE = "aaaaaaaa-1111-2222-3333-444444444444.pdf";
-const ASSIGN_FILE = "bbbbbbbb-1111-2222-3333-444444444444.pdf";
-const DRAFT_FILE = "cccccccc-1111-2222-3333-444444444444.pdf";
-const POST_FILE = "dddddddd-1111-2222-3333-444444444444.png";
-const PENDING_POST_FILE = "eeeeeeee-1111-2222-3333-444444444444.png";
-const ORPHAN_FILE = "ffffffff-1111-2222-3333-444444444444.pdf";
-const OTHER_SCHOOL_FILE = "99999999-1111-2222-3333-444444444444.pdf";
+/** One stamp per run: the name of every school and person the suite makes, and every address, slug, code and file id it gives, carry it. */
+const STAMP = Date.now();
+const TAG = STAMP.toString(36);
+const PREFIX = `ZZ Files ${TAG}`;
+/**
+ * The stamp as twelve hex digits, the last group of every file id the suite names. A file is found by the row that
+ * names it, in whatever school that row is, so no row but this run's may name these.
+ */
+const HEX = STAMP.toString(16).padStart(12, "0");
+const SUB_FILE = `aaaaaaaa-1111-2222-3333-${HEX}.pdf`;
+const ASSIGN_FILE = `bbbbbbbb-1111-2222-3333-${HEX}.pdf`;
+const DRAFT_FILE = `cccccccc-1111-2222-3333-${HEX}.pdf`;
+const POST_FILE = `dddddddd-1111-2222-3333-${HEX}.png`;
+const PENDING_POST_FILE = `eeeeeeee-1111-2222-3333-${HEX}.png`;
+const ORPHAN_FILE = `ffffffff-1111-2222-3333-${HEX}.pdf`;
+const OTHER_SCHOOL_FILE = `99999999-1111-2222-3333-${HEX}.pdf`;
+/** Every school, person and place the suite makes, for its clean-up. */
+const madeSchools: string[] = [];
+const madePeople: string[] = [];
+const madePlaces: string[] = [];
 
 let owner: ActiveContext; // the student whose work it is
 let guardian: ActiveContext; // their parent
@@ -65,98 +78,97 @@ let strangerParent: ActiveContext; // a parent with no child in that class
 
 let ownerClassId: string;
 
-beforeAll(async () => {
-  const riverside = await db.school.findFirstOrThrow({ where: { name: "Riverside Primary School" } });
-  const oakfield = await db.school.findFirstOrThrow({ where: { name: "Oakfield Academy" } });
-
-  const priya = await db.user.findUniqueOrThrow({ where: { email: "priya@riverside.school" } });
-  const tom = await db.user.findUniqueOrThrow({ where: { email: "tom@riverside.school" } });
-  const sam = await db.user.findUniqueOrThrow({ where: { email: "sam@oakfield.school" } });
-  const parentUser = await db.user.findUniqueOrThrow({ where: { email: "parent@example.com" } });
-
-  const priyaTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riverside.id, role: "TEACHER" },
-  });
-  const priyaAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: priya.id, schoolId: riverside.id, role: "ADMIN" },
-  });
-  const tomTeacher = await db.membership.findFirstOrThrow({
-    where: { userId: tom.id, schoolId: riverside.id, role: "TEACHER" },
-  });
-  const samAdmin = await db.membership.findFirstOrThrow({
-    where: { userId: sam.id, schoolId: oakfield.id, role: "ADMIN" },
-  });
-
-  // The guardianship in the seed points at a child in Priya's class, so use
-  // that child as the owner — then the parent is a real guardian of them.
-  const link = await db.guardianship.findFirstOrThrow({
-    where: { parentUserId: parentUser.id, student: { schoolId: riverside.id } },
-    include: { student: { select: { id: true, userId: true } } },
-  });
-
-  /**
-   * ⚠ THE CLASS THAT CHILD IS ACTUALLY IN, not whichever row came back first.
-   *
-   * Priya teaches three classes and this was `findFirst` with no `orderBy`.
-   * Every check below needs the owner, their classmate and the teacher to be in
-   * the SAME class — so when Postgres handed back a different one of Priya's
-   * three, the suite failed in a file nobody had edited. Re-seeding was enough
-   * to change which. Selecting on the relationship the test depends on is the
-   * fix; an `orderBy` would only have made it fail consistently.
-   */
-  const classId = (
-    await db.enrollment.findFirstOrThrow({
-      where: {
-        studentMembershipId: link.studentMembershipId,
-        status: "ACTIVE",
-        class: { teachers: { some: { teacherMembershipId: priyaTeacher.id } } },
+async function school(tag: string, timezone: string) {
+  const id = (
+    await db.school.create({
+      data: {
+        name: `${PREFIX} ${tag}`,
+        slug: `zz-files-${tag.toLowerCase()}-${TAG}`,
+        code: `ZZFL${tag}${String(STAMP).slice(-6)}`,
+        contactEmail: `zz-files-${tag.toLowerCase()}-${STAMP}@test.invalid`,
+        timezone,
+        isTestFixture: true,
+        verifiedAt: new Date(),
       },
-      select: { classId: true },
+      select: { id: true },
     })
-  ).classId;
+  ).id;
+  madeSchools.push(id);
+  return id;
+}
+
+async function person(tag: string) {
+  const id = (
+    await db.user.create({
+      data: { name: `${PREFIX} ${tag}`, email: `zz-files-${tag.toLowerCase().replace(/ /g, "-")}-${STAMP}@test.invalid`, prefs: "{}", isTestFixture: true },
+      select: { id: true },
+    })
+  ).id;
+  madePeople.push(id);
+  return id;
+}
+
+async function place(userId: string, schoolId: string, role: string) {
+  const id = (await db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE" }, select: { id: true } })).id;
+  madePlaces.push(id);
+  return id;
+}
+
+async function classLedBy(schoolId: string, teacherMembershipId: string, tag: string) {
+  const id = (
+    await db.class.create({
+      data: { schoolId, name: `${PREFIX} ${tag}`, joinCode: `ZZFL${tag}${String(STAMP).slice(-6)}` },
+      select: { id: true },
+    })
+  ).id;
+  await db.classTeacher.create({ data: { classId: id, schoolId, teacherMembershipId, role: "LEAD" } });
+  return id;
+}
+
+beforeAll(async () => {
+  const aId = await school("A", "Europe/London");
+  const bId = await school("B", "America/New_York");
+
+  // On the first school: one person who is its admin and the teacher leading its first class; in that class the pupil
+  // whose work it is and a classmate; a parent who guards that pupil; and a second teacher leading a second class.
+  const headUserId = await person("Head");
+  const headTeacherPlace = await place(headUserId, aId, "TEACHER");
+  const headAdminPlace = await place(headUserId, aId, "ADMIN");
+  const classId = await classLedBy(aId, headTeacherPlace, "CA");
   ownerClassId = classId;
+  const ownerUserId = await person("Owner");
+  const ownerPlace = await place(ownerUserId, aId, "STUDENT");
+  const classmateUserId = await person("Classmate");
+  const classmatePlace = await place(classmateUserId, aId, "STUDENT");
+  for (const studentMembershipId of [ownerPlace, classmatePlace]) {
+    await db.enrollment.create({ data: { classId, schoolId: aId, studentMembershipId } });
+  }
+  const parentUserId = await person("Parent");
+  await db.guardianship.create({ data: { parentUserId, studentMembershipId: ownerPlace, studentSchoolId: aId } });
+  const otherTeacherUserId = await person("Other Teacher");
+  const otherTeacherPlace = await place(otherTeacherUserId, aId, "TEACHER");
+  await classLedBy(aId, otherTeacherPlace, "CB");
 
-  const others = await db.enrollment.findMany({
-    where: { classId, status: "ACTIVE", studentMembershipId: { not: link.studentMembershipId } },
-    include: { student: { select: { id: true, userId: true } } },
-    take: 1,
-  });
+  // On the second school: an admin, a teacher leading a class, and a pupil in that class whom the admin guards. So
+  // the admin, asked as a parent, is a parent who guards a child, and not the pupil whose work it is.
+  const otherAdminUserId = await person("Other Admin");
+  const otherAdminPlace = await place(otherAdminUserId, bId, "ADMIN");
+  const bTeacherUserId = await person("B Teacher");
+  const bTeacherPlace = await place(bTeacherUserId, bId, "TEACHER");
+  const bClassId = await classLedBy(bId, bTeacherPlace, "CC");
+  const bPupilUserId = await person("B Pupil");
+  const bPupilPlace = await place(bPupilUserId, bId, "STUDENT");
+  await db.enrollment.create({ data: { classId: bClassId, schoolId: bId, studentMembershipId: bPupilPlace } });
+  await db.guardianship.create({ data: { parentUserId: otherAdminUserId, studentMembershipId: bPupilPlace, studentSchoolId: bId } });
 
-  owner = ctx({
-    userId: link.student.userId,
-    membershipId: link.studentMembershipId,
-    schoolId: riverside.id,
-    role: "STUDENT",
-  });
-  classmate = ctx({
-    userId: others[0]!.student.userId,
-    membershipId: others[0]!.studentMembershipId,
-    schoolId: riverside.id,
-    role: "STUDENT",
-  });
-  guardian = ctx({ userId: parentUser.id, role: "PARENT" });
-  strangerParent = ctx({ userId: sam.id, role: "PARENT" });
-  owningTeacher = ctx({
-    userId: priya.id,
-    membershipId: priyaTeacher.id,
-    schoolId: riverside.id,
-    role: "TEACHER",
-  });
-  otherTeacher = ctx({
-    userId: tom.id,
-    membershipId: tomTeacher.id,
-    schoolId: riverside.id,
-    role: "TEACHER",
-  });
-  admin = ctx({ userId: priya.id, membershipId: priyaAdmin.id, schoolId: riverside.id, role: "ADMIN" });
-  otherSchoolAdmin = ctx({
-    userId: sam.id,
-    membershipId: samAdmin.id,
-    schoolId: oakfield.id,
-    role: "ADMIN",
-  });
-
-  await cleanup();
+  owner = ctx({ userId: ownerUserId, membershipId: ownerPlace, schoolId: aId, role: "STUDENT" });
+  classmate = ctx({ userId: classmateUserId, membershipId: classmatePlace, schoolId: aId, role: "STUDENT" });
+  guardian = ctx({ userId: parentUserId, role: "PARENT" });
+  strangerParent = ctx({ userId: otherAdminUserId, role: "PARENT" });
+  owningTeacher = ctx({ userId: headUserId, membershipId: headTeacherPlace, schoolId: aId, role: "TEACHER" });
+  otherTeacher = ctx({ userId: otherTeacherUserId, membershipId: otherTeacherPlace, schoolId: aId, role: "TEACHER" });
+  admin = ctx({ userId: headUserId, membershipId: headAdminPlace, schoolId: aId, role: "ADMIN" });
+  otherSchoolAdmin = ctx({ userId: otherAdminUserId, membershipId: otherAdminPlace, schoolId: bId, role: "ADMIN" });
 
   const attach = (fileId: string) =>
     JSON.stringify([{ fileId, name: "work.pdf", size: 1234, mime: "application/pdf" }]);
@@ -165,9 +177,9 @@ beforeAll(async () => {
 
   const published = await db.assignment.create({
     data: {
-      schoolId: riverside.id,
+      schoolId: aId,
       classId,
-      authorMembershipId: priyaTeacher.id,
+      authorMembershipId: headTeacherPlace,
       title: "TEST files published",
       publishedAt: new Date(),
       attachments: attach(ASSIGN_FILE),
@@ -176,9 +188,9 @@ beforeAll(async () => {
 
   await db.assignment.create({
     data: {
-      schoolId: riverside.id,
+      schoolId: aId,
       classId,
-      authorMembershipId: priyaTeacher.id,
+      authorMembershipId: headTeacherPlace,
       title: "TEST files draft",
       publishedAt: null,
       attachments: attach(DRAFT_FILE),
@@ -187,9 +199,9 @@ beforeAll(async () => {
 
   await db.submission.create({
     data: {
-      schoolId: riverside.id,
+      schoolId: aId,
       assignmentId: published.id,
-      studentMembershipId: link.studentMembershipId,
+      studentMembershipId: ownerPlace,
       status: "SUBMITTED",
       submittedAt: new Date(),
       attachments: attach(SUB_FILE),
@@ -198,10 +210,10 @@ beforeAll(async () => {
 
   await db.post.create({
     data: {
-      schoolId: riverside.id,
+      schoolId: aId,
       classId,
-      authorUserId: priya.id,
-      authorMembershipId: priyaTeacher.id,
+      authorUserId: headUserId,
+      authorMembershipId: headTeacherPlace,
       scope: "CLASS",
       title: "TEST files post",
       status: "APPROVED",
@@ -212,10 +224,10 @@ beforeAll(async () => {
 
   await db.post.create({
     data: {
-      schoolId: riverside.id,
+      schoolId: aId,
       classId,
-      authorUserId: owner.user.id,
-      authorMembershipId: link.studentMembershipId,
+      authorUserId: ownerUserId,
+      authorMembershipId: ownerPlace,
       scope: "CLASS",
       title: "TEST files pending post",
       status: "PENDING",
@@ -223,15 +235,11 @@ beforeAll(async () => {
     },
   });
 
-  const oakClass = await db.class.findFirstOrThrow({ where: { schoolId: oakfield.id } });
-  const oakTeacher = await db.membership.findFirstOrThrow({
-    where: { schoolId: oakfield.id, role: "TEACHER" },
-  });
   await db.assignment.create({
     data: {
-      schoolId: oakfield.id,
-      classId: oakClass.id,
-      authorMembershipId: oakTeacher.id,
+      schoolId: bId,
+      classId: bClassId,
+      authorMembershipId: bTeacherPlace,
       title: "TEST files other school",
       publishedAt: new Date(),
       attachments: attach(OTHER_SCHOOL_FILE),
@@ -240,32 +248,29 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await cleanup();
+  // The suite's own alone, by its lists: its schools' log and the rows with no school written by its people, their
+  // notices, the post buckets of its places by their names, the work and the posts at its schools with what hangs on
+  // them, then the guardianships, enrolments, class teachers, classes and places, the schools and the people.
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: madeSchools } }, { schoolId: null, actorUserId: { in: madePeople } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: madePeople } } });
+  await db.rateLimit.deleteMany({ where: { bucket: { in: madePlaces.map((id) => `post:${id}`) } } });
+  const assignments = (await db.assignment.findMany({ where: { schoolId: { in: madeSchools } }, select: { id: true } })).map((a) => a.id);
+  await db.grade.deleteMany({ where: { assignmentId: { in: assignments } } });
+  await db.submission.deleteMany({ where: { assignmentId: { in: assignments } } });
+  await db.assignment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  const posts = (await db.post.findMany({ where: { schoolId: { in: madeSchools } }, select: { id: true } })).map((p) => p.id);
+  await db.reaction.deleteMany({ where: { postId: { in: posts } } });
+  await db.comment.deleteMany({ where: { postId: { in: posts } } });
+  await db.post.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: madeSchools } } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: madeSchools } } });
+  await db.school.deleteMany({ where: { id: { in: madeSchools } } });
+  await db.user.deleteMany({ where: { id: { in: madePeople } } });
   await db.$disconnect();
 });
-
-async function cleanup() {
-  const assignments = await db.assignment.findMany({
-    where: { title: { startsWith: "TEST files" } },
-    select: { id: true },
-  });
-  const ids = assignments.map((a) => a.id);
-  if (ids.length > 0) {
-    await db.grade.deleteMany({ where: { assignmentId: { in: ids } } });
-    await db.submission.deleteMany({ where: { assignmentId: { in: ids } } });
-    await db.assignment.deleteMany({ where: { id: { in: ids } } });
-  }
-  const posts = await db.post.findMany({
-    where: { title: { startsWith: "TEST files" } },
-    select: { id: true },
-  });
-  if (posts.length > 0) {
-    const postIds = posts.map((p) => p.id);
-    await db.reaction.deleteMany({ where: { postId: { in: postIds } } });
-    await db.comment.deleteMany({ where: { postId: { in: postIds } } });
-    await db.post.deleteMany({ where: { id: { in: postIds } } });
-  }
-}
 
 const allow = (r: Awaited<ReturnType<typeof authorizeFileRead>>) => r.allowed;
 
@@ -402,7 +407,7 @@ describe("a picture becomes visible only when the post does", () => {
    * pictures would be readable by the class.
    */
   it("⚠ a classmate is refused while it waits, and served once a teacher approves", async () => {
-    const fileId = "12345678-aaaa-bbbb-cccc-444444444444.jpg";
+    const fileId = `12345678-aaaa-bbbb-cccc-${HEX}.jpg`;
 
     const created = await createPost(owner, {
       scope: "CLASS",
@@ -427,7 +432,7 @@ describe("a picture becomes visible only when the post does", () => {
   });
 
   it("⚠ rejecting a post does not publish its picture", async () => {
-    const fileId = "87654321-aaaa-bbbb-cccc-444444444444.jpg";
+    const fileId = `87654321-aaaa-bbbb-cccc-${HEX}.jpg`;
 
     const created = await createPost(owner, {
       scope: "CLASS",
@@ -450,8 +455,8 @@ describe("reference matching", () => {
   it("⚠ does not match a fileId that is a substring of another", async () => {
     // Without quoting the reference, id "a.png" would match a record holding
     // "aa.png" and authorise the wrong file.
-    const shortId = "1111.png";
-    const longId = "xx1111.png";
+    const shortId = `${HEX}.png`;
+    const longId = `xx${HEX}.png`;
     await db.assignment.create({
       data: {
         schoolId: admin.schoolId!,
