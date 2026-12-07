@@ -536,8 +536,9 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   if (!row) return refusal("root.noSuchSchool");
   if (row.removedAt) return refusal("root.schoolWasRemoved");
   const college = isCollegeKind(row.kind);
-  // What the form was drawn from is what the reader answers (plansOpenView): at a college, no Teachers switch and our
-  // Teacher price, whatever the row's own Teacher columns hold, so an answer read can always be sent back.
+  // What the form was drawn from is what the reader answers (plansOpenView). At a college the reader answers no Teachers
+  // switch and no Teacher price, whatever the row's own Teacher columns hold, and a form sends our price back for it, so
+  // an answer read can always be sent back.
   const read = { students: row.studentPlanOpen, teachers: college ? false : row.teacherPlanOpen, studentPrice: studentPriceOf(row), teacherPrice: college ? OUR_PLAN_PRICE : teacherPriceOf(row) };
   const expect = body.expect;
   if (expect.students !== read.students || expect.teachers !== read.teachers || !samePrice(expect.studentPrice, read.studentPrice) || !samePrice(expect.teacherPrice, read.teacherPrice)) {
@@ -574,6 +575,8 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
   if (!changed) return { preview: Boolean(body.preview), changed: false, plansOpen: plansOpenView(row, ours) };
   if (body.preview) return { preview: true, changed: true, plansOpen: plansOpenView({ ...row, ...(data as Partial<PlansOpenRow>) }, ours) };
 
+  // The answer is drawn with our price as the save judged it: read again under the plans' lock, where a price is saved.
+  let oursAsSaved = ours;
   try {
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as typeof db;
@@ -584,6 +587,7 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
       if (pricedPlans.length > 0) {
         await lockPlanPrices(t, pricedPlans);
         const oursNow = await ourPlanPrices(t);
+        oursAsSaved = oursNow;
         for (const plan of pricedPlans) {
           const problem = planPriceProblem(oursNow[plan], priced[plan]!.after);
           if (problem) throw new ChangedMeanwhile(PLAN_PRICE_REFUSAL_KEY[problem]);
@@ -615,7 +619,7 @@ export async function setSchoolPlansOpen(session: ActiveContext, schoolId: strin
     throw error;
   }
   const fresh = await db.school.findUniqueOrThrow({ where: { id: schoolId }, select: PLANS_OPEN_SELECT });
-  return { preview: false, changed: true, plansOpen: plansOpenView(fresh, ours) };
+  return { preview: false, changed: true, plansOpen: plansOpenView(fresh, oursAsSaved) };
 }
 
 /** A plan whose setting a restore took off: the setting as it stood, and the refusal it met against our price. */

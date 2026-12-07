@@ -7,7 +7,8 @@
  * never answered by the database's CHECK; a save drawn before another is refused; a switch and a price go to the
  * operator's log alone, and nobody is told; what the read door answers is what a save is compared with, at a college
  * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it
- * then stands, and so is a removed school's at its restore (its other cases are in tests/restore-plan-price.test.ts).
+ * then stands, and the save's answer is drawn with that price; so is a removed school's at its restore (its other
+ * cases are in tests/restore-plan-price.test.ts).
  * Our plan prices are the platform's rows on the database the owner tests by hand: no suite saves them. The writer
  * reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview alone,
  * which writes nothing, its schools limited to the suite's own by a scope.
@@ -61,19 +62,59 @@ async function expectOf(schoolId: string) {
 
 /**
  * How many sessions wait for a plan's price lock (lockPlanPrices takes pg_advisory_xact_lock on hashtext of
- * "plan-price:<plan>", one bigint key), read again every 50 ms until one does or five seconds pass.
+ * "plan-price:<plan>", one bigint key), read again every 50 ms until one does or five seconds pass. In this database
+ * alone: pg_locks lists every database of the server, and a session waiting for the same key in another one would
+ * be counted as this suite's.
  */
 async function waitersOnPlanLock(plan: "STUDENT" | "TEACHER"): Promise<number> {
   for (let i = 0; i < 100; i += 1) {
     const [row] = await db.$queryRaw<{ n: bigint }[]>`
       SELECT count(*) AS n FROM pg_locks l
       WHERE l.locktype = 'advisory' AND NOT l.granted AND l.objsubid = 1
-        AND ((l.classid::bigint << 32) | l.objid::bigint) = hashtext(${`plan-price:${plan}`})::bigint`;
+        AND ((l.classid::bigint << 32) | l.objid::bigint) = hashtext(${`plan-price:${plan}`})::bigint
+        AND l.database = (SELECT oid FROM pg_database WHERE datname = current_database())`;
     const n = Number(row?.n ?? 0);
     if (n > 0) return n;
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
   return 0;
+}
+
+/**
+ * A transaction of the case's own holding the Student plan's lock, as a save of our Student price holds it, until the
+ * case lets it commit. `first` runs in that transaction before the lock is asked for. A holder that ends before it has
+ * the lock fails the case at once, with its own error where it has one: waiting for it alone would stall the case to
+ * its time limit. A case lets go and then waits with `settled()`, which never throws, so that a holder's failure
+ * cannot hide the expectation that failed.
+ */
+async function holdStudentLock(first: () => Promise<void> = async () => undefined): Promise<{ release: () => void; settled: () => Promise<void> }> {
+  let release: () => void = () => undefined;
+  const released = new Promise<void>((resolve) => (release = resolve));
+  let held: () => void = () => undefined;
+  const holding = new Promise<void>((resolve) => (held = resolve));
+  const done = db.$transaction(
+    async (tx) => {
+      await first();
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${"plan-price:STUDENT"}))`;
+      held();
+      await released;
+    },
+    { maxWait: 10_000, timeout: 30_000 },
+  );
+  await Promise.race([
+    holding,
+    done.then(() => {
+      throw new Error("the holder ended before taking the lock");
+    }),
+  ]);
+  return {
+    release,
+    settled: () =>
+      done.then(
+        () => undefined,
+        () => undefined,
+      ),
+  };
 }
 
 async function school(tag: string, data: Record<string, unknown> = {}): Promise<string> {
@@ -91,6 +132,7 @@ beforeAll(async () => {
   ids.another = await school("Another");
   ids.sentence = await school("Sentence");
   ids.locked = await school("Locked");
+  ids.waited = await school("Waited");
   ids.drawn = await school("Drawn");
   ids.restored = await school("Restored");
   ids.overtaken = await school("Overtaken");
@@ -110,7 +152,7 @@ beforeEach(() => setOurPlanPricesForTests(OURS));
 afterAll(async () => {
   try {
     __resetCookies();
-    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.drawn, ids.restored, ids.overtaken].filter(Boolean) as string[];
+    const schools = [ids.plain, ids.college, ids.priced, ids.another, ids.sentence, ids.locked, ids.waited, ids.drawn, ids.restored, ids.overtaken].filter(Boolean) as string[];
     const people = [ids.operator, ids.teacher, ...office].filter(Boolean) as string[];
     await db.auditLog.deleteMany({ where: { OR: [{ actorUserId: { in: people } }, { targetId: { in: schools } }, { schoolId: { in: schools } }] } });
     await db.notification.deleteMany({ where: { userId: { in: people } } });
@@ -270,20 +312,8 @@ describe("our price and a school's price, judged under one lock for each plan", 
   it("a school's own price saved while our price is being lowered waits for the plan's lock, then is judged against our price as it then stands: refused by name, writing nothing", async () => {
     const op = await asOperator();
     const drawn = await expectOf(ids.locked!);
-    let release: () => void = () => undefined;
-    const released = new Promise<void>((resolve) => (release = resolve));
-    let held: () => void = () => undefined;
-    const holding = new Promise<void>((resolve) => (held = resolve));
     // A second operator's save of our Student price, holding the plan's lock until the case lets it commit.
-    const second = db.$transaction(
-      async (tx) => {
-        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${"plan-price:STUDENT"}))`;
-        held();
-        await released;
-      },
-      { maxWait: 10_000, timeout: 30_000 },
-    );
-    await holding;
+    const lock = await holdStudentLock();
     let saving: Promise<unknown> = Promise.resolve("not sent");
     try {
       // Judged first against ours as read, ₹99 a month and ₹999 a year: ₹90 and ₹900 are not above it.
@@ -293,34 +323,42 @@ describe("our price and a school's price, judged under one lock for each plan", 
       // The second operator's save leaves our Student price at ₹80 a month and ₹800 a year, and commits.
       setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
     } finally {
-      release();
-      await second;
+      lock.release();
+      await lock.settled();
     }
     expect(await saving).toEqual({ ok: false, errorKey: "root.planPriceOwnAboveOurs" });
     expect(await expectOf(ids.locked!)).toEqual(drawn);
     expect(await db.auditLog.count({ where: { targetId: ids.locked, action: "superuser.school.planPrice" } })).toBe(0);
   }, 30_000);
+
+  it("a discount saved while our price is being changed waits for the plan's lock, and its answer gives what a person then pays at our price as it then stands", async () => {
+    const op = await asOperator();
+    const drawn = await expectOf(ids.waited!);
+    const lock = await holdStudentLock();
+    let saving: Promise<unknown> = Promise.resolve("not sent");
+    try {
+      // Half of ours as read, ₹99 a month and ₹999 a year, is ₹50 and ₹500, each rounded to the whole rupee.
+      saving = setSchoolPlansOpen(op, ids.waited!, { studentPrice: discount(5_000), reason: "ZZ lock", expect: drawn });
+      saving.catch(() => undefined);
+      expect(await waitersOnPlanLock("STUDENT"), "the school's save waits for the plan's lock").toBeGreaterThan(0);
+      // The holder's save leaves our Student price at ₹80 a month and ₹800 a year, and commits: half is then ₹40 and ₹400.
+      setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
+    } finally {
+      lock.release();
+      await lock.settled();
+    }
+    expect(await saving).toMatchObject({ preview: false, changed: true, plansOpen: { studentPrice: { setting: discount(5_000), monthPaise: 4_000, yearPaise: 40_000 } } });
+  }, 30_000);
+
+  it("a holder that fails before it has the lock fails its case at once, with its own error", async () => {
+    const failing = holdStudentLock(async () => {
+      throw new Error(`ZZ the holder fails ${STAMP}`);
+    });
+    await expect(failing).rejects.toThrow(`ZZ the holder fails ${STAMP}`);
+  });
 });
 
 describe("a removed school's settings, judged at its restore under the plans' lock", () => {
-  /** A transaction of the case's own holding the Student plan's lock, as a save of our Student price holds it, until the case lets it commit. */
-  async function holdStudentLock(): Promise<{ release: () => void; done: Promise<void> }> {
-    let release: () => void = () => undefined;
-    const released = new Promise<void>((resolve) => (release = resolve));
-    let held: () => void = () => undefined;
-    const holding = new Promise<void>((resolve) => (held = resolve));
-    const done = db.$transaction(
-      async (tx) => {
-        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${"plan-price:STUDENT"}))`;
-        held();
-        await released;
-      },
-      { maxWait: 10_000, timeout: 30_000 },
-    );
-    await holding;
-    return { release, done };
-  }
-
   it("the restore's last step waits for the plans' lock, the school still removed while it waits, and then judges the school's setting against our price as it then stands: taken off, the answer naming the plan", async () => {
     const op = await asOperator();
     // ₹90 a month and ₹900 a year, which stand against ours as the restore begins, ₹99 and ₹999.
@@ -338,7 +376,7 @@ describe("a removed school's settings, judged at its restore under the plans' lo
       setOurPlanPricesForTests({ ...OURS, STUDENT: { monthPaise: 8_000, yearPaise: 80_000 } });
     } finally {
       lock.release();
-      await lock.done;
+      await lock.settled();
     }
     expect(await restoring).toEqual({ ok: true, planPricesReset: ["STUDENT"] });
     expect(await expectOf(ids.restored!)).toMatchObject({ studentPrice: OUR_PLAN_PRICE });
@@ -363,7 +401,7 @@ describe("a removed school's settings, judged at its restore under the plans' lo
       await db.school.update({ where: { id: ids.overtaken! }, data: { removedAt: later } });
     } finally {
       lock.release();
-      await lock.done;
+      await lock.settled();
     }
     expect(await restoring).toEqual({ ok: false, errorKey: "root.didNotWork" });
     expect(await db.school.findUniqueOrThrow({ where: { id: ids.overtaken! }, select: { removedAt: true, studentPlanMonthPaise: true, studentPlanYearPaise: true } })).toEqual({
