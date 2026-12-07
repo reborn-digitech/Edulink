@@ -1,0 +1,223 @@
+/**
+ * A PUPIL'S ROWS ARE TAKEN IN ONE ORDER: THE ACCOUNT'S ROW, THEN THE PLACE, THEN THE LEAVING RECORD (src/lib/school-record.ts
+ * undoDeparture, src/lib/admissions.ts admit). Undoing a pupil's leaving, and an admission that takes back a pupil who once
+ * left the school, lock the pupil's account's row before they write any of the pupil's rows, and write the pupil's place and
+ * the alumnus place before the leaving record: the order in which a joining of two accounts takes them
+ * (src/lib/account-merge.ts), so that none of them waits on another in a circle.
+ *
+ * As the database's owner (tests/setup.ts). Each wait is held by a real lock: a transaction of the case's own holds one of the
+ * pupil's rows until the case lets it go, the account's row by the lock a joining takes on it and a place by the lock a
+ * joining's move takes on it, and the work under the case waits behind it. Before the holder lets go, and so while the work
+ * still waits, it takes for itself each of the pupil's other rows the case names, skipping a row that is locked (FOR NO KEY
+ * UPDATE SKIP LOCKED): a row the waiting work has written already is locked by it and is not taken, and the case reads which
+ * rows were taken. Each wait is short beside the product transactions' own time limit, Prisma's default of five seconds, on
+ * an ordinary run; a run slow enough to pass that limit fails the case, and no case passes by timing. A ZZ school marked as a
+ * test fixture and checked by the operator, with a year and an admission cycle of its own, and ZZ-named @test.invalid
+ * accounts of this suite's own, removed afterwards.
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { PrismaClient, type Prisma } from "@prisma/client";
+import { admit } from "@/lib/admissions";
+import { addDaysToKey, todayKey } from "@/lib/dates";
+import { undoDeparture } from "@/lib/school-record";
+import type { ActiveContext } from "@/lib/session";
+
+const db = new PrismaClient();
+const STAMP = Date.now();
+const TAIL = String(STAMP).slice(-9);
+const PREFIX = `ZZ Row Order ${STAMP.toString(36)}`;
+const MAIL = (who: string) => `zz-row-order-${who}-${STAMP}@test.invalid`;
+const TZ = "Asia/Kolkata";
+const TODAY = todayKey(TZ);
+const BORN = "2012-02-12";
+const day = (key: string) => new Date(`${key}T00:00:00.000Z`);
+/** An eleven-digit number of this run's own, in the form of a PEN. */
+const PEN = (n: number) => `${TAIL}${String(n).padStart(2, "0")}`;
+const ids: Record<string, string> = {};
+const people: string[] = [];
+
+const office = (): ActiveContext =>
+  ({
+    sessionId: "test-session", membershipId: ids.officeSeat!, schoolId: ids.school!, role: "ADMIN",
+    user: { id: ids.office!, name: `${PREFIX} Office`, preferredName: null, email: null, avatarKey: null, isMinor: false, isSuperuser: false, isAppAdmin: false,
+      prefs: { theme: "system", contrast: "normal", font: "default", motion: "full", locale: "en", channels: { push: false, email: false }, quietHours: null } },
+  }) as ActiveContext;
+
+type Row = { table: "User" | "Membership" | "SchoolRecord"; id: string };
+type Pupil = { account: Row; place: Row; alumnus: Row; record: Row };
+
+/** A pupil who left the school: an account with a PEN and a date of birth, the place left, the alumnus place open and the leaving record live. */
+async function leaver(tag: string, n: number): Promise<Pupil> {
+  const userId = (await db.user.create({ data: { name: `${PREFIX} ${tag}`, email: MAIL(tag.toLowerCase()), prefs: "{}", isTestFixture: true, birthdate: day(BORN), isMinor: true, penNumber: PEN(n) }, select: { id: true } })).id;
+  people.push(userId);
+  const joinedAt = day(addDaysToKey(TODAY, -300));
+  const leftAt = day(addDaysToKey(TODAY, -30));
+  const place = (await db.membership.create({ data: { userId, schoolId: ids.school!, role: "STUDENT", status: "ACTIVE", studentCode: `STU-ZRO${n}${TAIL.slice(-5)}`, joinedAt, leftAt }, select: { id: true } })).id;
+  const alumnus = (await db.membership.create({ data: { userId, schoolId: ids.school!, role: "ALUMNUS", status: "ACTIVE" }, select: { id: true } })).id;
+  const record = (await db.schoolRecord.create({ data: { schoolId: ids.school!, studentUserId: userId, studentMembershipId: place, schoolName: `${PREFIX} School`, joinedAt, leftAt, reason: "LEFT" }, select: { id: true } })).id;
+  return { account: { table: "User", id: userId }, place: { table: "Membership", id: place }, alumnus: { table: "Membership", id: alumnus }, record: { table: "SchoolRecord", id: record } };
+}
+/** An ACCEPTED application for that pupil, by their PEN and date of birth, as the office's admit step finds one. */
+const accepted = async (tag: string, n: number) =>
+  (await db.application.create({ data: { schoolId: ids.school!, cycleId: ids.cycle!, number: n, serial: `ZRO-${TAIL}-${n}`, applicantUserId: null, applicantName: `${PREFIX} Family`, childName: `${PREFIX} ${tag}`, childBirthdate: day(BORN), gradeApplied: "7", penNumber: PEN(n), status: "ACCEPTED", relation: "PARENT" }, select: { id: true } })).id;
+
+/** The pupil's rows as they stand: whether the place is on the roll, whether the alumnus place is closed, and how the leaving record was closed ("live" while it is not). */
+async function stands(pupil: Pupil) {
+  const place = await db.membership.findUniqueOrThrow({ where: { id: pupil.place.id }, select: { status: true, leftAt: true } });
+  const alumnus = await db.membership.findUniqueOrThrow({ where: { id: pupil.alumnus.id }, select: { leftAt: true } });
+  const record = await db.schoolRecord.findUniqueOrThrow({ where: { id: pupil.record.id }, select: { studentMembershipId: true, formerMembershipId: true, supersededReason: true } });
+  return { onRoll: place.status === "ACTIVE" && place.leftAt === null, alumnusClosed: alumnus.leftAt !== null, record: record.studentMembershipId === null && record.formerMembershipId === pupil.place.id ? record.supersededReason : "live" };
+}
+
+type Write = (tx: Prisma.TransactionClient) => Promise<unknown>;
+/** One row locked in a transaction, and how many rows that was: one, or none where the lock skips a row that is locked. */
+const take = async (tx: Prisma.TransactionClient, row: Row, how: "FOR NO KEY UPDATE" | "FOR UPDATE" | "FOR NO KEY UPDATE SKIP LOCKED") =>
+  (await tx.$queryRawUnsafe<{ id: string }[]>(`SELECT id FROM "${row.table}" WHERE id = $1 ${how}`, row.id)).length;
+/** A transaction of the case's own holding a lock until the case lets it go, doing first what `release` is given; its pid. */
+async function hold(lock: Write): Promise<{ pid: number; release: (first?: Write) => Promise<void> }> {
+  let release: (first?: Write) => void = () => undefined;
+  const released = new Promise<Write | undefined>((resolve) => (release = resolve));
+  let held: (pid: number) => void = () => undefined;
+  const holding = new Promise<number>((resolve) => (held = resolve));
+  const done = db.$transaction(
+    async (tx) => {
+      const [me] = await tx.$queryRaw<{ pid: number }[]>`SELECT pg_backend_pid() AS pid`;
+      await lock(tx);
+      held(Number(me!.pid));
+      const first = await released;
+      if (first) await first(tx);
+    },
+    { maxWait: 10_000, timeout: 60_000 },
+  );
+  // A holder that ends before it holds its lock fails the case at once.
+  const pid = await Promise.race([holding, done.then(() => { throw new Error("the holder ended before it held its lock"); })]);
+  return { pid, release: async (first?: Write) => (release(first), await done) };
+}
+/** How many sessions wait behind the holder, directly or behind another waiter, until `want` do, `over()` or ten seconds. */
+async function waitBehind(pid: number, want: number, over: () => boolean = () => false): Promise<number> {
+  let n = 0;
+  for (let i = 0; i < 200; i += 1) {
+    const [found] = await db.$queryRaw<{ n: bigint }[]>`
+      WITH RECURSIVE chain(pid) AS (
+        SELECT a.pid FROM pg_stat_activity a WHERE ${pid}::int = ANY(pg_blocking_pids(a.pid))
+        UNION
+        SELECT a.pid FROM pg_stat_activity a JOIN chain c ON c.pid = ANY(pg_blocking_pids(a.pid))
+      ) SELECT count(*) AS n FROM chain`;
+    n = Number(found?.n ?? 0);
+    if (n >= want || over()) return n;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  return n;
+}
+function watch(p: Promise<unknown>): () => boolean {
+  let settled = false;
+  p.then(() => (settled = true), () => (settled = true));
+  return () => settled;
+}
+
+/**
+ * `begin`'s work, begun while a transaction of the case's own holds `held`: how many sessions waited behind the holder; which
+ * of `others` the holder took for itself before it let go, a row that the waiting work had written being locked and not
+ * taken; and how the work ended once the holder had let go, its answer or the error that ended it.
+ */
+async function whileHeld<T>(held: Row, others: Record<string, Row>, begin: () => Promise<T>): Promise<{ waited: number; free: Record<string, boolean>; ended: T | string }> {
+  const lock = await hold((tx) => take(tx, held, held.table === "User" ? "FOR NO KEY UPDATE" : "FOR UPDATE"));
+  const free: Record<string, boolean> = {};
+  let work: Promise<T | string> = Promise.resolve("not begun");
+  let waited = 0;
+  try {
+    work = begin().catch((error: unknown) => `ended by an error: ${error instanceof Error ? error.message : String(error)}`);
+    waited = await waitBehind(lock.pid, 1, watch(work));
+  } finally {
+    // Whatever happened above, the holder lets go and the work ends before the case leaves, so that none of it writes afterwards.
+    await lock
+      .release(async (tx) => {
+        for (const [name, row] of Object.entries(others)) free[name] = (await take(tx, row, "FOR NO KEY UPDATE SKIP LOCKED")) === 1;
+      })
+      .finally(() => work);
+  }
+  return { waited, free, ended: await work };
+}
+
+beforeAll(async () => {
+  ids.school = (await db.school.create({ data: { isTestFixture: true, name: `${PREFIX} School`, slug: `zz-row-order-${STAMP}`, code: `ZRO${TAIL}`, contactEmail: MAIL("school"), timezone: TZ, verifiedAt: new Date() }, select: { id: true } })).id;
+  ids.office = (await db.user.create({ data: { name: `${PREFIX} Office`, email: MAIL("office"), prefs: "{}", isTestFixture: true }, select: { id: true } })).id;
+  people.push(ids.office);
+  ids.officeSeat = (await db.membership.create({ data: { userId: ids.office, schoolId: ids.school, role: "ADMIN", status: "ACTIVE" }, select: { id: true } })).id;
+  ids.class = (await db.class.create({ data: { schoolId: ids.school, name: `${PREFIX} 7A`, gradeLevel: "7", joinCode: `ZRO-${TAIL.slice(-6)}` }, select: { id: true } })).id;
+  // A year that began 120 days ago, so that an admission dated today falls in it, and a cycle with seats in the class's grade.
+  ids.year = (await db.academicYear.create({ data: { schoolId: ids.school, name: `${PREFIX} year`, startDate: day(addDaysToKey(TODAY, -120)), endDate: day(addDaysToKey(TODAY, 210)), isCurrent: true }, select: { id: true } })).id;
+  ids.cycle = (await db.admissionCycle.create({ data: { schoolId: ids.school, academicYearId: ids.year, name: `${PREFIX} cycle`, gradesJson: JSON.stringify([{ grade: "7", seats: 20 }]), testRequired: false, status: "OPEN" }, select: { id: true } })).id;
+});
+
+afterAll(async () => {
+  const schools = [ids.school].filter((id): id is string => Boolean(id));
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: people } }, { targetId: { in: people } }] } });
+  await db.notification.deleteMany({ where: { userId: { in: people } } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: schools } } });
+  // The school's own rows go with it: its places, class, year, cycle, applications, leaving records and pupil records.
+  await db.school.deleteMany({ where: { id: { in: schools } } });
+  await db.user.deleteMany({ where: { id: { in: people } } });
+  await db.$disconnect();
+});
+
+describe("undoing a leaving takes the pupil's account's row, then the place, then the leaving record", () => {
+  it("while another holds the account's row, the undo waits on it, having written neither of the pupil's places nor the leaving record", async () => {
+    const pupil = await leaver("Undone", 71);
+    const seen = await whileHeld(pupil.account, { place: pupil.place, alumnus: pupil.alumnus, record: pupil.record }, () => undoDeparture(office(), pupil.place.id));
+    expect(seen.waited, "sessions waiting behind the holder of the account's row").toBe(1);
+    expect(seen.free, "the pupil's rows nobody held while the undo waited").toEqual({ place: true, alumnus: true, record: true });
+    expect(seen.ended).toEqual({ ok: true });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "UNDONE" });
+  }, 30_000);
+
+  it("while another holds the place, the undo waits on it, having not written the leaving record", async () => {
+    const pupil = await leaver("UndonePlace", 72);
+    const seen = await whileHeld(pupil.place, { record: pupil.record }, () => undoDeparture(office(), pupil.place.id));
+    expect(seen.waited, "sessions waiting behind the holder of the place").toBe(1);
+    expect(seen.free, "the leaving record, held by nobody while the undo waited").toEqual({ record: true });
+    expect(seen.ended).toEqual({ ok: true });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "UNDONE" });
+  }, 30_000);
+
+  it("while another holds the alumnus place, the undo waits on it, having not written the leaving record", async () => {
+    const pupil = await leaver("UndoneAlumnus", 73);
+    const seen = await whileHeld(pupil.alumnus, { record: pupil.record }, () => undoDeparture(office(), pupil.place.id));
+    expect(seen.waited, "sessions waiting behind the holder of the alumnus place").toBe(1);
+    expect(seen.free, "the leaving record, held by nobody while the undo waited").toEqual({ record: true });
+    expect(seen.ended).toEqual({ ok: true });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "UNDONE" });
+  }, 30_000);
+});
+
+describe("an admission that takes back a pupil who once left takes the pupil's account's row, then the place, then the leaving record", () => {
+  it("while another holds the account's row, the admission waits on it, having written neither of the pupil's places nor the leaving record", async () => {
+    const pupil = await leaver("Back", 74);
+    const application = await accepted("Back", 74);
+    const seen = await whileHeld(pupil.account, { place: pupil.place, alumnus: pupil.alumnus, record: pupil.record }, () => admit(office(), application, { classId: ids.class! }));
+    expect(seen.waited, "sessions waiting behind the holder of the account's row").toBe(1);
+    expect(seen.free, "the pupil's rows nobody held while the admission waited").toEqual({ place: true, alumnus: true, record: true });
+    expect(seen.ended).toMatchObject({ studentMembershipId: pupil.place.id });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
+  }, 30_000);
+
+  it("while another holds the place, the admission waits on it, having not written the leaving record", async () => {
+    const pupil = await leaver("BackPlace", 75);
+    const application = await accepted("BackPlace", 75);
+    const seen = await whileHeld(pupil.place, { record: pupil.record }, () => admit(office(), application, { classId: ids.class! }));
+    expect(seen.waited, "sessions waiting behind the holder of the place").toBe(1);
+    expect(seen.free, "the leaving record, held by nobody while the admission waited").toEqual({ record: true });
+    expect(seen.ended).toMatchObject({ studentMembershipId: pupil.place.id });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
+  }, 30_000);
+
+  it("while another holds the alumnus place, the admission waits on it, having not written the leaving record", async () => {
+    const pupil = await leaver("BackAlumnus", 76);
+    const application = await accepted("BackAlumnus", 76);
+    const seen = await whileHeld(pupil.alumnus, { record: pupil.record }, () => admit(office(), application, { classId: ids.class! }));
+    expect(seen.waited, "sessions waiting behind the holder of the alumnus place").toBe(1);
+    expect(seen.free, "the leaving record, held by nobody while the admission waited").toEqual({ record: true });
+    expect(seen.ended).toMatchObject({ studentMembershipId: pupil.place.id });
+    expect(await stands(pupil)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
+  }, 30_000);
+});

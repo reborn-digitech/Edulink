@@ -956,6 +956,11 @@ export async function undoDeparture(
   let restoredRegistrations = 0;
   await db.$tenantTransaction(async (tx: unknown) => {
     const t = tx as TenantTx;
+    // ONE ORDER OF THE PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving record, the
+    // order in which a joining of two accounts takes them (account-merge.ts), so that neither waits on the other in a
+    // circle. The lock holds off every other writer of the account's row and every other such lock; it holds off no row
+    // that only names the account.
+    await t.$queryRaw`SELECT id FROM "User" WHERE id = ${membership.userId} FOR NO KEY UPDATE`;
     // THE COURSES THE LEAVING DROPPED ARE TAKEN AGAIN (TA-003). recordDeparture set a college student's registrations
     // of a running term to DROPPED and named them in its audit row; the row of this leaving is the one naming the live
     // record, read before the record is closed below. Only those ids, and only while still DROPPED, go back to
@@ -983,11 +988,12 @@ export async function undoDeparture(
         ).count;
       }
     }
-    // Closed, not deleted: a serial the office may already have printed stays on the register (LIFECYCLE-7).
-    await closeLeavingRecord(t, schoolId, membership.id, "UNDONE");
     await t.membership.update({ where: { id: membership.id }, data: { leftAt: null } });
     // Back on the roll, so no longer an alumnus here.
     await closeAlumnus(t as unknown as Parameters<typeof closeAlumnus>[0], membership.userId, schoolId);
+    // Closed, not deleted: a serial the office may already have printed stays on the register (LIFECYCLE-7). After the
+    // pupil's two places, as the order above has it.
+    await closeLeavingRecord(t, schoolId, membership.id, "UNDONE");
 
     // WHAT THE LEAVING STOPPED CHASING IS ASKED FOR AGAIN (TA-200). The instalments the departure cancelled — the
     // same rule as its cancel and as the settlement's "cancelled by the departure" list: CANCELLED, due after the

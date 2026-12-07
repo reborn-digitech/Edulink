@@ -1075,16 +1075,21 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
       : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per person and school, as the schema says.
     const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
-    // Back on the roll: the departure record is closed (kept on the TC register, LIFECYCLE-7) and its scheduled leaving goes, as the join-code path does, so no certificate prints the old leaving date.
-    if (prior) {
-      await closeLeavingRecord(tx, caller.schoolId, prior.id, "READMITTED");
-      await tx.scheduledDeparture.deleteMany({ where: { membershipId: prior.id, schoolId: caller.schoolId } });
-      // Back on the roll, so no longer an alumnus here (alumni-membership.ts).
-      if (existingUserId) await closeAlumnus(tx as unknown as Parameters<typeof closeAlumnus>[0], existingUserId, caller.schoolId);
-    }
+    // ONE ORDER OF A RETURNING PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving
+    // record, the order in which a joining of two accounts takes them (account-merge.ts), so that neither waits on the
+    // other in a circle. The lock holds off every other writer of the account's row and every other such lock; it holds
+    // off no row that only names the account. An admission that makes a new place takes no such lock.
+    if (prior && existingUserId) await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${existingUserId} FOR NO KEY UPDATE`;
     const membership = prior
       ? await tx.membership.update({ where: { id: prior.id }, data: { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, studentCode: code, joinedAt: todayIso }, select: { id: true } })
       : await tx.membership.create({ data: { userId: user.id, schoolId: caller.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: todayIso }, select: { id: true } });
+    if (prior) {
+      // Back on the roll, so no longer an alumnus here (alumni-membership.ts).
+      if (existingUserId) await closeAlumnus(tx as unknown as Parameters<typeof closeAlumnus>[0], existingUserId, caller.schoolId);
+      // Back on the roll: the departure record is closed (kept on the TC register, LIFECYCLE-7) and its scheduled leaving goes, as the join-code path does, so no certificate prints the old leaving date. After the pupil's two places, as the order above has it.
+      await closeLeavingRecord(tx, caller.schoolId, prior.id, "READMITTED");
+      await tx.scheduledDeparture.deleteMany({ where: { membershipId: prior.id, schoolId: caller.schoolId } });
+    }
     if (klass) await tx.enrollment.upsert({ where: { classId_studentMembershipId: { classId: klass.id, studentMembershipId: membership.id } }, create: { classId: klass.id, schoolId: caller.schoolId, studentMembershipId: membership.id, status: "ACTIVE" }, update: { status: "ACTIVE", removedAt: null } });
     await syncGradeLevel(tx, [membership.id]);
     if (applicantUser && guardianLinked) {
