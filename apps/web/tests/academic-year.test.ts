@@ -124,6 +124,7 @@ beforeAll(async () => {
   await db.classTeacher.create({ data: { classId: ownClassId, schoolId, teacherMembershipId: classTeacherMembershipId, role: "LEAD", canTakeAttendance: true } });
   const pupilMembershipId = (await db.membership.create({ data: { userId: await person("Pupil"), schoolId, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })).id;
   await db.enrollment.create({ data: { classId: ownClassId, schoolId, studentMembershipId: pupilMembershipId } });
+  // A second ACTIVE pupil, on no roll, so that the batch the close reads compares more than one pupil.
   await db.membership.create({ data: { userId: await person("Pupil2"), schoolId, role: "STUDENT", status: "ACTIVE" } });
 
   // A child with a clean month, in a class with no attendance before this suite writes it,
