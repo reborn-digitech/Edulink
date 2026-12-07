@@ -15,7 +15,9 @@ import type { Role } from "./constants";
  * (User.penNumber, unique across the platform), and the pupil record mirrors
  * it for the certificate and the filing that print it. At a school the
  * operator has not checked, a first PEN stands on that school's record of the
- * pupil alone until the check (decision 0013).
+ * pupil alone until the check (decision 0013); such a school's intake and
+ * admissions find its own pupil by the number on that record with the date of
+ * birth on the account, and no other school does.
  *
  * WHAT IT OPENS. Bound the way a student code is — `forJoinCode(pen)` — the
  * PEN lets the office see whether a pupil is known on Shalaghar before they are
@@ -100,7 +102,8 @@ export type PenLookup =
  * At a school the operator has not checked, its own pupil on the roll (ACTIVE, not left) whose number stands on the
  * school's record alone (decision 0013), read under the school's own binding with the school in the where: the first by
  * name where two records hold it. Null at a checked school, and where no such pupil is found. No other school finds the
- * pupil by it: holderOf, matchPen and mayBringOver read the account alone.
+ * pupil by it: holderOf and mayBringOver read the account alone, and matchPen reads the records only of the school whose
+ * mark it is handed.
  */
 async function keptOnOwnRecord(schoolId: string, pen: string): Promise<PenLookup | null> {
   if ((await schoolMark(schoolId)).checked) return null;
@@ -137,6 +140,18 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
  * account may carry it at a checked school, and at a school the operator has
  * not checked the school's record carries it (decision 0013).
  *
+ * `own` is the mark of the school that asks (`schoolMark`). Where it says the
+ * operator has not checked that school, and no account holds the PEN, the
+ * school's own records are read as well (decision 0013): the pupil of that
+ * school whom the number on its record of them and the date of birth on their
+ * account together name, whatever their place there is now, so that the
+ * school's intake and admissions take back a pupil of its own who has left. The
+ * records are read under that school's own binding with the school in the
+ * where, and only for an account that is open, as `holderOf` reads. A date of
+ * birth that fits none of the pupils whose records hold the number, or more
+ * than one of them, is refused as every other failing pair is. No other school
+ * finds the pupil by it.
+ *
  * ⚠ ONE REFUSAL FOR EVERY WAY THE PAIR CAN FAIL. A PEN that nobody holds, a
  * PEN whose birthdate does not match, and (in `mayBringOver`) a pupil still
  * on a roll elsewhere or a school the operator has not verified all read
@@ -148,13 +163,30 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
  */
 export type PenMatch = { userId: string } | { reasonKey: "intake.penNeedsBirthdate" | "intake.identityRefused" } | null;
 
-export async function matchPen(pen: string, birthdate: Date | null): Promise<PenMatch> {
+export async function matchPen(pen: string, birthdate: Date | null, own?: { schoolId: string; checked: boolean }): Promise<PenMatch> {
   if (!birthdate) return { reasonKey: "intake.penNeedsBirthdate" };
   const holder = await holderOf(pen);
-  if (!holder) return null;
+  if (!holder) return own && !own.checked ? keptPupilOf(own.schoolId, pen, birthdate) : null;
   const known = holder.birthdate?.toISOString().slice(0, 10);
   if (!known || known !== birthdate.toISOString().slice(0, 10)) return { reasonKey: "intake.identityRefused" };
   return { userId: holder.userId };
+}
+
+/**
+ * matchPen's read of a school's own records: the pupil of `schoolId` whose record there holds the PEN and whose account,
+ * an open one, holds the date of birth. Null where no such record holds the number.
+ */
+async function keptPupilOf(schoolId: string, pen: string, birthdate: Date): Promise<PenMatch> {
+  const kept = await forSchool(schoolId, () =>
+    db.pupilRecord.findMany({
+      where: { schoolId, penNumber: pen, student: { user: { disabledAt: null, mergedIntoUserId: null } } },
+      select: { student: { select: { userId: true, user: { select: { birthdate: true } } } } },
+    }),
+  );
+  if (kept.length === 0) return null;
+  const day = birthdate.toISOString().slice(0, 10);
+  const named = kept.filter((record) => record.student.user.birthdate?.toISOString().slice(0, 10) === day);
+  return named.length === 1 ? { userId: named[0]!.student.userId } : { reasonKey: "intake.identityRefused" };
 }
 
 /** A pupil's place on a roll now at a school other than `schoolId`: not left, and ACTIVE or SUSPENDED. */

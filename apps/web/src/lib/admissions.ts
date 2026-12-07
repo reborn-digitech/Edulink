@@ -1024,7 +1024,10 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // goes to that pupil, as a transfer by student code would give it, and
   // their certificates and records follow them. A PEN nobody holds goes on
   // the new account at a checked school, and on the school's record alone at
-  // one the operator has not checked (decision 0013).
+  // one the operator has not checked (decision 0013). At such a school the PEN
+  // on the school's own record of a pupil of its own, with the date of birth on
+  // that pupil's account, names that pupil too (matchPen, handed the school's
+  // mark): the seat goes to a pupil who has left on the place they had.
   //
   // ⚠ THE SAME HANDSHAKE AS INTAKE (pen.ts, `mayBringOver`): the child is on
   // no other school's roll and this school is verified by the operator. A
@@ -1035,9 +1038,14 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // form is not proof of parenthood over a child the platform already knows;
   // the child's existing guardians are told instead, and the office is shown
   // why the family is not linked.
+
+  // The school's mark, read once before the admission's transaction (decision 0013): at a school the operator has not
+  // checked, the match by PEN reads the school's own records too, the account the admission makes holds no PEN, and the
+  // application's number stands on the school's record alone.
+  const mark = await schoolMark(caller.schoolId);
   let existingUserId: string | null = null;
   if (a.penNumber) {
-    const match = await matchPen(a.penNumber, birthdate);
+    const match = await matchPen(a.penNumber, birthdate, mark);
     if (match && "reasonKey" in match) throw new AccessError(match.reasonKey === "intake.penNeedsBirthdate" ? "admissions.refusePenNeedsBirthdate" : "intake.identityRefused");
     if (match) existingUserId = match.userId;
   }
@@ -1052,9 +1060,7 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // link carries the consents a claim's approval would set; a stranger applicant still claims.
   const priorGuardian = applicantUser && existingUserId ? await db.guardianship.findFirst({ where: { parentUserId: applicantUser.id, status: "ACTIVE", student: { userId: existingUserId, role: "STUDENT" } }, select: { id: true } }) : null;
   const guardianLinked = Boolean(applicantUser) && (!existingUserId || priorGuardian !== null);
-  // The school's mark, read once before the admission's transaction (decision 0013): at a school the operator has not
-  // checked, the account it makes holds no PEN, and the application's number stands on the school's record alone.
-  const checked = (await schoolMark(caller.schoolId)).checked;
+  const checked = mark.checked;
   // A number another account holds cannot go onto the account the admission makes: it stays on the school's own record.
   const penHeld = checked && a.penNumber && !existingUserId ? (await db.user.findUnique({ where: { penNumber: a.penNumber }, select: { id: true } })) !== null : false;
   const minted = await db.$tenantTransaction(async (raw) => {

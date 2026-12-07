@@ -287,7 +287,9 @@ export async function admitPupils(
     }
     // A PEN with the date of birth names an account the same way a transfer
     // code does; a PEN nobody on Shalaghar holds goes on the new account below, or, at a school the operator has not
-    // checked, on the school's record of the pupil alone (decision 0013).
+    // checked, on the school's record of the pupil alone (decision 0013). At such a school the PEN on the school's own
+    // record of a pupil of its own, with the date of birth on that pupil's account, names that pupil too (matchPen, handed
+    // the list's mark): a pupil who has left is taken back on the place they had.
     let previous: { userId: string } | null = null;
     if (row.studentCode) {
       // ONLY A CODE THIS SCHOOL GAVE. Read with this school bound, so the
@@ -317,7 +319,7 @@ export async function admitPupils(
       }
       previous = { userId: own.userId };
     } else if (row.pen) {
-      const byPen = await matchPen(row.pen, birthdate);
+      const byPen = await matchPen(row.pen, birthdate, mark);
       if (byPen && "reasonKey" in byPen) {
         outcomes.push({ line: row.line, name: row.name, status: "skipped", reasonKey: byPen.reasonKey });
         continue;

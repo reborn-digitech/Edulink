@@ -297,7 +297,7 @@ describe("at a school the operator has not checked, a first PEN stays on the sch
     expect(taken.userId).not.toBe(ids.Sought);
   });
 
-  it("the PEN's own road at intake reads the accounts alone, and the search by PEN names a pupil by the record's number only while the pupil's place is active and not left", async () => {
+  it("the search by PEN names a pupil by the record's number only while the pupil's place is active and not left", async () => {
     const x = pen();
     await person("Gone");
     await place("Gone", "U", "STUDENT", { leftAt: new Date("2026-03-31T00:00:00.000Z") });
@@ -308,10 +308,6 @@ describe("at a school the operator has not checked, a first PEN stays on the sch
     await place("Waiting", "U", "STUDENT", { status: "PENDING" });
     await db.pupilRecord.create({ data: { schoolId: ids.U!, studentMembershipId: seat.Waiting!, penNumber: y } });
     expect(await lookupPen(ctx("OfficeU", "U", "ADMIN"), y)).toEqual({ pen: y, found: "NONE", pupil: null });
-    const res = await admitPupils(ctx("OfficeU", "U", "ADMIN"), [row(`${PREFIX} Newcomer`, `${PREFIX} U 6A`, { pen: x })]);
-    expect(res.outcomes[0]).toMatchObject({ status: "admitted" });
-    const newcomer = await db.membership.findFirstOrThrow({ where: { schoolId: ids.U!, user: { name: `${PREFIX} Newcomer` } }, select: { userId: true } });
-    expect(newcomer.userId).not.toBe(ids.Gone);
   });
 });
 

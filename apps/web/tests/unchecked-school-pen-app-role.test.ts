@@ -3,7 +3,9 @@
  * PEN, the intake's PEN, the ask for a change of PEN and the head's decision on one, each run under the acting school's
  * binding with the application's own role, for a person whose tie to another school is a place there: a place the
  * school's own binding cannot read, so each answer shows that the limit reads the person's places under the person's own
- * binding, not the school's.
+ * binding, not the school's. And an intake row that carries the number on the school's own record of a pupil of its own
+ * who has left, with that pupil's date of birth: the record and the date of birth on the account are read under the
+ * school's own binding, and the pupil comes back on the place they had.
  *
  * Most suites connect as the OWNER (tests/setup.ts), where none of this can be seen. Here src/lib/db.ts connects as
  * the app role (DATABASE_URL put back to it before anything imports db.ts); fixtures are written and read back through a
@@ -74,6 +76,10 @@ beforeAll(async () => {
   await place(ids.Back!, ids.U!, "STUDENT", { studentCode: `STU-ZURBACK${TAIL.slice(-5)}`, leftAt: new Date("2026-04-30T00:00:00.000Z") });
   await place(ids.Back!, ids.O!, "STUDENT", { leftAt: new Date("2026-05-31T00:00:00.000Z") });
   await owner.class.create({ data: { schoolId: ids.U!, name: `${PREFIX} 6A`, gradeLevel: "6", joinCode: `ZUR-${TAIL.slice(-6)}` } });
+  // A pupil of U's own who has left, whose PEN stands on U's record of them and on no account.
+  await user("Kept", { birthdate: new Date(`${BORN}T00:00:00.000Z`), isMinor: true });
+  ids.keptSeat = await place(ids.Kept!, ids.U!, "STUDENT", { leftAt: new Date("2026-04-30T00:00:00.000Z") });
+  await owner.pupilRecord.create({ data: { schoolId: ids.U!, studentMembershipId: ids.keptSeat, penNumber: `76${TAIL}` } });
 });
 
 afterAll(async () => {
@@ -119,5 +125,13 @@ describe.skipIf(!ENV.appUser)("the PEN at a school not checked, as the applicati
     const res = await forTenant(bound(ids.Office!), () => admitPupils(ctxOf(ids.Office!, ids.officeSeat!, "ADMIN"), [row]));
     expect(res.outcomes[0]).toMatchObject({ status: "admitted", penNoteKey: "intake.penNotChecked" });
     expect((await owner.user.findUniqueOrThrow({ where: { id: ids.Back! }, select: { penNumber: true } })).penNumber).toBeNull();
+  });
+
+  it("under the acting school's binding, an intake row that carries the number on the school's record of a pupil of its own who has left, with that pupil's date of birth, takes the pupil back on the place they had", async () => {
+    const row = { line: 2, name: `${PREFIX} Kept as typed`, birthdateKey: BORN, className: `${PREFIX} 6A`, pupilEmail: null, guardianEmail: null, guardianName: null, relation: "PARENT", studentCode: null, pen: `76${TAIL}`, admissionDateKey: null } as IntakeRow;
+    const res = await forTenant(bound(ids.Office!), () => admitPupils(ctxOf(ids.Office!, ids.officeSeat!, "ADMIN"), [row]));
+    expect(res.outcomes[0]).toMatchObject({ status: "admitted", linked: true, penNoteKey: "intake.penKeptOnRecord" });
+    expect(await owner.membership.findUniqueOrThrow({ where: { id: ids.keptSeat! }, select: { status: true, leftAt: true } })).toEqual({ status: "ACTIVE", leftAt: null });
+    expect((await owner.user.findUniqueOrThrow({ where: { id: ids.Kept! }, select: { penNumber: true } })).penNumber).toBeNull();
   });
 });
