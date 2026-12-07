@@ -126,7 +126,8 @@ beforeAll(async () => {
   const bId = await school("B", "America/New_York");
 
   // On the first school: one person who is its admin and the teacher leading its class, two pupils in that class, a
-  // second teacher leading a second class, and a parent who guards a third pupil of that class. On the second: an admin.
+  // second teacher leading a second class, and a parent who guards a third pupil of the first class. On the second:
+  // an admin.
   const headUserId = await person("Head");
   const headTeacherMembershipId = await place(headUserId, aId, "TEACHER");
   const headAdminMembershipId = await place(headUserId, aId, "ADMIN");
