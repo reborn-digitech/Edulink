@@ -107,11 +107,11 @@ describe("GET /i18n/<file> precompressed (campaign LOAD-11)", () => {
     GET(new Request(`http://localhost/i18n/${file}`, { headers: acceptEncoding === undefined ? {} : { "accept-encoding": acceptEncoding } }), { params: Promise.resolve({ file }) });
   const decode = { identity: (b: Buffer) => b, gzip: gunzipSync, br: brotliDecompressSync } as const;
   // A LIMIT OF THEIR OWN for the cases that compress a dictionary in brotli. The route compresses at brotli's best
-  // quality (11), once for each language. On 4 December 2026 that one compression took 5.5 and 5.7 seconds for the Hindi
-  // and the Marathi file on a development machine, and both languages' cases timed out at the default limit of 5 seconds,
-  // run alone and with every other file; on 7 December 2026 the whole case took 1.9 seconds on the same machine. Thirty
-  // seconds is five times the slowest of those. The quality is the route's, what a browser is sent, and is not this
-  // file's to lower.
+  // quality (11), once for each language. On 4 December 2026 brotli at that quality took 5.5 and 5.7 seconds on the
+  // Hindi and the Marathi dictionaries' source files on a development machine, and both languages' cases timed out at
+  // the default limit of 5 seconds, run alone and with every other file; on 7 December 2026 the whole case took under
+  // two seconds on the same machine. Thirty seconds is more than five times the slowest of those. The quality is the
+  // route's, what a browser is sent, and is not this file's to lower.
   const BROTLI_LIMIT = 30_000;
 
   it.each(codes)("answers %s in identity, gzip and brotli with the same words, address, ETag and cache", async (locale) => {
