@@ -23,7 +23,7 @@ const db = new PrismaClient();
 /**
  * A scratch store, NOT the app's.
  *
- * This is the one suite that deletes files. Pointed at the real directory it
+ * The sweep deletes files. Pointed at the real directory it
  * quietly reclaims every orphan in it — which is the tool working correctly and
  * a test overreaching, at the same time. `orphans.ts` resolves its root per call
  * so this can be swapped.
@@ -31,15 +31,19 @@ const db = new PrismaClient();
 const ROOT = resolve(process.cwd(), ".tmp-orphan-store");
 const REAL_STORAGE_DIR = process.env.STORAGE_DIR;
 process.env.STORAGE_DIR = ROOT;
+/**
+ * The sweep goes to a bucket when the five bucket settings are set (blob-store.ts), so they are taken out of this
+ * process for the suite's run and put back afterwards: the store the suite sweeps is its scratch directory, never a bucket.
+ */
+const BUCKET_KEYS = ["STORAGE_BUCKET", "STORAGE_S3_ENDPOINT", "STORAGE_S3_REGION", "STORAGE_S3_ACCESS_KEY_ID", "STORAGE_S3_SECRET_ACCESS_KEY"] as const;
+const REAL_BUCKET = BUCKET_KEYS.map((key) => [key, process.env[key]] as const);
+for (const key of BUCKET_KEYS) delete process.env[key];
 
 /** One stamp per run: the name of every school and person the suite makes, and every address, slug, code and file id it gives, carry it. */
 const STAMP = Date.now();
 const TAG = STAMP.toString(36);
 const PREFIX = `ZZ Orphans ${TAG}`;
-/**
- * The stamp as twelve hex digits, the last group of every file id the suite names. The sweep reads every school's
- * records for references, so no record but this run's may name these.
- */
+/** The stamp as twelve hex digits, the end of each of the suite's own file ids, so that no record but this run's names them. */
 const HEX = STAMP.toString(16).padStart(12, "0");
 const LOGO = `aaaa0001-2222-3333-4444-${HEX}.png`;
 const ASSIGNMENT_FILE = `aaaa0002-2222-3333-4444-${HEX}.pdf`;
@@ -189,6 +193,10 @@ afterAll(async () => {
   await rm(ROOT, { recursive: true, force: true });
   if (REAL_STORAGE_DIR === undefined) delete process.env.STORAGE_DIR;
   else process.env.STORAGE_DIR = REAL_STORAGE_DIR;
+  for (const [key, value] of REAL_BUCKET) {
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
   await db.$disconnect();
 });
 
