@@ -209,6 +209,14 @@ describe.sequential("guards: what the answers carry besides their Location", () 
  * Origin in `ours`): it is allowed, and its binding may be used there alone. And every Location either file writes names
  * neither the request nor that origin; each file writes at least one, so that the rule cannot pass on a file it no longer
  * describes.
+ *
+ * Those three read the Location a file writes, and the request's address parts where they are read with a dot from
+ * `request` itself. Two more (7 December 2026) read what reaches a Location another way. The request's `nextUrl` is
+ * counted by its name, however it is reached (a dot, a key, a destructuring, a copy of the request): it may be read for
+ * its query (`.searchParams`) and as the Origin check's binding, and nowhere else. And `byPath`, which writes whatever
+ * path it is handed, is called by name alone and handed one of three things: a literal path; the refusals' template, a
+ * path's start followed by `reason`, which stays a path of this site whatever the reason holds; or
+ * `context.redirectTo`, `context` being resolveContext's answer.
  */
 describe("rule: no Location in sign-out or the sign-in link is built from the request", () => {
   const MAGIC = "src/app/magic/route.ts";
@@ -286,5 +294,53 @@ describe("rule: no Location in sign-out or the sign-in link is built from the re
     expect(FILES.filter((file) => !locations.some((l) => l.file === file))).toEqual([]);
     const named = (node: ts.Node) => all(node).filter(ts.isIdentifier).map((i) => i.text);
     expect(locations.filter(({ value }) => named(value).some((n) => n === "request" || n === "origin")).map(({ file, sf, value }) => where(file, sf, value))).toEqual([]);
+  });
+
+  it("the request's nextUrl is read for its query and as the Origin check's binding alone, however it is reached", () => {
+    // The name is what is counted, as an identifier or as a key's text, so that `request["nextUrl"]`,
+    // `const { nextUrl } = request` and a copy's `.nextUrl` are uses as much as `request.nextUrl` is.
+    const uses = parsed.flatMap(({ file, sf }) =>
+      all(sf)
+        .filter((n): n is ts.Identifier | ts.StringLiteralLike => (ts.isIdentifier(n) || ts.isStringLiteralLike(n)) && n.text === "nextUrl")
+        .map((n) => ({ file, sf, n })),
+    );
+    const kind = (n: ts.Node): "query" | "origin check" | "other" => {
+      const access = n.parent;
+      if (!ts.isPropertyAccessExpression(access) || access.name !== n || !ts.isIdentifier(access.expression) || access.expression.text !== "request") return "other";
+      const part = access.parent;
+      if (!ts.isPropertyAccessExpression(part) || part.expression !== access) return "other";
+      if (part.name.text === "searchParams") return "query";
+      const decl = part.parent;
+      return part.name.text === "origin" && ts.isVariableDeclaration(decl) && ts.isIdentifier(decl.name) && decl.name.text === "origin" && decl.initializer === part ? "origin check" : "other";
+    };
+    expect(uses.filter(({ n }) => kind(n) === "other").map(({ file, sf, n }) => where(file, sf, n.parent))).toEqual([]);
+    // The Origin check's read is found once, so that the walk cannot pass by finding nothing.
+    expect(uses.filter(({ n }) => kind(n) === "origin check").map(({ file }) => file)).toEqual([MAGIC]);
+  });
+
+  it("byPath is called by name alone, and every path handed to it is a literal path, the refusals' template on reason, or context.redirectTo", () => {
+    const magic = parsed.find((p) => p.file === MAGIC)!;
+    const at = (n: ts.Node) => where(magic.file, magic.sf, n);
+    const named = all(magic.sf).filter((n): n is ts.Identifier => ts.isIdentifier(n) && n.text === "byPath");
+    const declared = named.filter((n) => ts.isFunctionDeclaration(n.parent) && n.parent.name === n);
+    const calls = named.filter((n) => ts.isCallExpression(n.parent) && n.parent.expression === n).map((n) => n.parent as ts.CallExpression);
+    // Declared once and otherwise only called: handed on under another name, its paths would not be read here.
+    expect(declared.length).toBe(1);
+    expect(named.filter((n) => !declared.includes(n) && !calls.some((c) => c.expression === n)).map((n) => at(n.parent))).toEqual([]);
+    // `context` is declared once, as resolveContext's answer.
+    const contexts = all(magic.sf).filter((n): n is ts.VariableDeclaration | ts.ParameterDeclaration | ts.BindingElement => (ts.isVariableDeclaration(n) || ts.isParameter(n) || ts.isBindingElement(n)) && ts.isIdentifier(n.name) && n.name.text === "context");
+    expect(contexts.map((n) => n.getText().replace(/\s+/g, " ").replace(/\(.*$/, "("))).toEqual(["context = await resolveContext("]);
+    const form = (path: ts.Expression | undefined): string => {
+      if (!path) return "other";
+      // A slash that neither a second slash nor a backslash follows: a path of this site, not another site's address.
+      if (ts.isStringLiteralLike(path)) return /^\/(?![/\\])/.test(path.text) ? "a literal path" : "other";
+      // The same start with one more character after it, so that whatever `reason` holds follows a path already begun.
+      if (ts.isTemplateExpression(path)) return /^\/[^/\\]/.test(path.head.text) && path.templateSpans.every((s) => ts.isIdentifier(s.expression) && s.expression.text === "reason") ? "a template on reason" : "other";
+      if (ts.isPropertyAccessExpression(path) && ts.isIdentifier(path.expression) && path.expression.text === "context" && path.name.text === "redirectTo") return "context.redirectTo";
+      return "other";
+    };
+    expect(calls.filter((c) => form(c.arguments[0]) === "other").map(at)).toEqual([]);
+    // Each of the three is found, so that no form's reading can pass by matching nothing.
+    expect([...new Set(calls.map((c) => form(c.arguments[0])))].sort()).toEqual(["a literal path", "a template on reason", "context.redirectTo"]);
   });
 });
