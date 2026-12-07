@@ -20,7 +20,8 @@ import type { ActiveContext } from "@/lib/session";
  * it is published, a teacher fills the marks grid, and the marks land as
  * ordinary Grade rows on a published category-"Exam" Assignment — which is
  * exactly what the report-card builder picks up. On a ZZ school of the suite's
- * own, with its own ZZ people; their deletion is asserted in afterAll.
+ * own, with its own ZZ people; afterAll asserts that its class, its first
+ * series and its people are gone before the school is removed.
  */
 
 const db = new PrismaClient();
@@ -102,13 +103,15 @@ beforeAll(async () => {
   ).id;
   madeSchools.push(schoolId);
 
-  const [pupilUser, teacherUser, adminUser, parentUser] = await Promise.all([
-    db.user.create({ data: { email: PUPIL_EMAIL, name: "ZZ Exams Pupil", prefs: "{}", isTestFixture: true } }),
-    db.user.create({ data: { email: TEACHER_EMAIL, name: "ZZ Exams Teacher", prefs: "{}", isTestFixture: true } }),
-    db.user.create({ data: { email: ADMIN_EMAIL, name: "ZZ Exams Admin", prefs: "{}", isTestFixture: true } }),
-    db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Exams Parent", prefs: "{}", isTestFixture: true } }),
-  ]);
-  madePeople.push(pupilUser.id, teacherUser.id, adminUser.id, parentUser.id);
+  const mkPerson = async (email: string, name: string) => {
+    const user = await db.user.create({ data: { email, name, prefs: "{}", isTestFixture: true } });
+    madePeople.push(user.id);
+    return user;
+  };
+  const pupilUser = await mkPerson(PUPIL_EMAIL, "ZZ Exams Pupil");
+  const teacherUser = await mkPerson(TEACHER_EMAIL, "ZZ Exams Teacher");
+  const adminUser = await mkPerson(ADMIN_EMAIL, "ZZ Exams Admin");
+  const parentUser = await mkPerson(PARENT_EMAIL, "ZZ Exams Parent");
 
   const pupilMembership = await db.membership.create({
     data: { userId: pupilUser.id, schoolId, role: "STUDENT", status: "ACTIVE" },
