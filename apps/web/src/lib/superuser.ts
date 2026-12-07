@@ -13,6 +13,7 @@ import { AccessError } from "./tenancy";
 import { forTenant } from "./tenant-context";
 import { assignPen, onAnotherRoll } from "./pen";
 import { keptBackPupils } from "./pupil-records";
+import { schoolMark } from "./unchecked-school";
 import { RemovalMovedOn, takeOffPlanPricesAtRestore } from "./school-terms";
 import { RuleRefusal } from "./rule-refusal";
 import type { KeptPenReason, KeptPenLine } from "@edulink/contracts";
@@ -955,9 +956,13 @@ export async function setSchoolVerified(
   if (school.removedAt) return { ok: false, errorKey: "root.schoolWasRemoved" };
   if (Boolean(school.verifiedAt) === verified) return { ok: true };
 
-  // Written on the condition, in the write itself, that the mark is not yet as asked.
-  const { count } = await db.school.updateMany({ where: { id: schoolId, verifiedAt: verified ? null : { not: null } }, data: { verifiedAt: verified ? new Date() : null } });
-  if (count === 0) return { ok: true };
+  // Written on the condition, in the write itself, that the school has not been removed and the mark is not yet as asked.
+  const { count } = await db.school.updateMany({ where: { id: schoolId, removedAt: null, verifiedAt: verified ? null : { not: null } }, data: { verifiedAt: verified ? new Date() : null } });
+  if (count === 0) {
+    // Nothing was written: the mark was already as asked, or the school has been removed since it was read, which is refused as above.
+    const now = await db.school.findUnique({ where: { id: schoolId }, select: { removedAt: true } });
+    return now?.removedAt ? { ok: false, errorKey: "root.schoolWasRemoved" } : { ok: true };
+  }
 
   await audit({
     schoolId: null,
@@ -988,6 +993,9 @@ export async function keptBackAt(session: ActiveContext, schoolId: string, check
   return withSchoolAccess(session, schoolId, () => keptBackPupils(schoolId));
 }
 
+/** A pupil's place on the roll: a STUDENT row not left, ACTIVE or SUSPENDED. */
+const stillOnRoll = (m: { role: string; status: string; leftAt: Date | null }) => m.role === "STUDENT" && m.leftAt === null && (m.status === "ACTIVE" || m.status === "SUSPENDED");
+
 /**
  * AT THE CHECK (decision 0013): the PENs a school kept on its own records while it was not checked go onto its pupils'
  * accounts. Each record that holds a number and whose pupil is still on the roll (a STUDENT row not left, ACTIVE or
@@ -995,13 +1003,16 @@ export async function keptBackAt(session: ActiveContext, schoolId: string, check
  * the school holds it, through assignPen on the condition, in the write itself, that the account still holds none and
  * has not been joined into another. Every other number stays where it is and is listed with the reason it was kept back,
  * by the pupil's name and code and never the number; one where the account already holds that same number is neither.
- * Pupil by pupil, each number's write and its row in a try of its own, the others going on; one log row at the school for
- * each number moved, with no actor and no address. A failure of the reads
- * before the first number moves nothing and the answer says so. Each admin is told where something was left out.
+ * The mark is read again first, and nothing moves where it is no longer set. Pupil by pupil, the place read again just
+ * before the write, each number's write in a try of its own, the others going on; after each number moved, one log row at
+ * the school, with no actor and no address. A failure of the reads before the first number moves nothing and the answer
+ * says so. Each admin is told where something was left out.
  */
 async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName: string, college: boolean): Promise<{ moved: number; leftOut: KeptPenLine[]; moveFailed?: boolean }> {
   try {
     return await withSchoolAccess(session, schoolId, async () => {
+      // The mark is read again, before anything else: where it is no longer set, nothing moves.
+      if (!(await schoolMark(schoolId)).checked) return { moved: 0, leftOut: [] };
       const records = await db.pupilRecord.findMany({
         where: { schoolId, penNumber: { not: null } },
         select: { studentMembershipId: true, penNumber: true, student: { select: { userId: true, role: true, status: true, leftAt: true, studentCode: true, user: { select: { name: true, preferredName: true, penNumber: true } } } } },
@@ -1016,12 +1027,18 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
         const pen = r.penNumber!;
         const pupil = r.student;
         if (pupil.user.penNumber === pen) continue;
-        const line = (reason: KeptPenReason): KeptPenLine => ({ membershipId: r.studentMembershipId, name: pupil.user.preferredName ?? pupil.user.name, studentCode: pupil.studentCode, left: pupil.leftAt !== null, reason });
-        const onRoll = pupil.role === "STUDENT" && pupil.leftAt === null && (pupil.status === "ACTIVE" || pupil.status === "SUSPENDED");
+        const line = (reason: KeptPenReason, left = pupil.leftAt !== null): KeptPenLine => ({ membershipId: r.studentMembershipId, name: pupil.user.preferredName ?? pupil.user.name, studentCode: pupil.studentCode, left, reason });
+        const onRoll = stillOnRoll(pupil);
         const holder = holders.get(pen);
         const reason: KeptPenReason | null = !onRoll ? "LEFT" : pupil.user.penNumber ? "ACCOUNT_HOLDS_ANOTHER" : holder && holder !== pupil.userId ? "HELD_ELSEWHERE" : (shared.get(pen) ?? 0) > 1 ? "SHARED_HERE" : null;
         if (reason) {
           leftOut.push(line(reason));
+          continue;
+        }
+        // The place is read again just before the write: a pupil who has left the roll since the records were read is kept back as left.
+        const placeNow = await db.membership.findUnique({ where: { id: r.studentMembershipId }, select: { role: true, status: true, leftAt: true } });
+        if (!placeNow || !stillOnRoll(placeNow)) {
+          leftOut.push(line("LEFT", placeNow ? placeNow.leftAt !== null : true));
           continue;
         }
         try {
