@@ -263,6 +263,31 @@ describe("the pupils whose record holds a PEN that is not on their account", () 
     expect(calls().some((c) => c.line === `GET ${PATH}?keptBack=1`)).toBe(true);
   });
 
+  it("opened by the notice in a session that does not yet hold the check, the screen has the session read again, once, and offers the list", async () => {
+    mockRouter.params = { keptBack: "1" };
+    let asked = 0;
+    const { calls } = await mountStaff(compose(), "ADMIN", { ...keptAnswers(), "GET /api/v1/me": () => json({ ...me("ADMIN"), schoolChecked: asked++ > 0 }) });
+    expect(await screen.findByRole("tab", { name: "PENs not on pupils\u2019 accounts" })).toBeTruthy();
+    expect(await screen.findByTestId("kept-back")).toBeTruthy();
+    expect(calls().filter((c) => c.line === "GET /api/v1/me")).toHaveLength(2);
+  });
+
+  it("opened by the notice in a session that still holds a check since withdrawn, the screen has the session read again and offers no such list", async () => {
+    mockRouter.params = { keptBack: "1" };
+    let asked = 0;
+    const { calls } = await mountStaff(compose(), "ADMIN", { ...keptAnswers(), "GET /api/v1/me": () => json({ ...me("ADMIN"), schoolChecked: asked++ === 0 }) });
+    await waitFor(() => expect(calls().filter((c) => c.line === "GET /api/v1/me")).toHaveLength(2));
+    await waitFor(() => expect(screen.queryByRole("tab", { name: "PENs not on pupils\u2019 accounts" })).toBeNull());
+    expect(screen.queryByTestId("kept-back")).toBeNull();
+  });
+
+  it("guard: opened otherwise, the screen does not have the session read again", async () => {
+    mockRouter.params = {};
+    const { calls } = await mountStaff(compose(), "ADMIN", keptAnswers(), checkedMe());
+    expect(await screen.findByRole("tab", { name: "PENs not on pupils\u2019 accounts" })).toBeTruthy();
+    expect(calls().filter((c) => c.line === "GET /api/v1/me")).toHaveLength(1);
+  });
+
   it("the list is drawn only where the school is checked, and an empty list says so", async () => {
     // Not checked: opened by the notice, the screen asks for no list, draws none and offers no filter for it.
     mockRouter.params = { keptBack: "1" };

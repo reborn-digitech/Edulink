@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -29,6 +29,9 @@ const PEN_RE = /^\d{11}$/;
  * the record, a pupil elsewhere on Shalaghar by state alone, or nobody. Above
  * that again, while families' asks wait, each one by the pupil's name and
  * the fields asked about, leading to that pupil's record where it is decided.
+ * At a checked school a third filter beside "All" and "Only incomplete" lists
+ * every pupil whose record holds a PEN that is not on their account (decision
+ * 0013), and the notice sent at the check opens the screen on it.
  */
 export function PupilRecords() {
   const t = useT();
@@ -44,6 +47,15 @@ export function PupilRecords() {
   const session = useSessionIfAny();
   const checked = session?.status === "signed-in" && session.me.schoolChecked === true;
   const fromNotice = useLocalSearchParams<{ keptBack?: string }>().keptBack === "1";
+  // Opened by the notice sent at the check, the screen has the session read itself again, once: the session's mark of the
+  // school may be older than the notice.
+  const refresh = session?.refresh;
+  const refreshed = useRef(false);
+  useEffect(() => {
+    if (!fromNotice || refreshed.current || !refresh) return;
+    refreshed.current = true;
+    void refresh();
+  }, [fromNotice, refresh]);
   const [chosen, setFilter] = useState<Filter>(fromNotice ? "keptBack" : "missing");
   const filter: Filter = chosen === "keptBack" && !checked ? "missing" : chosen;
   const query = useQuery({
