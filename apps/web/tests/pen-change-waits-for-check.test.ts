@@ -3,9 +3,10 @@
  * UNTIL THE CHECK (decision 0013, rule 1; src/lib/pen-changes.ts, src/lib/unchecked-school.ts notCheckedRefusal). Such a
  * school does not ask for the change or the removal, and does not decide such an ask: the ask, the head's yes and no, the
  * school's own stand-in's no and any yes, a guardian's included, are refused before anything is written, in the sentence
- * that the school, or the college, has not been checked yet. An ask already open waits: it is not applied before the
- * check, whoever gives the last yes, and once the operator checks the school it is decided and applied. A guardian's no
- * still settles an ask there, and the office may still take one back.
+ * that the school, or the college, has not been checked yet. That refusal comes before the number asked for is read
+ * against the accounts, and before the answer for a pupil who has left since an ask was made. An ask already open waits:
+ * it is not applied before the check, whoever gives the last yes, and once the operator checks the school it is decided
+ * and applied. A guardian's no still settles an ask there, and the office may still take one back.
  *
  * As the database's owner (tests/setup.ts). Every pupil here has a place at this suite's school, or college, alone. The
  * school's check is given and withdrawn by writing its mark, as the operator's check writes it. A ZZ school and a ZZ
@@ -73,6 +74,7 @@ beforeAll(async () => {
   await pupil("AskedStandIn", "U", 85, { tag: "StandIn", relation: "SCHOOL" });
   await pupil("AskedNo", "U", 86, { tag: "GuardianNo", relation: "PARENT" });
   await pupil("AskedBack", "U", 87);
+  await pupil("AskedLeft", "U", 88);
 });
 
 afterAll(async () => {
@@ -94,6 +96,16 @@ describe("a school the operator has not checked does not ask for a PEN already o
     expect({ asks: await db.penChangeRequest.count({ where: { studentMembershipId: seat.Plain! } }), logged: await db.auditLog.count({ where: { action: "pen.propose", targetId: seat.Plain! } }), pen: await accountPen("Plain") }).toEqual({ asks: 0, logged: 0, pen: PEN(81) });
   });
 
+  it("an ask for a number another account holds is refused in the sentence that the school has not been checked yet, and no ask is made", async () => {
+    await expect(proposePenChange(office(), seat.Plain!, { toPen: PEN(82), reason: "ZZ a typing slip" })).rejects.toMatchObject({ ...NOT_CHECKED, field: "toPen" });
+    expect({ asks: await db.penChangeRequest.count({ where: { studentMembershipId: seat.Plain! } }), logged: await db.auditLog.count({ where: { action: "pen.propose", targetId: seat.Plain! } }), pen: await accountPen("Plain") }).toEqual({ asks: 0, logged: 0, pen: PEN(81) });
+  });
+
+  it("an ask for the number the account already holds is answered as the same number, and no ask is made (a guard)", async () => {
+    await expect(proposePenChange(office(), seat.Plain!, { toPen: PEN(81), reason: "ZZ the same" })).rejects.toMatchObject({ key: "pupilRecord.penChangeSame", status: 422, field: "toPen" });
+    expect(await db.penChangeRequest.count({ where: { studentMembershipId: seat.Plain! } })).toBe(0);
+  });
+
   it("a college not checked answers in the college's own sentence", async () => {
     await expect(proposePenChange(ctx("OfficeK", "K", "ADMIN"), seat.AtCollege!, { toPen: PEN(92), reason: "ZZ a typing slip" })).rejects.toMatchObject({ key: "refusal.collegeNotCheckedYet", status: 409, field: "toPen" });
     expect(await db.penChangeRequest.count({ where: { studentMembershipId: seat.AtCollege! } })).toBe(0);
@@ -103,8 +115,10 @@ describe("a school the operator has not checked does not ask for a PEN already o
 describe("an ask opened while the school was checked waits once the check is withdrawn, and is decided and applied once the school is checked again", () => {
   beforeAll(async () => {
     await mark("U", true);
-    for (const [tag, n] of [["Asked", 93], ["AskedLast", 94], ["AskedStandIn", 95], ["AskedNo", 96], ["AskedBack", 97]] as const) ask[tag] = (await proposePenChange(office(), seat[tag]!, { toPen: PEN(n), reason: "ZZ a typing slip" })).id;
+    for (const [tag, n] of [["Asked", 93], ["AskedLast", 94], ["AskedStandIn", 95], ["AskedNo", 96], ["AskedBack", 97], ["AskedLeft", 98]] as const) ask[tag] = (await proposePenChange(office(), seat[tag]!, { toPen: PEN(n), reason: "ZZ a typing slip" })).id;
     await decidePenChange(head(), ask.AskedLast!, { approve: true });
+    // One pupil leaves after the ask was made: the place is given its leaving day, as a leaving writes it.
+    await db.membership.update({ where: { id: seat.AskedLeft! }, data: { leftAt: new Date() } });
     await mark("U", false);
   });
 
@@ -123,6 +137,11 @@ describe("an ask opened while the school was checked waits once the check is wit
   it("the school's own stand-in's no is refused as the head's is, and the ask stays pending", async () => {
     await expect(decidePenChange(guardian("StandIn"), ask.AskedStandIn!, { approve: false, reason: "ZZ no" })).rejects.toMatchObject(NOT_CHECKED);
     expect(await standing("AskedStandIn")).toEqual({ status: "PENDING", head: false, guardian: false });
+  });
+
+  it("the head's yes for a pupil who has left since the ask was made is refused in the sentence too, and the ask stays pending", async () => {
+    await expect(decidePenChange(head(), ask.AskedLeft!, { approve: true })).rejects.toMatchObject(NOT_CHECKED);
+    expect({ ...(await standing("AskedLeft")), pen: await accountPen("AskedLeft") }).toEqual({ status: "PENDING", head: false, guardian: false, pen: PEN(88) });
   });
 
   it("a guardian's no still settles an ask there, and the office may still take one back (guards)", async () => {

@@ -112,12 +112,15 @@ export async function proposePenChange(ctx: ActiveContext, studentMembershipId: 
     }
     return onAccount;
   };
-  let fromPen = await judged(pupil.user.penNumber);
   // A school the operator has not checked does not ask for a PEN already on a pupil's account to be changed or removed,
-  // for any pupil, until the check (decision 0013, rule 1). Asked last, before an open ask is read or anything is
-  // written; an ask already open is left as it stands, and waits for the check.
-  const unchecked = await notCheckedRefusal(ctx.schoolId);
-  if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "toPen");
+  // for any pupil, until the check (decision 0013, rule 1): refused in that sentence before the number asked for is read
+  // against the accounts, before an open ask is read and before anything is written; an ask already open is left as it
+  // stands, and waits for the check.
+  if (pupil.user.penNumber && toPen !== pupil.user.penNumber) {
+    const unchecked = await notCheckedRefusal(ctx.schoolId);
+    if (unchecked) throw new RuleRefusal(unchecked, 409, undefined, "toPen");
+  }
+  let fromPen = await judged(pupil.user.penNumber);
   const open = await db.penChangeRequest.findFirst({ where: { studentMembershipId, status: "PENDING" }, include: INCLUDE });
   // The same ask is the same number from the number the account holds now: an open ask whose account's PEN has changed
   // since it was made is replaced, as an ask for a different number is.
@@ -154,17 +157,18 @@ export async function decidePenChange(ctx: ActiveContext, requestId: string, inp
   if (row.status !== "PENDING") return (await view(ctx, [row]))[0]!;
   const already = head ? row.principalDecidedAt : row.guardianDecidedAt;
   if (already) return (await view(ctx, [row]))[0]!;
-  // A proposal made before the pupil left is not approved after (TA-204): the approval would write the shared
-  // account's PEN for the school the pupil has left. A refusal still settles it; an undone leaving opens it again.
-  if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
   // At the ask's own school, where the operator has not checked it, no change of PEN is decided or applied, for any
   // pupil, until the check (decision 0013, rule 1): the head's yes and no, the school's own stand-in's no, and any yes,
   // a guardian's included, are refused before anything is written; the ask stays pending and waits for the check, and
-  // a guardian's no settles it. The mark is read under the ask's school's own binding.
+  // a guardian's no settles it. The mark is read under the ask's school's own binding. Asked before the answer for a
+  // pupil who has left, so that such a school is answered in this sentence for any pupil.
   if (head || standIn || input.approve) {
     const unchecked = await notCheckedRefusal(row.schoolId);
     if (unchecked) throw new RuleRefusal(unchecked, 409);
   }
+  // A proposal made before the pupil left is not approved after (TA-204): the approval would write the shared
+  // account's PEN for the school the pupil has left. A refusal still settles it; an undone leaving opens it again.
+  if (input.approve && row.student.leftAt) throw new RuleRefusal("pupilRecord.penChangePupilLeft", 409);
   // The decision and the change in one transaction, bound to the ask's own school. Ten seconds where Prisma's default is
   // five: the account's row may be held by a joining of two accounts, whose own transaction runs for up to Prisma's
   // default five seconds (account-merge.ts), and a decision waiting behind it is not cut off on its way.
