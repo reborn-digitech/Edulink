@@ -330,14 +330,27 @@ describe("rule: no Location in sign-out or the sign-in link is built from the re
     // `context` is declared once, as resolveContext's answer.
     const contexts = all(magic.sf).filter((n): n is ts.VariableDeclaration | ts.ParameterDeclaration | ts.BindingElement => (ts.isVariableDeclaration(n) || ts.isParameter(n) || ts.isBindingElement(n)) && ts.isIdentifier(n.name) && n.name.text === "context");
     expect(contexts.map((n) => n.getText().replace(/\s+/g, " ").replace(/\(.*$/, "("))).toEqual(["context = await resolveContext("]);
-    // `context` is only read: each use is a property read that nothing assigns, so that `context.redirectTo` stays
+    // `context` is only read: each use is a property read that nothing writes, as the left side of an assignment, as a
+    // destructuring's target, as a loop's head or by delete, ++ or --, so that `context.redirectTo` stays
     // resolveContext's answer.
     const written = (n: ts.Node): boolean => {
-      const p = n.parent;
+      // Up through brackets, and through a destructuring's array, object, spread or property value, to what holds it.
+      let c: ts.Node = n;
+      while (
+        ts.isParenthesizedExpression(c.parent) ||
+        ts.isArrayLiteralExpression(c.parent) ||
+        ts.isSpreadElement(c.parent) ||
+        ts.isSpreadAssignment(c.parent) ||
+        ts.isObjectLiteralExpression(c.parent) ||
+        (ts.isPropertyAssignment(c.parent) && c.parent.initializer === c)
+      )
+        c = c.parent;
+      const h = c.parent;
       return (
-        (ts.isBinaryExpression(p) && p.left === n && p.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && p.operatorToken.kind <= ts.SyntaxKind.LastAssignment) ||
-        ts.isDeleteExpression(p) ||
-        ((ts.isPrefixUnaryExpression(p) || ts.isPostfixUnaryExpression(p)) && (p.operator === ts.SyntaxKind.PlusPlusToken || p.operator === ts.SyntaxKind.MinusMinusToken))
+        (ts.isBinaryExpression(h) && h.left === c && h.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && h.operatorToken.kind <= ts.SyntaxKind.LastAssignment) ||
+        ((ts.isForOfStatement(h) || ts.isForInStatement(h)) && h.initializer === c) ||
+        ts.isDeleteExpression(h) ||
+        ((ts.isPrefixUnaryExpression(h) || ts.isPostfixUnaryExpression(h)) && (h.operator === ts.SyntaxKind.PlusPlusToken || h.operator === ts.SyntaxKind.MinusMinusToken))
       );
     };
     const contextUses = all(magic.sf).filter((n): n is ts.Identifier => ts.isIdentifier(n) && n.text === "context" && !contexts.some((d) => d.name === n) && !isPropertyName(n));
