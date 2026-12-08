@@ -19,7 +19,7 @@ type Filter = "all" | "missing" | "keptBack";
 const PEN_RE = /^\d{11}$/;
 
 /**
- * Pupil records for the office — the web's /admin/pupil-records: how many
+ * Pupil records for the office — the web's /admin/records: how many
  * pupils' records can carry a certificate and how many cannot, the list
  * either way, and for each what is still blank, when the family was last
  * asked and when they answered. "Ask the families" asks every family with
@@ -29,9 +29,10 @@ const PEN_RE = /^\d{11}$/;
  * the record, a pupil elsewhere on Shalaghar by state alone, or nobody. Above
  * that again, while families' asks wait, each one by the pupil's name and
  * the fields asked about, leading to that pupil's record where it is decided.
- * At a checked school a third filter beside "All" and "Only incomplete" lists
- * every pupil whose record holds a PEN that is not on their account (decision
- * 0013), and the notice sent at the check opens the screen on it.
+ * At a checked school a third filter beside "Only incomplete" and "All
+ * pupils" lists every pupil whose record holds a PEN that is not on their
+ * account (decision 0013), and the notice sent at the check opens the screen
+ * on it.
  */
 export function PupilRecords() {
   const t = useT();

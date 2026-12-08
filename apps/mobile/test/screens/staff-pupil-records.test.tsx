@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react-native";
 import { ToastProvider } from "@/components";
 import { PupilRecords } from "@/screens/staff/pupil-records";
@@ -558,4 +560,13 @@ describe("one pupil's record for the office", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Pupil records" }));
     expect(mockRouter.push).toHaveBeenCalledWith("/(app)/pupil-records");
   });
+});
+
+it("the screen's header names the web's page, the third filter beside the other two, and the notice that opens the screen on it", () => {
+  const source = readFileSync(resolve(__dirname, "../../src/screens/staff/pupil-records.tsx"), "utf8");
+  const start = source.indexOf("export function PupilRecords");
+  const header = source.slice(source.lastIndexOf("/**", start), start).replace(/\s*\n\s*\*\s?/g, " ");
+  expect(header).toContain("the web's /admin/records");
+  expect(header).toContain('a third filter beside "Only incomplete" and "All pupils"');
+  expect(header).toContain("the notice sent at the check opens the screen on it");
 });
