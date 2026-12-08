@@ -208,8 +208,21 @@ export async function landChapter(
     return { loaded: 0, created: 0, figuresHeld: 0, problem: null, dropped, held: false, nothingNew: true };
   };
   if (file.questions.length === 0) return nothing(0);
-  let problem = verify();
   let dropped = 0;
+  // A REPEAT OF THE CHAPTER'S OWN FILE IS DROPPED FIRST. The bank check and the loader below see this pass's batch
+  // alone, and the check compares stems trimmed and lower-cased (scripts/verify-quiz.ts). So an item of this pass whose
+  // stem, so compared, an item of the chapter's file as it stood before the pass already holds is dropped here, before
+  // the check, and counted with the dropped: neither the loader nor the file gains it. A pass left with no item is
+  // nothing new.
+  const already = earlierStems(previous);
+  const fresh = file.questions.filter((q) => !(typeof q.stem === "string" && already.has(stemKey(q.stem))));
+  if (fresh.length < file.questions.length) {
+    dropped += file.questions.length - fresh.length;
+    file = { ...file, questions: fresh };
+    if (fresh.length === 0) return nothing(dropped);
+    fs.write(fileName, file);
+  }
+  let problem = verify();
   // Three rounds at most: the report names three errors at a time.
   for (let round = 0; problem && round < 3; round++) {
     const own = refusedItems(problem, fileName, file.questions, fs.stemOf);
@@ -240,12 +253,27 @@ export async function landChapter(
   // the dev database was lost that day, 14,000 served items came back as 3,000 from the files and 8,400 from the
   // snapshots' history. Now a landed pass is written as what the file held before it plus this pass's items (by stem,
   // an item already there kept as it was), so the file is the whole durable record of the chapter and the loader, which
-  // matches by stem, reads it back whole. The bank check and the loader above still saw this pass's batch alone.
+  // matches by stem, reads it back whole. The bank check and the loader above still saw this pass's batch alone, less
+  // its repeats of the file.
   fs.write(fileName, withEarlierPasses(previous, file));
   return { loaded: result.created + result.updated, created: result.created, figuresHeld: result.figuresFailed.length, problem: null, dropped, held: false, nothingNew: result.created === 0 };
 }
 
-/** The chapter's file as the whole record: the earlier passes' items (from the file's text before this pass) first, then this pass's items whose stem is new. */
+/** A stem as the bank's check compares stems (scripts/verify-quiz.ts): trimmed and lower-cased. */
+const stemKey = (stem: string): string => stem.trim().toLowerCase();
+
+/** The stems of the chapter's file as it stood before this pass, each as the bank's check compares stems; none where there was no file or its text does not parse. */
+function earlierStems(previous: string | null): Set<string> {
+  if (previous === null) return new Set();
+  try {
+    const earlier = (JSON.parse(previous) as { questions?: { stem?: unknown }[] }).questions ?? [];
+    return new Set(earlier.flatMap((q) => (typeof q.stem === "string" ? [stemKey(q.stem)] : [])));
+  } catch {
+    return new Set();
+  }
+}
+
+/** The chapter's file as the whole record: the earlier passes' items (from the file's text before this pass) first, then this pass's items whose stem is new, stems compared as the bank's check compares them. */
 export function withEarlierPasses(previous: string | null, file: GeneratedTopicFile): GeneratedTopicFile {
   if (previous === null) return file;
   let earlier: GeneratedTopicFile["questions"];
@@ -254,8 +282,8 @@ export function withEarlierPasses(previous: string | null, file: GeneratedTopicF
   } catch {
     return file;
   }
-  const seen = new Set(earlier.map((q) => q.stem.trim()));
-  const added = file.questions.filter((q) => !seen.has(q.stem.trim()));
+  const seen = new Set(earlier.map((q) => stemKey(q.stem)));
+  const added = file.questions.filter((q) => !seen.has(stemKey(q.stem)));
   return { ...file, questions: [...earlier, ...added] };
 }
 

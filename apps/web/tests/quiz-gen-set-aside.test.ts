@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { batchFiles, landChapter } from "../scripts/quiz-gen/job";
+import { batchFiles, landChapter, withEarlierPasses } from "../scripts/quiz-gen/job";
 import { afterOutcome, FAILING_AFTER, freshStreak, passContinues, refusedItems, SATURATED_AFTER, type ChapterOutcome, type ChapterStreak } from "../scripts/quiz-gen/set-aside";
 import type { GeneratedTopicFile } from "../scripts/quiz-gen/shape";
 
@@ -14,6 +14,11 @@ import type { GeneratedTopicFile } from "../scripts/quiz-gen/shape";
  * target run ends when only set-aside chapters are left below target; that a batch with nothing new writes no held
  * file and puts the chapter's earlier batch file back; that a duplicate the bank check reports against ANOTHER batch
  * drops this batch's item of that stem; and that a batch the check still refuses is held as before.
+ *
+ * And the chapter's own file (scripts/quiz-gen/job.ts landChapter, withEarlierPasses): a pass's item whose stem the
+ * chapter's file already holds, compared as the bank's check compares stems (trimmed and lower-cased), is dropped before
+ * the check, so that neither the loader nor the file gains it, and the merge takes it as already there. The loader is
+ * stood in for; the check is a function of the case's own.
  */
 
 const NOTHING: ChapterOutcome = { kind: "NOTHING_NEW" };
@@ -162,5 +167,69 @@ describe("a chapter's landing in a temporary folder", () => {
     expect(r).toMatchObject({ held: true, nothingNew: false });
     expect(r.problem).toMatch(/the loader refused it: .*not a title/);
     expect(existsSync(join(dir, "held", "zz.json"))).toBe(true);
+  });
+});
+
+describe("a pass's item whose stem the chapter's file already holds, letter case and outer spaces aside, is not landed again", () => {
+  let dir = "";
+  afterEach(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+    dir = "";
+  });
+  const batch = (stems: string[]): GeneratedTopicFile => ({ slug: "zz-sa", name: "ZZ", chapter: "Chapter 1 — ZZ", questions: stems.map((stem) => ({ stem })) }) as unknown as GeneratedTopicFile;
+  const stemsIn = (text: string) => (JSON.parse(text) as { questions: { stem: string }[] }).questions.map((q) => q.stem);
+  /** The loader stood in for: it records the stems it is handed and answers that it made each a new question. */
+  async function loaderStandIn() {
+    const handed: string[][] = [];
+    const spy = vi.spyOn(await import("../scripts/quiz-queue-load"), "loadGeneratedBatches").mockImplementation(async (_db, batches) => {
+      const stems = batches.flatMap((b) => (b.batch as unknown as { questions: { stem: string }[] }).questions.map((q) => q.stem));
+      handed.push(stems);
+      return { created: stems.length, updated: 0, settled: 0, duplicates: 0, topicsMade: 0, topicsAdopted: 0, boardsSet: 0, figuresDrawn: 0, figuresKept: 0, figuresFailed: [] };
+    });
+    return { handed, restore: () => spy.mockRestore() };
+  }
+  /** One pass landed over an earlier file in a temporary folder: what the check saw on disk, what the loader was handed, the answer, and the file afterwards. */
+  async function land(earlierStems: string[], passStems: string[]) {
+    dir = mkdtempSync(join(tmpdir(), "zz-bank-merge-"));
+    const earlier = JSON.stringify(batch(earlierStems));
+    writeFileSync(join(dir, "zz.json"), JSON.stringify(batch(passStems))); // what this pass wrote
+    const checked: string[][] = [];
+    const loader = await loaderStandIn();
+    try {
+      const answer = await landChapter({} as never, "zz.json", batch(passStems), () => (checked.push(stemsIn(readFileSync(join(dir, "zz.json"), "utf8"))), null), batchFiles(dir), earlier);
+      return { answer, checked, handed: loader.handed, earlier, file: readFileSync(join(dir, "zz.json"), "utf8"), held: existsSync(join(dir, "held")) };
+    } finally {
+      loader.restore();
+    }
+  }
+
+  it("an item that differs from an earlier one only in letter case is dropped before the check: the loader is not handed it and the file written does not hold it", async () => {
+    const r = await land(["What is 2+2?", "Name the gas plants give out."], ["what is 2+2?", "Why is the sky blue?"]);
+    expect(r.checked).toEqual([["Why is the sky blue?"]]);
+    expect(r.handed).toEqual([["Why is the sky blue?"]]);
+    expect(r.answer).toMatchObject({ loaded: 1, created: 1, dropped: 1, held: false, problem: null, nothingNew: false });
+    expect(stemsIn(r.file)).toEqual(["What is 2+2?", "Name the gas plants give out.", "Why is the sky blue?"]);
+  });
+
+  it("a pass made only of such items lands nothing: no check, nothing handed to the loader, no held file, and the earlier file is back", async () => {
+    const r = await land(["What is 2+2?", "Name the gas plants give out."], ["WHAT IS 2+2?", "  name the gas plants give OUT. "]);
+    expect(r.checked).toEqual([]);
+    expect(r.handed).toEqual([]);
+    expect(r.answer).toMatchObject({ loaded: 0, dropped: 2, held: false, problem: null, nothingNew: true });
+    expect(r.held).toBe(false);
+    expect(r.file).toBe(r.earlier);
+  });
+
+  it("an item with a new stem is loaded and merged after the earlier ones, whose own words stand (a guard)", async () => {
+    const r = await land(["What is 2+2?", "Name the gas plants give out."], ["Why is the sky blue?"]);
+    expect(r.checked).toEqual([["Why is the sky blue?"]]);
+    expect(r.handed).toEqual([["Why is the sky blue?"]]);
+    expect(r.answer).toMatchObject({ loaded: 1, dropped: 0, held: false, problem: null, nothingNew: false });
+    expect(stemsIn(r.file)).toEqual(["What is 2+2?", "Name the gas plants give out.", "Why is the sky blue?"]);
+  });
+
+  it("the chapter's file as the whole record takes such an item as already there, the earlier item kept as it was", () => {
+    const merged = withEarlierPasses(JSON.stringify(batch(["What is 2+2?"])), batch([" WHAT is 2+2? ", "Why is the sky blue?"]));
+    expect(merged.questions.map((q) => q.stem)).toEqual(["What is 2+2?", "Why is the sky blue?"]);
   });
 });
