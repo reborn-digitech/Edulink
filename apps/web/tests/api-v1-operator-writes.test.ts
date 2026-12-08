@@ -50,6 +50,7 @@ let blankProfileId = "";
 // The target school's office, told when the operator verifies it.
 let targetAdminUserId = "";
 let targetHeadUserId = "";
+let targetBothUserId = "";
 
 const P = "http://localhost/api/v1/operator";
 const get = (path: string) => new Request(`${P}${path}`);
@@ -109,13 +110,16 @@ beforeAll(async () => {
   targetHeadUserId = (await db.user.create({ data: { name: "ZZ V1OW Target Head", email: `zz-v1ow-thead-${STAMP}@test.invalid` }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: targetAdminUserId, schoolId: targetSchoolId, role: "ADMIN", status: "ACTIVE" } });
   await db.membership.create({ data: { userId: targetHeadUserId, schoolId: targetSchoolId, role: "PRINCIPAL", status: "ACTIVE" } });
+  // One person who holds an admin's place and a head's place at the target school.
+  targetBothUserId = (await db.user.create({ data: { name: "ZZ V1OW Target Both", email: `zz-v1ow-tboth-${STAMP}@test.invalid` }, select: { id: true } })).id;
+  for (const role of ["ADMIN", "PRINCIPAL"] as const) await db.membership.create({ data: { userId: targetBothUserId, schoolId: targetSchoolId, role, status: "ACTIVE" } });
   profileId = (await db.expertProfile.create({ data: { userId: expertUserId, headline: "ZZ V1OW robotics coach", publishedAt: null }, select: { id: true } })).id;
   blankProfileId = (await db.expertProfile.create({ data: { userId: blankExpertUserId, headline: "", publishedAt: null }, select: { id: true } })).id;
 });
 
 afterAll(async () => {
   __resetCookies();
-  const users = [teacherUserId, operatorUserId, candidateUserId, expertUserId, blankExpertUserId, targetAdminUserId, targetHeadUserId, listPupilUserId].filter(Boolean);
+  const users = [teacherUserId, operatorUserId, candidateUserId, expertUserId, blankExpertUserId, targetAdminUserId, targetHeadUserId, targetBothUserId, listPupilUserId].filter(Boolean);
   await db.session.deleteMany({ where: { userId: { in: users } } });
   await db.expertProfile.deleteMany({ where: { userId: { in: users } } });
   await db.membership.deleteMany({ where: { userId: { in: users } } });
@@ -310,6 +314,21 @@ describe("as the operator", () => {
     expect(row).toMatchObject({ schoolId: null, actorUserId: operatorUserId, targetType: "School" });
 
     expect((await verificationPost(send("POST", "/schools/nope/verification", { verified: true }), params({ schoolId: "nope" }))).status).toBe(404);
+  });
+
+  // The check's notices as the case above left them: one a person, its link by the person's place at the school.
+  const noticeLinks = async (userId: string) => (await db.notification.findMany({ where: { userId, titleKey: "notifTitle.schoolVerified" }, select: { url: true } })).map((n) => n.url);
+
+  it("the check's notice links an admin to the intake page (a guard)", async () => {
+    expect(await noticeLinks(targetAdminUserId)).toEqual(["/admin/intake"]);
+  });
+
+  it("the check's notice links a head with no admin's place at the school to the records page", async () => {
+    expect(await noticeLinks(targetHeadUserId)).toEqual(["/admin/records"]);
+  });
+
+  it("a person who holds both places at the school gets one notice, with the admin's link (a guard)", async () => {
+    expect(await noticeLinks(targetBothUserId)).toEqual(["/admin/intake"]);
   });
 
   it("removes only behind the school's exact name, typed; then restores it, once", async () => {

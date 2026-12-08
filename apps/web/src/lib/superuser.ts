@@ -1101,8 +1101,11 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
  * from another school, and, by decision 0013, rule 1, setting, changing or
  * removing the date of birth, the legal name or the PEN of a person who is or
  * was at another school or college here, or who has a child at one; a college's
- * in its own words. It opens the office's intake page, where a pupil is brought
- * over. Bound to the school as the operator, because a Notification
+ * in its own words. Its link is by the person's place at the school: an admin's
+ * opens the office's intake page, where a pupil is brought over, which opens
+ * for an admin alone; a head with no admin's place there is linked to the
+ * records page, which opens for both; a person who holds both places gets the
+ * admin's link. Bound to the school as the operator, because a Notification
  * row lives inside the tenant fence and the memberships do too; nothing of
  * the school is read but who its office is. Withdrawing the mark tells
  * nobody — it is a correction of the operator's own record. Best-effort:
@@ -1113,19 +1116,21 @@ async function tellSchoolVerified(session: ActiveContext, schoolId: string, scho
     await asOperatorIn(session, schoolId, async () => {
       const office = await db.membership.findMany({
         where: { schoolId, role: { in: ["ADMIN", "PRINCIPAL"] }, status: "ACTIVE", leftAt: null },
-        select: { userId: true },
-        distinct: ["userId"],
+        select: { userId: true, role: true },
       });
-      for (const member of office) {
+      // One notice a person. Each link is written as a notice's own `url`, as the phone reads the server's notice links.
+      const admins = new Set(office.filter((member) => member.role === "ADMIN").map((member) => member.userId));
+      for (const userId of new Set(office.map((member) => member.userId))) {
+        const link = admins.has(userId) ? { url: "/admin/intake" } : { url: "/admin/records" };
         await notify({
-          userId: member.userId,
+          userId,
           schoolId,
           kind: "SYSTEM",
           titleKey: "notifTitle.schoolVerified",
           titleVars: { school: schoolName },
           bodyKey: college ? "notifBody.collegeVerified" : "notifBody.schoolVerified",
           bodyVars: { school: schoolName },
-          url: "/admin/intake",
+          ...link,
           meta: { event: "school.verified" },
         });
       }
