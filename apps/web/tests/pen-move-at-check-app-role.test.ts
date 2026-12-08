@@ -379,6 +379,34 @@ describe.skipIf(!ENV.appUser)("at the check, a school's kept PENs go onto its pu
     expect(lines.filter((line) => line.includes(moves) || line.includes(stays))).toEqual([]);
   });
 
+  it("a pupil's place that cannot be read again just before its number's write keeps that number back as not written, and the answer counts the numbers moved before it", async () => {
+    await school("R");
+    const [first, second] = [pen(), pen()];
+    await kept("MovesR", "R", first);
+    await kept("UnreadR", "R", second);
+    // A seam: the second read of one pupil's place throws. The lines are copied before the spies are restored.
+    const original = db.membership.findUnique.bind(db.membership);
+    const seam = vi.spyOn(db.membership, "findUnique").mockImplementation(((args: { where?: { id?: unknown } }) =>
+      args?.where?.id === seat.UnreadR ? Promise.reject(new Error("ZZ seam: the place cannot be read again")) : original(args as never)) as never);
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    let lines: string[] = [];
+    let answer: Awaited<ReturnType<typeof check>>;
+    try {
+      answer = await check("R", true);
+    } finally {
+      lines = logged.mock.calls.map((call) => inspect(call, { depth: 5 }));
+      logged.mockRestore();
+      // Left in place, handing every call to the client's own method, as the case above leaves its seam.
+      seam.mockImplementation(original as never);
+    }
+    expect(answer).toEqual({ ok: true, moved: 1, leftOut: [{ membershipId: seat.UnreadR, name: `${PREFIX} UnreadR`, studentCode: `ZMV-UnreadR-${String(STAMP).slice(-5)}`, left: false, reason: "COULD_NOT_WRITE" }] });
+    expect(await accountPen("MovesR")).toBe(first);
+    expect(await accountPen("UnreadR")).toBeNull();
+    expect(await owner.auditLog.count({ where: { schoolId: ids.R!, action: "pen.movedAtCheck" } })).toBe(1);
+    expect(lines.filter((line) => line.includes(ids.R!))).toHaveLength(1);
+    expect(lines.filter((line) => line.includes(first) || line.includes(second))).toEqual([]);
+  });
+
   it("the school's mark is written on the condition, in the write itself, that it is not yet as asked", async () => {
     await school("Q");
     for (const [tag, role] of [["AdminQ", "ADMIN"], ["HeadQ", "PRINCIPAL"]] as const) {

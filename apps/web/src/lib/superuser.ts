@@ -1004,9 +1004,10 @@ const stillOnRoll = (m: { role: string; status: string; leftAt: Date | null }) =
  * has not been joined into another. Every other number stays where it is and is listed with the reason it was kept back,
  * by the pupil's name and code and never the number; one where the account already holds that same number is neither.
  * The mark is read again first, and nothing moves where it is no longer set. Pupil by pupil, the place read again just
- * before the write, each number's write in a try of its own, the others going on; after each number moved, one log row at
- * the school, with no actor and no address. A failure of the reads before the first number moves nothing and the answer
- * says so. Each admin is told where something was left out.
+ * before the write, that read and each number's write in a try of its own, the others going on, a place that cannot be
+ * read again kept back as not written; after each number moved, one log row at the school, with no actor and no address.
+ * A failure of the reads before the pupils' own, of the mark, the records or the accounts that hold their numbers, moves
+ * nothing and the answer says so. Each admin is told where something was left out.
  */
 async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName: string, college: boolean): Promise<{ moved: number; leftOut: KeptPenLine[]; moveFailed?: boolean }> {
   try {
@@ -1036,8 +1037,16 @@ async function moveKeptPens(session: ActiveContext, schoolId: string, schoolName
           continue;
         }
         // The place is read again just before the write: a pupil who has left the roll since the records were read is kept back
-        // as left, and one whose place is no longer on the roll, though it has not been left, as that.
-        const placeNow = await db.membership.findUnique({ where: { id: r.studentMembershipId }, select: { role: true, status: true, leftAt: true } });
+        // as left, and one whose place is no longer on the roll, though it has not been left, as that. That read stands in a try
+        // of its own, as each write does: a place that cannot be read again is kept back as not written, the others going on.
+        let placeNow: { role: string; status: string; leftAt: Date | null } | null;
+        try {
+          placeNow = await db.membership.findUnique({ where: { id: r.studentMembershipId }, select: { role: true, status: true, leftAt: true } });
+        } catch (error) {
+          console.error("[superuser] a kept PEN's place could not be read again at the check", { schoolId, membershipId: r.studentMembershipId, error: error instanceof Error ? error.name : "unknown" });
+          leftOut.push(line("COULD_NOT_WRITE"));
+          continue;
+        }
         if (!placeNow || !stillOnRoll(placeNow)) {
           const left = placeNow ? placeNow.leftAt !== null : false;
           leftOut.push(line(left ? "LEFT" : "NOT_ON_ROLL", left));
