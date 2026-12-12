@@ -275,6 +275,12 @@ export async function waitingJoinCount(session: ActiveContext): Promise<number> 
  *
  * A PARENT'S ACCOUNT AND A MEMBER OF STAFF ARE STILL REFUSED, here as well
  * as when they asked: an account can change between the asking and the yes.
+ *
+ * AN ACCOUNT JOINED INTO ANOTHER IS NOT ADMITTED. Where the account that
+ * asked has been joined into another by the time of the yes, nobody is put
+ * on the roll: the request passes, waiting again, to the account the person
+ * now signs in with (`admit`, below), and the decider is asked to try again.
+ * The second yes is judged on that account, as every yes is.
  */
 export async function decideJoin(session: ActiveContext, requestId: string, decision: "APPROVE" | "DECLINE", reason?: string): Promise<void> {
   const scope = await decidable(session);
@@ -334,14 +340,18 @@ export async function decideJoin(session: ActiveContext, requestId: string, deci
     return;
   }
 
-  let membershipId: string;
+  let membershipId: string | null;
   try {
-    membershipId = await admit(scope.schoolId, request.userId, request.classId);
+    membershipId = await admit(scope.schoolId, request.userId, request.classId, request.id);
   } catch (error) {
     // Nobody was admitted, so the request goes back to waiting rather than reading "approved" over an empty roll.
     await db.joinRequest.updateMany({ where: { id: request.id, schoolId: scope.schoolId }, data: { status: "PENDING", decidedAt: null, decidedByMembershipId: null, declineReason: null } });
     throw error;
   }
+  // The account that asked has been joined into another: nobody was admitted, and admit has passed the request, waiting
+  // again, to the account the person now signs in with. Said here, after the catch, whose putting back is for a failure
+  // alone: the decision is to be made again, and is then judged on that account.
+  if (membershipId === null) throw new AccessError("common.tryAgain");
 
   await audit({
     schoolId: scope.schoolId,
@@ -373,19 +383,44 @@ export async function decideJoin(session: ActiveContext, requestId: string, deci
  * already on the roll is only enrolled; one who left comes back on the
  * membership they had, with a fresh code, and the certificate of their
  * leaving goes with the leaving.
+ *
+ * Nobody is put on the roll on an account that has been joined into another:
+ * the request (`requestId`) passes to the account the person now signs in
+ * with and waits there again, and the answer is null.
  */
-async function admit(schoolId: string, userId: string, classId: string | null): Promise<string> {
+async function admit(schoolId: string, userId: string, classId: string | null, requestId: string): Promise<string | null> {
   return forSchool(schoolId, () =>
     db.$tenantTransaction(async (rawTx) => {
       const tx = rawTx as typeof db;
       // The account's row is locked before the pupil's place is read or touched, as a joining of two accounts and an
       // intake row lock it (account-merge.ts, intake.ts), so that none of them waits on another in a circle; the lock
       // holds off every other writer of the row and no row that only names the account. Read under it, the date of birth
-      // is the account's as it stands, and an account that has been joined into another is not admitted: the approval
-      // fails, as its other failures do, with nothing written.
+      // is the account's as it stands, and an account that has been joined into another is not admitted: its request
+      // passes to the account the person now signs in with, as below.
       await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR NO KEY UPDATE`;
       const user = await tx.user.findUnique({ where: { id: userId }, select: { birthdate: true, mergedIntoUserId: true } });
-      if (!user || user.mergedIntoUserId) throw new Error("the account this request names is gone or has been joined into another");
+      if (!user) throw new Error("the account this request names is gone");
+      if (user.mergedIntoUserId) {
+        // The account the person now signs in with is the one this account was joined into or, where that one has itself
+        // been joined into another since, the last of them, found by plain reads: this transaction holds the row of the
+        // account that asked and of no other. The request passes to it by its own id and as this decision took it, marked
+        // approved, whatever account it names by now, and waits there again as it was asked. One request waits for a
+        // person, a school and a class (the index JoinRequest_one_pending): where that account has another waiting for
+        // this school and class, that one gives way to the request being decided, which the decider's page still holds.
+        let signsInWith = user.mergedIntoUserId;
+        for (let hop = 0; hop < 8; hop += 1) {
+          const next = await tx.user.findUnique({ where: { id: signsInWith }, select: { mergedIntoUserId: true } });
+          if (!next?.mergedIntoUserId) break;
+          signsInWith = next.mergedIntoUserId;
+        }
+        await tx.joinRequest.deleteMany({ where: { id: { not: requestId }, userId: signsInWith, schoolId, classId, status: "PENDING" } });
+        const passed = await tx.joinRequest.updateMany({
+          where: { id: requestId, schoolId, status: "APPROVED" },
+          data: { userId: signsInWith, status: "PENDING", decidedAt: null, decidedByMembershipId: null, declineReason: null },
+        });
+        if (passed.count !== 1) throw new Error("the request is no longer as this decision took it");
+        return null;
+      }
       const age = user.birthdate ? ageInYears(user.birthdate) : null;
       const existing = await tx.membership.findFirst({
         where: { userId, schoolId, role: "STUDENT" },

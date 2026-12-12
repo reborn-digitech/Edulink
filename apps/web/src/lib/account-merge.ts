@@ -6,6 +6,7 @@ import { fakePasswordWork, verifyPassword } from "./crypto";
 import { toDisplayLoginName, toLoginEmail } from "./login-name";
 import { loginIdentityKey } from "./passwords";
 import { consume, LOGIN_ATTEMPTS } from "./rate-limit";
+import { waitingCutoff } from "./request-expiry";
 import { forTenant, forUser } from "./tenant-context";
 import type { ActiveContext } from "./session";
 
@@ -38,10 +39,12 @@ import type { ActiveContext } from "./session";
  * leaving certificates, guardianships, and authorship of posts, comments,
  * reactions and remark messages; and (TA-039) conversations and their
  * messages, meeting bookings, placement applications' student and SSO
- * identities. A recruiter's account, session earnings and a live plan are
- * refused by name instead (`refusal.mergeHeldByPerson`). Two accounts are
- * joined only where their legal name, date of birth and PEN match (decision
- * 0013, rule 2; `joinFactsRefusal`).
+ * identities. A request to join a school that is still waiting follows once
+ * the joining is made (`carryWaitingRequests`). A recruiter's account, session
+ * earnings and a live plan are refused by name instead
+ * (`refusal.mergeHeldByPerson`). Two accounts are joined only where their
+ * legal name, date of birth and PEN match (decision 0013, rule 2;
+ * `joinFactsRefusal`).
  *
  * WHAT DOES NOT MOVE, each for its own reason:
  *   - Credentials — password, sessions, tokens, push subscriptions. They are
@@ -670,5 +673,64 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
     meta: { counts },
   });
 
+  // The joining is made. The other account's requests to join that are still waiting follow it, in a transaction of
+  // their own (below). Where that cannot be done the joining stands and answers as made, and such a request is passed on
+  // when it is approved (join-requests.ts, admit).
+  await carryWaitingRequests(other.userId, keeperId).catch((error) => console.error("[mergeAccounts] the waiting requests to join were not carried", error));
+
   return { ok: true, counts };
+}
+
+/**
+ * Carries the other account's requests to join that are still waiting to the
+ * account kept, once the joining has been made.
+ *
+ * A TRANSACTION OF ITS OWN, AFTER THE JOINING'S. A request is filed in the
+ * school it asks, where the account that asked need hold no place. The
+ * joining's own transaction is bound to the other account's schools and to no
+ * other, and what it moves by the account alone rests on that. So the
+ * requests' schools are bound here, for these statements alone: read out of
+ * the other account's own JoinRequest rows while bound to it, as the joining
+ * reads its places, they are ids the database returned and never the form's.
+ *
+ * ONE REQUEST WAITS FOR A PERSON, A SCHOOL AND A CLASS (the index
+ * JoinRequest_one_pending of the table's migration; the model in
+ * schema.prisma does not list it), whatever its age. A person who asked the
+ * same school and class from both accounts has asked once: the kept account's
+ * own request stands and the other account's is removed. One exception: where
+ * the kept account's own is past its thirty days and the other account's is
+ * not, its own stops waiting, as it would at a new ask (join-requests.ts,
+ * requestToJoin), and the other's is carried.
+ *
+ * ONLY A REQUEST STILL WAITING. One already decided, or marked as expired,
+ * stays where it is; and each write asks again, in the statement itself, that
+ * its request is still waiting, so that one a decision takes while this runs
+ * is left to that decision.
+ */
+async function carryWaitingRequests(otherId: string, keeperId: string): Promise<void> {
+  const asked = await forUser(otherId, () =>
+    db.joinRequest.findMany({ where: { userId: otherId, status: "PENDING" }, select: { schoolId: true } }),
+  );
+  const schoolIds = [...new Set(asked.map((row) => row.schoolId))];
+  if (schoolIds.length === 0) return;
+  const now = new Date();
+  const cutoff = waitingCutoff(now);
+  await forTenant({ schoolIds, userId: keeperId, joinCode: null, isSuperuser: false }, () =>
+    db.$tenantTransaction(async (rawTx) => {
+      const tx = rawTx as typeof db;
+      const select = { id: true, schoolId: true, classId: true, createdAt: true } as const;
+      const theirs = await tx.joinRequest.findMany({ where: { userId: otherId, status: "PENDING" }, select });
+      const own = await tx.joinRequest.findMany({ where: { userId: keeperId, status: "PENDING", schoolId: { in: schoolIds } }, select });
+      for (const request of theirs) {
+        const mine = own.find((row) => row.schoolId === request.schoolId && row.classId === request.classId);
+        if (!mine) continue;
+        if (mine.createdAt < cutoff && request.createdAt >= cutoff) {
+          await tx.joinRequest.updateMany({ where: { id: mine.id, status: "PENDING" }, data: { status: "EXPIRED", decidedAt: now } });
+        } else {
+          await tx.joinRequest.deleteMany({ where: { id: request.id, status: "PENDING" } });
+        }
+      }
+      await tx.joinRequest.updateMany({ where: { userId: otherId, status: "PENDING" }, data: { userId: keeperId } });
+    }),
+  );
 }

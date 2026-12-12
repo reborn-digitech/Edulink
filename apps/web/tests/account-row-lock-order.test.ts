@@ -160,18 +160,20 @@ describe("the account's row is taken first, and by a lock that holds off no row 
     expect({ approval: approved, row: admitted }, "the approval and the row, each as it ended").toEqual({ approval: "approved", row: "admitted" });
   }, 30_000);
 
-  it("the approval of a request whose account has been joined into another admits nobody, and the account joined away has no place at the school", async () => {
+  it("a request waiting on an account that is then joined into another is carried to the account kept, and its approval puts that account on the roll", async () => {
     const asker = await person("Refused");
     const kept = await person("RefusedKept", { name: `${PREFIX} Refused` });
     const asked = await request(asker, null);
     expect(await mergeAccounts(ctx(kept), { identifier: MAIL("refused"), password: PASSWORD })).toMatchObject({ ok: true });
-    await expect(decideJoin(office(), asked, "APPROVE"), "the approval is refused").rejects.toThrow("has been joined into another");
-    expect(await db.membership.count({ where: { userId: asker, schoolId: ids.school! } }), "places of the account joined away at the school").toBe(0);
-    expect((await db.joinRequest.findUniqueOrThrow({ where: { id: asked }, select: { status: true } })).status).toBe("PENDING");
-    expect(await db.auditLog.count({ where: { action: "student.join", actorUserId: asker } }), "admissions logged").toBe(0);
+    await decideJoin(office(), asked, "APPROVE");
+    const carried = await db.joinRequest.findUniqueOrThrow({ where: { id: asked }, select: { status: true, userId: true } });
+    expect({ status: carried.status, on: carried.userId === kept ? "the account kept" : carried.userId === asker ? "the account joined away" : "another account" }, "the request").toEqual({ status: "APPROVED", on: "the account kept" });
+    const made = await db.membership.findMany({ where: { userId: { in: [asker, kept] }, schoolId: ids.school! }, select: { userId: true, role: true, status: true } });
+    expect(made.map((place) => `${place.userId === kept ? "the account kept" : "the account joined away"}: ${place.role} ${place.status}`), "places at the school").toEqual(["the account kept: STUDENT ACTIVE"]);
+    expect([await db.auditLog.count({ where: { action: "student.join", actorUserId: kept } }), await db.auditLog.count({ where: { action: "student.join", actorUserId: asker } })], "admissions logged for the account kept, and for the account joined away").toEqual([1, 0]);
   }, 30_000);
 
-  it("the approval of a request to join reads under the account's lock whether the account has been joined into another", async () => {
+  it("the approval of a request to join reads under the account's lock whether the account has been joined into another: the request then waits again on the account kept, and a second approval puts that account on the roll", async () => {
     const asker = await person("Held");
     const kept = await person("HeldKept");
     const asked = await request(asker, null);
@@ -188,9 +190,13 @@ describe("the account's row is taken first, and by a lock that holds off no row 
       if (!released) await lock.release().finally(() => settled(approval));
       else await settled(approval);
     }
-    await expect(approval, "the approval is refused").rejects.toThrow("has been joined into another");
-    expect(await db.membership.count({ where: { userId: asker, schoolId: ids.school! } }), "places of the account joined away at the school").toBe(0);
-    expect((await db.joinRequest.findUniqueOrThrow({ where: { id: asked }, select: { status: true } })).status).toBe("PENDING");
+    await expect(approval, "the approval is to be made again").rejects.toThrow("common.tryAgain");
+    expect(await db.membership.count({ where: { userId: { in: [asker, kept] }, schoolId: ids.school! } }), "places of either account at the school").toBe(0);
+    const passed = await db.joinRequest.findUniqueOrThrow({ where: { id: asked }, select: { status: true, userId: true, decidedAt: true, decidedByMembershipId: true, declineReason: true } });
+    expect({ ...passed, userId: passed.userId === kept ? "the account kept" : "another account" }, "the request").toEqual({ status: "PENDING", userId: "the account kept", decidedAt: null, decidedByMembershipId: null, declineReason: null });
+    expect(await db.auditLog.count({ where: { action: "student.join", actorUserId: { in: [asker, kept] } } }), "admissions logged").toBe(0);
+    await decideJoin(office(), asked, "APPROVE");
+    expect(await db.membership.count({ where: { userId: kept, schoolId: ids.school!, role: "STUDENT", status: "ACTIVE" } }), "the kept account's place, after the second approval").toBe(1);
   }, 30_000);
 
   it("the approval of a request to join reads the account's date of birth under its lock", async () => {
