@@ -6,7 +6,8 @@
  * (src/lib/account-merge.ts), so that none of them waits on another in a circle. Under the account's lock each reads the
  * pupil's rows again as they stand. The undo writes nothing where the place is no longer that account's. An admission takes
  * that lock wherever its PEN named an account, writes nothing where the account has since been joined into another or
- * closed, and reads the pupil's place at the school only then. A work refused so is to be tried again.
+ * closed, and reads the pupil's place at the school only then: a left place is taken up again, and a place on the school's
+ * roll is answered as already on the roll, nothing written. A work refused because the account changed is to be tried again.
  *
  * As the database's owner (tests/setup.ts). Each wait is held by a real lock: a transaction of the case's own holds one of the
  * pupil's rows until the case lets it go, the account's row by the lock a joining takes on it and a place by the lock a
@@ -319,7 +320,7 @@ describe("under the account's lock the pupil's rows are read again as they stand
     expect(await after(pupil, nobody, application)).toEqual({ place: pupil.account.id, places: 1, records: 0, logged: 0, application: WAITING });
   }, 30_000);
 
-  it("an admission reads the pupil's place at the school under the account's lock: a place that came to the account while it waited is taken up again", async () => {
+  it("an admission reads the pupil's place at the school under the account's lock: a left place that came to the account while it waited is taken up again", async () => {
     const gives = await leaver("Gives", 81);
     const takes = await another("Takes", 82);
     const application = await accepted("Takes", 82);
@@ -328,5 +329,23 @@ describe("under the account's lock the pupil's rows are read again as they stand
     expect(seen.ended).toMatchObject({ studentMembershipId: gives.place.id });
     expect(await stands(gives)).toEqual({ onRoll: true, alumnusClosed: true, record: "READMITTED" });
     expect(await after(gives, takes, application)).toMatchObject({ place: takes, places: 1, application: { status: "ADMITTED", admittedMembershipId: gives.place.id } });
+  }, 30_000);
+
+  it("an admission whose account came to hold a place on the school's roll while it waited is answered as already on the roll, and writes nothing", async () => {
+    const takes = await another("TakesOnRoll", 83);
+    const application = await accepted("TakesOnRoll", 83);
+    const code = `STU-ZRO83${TAIL.slice(-5)}`;
+    let place = "";
+    const madeMeanwhile: Write = async (tx) => {
+      place = (await tx.membership.create({ data: { userId: takes, schoolId: ids.school!, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: day(TODAY) }, select: { id: true } })).id;
+    };
+    const seen = await whileItWaits({ table: "User", id: takes }, madeMeanwhile, () => admit(office(), application, { classId: ids.class! }));
+    expect(seen).toEqual({ waited: 1, ended: "refused: admissions.refuseAlreadyOnRoll" });
+    expect(await db.membership.findUniqueOrThrow({ where: { id: place }, select: { status: true, leftAt: true, studentCode: true, joinedAt: true } })).toEqual({ status: "ACTIVE", leftAt: null, studentCode: code, joinedAt: day(TODAY) });
+    expect(await db.membership.count({ where: { schoolId: ids.school!, role: "STUDENT", userId: takes } })).toBe(1);
+    expect(await db.enrollment.count({ where: { studentMembershipId: place } })).toBe(0);
+    expect(await db.pupilRecord.count({ where: { studentMembershipId: place } })).toBe(0);
+    expect(await db.auditLog.count({ where: { schoolId: ids.school!, targetId: { in: [place, application] } } })).toBe(0);
+    expect(await db.application.findUniqueOrThrow({ where: { id: application }, select: { status: true, admittedMembershipId: true } })).toEqual(WAITING);
   }, 30_000);
 });

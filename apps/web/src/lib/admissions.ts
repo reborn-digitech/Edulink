@@ -1097,7 +1097,10 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     // A pupil who once left this school and comes back through the PEN takes their old membership up again: one row per
     // person and school, as the schema says. The place is read under the account's lock, and so as it stands once a
     // joining that held the account has ended.
-    const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true } }) : null;
+    const prior = existingUserId ? await tx.membership.findUnique({ where: { userId_schoolId_role: { userId: existingUserId, schoolId: caller.schoolId, role: "STUDENT" } }, select: { id: true, status: true, leftAt: true } }) : null;
+    // A place on the school's roll found here, one that came to the account after the roll was asked before the
+    // transaction, is answered as that asking answers it: the pupil is already on the roll, and nothing is written.
+    if (prior && prior.leftAt === null && (prior.status === "ACTIVE" || prior.status === "PENDING")) throw new AccessError("admissions.refuseAlreadyOnRoll");
     const membership = prior
       ? await tx.membership.update({ where: { id: prior.id }, data: { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, studentCode: code, joinedAt: todayIso }, select: { id: true } })
       : await tx.membership.create({ data: { userId: user.id, schoolId: caller.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code, joinedAt: todayIso }, select: { id: true } });
