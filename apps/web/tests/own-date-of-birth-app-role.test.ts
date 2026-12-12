@@ -7,9 +7,10 @@
  * was at another school or college here, or who has a child at one, does not enter or change their own there either.
  * A date typed when accepting an invitation is kept by a new account; for an account the address already has it is not
  * written where the account is a student's, nor, at a school not checked, for such a person: the stored mark is then
- * written as for an invitation with no date typed, the rest of the acceptance goes through, and the person is told in
- * the app that the date was not kept. A date typed for an address whose account is not the one the acceptance asked
- * about is not written: nothing is, and the person is asked to try again.
+ * written as for an invitation with no date typed, the rest of the acceptance goes through, and, where the date would
+ * otherwise have been written and differs from the account's, the person is told in the app that it was not kept. A
+ * date typed for an address whose account is not the one the acceptance asked about is not written: nothing is, and
+ * the person is asked to try again.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts): a person's places
  * at other schools, and a school's mark, are read only under the binding each read gives itself. A page, a door and an
@@ -520,6 +521,11 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     expect(await accept((await invited(asStaff, "U", "TEACHER")).token, ADULT), "a teacher's invitation").toMatchObject({ ok: true });
     expect(await dateOf(asStaff), "no date, and the mark as it was").toEqual({ birthdate: null, isMinor: false });
     expect(await told(asStaff)).toEqual([{ schoolId: ids.U!, title: N0, body: N3("U"), bodyKey: "notifBody.birthdateNotKeptNotChecked", url: "/teacher/profile" }]);
+    const asStaffMinor = await person("ElsewhereInvitedAsStaffMinor", { isMinor: true });
+    await seat(asStaffMinor, "O", "TEACHER");
+    expect(await accept((await invited(asStaffMinor, "U", "TEACHER")).token, ADULT), "a teacher's invitation, the mark under eighteen").toMatchObject({ ok: true });
+    expect(await dateOf(asStaffMinor), "no date, and the mark as it was").toEqual({ birthdate: null, isMinor: true });
+    expect(await told(asStaffMinor)).toEqual([{ schoolId: ids.U!, title: N0, body: N3("U"), bodyKey: "notifBody.birthdateNotKeptNotChecked", url: "/teacher/profile" }]);
     const unproved = await person("ElsewhereNeverProved", { emailVerifiedAt: null, birthdate: born("2012-02-12"), isMinor: true });
     await seat(unproved, "O", "TEACHER");
     expect(await accept((await invited(unproved, "U", "TEACHER")).token, ADULT), "the address never proved").toMatchObject({ ok: true });
@@ -576,7 +582,39 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     expect({ place: await placesOf(arrived, "C", "STUDENT"), invitation: await invitation(id) }).toEqual({ place: 1, invitation: "ACCEPTED" });
   }, 60_000);
 
-  it("the school the sentence names is one whose office can add or change the date, and the sentence that it can once the school is checked is given only where no office can until then", async () => {
+  it("where a date is typed and the account asked about leaves the address before the acceptance is written, a new account made there keeps the date; where another account comes to the address, nothing is written and the person is asked to try again (a guard)", async () => {
+    const gone = await person("GoneStudent", { emailVerifiedAt: null, birthdate: born("2012-02-12"), isMinor: true });
+    await seat(gone, "O", "STUDENT");
+    const address = mails.get(gone)!;
+    const first = await invited(gone, "C", "TEACHER");
+    BETWEEN.reads = async () => {
+      addresses.add(MAIL("gone-moved"));
+      await owner.user.update({ where: { id: gone }, data: { email: MAIL("gone-moved") } });
+    };
+    expect(await accept(first.token, ADULT), "the account asked about gone").toMatchObject({ ok: true });
+    const made = await owner.user.findUniqueOrThrow({ where: { email: address }, select: { id: true } });
+    people.push(made.id);
+    expect(made.id).not.toBe(gone);
+    expect(await dateOf(made.id), "the new account keeps the typed date").toEqual({ birthdate: ADULT, isMinor: false });
+    expect(await dateOf(gone), "the account asked about, as it was").toEqual({ birthdate: "2012-02-12", isMinor: true });
+    expect(await told(made.id)).toEqual([]);
+    const other = await person("OtherBefore", { emailVerifiedAt: null, birthdate: born("2012-02-12"), isMinor: true });
+    await seat(other, "O", "STUDENT");
+    const otherAddress = mails.get(other)!;
+    const second = await invited(other, "C", "TEACHER");
+    let came = "";
+    BETWEEN.reads = async () => {
+      addresses.add(MAIL("other-moved"));
+      await owner.user.update({ where: { id: other }, data: { email: MAIL("other-moved") } });
+      came = (await owner.user.create({ data: { name: `${PREFIX} Came`, email: otherAddress, prefs: "{}", isTestFixture: true, passwordHash: hash, emailVerifiedAt: new Date(), isMinor: false }, select: { id: true } })).id;
+      people.push(came);
+    };
+    expect(await accept(second.token, ADULT), "another account at the address").toEqual({ ok: false, errors: { _form: TRY_AGAIN } });
+    expect(await dateOf(came)).toEqual({ birthdate: null, isMinor: false });
+    expect({ place: await placesOf(came, "C", "TEACHER"), invitation: await invitation(second.id) }).toEqual({ place: 0, invitation: "PENDING" });
+  }, 60_000);
+
+  it("which school the sentence names, preferring a school where the reader studies and the page's own, and the sentence that the office can once the school is checked given only where the limit holds at every school where the reader holds a place", async () => {
     const reader = async (tag: string, places: [At, string, { left?: boolean; held?: number }?][]) => {
       const account = await person(tag, { isMinor: true });
       for (const [at, role, how] of places) await seat(account, at, role, how ?? {});

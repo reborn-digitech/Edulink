@@ -216,9 +216,12 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
    * A date the person typed that we cannot read is refused — quietly storing
    * null would put them on no calendar and give a guardian nothing to claim
    * against, and they would never find out why. A date that can be read is
-   * kept by a new account; for an account the address already has, it is
-   * kept or not as the two questions below answer, and where it is not kept
-   * the person is told in the app.
+   * kept by a new account (a parent's invitation asks for none and writes
+   * none). On an account the address already has, it is written only where
+   * the two questions below let it be, and, where the address was proved
+   * before, only where the account holds no date; where the questions stop a
+   * date that would otherwise have been written, and it differs from the date
+   * on the account, the person is told in the app.
    */
   let birthDate: Date | null = null;
   if (birthdate && birthdate.trim().length > 0) {
@@ -245,7 +248,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
       return { ok: false, errors: { _form: t("invite.couldNotComplete") } };
     }
   }
-  // The typed date as an account that exists may take it: none where it is not kept. A new account takes the typed date.
+  // The typed date as an account that exists may take it: none where it is not kept. A new account takes it, on any
+  // invitation but a parent's, which writes none.
   const keptDate = notKept === null ? birthDate : null;
 
   // TA-242: whether the person is a minor, as the class-code join, the intake and the admission decide it — from the
@@ -375,9 +379,10 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         where: { email },
         select: { id: true },
       });
-      // A TYPED DATE IS WRITTEN ONLY ONTO THE ACCOUNT IT WAS ASKED ABOUT. Where the account read here is not the one
-      // the questions above were asked of, nothing is written and the person is asked to try again; the next try asks
-      // about the account the address then has.
+      // A TYPED DATE IS WRITTEN ONLY ONTO THE ACCOUNT IT WAS ASKED ABOUT, OR ONTO AN ACCOUNT MADE HERE. Where a date
+      // was typed and an account read here is not the one the questions above were asked of, nothing is written and
+      // the person is asked to try again; the next try asks about the account the address then has. Where none is
+      // read here, an account made below keeps the typed date.
       if (birthDate && existing && existing.id !== (holder?.id ?? null)) throw new Error("ACCOUNT_CHANGED");
 
       // THE ACCOUNT'S ROW FIRST, where the address already has an account: locked before the person's place is read or
@@ -452,8 +457,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         // transferring pupil's birthday was lost on the way in, and a parent
         // needs exactly that date to claim them. Fill what is empty; never
         // overwrite what the person already set elsewhere. A date this account
-        // may not take (above) is not written, and the person is told that it
-        // was not kept.
+        // may not take (above) is not written; where the account holds no
+        // date, the person is told that it was not kept.
         const profile = await tx.user.findUniqueOrThrow({
           where: { id: user.id },
           select: { birthdate: true, bio: true },

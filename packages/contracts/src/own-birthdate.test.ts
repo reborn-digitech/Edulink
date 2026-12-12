@@ -52,7 +52,7 @@ describe("a person's own date of birth: the sentences drawn in place of the fiel
     expect(refusal({ reason: "SCHOOL_NOT_CHECKED", college: true, afterCheck: false })).toBe("common.birthdateNotUntilCheckedCollege");
   });
 
-  it("the two profile answers carry the coded reason, and an answer without it parses as before (a guard)", () => {
+  it("the two profile answers carry the coded reason, and an answer without it parses as before", () => {
     const lock = { reason: "STUDENT", college: false, afterCheck: true };
     expect(familyStudentProfileSchema.parse({ ...STUDENT_PROFILE, birthdateLock: lock })).toMatchObject({ birthdateLock: lock });
     expect(staffProfileSchema.parse({ ...STAFF_PROFILE, user: { ...STAFF_PROFILE.user, birthdateLock: lock } }).user).toMatchObject({ birthdateLock: lock });

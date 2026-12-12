@@ -6,8 +6,8 @@ import type { ActiveContext } from "@/lib/session";
 
 /**
  * Who may write a date of birth: the office, for a member of its school,
- * audited and told. A person's own date of birth is held by
- * tests/own-date-of-birth-app-role.test.ts.
+ * audited and told. A person's own date of birth, but for the floor of
+ * 1900, is held by tests/own-date-of-birth-app-role.test.ts.
  */
 
 const db = new PrismaClient();

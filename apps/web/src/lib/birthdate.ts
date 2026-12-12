@@ -225,23 +225,23 @@ async function collegeForm(schoolId: string): Promise<boolean> {
  * to point 32, clauses (b) and (e)). One helper for every place that draws or tells those sentences; it is asked with
  * the reader and the school that the page, or the invitation, is of.
  *
- * The sentence names a school whose office can add or change the reader's date: one where the reader holds a place
- * that the office's writer finds, of any role but a former pupil's; where rule 1's limit does not hold for the reader;
- * and whose only active member of the office is not the reader. Of those, a school where the reader studies comes
+ * The sentence names a school whose office can add or change the reader's date: one where the reader holds a place,
+ * not left and not removed, of any role but a former pupil's; where rule 1's limit does not hold for the reader; and
+ * whose only active member of the office is not the reader. Of those, a school where the reader studies comes
  * first, the page's own before another and then the place held longest; then the page's own school; then any other,
  * the place held longest first. Where there is none, it names the page's own school if the reader studies there, else
  * the school of the place of study held longest.
  *
  * The second sentence follows only where no office can until a check: where the limit holds for the reader at every
- * school at which the office's writer finds a place of theirs, a former pupil's among them, and the reader is not the
- * only active member of the office of the school named.
+ * school at which they hold a place, not left and not removed, of any role, and the reader is not the only active
+ * member of the office of the school named.
  *
  * The reader's places are read under their own binding, each school's mark and its office under that school's own. It
  * refuses to be asked from inside a tenant transaction's work, as the reads it rests on do.
  */
 export async function ownBirthdateLock(userId: string, pageSchoolId: string): Promise<OwnBirthdateLock> {
   if (isInTenantTransaction()) throw new Error("ownBirthdateLock: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
-  // Every place of the reader's that an office's writer finds, the one held longest first.
+  // Every place of the reader's, not left and not removed, the one held longest first.
   const places = await forUser(userId, () =>
     db.membership.findMany({ where: { userId, leftAt: null, status: { not: "REMOVED" } }, select: { schoolId: true, role: true, status: true }, orderBy: [{ joinedAt: "asc" }, { id: "asc" }] }),
   );
@@ -294,7 +294,7 @@ export async function tellTypedBirthdateNotKept(input: { userId: string; schoolI
   );
 }
 
-/** A person sets their own date of birth, within the rule above: refused by the gate before anything is read or written. */
+/** A person sets their own date of birth, within the rule above: refused by the gate before anything is written. */
 export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Promise<BirthdateResult> {
   const gate = await mayEditOwnBirthdate(ctx);
   if (!gate.editable) return { ok: false, errorKey: ownBirthdateRefusal(gate.lock ?? { reason: "STUDENT", college: ctx.schoolId ? await collegeForm(ctx.schoolId) : false, afterCheck: false }) };
