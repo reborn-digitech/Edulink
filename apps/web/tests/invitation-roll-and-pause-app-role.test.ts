@@ -3,15 +3,15 @@
  * to a place; src/app/(app)/admin/invites/actions.ts createInvites, which the door POST /api/v1/admin/people/invites
  * calls), AS THE APPLICATION ROLE. A person whose access a school has paused, in the invited role or in any other role
  * they hold there and have not left, is refused before anything is written, with a sentence that names the school; the
- * invitation stays pending and is accepted once the office has restored the person's access. A place that had been left
- * is taken back with no pause left on it: a pupil's with a new code, the former-pupil place closed, the leaving record
- * closed as readmitted with its serial kept and a leaving still scheduled for it removed; a member of staff's with none
- * of those. Where the address already has an account, its row is locked before the person's place is read or written,
- * the place is written only as it was read, and a returning pupil's rows are written in one order: the place, the
- * former-pupil place, the leaving record, the scheduled leaving. An account that has been joined into another, or
- * closed, is given no place, and the invitation is marked accepted only while it still waits. The office's form skips a
- * place of the invited role that has not been left, whether active, waiting or paused, and sends to a person who has
- * left.
+ * invitation stays pending and can be accepted once the office has restored the person's access. A place that had
+ * been left is taken back with no pause left on it: a pupil's with a new code, the former-pupil place closed, the
+ * leaving record closed as readmitted with its serial kept and a leaving still scheduled for it removed; a member of
+ * staff's with none of those. Where the address already has an account, its row is locked before the person's place
+ * is read or written, the place is written only as it was read, and a returning pupil's rows are written in one order:
+ * the place, the former-pupil place, the leaving record, the scheduled leaving. An account that has been joined into
+ * another, or closed, is given no place, and the invitation is marked accepted only while it still waits. The office's
+ * form skips a place of the invited role that has not been left, whether active, waiting or paused, and sends to a
+ * person who has left.
  *
  * Most suites connect as the OWNER (tests/setup.ts), which reads and writes every school's rows whatever is bound. Here
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts), so each statement
@@ -155,7 +155,7 @@ async function stands(pupil: Pupil) {
   return {
     place: place.leftAt ? `${place.status}, left` : place.status,
     pause: place.suspendedAt || place.suspendedReason ? "a pause's fields" : "no pause's fields",
-    code: place.studentCode === pupil.code ? "the code it had" : "a new code",
+    code: place.studentCode === null ? "no code" : place.studentCode === pupil.code ? "the code it had" : "a new code",
     alumnus: alumnus.leftAt ? "closed" : "open",
     record: record.studentMembershipId === null && record.formerMembershipId === pupil.place ? `${record.supersededReason}, serial ${record.serial === pupil.serial ? "kept" : "changed"}` : "live",
     departure: (await owner.scheduledDeparture.count({ where: { id: pupil.departure } })) === 1 ? "scheduled" : "removed",
@@ -335,7 +335,7 @@ afterAll(async () => {
   if (schools.length > 0 || people.length > 0) {
     const mine = [...addresses];
     // The allowances and the mails of this suite's own callers and addresses, each by its own value.
-    for (const caller of callers) await owner.rateLimit.deleteMany({ where: { bucket: { contains: caller } } });
+    if (callers.length > 0) await owner.rateLimit.deleteMany({ where: { bucket: { in: callers.flatMap((caller) => [`invite-accept:${caller}`, `login-addr:${caller}`]) } } });
     if (typed.size > 0) await owner.rateLimit.deleteMany({ where: { bucket: { in: [...typed].map((address) => `login:${address}`) } } });
     if (mine.length > 0) await owner.outboundEmail.deleteMany({ where: { to: { in: mine } } });
     await owner.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: people } }, { targetId: { in: people } }] } });
@@ -508,7 +508,7 @@ describe.skipIf(!ENV.appUser)("an invitation's acceptance and the school's roll,
     expect(await accept(token, { as: account }), "the second answer").toEqual({ ok: false, errors: { _form: PAUSED_AT("one") } });
   }, 30_000);
 
-  it("and a leaving recorded meanwhile is not written over: nothing is written and the person is asked to try again; tried again, the pupil is taken back with the three closings", async () => {
+  it("and a leaving recorded meanwhile is not written over: nothing is written and the person is asked to try again; tried again, the pupil is taken back, the former-pupil place and the leaving record closed", async () => {
     const account = await person("LeftMeanwhile");
     const place = await seat(account, "STUDENT");
     const code = codeOf(seq);
@@ -648,6 +648,14 @@ describe.skipIf(!ENV.appUser)("an invitation's acceptance and the school's roll,
     const to = [mails.get(active)!, mails.get(waiting)!, mails.get(pausedLeft.account)!];
     expect(await send("STUDENT", to), "the form's answer").toEqual({ sent: 1, outcomes: [SKIPPED, SKIPPED, "sent"] });
     expect(await Promise.all(to.map(sentTo)), "what the form left for the three addresses").toEqual([{ waiting: 0, mails: 0 }, { waiting: 0, mails: 0 }, { waiting: 1, mails: 1 }]);
+  }, 30_000);
+
+  it("it sends a pupil's invitation to a person whose place here is of another role, as before (a guard)", async () => {
+    const account = await person("FormOtherRole");
+    await seat(account, "TEACHER");
+    const address = mails.get(account)!;
+    expect(await send("STUDENT", [address]), "the form's answer").toEqual({ sent: 1, outcomes: ["sent"] });
+    expect(await sentTo(address), "what the form left for the address").toEqual({ waiting: 1, mails: 1 });
   }, 30_000);
 
   it("at the door POST /api/v1/admin/people/invites a paused pupil's row comes back skipped with its reason", async () => {

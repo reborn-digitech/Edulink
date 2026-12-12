@@ -349,7 +349,7 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
 
       // THE ACCOUNT'S ROW FIRST, where the address already has an account: locked before the person's place is read or
       // written, as the approval of a request to join, an intake row, an admission, the undo of a leaving and a joining
-      // of two accounts lock it, so that none of them waits on another in a circle. The lock holds off every other
+      // of two accounts lock it. The lock holds off every other
       // writer of the account's row and every other such lock; it holds off no row that only names the account. An
       // account made here, below, takes no such lock. Under the lock the account is read again, and what follows
       // decides on that reading. An account that has been joined into another, or closed, is given no place: nothing
@@ -368,8 +368,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         // A PAUSE STANDS UNTIL THE OFFICE LIFTS IT. A person whose access the school has paused, in the invited role or
         // in any other role they hold here and have not left, is refused before anything is written: lifting a pause is
         // the office's own act, with its own row in the school's log (membership.reinstate). The invitation stays
-        // pending, and is accepted once the office has restored the person's access. A place that has been left is no
-        // pause on the roll: it is taken back below, whatever its status.
+        // pending, and can be accepted once the office has restored the person's access. A place that has been left is
+        // no pause on the roll: it is taken back below, whatever its status.
         const places = await tx.membership.findMany({
           where: { userId: existing.id, schoolId: invite.schoolId },
           select: { id: true, role: true, status: true, leftAt: true },
@@ -470,8 +470,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
       // (alumni-membership.ts); the leaving record is closed, kept on the register with its serial and marked
       // readmitted (school-record.ts); and a leaving still scheduled for the place is removed. One order of a returning
       // pupil's rows, after the account's: the place, the former-pupil place, the leaving record, the scheduled
-      // leaving, as the undo of a leaving and an admission take them. A member of staff's place is taken up again with
-      // none of these.
+      // leaving, as an admission takes them, the undo of a leaving taking the first three in the same order. A member
+      // of staff's place is taken up again with none of these.
       if (place && place.leftAt && invite.role === "STUDENT") {
         await closeAlumnus(tx as unknown as Parameters<typeof closeAlumnus>[0], user.id, invite.schoolId);
         await closeLeavingRecord(tx, invite.schoolId, place.id, "READMITTED");
