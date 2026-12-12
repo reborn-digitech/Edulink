@@ -34,7 +34,7 @@ import type { ActiveContext } from "./session";
  * the boundary the rest of this codebase spends its effort holding. So the proof
  * is the old account's password: you have to be able to sign in to both.
  *
- * WHAT MOVES is everything keyed to the PERSON: memberships (and therefore, for
+ * WHAT MOVES, of what is keyed to the PERSON: memberships (and therefore, for
  * free, every mark, register, report card and enrolment hanging off them),
  * leaving certificates, guardianships, and authorship of posts, comments,
  * reactions and remark messages; and (TA-039) conversations and their

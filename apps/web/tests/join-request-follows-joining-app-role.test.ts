@@ -11,9 +11,10 @@
  * Most suites connect as the OWNER (tests/setup.ts), which reads and writes every school's rows whatever is bound. Here
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts), so a request is
  * written only where the work is bound to its school, and read only there or where the work is bound to its account.
- * Each piece of work runs under the binding its request would have: the person's own, with no school, for a joining; the
- * office's school for a decision; and the session's own, from its cookie, at the door and in the page's action. Set-up,
- * clean-up and every read-back go through a second, owner client. Skipped where the configuration has one role.
+ * Each piece of work runs under the binding its request would have: the person's own, with no school, for a joining, as
+ * for a person whose session names no school; the office's school for a decision; and the session's own, from its
+ * cookie, at the door and in the page's action. Set-up, clean-up and every read-back go through a second, owner client.
+ * Skipped where the configuration has one role.
  *
  * Where a case has work wait, the wait is held by a real lock: a transaction of the case's own, as the owner, holds a
  * row until the case lets it go, and may write in it first. Each wait is short beside the product transactions' own time
@@ -293,7 +294,7 @@ describe.skipIf(!ENV.appUser)("a request to join that is still waiting follows a
       joining = join();
       joining.catch(() => undefined);
       expect(await waitBehind(lock.pid, 1, watch(joining)), "the carry waits on the request").toBe(1);
-      // What a decision's first write leaves on the request, written while the carry waits.
+      // What a decision leaves on the request when it takes it, written while the carry waits.
       await lock.release((tx) => tx.joinRequest.update({ where: { id: theirs }, data: { status: "APPROVED", decidedAt: new Date() }, select: { id: true } }));
       released = true;
     } finally {
@@ -314,7 +315,7 @@ describe.skipIf(!ENV.appUser)("a request to join that is still waiting follows a
       joining = join();
       joining.catch(() => undefined);
       expect(await waitBehind(lock.pid, 1, watch(joining)), "the joining waits on the other account's row").toBe(1);
-      // The approval takes the request by its first write, and then waits for the account's row behind the joining.
+      // The approval takes the request, and then waits for the account's row behind the joining.
       approval = approve(asked);
       approval.catch(() => undefined);
       expect(await waitBehind(lock.pid, 2, watch(approval)), "the approval waits behind the joining").toBe(2);
@@ -416,7 +417,7 @@ describe.skipIf(!ENV.appUser)("a request to join that is still waiting follows a
     let approval: Promise<unknown> = Promise.resolve();
     let released = false;
     try {
-      // The approval reads the request on the other account, and its first write then waits on the request's row.
+      // The approval reads the request on the other account, and its taking of it then waits on the request's row.
       approval = approve(asked);
       approval.catch(() => undefined);
       expect(await waitBehind(lock.pid, 1, watch(approval)), "the approval waits on the request").toBe(1);
