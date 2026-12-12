@@ -6,7 +6,7 @@
  * post, a student's place or a former pupil's row makes the person under eighteen, whatever the mark stored on the
  * account says. Anyone else is read by that mark.
  *
- * Held here in each place that decides for a student: a plan's offer and the ask of a parent, a guardian's offer and
+ * Held here in each place that holds a student's place: a plan's offer and the ask of a parent, a guardian's offer and
  * the family's reads, a seat at a session, a permission slip, hostel leave, a placement, what a guardian sees of a
  * college student, the end of a guardian's link and a guardian's claim, the notices of an incident and of a
  * certificate, a competition entry and the assistant; and for a former pupil in joining the directory, in being made a
@@ -555,7 +555,7 @@ describe.skipIf(!ENV.appUser)("who counts as under eighteen, as the application 
   }, 30_000);
 
   for (const { mark, said } of MARKS) {
-    describe(`in each place that decides for a student, one with no date of birth on record is read as under eighteen, ${said}`, () => {
+    describe(`in each place that holds a student's place, a student with no date of birth on record is read as under eighteen, ${said}`, () => {
       it("buying a plan: their own offer is to ask a parent, never to pay, and the ask is taken", () => plan(mark), 60_000);
       it("a guardian's child: the guardian's offer is never that the child buys their own, and at a college the guardian reads the family's pages with no grant", () => guardiansChild(mark), 60_000);
       it("a seat at a session: a free one waits for a guardian's consent, and a priced one is not the student's to pay", () => aSeat(mark), 60_000);

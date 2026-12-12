@@ -140,7 +140,8 @@ export async function countsUnderEighteenById(userId: string, timeZone: string =
  * above on India's day (BIRTHDAY_ZONE, the day the daily check turns on) and writes only where the answer is not the
  * mark, on the condition that the mark and the date of birth still stand as it read them. After a write it reads the
  * account and its facts once more and writes again where the answer is no longer the mark, two passes at most. Where a
- * write fails the event stands and the failure is logged.
+ * write fails the event stands and the failure is logged. The restoring of a school alone calls it before its own row
+ * in the log: after the transaction that reopens the places and before the last one, which writes the restore's row.
  *
  * A STATEMENT THAT ITSELF FIXES THE ANSWER STATES THE MARK BY THE SAME RULE: the create of a new account
  * (markOfNewAccount) and a statement that writes a date of birth (markOfDate). An event that gives an account with no

@@ -1,8 +1,9 @@
 /**
  * THE MARK STORED ON AN ACCOUNT FOLLOWS THE RULE, AS THE APPLICATION ROLE (decision 0012's amendment to point 32,
  * clauses (g), (j) and (k); decision 0013, rule 1). The mark (User.isMinor) is a copy of the rule's answer for who counts
- * as under eighteen, kept for the readers that know an account alone: a phone notification's words, and the alumni
- * directory's list. One writer writes it for an account that exists, after each event that changes what decides it: a
+ * as under eighteen, kept for the readers that know an account alone, a phone notification's words and the alumni
+ * directory's list among them. One writer writes it for an account that exists, after each event that changes what
+ * decides it: a
  * date of birth added, changed or cleared; a student's place or a staff post begun; two accounts joined; a school's
  * check given or withdrawn; a person coming to be at another school or college here, or to have a child at one; and a
  * place or a guardian's link that made them so taken off the record. A statement that itself fixes the answer states
@@ -475,11 +476,17 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
     const teacher = await person("LeaverTeacher");
     const second = await seat(teacher, "O", "STUDENT");
     await seat(teacher, "C", "TEACHER");
-    for (const leaving of [place, second]) expect(await asOffice("O", (ctx) => recordDeparture(ctx, leaving, { reason: "LEFT" })), "the leaving").toMatchObject({ ok: true });
+    const adult = await person("LeaverAdult");
+    const third = await seat(adult, "O", "STUDENT");
+    await seat(adult, "C", "TEACHER");
+    for (const leaving of [place, second, third]) expect(await asOffice("O", (ctx) => recordDeparture(ctx, leaving, { reason: "LEFT" })), "the leaving").toMatchObject({ ok: true });
     await marked(pupil, false);
     await marked(teacher, false);
+    await marked(adult, true);
     expect(await asOffice("O", (ctx) => undoDeparture(ctx, place)), "the undo").toMatchObject({ ok: true });
     expect(await mark(pupil), "a pupil with no date of birth").toBe(true);
+    expect(await asOffice("O", (ctx) => undoDeparture(ctx, third)), "the undo").toMatchObject({ ok: true });
+    expect(await mark(adult), "a pupil whom a staff post makes an adult").toBe(false);
     const lines = await failing([teacher], async () => {
       expect(await asOffice("O", (ctx) => undoDeparture(ctx, second)), "the undo").toMatchObject({ ok: true });
     });
@@ -496,6 +503,9 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
     const teacher = await person("RestoredTeacher");
     await seat(teacher, "X", "STUDENT");
     await seat(teacher, "C", "TEACHER");
+    const adult = await person("RestoredAdult", { isMinor: true });
+    await seat(adult, "X", "STUDENT");
+    await seat(adult, "C", "TEACHER");
     expect(await asOperator(() => removeSchool(operator(), ids.X!)), "the removal").toMatchObject({ ok: true });
     await marked(pupil, false);
     await marked(teacher, false);
@@ -503,6 +513,7 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
       expect(await asOperator(() => restoreSchool(operator(), ids.X!)), "the restore").toMatchObject({ ok: true });
     });
     expect((await owner.school.findUniqueOrThrow({ where: { id: ids.X! }, select: { removedAt: true } })).removedAt, "the school stands again").toBeNull();
+    expect(await mark(adult), "a pupil whom a staff post makes an adult").toBe(false);
     expect(lines, "the failure's line").toHaveLength(1);
     expect(lines[0]).toContain("superuser.school.restore");
     expect(await mark(pupil), "a pupil with no date of birth").toBe(true);
@@ -592,7 +603,7 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
     expect(lines, "the failure's line").toHaveLength(1);
     expect(lines[0]).toContain(ids.V!);
     expect(lines[0], "the line holds the error's name and none of its words").not.toContain("made to fail");
-    expect(staffMark, "the mark of a member of staff, not written").toBe(true);
+    expect(staffMark, "the mark of a member of staff, as it stood").toBe(true);
   }, 60_000);
 
   it("after it writes, the writer of the stored mark reads the account and its facts once more, and writes again where the answer has changed", async () => {
@@ -603,7 +614,7 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
     fault(async (at, id) => {
       if (at !== "write" || id !== teacher || withdrawn > 0) return;
       withdrawn += 1;
-      // The check of the post's school is withdrawn between the writer's read and its write.
+      // The check of the post's school is withdrawn while the writer is at its first write.
       await owner.school.update({ where: { id: ids.W! }, data: { verifiedAt: null } });
     });
     try {
@@ -635,6 +646,24 @@ describe.skipIf(!ENV.appUser)("the mark stored on an account follows the rule fo
     await seat(atChecked, "C", "TEACHER");
     await approved(atChecked);
     expect(await wordsPushedTo(atChecked), "the post at a checked school").toBe(WORDS);
+  });
+
+  it("a phone notification carries somebody's own words for a student whom a staff post at a checked school that they have left makes an adult, and for one whose date of birth, written by the office, shows twenty; for one whose date shows seventeen it shows its title alone", async () => {
+    const left = await person("NotifiedPostLeft");
+    await seat(left, "C", "TEACHER", { left: true });
+    await approved(left);
+    expect(await wordsPushedTo(left), "a staff post at a checked school, left").toBe(WORDS);
+    const placeAtO = async (account: string) => (await owner.membership.findFirstOrThrow({ where: { userId: account, schoolId: ids.O!, role: "STUDENT" }, select: { id: true } })).id;
+    const twenty = await person("NotifiedTwenty");
+    await approved(twenty);
+    const twentyPlace = await placeAtO(twenty);
+    expect(await asOffice("O", (ctx) => setMemberBirthdate(ctx, twentyPlace, TWENTY))).toEqual({ ok: true });
+    expect(await wordsPushedTo(twenty), "a date that shows twenty").toBe(WORDS);
+    const seventeen = await person("NotifiedSeventeen");
+    await approved(seventeen);
+    const seventeenPlace = await placeAtO(seventeen);
+    expect(await asOffice("O", (ctx) => setMemberBirthdate(ctx, seventeenPlace, SEVENTEEN))).toEqual({ ok: true });
+    expect(await wordsPushedTo(seventeen), "a date that shows seventeen").toBe("");
   });
 
   it("a former pupil whose date of birth the office clears is no longer listed in the alumni directory", async () => {

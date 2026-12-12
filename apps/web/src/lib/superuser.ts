@@ -508,6 +508,7 @@ type RemovalTx = {
 };
 
 type RestoreTx = {
+  $queryRaw(query: TemplateStringsArray, ...values: unknown[]): Promise<unknown>;
   schoolRecord: { deleteMany(args: unknown): Promise<{ count: number }> };
   user: { updateMany(args: unknown): Promise<{ count: number }> };
   membership: { updateMany(args: unknown): Promise<{ count: number }> };
@@ -847,6 +848,12 @@ export async function restoreSchool(
     };
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as RestoreTx;
+      // ONE ORDER OF A PUPIL'S ROWS: the accounts' rows first, in the order of their ids, and only then the leaving
+      // records and the places, as a joining of two accounts takes the accounts' rows before the places
+      // (account-merge.ts), so that neither waits on the other in a circle. The lock holds off every other writer of an
+      // account's row and no row that only names the account.
+      const pupils = [...new Set(revived.filter((membership) => membership.role === "STUDENT" || membership.role === "ALUMNUS").map((membership) => membership.userId))];
+      if (pupils.length > 0) await t.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ANY(${pupils}::text[]) ORDER BY "id" COLLATE "C" FOR NO KEY UPDATE`;
       result.certificates = (
         await t.schoolRecord.deleteMany({
           where: { schoolId, leftAt: removedAt, note: REMOVAL_NOTE, ...(others ? { OR: [{ studentMembershipId: null }, { studentMembershipId: others }] } : {}) },
@@ -859,7 +866,6 @@ export async function restoreSchool(
       // The marks of the accounts with no date of birth whose student's place or former pupil's row stands again here,
       // on the roll or paused, stated with the reopening: under eighteen. The writer of the mark, called below for each
       // revived account with no date of birth, marks each as the rule has it (under-eighteen.ts).
-      const pupils = [...new Set(revived.filter((membership) => membership.role === "STUDENT" || membership.role === "ALUMNUS").map((membership) => membership.userId))];
       if (pupils.length > 0) {
         await t.user.updateMany({
           where: { id: { in: pupils }, birthdate: null, memberships: { some: { schoolId, leftAt: null, role: { in: ["STUDENT", "ALUMNUS"] }, status: { in: ["ACTIVE", "SUSPENDED"] } } } },

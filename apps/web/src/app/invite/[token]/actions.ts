@@ -252,10 +252,11 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
   // invitation but a parent's, which writes none.
   const keptDate = notKept === null ? birthDate : null;
 
-  // TA-242: whether the person is a minor, as the class-code join, the intake and the admission decide it — from the
-  // date when one is given; with none, a pupil is a minor (the cautious default) and anyone else keeps their flag.
-  // A new account's mark follows the typed date. An account that exists has its mark from the date it may take, so
-  // that a date which is not kept writes the mark as an invitation with no date typed does.
+  // The mark this acceptance states for an account that exists, in its own transaction (under-eighteen.ts): from the
+  // date the account takes, by the rule's first line; with none taken and none on record, an account given a pupil's
+  // place is marked under eighteen, and no other such account's mark is stated. A date which is not kept states the
+  // mark as an invitation with no date typed does. A new account states its mark where it is made, below. The writer
+  // of the mark, called after the acceptance's row, then marks the account as the rule has it.
   const minorFromKept: boolean | null = keptDate ? markOfDate(keptDate) : null;
   const minorFlag = (storedBirthdate: Date | null): { isMinor?: boolean } =>
     minorFromKept !== null ? { isMinor: minorFromKept } : !storedBirthdate && invite.role === "STUDENT" ? { isMinor: true } : {};
@@ -433,8 +434,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
             emailVerifiedAt: new Date(),
             bio: bio || null,
             birthdate: birthDate,
-            // TA-242: the minor flag as every other writer sets it — from the date, and a pupil's unknown date keeps
-            // the cautious default; the column's own default (an adult) stood for every pupil who joined this way.
+            // The mark a new account states (under-eighteen.ts): the rule's answer for the invited role, from the date
+            // where one is typed and, with none, under eighteen for a pupil and adult for anyone else.
             isMinor: markOfNewAccount(birthDate, invite.role === "STUDENT" ? "STUDENT" : "STAFF"),
             prefs: writeJson({ theme: "system", locale }),
           },
@@ -476,7 +477,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         if (keptDate && !profile.birthdate) data.birthdate = keptDate;
         else if (birthDate && !profile.birthdate) dropped = true;
         if (bio && !profile.bio) data.bio = bio;
-        // TA-242: the flag follows a date written here; a pupil with no date anywhere keeps the cautious default.
+        // The mark follows a date written here, by the rule's first line; with no date anywhere a pupil's place marks
+        // the account under eighteen here, and the writer of the mark is called after the acceptance's row.
         if (data.birthdate) data.isMinor = markOfDate(data.birthdate);
         else if (!profile.birthdate && invite.role === "STUDENT") data.isMinor = true;
         if (Object.keys(data).length > 0) {
