@@ -12,6 +12,7 @@ import { onAnotherRoll } from "./pen";
 import { AccessError } from "./tenancy";
 import { SCHOOL_STAFF_ROLES } from "./staff-records";
 import { blankTextsOfLeavers, familyGuardiansOfPupil } from "./text-retention";
+import { storedMarkFollows } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 
 /**
@@ -62,6 +63,7 @@ type TenantTx = {
   issuedCertificate: { findFirst(args: unknown): Promise<{ serial: string; number?: number } | null> };
   $queryRaw(query: TemplateStringsArray, ...values: unknown[]): Promise<unknown>;
   membership: { update(args: unknown): Promise<unknown>; findFirst(args: unknown): Promise<{ userId: string } | null> };
+  user: { updateMany(args: unknown): Promise<{ count: number }> };
   enrollment: { updateMany(args: unknown): Promise<unknown> };
   guardianship: { updateMany(args: unknown): Promise<unknown> };
   feeDemand: { updateMany(args: unknown): Promise<{ count: number }> };
@@ -994,6 +996,10 @@ export async function undoDeparture(
       }
     }
     await t.membership.update({ where: { id: membership.id }, data: { leftAt: null } });
+    // The account's mark, stated with the place under the account's lock: with no date of birth on record and the place
+    // on the roll or paused, under eighteen, as a student. The writer of the mark, called after the undo's row, marks
+    // the account as the rule has it (under-eighteen.ts).
+    await t.user.updateMany({ where: { id: membership.userId, birthdate: null, memberships: { some: { id: membership.id, leftAt: null, status: { in: ["ACTIVE", "SUSPENDED"] } } } }, data: { isMinor: true } });
     // Back on the roll, so no longer an alumnus here.
     await closeAlumnus(t as unknown as Parameters<typeof closeAlumnus>[0], membership.userId, schoolId);
     // Closed, not deleted: a serial the office may already have printed stays on the register (LIFECYCLE-7). After the
@@ -1035,6 +1041,9 @@ export async function undoDeparture(
     targetId: membership.id,
     meta: { reopenedDemands, restoredLines, settlementRemoved, restoredRegistrations },
   });
+
+  // The mark stored on the account follows the rule once the place stands again (under-eighteen.ts).
+  await storedMarkFollows("student.leave.undo", [membership.userId]);
 
   // The family was told of the leaving, and holds its paper; they are told it is withdrawn (TA-411).
   await notifyGuardians(membership.id, (childName) => ({

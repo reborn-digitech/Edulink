@@ -14,6 +14,7 @@ import { forTenant } from "./tenant-context";
 import { assignPen, onAnotherRoll } from "./pen";
 import { keptBackPupils } from "./pupil-records";
 import { schoolMark } from "./unchecked-school";
+import { marksOfStaffAt, storedMarkFollows } from "./under-eighteen";
 import { RemovalMovedOn, takeOffPlanPricesAtRestore } from "./school-terms";
 import { RuleRefusal } from "./rule-refusal";
 import type { KeptPenReason, KeptPenLine } from "@edulink/contracts";
@@ -508,6 +509,7 @@ type RemovalTx = {
 
 type RestoreTx = {
   schoolRecord: { deleteMany(args: unknown): Promise<{ count: number }> };
+  user: { updateMany(args: unknown): Promise<{ count: number }> };
   membership: { updateMany(args: unknown): Promise<{ count: number }> };
   enrollment: { updateMany(args: unknown): Promise<{ count: number }> };
 };
@@ -854,6 +856,16 @@ export async function restoreSchool(
         where: { schoolId, leftAt: removedAt, ...(others ? { id: others } : {}) },
         data: { leftAt: null },
       });
+      // The marks of the accounts with no date of birth whose student's place or former pupil's row stands again here,
+      // on the roll or paused, stated with the reopening: under eighteen. The writer of the mark, called below for each
+      // revived account with no date of birth, marks each as the rule has it (under-eighteen.ts).
+      const pupils = [...new Set(revived.filter((membership) => membership.role === "STUDENT" || membership.role === "ALUMNUS").map((membership) => membership.userId))];
+      if (pupils.length > 0) {
+        await t.user.updateMany({
+          where: { id: { in: pupils }, birthdate: null, memberships: { some: { schoolId, leftAt: null, role: { in: ["STUDENT", "ALUMNUS"] }, status: { in: ["ACTIVE", "SUSPENDED"] } } } },
+          data: { isMinor: true },
+        });
+      }
       result.enrollments = (
         await t.enrollment.updateMany({
           where: { schoolId, status: "REMOVED", removedAt, ...(others ? { studentMembershipId: others } : {}) },
@@ -872,6 +884,10 @@ export async function restoreSchool(
         actorUserId: session.user.id,
       });
     }
+
+    // The marks stored on the revived accounts with no date of birth follow the rule once their places stand again.
+    const undated = await db.user.findMany({ where: { id: { in: [...new Set(revived.map((membership) => membership.userId))] }, birthdate: null }, select: { id: true } });
+    await storedMarkFollows("superuser.school.restore", undated.map((account) => account.id));
 
     return result;
   });
@@ -937,6 +953,15 @@ export async function restoreSchool(
  * log says what changed, not what was pressed. A removed school is refused,
  * since every door that would grow it again is shut until it is restored.
  *
+ * THE MARK ALSO DECIDES WHICH STAFF POSTS COUNT (decision 0012's amendment to point 32, clause (g)): a staff post at a
+ * checked school, held or left, counts for everyone, so that a person with no date of birth on record who holds one, or
+ * has left one, is read as an adult; a post at a school that is not checked does not count as making a person an adult
+ * where no date of birth is on record, if that person is or was at another school or college here, or has a child at
+ * one. So giving the mark, and withdrawing it, writes again the mark stored on each account that holds or has left a
+ * staff post at the school and has no date of birth on record (marksOfStaffAt in under-eighteen.ts), straight after the
+ * mark's own row in the log and before the numbers move. That read goes under the school's own binding and records no
+ * visit, and nothing it meets stops the check.
+ *
  * The mark itself is on the School table, one of the two the superuser flag opens. Giving it also moves the PENs the
  * school kept on its own records onto its pupils' accounts (decision 0013; moveKeptPens), which reads inside the school:
  * that goes through withSchoolAccess, and so records the operator's visit (decision 0009).
@@ -972,6 +997,11 @@ export async function setSchoolVerified(
     targetId: schoolId,
     meta: { schoolId, name: school.name },
   });
+
+  // The mark also decides whether a staff post at the school counts (the header above): the marks stored on the accounts
+  // that hold or have left one and have no date of birth are written again, straight after the mark's row and before the
+  // numbers move. Nothing it meets stops the check.
+  await marksOfStaffAt(schoolId);
 
   // The numbers the school kept on its own records move after the mark and its row, and before the school is told.
   const move = verified ? await moveKeptPens(session, schoolId, school.name, isCollegeKind(school.kind)) : null;
@@ -1891,7 +1921,7 @@ export async function deleteSchoolEntirely(
 
   // Who was here, read through the operator's one door into the school —
   // needed after the cascade, when the memberships are already gone.
-  const { userIds, memberships, classes, seatPayments } = await withSchoolAccess(session, schoolId, async () => {
+  const { userIds, guardianIds, memberships, classes, seatPayments } = await withSchoolAccess(session, schoolId, async () => {
     const roll = await db.membership.findMany({ where: { schoolId }, select: { userId: true } });
     const classes = await db.class.count({ where: { schoolId } });
     // TA-366: a pupil's paid seat would go with the school's bookings by cascade. The bookings are read bound to the
@@ -1900,7 +1930,9 @@ export async function deleteSchoolEntirely(
     const seatPayments = bookings.length
       ? await db.sessionPayment.count({ where: { bookingId: { in: bookings.map((b) => b.id) } } })
       : 0;
-    return { userIds: [...new Set(roll.map((m) => m.userId))], memberships: roll.length, classes, seatPayments };
+    // The guardians of the school's pupils, read before the delete, which takes their links with the pupils' places.
+    const guardians = await db.guardianship.findMany({ where: { studentSchoolId: schoolId }, select: { parentUserId: true } });
+    return { userIds: [...new Set(roll.map((m) => m.userId))], guardianIds: [...new Set(guardians.map((g) => g.parentUserId))], memberships: roll.length, classes, seatPayments };
   });
 
   // TA-366 (the owner's decision of 14 November 2026): the shredder keeps money. While the school's bookings carry
@@ -1953,6 +1985,11 @@ export async function deleteSchoolEntirely(
     targetId: schoolId,
     meta: { schoolId, name: school.name, memberships, classes, removedUsers },
   });
+
+  // The marks stored on the accounts that had a place or a child at the school, that still exist and that hold no date
+  // of birth, follow the rule once the school's rows are gone (under-eighteen.ts).
+  const undated = await db.user.findMany({ where: { id: { in: [...new Set([...userIds, ...guardianIds])] }, birthdate: null }, select: { id: true } });
+  await storedMarkFollows("superuser.school.delete", undated.map((account) => account.id));
 
   return { ok: true, removedUsers };
 }

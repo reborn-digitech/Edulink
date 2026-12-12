@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { BIRTHDAY_ZONE, isMinorOn } from "./adulthood";
-import { forUser, isInTenantTransaction } from "./tenant-context";
+import { forSchool, forUser, isInTenantTransaction } from "./tenant-context";
 import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 
 /**
@@ -122,4 +122,168 @@ export async function countsUnderEighteenById(userId: string, timeZone: string =
   const person = await db.user.findUnique({ where: { id: userId }, select: { id: true, birthdate: true, isMinor: true } });
   if (!person) throw new Error(`countsUnderEighteenById: the account ${userId} could not be read`);
   return countsUnderEighteen(person, timeZone, now);
+}
+
+/* -------------------------------------------------------------------------- */
+/* The mark stored on an account                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * THE MARK STORED ON AN ACCOUNT (User.isMinor; decision 0012's amendment to point 32, clauses (j) and (k)) is a copy of
+ * the rule's answer, kept for the readers that know an account alone. It is written again whenever what decides it
+ * changes: a date of birth added, changed or cleared; a student's place or a staff post begun; two accounts joined; a
+ * school's check given or withdrawn; a person coming to be at another school or college here, or to have a child at
+ * one; and a place or a guardian's link that made them so taken off the record.
+ *
+ * ONE WRITER writes it for an account that exists: storedMarkFollows, called after the event's transaction has
+ * committed and after the event's own row in the log, never inside the transaction. It asks the rule and the loader
+ * above on India's day (BIRTHDAY_ZONE, the day the daily check turns on) and writes only where the answer is not the
+ * mark, on the condition that the mark and the date of birth still stand as it read them. After a write it reads the
+ * account and its facts once more and writes again where the answer is no longer the mark, two passes at most. Where a
+ * write fails the event stands and the failure is logged.
+ *
+ * A STATEMENT THAT ITSELF FIXES THE ANSWER STATES THE MARK BY THE SAME RULE: the create of a new account
+ * (markOfNewAccount) and a statement that writes a date of birth (markOfDate). An event that gives an account with no
+ * date of birth a student's place marks it under eighteen in its own transaction, and the writer, called after it, marks
+ * the account as the rule has it.
+ */
+
+/** The mark a create of an account states: the rule's answer for a person who holds nothing but what the create gives them. */
+export function markOfNewAccount(birthdate: Date | null, holds: "STUDENT" | "STAFF" | "NONE", now: Date = new Date()): boolean {
+  return underEighteen({ birthdate, isMinor: false }, { staffPost: holds === "STAFF", studentPlace: holds === "STUDENT", formerPupil: false }, BIRTHDAY_ZONE, now);
+}
+
+/** The mark a statement that writes a date of birth states with it: the rule's first line, on India's day. */
+export function markOfDate(birthdate: Date, now: Date = new Date()): boolean {
+  return isMinorOn(birthdate, now, BIRTHDAY_ZONE);
+}
+
+/**
+ * What stands in for a failure in the suites: called with "write" and the account's id before a write of the mark, and
+ * with "staff" and the school's id before the read of a school's staff. For the test suites alone: its setter refuses
+ * outside the test runner, and a running server never reads it.
+ */
+type StoredMarkFault = (at: "write" | "staff", id: string) => void | Promise<void>;
+const FAULT_KEY = "__edulinkStoredMarkFaultForTests";
+export function setStoredMarkFaultForTests(fault: StoredMarkFault | null): void {
+  if (!process.env.VITEST) throw new Error("setStoredMarkFaultForTests is for the test suites alone");
+  (globalThis as Record<string, unknown>)[FAULT_KEY] = fault;
+}
+function faultForTests(): StoredMarkFault | null {
+  if (!process.env.VITEST) return null;
+  return ((globalThis as Record<string, unknown>)[FAULT_KEY] as StoredMarkFault | undefined) ?? null;
+}
+
+/** What a failure's line in the log carries of an error: its name and, for a database error, its code; never its message. */
+function errorName(error: unknown): string {
+  if (!(error instanceof Error)) return "unknown";
+  const code = (error as { code?: unknown }).code;
+  return typeof code === "string" ? `${error.name} ${code}` : error.name;
+}
+
+/**
+ * One account's mark, written as the rule has it. Answers the mark it left written, or null where it wrote none; `kept`
+ * is true where `only` said that this account's mark is not to be written, and it then stands as it was.
+ */
+async function writeStoredMark(userId: string, now: Date, only?: (userId: string) => Promise<boolean>): Promise<{ wrote: boolean | null; kept: boolean }> {
+  if (isInTenantTransaction()) throw new Error("writeStoredMark: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
+  let wrote: boolean | null = null;
+  for (let pass = 0; pass < 2; pass += 1) {
+    const person = await db.user.findUnique({ where: { id: userId }, select: { id: true, birthdate: true, isMinor: true } });
+    if (!person) break;
+    const answer = await countsUnderEighteen(person, BIRTHDAY_ZONE, now);
+    if (answer === person.isMinor) break;
+    if (only && !(await only(userId))) return { wrote, kept: true };
+    await faultForTests()?.("write", userId);
+    // Written on the condition that the mark and the date of birth still stand as read: a date or a mark written since
+    // is its own event's to follow.
+    const { count } = await db.user.updateMany({ where: { id: userId, isMinor: person.isMinor, birthdate: person.birthdate }, data: { isMinor: answer } });
+    if (count !== 1) break;
+    wrote = answer;
+  }
+  return { wrote, kept: false };
+}
+
+/**
+ * THE ONE WRITER, for the accounts an event names: each distinct account's mark written as the rule has it, one account
+ * at a time. A failure is logged with the event's name, the account's id and the error's name, and stops neither the
+ * other accounts nor the event: it never throws. Answers how many accounts it marked adult and how many under eighteen.
+ */
+export async function storedMarkFollows(event: string, userIds: readonly string[], now: Date = new Date()): Promise<{ adults: number; minors: number }> {
+  const counts = { adults: 0, minors: 0 };
+  for (const userId of new Set(userIds)) {
+    try {
+      const { wrote } = await writeStoredMark(userId, now);
+      if (wrote === false) counts.adults += 1;
+      else if (wrote === true) counts.minors += 1;
+    } catch (error) {
+      console.error("[under-eighteen] the stored mark was not written", { event, userId, error: errorName(error) });
+    }
+  }
+  return counts;
+}
+
+/**
+ * THE MARKS OF A SCHOOL'S STAFF, written again when the operator's check of the school is given or withdrawn, which
+ * decides whether a staff post there counts (clause (g)): every account that holds or has left a staff post at the
+ * school and has no date of birth on record, read under the school's own binding (forSchool), then the writer for each.
+ * It shows the operator nothing of the school and records no visit. It never throws: where the read of the staff fails,
+ * or a write, the failure is logged with the school's id and the error's name, and the caller goes on.
+ *
+ * `only`, where given, is asked before an account's mark would be written: where it answers false that mark is not
+ * written, and the account is named in `kept`. The fixtures' script hands it in, so that it writes no account that is
+ * not a fixture.
+ */
+export async function marksOfStaffAt(schoolId: string, only?: (userId: string) => Promise<boolean>, now: Date = new Date()): Promise<{ read: boolean; written: number; failed: number; kept: string[] }> {
+  const out = { read: false, written: 0, failed: 0, kept: [] as string[] };
+  let accounts: string[];
+  try {
+    await faultForTests()?.("staff", schoolId);
+    // Asked for here and not at the top of the file, as in the loader above.
+    const { SCHOOL_STAFF_ROLES } = await import("./staff-records");
+    const posts = await forSchool(schoolId, () =>
+      db.membership.findMany({ where: { schoolId, role: { in: [...SCHOOL_STAFF_ROLES] }, status: { in: ["ACTIVE", "SUSPENDED"] }, user: { birthdate: null } }, select: { userId: true } }),
+    );
+    accounts = [...new Set(posts.map((post) => post.userId))].sort();
+    out.read = true;
+  } catch (error) {
+    console.error("[under-eighteen] the staff of a school could not be read, and their stored marks were not written", { schoolId, error: errorName(error) });
+    return out;
+  }
+  for (const userId of accounts) {
+    try {
+      const { wrote, kept } = await writeStoredMark(userId, now, only);
+      if (kept) out.kept.push(userId);
+      else if (wrote !== null) out.written += 1;
+    } catch (error) {
+      out.failed += 1;
+      console.error("[under-eighteen] the stored mark was not written", { event: "school.check", schoolId, userId, error: errorName(error) });
+    }
+  }
+  return out;
+}
+
+/**
+ * THE DAILY CHECK'S PART FOR ACCOUNTS WITH NO DATE OF BIRTH (clause (k)), asked by refreshMinority (birthdate.ts): the
+ * accounts with no date of birth, within `scope.userIds` where given, whose mark says adult while they hold a student's
+ * place or an open former pupil's row, or says under eighteen while they hold or have left a staff post, read in one
+ * query in the order of their ids; then the writer for each, so that the same function and loader decide and no other
+ * place writes the mark. It writes no date of birth and changes nobody else, and a second run changes nothing.
+ */
+export async function undatedMarksChecked(now: Date = new Date(), scope: { userIds?: string[] } = {}): Promise<{ adults: number; minors: number }> {
+  const { SCHOOL_STAFF_ROLES } = await import("./staff-records");
+  const standing = { status: { in: ["ACTIVE", "SUSPENDED"] } };
+  const candidates = await db.user.findMany({
+    where: {
+      ...(scope.userIds ? { id: { in: scope.userIds } } : {}),
+      birthdate: null,
+      OR: [
+        { isMinor: false, memberships: { some: { ...standing, leftAt: null, role: { in: ["STUDENT", "ALUMNUS"] } } } },
+        { isMinor: true, memberships: { some: { ...standing, role: { in: [...SCHOOL_STAFF_ROLES] } } } },
+      ],
+    },
+    select: { id: true },
+    orderBy: { id: "asc" },
+  });
+  return storedMarkFollows("accounts.check", candidates.map((candidate) => candidate.id), now);
 }

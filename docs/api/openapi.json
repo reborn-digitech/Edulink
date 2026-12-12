@@ -38429,7 +38429,7 @@
     },
     "/api/v1/operator/schools/{schoolId}/verification": {
       "post": {
-        "summary": "Mark a school checked, or withdraw the mark; a checked school may bring over, by PEN and date of birth, a pupil who has an account from another school, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one; giving the mark moves the PENs the school kept on its own records onto its pupils' accounts where they may go, and answers how many moved and which records were left out, by name and code and why, with no number",
+        "summary": "Mark a school checked, or withdraw the mark; a checked school may bring over, by PEN and date of birth, a pupil who has an account from another school, and set, change or remove the date of birth, the legal name or the PEN of a person who is or was at another school or college here, or who has a child at one; giving the mark moves the PENs the school kept on its own records onto its pupils' accounts where they may go, and answers how many moved and which records were left out, by name and code and why, with no number; it also decides whether a staff post there, held or left, counts as making a person an adult where no date of birth is on record, if that person is or was at another school or college here, or has a child at one; and the mark stored on the accounts this changes is written again",
         "description": "The server operator.",
         "security": [
           {

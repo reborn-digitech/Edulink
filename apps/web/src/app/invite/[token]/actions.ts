@@ -10,7 +10,7 @@ import { audit } from "@/lib/audit";
 import { forJoinCode, forSchool } from "@/lib/tenant-context";
 import { syncStandinGuardian } from "@/lib/standin-guardian";
 import { tellAdultStudentOfNewGuardian } from "@/lib/guardianship";
-import { ageInYears } from "@/lib/dates";
+import { markOfDate, markOfNewAccount, storedMarkFollows } from "@/lib/under-eighteen";
 import { checkBirthdate, tellTypedBirthdateNotKept } from "@/lib/birthdate";
 import { isStudentAnywhere } from "@/lib/student-place";
 import { uncheckedSchoolLimitHolds } from "@/lib/unchecked-school";
@@ -256,8 +256,7 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
   // date when one is given; with none, a pupil is a minor (the cautious default) and anyone else keeps their flag.
   // A new account's mark follows the typed date. An account that exists has its mark from the date it may take, so
   // that a date which is not kept writes the mark as an invitation with no date typed does.
-  const minorFromDate: boolean | null = birthDate ? ageInYears(birthDate) < 18 : null;
-  const minorFromKept: boolean | null = keptDate ? ageInYears(keptDate) < 18 : null;
+  const minorFromKept: boolean | null = keptDate ? markOfDate(keptDate) : null;
   const minorFlag = (storedBirthdate: Date | null): { isMinor?: boolean } =>
     minorFromKept !== null ? { isMinor: minorFromKept } : !storedBirthdate && invite.role === "STUDENT" ? { isMinor: true } : {};
 
@@ -343,6 +342,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
       targetId: invite.studentMembershipId,
       meta: { inviteId: invite.id, reclaimed: reclaims },
     });
+    // The mark stored on the guardian's account follows the rule once the link stands (under-eighteen.ts).
+    await storedMarkFollows("parent.link.accept", [userId]);
     // A real guardian now exists; the school's stand-in steps aside.
     await syncStandinGuardian({
       schoolId: invite.schoolId,
@@ -434,7 +435,7 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
             birthdate: birthDate,
             // TA-242: the minor flag as every other writer sets it — from the date, and a pupil's unknown date keeps
             // the cautious default; the column's own default (an adult) stood for every pupil who joined this way.
-            isMinor: minorFromDate ?? invite.role === "STUDENT",
+            isMinor: markOfNewAccount(birthDate, invite.role === "STUDENT" ? "STUDENT" : "STAFF"),
             prefs: writeJson({ theme: "system", locale }),
           },
           select: { id: true, passwordHash: true, emailVerifiedAt: true },
@@ -476,7 +477,7 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         else if (birthDate && !profile.birthdate) dropped = true;
         if (bio && !profile.bio) data.bio = bio;
         // TA-242: the flag follows a date written here; a pupil with no date anywhere keeps the cautious default.
-        if (data.birthdate) data.isMinor = ageInYears(data.birthdate) < 18;
+        if (data.birthdate) data.isMinor = markOfDate(data.birthdate);
         else if (!profile.birthdate && invite.role === "STUDENT") data.isMinor = true;
         if (Object.keys(data).length > 0) {
           await tx.user.update({ where: { id: user.id }, data });
@@ -606,6 +607,11 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
     targetId: invite.id,
     meta: { role: invite.role, reclaimed: reclaims },
   });
+
+  // THE MARK STORED ON THE ACCOUNT FOLLOWS THE RULE once the place stands (under-eighteen.ts): the acceptance marks a
+  // pupil with no date of birth under eighteen in its own transaction, and the writer of the mark, called here after the
+  // acceptance's row, marks the account as the rule has it.
+  await storedMarkFollows("invite.accept", [userId]);
 
   // A TYPED DATE THAT WAS NOT KEPT IS TOLD to the person it was typed for: one notice in the app, at the invitation's
   // school, once the acceptance is written. Nothing it throws reaches the acceptance's answer.

@@ -509,11 +509,11 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     expect(await told(same)).toEqual([]);
   }, 60_000);
 
-  it("a date typed on the invitation of a school the operator has not checked is not written for a person who is or was at another school or college here: the stored mark is under eighteen for a pupil's place with no date on record and unchanged otherwise, and the person is told once", async () => {
+  it("a date typed on the invitation of a school the operator has not checked is not written for a person who is or was at another school or college here: the stored mark follows the rule for who counts as under eighteen, and the person is told once", async () => {
     const asPupil = await person("ElsewhereInvitedAsPupil");
     await seat(asPupil, "O", "TEACHER");
     expect(await accept((await invited(asPupil, "U", "STUDENT")).token, ADULT), "a pupil's invitation").toMatchObject({ ok: true });
-    expect(await dateOf(asPupil), "no date, and under eighteen").toEqual({ birthdate: null, isMinor: true });
+    expect(await dateOf(asPupil), "no date, and the mark of a person who holds a staff post at a checked school").toEqual({ birthdate: null, isMinor: false });
     expect(await placesOf(asPupil, "U", "STUDENT")).toBe(1);
     expect(await told(asPupil)).toEqual([{ schoolId: ids.U!, title: N0, body: N3("U"), bodyKey: "notifBody.birthdateNotKeptNotChecked", url: "/student/profile" }]);
     const asStaff = await person("ElsewhereInvitedAsStaff");
@@ -524,7 +524,7 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     const asStaffMinor = await person("ElsewhereInvitedAsStaffMinor", { isMinor: true });
     await seat(asStaffMinor, "O", "TEACHER");
     expect(await accept((await invited(asStaffMinor, "U", "TEACHER")).token, ADULT), "a teacher's invitation, the mark under eighteen").toMatchObject({ ok: true });
-    expect(await dateOf(asStaffMinor), "no date, and the mark as it was").toEqual({ birthdate: null, isMinor: true });
+    expect(await dateOf(asStaffMinor), "no date, and the mark of a person who holds a staff post at a checked school").toEqual({ birthdate: null, isMinor: false });
     expect(await told(asStaffMinor)).toEqual([{ schoolId: ids.U!, title: N0, body: N3("U"), bodyKey: "notifBody.birthdateNotKeptNotChecked", url: "/teacher/profile" }]);
     const unproved = await person("ElsewhereNeverProved", { emailVerifiedAt: null, birthdate: born("2012-02-12"), isMinor: true });
     await seat(unproved, "O", "TEACHER");

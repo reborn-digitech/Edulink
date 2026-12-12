@@ -6,6 +6,7 @@ import { localeForUser, sendParentClaimNotice } from "./email";
 import { AccessError } from "./tenancy";
 import { forSchool, forUser } from "./tenant-context";
 import { syncStandinGuardian } from "./standin-guardian";
+import { storedMarkFollows } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 import { COOL_OFF_DAYS, coolOffCutoff, statusNow, stillWaiting, waitingCutoff } from "./request-expiry";
 import { consentApplies, consentAppliesMany, revokeGrantsOfLink } from "./student-consent";
@@ -404,6 +405,8 @@ export async function decideClaim(session: ActiveContext, claimId: string, decis
       return;
     }
 
+    // The mark stored on the guardian's account follows the rule once the link stands (under-eighteen.ts).
+    await storedMarkFollows("parent.claim", [claim.claimantUserId]);
     // A real guardian now exists, so the school's stand-in is released in the same breath.
     await syncStandinGuardian({ schoolId: pointer.schoolId, studentMembershipId: pointer.studentMembershipId, actorUserId: session.user.id }).catch((error) =>
       console.error("[decideClaim] standin sync failed", error),

@@ -7,6 +7,7 @@ import { generateToken, hashPassword, hashToken, passwordProblems } from "@/lib/
 import { createSession, getSession } from "@/lib/session";
 import { studentCode } from "@/lib/codes";
 import { ageInYears, parseDateOnly } from "@/lib/dates";
+import { markOfNewAccount } from "@/lib/under-eighteen";
 import { audit } from "@/lib/audit";
 import { forSchool, forUser } from "@/lib/tenant-context";
 import { requestToJoin } from "@/lib/join-requests";
@@ -160,7 +161,7 @@ export async function joinAsStudent(input: unknown): Promise<JoinState> {
   // Under the consent age gets the stricter defaults: no global-feed posting
   // without approval, parent consent gates on competitions. (§6 COPPA/GDPR-K)
   const age = birthDate ? ageInYears(birthDate) : null;
-  const isMinor = age === null ? true : age < 18;
+  const isMinor = markOfNewAccount(birthDate, "STUDENT");
   const needsConsent = age !== null && age < CONSENT_AGE;
 
   const passwordHash = await hashPassword(password);

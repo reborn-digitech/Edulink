@@ -26,6 +26,7 @@ import { CONSENT_AGE, CONTACTABLE_ROLES, type Role } from "./constants";
 import { regenerateDemands } from "./fees";
 import { issueFirstSignIn } from "./first-signin";
 import { syncStandinGuardian } from "./standin-guardian";
+import { markOfNewAccount, storedMarkFollows } from "./under-eighteen";
 import { tellAdultStudentOfNewGuardian } from "./guardianship";
 import { sendAdmissionOffer } from "./email";
 import { matchPen, mayBringOver } from "./pen";
@@ -1081,7 +1082,7 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
     if ((await tx.application.count({ where: { cycleId: a.cycle.id, gradeApplied: a.gradeApplied, status: "ADMITTED" } })) >= seats) throw new AccessError("admissions.refuseSeatsFull", "FORBIDDEN", { grade: a.gradeApplied, seats });
     const user = existingUserId
       ? { id: existingUserId }
-      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: age === null ? true : age < 18, penNumber: checked && !penHeld ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
+      : await tx.user.create({ data: { name: a.childName, preferredName: null, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: markOfNewAccount(birthdate, "STUDENT"), penNumber: checked && !penHeld ? a.penNumber : null, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     // ONE ORDER OF A RETURNING PUPIL'S ROWS: the account's row, then the place and the alumnus place, then the leaving
     // record, the order in which a joining of two accounts takes them (account-merge.ts), so that neither waits on the
     // other in a circle. The lock holds off every other writer of the account's row and every other such lock; it holds
@@ -1149,6 +1150,9 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   }
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "admissions.admit", targetType: "Application", targetId: applicationId, meta: { membershipId: minted.membershipId, classId: klass?.id ?? null, feePlan: minted.feePlan, guardianLinked, guardianNotLinked: Boolean(applicantUser) && !guardianLinked, guardianCarried: priorGuardian !== null, existingGuardiansTold: guardiansTold, hasBirthdate: birthdate !== null, needsConsent: age !== null && age < CONSENT_AGE, linkedByPen: Boolean(existingUserId), admittedOn } });
   await audit({ schoolId: caller.schoolId, actorUserId: caller.user.id, action: "student.admit", targetType: "Membership", targetId: minted.membershipId, meta: { classId: klass?.id ?? null, hasBirthdate: birthdate !== null, ownAddress: false, fromApplication: true } });
+  // The marks stored on the accounts that existed before the admission follow the rule once its rows stand
+  // (under-eighteen.ts): the pupil's, where the admission found their account, and the applicant's, where it linked them.
+  await storedMarkFollows("admissions.admit", [...(existingUserId ? [existingUserId] : []), ...(applicantUser && guardianLinked ? [applicantUser.id] : [])]);
   if (!guardianLinked) {
     await syncStandinGuardian({ schoolId: caller.schoolId, studentMembershipId: minted.membershipId, actorUserId: caller.user.id }).catch((error) => console.error("[admissions] standin sync failed", error));
   } else if (applicantUser) {

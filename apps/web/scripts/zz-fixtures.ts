@@ -89,6 +89,8 @@ import { seedCompetitionSources } from "./competitions-crawl/sources"; // compet
 import { addDaysToKey, todayKey, zonedStartOfDay } from "../src/lib/dates"; // decision 0007 (6 Nov 2026); todayKey TA-463
 import { fixtureExpertStanding, standingRepair } from "./zz-expert-standing"; // TA-583
 import { openAlumnus } from "../src/lib/alumni-membership";
+import { marksOfStaffAt, storedMarkFollows } from "../src/lib/under-eighteen";
+import { db as appDb } from "../src/lib/db";
 import { SCHOOL_MODULES, DEFAULT_SCHOOL_MODULES, SCHOOL_VERSION_MODULES, modulesForKind } from "@edulink/contracts";
 import { refuseUnlessLocalDatabase } from "./local-db-guard.mjs";
 import { removeHarnessExam } from "../e2e/harness-exam"; // fix-lows-D (QA-73)
@@ -317,7 +319,17 @@ export async function upsertSchool(input: {
   // ZZ school that is a test fixture and has not been removed. The demo schools (scripts/demo-schools.ts) and the
   // lifecycle walk (scripts/zz-lifecycle.ts) make their schools through this function too; the demo schools, which are
   // not ZZ, are left as they stand.
-  if (existing && !existing.verifiedAt && !existing.removedAt && existing.isTestFixture && existing.name.startsWith("ZZ ")) return db.school.update({ where: { id: existing.id }, data: { verifiedAt: new Date() } });
+  if (existing && !existing.verifiedAt && !existing.removedAt && existing.isTestFixture && existing.name.startsWith("ZZ ")) {
+    // The check is put back by this update. The check also decides whether a staff post at the school counts, so the
+    // marks stored on its staff with no date of birth are then written through the function the operator's check calls
+    // (marksOfStaffAt, src/lib/under-eighteen.ts). No PEN is moved. No account that is not a fixture is written: where
+    // such an account's mark would change, its id is printed and the run stops before writing it.
+    const checked = await db.school.update({ where: { id: existing.id }, data: { verifiedAt: new Date() } });
+    const marks = await marksOfStaffAt(existing.id, async (userId) => Boolean((await db.user.findUnique({ where: { id: userId }, select: { isTestFixture: true } }))?.isTestFixture));
+    for (const id of marks.kept) console.error(`zz:fixtures: the stored mark of the account ${id}, which is no fixture, would change at ${existing.slug}: stopped before writing it`);
+    if (!marks.read || marks.failed > 0 || marks.kept.length > 0) throw new Error(`zz:fixtures: the stored marks of the staff of ${existing.slug} were not all written`);
+    return checked;
+  }
   if (existing) return existing;
   const made = await db.school.create({
     data: {
@@ -2375,8 +2387,11 @@ async function buildPremiumSchool(ctx: Ctx) {
   await upsertMembership(principal.id, school.id, "PRINCIPAL", { title: "Principal" });
   const teacher = await upsertUser(ctx, `zz.teacher.p1@${DOMAIN}`, "ZZ Smita Gokhale");
   await upsertMembership(teacher.id, school.id, "TEACHER", { title: "Class teacher", subjects: JSON.stringify(["Mathematics"]) });
-  const pupil = await upsertUser(ctx, `zz.pupil.p1@${DOMAIN}`, "ZZ Om Kulkarni");
+  // A pupil with no date of birth on record counts as under eighteen (src/lib/under-eighteen.ts): the account is made
+  // with that mark, and where a database holds it already the mark is written by the one writer of the stored mark.
+  const pupil = await upsertUser(ctx, `zz.pupil.p1@${DOMAIN}`, "ZZ Om Kulkarni", { isMinor: true });
   await upsertMembership(pupil.id, school.id, "STUDENT", { studentCode: studentCode(), gradeLevel: "7" });
+  await storedMarkFollows("zz:fixtures", [pupil.id]);
   return { school, admin, principal, teacher, pupil };
 }
 
@@ -3196,5 +3211,8 @@ if (process.argv[1]?.endsWith("zz-fixtures.ts")) {
       console.error(error);
       process.exitCode = 1;
     })
-    .finally(() => db.$disconnect());
+    .finally(async () => {
+      await db.$disconnect();
+      await appDb.$disconnect();
+    });
 }

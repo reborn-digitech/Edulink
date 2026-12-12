@@ -7,9 +7,11 @@ import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
 import { isStudentAnywhere } from "./student-place";
 import { forSchool, forUser, isInTenantTransaction } from "./tenant-context";
 import { isCollegeKind, ownBirthdateRefusal, type OwnBirthdateLock } from "@edulink/contracts";
-import { ageInYears, parseDateOnly } from "./dates";
+import { parseDateOnly } from "./dates";
 import { birthdateBeforeFloor } from "./birthdate-rules";
 import { adultCutoff } from "./adulthood";
+import { ownerRoleProblem, readRoleFlags } from "./db-role-check";
+import { countsUnderEighteen, markOfDate, storedMarkFollows, undatedMarksChecked } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -68,7 +70,7 @@ export async function setMemberBirthdate(
   const member = await db.membership.findFirst({
     // leftAt null (TA-175, TA-204): the date is on the shared account; a school the person has left corrects nobody, and a pupil who has left is the new school's to correct.
     where: { id: membershipId, schoolId: ctx.schoolId, status: { not: "REMOVED" }, leftAt: null },
-    select: { id: true, role: true, userId: true, user: { select: { birthdate: true } } },
+    select: { id: true, role: true, userId: true, user: { select: { birthdate: true, isMinor: true } } },
   });
   if (!member) return { ok: false, errorKey: "refusal.notAMemberHere" };
 
@@ -85,20 +87,11 @@ export async function setMemberBirthdate(
   const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
   if (unchecked) return { ok: false, errorKey: unchecked };
 
-  await db.user.update({
-    where: { id: member.userId },
-    data: {
-      birthdate: parsed.date,
-      // The minor flag follows the date, whoever the member is (the data audit
-      // checks it exactly); a pupil's unknown date keeps the cautious default,
-      // which is what sign-up does too, and anyone else's keeps their flag.
-      ...(parsed.date
-        ? { isMinor: ageInYears(parsed.date) < 18 }
-        : member.role === "STUDENT"
-          ? { isMinor: true }
-          : {}),
-    },
-  });
+  // The mark stored on the account is stated with the date, by the rule (under-eighteen.ts): from a date written, the
+  // rule's first line; where the date is cleared, the rule's answer for the person with no date of birth on record,
+  // read before the statement. The writer of the mark is called after this event's row all the same.
+  const mark = parsed.date ? markOfDate(parsed.date) : await countsUnderEighteen({ id: member.userId, birthdate: null, isMinor: member.user.isMinor });
+  await db.user.update({ where: { id: member.userId }, data: { birthdate: parsed.date, isMinor: mark } });
 
   await audit({
     schoolId: ctx.schoolId,
@@ -108,6 +101,7 @@ export async function setMemberBirthdate(
     targetId: member.id,
     meta: { from: before, to: after },
   });
+  await storedMarkFollows("user.birthdate.set", [member.userId]);
 
   // Told, because a date of birth is theirs and somebody else just wrote it.
   await notify({
@@ -311,7 +305,7 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
     where: { id: ctx.user.id },
     data: {
       birthdate: parsed.date,
-      isMinor: ageInYears(parsed.date) < 18,
+      isMinor: markOfDate(parsed.date),
     },
   });
   await audit({
@@ -322,30 +316,55 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
     targetId: ctx.membershipId ?? undefined,
     meta: { from: before, to: after, own: true },
   });
+  await storedMarkFollows("user.birthdate.set", [ctx.user.id]);
   return { ok: true };
 }
 
 /**
- * `User.isMinor` is a stored copy of "under eighteen by the date of birth" —
- * read by the moderation, the push wording, the feed and the session in too
- * many places to derive on every read. Every writer of a date writes the flag
- * with it; the calendar alone moves it once a year, so the daily
- * `accounts:tidy` job runs this. For an account with a date on record the
- * date wins, in both directions: a pupil who turned eighteen stops counting
- * as a child, and a dated account under eighteen that somehow says adult
- * (a date written before the writers above followed it) is put right. An
- * account with no date keeps whatever its sign-up said. The data audit's
- * `user-minor` check is exact against this rule, allowing the job's two days.
+ * THE DAILY CHECK OF THE MARK STORED ON AN ACCOUNT (`User.isMinor`), run by the daily `accounts:tidy` job. The mark is a
+ * copy of the rule's answer (under-eighteen.ts), kept for the readers that know an account alone. Every event that
+ * changes what decides it writes it again; the calendar moves it too, and this check follows the calendar.
  *
- * `scope.userIds` is for tests alone (the retention sweep's precedent): the
- * cron fixes the whole server, a test only its own accounts.
+ * For an account with a date of birth on record the date decides, in both directions: a pupil who has turned eighteen
+ * stops counting as a child, and a dated account under eighteen whose mark says adult is marked under eighteen. These
+ * are the two statements below, on India's day.
+ *
+ * For an account with no date of birth the rule's other lines decide (decision 0012's amendment to point 32, clause
+ * (k)): a student or a former pupil whose mark says adult is marked under eighteen, unless a staff post that counts
+ * makes them an adult; a person whom such a post, held or left, makes an adult and whose mark says under eighteen is
+ * marked adult. Each is decided by the rule's own function and loader and written by the one writer of the mark
+ * (undatedMarksChecked). No date of birth is written and nobody else is changed; a second run changes nothing. This
+ * part reads each person's places at every school, so it runs only on a connection whose role reads every school's
+ * rows, the owner's, on which the jobs run (db-role-check.ts); on any other it throws UndatedMarksNotChecked, which
+ * carries the counts of the two statements above.
+ *
+ * The answer counts each direction, the accounts with no date of birth among them. The data audit's `user-minor` check
+ * is exact against the rule, allowing the job's two days for a birthday.
+ *
+ * `scope.userIds` is for tests alone (the retention sweep's precedent): the cron checks the whole server, a test only
+ * its own accounts. It stands in both statements and in the read of the accounts with no date of birth.
  */
 export async function refreshMinority(now: Date = new Date(), scope: { userIds?: string[] } = {}): Promise<{ adults: number; minors: number }> {
   const cutoff = adultCutoff(now);
   const only = scope.userIds ? { id: { in: scope.userIds } } : {};
   const adults = await db.user.updateMany({ where: { ...only, isMinor: true, birthdate: { not: null, lte: cutoff } }, data: { isMinor: false } });
   const minors = await db.user.updateMany({ where: { ...only, isMinor: false, birthdate: { not: null, gt: cutoff } }, data: { isMinor: true } });
-  return { adults: adults.count, minors: minors.count };
+  const dated = { adults: adults.count, minors: minors.count };
+  if (ownerRoleProblem(await readRoleFlags(db)) !== null) throw new UndatedMarksNotChecked(dated);
+  const undated = await undatedMarksChecked(now, scope);
+  return { adults: dated.adults + undated.adults, minors: dated.minors + undated.minors };
+}
+
+/**
+ * Thrown by the daily check where the connection it runs on is not one whose role reads every school's rows: the part
+ * for accounts with no date of birth was not run. `dated` holds the counts of the two statements for dated accounts,
+ * which were.
+ */
+export class UndatedMarksNotChecked extends Error {
+  constructor(readonly dated: { adults: number; minors: number }) {
+    super("refreshMinority: the connection's role is neither a superuser nor BYPASSRLS, so the accounts with no date of birth were not checked");
+    this.name = "UndatedMarksNotChecked";
+  }
 }
 
 /**

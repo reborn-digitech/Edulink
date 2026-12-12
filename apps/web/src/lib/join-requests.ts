@@ -8,6 +8,7 @@ import { notify } from "./notify";
 import { AccessError } from "./tenancy";
 import { forSchool, forUser } from "./tenant-context";
 import { syncStandinGuardian } from "./standin-guardian";
+import { markOfDate, storedMarkFollows } from "./under-eighteen";
 import { syncGradeLevel } from "./grade-level";
 import { closeLeavingRecord } from "./school-record";
 import type { ActiveContext } from "./session";
@@ -364,6 +365,8 @@ export async function decideJoin(session: ActiveContext, requestId: string, deci
   if (reinstates) {
     await audit({ schoolId: scope.schoolId, actorUserId: session.user.id, action: "membership.reinstate", targetType: "Membership", targetId: membershipId, meta: { role: "STUDENT", byJoin: true } });
   }
+  // The mark stored on the account follows the rule once the place stands (under-eighteen.ts).
+  await storedMarkFollows("student.join", [request.userId]);
   await syncStandinGuardian({ schoolId: scope.schoolId, studentMembershipId: membershipId, actorUserId: session.user.id }).catch((error) =>
     console.error("[decideJoin] standin sync failed", error),
   );
@@ -421,7 +424,6 @@ async function admit(schoolId: string, userId: string, classId: string | null, r
         if (passed.count !== 1) throw new Error("the request is no longer as this decision took it");
         return null;
       }
-      const age = user.birthdate ? ageInYears(user.birthdate) : null;
       const existing = await tx.membership.findFirst({
         where: { userId, schoolId, role: "STUDENT" },
         select: { id: true, status: true, leftAt: true },
@@ -455,7 +457,10 @@ async function admit(schoolId: string, userId: string, classId: string | null, r
         });
         await syncGradeLevel(tx, [id]);
       }
-      if (age !== null) await tx.user.update({ where: { id: userId }, data: { isMinor: age < 18 } });
+      // The account's mark, stated with the place under the account's lock: from its date of birth by the rule's first
+      // line (under-eighteen.ts); with none, under eighteen, as a student. The writer of the mark, called after the
+      // approval's row, marks the account as the rule has it.
+      await tx.user.update({ where: { id: userId }, data: { isMinor: user.birthdate ? markOfDate(user.birthdate) : true } });
       return id;
     }),
   );

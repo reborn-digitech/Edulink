@@ -10,6 +10,7 @@ import { forOwnSchools } from "./tenant-context";
 import { syncStandinsHeldBy, syncStandinsForTeacherClasses } from "./standin-guardian";
 import { takeDownProfileOf } from "./faculty-profile";
 import { blankTextsOfLeavers, familyGuardiansOfPupil } from "./text-retention";
+import { storedMarkFollows } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 
@@ -534,6 +535,7 @@ export async function removeMembership(
   });
 
   let textsBlanked = 0;
+  let guardiansThen: string[] = [];
   const gone = await db.$tenantTransaction(async (rawTx) => {
     const t = rawTx as { membership: { delete(args: unknown): Promise<unknown> } };
     // Counted again in the delete's own transaction, so a record written since
@@ -541,6 +543,7 @@ export async function removeMembership(
     if ((await countRecords(rawTx, membershipId)) > 0) return false;
     // Read before the delete takes the parent links with it (TA-457).
     const guardians = await familyGuardiansOfPupil(rawTx, membershipId);
+    guardiansThen = guardians;
     // Every relation pointing at Membership is Cascade or SetNull, so this
     // takes the enrolments and the parent links with it and leaves nothing
     // dangling. Checked against the schema rather than assumed.
@@ -565,6 +568,10 @@ export async function removeMembership(
     targetId: membershipId,
     meta: { role: target.role, removedUserId: target.userId, textsBlanked },
   });
+
+  // The marks stored on the pupil's account and on each guardian's the delete took the link of follow the rule once the
+  // rows are gone (under-eighteen.ts).
+  await storedMarkFollows("membership.remove", [target.userId, ...guardiansThen]);
 
   return { ok: true };
 }

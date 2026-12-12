@@ -12,6 +12,7 @@ import { writeJson } from "./json";
 import { ageInYears, parseDateOnly } from "./dates";
 import { birthdateBeforeFloor, isFutureBirthdate } from "./birthdate-rules";
 import { syncStandinGuardian } from "./standin-guardian";
+import { markOfNewAccount, storedMarkFollows } from "./under-eighteen";
 import { inviteParent } from "./parent-link";
 import { issueFirstSignIn } from "./first-signin";
 import { CONSENT_AGE } from "./constants";
@@ -466,6 +467,8 @@ export async function admitPupils(
         targetId: linkedMembershipId,
         meta: { line: row.line, classId: klass?.id ?? null, hasBirthdate: true, ownAddress: false, linkedByCode: true, ...(penForRecord ? { penKeptOnRecord: true } : {}) },
       });
+      // The mark stored on the linked account follows the rule once the place stands (under-eighteen.ts).
+      await storedMarkFollows("student.admit", [previous.userId]);
       await syncStandinGuardian({ schoolId, studentMembershipId: linkedMembershipId, actorUserId: ctx.user.id }).catch(
         (error) => console.error("[admitPupils] standin sync failed", error),
       );
@@ -504,7 +507,7 @@ export async function admitPupils(
     }
 
     const age = birthdate ? ageInYears(birthdate) : null;
-    const isMinor = age === null ? true : age < 18;
+    const isMinor = markOfNewAccount(birthdate, "STUDENT");
     const code = studentCode();
     const handle = handleFor(row.name, code);
     // A number another account holds cannot go onto the new account: it stays on the school's own record, and the row says so.

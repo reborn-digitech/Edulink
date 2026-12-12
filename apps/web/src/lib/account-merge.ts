@@ -8,6 +8,7 @@ import { loginIdentityKey } from "./passwords";
 import { consume, LOGIN_ATTEMPTS } from "./rate-limit";
 import { waitingCutoff } from "./request-expiry";
 import { forTenant, forUser } from "./tenant-context";
+import { storedMarkFollows } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 
 /**
@@ -435,7 +436,7 @@ export async function previewMerge(ctx: ActiveContext, input: MergeInput): Promi
 /* -------------------------------------------------------------------------- */
 
 type MergeTx = {
-  membership: { updateMany(args: unknown): Promise<{ count: number }>; findMany(args: unknown): Promise<{ schoolId: string }[]> };
+  membership: { updateMany(args: unknown): Promise<{ count: number }>; findMany(args: unknown): Promise<{ schoolId: string; role: string; status: string; leftAt: Date | null }[]> };
   schoolRecord: { updateMany(args: unknown): Promise<{ count: number }> };
   guardianship: {
     findMany(args: unknown): Promise<{ id: string; studentMembershipId: string }[]>;
@@ -535,12 +536,19 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
           if (differ) throw new JoinRefusedUnderLock(differ);
 
           // Counted by school, not by row: a former pupil's STUDENT and ALUMNUS memberships are one school.
-          const movedSchools = new Set((await tx.membership.findMany({ where: { userId: other.userId }, select: { schoolId: true } })).map((m) => m.schoolId));
+          const movedRows = await tx.membership.findMany({ where: { userId: other.userId }, select: { schoolId: true, role: true, status: true, leftAt: true } });
+          const movedSchools = new Set(movedRows.map((m) => m.schoolId));
           const moved = await tx.membership.updateMany({
             where: { userId: other.userId },
             data: { userId: keeperId },
           });
           const schools = { count: moved.count > 0 ? movedSchools.size : 0 };
+          // The kept account's mark, stated with the move under both accounts' locks: where it holds no date of birth
+          // and a student's place or an open former pupil's row comes to it, it is marked under eighteen. The writer of
+          // the mark, called after the joining's rows, marks the account as the rule has it (under-eighteen.ts).
+          if (!keptRow.birthdate && movedRows.some((m) => (m.role === "STUDENT" || m.role === "ALUMNUS") && m.leftAt === null && (m.status === "ACTIVE" || m.status === "SUSPENDED"))) {
+            await tx.user.update({ where: { id: keeperId }, data: { isMinor: true } });
+          }
 
           const certificates = await tx.schoolRecord.updateMany({
             where: { studentUserId: other.userId },
@@ -672,6 +680,9 @@ export async function mergeAccounts(ctx: ActiveContext, input: MergeInput): Prom
     targetId: other.userId,
     meta: { counts },
   });
+
+  // The mark stored on the kept account follows the rule once the places have moved (under-eighteen.ts).
+  await storedMarkFollows("account.merge", [keeperId]);
 
   // The joining is made. The other account's requests to join that are still waiting follow it, in a transaction of
   // their own (below). Where that cannot be done the joining stands and answers as made, and such a request is passed on

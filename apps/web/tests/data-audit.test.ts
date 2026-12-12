@@ -48,6 +48,8 @@ import { corpusChapters, titleVerdict } from "../scripts/topic-titles"; // owner
 import { translatedNameFor } from "../scripts/quiz-queue-load"; // qb-A
 import { unitNameRefusal } from "@/lib/college-syllabi"; // qb-A
 import { admittedWithoutPayment } from "./data-audit-admission-fee";
+import { undatedOutOfStep } from "./data-audit-user-minor";
+import { isMinorOn } from "@/lib/adulthood";
 import { keepsOneTruth } from "../scripts/zz-expert-standing"; // TA-583
 
 const RUN = process.env.DATA_AUDIT === "1";
@@ -467,10 +469,11 @@ d("STORED copies against their source rows", () => {
     expect(failsOf("membership")).toEqual([]);
   });
 
-  it("user: isMinor follows the date of birth", async () => {
-    // Exact: every writer of a date writes the flag with it, and accounts:tidy
-    // (refreshMinority, daily) moves it when the calendar does. The one drift
-    // allowed is an eighteenth birthday inside the job's own two-day window.
+  it("user: isMinor follows the rule for who counts as under eighteen", async () => {
+    // Exact. For an account with a date of birth the date decides, on India's day, as every writer of a date and
+    // accounts:tidy (refreshMinority, daily) reckon it; the one drift allowed is an eighteenth birthday inside the job's
+    // own two-day window. For an account with no date of birth the rule's other lines decide, asked of the product's own
+    // function and loader (tests/data-audit-user-minor.ts).
     const ids = schools.map((s) => s.id);
     const users = await db.user.findMany({ where: { birthdate: { not: null }, memberships: { some: { schoolId: { in: ids } } } }, select: { id: true, birthdate: true, isMinor: true } });
     const now = new Date();
@@ -480,9 +483,7 @@ d("STORED copies against their source rows", () => {
     let example = "";
     for (const u of users) {
       const b = u.birthdate!;
-      let age = now.getUTCFullYear() - b.getUTCFullYear();
-      if (now.getUTCMonth() < b.getUTCMonth() || (now.getUTCMonth() === b.getUTCMonth() && now.getUTCDate() < b.getUTCDate())) age -= 1;
-      if (u.isMinor === age < 18) continue;
+      if (u.isMinor === isMinorOn(b, now)) continue;
       const eighteenth = Date.UTC(b.getUTCFullYear() + 18, b.getUTCMonth(), b.getUTCDate());
       if (u.isMinor && now.getTime() - eighteenth < GRACE_MS) pending += 1;
       else {
@@ -493,6 +494,11 @@ d("STORED copies against their source rows", () => {
     if (wrong) note("user-minor", "FAIL", "all", `${wrong} dated account(s) have isMinor out of step with the birthdate (e.g. user ${example}) — a writer stamped it wrong or accounts:tidy has not run for two days`);
     if (pending) note("user-minor", "INFO", "all", `${pending} account(s) turned eighteen inside the last two days; tonight's accounts:tidy clears their flag`);
     note("user-minor", "INFO", "all", `${users.length} dated account(s) checked, ${wrong} out of step`);
+    // The accounts with no date of birth: at the default set and every zz- school, or only the named ones when DATA_AUDIT_SCHOOLS is set.
+    const zz = SCOPE.length ? [] : await db.school.findMany({ where: { slug: { startsWith: "zz-" } }, select: { id: true } });
+    const undated = await undatedOutOfStep(db, [...new Set([...ids, ...zz.map((s) => s.id)])], now);
+    if (undated.wrong.length) note("user-minor", "FAIL", "all", `${undated.wrong.length} account(s) with no date of birth have isMinor out of step with the rule (e.g. user ${undated.wrong[0]}) — a writer of the mark was not called or accounts:tidy has not run`);
+    note("user-minor", "INFO", "all", `${undated.checked} account(s) with no date of birth checked, ${undated.wrong.length} out of step`);
     expect(failsOf("user-minor")).toEqual([]);
   });
 

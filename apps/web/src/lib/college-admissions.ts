@@ -21,7 +21,8 @@ import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { audit } from "./audit";
 import { readJson, writeJson } from "./json";
-import { ageInYears, formatDateKey, isDateKey, todayKey } from "./dates";
+import { formatDateKey, isDateKey, todayKey } from "./dates";
+import { markOfNewAccount } from "./under-eighteen";
 import { COLLEGE_MIN_AGE, birthdateBeforeFloor, collegeBirthdateProblem } from "./birthdate-rules";
 import { parseCsvRecords, toCsv } from "./csv";
 import { studentCode } from "./codes";
@@ -726,7 +727,7 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
       const [onSeat, onRecord] = await Promise.all([tx.studentProgramme.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } }), tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, prn: prnLike }, select: { id: true } })]);
       if (onSeat || onRecord) throw new AccessError("academics.refusePrnTaken");
     }
-    const user = await tx.user.create({ data: { name: a.applicantName, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: ageInYears(birthdate) < 18, prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
+    const user = await tx.user.create({ data: { name: a.applicantName, email: `${handle}@${HANDLE_DOMAIN}`, passwordHash: null, birthdate, isMinor: markOfNewAccount(birthdate, "STUDENT"), prefs: writeJson({ theme: "system", locale }) }, select: { id: true } });
     const membership = await tx.membership.create({ data: { userId: user.id, schoolId: d.schoolId, role: "STUDENT", status: "ACTIVE", studentCode: code }, select: { id: true } });
     // One APAAR id and one ABC id per person: a number already on another student of the college undoes the whole admission.
     if (apaarId && (await tx.pupilRecord.findFirst({ where: { schoolId: d.schoolId, apaarId, studentMembershipId: { not: membership.id } }, select: { id: true } }))) throw new AccessError("collegeOffice.refuseApaarTaken");

@@ -14,7 +14,7 @@ import { deliverQueuedCirculars } from "./circulars";
 import { releaseSeatPayments, remindSessions } from "./gig-sessions";
 import { expireOffers } from "./admissions";
 import { expireInvites } from "./invites";
-import { refreshMinority } from "./birthdate";
+import { refreshMinority, UndatedMarksNotChecked } from "./birthdate";
 import { expireRequests } from "./request-expiry";
 import { rebuildQuestionStats } from "./bank-tools";
 import { sampleUsage } from "./plans";
@@ -208,7 +208,13 @@ export const JOBS: Record<JobName, JobSpec> = {
       // A scope by school narrows the minority refresh to the people of those schools, never to everybody.
       const userIds = scope?.userIds ?? (scope?.schoolIds ? [...new Set((await db.membership.findMany({ where: { schoolId: { in: scope.schoolIds } }, select: { userId: true } })).map((m) => m.userId))] : undefined);
       const invites = await expireInvites(now, schools);
-      const minors = await refreshMinority(now, userIds ? { userIds } : {});
+      // Where the check of the stored marks refuses the connection it runs on for its part without a date of birth, that
+      // is logged, and the tidy goes on with the counts of the dated accounts.
+      const minors = await refreshMinority(now, userIds ? { userIds } : {}).catch((error: unknown) => {
+        if (!(error instanceof UndatedMarksNotChecked)) throw error;
+        console.error("[accounts:tidy] the stored marks of accounts with no date of birth were not checked", { error: error.name });
+        return error.dated;
+      });
       // Joins and guardian claims nobody decided in thirty days: see lib/request-expiry.ts.
       const requests = await expireRequests(now, schools);
       // Subscriptions due within a week or past due, told to the operators
