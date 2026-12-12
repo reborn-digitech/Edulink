@@ -3,7 +3,7 @@ import { isCollegeKind, STUDENT_CONSENT_GRANTS, type StudentConsentGrant } from 
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./access-error";
-import { isMinorOn } from "./adulthood";
+import { countsUnderEighteen, countsUnderEighteenMany } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 import { GUARDIAN_RELATIONS, type GuardianRelation } from "./constants";
 
@@ -18,10 +18,11 @@ export { STUDENT_CONSENT_GRANTS, type StudentConsentGrant };
  * granted it, and the student may take any grant back whenever they like.
  *
  * WHO IT APPLIES TO. A student whose institution is a COLLEGE or an
- * AUTONOMOUS_COLLEGE and whose own row says they are not a minor
- * (User.isMinor, kept to the birthday by refreshMinority). A minor at a
- * college — a seventeen-year-old in the first year — and every pupil at a
- * school or a junior college: the guardian keeps everything, no grant asked.
+ * AUTONOMOUS_COLLEGE and who does not count as under eighteen (the rule and
+ * its loader: under-eighteen.ts). Whoever counts as under eighteen at a
+ * college, a seventeen-year-old in the first year among them, and every pupil
+ * at a school or a junior college: the guardian keeps everything, no grant
+ * asked.
  *
  * THE DEFAULT IS NOTHING. An adult who has never opened the consent page has
  * granted nothing, so their guardian sees nothing that a grant guards; the
@@ -54,48 +55,48 @@ export { STUDENT_CONSENT_GRANTS, type StudentConsentGrant };
  * `guardiansToTell`, which answers the guardians who hold the grant.
  */
 
-type ConsentSubject = { schoolId: string; isMinor: boolean; kind: string };
+type ConsentSubject = { schoolId: string; /** The grants apply: an adult at a college. */ guarded: boolean };
 
 /**
- * The facts that decide whether a grant is needed at all, for one student
- * membership; null when there is no such student. Adulthood is decided from
- * the date of birth on the school's own calendar day at the moment of reading
- * (LIFECYCLE-2): the stored `isMinor` is refreshed by the night's job, which
- * left a guardian reading an adult's results until the next night's run. An
- * account with no date keeps the stored flag.
+ * Whether a grant is needed at all, for one student membership; null when
+ * there is no such student. Only a college asks the grants, so the kind of the
+ * institution is decided first and only a college's student is asked their
+ * age: whether they count as under eighteen (under-eighteen.ts), on the
+ * college's own calendar day at the moment of reading (LIFECYCLE-2) where a
+ * date of birth is on record. At a school or a junior college no age is read.
  */
 async function subjectOf(studentMembershipId: string, now: Date = new Date()): Promise<ConsentSubject | null> {
   const m = await db.membership.findFirst({
     where: { id: studentMembershipId, role: "STUDENT" },
-    select: { schoolId: true, user: { select: { isMinor: true, birthdate: true } }, school: { select: { kind: true, timezone: true } } },
+    select: { schoolId: true, user: { select: { id: true, isMinor: true, birthdate: true } }, school: { select: { kind: true, timezone: true } } },
   });
   if (!m) return null;
-  return { schoolId: m.schoolId, isMinor: isMinorToday(m.user, m.school.timezone, now), kind: m.school.kind };
-}
-
-/** A minor today on the school's calendar, from the date of birth when there is one, else the stored flag. */
-export function isMinorToday(user: { birthdate: Date | null; isMinor: boolean }, timeZone: string, now: Date = new Date()): boolean {
-  return user.birthdate ? isMinorOn(user.birthdate, now, timeZone) : user.isMinor;
+  return { schoolId: m.schoolId, guarded: isCollegeKind(m.school.kind) && !(await countsUnderEighteen(m.user, m.school.timezone, now)) };
 }
 
 /** Whether the grants apply to this student at all: an adult at a college. */
 export async function consentApplies(studentMembershipId: string, now: Date = new Date()): Promise<boolean> {
   const subject = await subjectOf(studentMembershipId, now);
-  return subject !== null && isCollegeKind(subject.kind) && !subject.isMinor;
+  return subject !== null && subject.guarded;
 }
 
 /**
  * Of these memberships, the students there are, each with whether the grants apply to them (an adult at a college).
- * One query however many; an id that is not a student is not in the answer.
+ * One query for the students however many, and an id that is not a student is not in the answer. Only a college's
+ * students are asked their age (under-eighteen.ts), one at a time where no date of birth is on record: a pupil at a
+ * school or a junior college is answered with no read of it.
  */
 async function guardedFacts(studentMembershipIds: readonly string[], now: Date): Promise<Map<string, boolean>> {
   const ids = [...new Set(studentMembershipIds)];
   if (ids.length === 0) return new Map();
   const rows = await db.membership.findMany({
     where: { id: { in: ids }, role: "STUDENT" },
-    select: { id: true, user: { select: { isMinor: true, birthdate: true } }, school: { select: { kind: true, timezone: true } } },
+    select: { id: true, user: { select: { id: true, isMinor: true, birthdate: true } }, school: { select: { kind: true, timezone: true } } },
   });
-  return new Map(rows.map((m) => [m.id, isCollegeKind(m.school.kind) && !isMinorToday(m.user, m.school.timezone, now)]));
+  const atCollege = rows.filter((m) => isCollegeKind(m.school.kind));
+  const under = await countsUnderEighteenMany(atCollege.map((m) => ({ ...m.user, timeZone: m.school.timezone })), now);
+  const adults = new Set(atCollege.filter((_, i) => under[i] === false).map((m) => m.id));
+  return new Map(rows.map((m) => [m.id, adults.has(m.id)]));
 }
 
 /** `consentApplies` for many at once: of these memberships, the adults at a college. */
@@ -113,7 +114,7 @@ export async function consentAppliesMany(studentMembershipIds: readonly string[]
 export async function parentMaySee(studentMembershipId: string, grant: StudentConsentGrant, guardianUserId: string, now: Date = new Date()): Promise<boolean> {
   const subject = await subjectOf(studentMembershipId, now);
   if (!subject) return false;
-  if (!isCollegeKind(subject.kind) || subject.isMinor) return true;
+  if (!subject.guarded) return true;
   const row = await db.studentConsent.findFirst({
     where: { studentMembershipId, grant, revokedAt: null, guardianship: { parentUserId: guardianUserId, studentMembershipId, status: "ACTIVE" } },
     select: { id: true },
@@ -123,7 +124,8 @@ export async function parentMaySee(studentMembershipId: string, grant: StudentCo
 
 /**
  * `parentMaySee` for ONE guardian's children at once: of these students, the ones whose `grant` is open to this
- * guardian. Two queries however many; order kept; an id that is not a student is dropped.
+ * guardian. Two queries however many, beside the reads of age that guardedFacts makes for a college's students; order
+ * kept; an id that is not a student is dropped.
  */
 export async function studentsGuardianMaySee(studentMembershipIds: readonly string[], grant: StudentConsentGrant, guardianUserId: string, now: Date = new Date()): Promise<string[]> {
   if (studentMembershipIds.length === 0) return [];
@@ -145,12 +147,27 @@ export async function studentsGuardianMaySee(studentMembershipIds: readonly stri
  * students, the guardians (user ids, each once) a notice about `grant` may go to. A minor's, and a pupil's at a
  * school or a junior college: every ACTIVE guardian, the school's stand-in included, as before. An adult's at a
  * college: the guardians whose own ACTIVE link holds the grant, and with no grant named nobody (default-deny,
- * TA-262). Three queries however many students; a student nobody may be told about has an empty list, and an id that
- * is not a student is not in the answer.
+ * TA-262). Three queries however many students, beside the reads of age that guardedFacts makes for a college's
+ * students; a student nobody may be told about has an empty list, and an id that is not a student is not in the answer.
  */
 export async function guardiansToTell(studentMembershipIds: readonly string[], grant?: StudentConsentGrant, now: Date = new Date()): Promise<Map<string, string[]>> {
-  const out = new Map<string, string[]>();
+  return toldOf(await guardedFacts(studentMembershipIds, now), grant);
+}
+
+/**
+ * `guardiansToTell` for several grants over the same students: who the grants apply to is read once, and each grant is
+ * then answered from it as `guardiansToTell` answers it alone.
+ */
+export async function guardiansToTellEach<G extends StudentConsentGrant>(studentMembershipIds: readonly string[], grants: readonly G[], now: Date = new Date()): Promise<Map<G, Map<string, string[]>>> {
   const facts = await guardedFacts(studentMembershipIds, now);
+  const out = new Map<G, Map<string, string[]>>();
+  for (const grant of grants) out.set(grant, await toldOf(facts, grant));
+  return out;
+}
+
+/** The guardians to tell of `grant`, for students whose facts are already read (guardedFacts). */
+async function toldOf(facts: Map<string, boolean>, grant?: StudentConsentGrant): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
   if (facts.size === 0) return out;
   const guarded = [...facts].filter(([, g]) => g).map(([id]) => id);
   const [links, consents] = await Promise.all([

@@ -25,7 +25,7 @@ import { forUser } from "./tenant-context";
 import { readJson } from "./json";
 import { dateKeyInZone } from "./dates";
 import { noticeDate } from "./notice-dates";
-import { isMinorToday } from "./student-consent";
+import { countsUnderEighteen } from "./under-eighteen";
 import { BIRTHDAY_ZONE } from "./adulthood";
 import { familyChildren } from "./family-child";
 import { companyDetails, invoiceNumberOf, invoiceSeriesOf, type CompanyDetails, type InvoiceParty } from "./gig-payments";
@@ -151,10 +151,10 @@ async function saleOpen(): Promise<{ open: boolean; company: CompanyDetails }> {
 
 const nameOf = (u: { name: string; preferredName: string | null }) => u.preferredName ?? u.name;
 
-/** Under eighteen today in India, by the date of birth when there is one (student-consent.ts isMinorToday). */
+/** Whether the account counts as under eighteen today in India: the rule's answer (under-eighteen.ts). */
 async function isMinorNow(userId: string, now: Date): Promise<boolean> {
-  const u = await db.user.findUnique({ where: { id: userId }, select: { birthdate: true, isMinor: true } });
-  return u ? isMinorToday(u, BIRTHDAY_ZONE, now) : false;
+  const u = await db.user.findUnique({ where: { id: userId }, select: { id: true, birthdate: true, isMinor: true } });
+  return u ? countsUnderEighteen(u, BIRTHDAY_ZONE, now) : false;
 }
 
 /** `schoolId`: where the holder's cover is judged, the session's school for oneself and the child's for a guardian's child (decision 0010). */
@@ -168,9 +168,10 @@ async function holdersFor(ctx: ActiveContext, now: Date): Promise<{ plan: PlanCo
     out.push({ plan: own.plan, holder: { userId: ctx.user.id, name: ctx.user.preferredName ?? ctx.user.name, studentMembershipId: null, self: true, minor: await isMinorNow(ctx.user.id, now), adultChild: false, schoolId: ctx.schoolId } });
   }
   if (ctx.role === "PARENT") {
-    for (const child of await familyChildren(ctx.user.id)) {
+    // The offers read every child's age, a school's child among them: `everyAge`.
+    for (const child of await familyChildren(ctx.user.id, { everyAge: true })) {
       if (child.leftAt) continue;
-      // A child is a minor by the same reading the family pages use (the institution's calendar); `adult` there.
+      // A child counts as under eighteen by the rule, on the institution's calendar; `adult` there.
       out.push({ plan: "STUDENT", holder: { userId: child.studentUserId, name: child.name, studentMembershipId: child.studentMembershipId, self: false, minor: !child.adult, adultChild: child.adult, schoolId: child.schoolId } });
     }
   }

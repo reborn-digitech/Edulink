@@ -38,7 +38,7 @@ function ctx(over: { userId: string; membershipId?: string | null; schoolId?: st
     user: { id: over.userId, name: `${TAG} actor`, preferredName: null, email: null, avatarKey: null, isMinor: over.isMinor ?? false, isSuperuser: false, isAppAdmin: over.isAppAdmin ?? false, prefs: { theme: "system", contrast: "normal", font: "default", motion: "full", locale: "en", channels: { push: false, email: false }, quietHours: null } },
   };
 }
-const user = (who: string, extra: { isMinor?: boolean; isAppAdmin?: boolean } = {}) => db.user.create({ data: { name: `${TAG} ${who}`, email: `zz-gfc-${who.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", ...extra }, select: { id: true } });
+const user = (who: string, extra: { isMinor?: boolean; isAppAdmin?: boolean; birthdate?: Date } = {}) => db.user.create({ data: { name: `${TAG} ${who}`, email: `zz-gfc-${who.toLowerCase()}-${STAMP}@test.invalid`, prefs: "{}", ...extra }, select: { id: true } });
 const ids = (list: { id: string }[]) => list.map((p) => p.id);
 
 beforeAll(async () => {
@@ -60,7 +60,7 @@ beforeAll(async () => {
   alumnus = ctx({ userId: p.id, membershipId: alderRow, schoolId: schools.alder, role: "ALUMNUS" });
 
   // An adult student at Cedar, and their guardian.
-  const s = await user("Student");
+  const s = await user("Student", { birthdate: new Date("2004-03-01T00:00:00.000Z") });
   const sm = await db.membership.create({ data: { userId: s.id, schoolId: schools.cedar, role: "STUDENT", status: "ACTIVE" }, select: { id: true } });
   adultStudent = ctx({ userId: s.id, membershipId: sm.id, schoolId: schools.cedar, role: "STUDENT" });
   const g = await user("Guardian");

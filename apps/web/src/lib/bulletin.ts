@@ -14,6 +14,7 @@ import { assertAppAdmin } from "./app-admin";
 import { consume } from "./rate-limit";
 import type { ActiveContext } from "./session";
 import { assertAlumnusMay } from "./alumni";
+import { countsUnderEighteenById } from "./under-eighteen";
 import { authorTagsAt, batchYearOf, type AuthorTag } from "./alumni-tags";
 import { isCollegeRole, isModuleRole, type PostCategory, type PostScope, type PostStatus, type ReactionKind, type Role } from "./constants";
 
@@ -1248,6 +1249,17 @@ export async function toggleReaction(
   return { added: true };
 }
 
+/**
+ * WHOSE COMMENT WAITS FOR REVIEW: a pupil's, everybody's on a post of the cross-school feed, and a former pupil's who
+ * counts as under eighteen (decision 0002: their words are held as a pupil's are), which is the rule's answer for the
+ * commenter (under-eighteen.ts). addComment decides by it, and the post's page and the post's read draw their hint from
+ * the same answer.
+ */
+export async function commentIsHeld(session: { role: ActiveContext["role"]; user: { id: string } }, isGlobal: boolean): Promise<boolean> {
+  if (session.role === "STUDENT" || isGlobal) return true;
+  return session.role === "ALUMNUS" && (await countsUnderEighteenById(session.user.id));
+}
+
 export async function addComment(
   session: ActiveContext,
   postId: string,
@@ -1322,8 +1334,7 @@ export async function addComment(
    * one-tap report remains for everything else.
    */
   const isGlobal = visible.scope === "GLOBAL";
-  // A minor alumnus is still a minor (decision 0002): their words are held as a pupil's are.
-  const status = session.role === "STUDENT" || (session.role === "ALUMNUS" && session.user.isMinor) || isGlobal ? "PENDING" : "APPROVED";
+  const status = (await commentIsHeld(session, isGlobal)) ? "PENDING" : "APPROVED";
 
   /**
    * Which school reviews it. A school post's comment belongs to the post's

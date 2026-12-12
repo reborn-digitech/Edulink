@@ -9,7 +9,7 @@ import { localiseVars } from "@/lib/notice-dates";
 import type { Translate, TranslationKey } from "@/lib/i18n/dictionary";
 import { readJson, readJsonArray, type MediaItem } from "@/lib/json";
 import { NOTIFICATION_KINDS, POST_CATEGORIES, type NotificationKind, type PostCategory, type PostStatus, type Role } from "@/lib/constants";
-import { ackReport, getPost, heldCommentCount, heldComments, listFeed, parentBulletinSchools, pendingCount, type AckGroup } from "@/lib/bulletin";
+import { ackReport, commentIsHeld, getPost, heldCommentCount, heldComments, listFeed, parentBulletinSchools, pendingCount, type AckGroup } from "@/lib/bulletin";
 import { globalReader, listGlobalFeed } from "@/lib/global-feed";
 import { conversationSchools, listConversations, peopleToMessage } from "@/lib/conversations";
 import { listThreads } from "@/lib/remarks";
@@ -213,7 +213,7 @@ export async function readPost(ctx: ActiveContext, postId: string) {
     reactions,
     myReactions,
     // addComment owns the rule: a pupil's comment is held, and on the cross-school feed everybody's is.
-    commentsWillBeHeld: ctx.role === "STUDENT" || (ctx.role === "ALUMNUS" && ctx.user.isMinor) || post.scope === "GLOBAL",
+    commentsWillBeHeld: await commentIsHeld(ctx, post.scope === "GLOBAL"),
     comments: post.comments.map((entry) => ({
       id: entry.id,
       body: entry.body,

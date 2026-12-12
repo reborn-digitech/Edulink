@@ -5,7 +5,8 @@ import { db } from "./db";
 import { getSession, type ActiveContext } from "./session";
 import { isLimitedRole, isTeachingRole, type Role } from "./constants";
 import { isCollegeKind, type StudentConsentGrant } from "@edulink/contracts";
-import { isMinorToday, parentMaySee } from "./student-consent";
+import { parentMaySee } from "./student-consent";
+import { countsUnderEighteen } from "./under-eighteen";
 
 /**
  * The authorization chokepoint.
@@ -376,7 +377,9 @@ export async function assertStudentAccess(
  * none is refused for such a student outright: default-deny, so a family page
  * written before colleges existed shows an adult's guardian nothing until it
  * says which grant it is. A minor's guardian, and every guardian at a school
- * or a junior college, passes as before.
+ * or a junior college, passes as before. Whether the student counts as under
+ * eighteen is asked of the rule (under-eighteen.ts), and only at a college: at
+ * a school or a junior college no age is read here.
  */
 export async function assertGuardianAccess(parentUserId: string, studentMembershipId: string, grant?: StudentConsentGrant) {
   const link = await db.guardianship.findFirst({
@@ -396,7 +399,7 @@ export async function assertGuardianAccess(parentUserId: string, studentMembersh
   });
 
   if (!link) throw new AccessError("access.notYourChild", "NOT_FOUND");
-  if (isCollegeKind(link.student.school.kind) && !isMinorToday(link.student.user, link.student.school.timezone)) {
+  if (isCollegeKind(link.student.school.kind) && !(await countsUnderEighteen(link.student.user, link.student.school.timezone))) {
     if (!grant || !(await parentMaySee(studentMembershipId, grant, parentUserId))) throw new AccessError("consent.refuseNotGranted");
   }
   return link;

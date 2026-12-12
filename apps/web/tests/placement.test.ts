@@ -114,7 +114,7 @@ beforeAll(async () => {
   ids.guest = (await mkSchool("Guest", "guest")).id;
   ids.bare = (await mkSchool("Bare", "bare")).id;
   await db.schoolModule.createMany({ data: [ids.host, ids.guest].flatMap((schoolId) => ["PLACEMENT", "ALUMNI", "ACADEMICS"].map((module) => ({ schoolId, module }))).concat([{ schoolId: ids.bare, module: "ALUMNI" }, { schoolId: ids.bare, module: "ACADEMICS" }]) });
-  const mkUser = (who: string, extra: { isMinor?: boolean } = {}) => db.user.create({ data: { name: `ZZ Pl ${who}`, email: MAIL(who), isMinor: extra.isMinor ?? false }, select: { id: true } });
+  const mkUser = (who: string, extra: { isMinor?: boolean; birthdate?: Date } = {}) => db.user.create({ data: { name: `ZZ Pl ${who}`, email: MAIL(who), isMinor: extra.isMinor ?? false, ...(extra.birthdate ? { birthdate: extra.birthdate } : {}) }, select: { id: true } });
   const member = (userId: string, schoolId: string, role: string, extra: { leftAt?: Date; joinedAt?: Date } = {}) => db.membership.create({ data: { userId, schoolId, role, status: "ACTIVE", ...extra }, select: { id: true } });
   for (const [key, school, role] of [["tpo", "host", "TPO"], ["guestTpo", "guest", "TPO"], ["bareTpo", "bare", "TPO"], ["faculty", "host", "FACULTY"], ["hod", "host", "HOD"], ["admin", "host", "ADMIN"]] as const) {
     const u = await mkUser(key);
@@ -122,7 +122,8 @@ beforeAll(async () => {
     ids[key] = (await member(u.id, ids[school]!, role)).id;
   }
   for (const [key, school] of [["s1", "host"], ["s2", "host"], ["s3", "host"], ["g1", "guest"]] as const) {
-    const u = await mkUser(key);
+    // The students of these cases are adults: a date of birth on record shows it.
+    const u = await mkUser(key, { birthdate: new Date("2004-03-01T00:00:00.000Z") });
     ids[`${key}User`] = u.id;
     ids[key] = (await member(u.id, ids[school]!, "STUDENT")).id;
   }

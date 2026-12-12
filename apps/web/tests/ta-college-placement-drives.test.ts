@@ -80,7 +80,8 @@ beforeAll(async () => {
   ids.guest = (await mkSchool("Guest")).id;
   await db.schoolModule.createMany({ data: [ids.host, ids.guest].flatMap((schoolId) => ["PLACEMENT", "ALUMNI", "ACADEMICS"].map((module) => ({ schoolId, module }))) });
   const person = async (who: string, school: "host" | "guest", role: string, extra: { joinedAt?: Date } = {}) => {
-    const u = await db.user.create({ data: { name: `ZZ TACP ${who}`, email: MAIL(who) }, select: { id: true } });
+    // The students and the former pupil of these cases are adults: a date of birth on record shows it.
+    const u = await db.user.create({ data: { name: `ZZ TACP ${who}`, email: MAIL(who), ...(role === "STUDENT" || role === "ALUMNUS" ? { birthdate: new Date("2004-03-01T00:00:00.000Z") } : {}) }, select: { id: true } });
     ids[`${who}User`] = u.id;
     ids[who] = (await db.membership.create({ data: { userId: u.id, schoolId: ids[school]!, role, status: "ACTIVE", ...extra }, select: { id: true } })).id;
   };

@@ -82,8 +82,8 @@ beforeAll(async () => {
   ids.hall = (await mkSchool("Hall")).id;
   ids.plain = (await mkSchool("Plain")).id;
   await db.schoolModule.createMany({ data: [{ schoolId: ids.hall, module: "HOSTEL" }, { schoolId: ids.plain, module: "ALUMNI" }] });
-  const mk = (who: string, minor = false) => db.user.create({ data: { name: `ZZ Hos ${who}`, email: `zz-hos-${who.toLowerCase()}-${STAMP}@test.invalid`, isMinor: minor }, select: { id: true } });
-  const [admin, warden, principal, parent, stranger, plainAdmin, u1, u2, u3, u4] = await Promise.all([mk("Admin"), mk("Warden"), mk("Principal"), mk("Parent"), mk("Stranger"), mk("PlainAdmin"), mk("Pupil1", true), mk("Pupil2", false), mk("Pupil3", true), mk("Pupil4", true)]);
+  const mk = (who: string, minor = false, birthdate: Date | null = null) => db.user.create({ data: { name: `ZZ Hos ${who}`, email: `zz-hos-${who.toLowerCase()}-${STAMP}@test.invalid`, isMinor: minor, birthdate }, select: { id: true } });
+  const [admin, warden, principal, parent, stranger, plainAdmin, u1, u2, u3, u4] = await Promise.all([mk("Admin"), mk("Warden"), mk("Principal"), mk("Parent"), mk("Stranger"), mk("PlainAdmin"), mk("Pupil1", true), mk("Pupil2", false, new Date("2004-03-01T00:00:00.000Z")), mk("Pupil3", true), mk("Pupil4", true)]);
   Object.assign(ids, { admin: admin.id, warden: warden.id, principal: principal.id, parent: parent.id, stranger: stranger.id, plainAdmin: plainAdmin.id, p1User: u1.id, p2User: u2.id });
   await db.membership.createMany({
     data: [

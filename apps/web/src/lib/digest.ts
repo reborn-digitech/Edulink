@@ -6,7 +6,7 @@ import { readJson } from "./json";
 import { DEFAULT_PREFS, type UserPrefs } from "./session";
 import { translator, type Translate } from "./i18n/dictionary";
 import { normaliseLocale } from "./i18n/locales";
-import { guardiansToTell } from "./student-consent";
+import { guardiansToTellEach } from "./student-consent";
 
 /**
  * The parent weekly digest: one message per family, once a week, saying what
@@ -196,8 +196,10 @@ export async function sendWeeklyDigests(
       select: { id: true, schoolId: true },
     });
     for (const row of rows) childSchool.set(row.id, row.schoolId);
-    for (const [id, guardians] of await guardiansToTell(chunk, "ATTENDANCE")) for (const g of guardians) seesAttendance.add(pair(id, g));
-    for (const [id, guardians] of await guardiansToTell(chunk, "RESULTS")) for (const g of guardians) seesResults.add(pair(id, g));
+    // Who the grants apply to is read once a chunk, and each of the two grants is answered from it.
+    const told = await guardiansToTellEach(chunk, ["ATTENDANCE", "RESULTS"]);
+    for (const [id, guardians] of told.get("ATTENDANCE") ?? []) for (const g of guardians) seesAttendance.add(pair(id, g));
+    for (const [id, guardians] of told.get("RESULTS") ?? []) for (const g of guardians) seesResults.add(pair(id, g));
   }
   const familySchools = (childIds: string[]) =>
     new Set(childIds.map((id) => childSchool.get(id)).filter((x): x is string => x !== undefined));

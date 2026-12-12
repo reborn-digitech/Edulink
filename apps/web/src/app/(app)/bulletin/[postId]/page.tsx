@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ClockIcon } from "@phosphor-icons/react/ssr";
 import { requireUser, AccessError } from "@/lib/tenancy";
-import { getPost } from "@/lib/bulletin";
+import { commentIsHeld, getPost } from "@/lib/bulletin";
 import { circularReach } from "@/lib/circulars";
 import type { CircularReach } from "@edulink/contracts";
 import { db } from "@/lib/db";
@@ -86,8 +86,8 @@ export default async function PostPage({ params, searchParams }: { params: Promi
   // A child's comment is held for review inside a school; on a GLOBAL post
   // everybody's is — see addComment, which owns this rule. The flag only
   // shapes the hint text, so it must tell the same truth.
-  // A minor alumnus is held as a pupil is (alumni.ts, bulletin.ts addComment).
-  const willBeHeld = session.role === "STUDENT" || (session.role === "ALUMNUS" && session.user.isMinor) || post.scope === "GLOBAL";
+  // A former pupil who counts as under eighteen is held as a pupil is: addComment's own answer (bulletin.ts commentIsHeld).
+  const willBeHeld = await commentIsHeld(session, post.scope === "GLOBAL");
 
   // The reach report, for the people who chase it up: the office, the head
   // and the class teachers of the post's own school. A teacher of no class,

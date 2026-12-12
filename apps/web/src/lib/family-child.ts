@@ -2,7 +2,7 @@ import "server-only";
 import { isCollegeKind, STUDENT_CONSENT_GRANTS, type InstitutionKind, type StudentConsentGrant } from "@edulink/contracts";
 import { db } from "./db";
 import { listContexts } from "./session";
-import { isMinorToday } from "./student-consent";
+import { countsUnderEighteenMany } from "./under-eighteen";
 import { AccessError } from "./access-error";
 import { assertGuardianAccess } from "./tenancy";
 
@@ -44,7 +44,11 @@ export type FamilyChildRow = Awaited<ReturnType<typeof listContexts>>["children"
 export type FamilyChild = FamilyChildRow & {
   /** The child's institution is a college (COLLEGE or AUTONOMOUS_COLLEGE). */
   college: boolean;
-  /** Not a minor today on the institution's calendar. */
+  /**
+   * Does not count as under eighteen today on the institution's calendar (under-eighteen.ts). A child at a school or a
+   * junior college with no date of birth on record is answered as under eighteen with no read of their other places,
+   * unless the caller reads every child's age (`everyAge`).
+   */
   adult: boolean;
   /** The grants ask: an adult at a college. Elsewhere the guardian sees everything. */
   guarded: boolean;
@@ -62,15 +66,24 @@ export const FAMILY_PAGE_GRANT = {
   hostel: "HOSTEL_TRANSPORT",
 } as const satisfies Record<string, StudentConsentGrant>;
 
-/** The children of a guardian, each with what it lets the guardian see. The order is listContexts' (first claimed first). */
-export async function familyChildren(parentUserId: string): Promise<FamilyChild[]> {
+/**
+ * The children of a guardian, each with what it lets the guardian see. The order is listContexts' (first claimed first).
+ * Whether a child counts as under eighteen is asked of the rule (under-eighteen.ts) for a child at a college, where the
+ * grants turn on it. At a school or a junior college no family page reads an age, and the read across schools is made
+ * there only for a caller that says it reads every child's age (`everyAge`: the plans' offers, pass-orders.ts).
+ */
+export async function familyChildren(parentUserId: string, opts: { everyAge?: boolean } = {}): Promise<FamilyChild[]> {
   const { children } = await listContexts(parentUserId);
   if (children.length === 0) return [];
   const rows = await db.membership.findMany({
     where: { id: { in: children.map((c) => c.studentMembershipId) } },
-    select: { id: true, user: { select: { birthdate: true, isMinor: true } }, school: { select: { kind: true, timezone: true } } },
+    select: { id: true, user: { select: { id: true, birthdate: true, isMinor: true } }, school: { select: { kind: true, timezone: true } } },
   });
-  const facts = new Map(rows.map((m) => [m.id, { college: isCollegeKind(m.school.kind), adult: !isMinorToday(m.user, m.school.timezone) }]));
+  // Who is asked their age: a college's child, a child whose date of birth decides with no read, and every child for a caller that reads every child's.
+  const asked = rows.filter((m) => opts.everyAge || isCollegeKind(m.school.kind) || m.user.birthdate !== null);
+  const under = await countsUnderEighteenMany(asked.map((m) => ({ ...m.user, timeZone: m.school.timezone })));
+  const adults = new Set(asked.filter((_, i) => under[i] === false).map((m) => m.id));
+  const facts = new Map(rows.map((m) => [m.id, { college: isCollegeKind(m.school.kind), adult: adults.has(m.id) }]));
   const guardedIds = children.map((c) => c.studentMembershipId).filter((id) => {
     const f = facts.get(id);
     return Boolean(f && f.college && f.adult);

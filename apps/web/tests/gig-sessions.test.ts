@@ -162,7 +162,7 @@ describe("sessions and workshops", () => {
       const fixtureSchool = await db.school.create({ data: { name: `ZZ Session Fixture ${STAMP}`, slug: `zz-sess-f-${STAMP}`, code: `ZZSf${String(STAMP).slice(-6)}`, contactEmail: `zz-sess-f-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } });
       try {
         await db.academicYear.create({ data: { schoolId: fixtureSchool.id, name: "2026–27", startDate: new Date("2026-06-01T00:00:00Z"), endDate: new Date("2027-04-30T00:00:00Z"), isCurrent: true } });
-        id.f = (await db.user.create({ data: { name: `ZZ f ${STAMP}`, email: `zz-sess-f-${STAMP}@test.invalid`, isMinor: false }, select: { id: true } })).id;
+        id.f = (await db.user.create({ data: { name: `ZZ f ${STAMP}`, email: `zz-sess-f-${STAMP}@test.invalid`, isMinor: false, birthdate: new Date("2004-03-01T00:00:00.000Z") }, select: { id: true } })).id;
         member.f = (await db.membership.create({ data: { userId: id.f, schoolId: fixtureSchool.id, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })).id;
         const f = ctx("f", "STUDENT", fixtureSchool.id);
         expect((await mine(f, "f")).open.map((s) => s.id)).toContain(slotId);

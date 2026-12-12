@@ -31,7 +31,8 @@ import type { Role } from "./constants";
  * criterion-4 numbers for the IQAC builder.
  *
  * HOSTEL — an adult boarder's leave needs no guardian's consent (hostel.ts
- * already decides by isMinor); the curfew and whether night-outs are allowed
+ * asks whether the boarder counts as under eighteen: under-eighteen.ts); the
+ * curfew and whether night-outs are allowed
  * are the hostel's rules; a room change ends one bed and takes another in one
  * transaction; the mess is billed monthly to the ledger (college-fees.ts);
  * the anti-ragging squad's rounds are logged; `hostelTable(year)` is

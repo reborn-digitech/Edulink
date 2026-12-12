@@ -5,7 +5,7 @@ import { db } from "./db";
 import { AccessError } from "./access-error";
 import { audit } from "./audit";
 import { assertGuardianAccess } from "./tenancy";
-import { isMinorToday } from "./student-consent";
+import { countsUnderEighteen } from "./under-eighteen";
 import { forSchool } from "./tenant-context";
 import { todayKey } from "./dates";
 import { studentTokensMany, studentTokensOf } from "./college-audience";
@@ -114,8 +114,8 @@ export async function answerSlip(ctx: ActiveContext, postId: string, input: { st
     const link = await assertGuardianAccess(ctx.user.id, input.studentMembershipId);
     schoolId = link.student.school.id;
   } else if (ctx.role === "STUDENT" && ctx.schoolId && ctx.membershipId === input.studentMembershipId) {
-    const me = await db.membership.findUniqueOrThrow({ where: { id: ctx.membershipId }, select: { user: { select: { birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } });
-    if (isMinorToday(me.user, me.school.timezone, now)) throw new AccessError("collegeDesks.refuseSlipMinor");
+    const me = await db.membership.findUniqueOrThrow({ where: { id: ctx.membershipId }, select: { user: { select: { id: true, birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } });
+    if (await countsUnderEighteen(me.user, me.school.timezone, now)) throw new AccessError("collegeDesks.refuseSlipMinor");
     schoolId = ctx.schoolId;
   } else throw new AccessError("access.wrongRoleForThisAction");
   return forSchool(schoolId, async () => {
@@ -149,8 +149,8 @@ async function slipFor(ctx: ActiveContext, post: SlipPost, now: Date): Promise<S
     }
   } else if (ctx.role === "STUDENT" && ctx.membershipId) {
     const self = await audienceMember(post, ctx.membershipId);
-    const me = self ? await db.membership.findUniqueOrThrow({ where: { id: self.membershipId }, select: { user: { select: { birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } }) : null;
-    mine = self && me && !isMinorToday(me.user, me.school.timezone, now) ? [self] : [];
+    const me = self ? await db.membership.findUniqueOrThrow({ where: { id: self.membershipId }, select: { user: { select: { id: true, birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } }) : null;
+    mine = self && me && !(await countsUnderEighteen(me.user, me.school.timezone, now)) ? [self] : [];
   } else mine = [];
   const answers = await db.postConsent.findMany({ where: { postId: post.id, studentMembershipId: { in: mine.map((m) => m.membershipId) } }, select: { studentMembershipId: true, answer: true, answeredByUserId: true } });
   const names = new Map((await db.user.findMany({ where: { id: { in: [...new Set(answers.map((a) => a.answeredByUserId))] } }, select: { id: true, name: true } })).map((u) => [u.id, u.name]));

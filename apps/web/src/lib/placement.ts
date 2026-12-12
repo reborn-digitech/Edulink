@@ -23,7 +23,7 @@ import {
 import { db } from "./db";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
-import { isMinorToday } from "./student-consent";
+import { countsUnderEighteen } from "./under-eighteen";
 import { AccessError } from "./access-error";
 import { RuleRefusal } from "./rule-refusal";
 import { assertModuleOn, institutionKindOf, isModuleOn } from "./modules";
@@ -983,8 +983,8 @@ export async function applyToDrive(ctx: ActiveContext, driveId: string): Promise
   // A MINOR's applying is not yet consent to share (campaign S-6): the application waits with no
   // consentAt — which every recruiter clause and door requires — until a guardian consents
   // (guardianConsentToApplication), as a minor's paid seat waits in PENDING_CONSENT.
-  const who = await db.membership.findUniqueOrThrow({ where: { id: me.membershipId }, select: { user: { select: { birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } });
-  const minor = isMinorToday(who.user, who.school.timezone, now);
+  const who = await db.membership.findUniqueOrThrow({ where: { id: me.membershipId }, select: { user: { select: { id: true, birthdate: true, isMinor: true } }, school: { select: { timezone: true } } } });
+  const minor = await countsUnderEighteen(who.user, who.school.timezone, now);
   const consentAt = minor ? null : now;
   // Two devices at once (QA-31): both read "not applied"; the second create hit the unique key and answered 500. The
   // loser is now told it has applied, and applying again after a withdrawal reopens the row only while it is withdrawn.

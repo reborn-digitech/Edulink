@@ -6,6 +6,7 @@ import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { AccessError } from "./tenancy";
 import { consentApplies } from "./student-consent";
+import { countsUnderEighteenById } from "./under-eighteen";
 import { forSchool, forUser } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
 import { isMeetingLink, meetingCapFor, meetingCapsOf, MEETING_SERVICE_NAMES, type MeetingCaps } from "./meeting-links";
@@ -199,18 +200,26 @@ async function teachersInStanding(schoolId: string, userIds: string[], newSeat: 
   return new Set(posts.map((p) => p.userId));
 }
 
-type Child = { membershipId: string; schoolId: string; userId: string; name: string; isMinor: boolean; schoolName: string; timeZone: string };
+type Child = { membershipId: string; schoolId: string; userId: string; name: string; schoolName: string; timeZone: string };
+/**
+ * A family session's pupil, with what that session reads of the pupil's age: in the pupil's own session, whether they
+ * count as under eighteen (the rule's answer, under-eighteen.ts); in a guardian's session, which reads no age, null.
+ */
+type SessionChild = Child & { underEighteen: boolean | null };
 
-const CHILD_SELECT = { id: true, schoolId: true, userId: true, role: true, status: true, leftAt: true, user: { select: { name: true, preferredName: true, isMinor: true } }, school: { select: { name: true, timezone: true } } } as const;
-type ChildRow = { id: string; schoolId: string; userId: string; role: string; status: string; leftAt: Date | null; user: { name: string; preferredName: string | null; isMinor: boolean }; school: { name: string; timezone: string } };
-const asChild = (m: ChildRow): Child => ({ membershipId: m.id, schoolId: m.schoolId, userId: m.userId, name: m.user.preferredName ?? m.user.name, isMinor: m.user.isMinor, schoolName: m.school.name, timeZone: m.school.timezone });
+const CHILD_SELECT = { id: true, schoolId: true, userId: true, role: true, status: true, leftAt: true, user: { select: { name: true, preferredName: true } }, school: { select: { name: true, timezone: true } } } as const;
+type ChildRow = { id: string; schoolId: string; userId: string; role: string; status: string; leftAt: Date | null; user: { name: string; preferredName: string | null }; school: { name: string; timezone: string } };
+const asChild = (m: ChildRow): Child => ({ membershipId: m.id, schoolId: m.schoolId, userId: m.userId, name: m.user.preferredName ?? m.user.name, schoolName: m.school.name, timeZone: m.school.timezone });
 const onRoll = (m: ChildRow) => m.role === "STUDENT" && m.status === "ACTIVE" && m.leftAt === null;
 
-/** The pupils a family session is about: the pupil themself, or every child a guardian has on a roll. */
-async function children(ctx: ActiveContext): Promise<Child[]> {
+/**
+ * The pupils a family session is about: the pupil themself, or every child a guardian has on a roll. Only the pupil's
+ * own session reads an age, so only there is the rule asked, on the day of the pupil's school.
+ */
+async function children(ctx: ActiveContext, now: Date = new Date()): Promise<SessionChild[]> {
   if (ctx.role === "STUDENT" && ctx.membershipId) {
     const m = await db.membership.findUnique({ where: { id: ctx.membershipId }, select: CHILD_SELECT });
-    return m && onRoll(m) ? [asChild(m)] : [];
+    return m && onRoll(m) ? [{ ...asChild(m), underEighteen: await countsUnderEighteenById(m.userId, m.school.timezone, now) }] : [];
   }
   if (ctx.role === "PARENT") {
     const links = await db.guardianship.findMany({ where: { parentUserId: ctx.user.id, status: "ACTIVE" }, orderBy: { createdAt: "asc" }, select: { student: { select: CHILD_SELECT } } });
@@ -218,12 +227,12 @@ async function children(ctx: ActiveContext): Promise<Child[]> {
     // family reads leave such a student out (default-deny, as assertGuardianAccess; TA-239).
     const kept: ChildRow[] = [];
     for (const m of links.map((l) => l.student).filter(onRoll)) if (!(await consentApplies(m.id))) kept.push(m);
-    return kept.map(asChild);
+    return kept.map((m) => ({ ...asChild(m), underEighteen: null }));
   }
   throw new AccessError("access.wrongRoleForThisAction");
 }
 /** The one pupil an act is for. A guardian names the child; one that is not theirs is not found. */
-async function child(ctx: ActiveContext, studentMembershipId?: string | null): Promise<Child> {
+async function child(ctx: ActiveContext, studentMembershipId?: string | null): Promise<SessionChild> {
   const all = await children(ctx);
   const one = ctx.role === "STUDENT" ? all[0] : studentMembershipId ? all.find((c) => c.membershipId === studentMembershipId) : all[0];
   if (!one) throw new AccessError("gigs.noSuchChild", "NOT_FOUND");
@@ -1019,7 +1028,7 @@ export type FamilyChild = { id: string; name: string; schoolName: string; /** Th
 
 /** Everything a pupil, or a guardian for each of their children, sees of sessions: the allowance, their seats, and what is open. */
 export async function familySessions(ctx: ActiveContext, now: Date = new Date()): Promise<{ children: FamilyChild[]; /** A confirmed seat given up inside this many hours of the start still counts. */ freeCancelHours: number; /** The operator's switch: a priced seat past the allowance can be bought. */ paymentsOn: boolean }> {
-  const all = await children(ctx);
+  const all = await children(ctx, now);
   const settings = await gigSettings();
   // Only the kinds of session the platform has on (15 Oct 2026): the page shows what is on and hides what is off.
   const kinds = await kindsOn(ctx);
@@ -1043,7 +1052,7 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
     // TA-122: a marked seat may be disputed from its end until the hold runs out, once.
     const openToDispute = (b: (typeof rows)[number]) => MARKS.includes(b.status as BookingStatus) && b.slot.endsAt <= now && (disputeDeadline(b.closedAt)?.getTime() ?? 0) > now.getTime();
     const disputedOnce = await disputedBefore(c.schoolId, rows.filter(openToDispute).map((b) => b.id));
-    const selfPays = ctx.role === "PARENT" || !c.isMinor;
+    const selfPays = ctx.role === "PARENT" || c.underEighteen === false;
     const open = await openFor(c, now, allowance, kinds);
     out.push({
       id: c.membershipId,
@@ -1136,7 +1145,7 @@ export async function bookSeat(ctx: ActiveContext, input: { slotId: string; stud
   const year = await currentAcademicYear(c.schoolId);
   const kind = slot.kind as SessionKind;
   // A guardian's own booking is their consent; a pupil who is of age needs nobody's — and pays for themselves.
-  const confirmed = ctx.role === "PARENT" || !c.isMinor;
+  const confirmed = ctx.role === "PARENT" || c.underEighteen === false;
   // A priced time of either kind (seats, 17 Oct 2026) is bought, never taken from the allowance; the switch is read
   // here as well as at the order. An alumnus mentor's time is never priced (placement-alumni.ts).
   const priced = slot.pricePaise > 0 && slot.providerKind !== "ALUMNUS";
@@ -1222,7 +1231,7 @@ export async function seatCheckout(ctx: ActiveContext, bookingId: string): Promi
   if (ctx.role !== "PARENT" && ctx.role !== "STUDENT") throw new AccessError("access.onlyAGuardianCanAgreeToThis");
   const { b, c } = await familyBooking(ctx, bookingId);
   if (b.status !== "PENDING_PAYMENT") return { ok: false, errorKey: "gigs.refuseNotWaitingPayment" };
-  if (ctx.role === "STUDENT" && c.isMinor) throw new AccessError("seats.askYourParent");
+  if (ctx.role === "STUDENT" && c.underEighteen !== false) throw new AccessError("seats.askYourParent");
   if (b.slot.cancelledAt || b.slot.startsAt <= new Date()) return { ok: false, errorKey: "gigs.refuseStarted" };
   return openCheckout({ bookingId: b.id, slotId: b.slotId, schoolId: b.schoolId, payerUserId: ctx.user.id, expertUserId: b.providerUserId, amountPaise: b.slot.pricePaise, title: b.slot.title, pupilName: c.name, payerName: ctx.user.name, payerEmail: ctx.user.email ?? null });
 }
@@ -1258,7 +1267,7 @@ type Loaded = BookingRow & { closedAt: Date | null; slot: { id: string; title: s
 const LOADED = { ...BOOKING_SELECT, closedAt: true, slot: { select: { id: true, title: true, startsAt: true, endsAt: true, providerKind: true, providerUserId: true, teacherSchoolId: true, cancelledAt: true, pricePaise: true, provider: { select: { name: true } } } }, student: { select: CHILD_SELECT } } as const;
 
 /** A booking of one of this family's own pupils; anybody else's is not found. */
-async function familyBooking(ctx: ActiveContext, bookingId: string): Promise<{ b: Loaded; c: Child }> {
+async function familyBooking(ctx: ActiveContext, bookingId: string): Promise<{ b: Loaded; c: SessionChild }> {
   const mine = await children(ctx);
   const b = mine.length ? await db.gigBooking.findFirst({ where: { id: bookingId, studentMembershipId: { in: mine.map((c) => c.membershipId) } }, select: LOADED }) : null;
   if (!b) throw new AccessError("gigs.noSuchBooking", "NOT_FOUND");

@@ -26,6 +26,7 @@ import { assertModuleOn } from "./modules";
 import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { forSchool } from "./tenant-context";
+import { countsUnderEighteenById } from "./under-eighteen";
 import { addDaysToKey, todayKey, weekdayOfKey, zonedStartOfDay } from "./dates";
 import { readContacts } from "./health";
 import { curfewRuleFor, returnIsLate } from "./hostel-night";
@@ -902,7 +903,8 @@ export async function requestLeave(ctx: ActiveContext, input: FamilyHostelLeaveC
   const toAt = new Date(input.toAt);
   if (fromAt.getTime() < now.getTime() - 86_400_000 || toAt.getTime() - fromAt.getTime() > 60 * 86_400_000 || toAt <= fromAt) throw new AccessError("hostel.refuseLeaveDates");
   const byGuardian = ctx.role === "PARENT";
-  const status = byGuardian || !fam.pupil.user.isMinor ? "PENDING" : "AWAITING_CONSENT";
+  // A guardian's ask reads no age; the boarder's own asks the rule (under-eighteen.ts), on the day of their school.
+  const status = byGuardian || !(await countsUnderEighteenById(fam.pupil.userId, fam.timeZone, now)) ? "PENDING" : "AWAITING_CONSENT";
   const l = await forSchool(fam.schoolId, () =>
     db.hostelLeave.create({
       data: { schoolId: fam.schoolId, allotmentId: fam.allotment!.id, membershipId: fam.pupil.id, kind: input.kind, fromAt, toAt, destination: input.destination, reason: input.reason, status, requestedByUserId: ctx.user.id, consentAt: byGuardian ? now : null, consentUserId: byGuardian ? ctx.user.id : null },

@@ -15,6 +15,7 @@ import { assertModuleOn, isModuleOn } from "./modules";
 import { readJson, readJsonArray, writeJson } from "./json";
 import { CONTACTABLE_ROLES, type Role } from "./constants";
 import { batchYearOf } from "./alumni-tags";
+import { countsUnderEighteenById } from "./under-eighteen";
 import type { ActiveContext } from "./session";
 
 /**
@@ -116,7 +117,7 @@ async function requireOffice(ctx: ActiveContext, write: boolean): Promise<string
 async function alumnusAt(schoolId: string, membershipId: string) {
   const row = await db.membership.findFirst({
     where: { id: membershipId, schoolId, role: "ALUMNUS", status: "ACTIVE", leftAt: null },
-    select: { id: true, userId: true, joinedAt: true, user: { select: { isMinor: true } }, alumniProfile: true },
+    select: { id: true, userId: true, joinedAt: true, alumniProfile: true },
   });
   if (!row) throw new AccessError("alumni.refuseNotAlumnus", "NOT_FOUND");
   return row;
@@ -378,14 +379,15 @@ export async function alumniDirectory(ctx: ActiveContext) {
     schoolName: school.name,
     entries,
     me: me ? directoryMe(mine) : null,
-    canJoin: me !== null && !ctx.user.isMinor,
+    // Joining is a former pupil's who does not count as under eighteen: the rule's answer for the reader (under-eighteen.ts).
+    canJoin: me !== null && !(await countsUnderEighteenById(ctx.user.id)),
   };
 }
 
 /** Join the directory, or change one's entry. An adult alumnus's own act; audited. */
 export async function joinAlumniDirectory(ctx: ActiveContext, input: AlumniDirectoryJoin): Promise<DirectoryMe> {
   const me = await requireAlumnus(ctx);
-  if (ctx.user.isMinor) throw new AccessError("alumni.refuseMinor");
+  if (await countsUnderEighteenById(ctx.user.id)) throw new AccessError("alumni.refuseMinor");
   const data = {
     listed: true,
     city: input.city?.trim().slice(0, 80) || null,
@@ -487,7 +489,7 @@ export async function setAlumnusMuted(ctx: ActiveContext, membershipId: string, 
 export async function setAlumnusMentor(ctx: ActiveContext, membershipId: string, mentor: boolean): Promise<{ membershipId: string; changed: boolean }> {
   const schoolId = await requireOffice(ctx, true);
   const row = await alumnusAt(schoolId, membershipId);
-  if (mentor && row.user.isMinor) throw new AccessError("alumni.refuseMentorMinor");
+  if (mentor && (await countsUnderEighteenById(row.userId))) throw new AccessError("alumni.refuseMentorMinor");
   if ((row.alumniProfile?.mentor ?? false) === mentor) return { membershipId, changed: false };
   const data = mentor ? { mentor: true, mentorAt: new Date(), mentorByUserId: ctx.user.id } : { mentor: false, mentorAt: null, mentorByUserId: null };
   await db.alumniProfile.upsert({ where: { membershipId }, create: { schoolId, membershipId, userId: row.userId, ...data }, update: data });

@@ -136,7 +136,7 @@ beforeAll(async () => {
   ids.off = (await mkSchool("Off", "COLLEGE")).id;
   await db.schoolModule.createMany({ data: [{ schoolId: ids.aff!, module: "EXAMS" }, { schoolId: ids.aff!, module: "ACADEMICS" }, { schoolId: ids.auto!, module: "EXAMS" }, { schoolId: ids.auto!, module: "ACADEMICS" }, { schoolId: ids.off!, module: "ACADEMICS" }] });
   const mk = async (who: string, minor = false) => {
-    users[who] = (await db.user.create({ data: { name: `ZZ Ex ${who}`, email: `zz-exams-${who.toLowerCase()}-${STAMP}@test.invalid`, isMinor: minor }, select: { id: true } })).id;
+    users[who] = (await db.user.create({ data: { name: `ZZ Ex ${who}`, email: `zz-exams-${who.toLowerCase()}-${STAMP}@test.invalid`, isMinor: minor, ...(who === "S2" || who === "S3" ? { birthdate: new Date("2004-03-01T00:00:00.000Z") } : {}) }, select: { id: true } })).id;
   };
   for (const w of ["Controller", "Admin", "Principal", "Faculty", "S1", "S2", "S3", "Parent", "AutoController", "AutoFaculty", "OffController"]) await mk(w, w === "S1");
   const member = async (who: string, schoolId: string, role: string, code?: string) => (await db.membership.create({ data: { userId: users[who]!, schoolId, role, status: "ACTIVE", ...(code ? { studentCode: code } : {}) }, select: { id: true } })).id;

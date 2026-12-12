@@ -95,7 +95,7 @@ beforeAll(async () => {
   await person("teacher", "TEACHER");
   await person("admin", "ADMIN");
   await person("operator", null, { isSuperuser: true });
-  await person("adult", "STUDENT", { isMinor: false });
+  await person("adult", "STUDENT", { isMinor: false, birthdate: new Date("2004-03-01T00:00:00.000Z") });
   for (const [pupil, guardian] of [["p1", "g1"], ["p2", "g2"]] as const) {
     await person(pupil, "STUDENT", { isMinor: true });
     await person(guardian, null);
