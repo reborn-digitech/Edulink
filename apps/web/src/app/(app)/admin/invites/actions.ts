@@ -152,12 +152,14 @@ export async function createInvites(input: {
   let sent = 0;
 
   for (const row of valid) {
-    // Already a member? Skipping is right, but it must be SAID.
+    // Already a member? Skipping is right, but it must be SAID. "Already" is a place of this role that has not been
+    // left, whether active, waiting or paused; a person who has left is sent an invitation.
     const existingMember = await db.membership.findFirst({
       where: {
         schoolId: ctx.schoolId,
         role,
-        status: { in: ["ACTIVE", "PENDING"] },
+        leftAt: null,
+        status: { in: ["ACTIVE", "PENDING", "SUSPENDED"] },
         user: { email: row.email },
       },
       select: { id: true },

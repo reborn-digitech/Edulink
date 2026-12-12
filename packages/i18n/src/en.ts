@@ -4289,6 +4289,7 @@ export const en = {
     enterYourPassword:
       "This address already has an account. Enter its password to add the school to it — or log in first and open the link again.",
     wrongPassword: "That password does not match this account.",
+    pausedHere: "{school} has paused your access, so you cannot accept this invitation yet. Ask the office to restore it, then try again.",
   },
   forgot: {
     title: "Set a new password",

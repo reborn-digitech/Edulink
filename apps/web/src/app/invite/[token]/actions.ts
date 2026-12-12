@@ -17,6 +17,8 @@ import { ROLE_HOME, type Role } from "@/lib/constants";
 import { consumeByCaller, retryHintKey, INVITE_ACCEPTS } from "@/lib/rate-limit";
 import { getT, getLocale } from "@/lib/i18n/server";
 import { syncGradeLevel } from "@/lib/grade-level";
+import { closeAlumnus } from "@/lib/alumni-membership";
+import { closeLeavingRecord } from "@/lib/school-record";
 import { cookies } from "next/headers";
 import { twoFactorChallengeFor, twoFactorCookieOptions, TWO_FACTOR_COOKIE } from "@/lib/two-factor";
 
@@ -342,10 +344,41 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
 
       const existing = await tx.user.findUnique({
         where: { email },
-        select: { id: true, passwordHash: true, emailVerifiedAt: true },
+        select: { id: true },
       });
 
-      let user = existing;
+      // THE ACCOUNT'S ROW FIRST, where the address already has an account: locked before the person's place is read or
+      // written, as the approval of a request to join, an intake row, an admission, the undo of a leaving and a joining
+      // of two accounts lock it, so that none of them waits on another in a circle. The lock holds off every other
+      // writer of the account's row and every other such lock; it holds off no row that only names the account. An
+      // account made here, below, takes no such lock. Under the lock the account is read again, and what follows
+      // decides on that reading. An account that has been joined into another, or closed, is given no place: nothing
+      // is written, and the invitation is answered as one no longer valid.
+      let user: { id: string; passwordHash: string | null; emailVerifiedAt: Date | null } | null = null;
+      // The person's place of the invited role at this school, as read under the account's lock.
+      let place: { id: string; status: string; leftAt: Date | null } | null = null;
+      if (existing) {
+        await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${existing.id} FOR NO KEY UPDATE`;
+        const held = await tx.user.findUnique({
+          where: { id: existing.id },
+          select: { id: true, passwordHash: true, emailVerifiedAt: true, disabledAt: true, mergedIntoUserId: true },
+        });
+        if (!held) throw new Error("ACCOUNT_CHANGED");
+        if (held.disabledAt || held.mergedIntoUserId) throw new Error("ACCOUNT_CLOSED");
+        // A PAUSE STANDS UNTIL THE OFFICE LIFTS IT. A person whose access the school has paused, in the invited role or
+        // in any other role they hold here and have not left, is refused before anything is written: lifting a pause is
+        // the office's own act, with its own row in the school's log (membership.reinstate). The invitation stays
+        // pending, and is accepted once the office has restored the person's access. A place that has been left is no
+        // pause on the roll: it is taken back below, whatever its status.
+        const places = await tx.membership.findMany({
+          where: { userId: existing.id, schoolId: invite.schoolId },
+          select: { id: true, role: true, status: true, leftAt: true },
+        });
+        if (places.some((p) => p.status === "SUSPENDED" && p.leftAt === null)) throw new Error("PAUSED");
+        place = places.find((p) => p.role === invite.role) ?? null;
+        user = held;
+      }
+
       if (!user) {
         // Re-checked inside the transaction, so a decision made a moment ago
         // outside it cannot leave us creating an account with a null hash.
@@ -406,21 +439,44 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         }
       }
 
-      await tx.membership.upsert({
-        where: {
-          userId_schoolId_role: { userId: user.id, schoolId: invite.schoolId, role: invite.role },
-        },
-        create: {
-          userId: user.id,
-          schoolId: invite.schoolId,
-          role: invite.role,
-          status: "ACTIVE",
-          title: title || null,
-          subjects: subjects.length > 0 ? JSON.stringify(subjects) : null,
-          studentCode: invite.role === "STUDENT" ? studentCode() : null,
-        },
-        update: { status: "ACTIVE", leftAt: null },
-      });
+      if (!place) {
+        await tx.membership.create({
+          data: {
+            userId: user.id,
+            schoolId: invite.schoolId,
+            role: invite.role,
+            status: "ACTIVE",
+            title: title || null,
+            subjects: subjects.length > 0 ? JSON.stringify(subjects) : null,
+            studentCode: invite.role === "STUDENT" ? studentCode() : null,
+          },
+        });
+      } else {
+        // A PLACE THE PERSON ALREADY HAS is written only as it was read: the status and the leaving read above stand in
+        // the write's own condition, so that a pause or a leaving the office records meanwhile is not written over.
+        // Where the place has changed, nothing is written and the person is asked to try again; the next try reads the
+        // place as it then stands. A place that had been left is taken back whole: on the roll again, with no pause
+        // left on it, and a pupil's with a new code, as the approval of a request to join, an intake row and an
+        // admission give one.
+        const taken = await tx.membership.updateMany({
+          where: { id: place.id, schoolId: invite.schoolId, status: place.status, leftAt: place.leftAt },
+          data: place.leftAt
+            ? { status: "ACTIVE", leftAt: null, suspendedAt: null, suspendedReason: null, ...(invite.role === "STUDENT" ? { studentCode: studentCode() } : {}) }
+            : { status: "ACTIVE", leftAt: null },
+        });
+        if (taken.count !== 1) throw new Error("PLACE_CHANGED");
+      }
+      // A PUPIL WHO HAD LEFT IS BACK ON THE ROLL, so, as on the three other ways back: the former-pupil place is closed
+      // (alumni-membership.ts); the leaving record is closed, kept on the register with its serial and marked
+      // readmitted (school-record.ts); and a leaving still scheduled for the place is removed. One order of a returning
+      // pupil's rows, after the account's: the place, the former-pupil place, the leaving record, the scheduled
+      // leaving, as the undo of a leaving and an admission take them. A member of staff's place is taken up again with
+      // none of these.
+      if (place && place.leftAt && invite.role === "STUDENT") {
+        await closeAlumnus(tx as unknown as Parameters<typeof closeAlumnus>[0], user.id, invite.schoolId);
+        await closeLeavingRecord(tx, invite.schoolId, place.id, "READMITTED");
+        await tx.scheduledDeparture.deleteMany({ where: { membershipId: place.id, schoolId: invite.schoolId } });
+      }
 
       // If the invite named a class, enrol or assign them to it now.
       if (invite.classId) {
@@ -465,10 +521,13 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         }
       }
 
-      await tx.invite.update({
-        where: { id: invite.id },
+      // The invitation is marked accepted only while it still waits: where it was revoked or used while this
+      // acceptance waited, nothing is written, and it is answered as an invitation no longer waiting is.
+      const accepted = await tx.invite.updateMany({
+        where: { id: invite.id, status: "PENDING" },
         data: { status: "ACCEPTED", acceptedAt: new Date(), acceptedByUserId: user.id },
       });
+      if (accepted.count !== 1) throw new Error("ALREADY_USED");
 
         return user.id;
       }),
@@ -479,6 +538,15 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
     }
     if (error instanceof Error && error.message === "NEEDS_PASSWORD") {
       return { ok: false, errors: { password: t("invite.choosePassword") } };
+    }
+    if (error instanceof Error && error.message === "PAUSED") {
+      return { ok: false, errors: { _form: t("invite.pausedHere", { school: school.name }) } };
+    }
+    if (error instanceof Error && error.message === "ACCOUNT_CLOSED") {
+      return { ok: false, errors: { _form: t("invite.noLongerValid") } };
+    }
+    if (error instanceof Error && (error.message === "PLACE_CHANGED" || error.message === "ACCOUNT_CHANGED")) {
+      return { ok: false, errors: { _form: t("invite.couldNotComplete") } };
     }
     console.error("[acceptInvite]", error);
     return { ok: false, errors: { _form: t("invite.couldNotComplete") } };
