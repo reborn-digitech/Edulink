@@ -12,7 +12,7 @@ import { readJsonArray } from "@/lib/json";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "../../student/profile/form";
 import { getT } from "@/lib/i18n/server";
-import { mayEditOwnBirthdate } from "@/lib/birthdate";
+import { mayEditOwnBirthdate, ownBirthdateAnswer } from "@/lib/birthdate";
 import { PageHeader } from "@/components/ui/page-header";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -98,14 +98,13 @@ export default async function TeacherProfilePage() {
             preferredName={membership.user.preferredName ?? ""}
             bio={membership.user.bio ?? ""}
             birthdate={membership.user.birthdate?.toISOString().slice(0, 10) ?? ""}
-            birthdateEditable={await mayEditOwnBirthdate(ctx)}
+            {...ownBirthdateAnswer(await mayEditOwnBirthdate(ctx))}
             avatarKey={membership.user.avatarKey}
             handle={null}
             studentCode={null}
             bioHintKey="reviews.bioHintTeacher"
             nameHintKey="staff.nameHint"
             birthdateHintKey="staff.birthdateHint"
-            birthdateLockedKey="staff.birthdateLocked"
           />
         </CardBody>
       </Card>

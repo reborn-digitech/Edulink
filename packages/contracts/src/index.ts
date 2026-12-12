@@ -126,6 +126,7 @@ export * from "./v1/platform-features";
 export * from "./v1/college";
 export * from "./v1/alumni";
 export * from "./v1/admin";
+export * from "./v1/own-birthdate";
 export * from "./v1/staff";
 export * from "./v1/family";
 export * from "./v1/shared";

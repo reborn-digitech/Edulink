@@ -1,13 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { AccessError } from "@/lib/tenancy";
-import { mayEditOwnBirthdate, refreshMinority, setMemberBirthdate, setOwnBirthdate } from "@/lib/birthdate";
+import { refreshMinority, setMemberBirthdate, setOwnBirthdate } from "@/lib/birthdate";
 import type { ActiveContext } from "@/lib/session";
 
 /**
- * Who may write a date of birth. The office for anybody in its school,
- * audited and told; the person themselves only while nobody is linked to
- * them — because the link was proved with this very date.
+ * Who may write a date of birth: the office, for a member of its school,
+ * audited and told. A person's own date of birth is held by
+ * tests/own-date-of-birth-app-role.test.ts.
  */
 
 const db = new PrismaClient();
@@ -32,7 +32,6 @@ const STAFF_EMAIL = "staff.dob.unit@riverside.test";
 let riversideId: string;
 let admin: ActiveContext;
 let teacher: ActiveContext;
-let pupil: ActiveContext;
 let pupilUserId: string;
 let pupilMembershipId: string;
 let parentUserId: string;
@@ -54,20 +53,21 @@ beforeAll(async () => {
     (await db.user.findUnique({ where: { email: PUPIL_EMAIL } })) ??
     (await db.user.create({ data: { email: PUPIL_EMAIL, name: "ZZ Dob Pupil", prefs: "{}" } }));
   pupilUserId = user.id;
-  await db.user.update({ where: { id: user.id }, data: { birthdate: null } });
+  // The date of birth and the guardian that the office's cases below start from, written here on the suite's own pupil.
+  await db.user.update({ where: { id: user.id }, data: { birthdate: new Date("2015-05-12T00:00:00.000Z"), isMinor: true } });
   const m = await db.membership.upsert({
     where: { userId_schoolId_role: { userId: user.id, schoolId: riversideId, role: "STUDENT" } },
     create: { userId: user.id, schoolId: riversideId, role: "STUDENT", status: "ACTIVE" },
     update: { status: "ACTIVE", leftAt: null },
   });
   pupilMembershipId = m.id;
-  pupil = ctx({ userId: user.id, membershipId: m.id, schoolId: riversideId, role: "STUDENT" });
 
   const parent =
     (await db.user.findUnique({ where: { email: PARENT_EMAIL } })) ??
     (await db.user.create({ data: { email: PARENT_EMAIL, name: "ZZ Dob Parent", prefs: "{}" } }));
   parentUserId = parent.id;
   await db.guardianship.deleteMany({ where: { studentMembershipId: pupilMembershipId } });
+  await db.guardianship.create({ data: { parentUserId, studentMembershipId: pupilMembershipId, studentSchoolId: riversideId, status: "ACTIVE" } });
 
   const staffUser =
     (await db.user.findUnique({ where: { email: STAFF_EMAIL } })) ??
@@ -91,31 +91,6 @@ afterAll(async () => {
 });
 
 describe("the pupil's own date", () => {
-  it("may be set while nobody is linked to them, and sets the minor flag", async () => {
-    expect(await mayEditOwnBirthdate(pupil)).toBe(true);
-    expect(await setOwnBirthdate(pupil, "2015-05-12")).toEqual({ ok: true });
-    const u = await db.user.findUniqueOrThrow({ where: { id: pupilUserId } });
-    expect(u.birthdate?.toISOString().slice(0, 10)).toBe("2015-05-12");
-    expect(u.isMinor).toBe(true);
-  });
-
-  it("⚠ is locked the moment a guardian is linked", async () => {
-    await db.guardianship.create({
-      data: { parentUserId, studentMembershipId: pupilMembershipId, studentSchoolId: riversideId, status: "ACTIVE" },
-    });
-    expect(await mayEditOwnBirthdate(pupil)).toBe(false);
-    expect(await setOwnBirthdate(pupil, "2014-01-01")).toMatchObject({
-      ok: false,
-      errorKey: "refusal.askTheOfficeToChangeYourBirthday",
-    });
-    const u = await db.user.findUniqueOrThrow({ where: { id: pupilUserId } });
-    expect(u.birthdate?.toISOString().slice(0, 10)).toBe("2015-05-12");
-  });
-
-  it("a teacher may always edit their own", async () => {
-    expect(await mayEditOwnBirthdate(teacher)).toBe(true);
-  });
-
   it("a person's own date before 1900 is refused", async () => {
     expect(await setOwnBirthdate(staff, "1899-12-31")).toMatchObject({ ok: false, errorKey: "common.birthdateBefore1900" });
   });

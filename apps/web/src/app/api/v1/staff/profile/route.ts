@@ -17,7 +17,7 @@ export async function GET() {
 
 /**
  * POST /api/v1/staff/profile — the teacher's own preferred name, bio, avatar
- * and (for staff, always) date of birth. Scoped to the signed-in user, so
+ * and, where lib/birthdate.ts lets them enter their own, date of birth. Scoped to the signed-in user, so
  * there is no id to forge; the legal name stays with the office. Sending the
  * same body twice leaves the same profile.
  */

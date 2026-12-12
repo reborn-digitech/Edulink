@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { ProfileForm } from "./form";
 import { BadgeGrid } from "./badges";
 import { getT } from "@/lib/i18n/server";
-import { mayEditOwnBirthdate } from "@/lib/birthdate";
+import { mayEditOwnBirthdate, ownBirthdateAnswer } from "@/lib/birthdate";
 import { PageHeader } from "@/components/ui/page-header";
 import { mayUse } from "@/lib/platform-features";
 
@@ -94,7 +94,7 @@ export default async function StudentProfilePage() {
             preferredName={membership.user.preferredName ?? ""}
             bio={membership.user.bio ?? ""}
             birthdate={membership.user.birthdate?.toISOString().slice(0, 10) ?? ""}
-            birthdateEditable={await mayEditOwnBirthdate(ctx)}
+            {...ownBirthdateAnswer(await mayEditOwnBirthdate(ctx))}
             avatarKey={membership.user.avatarKey}
             handle={handle}
             studentCode={membership.studentCode}

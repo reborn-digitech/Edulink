@@ -3,9 +3,10 @@ import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
-import { uncheckedSchoolRefusal } from "./unchecked-school";
-import { forSchool, forUser } from "./tenant-context";
-import { isCollegeKind } from "@edulink/contracts";
+import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
+import { isStudentAnywhere } from "./student-place";
+import { forSchool, forUser, isInTenantTransaction } from "./tenant-context";
+import { isCollegeKind, ownBirthdateRefusal, type OwnBirthdateLock } from "@edulink/contracts";
 import { ageInYears, parseDateOnly } from "./dates";
 import { birthdateBeforeFloor } from "./birthdate-rules";
 import { adultCutoff } from "./adulthood";
@@ -22,14 +23,19 @@ import type { TranslationKey } from "./i18n/dictionary";
  *   - the SCHOOL OFFICE, for any member of its school, audited with the old
  *     and the new value and told to the person it concerns. The office holds
  *     the admission form; it is the one party that can say what the date is.
- *   - the PERSON THEMSELVES, only while NOBODY IS LINKED TO THEM. A pupil
- *     whose parent already proved the claim with this date must not be able
- *     to change the thing the claim was proved against; staff have no claim
- *     on them and may always edit their own.
+ *     Once a person is a student at any school or college, only a school's
+ *     office adds or changes their date of birth (decision 0012's amendment
+ *     to point 32, clause (b)).
+ *   - the PERSON THEMSELVES, only where they are a STUDENT NOWHERE: a teacher,
+ *     a head or a member of the office, in a session of their school. At a
+ *     school or college the operator has not checked, a person who is or was
+ *     at another school or college here, or who has a child at one, does not
+ *     enter or change their own there either (decision 0013, rule 1).
  *
- * Clearing is allowed for the office only: a wrong date is worse than none,
- * and "none" is something only the office should decide on the family's
- * behalf.
+ * No writer sets a person's own date of birth where they are a student
+ * anywhere. Clearing is allowed for the office only: a wrong date is worse
+ * than none, and "none" is something only the office should decide on the
+ * family's behalf.
  */
 
 export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey };
@@ -69,6 +75,10 @@ export async function setMemberBirthdate(
   const before = member.user.birthdate?.toISOString().slice(0, 10) ?? null;
   const after = parsed.date?.toISOString().slice(0, 10) ?? null;
   if (before === after) return { ok: true };
+  // No writer sets a person's own date of birth where they are a student anywhere (decision 0012's amendment to point
+  // 32, clause (b)): this writer neither, where the place is the acting member's own, whichever place of theirs at the
+  // school it is. Asked after the answer to a save of the date on file, and before the limit below.
+  if (member.userId === ctx.user.id && (await isStudentAnywhere(member.userId))) return { ok: false, errorKey: "refusal.notYourOwnBirthdate" };
   // A school the operator has not checked does not set, change or clear the date of birth of a person who is or was at
   // another school or college here, or who has a child at one (decision 0013, rule 1). Asked last, after every other
   // answer of this writer, and before anything is written.
@@ -163,22 +173,131 @@ async function tellCheckedSchools(userId: string, actingSchoolId: string): Promi
   }
 }
 
+/** The gate's answer: yes; or no, with the reason and the form of its sentences where there is a reason to give. */
+export type OwnBirthdateGate = { editable: true } | { editable: false; lock?: OwnBirthdateLock };
+
 /**
- * Whether this person may edit their own date of birth right now: staff
- * always; a pupil only while no guardian is linked.
+ * Whether this person may enter or change their own date of birth in this session, and where not, why, in a form the
+ * profile's screens read (decision 0012's amendment to point 32, clause (b); decision 0013, rule 1).
+ *
+ *   - No, and no reason, with no place or no school, and in a session of a role that has no profile of its own.
+ *   - No, reason STUDENT, in a student's session, and in a teacher's, a head's or an office member's where the person
+ *     is a student at any school or college.
+ *   - No, reason SCHOOL_NOT_CHECKED, where the operator has not checked the session's school and the person is or was
+ *     at another school or college here, or has a child at one.
+ *   - Otherwise yes: a teacher, a head or a member of the office who is a student nowhere.
+ *
+ * Where both reasons hold, the first is the one answered. Where a read across schools fails, the answer is no in the
+ * words for a student, in the form of the session's school, and the failure is logged.
  */
-export async function mayEditOwnBirthdate(ctx: ActiveContext): Promise<boolean> {
-  if (!ctx.membershipId) return false;
-  if (ctx.role !== "STUDENT") return ctx.role === "TEACHER" || ctx.role === "PRINCIPAL" || ctx.role === "ADMIN";
-  const linked = await db.guardianship.count({
-    where: { studentMembershipId: ctx.membershipId, status: "ACTIVE" },
-  });
-  return linked === 0;
+export async function mayEditOwnBirthdate(ctx: ActiveContext): Promise<OwnBirthdateGate> {
+  if (!ctx.membershipId || !ctx.schoolId) return { editable: false };
+  const schoolId = ctx.schoolId;
+  try {
+    if (ctx.role === "STUDENT") return { editable: false, lock: await ownBirthdateLock(ctx.user.id, schoolId) };
+    if (ctx.role !== "TEACHER" && ctx.role !== "PRINCIPAL" && ctx.role !== "ADMIN") return { editable: false };
+    if (await isStudentAnywhere(ctx.user.id)) return { editable: false, lock: await ownBirthdateLock(ctx.user.id, schoolId) };
+    const unchecked = await uncheckedSchoolRefusal(schoolId, ctx.user.id);
+    if (unchecked) return { editable: false, lock: { reason: "SCHOOL_NOT_CHECKED", college: unchecked === "refusal.collegeNotCheckedYet", afterCheck: false } };
+    return { editable: true };
+  } catch (error) {
+    console.error("[birthdate] a person's places, or a school's mark, could not be read for their own date of birth", { userId: ctx.user.id, schoolId, error: errorName(error) });
+    return { editable: false, lock: { reason: "STUDENT", college: await collegeForm(schoolId), afterCheck: false } };
+  }
 }
 
-/** A person sets their own date of birth, within the rule above. */
+/** The gate's answer as the two profile reads and the two pages carry it: `birthdateEditable`, and the reason where there is one. */
+export const ownBirthdateAnswer = (gate: OwnBirthdateGate): { birthdateEditable: boolean; birthdateLock?: OwnBirthdateLock } =>
+  gate.editable ? { birthdateEditable: true } : gate.lock ? { birthdateEditable: false, birthdateLock: gate.lock } : { birthdateEditable: false };
+
+/** The form of a school's sentences, a college's or a school's; a school's where its row cannot be read. */
+async function collegeForm(schoolId: string): Promise<boolean> {
+  try {
+    return (await schoolMark(schoolId)).college;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * THE WORDS FOR THE OWN DATE OF BIRTH OF A PERSON WHO IS A STUDENT ANYWHERE: which school's office the sentence names,
+ * and whether the sentence that it can do this once Shalaghar has checked the school follows (decision 0012's amendment
+ * to point 32, clauses (b) and (e)). One helper for every place that draws or tells those sentences; it is asked with
+ * the reader and the school that the page, or the invitation, is of.
+ *
+ * The sentence names a school whose office can add or change the reader's date: one where the reader holds a place
+ * that the office's writer finds, of any role but a former pupil's; where rule 1's limit does not hold for the reader;
+ * and whose only active member of the office is not the reader. Of those, a school where the reader studies comes
+ * first, the page's own before another and then the place held longest; then the page's own school; then any other,
+ * the place held longest first. Where there is none, it names the page's own school if the reader studies there, else
+ * the school of the place of study held longest.
+ *
+ * The second sentence follows only where no office can until a check: where the limit holds for the reader at every
+ * school at which the office's writer finds a place of theirs, a former pupil's among them, and the reader is not the
+ * only active member of the office of the school named.
+ *
+ * The reader's places are read under their own binding, each school's mark and its office under that school's own. It
+ * refuses to be asked from inside a tenant transaction's work, as the reads it rests on do.
+ */
+export async function ownBirthdateLock(userId: string, pageSchoolId: string): Promise<OwnBirthdateLock> {
+  if (isInTenantTransaction()) throw new Error("ownBirthdateLock: asked from inside a tenant transaction's work, where its reads would run with nothing bound");
+  // Every place of the reader's that an office's writer finds, the one held longest first.
+  const places = await forUser(userId, () =>
+    db.membership.findMany({ where: { userId, leftAt: null, status: { not: "REMOVED" } }, select: { schoolId: true, role: true, status: true }, orderBy: [{ joinedAt: "asc" }, { id: "asc" }] }),
+  );
+  const schoolsOf = (pick: (place: (typeof places)[number]) => boolean) => [...new Set(places.filter(pick).map((place) => place.schoolId))];
+  const pageFirst = (list: string[]) => [...list.filter((id) => id === pageSchoolId), ...list.filter((id) => id !== pageSchoolId)];
+  const studied = pageFirst(schoolsOf((place) => place.role === "STUDENT" && (place.status === "ACTIVE" || place.status === "SUSPENDED")));
+  const offices = schoolsOf((place) => place.role !== "ALUMNUS");
+  const reached = schoolsOf(() => true);
+  const marks = new Map<string, Awaited<ReturnType<typeof schoolMark>>>();
+  const markOf = async (schoolId: string) => marks.get(schoolId) ?? marks.set(schoolId, await schoolMark(schoolId)).get(schoolId)!;
+  const barred = async (schoolId: string) => (await uncheckedSchoolRefusal(schoolId, userId, await markOf(schoolId))) !== null;
+  const onlyOffice = async (schoolId: string) =>
+    places.some((place) => place.schoolId === schoolId && place.role === "ADMIN" && place.status === "ACTIVE") &&
+    (await forSchool(schoolId, () => db.membership.count({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null, userId: { not: userId } } }))) === 0;
+  for (const schoolId of [...new Set([...studied, ...pageFirst(offices)])]) {
+    if (!(await barred(schoolId)) && !(await onlyOffice(schoolId))) return { reason: "STUDENT", college: (await markOf(schoolId)).college, afterCheck: false };
+  }
+  const named = studied[0] ?? pageSchoolId;
+  let everyOfficeBarred = reached.length > 0;
+  for (const schoolId of reached) everyOfficeBarred = everyOfficeBarred && (await barred(schoolId));
+  return { reason: "STUDENT", college: (await markOf(named)).college, afterCheck: everyOfficeBarred && !(await onlyOffice(named)) };
+}
+
+/**
+ * A DATE OF BIRTH TYPED ON AN INVITATION AND NOT KEPT IS TOLD TO THE PERSON (decision 0013, rule 1: "the person is told
+ * that it was not kept"): one notice in the app at the invitation's school, written under that school's binding, which
+ * a notice's row needs. For a person who is a student anywhere it says that only their school's office can add or
+ * change the date, in the form and with the second sentence that the words for their own date of birth give
+ * (ownBirthdateLock, asked with the invitation's school, as the account stands once the acceptance is written); where
+ * those cannot be read, the first sentence alone, in the inviting school's form. For a person rule 1's limit names, it
+ * names the inviting school by its own name. Its link is the profile of the invited role, where that role has one.
+ */
+export async function tellTypedBirthdateNotKept(input: { userId: string; schoolId: string; schoolName: string; role: string; reason: "STUDENT" | "SCHOOL_NOT_CHECKED" }): Promise<void> {
+  let bodyKey: TranslationKey = "notifBody.birthdateNotKeptNotChecked";
+  if (input.reason === "STUDENT") {
+    let lock: OwnBirthdateLock;
+    try {
+      lock = await ownBirthdateLock(input.userId, input.schoolId);
+    } catch (error) {
+      console.error("[birthdate] the words for a typed date of birth not kept could not be read", { userId: input.userId, schoolId: input.schoolId, error: errorName(error) });
+      lock = { reason: "STUDENT", college: await collegeForm(input.schoolId), afterCheck: false };
+    }
+    bodyKey = lock.afterCheck
+      ? lock.college ? "notifBody.birthdateNotKeptAfterCheckCollege" : "notifBody.birthdateNotKeptAfterCheck"
+      : lock.college ? "notifBody.birthdateNotKeptCollege" : "notifBody.birthdateNotKept";
+  }
+  const notice = { userId: input.userId, schoolId: input.schoolId, kind: "SYSTEM" as const, titleKey: "notifTitle.birthdateNotKept" as const, bodyKey, ...(input.reason === "SCHOOL_NOT_CHECKED" ? { bodyVars: { school: input.schoolName } } : {}) };
+  await forSchool(input.schoolId, () =>
+    input.role === "STUDENT" ? notify({ ...notice, url: "/student/profile" }) : input.role === "TEACHER" ? notify({ ...notice, url: "/teacher/profile" }) : notify(notice),
+  );
+}
+
+/** A person sets their own date of birth, within the rule above: refused by the gate before anything is read or written. */
 export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Promise<BirthdateResult> {
-  if (!(await mayEditOwnBirthdate(ctx))) return { ok: false, errorKey: "refusal.askTheOfficeToChangeYourBirthday" };
+  const gate = await mayEditOwnBirthdate(ctx);
+  if (!gate.editable) return { ok: false, errorKey: ownBirthdateRefusal(gate.lock ?? { reason: "STUDENT", college: ctx.schoolId ? await collegeForm(ctx.schoolId) : false, afterCheck: false }) };
   const parsed = checkBirthdate(dateKey);
   if ("errorKey" in parsed) return { ok: false, errorKey: parsed.errorKey };
   if (!parsed.date) return { ok: false, errorKey: "invite.useRealDate" };

@@ -75,14 +75,23 @@ describe("the teacher's profile", () => {
   it("nothing on file, no subjects, no ratings, a locked birthdate: each says so", async () => {
     await mountStaff(<TeacherProfile />, "TEACHER", {
       "GET /api/v1/staff/profile": () =>
-        json({ ...PROFILE, title: null, classes: [], subjects: [], record: null, reviews: { responseCount: 0, byQuestion: {}, overall: null }, user: { ...PROFILE.user, birthdate: null, birthdateEditable: false }, balance: { entitlement: null, used: 2, pending: 0, remaining: null, yearName: null } }),
+        json({ ...PROFILE, title: null, classes: [], subjects: [], record: null, reviews: { responseCount: 0, byQuestion: {}, overall: null }, user: { ...PROFILE.user, birthdate: null, birthdateEditable: false, birthdateLock: { reason: "SCHOOL_NOT_CHECKED", college: false, afterCheck: false } }, balance: { entitlement: null, used: 2, pending: 0, remaining: null, yearName: null } }),
     });
     await screen.findByText("Nothing on file yet — the office fills this in.");
     expect(screen.getByText("ZZ School")).toBeTruthy();
     expect(screen.getByText("No subjects recorded yet.")).toBeTruthy();
     expect(screen.getByText("No ratings yet")).toBeTruthy();
-    expect(screen.getByText("Not on file — ask the school office.")).toBeTruthy();
+    expect(screen.getByText("Nobody at this school, its office included, can enter or change your date of birth until Shalaghar has checked the school.")).toBeTruthy();
     expect(screen.getByText("No entitlement set — 2 days approved this year")).toBeTruthy();
+    expect(screen.queryByLabelText("Date of birth")).toBeNull();
+  });
+
+  it("a teacher who is a student somewhere reads who can change the date in place of the field, and after it that the office can once the college is checked", async () => {
+    await mountStaff(<TeacherProfile />, "TEACHER", {
+      "GET /api/v1/staff/profile": () => json({ ...PROFILE, user: { ...PROFILE.user, birthdateEditable: false, birthdateLock: { reason: "STUDENT", college: true, afterCheck: true } } }),
+    });
+    await screen.findByText("ZZ-17");
+    expect(screen.getByText("Only your college's office can change your date of birth. Your college's office can do this once Shalaghar has checked your college.")).toBeTruthy();
     expect(screen.queryByLabelText("Date of birth")).toBeNull();
   });
 

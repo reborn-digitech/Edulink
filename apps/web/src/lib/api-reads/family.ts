@@ -24,7 +24,7 @@ import { readAttachments } from "@/lib/files";
 import type { Attachment } from "@/lib/json";
 import { discard, MAX_ATTACHMENTS } from "@/lib/uploads";
 import { spendTickets } from "@/lib/api-reads/teaching";
-import { mayEditOwnBirthdate, setOwnBirthdate } from "@/lib/birthdate";
+import { mayEditOwnBirthdate, ownBirthdateAnswer, setOwnBirthdate } from "@/lib/birthdate";
 import { listTopics, normaliseLanguage, schoolQuizBoard } from "@/lib/quiz";
 import { childOnceSets } from "@/lib/practice-once";
 import { practiceTenantOf } from "@/lib/practice-audience"; // college-content (12 Oct 2026)
@@ -396,7 +396,7 @@ export async function studentProfile(ctx: StudentCtx) {
       enrollments: { where: { status: "ACTIVE" }, include: { class: { select: { name: true } } } },
     },
   });
-  const [previous, badges, birthdateEditable, topicsPractised, topicsCompleted, competitionEntries] = await Promise.all([
+  const [previous, badges, ownBirthdate, topicsPractised, topicsCompleted, competitionEntries] = await Promise.all([
     myRecords(ctx),
     getBadges(ctx.schoolId, ctx.membershipId, membership.school.timezone),
     mayEditOwnBirthdate(ctx),
@@ -417,7 +417,7 @@ export async function studentProfile(ctx: StudentCtx) {
     bio: membership.user.bio,
     avatarKey: membership.user.avatarKey,
     birthdate: membership.user.birthdate?.toISOString().slice(0, 10) ?? null,
-    birthdateEditable,
+    ...ownBirthdateAnswer(ownBirthdate),
     handle,
     studentCode: membership.studentCode,
     schoolName: membership.school.name,
@@ -441,8 +441,9 @@ export async function studentProfile(ctx: StudentCtx) {
 export type FieldIssues = Record<string, TranslationKey>;
 
 /**
- * The profile form's save, for the pupil: preferred name, bio, avatar and —
- * within birthdate.ts's rule — the date of birth. The legal name is not here
+ * The profile form's save, for the pupil: preferred name, bio and avatar; a
+ * date of birth other than the one on record is answered by birthdate.ts's
+ * rule, at its field. The legal name is not here
  * on purpose; it belongs with the office. Returns the field that was refused
  * rather than throwing, because a wrong birthdate is a form error, not an
  * access error.

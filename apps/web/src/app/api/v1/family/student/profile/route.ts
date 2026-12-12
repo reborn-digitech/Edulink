@@ -14,7 +14,7 @@ export async function GET() {
   }
 }
 
-/** POST /api/v1/family/student/profile — preferred name, bio, avatar and (while allowed) date of birth. */
+/** POST /api/v1/family/student/profile — preferred name, bio and avatar; a date of birth other than the one on record is refused at its field (lib/birthdate.ts). */
 export async function POST(request: Request) {
   try {
     const ctx = await requireApiRole("STUDENT");

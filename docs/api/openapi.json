@@ -16474,6 +16474,30 @@
                         },
                         "birthdateEditable": {
                           "type": "boolean"
+                        },
+                        "birthdateLock": {
+                          "type": "object",
+                          "properties": {
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "STUDENT",
+                                "SCHOOL_NOT_CHECKED"
+                              ]
+                            },
+                            "college": {
+                              "type": "boolean"
+                            },
+                            "afterCheck": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "reason",
+                            "college",
+                            "afterCheck"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -16689,7 +16713,7 @@
         }
       },
       "post": {
-        "summary": "Save my preferred name, bio, avatar and date of birth",
+        "summary": "Save my preferred name, bio, avatar and date of birth; the date is refused for a person who is a student anywhere and, at a school Shalaghar has not checked, for a person who is or was at another school or college here, or who has a child at one",
         "description": "Roles: TEACHER.",
         "security": [
           {
@@ -20383,6 +20407,30 @@
                     "birthdateEditable": {
                       "type": "boolean"
                     },
+                    "birthdateLock": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "STUDENT",
+                            "SCHOOL_NOT_CHECKED"
+                          ]
+                        },
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "reason",
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
+                    },
                     "handle": {
                       "type": "string",
                       "nullable": true
@@ -20600,7 +20648,7 @@
         }
       },
       "post": {
-        "summary": "Save preferred name, bio, avatar and — while allowed — date of birth",
+        "summary": "Save preferred name, bio and avatar; a date of birth other than the one on record is refused: only the office of a student's school or college adds or changes it",
         "description": "Roles: STUDENT.",
         "security": [
           {

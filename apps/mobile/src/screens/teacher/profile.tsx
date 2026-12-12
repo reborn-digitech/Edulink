@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { saveProfileSchema, staffProfileSchema, type SaveProfileBody } from "@edulink/contracts";
+import { ownBirthdateWords, saveProfileSchema, staffProfileSchema, type SaveProfileBody } from "@edulink/contracts";
 import { Button, Card, Failed, Field, Loading, Row, Screen, Stat, Text } from "@/components";
 import { Avatar } from "@/components/avatar";
 import { api } from "@/lib/api";
@@ -120,7 +120,7 @@ export function TeacherProfile() {
             {d.user.birthdateEditable ? (
               <Field label={t("student.birthdate")} value={birthdate} onChangeText={(v) => edit({ birthdate: v })} placeholder="YYYY-MM-DD" autoCapitalize="none" error={errors.birthdate} />
             ) : (
-              <Row title={t("student.birthdate")} caption={d.user.birthdate ? t("student.birthdateLocked") : t("student.birthdateNone")} right={<Text variant="sm" bold>{d.user.birthdate ? formatDateKey(d.user.birthdate, locale, { day: "numeric", month: "short", year: "numeric" }) : "—"}</Text>} />
+              <Row title={t("student.birthdate")} caption={d.user.birthdateLock ? ownBirthdateWords(d.user.birthdateLock, Boolean(d.user.birthdate)).map((key) => t(key)).join(" ") : undefined} right={<Text variant="sm" bold>{d.user.birthdate ? formatDateKey(d.user.birthdate, locale, { day: "numeric", month: "short", year: "numeric" }) : "—"}</Text>} />
             )}
             {save.isError ? <Failed message={save.error.message} onRetry={submit} /> : null}
             {saved && !dirty ? <Notice text={t("student.saved")} /> : null}

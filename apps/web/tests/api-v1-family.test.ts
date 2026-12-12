@@ -314,7 +314,7 @@ describe("the pupil's pages", () => {
     expect(before.status).toBe(200);
     const profile = await before.json();
     expect(profile).toMatchObject({ name: "ZZ Family Pupil", preferredName: null, schoolName: `ZZ Family School ${STAMP}`, className: "ZZ Family Class 4", studentCode: `ZFP${STAMP}` });
-    // A guardian is linked, so the birthdate is the office's to change.
+    // A pupil's date of birth is the school office's to add or change.
     expect(profile.birthdateEditable).toBe(false);
     expect(Array.isArray(profile.badges)).toBe(true);
 

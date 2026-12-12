@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { clockHHMM } from "./calendar-keys";
+import { ownBirthdateLockSchema } from "./own-birthdate";
 import { cardExtrasSchema } from "./report-cards";
 import { courseAttendanceSchema } from "./academics";
 import { quizBoardSchema } from "./quiz-board"; // quiz-board (11 Oct 2026)
@@ -234,6 +235,8 @@ export const familyStudentProfileSchema = z.object({
   avatarKey: z.string().nullable(),
   birthdate: dateKey.nullable(),
   birthdateEditable: z.boolean(),
+  /** Where the pupil does not enter or change their own date of birth: why, for the sentences drawn in place of the field. */
+  birthdateLock: ownBirthdateLockSchema.optional(),
   /** A self-joined pupil's sign-in handle; null for a real email. */
   handle: z.string().nullable(),
   studentCode: z.string().nullable(),

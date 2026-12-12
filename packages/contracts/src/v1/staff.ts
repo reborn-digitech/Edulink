@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { registerAbsenceNoteSchema } from "./family-care";
+import { ownBirthdateLockSchema } from "./own-birthdate";
 import { expertRatingSchema } from "./experts";
 
 /**
@@ -643,6 +644,8 @@ export const staffProfileSchema = z.object({
     email: z.string().nullable(),
     birthdate: dateKey.nullable(),
     birthdateEditable: z.boolean(),
+    /** Where the teacher does not enter or change their own date of birth: why, for the sentences drawn in place of the field. */
+    birthdateLock: ownBirthdateLockSchema.optional(),
   }),
   reviews: z.object({
     responseCount: z.number().int(),

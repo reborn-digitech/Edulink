@@ -10,6 +10,7 @@ const PROFILE = {
   avatarKey: null,
   birthdate: "2015-03-04",
   birthdateEditable: false,
+  birthdateLock: { reason: "STUDENT", college: false, afterCheck: false },
   handle: "zz.pupil",
   studentCode: "ZZ-007",
   schoolName: "ZZ School",
@@ -36,7 +37,7 @@ describe("the pupil's profile", () => {
     expect(screen.getByText("ZZ School · ZZ 5A")).toBeTruthy();
     expect(screen.getByText("zz.pupil")).toBeTruthy();
     expect(screen.getByText("ZZ-007")).toBeTruthy();
-    expect(screen.getByText(/2015 · A grown-up is linked to you/)).toBeTruthy();
+    expect(screen.getByText(/2015 · Only your school's office can change your date of birth\.$/)).toBeTruthy();
     expect(screen.getByText("ZZ Maths Olympiad")).toBeTruthy();
     expect(screen.getByText("Placed 3")).toBeTruthy();
     expect(screen.getByLabelText("Topics tried: 4")).toBeTruthy();
@@ -52,15 +53,21 @@ describe("the pupil's profile", () => {
     expect(await screen.findByText("Saved")).toBeTruthy();
   });
 
-  it("a date of birth is sent only while the pupil may still set it, and only when it changed", async () => {
-    const { fetch } = await renderFamily(<StudentProfile />, ME_STUDENT, { [PATH]: (init) => (init?.method === "POST" ? { ok: true } : { ...PROFILE, birthdate: null, birthdateEditable: true, avatarKey: "preset:cat-mint" }) });
-    await fireEvent.changeText(await screen.findByLabelText("Date of birth"), "4 March");
-    expect(screen.getByText("Use a real date in YYYY-MM-DD form.")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
-    await fireEvent.changeText(screen.getByLabelText("Date of birth"), "2015-03-04");
+  it("the date of birth is drawn with its sentences in place of a field, a dash where none is on record, and a save sends no date", async () => {
+    const { fetch } = await renderFamily(<StudentProfile />, ME_STUDENT, { [PATH]: (init) => (init?.method === "POST" ? { ok: true } : { ...PROFILE, birthdate: null, birthdateLock: { reason: "STUDENT", college: false, afterCheck: true }, avatarKey: "preset:cat-mint" }) });
+    expect(await screen.findByText("— · Your date of birth is not on your school's record. Ask your school's office to add it. Your school's office can do this once Shalaghar has checked your school.")).toBeTruthy();
+    expect(screen.queryByLabelText("Date of birth")).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText("What should we call you?"), "Pip");
     await press(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls(fetch, PATH).filter((c) => c.init?.method === "POST")).toHaveLength(1));
-    expect(bodyOf(calls(fetch, PATH).find((c) => c.init?.method === "POST")!)).toEqual({ preferredName: "", bio: "", avatarKey: "preset:cat-mint", birthdate: "2015-03-04" });
+    expect(bodyOf(calls(fetch, PATH).find((c) => c.init?.method === "POST")!)).toEqual({ preferredName: "Pip", bio: "", avatarKey: "preset:cat-mint" });
+  });
+
+  it("an answer that gives no reason draws no sentence and no field (a guard)", async () => {
+    await renderFamily(<StudentProfile />, ME_STUDENT, { [PATH]: () => ({ ...PROFILE, birthdateLock: undefined }) });
+    expect(await screen.findByText("ZZ Old School")).toBeTruthy();
+    expect(screen.queryByText(/Only your school's office/)).toBeNull();
+    expect(screen.queryByLabelText("Date of birth")).toBeNull();
   });
 
   it("the avatar is drawn; the picker and practising are the app's own screens", async () => {

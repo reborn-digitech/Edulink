@@ -11,7 +11,9 @@ import { forJoinCode, forSchool } from "@/lib/tenant-context";
 import { syncStandinGuardian } from "@/lib/standin-guardian";
 import { tellAdultStudentOfNewGuardian } from "@/lib/guardianship";
 import { ageInYears } from "@/lib/dates";
-import { checkBirthdate } from "@/lib/birthdate";
+import { checkBirthdate, tellTypedBirthdateNotKept } from "@/lib/birthdate";
+import { isStudentAnywhere } from "@/lib/student-place";
+import { uncheckedSchoolLimitHolds } from "@/lib/unchecked-school";
 import { writeJson } from "@/lib/json";
 import { ROLE_HOME, type Role } from "@/lib/constants";
 import { consumeByCaller, retryHintKey, INVITE_ACCEPTS } from "@/lib/rate-limit";
@@ -213,7 +215,10 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
    *
    * A date the person typed that we cannot read is refused — quietly storing
    * null would put them on no calendar and give a guardian nothing to claim
-   * against, and they would never find out why.
+   * against, and they would never find out why. A date that can be read is
+   * kept by a new account; for an account the address already has, it is
+   * kept or not as the two questions below answer, and where it is not kept
+   * the person is told in the app.
    */
   let birthDate: Date | null = null;
   if (birthdate && birthdate.trim().length > 0) {
@@ -223,11 +228,34 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
     birthDate = checked.date;
   }
 
+  // A DATE TYPED FOR AN ACCOUNT THAT EXISTS IS KEPT ONLY WHERE THE PERSON MAY ENTER THEIR OWN. Once a person is a student
+  // at any school or college, only a school's office adds or changes their date of birth (decision 0012's amendment to
+  // point 32, clause (b)); and at a school or college the operator has not checked, a person who is or was at another
+  // school or college here, or who has a child at one, does not enter their own, not even on the form on which they
+  // accept its invitation (decision 0013, rule 1). Asked here, after the typed date is read and before the
+  // transaction, of the account found at the address above: each question binds itself, and neither can be asked
+  // inside the transaction. Where both hold, the first is the reason given.
+  let notKept: "STUDENT" | "SCHOOL_NOT_CHECKED" | null = null;
+  if (birthDate && holder && invite.role !== "PARENT") {
+    try {
+      if (await isStudentAnywhere(holder.id)) notKept = "STUDENT";
+      else if (await uncheckedSchoolLimitHolds(invite.schoolId, holder.id)) notKept = "SCHOOL_NOT_CHECKED";
+    } catch (error) {
+      console.error("[acceptInvite] the questions on a typed date of birth could not be asked", error instanceof Error ? error.name : "unknown");
+      return { ok: false, errors: { _form: t("invite.couldNotComplete") } };
+    }
+  }
+  // The typed date as an account that exists may take it: none where it is not kept. A new account takes the typed date.
+  const keptDate = notKept === null ? birthDate : null;
+
   // TA-242: whether the person is a minor, as the class-code join, the intake and the admission decide it — from the
   // date when one is given; with none, a pupil is a minor (the cautious default) and anyone else keeps their flag.
+  // A new account's mark follows the typed date. An account that exists has its mark from the date it may take, so
+  // that a date which is not kept writes the mark as an invitation with no date typed does.
   const minorFromDate: boolean | null = birthDate ? ageInYears(birthDate) < 18 : null;
+  const minorFromKept: boolean | null = keptDate ? ageInYears(keptDate) < 18 : null;
   const minorFlag = (storedBirthdate: Date | null): { isMinor?: boolean } =>
-    minorFromDate !== null ? { isMinor: minorFromDate } : !storedBirthdate && invite.role === "STUDENT" ? { isMinor: true } : {};
+    minorFromKept !== null ? { isMinor: minorFromKept } : !storedBirthdate && invite.role === "STUDENT" ? { isMinor: true } : {};
 
   const role = invite.role as Role;
   // For a holder proving themselves the password is theirs already and is
@@ -326,12 +354,13 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
     return sessionOrSecondStep(userId, { schoolId: null, role: "PARENT" }, signedInAsHolder);
   }
 
+  let typedDateNotKept = false;
   try {
     // Bound to the school the invitation is for, and through
     // `$tenantTransaction` — the callback of a plain `db.$transaction` gets a
     // raw client that sets no tenant, so the membership INSERT is refused. There
     // is no session yet; the invite is what names the school.
-    userId = await forSchool(invite.schoolId, () =>
+    const done = await forSchool(invite.schoolId, () =>
       db.$tenantTransaction(async (rawTx) => {
         const tx = rawTx as typeof db;
       // Re-read inside the transaction: between the checks above and here,
@@ -346,6 +375,10 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         where: { email },
         select: { id: true },
       });
+      // A TYPED DATE IS WRITTEN ONLY ONTO THE ACCOUNT IT WAS ASKED ABOUT. Where the account read here is not the one
+      // the questions above were asked of, nothing is written and the person is asked to try again; the next try asks
+      // about the account the address then has.
+      if (birthDate && existing && existing.id !== (holder?.id ?? null)) throw new Error("ACCOUNT_CHANGED");
 
       // THE ACCOUNT'S ROW FIRST, where the address already has an account: locked before the person's place is read or
       // written, as the approval of a request to join, an intake row, an admission, the undo of a leaving and a joining
@@ -355,6 +388,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
       // decides on that reading. An account that has been joined into another, or closed, is given no place: nothing
       // is written, and the invitation is answered as one no longer valid.
       let user: { id: string; passwordHash: string | null; emailVerifiedAt: Date | null } | null = null;
+      // Whether a typed date was not written where it otherwise would have been, and differs from the date on the account.
+      let dropped = false;
       // The person's place of the invited role at this school, as read under the account's lock.
       let place: { id: string; status: string; leftAt: Date | null } | null = null;
       if (existing) {
@@ -405,9 +440,10 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         // person reading the mail. Fresh password, everything else out.
         if (!passwordHash) throw new Error("NEEDS_PASSWORD");
         const dated = await tx.user.findUniqueOrThrow({ where: { id: user.id }, select: { birthdate: true } });
+        if (birthDate && !keptDate && dated.birthdate?.getTime() !== birthDate.getTime()) dropped = true;
         await tx.user.update({
           where: { id: user.id },
-          data: { passwordHash, emailVerifiedAt: new Date(), ...CLEAR_SECOND_STEP, ...(birthDate ? { birthdate: birthDate } : {}), ...(bio ? { bio } : {}), ...minorFlag(dated.birthdate) },
+          data: { passwordHash, emailVerifiedAt: new Date(), ...CLEAR_SECOND_STEP, ...(keptDate ? { birthdate: keptDate } : {}), ...(bio ? { bio } : {}), ...minorFlag(dated.birthdate) },
         });
         await revokeAllAccess(user.id, { tokens: true, client: tx });
       } else {
@@ -415,7 +451,9 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         // bio, and used to validate both and then write neither — every
         // transferring pupil's birthday was lost on the way in, and a parent
         // needs exactly that date to claim them. Fill what is empty; never
-        // overwrite what the person already set elsewhere.
+        // overwrite what the person already set elsewhere. A date this account
+        // may not take (above) is not written, and the person is told that it
+        // was not kept.
         const profile = await tx.user.findUniqueOrThrow({
           where: { id: user.id },
           select: { birthdate: true, bio: true },
@@ -429,7 +467,8 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
           data.passwordHash = passwordHash;
           data.emailVerifiedAt = new Date();
         }
-        if (birthDate && !profile.birthdate) data.birthdate = birthDate;
+        if (keptDate && !profile.birthdate) data.birthdate = keptDate;
+        else if (birthDate && !profile.birthdate) dropped = true;
         if (bio && !profile.bio) data.bio = bio;
         // TA-242: the flag follows a date written here; a pupil with no date anywhere keeps the cautious default.
         if (data.birthdate) data.isMinor = ageInYears(data.birthdate) < 18;
@@ -529,9 +568,11 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
       });
       if (accepted.count !== 1) throw new Error("ALREADY_USED");
 
-        return user.id;
+        return { id: user.id, dropped };
       }),
     );
+    userId = done.id;
+    typedDateNotKept = done.dropped;
   } catch (error) {
     if (error instanceof Error && error.message === "ALREADY_USED") {
       return { ok: false, errors: { _form: t("invite.alreadyUsed") } };
@@ -560,6 +601,14 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
     targetId: invite.id,
     meta: { role: invite.role, reclaimed: reclaims },
   });
+
+  // A TYPED DATE THAT WAS NOT KEPT IS TOLD to the person it was typed for: one notice in the app, at the invitation's
+  // school, once the acceptance is written. Nothing it throws reaches the acceptance's answer.
+  if (typedDateNotKept && notKept) {
+    await tellTypedBirthdateNotKept({ userId, schoolId: invite.schoolId, schoolName: school.name, role: invite.role, reason: notKept }).catch((error: unknown) =>
+      console.error("[acceptInvite] the notice of a typed date of birth not kept failed", error instanceof Error ? error.name : "unknown"),
+    );
+  }
 
   // An invited pupil arrives with no parent on the app, exactly like one who
   // joined by code — so the class teacher (or an admin) stands in as guardian

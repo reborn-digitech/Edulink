@@ -10,6 +10,7 @@ import { AVATAR_PRESETS, Avatar, describeAvatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/cn";
 import { formatDateKey } from "@/lib/dates";
 import { saveProfile } from "./actions";
+import { ownBirthdateWords, type OwnBirthdateLock } from "@edulink/contracts";
 import { useT } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -23,9 +24,9 @@ export function ProfileForm({
   bioHintKey,
   nameHintKey,
   birthdateHintKey,
-  birthdateLockedKey,
   birthdate,
   birthdateEditable,
+  birthdateLock,
 }: {
   fullName: string;
   preferredName: string;
@@ -39,11 +40,12 @@ export function ProfileForm({
   /** A member of staff is not a pupil: the sentences under the name and the date of birth are theirs to give. */
   nameHintKey?: TranslationKey;
   birthdateHintKey?: TranslationKey;
-  birthdateLockedKey?: TranslationKey;
   /** ISO date on file, "" when none. */
   birthdate: string;
-  /** Staff always; a pupil only while no guardian is linked (birthdate.ts). */
+  /** Whether the person may enter or change their own date of birth here (birthdate.ts). */
   birthdateEditable: boolean;
+  /** Where they may not: why, as the sentences drawn in place of the field read it. */
+  birthdateLock?: OwnBirthdateLock;
 }) {
   const t = useT();
   const router = useRouter();
@@ -201,9 +203,13 @@ export function ProfileForm({
           <div className="flex items-baseline justify-between gap-4 px-4 py-3">
             <dt className="text-sm text-fg-muted">
               {t("student.birthdate")}
-              <span className="mt-0.5 block text-xs text-fg-subtle">
-                {birthdate ? t(birthdateLockedKey ?? "student.birthdateLocked") : t("student.birthdateNone")}
-              </span>
+              {birthdateLock ? (
+                <span className="mt-0.5 block text-xs text-fg-subtle">
+                  {ownBirthdateWords(birthdateLock, Boolean(birthdate))
+                    .map((key) => t(key))
+                    .join(" ")}
+                </span>
+              ) : null}
             </dt>
             <dd className="text-right text-sm font-medium text-fg">{birthdate ? formatDateKey(birthdate, { day: "numeric", month: "short", year: "numeric" }) : "—"}</dd>
           </div>

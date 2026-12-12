@@ -3,7 +3,7 @@ import { usePrivateScreen } from "@/lib/private-screen";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { familyStudentProfileSchema, okSchema } from "@edulink/contracts";
+import { familyStudentProfileSchema, okSchema, ownBirthdateWords } from "@edulink/contracts";
 import type { z } from "zod";
 import type { TranslationKey } from "@edulink/i18n";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Stat, Text } from "@/components";
@@ -18,14 +18,13 @@ import { MyDataCard } from "./settings";
 import { featuresOf } from "@/lib/nav";
 
 type Profile = z.infer<typeof familyStudentProfileSchema>;
-const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 /** The web's AVATAR_PRESETS[0] — what the form saves for a pupil who has never chosen a look. */
 const FIRST_AVATAR = "preset:fox-sunset";
 
 /**
  * My profile — the web's /student/profile: how the pupil looks to the class
- * (preferred name, a line about them, their date of birth while they may
- * still set it), the names only the school can change, and what they have
+ * (preferred name, a line about them), their date of birth with the sentence
+ * that says who can change it, the names only the school can change, and what they have
  * done: the schools before this one, their practice, their competitions and
  * their badges. Choosing an avatar is the app's own picker ("/(app)/avatar").
  */
@@ -102,16 +101,13 @@ function ProfileForm({ profile }: { profile: Profile }) {
   const { locale } = useLocale();
   const [preferredName, setPreferredName] = useState(profile.preferredName ?? "");
   const [bio, setBio] = useState(profile.bio ?? "");
-  const [birthdate, setBirthdate] = useState(profile.birthdate ?? "");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const dirty = preferredName !== (profile.preferredName ?? "") || bio !== (profile.bio ?? "") || (profile.birthdateEditable && birthdate !== (profile.birthdate ?? ""));
-  const birthdateBad = profile.birthdateEditable && birthdate.trim() !== "" && !DATE_KEY.test(birthdate.trim());
+  const dirty = preferredName !== (profile.preferredName ?? "") || bio !== (profile.bio ?? "");
   const save = useMutation({
     mutationFn: async () => {
-      const body: { preferredName: string; bio: string; avatarKey: string; birthdate?: string } = { preferredName: preferredName.trim(), bio: bio.trim(), avatarKey: profile.avatarKey ?? FIRST_AVATAR };
-      // Saved only when it changed and the pupil may still set it, as the web form does.
-      if (profile.birthdateEditable && birthdate.trim() && birthdate.trim() !== (profile.birthdate ?? "")) body.birthdate = birthdate.trim();
+      // The date of birth is not the pupil's to send: only the office of their school or college adds or changes it.
+      const body = { preferredName: preferredName.trim(), bio: bio.trim(), avatarKey: profile.avatarKey ?? FIRST_AVATAR };
       const result = await api().post("/api/v1/family/student/profile", body);
       if (!result.ok) throw new Error(errorText(result, t("student.notSaved")));
       return okSchema.parse(result.data);
@@ -150,11 +146,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
       </View>
       <Field label={t("student.callYou")} hint={t("student.nameYoullSee")} placeholder={profile.name.split(" ")[0]} value={preferredName} maxLength={60} onChangeText={(next) => { setPreferredName(next); setSaved(false); }} />
       <Field label={t("student.aboutYou")} hint={t("student.bioHint")} placeholder={t("student.aboutPlaceholder")} value={bio} maxLength={600} multiline onChangeText={(next) => { setBio(next); setSaved(false); }} style={{ minHeight: th.space[12] * 2 }} />
-      {profile.birthdateEditable ? (
-        <Field label={t("student.birthdate")} hint={t("student.birthdateHint")} placeholder="YYYY-MM-DD" value={birthdate} error={birthdateBad ? t("refusal.useRealDateForm") : null} onChangeText={(next) => { setBirthdate(next); setSaved(false); }} keyboardType="numbers-and-punctuation" autoCapitalize="none" />
-      ) : (
-        <Row title={t("student.birthdate")} caption={profile.birthdate ? `${formatDateKey(profile.birthdate, locale)} · ${t("student.birthdateLocked")}` : t("student.birthdateNone")} />
-      )}
+      <Row title={t("student.birthdate")} caption={[profile.birthdate ? formatDateKey(profile.birthdate, locale) : "—", ...(profile.birthdateLock ? [ownBirthdateWords(profile.birthdateLock, Boolean(profile.birthdate)).map((key) => t(key)).join(" ")] : [])].join(" · ")} />
       <Row title={t("student.fullName")} caption={t("student.nameHint")} right={<Text variant="sm">{profile.name}</Text>} />
       {profile.handle ? <Row title={t("student.loginName")} right={<Text variant="sm">{profile.handle}</Text>} /> : null}
       {profile.studentCode ? <Row title={t("student.studentCode")} caption={t("student.codeHint")} right={<Text variant="sm">{profile.studentCode}</Text>} /> : null}
@@ -163,7 +155,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
           {t("student.unsaved")}
         </Text>
       ) : null}
-      <Button label={t("student.save")} busy={save.isPending} disabled={!dirty || birthdateBad} onPress={() => save.mutate()} />
+      <Button label={t("student.save")} busy={save.isPending} disabled={!dirty} onPress={() => save.mutate()} />
     </Card>
   );
 }

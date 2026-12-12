@@ -40,7 +40,7 @@ export const STAFF: Endpoint[] = [
   { method: "POST", path: "/api/v1/staff/leave", summary: "Apply for leave", access: ["TEACHER", "PRINCIPAL", "DRIVER", "LIBRARIAN", "WARDEN", "FACULTY", "HOD", "EXAM_CONTROLLER", "IQAC", "TPO", "ACCOUNTS"], request: c.applyLeaveSchema, reach: "self", reachRefusal: "unprocessable", response: c.leaveAppliedSchema, emptyBodyStatus: 422 },
   // ---- /teacher/profile -----------------------------------------------------
   { method: "GET", path: "/api/v1/staff/profile", summary: "The teacher's own profile", access: ["TEACHER"], response: c.staffProfileSchema },
-  { method: "POST", path: "/api/v1/staff/profile", summary: "Save my preferred name, bio, avatar and date of birth", access: ["TEACHER"], request: c.saveProfileSchema, response: c.okSchema, emptyBodyStatus: 422 },
+  { method: "POST", path: "/api/v1/staff/profile", summary: "Save my preferred name, bio, avatar and date of birth; the date is refused for a person who is a student anywhere and, at a school Shalaghar has not checked, for a person who is or was at another school or college here, or who has a child at one", access: ["TEACHER"], request: c.saveProfileSchema, response: c.okSchema, emptyBodyStatus: 422 },
   // ---- /experts -------------------------------------------------------------
   { method: "GET", path: "/api/v1/staff/experts", feature: "EXPERT_SESSIONS", summary: "The expert marketplace and this school's bookings", access: ["ADMIN", "TEACHER"], request: c.expertsQuerySchema, response: c.staffExpertsSchema },
   { method: "POST", path: "/api/v1/staff/experts/book", feature: "EXPERT_SESSIONS", summary: "Book an expert's open slot", access: ["ADMIN", "TEACHER"], request: c.bookExpertSchema, response: c.expertBookedSchema, emptyBodyStatus: 422 },

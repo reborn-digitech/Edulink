@@ -46,8 +46,8 @@ export async function saveProfile(input: {
     errors.avatarKey = "Pick one of the avatars.";
   }
 
-  // The date of birth has its own rule (birthdate.ts): staff always, a pupil
-  // only while nobody is linked to them. Saved only when it changed.
+  // The date of birth has its own rule (birthdate.ts), which answers here for
+  // a date other than the one on record. Saved only when it changed.
   if (typeof input.birthdate === "string") {
     const current = await db.user.findUniqueOrThrow({ where: { id: session.user.id }, select: { birthdate: true } });
     const before = current.birthdate?.toISOString().slice(0, 10) ?? "";

@@ -42,7 +42,7 @@ import { COVER_ROLES, myLeave } from "@/lib/leave";
 import { leaveDecidedBy } from "@edulink/contracts";
 import { leaveBalanceFor, staffRecordFor } from "@/lib/staff-records";
 import { schoolReviewDashboard, teacherReviewAggregate } from "@/lib/reviews";
-import { mayEditOwnBirthdate, setOwnBirthdate } from "@/lib/birthdate";
+import { mayEditOwnBirthdate, ownBirthdateAnswer, setOwnBirthdate } from "@/lib/birthdate";
 import { readJsonArray } from "@/lib/json";
 import { audit } from "@/lib/audit";
 import { AVATAR_PRESETS } from "@/components/ui/avatar";
@@ -643,7 +643,7 @@ export async function staffProfile(ctx: Staff): Promise<StaffProfile> {
           .findMany({ where: { classId: { in: classIds }, status: "ACTIVE" }, select: { studentMembershipId: true }, distinct: ["studentMembershipId"] })
           .then((rows) => rows.length)
       : 0;
-  const [agg, record, balance, birthdateEditable] = await Promise.all([
+  const [agg, record, balance, ownBirthdate] = await Promise.all([
     teacherReviewAggregate(ctx, ctx.membershipId),
     staffRecordFor(ctx, ctx.membershipId),
     leaveBalanceFor(ctx.schoolId, ctx.membershipId),
@@ -663,7 +663,7 @@ export async function staffProfile(ctx: Staff): Promise<StaffProfile> {
       avatarKey: membership.user.avatarKey,
       email: membership.user.email,
       birthdate: membership.user.birthdate?.toISOString().slice(0, 10) ?? null,
-      birthdateEditable,
+      ...ownBirthdateAnswer(ownBirthdate),
     },
     reviews: { responseCount: agg.responseCount, byQuestion: agg.byQuestion as Record<string, number>, overall: agg.overall },
     record: record
