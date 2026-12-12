@@ -1,0 +1,789 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 16 — Limits",
+  "name": "Limits",
+  "slug": "balbharati-maths-11-limits",
+  "summary": "This chapter introduces the concept of limits and their importance in calculus.",
+  "position": 16,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 16 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 7) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 16 - सीमा",
+      "summary": "इस अध्याय में सीमा के अवधारणा और कलन में उनके महत्व का परिचय दिया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 16 - सीमा",
+      "summary": "हा अध्याय सीमा आणि कलनात त्यांच्या महत्त्वाचा परिचय देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T02:06:32.761Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the value of the limit lim x as x approaches a?",
+      "choices": [
+        "a",
+        "x",
+        "a + x",
+        "x + a"
+      ],
+      "answerIndex": 0,
+      "solution": "The limit of x as x approaches a is a, based on the fundamental property of limits where the variable approaches its own value. The option 'x' is incorrect because it represents the variable, not the limit value. The options 'a + x' and 'x + a' are incorrect because they involve adding the variable to the constant, which does not apply in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सीमा lim x का मान क्या है जब x, a के अभिसरण करता है?",
+          "choices": [
+            "a",
+            "x",
+            "a + x",
+            "x + a"
+          ],
+          "solution": "जब x, a के अभिसरण करता है तो x की सीमा a होती है, जो सीमा के मूलभूत गुण पर आधारित है जहां चर अपने ही मान के अभिसरण करता है। विकल्प 'x' गलत है क्योंकि यह चर का प्रतिनिधित्व करता है, न कि सीमा के मान का। विकल्प 'a + x' और 'x + a' गलत हैं क्योंकि इनमें चर के अचर से जोड़ने की बात है, जो इस मामले में लागू नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूल्य काय आहे lim x जेव्हा x a च्या जवळ जात असताना?",
+          "choices": [
+            "a",
+            "x",
+            "a + x",
+            "x + a"
+          ],
+          "solution": "x च्या a च्या जवळ जात असताना लिमिट ही a असते, जे लिमिटच्या मूलभूत गुणधर्मावर आधारित आहे जेथे चल त्याच्या स्वतःच्या मूल्याकडे जातो. ऑप्शन 'x' अयोग्य आहे कारण ते चल दर्शवते, नाही की लिमिट मूल्य. ऑप्शन 'a + x' आणि 'x + a' अयोग्य आहेत कारण ते चलाला अचलाशी जोडण्याच्या अतिरिक्त वापराच्या असतात, जे या परिस्थितीत लागू होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the variable with the limit value",
+        "does not understand the concept of a limit",
+        "incorrectly adds the variable to the constant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is poorly worded and ambiguous. The limit lim x as x approaches a is not a well-defined expression. It should be lim x as x approaches a, which is a. The author's solution assumes this, and the correct answer is 0. However, the phrasing is confusing and could mislead students.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 118,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 119,
+          "pageStart": 147,
+          "pageEnd": 149,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 120,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which method is used to evaluate the limit of a function involving square roots or trigonometric functions?",
+      "choices": [
+        "Factorization",
+        "Rationalization",
+        "Simplification",
+        "Substitution"
+      ],
+      "answerIndex": 1,
+      "solution": "Rationalization is used to evaluate limits involving square roots or trigonometric functions because it helps eliminate radicals or simplify complex expressions. Factorization is typically used for polynomials, simplification is too vague and not specific to this case, and substitution only works when the function is continuous at the point. Rationalization is the appropriate method here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस विधि का उपयोग वर्गमूल या त्रिकोणमितीय फलनों वाले फलन के सीमा के मूल्यांकन के लिए किया जाता है?",
+          "choices": [
+            "गुणनखंडन",
+            "अपरिमेयीकरण",
+            "सरलीकरण",
+            "प्रतिस्थापन"
+          ],
+          "solution": "अपरिमेयीकरण का उपयोग वर्गमूल या त्रिकोणमितीय फलनों वाले सीमा के मूल्यांकन के लिए किया जाता है क्योंकि यह अपरिमेय संख्याओं को हटाने या जटिल व्यंजकों को सरल बनाने में सहायता करता है। गुणनखंडन आमतौर पर बहुपदों के लिए उपयोग किया जाता है, सरलीकरण बहुत अस्पष्ट होता है और इस मामले के लिए विशिष्ट नहीं होता है और प्रतिस्थापन केवल तभी काम करता है जब फलन उस बिंदु पर सतत हो। अपरिमेयीकरण यहां उपयुक्त विधि है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are in line with standard Hindi-medium mathematics curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्गमूळ किंवा त्रिकोणमितीय फलनांच्या फलनाच्या मर्यादा मोजण्यासाठी कोणता पद्धत वापरली जाते?",
+          "choices": [
+            "अपवर्गीकरण",
+            "अपरिमेयीकरण",
+            "सरलीकरण",
+            "प्रतिस्थापन"
+          ],
+          "solution": "वर्गमूळ किंवा त्रिकोणमितीय फलनांच्या मर्यादा मोजण्यासाठी अपरिमेयीकरण वापरले जाते कारण ते अपरिमेय संख्या किंवा जटिल व्यंजक दूर करण्यात मदत करते. अपवर्गीकरण सामान्यतः बहुपदींसाठी वापरले जाते, सरलीकरण अतिशय अस्पष्ट आहे आणि या प्रकरणासाठी विशिष्ट नाही, आणि प्रतिस्थापन फक्त तेव्हा काम करते जेव्हा फलन त्या बिंदूवर संतत असते. अपरिमेयीकरण ही येथे योग्य पद्धत आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated for Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "used for polynomials",
+        null,
+        "general term for simplifying",
+        "used when function is continuous"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with standard calculus techniques. Rationalization is indeed the appropriate method for limits involving square roots or trigonometric functions, especially when direct substitution leads to indeterminate forms.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 121,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 122,
+          "pageStart": 153,
+          "pageEnd": 155,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 123,
+          "pageStart": 155,
+          "pageEnd": 157,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct method to evaluate the limit lim (1 - cos x) / x as x approaches 0?",
+      "choices": [
+        "Use the substitution method",
+        "Use the standard limit lim (sin x / x)",
+        "Use the substitution x = 0",
+        "Use the standard limit lim (tan x / x)"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct method uses the standard limit lim (sin x / x) = 1 because multiplying the numerator and denominator by 1 + cos x leads to an expression involving sin x / x. The substitution method is not effective here, and substituting x = 0 directly results in an indeterminate form 0/0. The standard limit lim (tan x / x) is not applicable for this specific expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी सही विधि है जिसका उपयोग सीमा lim (1 - cos x) / x के मूल्यांकन के लिए x, 0 के अभिसरण करता है?",
+          "choices": [
+            "प्रतिस्थापन विधि का उपयोग करें",
+            "मानक सीमा lim (sin x / x) का उपयोग करें",
+            "प्रतिस्थापन x = 0 का उपयोग करें",
+            "मानक सीमा lim (tan x / x) का उपयोग करें"
+          ],
+          "solution": "सही विधि मानक सीमा lim (sin x / x) = 1 का उपयोग करती है क्योंकि अंश और हर को 1 + cos x से गुणा करने पर sin x / x के अभिव्यक्ति के आसपास की अभिव्यक्ति प्राप्त होती है। प्रतिस्थापन विधि यहां असफल है, और x = 0 की सीधी प्रतिस्थापन 0/0 के अनिर्धारित रूप में परिणत होती है। मानक सीमा lim (tan x / x) इस विशिष्ट अभिव्यक्ति के लिए लागू नहीं होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वापरला जातो लिमिट lim (1 - cos x) / x चे मूल्यांकन करण्यासाठी x शून्यकडे जात असताना?",
+          "choices": [
+            "उपस्थिती पद्धत वापरा",
+            "मानक लिमिट lim (sin x / x) वापरा",
+            "उपस्थिती x = 0 वापरा",
+            "मानक लिमिट lim (tan x / x) वापरा"
+          ],
+          "solution": "सही पद्धत मानक लिमिट lim (sin x / x) = 1 वापरते कारण अंश आणि हर दोन्हीला 1 + cos x ने गुणिल्यास sin x / x च्या अभिव्यक्तीमध्ये जाते. उपस्थिती पद्धत येथे अयोग्य आहे, आणि x = 0 वापरून उपस्थिती करणे 0/0 अनिश्चित रूप देते. मानक लिमिट lim (tan x / x) ही विशिष्ट अभिव्यक्तीसाठी अयोग्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the method with substitution",
+        null,
+        "Incorrectly applies a different limit",
+        "Mistakenly assumes direct substitution is valid"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct method is to use the standard limit lim (sin x / x) = 1, which is a well-known result. The solution is sound and matches the correct approach.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 124,
+          "pageStart": 157,
+          "pageEnd": 159,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 125,
+          "pageStart": 159,
+          "pageEnd": 162,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 126,
+          "pageStart": 162,
+          "pageEnd": 165,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of lim (x^2 - 3x + 2) as x approaches 1?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the limit of x^2 - 3x + 2 as x approaches 1, substitute x = 1 into the polynomial. This gives 1^2 - 3*1 + 2 = 0. Therefore, the correct answer is 0. The other options are incorrect because they do not match the result of the substitution.",
+      "checkExpr": "1*1 - 3*1 + 2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x के 1 के अभिसरण के समय (x^2 - 3x + 2) का मान क्या है?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "x^2 - 3x + 2 के x के 1 के अभिसरण के सीमा को ज्ञात करने के लिए, बहुपद में x = 1 के स्थान पर रखें। इससे 1^2 - 3*1 + 2 = 0 प्राप्त होता है। इसलिए, सही उत्तर 0 है। अन्य विकल्प गलत हैं क्योंकि वे उपस्थिति के परिणाम के मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x च्या मूल्याच्या अगोदर 1 असताना lim (x^2 - 3x + 2) चे मूल्य किती असेल?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "solution": "x^2 - 3x + 2 च्या x च्या मूल्याच्या अगोदर 1 असताना सीमा शोधण्यासाठी, बहुपदीमध्ये x = 1 चे मूल्य ठेवा. हे 1^2 - 3*1 + 2 = 0 देते. म्हणून, योग्य उत्तर 0 आहे. इतर विकल्प चुकीचे आहेत कारण ते ठेवलेल्या मूल्याशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil might miscalculate the substitution.",
+        "The pupil might add instead of subtract.",
+        "The pupil might forget to square x."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The limit of a polynomial as x approaches a point is simply the value of the polynomial at that point, and substitution yields 0.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 118,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 119,
+          "pageStart": 147,
+          "pageEnd": 149,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 120,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the value of lim (x^3 - 8) / (x - 2) as x approaches 2?",
+      "choices": [
+        "12",
+        "6",
+        "10",
+        "8"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression (x^3 - 8)/(x - 2) can be simplified by factoring the numerator as (x - 2)(x^2 + 2x + 4). Canceling (x - 2) gives x^2 + 2x + 4, and substituting x = 2 yields 4 + 4 + 4 = 12. The correct answer is 12. Option 6 is too low, 10 is incorrect because it doesn't match the evaluated expression, and 8 is also not the result of the simplified form.",
+      "checkExpr": "3*2*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x के 2 के अभिसरण के समय (x^3 - 8) / (x - 2) का मान क्या है?",
+          "choices": [
+            "12",
+            "6",
+            "10",
+            "8"
+          ],
+          "solution": "अभिव्यक्ति (x^3 - 8)/(x - 2) को अंश के गुणनखंडन द्वारा सरल किया जा सकता है, जो (x - 2)(x^2 + 2x + 4) है। (x - 2) को रद्द करने पर x^2 + 2x + 4 प्राप्त होता है, और x = 2 के मान को प्रतिस्थापित करने पर 4 + 4 + 4 = 12 प्राप्त होता है। सही उत्तर 12 है। विकल्प 6 बहुत कम है, 10 गलत है क्योंकि यह मूल्यांकन अभिव्यक्ति के साथ मेल नहीं खाता है, और 8 सरलीकृत रूप के परिणाम के बराबर नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x च्या 2 च्या दिशेने जात असताना lim (x^3 - 8) / (x - 2) ची किंमत काय आहे?",
+          "choices": [
+            "12",
+            "6",
+            "10",
+            "8"
+          ],
+          "solution": "अभिव्यक्ती (x^3 - 8)/(x - 2) ला अंशाचे अपघटन करून (x - 2)(x^2 + 2x + 4) असे सोपे केले जाऊ शकते. (x - 2) ला रद्द करून x^2 + 2x + 4 मिळते, आणि x = 2 साठी 4 + 4 + 4 = 12 मिळते. योग्य उत्तर 12 आहे. 6 लहान आहे, 10 अपयशी आहे कारण ते अभिव्यक्तीच्या मूल्यांकनाशी जुळत नाही, आणि 8 हे सोपे केलेल्या रूपाचे परिणाम नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for calculus concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil might forget to multiply by the exponent.",
+        "The pupil might miscalculate the exponent.",
+        "The pupil might subtract instead of multiply."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the standard limit formula. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 118,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 119,
+          "pageStart": 147,
+          "pageEnd": 149,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 120,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the value of the limit lim_{x→0} (1 - cos 2x)/x^2?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "-1"
+      ],
+      "answerIndex": 2,
+      "solution": "The limit can be evaluated using the identity 1 - cos 2x = 2 sin^2 x. Substituting this into the expression gives 2 sin^2 x / x^2, which simplifies to 2 (sin x / x)^2. As x approaches 0, sin x / x approaches 1, so the limit is 2. The correct answer is 2. The other options are incorrect because they result from incorrect applications of identities or miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सीमा lim_{x→0} (1 - cos 2x)/x^2 का मान क्या है?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          "solution": "सीमा का मान पहचान के उपयोग से निकाला जा सकता है 1 - cos 2x = 2 sin^2 x। इसे व्यंजक में प्रतिस्थापित करने पर 2 sin^2 x / x^2 प्राप्त होता है, जो 2 (sin x / x)^2 में सरलीकृत हो जाता है। जब x शून्य के निकट जाता है तो sin x / x 1 के निकट होता है, इसलिए सीमा 2 होती है। सही उत्तर 2 है। अन्य विकल्प गलत पहचानों या गणना त्रुटियों के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सीमा lim_{x→0} (1 - cos 2x)/x^2 ची किंमत काय आहे?",
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          "solution": "सीमा ओळखलेल्या ओळखी 1 - cos 2x = 2 sin^2 x च्या वापराने गणना करता येते. या अभिव्यक्तीमध्ये बदल केल्यास 2 sin^2 x / x^2 मिळते, जे 2 (sin x / x)^2 मध्ये सोपे केले जाते. x शून्यकडे जात असताना sin x / x ची किंमत 1 असते, त्यामुळे सीमा 2 असते. योग्य उत्तर 2 आहे. इतर उत्तरे अयोग्य आहेत कारण ते ओळखीच्या चुकीच्या अनुसरणामुळे किंवा गणनाच्या चुकीमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to apply the identity correctly",
+        "Misinterprets the behavior of sin x near 0",
+        null,
+        "Fails to simplify the expression properly"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and follows the standard method of evaluating the limit using the identity 1 - cos 2x = 2 sin^2 x. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 124,
+          "pageStart": 157,
+          "pageEnd": 159,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 125,
+          "pageStart": 159,
+          "pageEnd": 162,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 126,
+          "pageStart": 162,
+          "pageEnd": 165,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If lim f(x) = 5 and lim g(x) = 3, what is the value of lim [f(x) × g(x)]?",
+      "choices": [
+        "15",
+        "8",
+        "5",
+        "3"
+      ],
+      "answerIndex": 0,
+      "solution": "The limit of the product of two functions is the product of their limits. Given that the limit of f(x) is 5 and the limit of g(x) is 3, multiplying these gives 5 × 3 = 15. The option '8' is incorrect because it adds the limits instead of multiplying them. The options '5' and '3' are incorrect because they represent only one of the individual limits, not the result of their product.",
+      "checkExpr": "5*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि lim f(x) = 5 और lim g(x) = 3, तो lim [f(x) × g(x)] का मान क्या है?",
+          "choices": [
+            "15",
+            "8",
+            "5",
+            "3"
+          ],
+          "solution": "दो फलनों के गुणन की सीमा उनकी सीमाओं के गुणन के बराबर होती है। दिया गया है कि f(x) की सीमा 5 है और g(x) की सीमा 3 है, इनका गुणन करने पर 5 × 3 = 15 प्राप्त होता है। विकल्प '8' गलत है क्योंकि यह सीमाओं को जोड़ देता है बजाय गुणा के। विकल्प '5' और '3' गलत हैं क्योंकि ये केवल एक फलन की सीमा को दर्शाते हैं, न कि उनके गुणन के परिणाम को।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "lim f(x) = 5 आणि lim g(x) = 3 असल्यास lim [f(x) × g(x)] ची किंमत काय असेल?",
+          "choices": [
+            "15",
+            "8",
+            "5",
+            "3"
+          ],
+          "solution": "दोन फलनांच्या गुणाकाराचा सीमा त्यांच्या सीमा काढून गुणाकार करून मिळते. f(x) ची सीमा 5 आणि g(x) ची सीमा 3 असल्यास त्यांचा गुणाकार 5 × 3 = 15 असेल. '8' अपयशी असेल कारण त्यांच्या सीमा जोडल्या गेल्या आहेत. '5' आणि '3' अपयशी असतील कारण ते केवळ एका फलनाच्या सीमा दर्शवतात, गुणाकाराचा परिणाम नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the limits instead of multiplying them",
+        "does not understand the multiplication rule for limits",
+        "chooses one of the individual limits instead of the product"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the limit product rule, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 118,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 119,
+          "pageStart": 147,
+          "pageEnd": 149,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 120,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the value of the limit lim_{x→0} (e^x - 1 - x)/x^2?",
+      "choices": [
+        "0: 0",
+        "1: 1/2",
+        "1/2",
+        "-1/2"
+      ],
+      "answerIndex": 2,
+      "solution": "The limit can be evaluated using the Taylor series expansion of e^x around 0. The expansion is e^x = 1 + x + x^2/2 + ..., so e^x - 1 - x = x^2/2 + ... Dividing by x^2 gives 1/2 + ..., which approaches 1/2 as x approaches 0. The correct answer is 1/2. The other options are incorrect because they result from incorrect expansions or miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सीमा lim_{x→0} (e^x - 1 - x)/x^2 का मान क्या है?",
+          "choices": [
+            "0",
+            "1/2",
+            "1/2",
+            "-1/2"
+          ],
+          "solution": "सीमा का मान शून्य के आसपास e^x के टेलर श्रेणी विस्तार के उपयोग से निकाला जा सकता है। विस्तार e^x = 1 + x + x^2/2 + ... है, अतः e^x - 1 - x = x^2/2 + ... होता है। x^2 से विभाजित करने पर 1/2 + ... प्राप्त होता है, जो x शून्य के अग्रगामी होते हुए 1/2 के निकट आ जाता है। सही उत्तर 1/2 है। अन्य विकल्प गलत विस्तार या गणना के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सीमा lim_{x→0} (e^x - 1 - x)/x^2 ची किंमत काय आहे?",
+          "choices": [
+            "0",
+            "1/2",
+            "1/2",
+            "-1/2"
+          ],
+          "solution": "सीमा x→0 च्या बाबतीत e^x च्या टेलर श्रेढी विस्ताराचा वापर करून त्याची किंमत शोधता येते. टेलर श्रेढी विस्तार हा e^x = 1 + x + x^2/2 + ... आहे, म्हणून e^x - 1 - x = x^2/2 + ... असे होते. x^2 ने भाग दिल्यास 1/2 + ... मिळते, जे x → 0 च्या बाबतीत 1/2 च्या दिशेने जाते. योग्य उत्तर 1/2 आहे. इतर उत्तरे चुकीच्या विस्तारांमुळे किंवा गणनांमुळे चुकली आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student incorrectly assumes the limit is zero without applying series expansion or L'Hospital's Rule.",
+        "Student incorrectly applies the limit of (e^x - 1)/x as 1/2 instead of 1, and assumes the x^2 in the denominator doesn't affect the result.",
+        null,
+        "Fails to simplify the expression properly"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and uses the Taylor series expansion of e^x, which is a valid method for evaluating this limit. The correct answer is 1/2.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 124,
+          "pageStart": 157,
+          "pageEnd": 159,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 125,
+          "pageStart": 159,
+          "pageEnd": 162,
+          "headingPath": [
+            "7. Limits"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 126,
+          "pageStart": 162,
+          "pageEnd": 165,
+          "headingPath": [
+            "7. Limits"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T02:06:32.761Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

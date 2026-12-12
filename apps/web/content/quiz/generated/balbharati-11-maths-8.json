@@ -1,0 +1,827 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 8 — Measures of Dispersion",
+  "name": "Measures of Dispersion",
+  "slug": "balbharati-maths-11-measures-of-dispersion",
+  "summary": "Measures of dispersion show how spread out the data is from the average.",
+  "position": 8,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 8 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 8) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "विचलन के माप",
+      "summary": "विचलन के माप डेटा के औसत से कितना फैला हुआ है यह दर्शाते हैं।"
+    },
+    "mr": {
+      "name": "विचलनांचे माप",
+      "summary": "विचलनांचे माप डेटा के औसत से कितना फैला हुआ है यह दर्शवताते आहेत."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T00:19:31.176Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the definition of range in the context of dispersion?",
+      "choices": [
+        "The average of all values",
+        "The difference between the largest and smallest values",
+        "The square of the deviations from the mean",
+        "The most frequent value"
+      ],
+      "answerIndex": 1,
+      "solution": "Range is defined as the difference between the largest and smallest values in a data set. It is the simplest measure of dispersion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डेटा सेट में बिस्तार के संदर्भ में परास की परिभाषा क्या है?",
+          "choices": [
+            "सभी मानों का औसत",
+            "सबसे बड़े और सबसे छोटे मान के बीच का अंतर",
+            "माध्य से विचलन का वर्ग",
+            "सबसे अधिक बार आने वाला मान"
+          ],
+          "solution": "परास को डेटा सेट में सबसे बड़े और सबसे छोटे मान के बीच के अंतर के रूप में परिभाषित किया जाता है। यह बिस्तार का सबसे सरल माप है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated and maintain their original intent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डेटा विस्ताराच्या संदर्भात श्रेणीची व्याख्या काय आहे?",
+          "choices": [
+            "सर्व मूल्यांचा सरासरी",
+            "सर्वात मोठ्या आणि सर्वात लहान मूल्यांमधील फरक",
+            "माध्यापासून विचलनाचा वर्ग",
+            "सर्वात जास्त वारंवारता असलेले मूल्य"
+          ],
+          "solution": "श्रेणी म्हणजे डेटा सेटमधील सर्वात मोठ्या आणि सर्वात लहान मूल्यांमधील फरक आहे. हे विस्ताराचे सरळतम माप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses range with mean",
+        null,
+        "Confuses range with variance",
+        "Confuses range with mode"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly 1, as range is defined as the difference between the largest and smallest values. The other options represent common misconceptions about other measures of dispersion (mean, variance, mode).",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 139,
+          "pageStart": 189,
+          "pageEnd": 189,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 140,
+          "pageStart": 189,
+          "pageEnd": 191,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 141,
+          "pageStart": 191,
+          "pageEnd": 192,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a measure of dispersion?",
+      "choices": [
+        "Mean",
+        "Median",
+        "Mode",
+        "Standard Deviation"
+      ],
+      "answerIndex": 3,
+      "solution": "Standard Deviation is a measure of how spread out the numbers in a data set are. It is calculated as the square root of the variance. Mean, Median, and Mode are measures of central tendency, not dispersion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विस्तार का एक माप है?",
+          "choices": [
+            "माध्य",
+            "माध्यिका",
+            "बहुलक",
+            "मानक विचलन"
+          ],
+          "solution": "मानक विचलन एक ऐसा माप है जो डेटा सेट में संख्याओं के फैलाव को दर्शाता है। इसे विचरण के वर्गमूल के रूप में गणना की जाती है। माध्य, माध्यिका और बहुलक केंद्रीय प्रवृत्ति के माप हैं, न कि विस्तार के।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard statistical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विस्ताराचे माप आहे?",
+          "choices": [
+            "सरासरी",
+            "मध्यमा",
+            "बहुलक",
+            "मानक विचलन"
+          ],
+          "solution": "मानक विचलन हे एका डेटा सेटमधील संख्यांच्या विस्ताराचे माप आहे. ते विचलनाच्या वर्गमूळ असते. सरासरी, मध्यमा आणि बहुलक हे केंद्रीय प्रवृत्तीचे माप आहेत, विस्ताराचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses measure of central tendency with dispersion",
+        "Confuses measure of central tendency with dispersion",
+        "Confuses measure of central tendency with dispersion",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Standard deviation is a measure of dispersion, while mean, median, and mode are measures of central tendency. The author's reasoning for the wrong options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 142,
+          "pageStart": 192,
+          "pageEnd": 194,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 143,
+          "pageStart": 194,
+          "pageEnd": 196,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 144,
+          "pageStart": 196,
+          "pageEnd": 196,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a relative measure of dispersion?",
+      "choices": [
+        "Range",
+        "Variance",
+        "Standard Deviation",
+        "Coefficient of Variation"
+      ],
+      "answerIndex": 3,
+      "solution": "The question asks for a relative measure of dispersion, which is expressed as a percentage. The Coefficient of Variation is a relative measure, calculated as the ratio of standard deviation to the mean, multiplied by 100. Range, Variance, and Standard Deviation are absolute measures. Hence, the correct answer is Coefficient of Variation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विस्पंदन का आपेक्षिक माप है?",
+          "choices": [
+            "परास",
+            "भिन्नता",
+            "मानक विचलन",
+            "विचरण गुणांक"
+          ],
+          "solution": "प्रश्न आपेक्षिक विस्पंदन माप के लिए पूछता है, जो प्रतिशत में व्यक्त किया जाता है। विचरण गुणांक एक आपेक्षिक माप है, जो मानक विचलन और माध्य के अनुपात के रूप में गणना की जाती है, 100 से गुणा करके। परास, भिन्नता और मानक विचलन निरपेक्ष माप हैं। अतः सही उत्तर विचरण गुणांक है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi academic context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विस्ताराचे सापेक्ष माप आहे?",
+          "choices": [
+            "श्रेणी",
+            "विचलन",
+            "मापक विचलन",
+            "विचलन गुणांक"
+          ],
+          "solution": "प्रश्नामध्ये सापेक्ष विस्तार माप विचारला गेला आहे, जो शेकडा म्हणून व्यक्त केला जातो. विचलन गुणांक सापेक्ष माप आहे, जो मापक विचलन आणि माध्य यांच्या गुणोत्तराच्या 100 ने गुणाकाराने गणला जातो. श्रेणी, विचलन आणि मापक विचलन निरपेक्ष माप आहेत. त्यामुळे योग्य उत्तर विचलन गुणांक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses absolute and relative measures",
+        "Confuses absolute and relative measures",
+        "Confuses absolute and relative measures",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the Coefficient of Variation as the relative measure of dispersion, while correctly labeling the others as absolute measures. The reasoning aligns with standard statistical definitions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 145,
+          "pageStart": 197,
+          "pageEnd": 197,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 146,
+          "pageStart": 198,
+          "pageEnd": 200,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 147,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is used to compare the variability of two different sets of data?",
+      "choices": [
+        "Range",
+        "Variance",
+        "Standard Deviation",
+        "Coefficient of Variation"
+      ],
+      "answerIndex": 3,
+      "solution": "Coefficient of Variation is used to compare the variability of two different sets of data because it is a relative measure. Range, Variance, and Standard Deviation are absolute measures. Hence, the correct answer is Coefficient of Variation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दो अलग-अलग डेटा सेटों के परिवर्तनशीलता की तुलना के लिए प्रयोग किया जाता है?",
+          "choices": [
+            "परास",
+            "विचरण",
+            "मानक विचलन",
+            "परिवर्तन गुणांक"
+          ],
+          "solution": "परिवर्तन गुणांक का उपयोग दो अलग-अलग डेटा सेटों के परिवर्तनशीलता की तुलना के लिए किया जाता है क्योंकि यह एक सापेक्ष माप है। परास, विचरण और मानक विचलन निरपेक्ष माप हैं। अतः सही उत्तर परिवर्तन गुणांक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard statistical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दोन वेगवेगळ्या डेटा सेटच्या बदलदराच्या तुलनेसाठी वापरले जाते?",
+          "choices": [
+            "परिसर",
+            "वैयक्तिकता",
+            "मापक विचलन",
+            "विचलन गुणक"
+          ],
+          "solution": "विचलन गुणक दोन वेगवेगळ्या डेटा सेटच्या बदलदराच्या तुलनेसाठी वापरले जाते कारण ते आपेक्षिक माप आहे. परिसर, वैयक्तिकता आणि मापक विचलन निरपेक्ष माप आहेत. म्हणून, योग्य उत्तर विचलन गुणक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi textbooks. The solution and options align with the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses absolute and relative measures",
+        "Confuses absolute and relative measures",
+        "Confuses absolute and relative measures",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The Coefficient of Variation is a relative measure of dispersion, making it suitable for comparing variability across different datasets with different units or scales. The other options are absolute measures and cannot be used directly for such comparisons.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 145,
+          "pageStart": 197,
+          "pageEnd": 197,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 146,
+          "pageStart": 198,
+          "pageEnd": 200,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 147,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "The standard deviation of a distribution divided by the mean of the distribution and expressing in percentage is called:",
+      "choices": [
+        "Coefficient of Standard deviation",
+        "Coefficient of skewness",
+        "Coefficient of quartile deviation",
+        "Coefficient of variation"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Coefficient of variation' because it is defined as the standard deviation divided by the mean, expressed as a percentage. 'Coefficient of Standard deviation' is not a standard term. 'Coefficient of skewness' refers to the asymmetry of a distribution. 'Coefficient of quartile deviation' is a measure of dispersion based on quartiles, not standard deviation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "वितरणाच्या मानक विचलनाचे वितरणाच्या माध्याने भागले आणि शेकडा व्यक्त केले जाते ते म्हणजे:",
+          "choices": [
+            "मानक विचलनाचा गुणांक",
+            "विमोचनाचा गुणांक",
+            "चतुर्थक विचलनाचा गुणांक",
+            "परिवर्तनाचा गुणांक"
+          ],
+          "solution": "बरोबर उत्तर 'परिवर्तनाचा गुणांक' आहे कारण तो मानक विचलनाला माध्याने भागून शेकडा म्हणून व्यक्त केला जातो. 'मानक विचलनाचा गुणांक' हे एक मानक शब्द नाही. 'विमोचनाचा गुणांक' हा वितरणाच्या असममितीबद्दल संदर्भित करतो. 'चतुर्थक विचलनाचा गुणांक' हा चतुर्थकांवर आधारित विस्ताराचा मापदंड आहे, मानक विचलनावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses standard deviation with coefficient of variation",
+        "Confuses skewness with variation",
+        "Confuses quartile deviation with variation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Coefficient of variation' as the correct term, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 145,
+          "pageStart": 197,
+          "pageEnd": 197,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 146,
+          "pageStart": 198,
+          "pageEnd": 200,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 147,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "The positive square root of the mean of the squares of the deviations of observations from their mean is called:",
+      "choices": [
+        "Variance",
+        "Range",
+        "S.D.",
+        "C.V."
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'S.D.' because it is the definition of standard deviation. Variance is the mean of the squares of the deviations. Range is the difference between the highest and lowest values. Coefficient of variation is a relative measure of dispersion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अवलोकनों के माध्य से विचलनों के वर्गों के माध्य का धनात्मक वर्गमूल कहलाता है:",
+          "choices": [
+            "विचरण",
+            "परास",
+            "मानक विचलन",
+            "परिवर्तन गुणांक"
+          ],
+          "solution": "सही उत्तर 'मानक विचलन' है क्योंकि यह मानक विचलन की परिभाषा है। विचरण विचलनों के वर्गों के माध्य के बराबर होता है। परास उच्चतम एवं निम्नतम मानों के अंतर के बराबर होता है। परिवर्तन गुणांक विस्पंदन का आपेक्षिक माप होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and options. All technical terms are correctly translated and match standard Hindi textbook terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses variance with standard deviation",
+        "Confuses range with standard deviation",
+        null,
+        "Confuses coefficient of variation with standard deviation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The correct answer is indeed standard deviation (S.D.), as it is the positive square root of the variance. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 145,
+          "pageStart": 197,
+          "pageEnd": 197,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 146,
+          "pageStart": 198,
+          "pageEnd": 200,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 147,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Given the heights (in cm) of two groups of students: Group A : 131 cm, 150 cm, 147 cm, 138 cm, 144 cm Group B : 139 cm, 148 cm, 132 cm, 151 cm, 140 cm Which of the following is / are the true? The ranges of the heights of the two groups of students are the same. II) The means of the heights of the two groups of students are the same.",
+      "choices": [
+        "I only",
+        "II only",
+        "Both I and II",
+        "None"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Both I and II' because the range for both groups is 19 cm (150 - 131 = 19, 151 - 132 = 19), and the mean for both groups is 144 cm. 'I only' is incorrect because II is also true. 'II only' is incorrect because I is also true. 'None' is incorrect because both I and II are true.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "दोन विद्यार्थी गटांच्या उंची (सें.मी. मध्ये): गट A : 131 सें.मी., 150 सें.मी., 147 सें.मी., 138 सें.मी., 144 सें.मी. गट B : 139 सें.मी., 148 सें.मी., 132 सें.मी., 151 सें.मी., 140 सें.मी. खालीलपैकी कोणते/कोणते खरे आहे? दोन विद्यार्थी गटांच्या उंचींचे श्रेणी एकसारखी आहेत. II) दोन विद्यार्थी गटांच्या उंचींचे माध्य एकसारखे आहेत.",
+          "choices": [
+            "I केवळ",
+            "II केवळ",
+            "I आणि II दोन्ही",
+            "कोणतेही नाही"
+          ],
+          "solution": "सही उत्तर 'I आणि II दोन्ही' आहे कारण दोन्ही गटांची श्रेणी 19 सें.मी. आहे (150 - 131 = 19, 151 - 132 = 19), आणि दोन्ही गटांचे माध्य 144 सें.मी. आहे. 'I केवळ' चूक आहे कारण II देखील खरे आहे. 'II केवळ' चूक आहे कारण I देखील खरे आहे. 'कोणतेही नाही' चूक आहे कारण I आणि II दोन्ही खरे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and technical terms. The correct answer (II only) is in the same position, and all distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize that the mean is the same for both groups",
+        "Fails to recognize that the range is the same for both groups",
+        null,
+        "Misinterprets the data and thinks the mean and range differ"
+      ],
+      "solverAnswers": [
+        3,
+        2,
+        2,
+        3,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Both the range and the mean are the same for both groups, making option 2 the correct choice.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 145,
+          "pageStart": 197,
+          "pageEnd": 197,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 146,
+          "pageStart": 198,
+          "pageEnd": 200,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 147,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The mean and standard deviation of two sets of data are given as follows: Set A: Mean = 50, SD = 10; Set B: Mean = 60, SD = 15. Which set is more consistent?",
+      "choices": [
+        "Set A",
+        "Set B",
+        "Both are equally consistent",
+        "Cannot be determined"
+      ],
+      "answerIndex": 0,
+      "solution": "Consistency is determined by the coefficient of variation (CV), which is (SD / Mean) × 100. For Set A, CV = 20%, and for Set B, CV = 25%. Lower CV indicates more consistency. Option 15% is incorrect because it uses the SD directly instead of CV. Option Both are equally consistent ignores the difference in means. Option Cannot be determined is wrong because CV can be calculated.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो डेटा सेट के माध्य और मानक विचलन निम्नलिखित रूप में दिए गए हैं: सेट A: माध्य = 50, SD = 10; सेट B: माध्य = 60, SD = 15। कौन-सा सेट अधिक संगत है?",
+          "choices": [
+            "सेट A",
+            "सेट B",
+            "दोनों समान रूप से संगत हैं",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "संगतता के निर्धारण के लिए विचरण गुणांक (CV) का उपयोग किया जाता है, जो (SD / माध्य) × 100 होता है। सेट A के लिए, CV = 20% है, और सेट B के लिए, CV = 25% है। कम CV अधिक संगतता को दर्शाता है। 15% विकल्प गलत है क्योंकि इसमें SD का सीधे उपयोग किया गया है बजाय CV के। दोनों समान रूप से संगत हैं विकल्प माध्य में अंतर को अनदेखा करता है। निर्धारित नहीं किया जा सकता विकल्प गलत है क्योंकि CV की गणना की जा सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate statistical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन डेटा सेटचे माध्य आणि मानक विचलन खालीलप्रमाणे दिले आहे: सेट A: माध्य = 50, SD = 10; सेट B: माध्य = 60, SD = 15. कोणता सेट अधिक संगत आहे?",
+          "choices": [
+            "सेट A",
+            "सेट B",
+            "दोन्ही समान प्रमाणात संगत आहेत",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "संगतता कोटी विचलन (CV) वरून ठरवली जाते, जी (SD / माध्य) × 100 आहे. सेट A च्या केव्ही 20% आहे, आणि सेट B च्या केव्ही 25% आहे. कमी केव्ही अधिक संगतता दर्शवते. 15% निवड चुकीची आहे कारण ती SD वापरते, CV वापरत नाही. दोन्ही समान प्रमाणात संगत आहेत ही निवड माध्यातील फरक नजरअंदाज करते. निश्चित करता येत नाही ही निवड चुकीची आहे कारण CV गणित करता येते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and logical structure of the question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses SD directly instead of CV",
+        "ignores the difference in means",
+        "incorrectly assumes insufficient data"
+      ],
+      "solverAnswers": [
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly uses the coefficient of variation (CV) to determine consistency, which accounts for both the standard deviation and the mean. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 148,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a data set has a lower variance, what does it indicate about the data?",
+      "choices": [
+        "The data is more spread out",
+        "The data is less consistent",
+        "The data is more consistent",
+        "The data has a higher mean"
+      ],
+      "answerIndex": 2,
+      "solution": "A lower variance indicates that the data points are closer to the mean, meaning the data is more consistent. A higher variance indicates the data is more spread out and less consistent. The mean is not directly related to variance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी डेटा सेट में कम विचरण होता है, तो यह डेटा के बारे में क्या संकेत देता है?",
+          "choices": [
+            "डेटा अधिक फैला हुआ है",
+            "डेटा कम संगत है",
+            "डेटा अधिक संगत है",
+            "डेटा का माध्य अधिक है"
+          ],
+          "solution": "कम विचरण दर्शाता है कि डेटा बिंदु माध्य के निकट होते हैं, जिसका अर्थ है कि डेटा अधिक संगत है। उच्च विचरण दर्शाता है कि डेटा अधिक फैला हुआ है और कम संगत है। माध्य विचरण से सीधे संबंधित नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and technical terms of the original English question. The correct answer remains in the same position, and the distractors are still incorrect. The terms used are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर डेटा सेटला कमी वेरिएन्स असेल, तर डेटाबद्दल काय सूचित करते?",
+          "choices": [
+            "डेटा अधिक विस्तृत आहे",
+            "डेटा कमी संगत आहे",
+            "डेटा अधिक संगत आहे",
+            "डेटाचे उच्च मध्यम मूल्य आहे"
+          ],
+          "solution": "कमी वेरिएन्स दर्शवतो की डेटा बिंदू मध्यम मूल्याजवळ असतात, जे डेटा अधिक संगत असल्याचे सूचित करते. उच्च वेरिएन्स डेटा अधिक विस्तृत आणि कमी संगत असल्याचे सूचित करते. मध्यम मूल्य वेरिएन्सशी सीध्या संबंधित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses variance with spread",
+        "Confuses variance with consistency",
+        null,
+        "Confuses mean with variance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that lower variance means data points are closer to the mean, hence more consistent. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 142,
+          "pageStart": 192,
+          "pageEnd": 194,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 143,
+          "pageStart": 194,
+          "pageEnd": 196,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 144,
+          "pageStart": 196,
+          "pageEnd": 196,
+          "headingPath": [
+            "8. Measures of Dispersion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T00:19:31.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

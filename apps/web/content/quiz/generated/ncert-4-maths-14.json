@@ -880,6 +880,113 @@
       "generatedAt": "2026-10-22T22:50:45.235Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which subject was liked the most by the children according to the data collected?",
+      "choices": [
+        "Mathematics",
+        "Languages",
+        "Arts",
+        "The World Around Us"
+      ],
+      "answerIndex": 0,
+      "solution": "The data shows that the highest number of children expressed a preference for Mathematics. Other subjects, such as Languages, Arts, and The World Around Us, were not chosen as frequently as Mathematics. Therefore, Mathematics is the subject that was liked the most.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बच्चों द्वारा सबसे अधिक पसंद की गई विषय कौन सी थी जैसा कि एकत्रित डेटा में दर्शाया गया है?",
+          "choices": [
+            "गणित",
+            "भाषाएँ",
+            "कला",
+            "हमारे आसपास की दुनिया"
+          ],
+          "solution": "डेटा दर्शाता है कि सबसे अधिक बच्चों ने गणित के प्रति रुचि व्यक्त की। अन्य विषय, जैसे भाषाएँ, कला और हमारे आसपास की दुनिया, गणित के मुकाबले कम बार चुनी गई। इसलिए, गणित वह विषय है जिसे सबसे अधिक पसंद किया गया।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology used for subjects.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुलांनी सर्वात जास्त आवडलेला विषय कोणता होता याचा अभ्यास केलेल्या डेटानुसार?",
+          "choices": [
+            "गणित",
+            "भाषा",
+            "कला",
+            "आजूबाजूचा जग"
+          ],
+          "solution": "डेटा दर्शवतो की गणित या विषयाची सर्वात जास्त मुलांनी आवड व्यक्त केली. भाषा, कला आणि आजूबाजूचा जग या विषयांची आवड गणितापेक्षा कमी झाली. म्हणून, गणित हा सर्वात जास्त आवडलेला विषय आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology as used in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the most liked subject with another subject",
+        "Confuses the most liked subject with another subject",
+        "Confuses the most liked subject with another subject"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward, and the correct answer is clearly Mathematics. The author's reasoning for the distractors is valid as they represent common misconceptions where students might confuse the most liked subject with another.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 14: Data Handling"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm114.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 14: Data Handling"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm114.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 14: Data Handling",
+            "Bal Mela"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm114.pdf",
+          "ordinal": 3,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 14: Data Handling",
+            "Bal Mela",
+            "Nets of a Triangular Prism and Rectangular Prism/Cuboid"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:58:21.415Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

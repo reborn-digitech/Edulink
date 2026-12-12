@@ -1,0 +1,803 @@
+{
+  "subject": "GEOGRAPHY",
+  "classLevel": 6,
+  "chapter": "Chapter 3 — World of Coordinates",
+  "name": "World of Coordinates",
+  "slug": "balbharati-geography-6-world-of-coordinates",
+  "summary": "This chapter explains how coordinates help in finding locations on Earth.",
+  "position": 3,
+  "source": "generated against Balbharati Geography, Class 6, chapter 3 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "समन्वय की दुनिया",
+      "summary": "इस अध्याय में समन्वय के माध्यम से पृथ्वी पर स्थान खोजने के बारे में समझाया गया है।"
+    },
+    "mr": {
+      "name": "समन्वयाचा जगत",
+      "summary": "हा अध्याय समन्वयांच्या माध्यमातून पृथ्वीवरील स्थान शोधण्याबद्दल समज देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "६ वी भूगोल इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-13T06:18:56.861Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name given to the 0° longitude?",
+      "choices": [
+        "Prime Meridian",
+        "Equator",
+        "Tropic of Cancer",
+        "Arctic Circle"
+      ],
+      "answerIndex": 0,
+      "solution": "The 0° longitude is known as the Prime Meridian. This line serves as the starting point for measuring longitude east and west. The Equator is the 0° latitude, the Tropic of Cancer is a line of latitude north of the Equator, and the Arctic Circle is a line of latitude near the North Pole.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "0° देशान्तर के नाम क्या है?",
+          "choices": [
+            "प्राइम मेरिडियन",
+            "भूमध्य रेखा",
+            "कर्क रेखा",
+            "आर्कटिक वृत्त"
+          ],
+          "solution": "0° देशान्तर को प्राइम मेरिडियन कहा जाता है। यह रेखा पूर्व और पश्चिम में देशान्तर मापने के लिए शुरुआती बिंदु के रूप में काम करती है। भूमध्य रेखा 0° अक्षांश है, कर्क रेखा भूमध्य रेखा के उत्तर में एक अक्षांश रेखा है, और आर्कटिक वृत्त उत्तरी ध्रुव के पास एक अक्षांश रेखा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "0° लोंगिट्यूड चे नाव काय आहे?",
+          "choices": [
+            "प्राइम मेरिडियन",
+            "भूमध्यरेखा",
+            "कर्क रेखा",
+            "आर्क्टिक वृत्त"
+          ],
+          "solution": "0° लोंगिट्यूड ला प्राइम मेरिडियन म्हणतात. ही रेषा ईशान्य आणि पश्चिम लोंगिट्यूड मोजण्याच्या सुरुवातीची रेषा आहे. भूमध्यरेखा 0° अक्षांश आहे, कर्क रेखा भूमध्यरेखेपासून उत्तरेकडील अक्षांश रेषा आहे आणि आर्क्टिक वृत्त उत्तर ध्रुवाजवळची अक्षांश रेषा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geographical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the 0° longitude with the Equator, which is a different line.",
+        "Confuses the 0° longitude with the Tropic of Cancer, which is a latitude.",
+        "Confuses the 0° longitude with the Arctic Circle, which is also a latitude."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic geography. The correct answer is clearly 0 (Prime Meridian), and the distractors are common misconceptions about lines of latitude and longitude.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 25,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of drawing latitudes and longitudes on the globe?",
+      "choices": [
+        "To make the globe look more colorful",
+        "To make it easier to find the location of places on the Earth",
+        "To show the actual shape of the Earth",
+        "To measure the temperature of different places"
+      ],
+      "answerIndex": 1,
+      "solution": "The main purpose of drawing latitudes and longitudes on the globe is to make it easier to find the location of places on the Earth. Latitudes and longitudes are imaginary lines that help in locating any place on the globe. The other options are incorrect because they do not explain the main purpose of these lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गोले पर अक्षांश और देशांतर खींचने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "गोले को अधिक रंगीन दिखाने के लिए",
+            "भूमि पर स्थानों की स्थिति ज्ञात करने में सुविधा के लिए",
+            "पृथ्वी के वास्तविक आकार को दिखाने के लिए",
+            "विभिन्न स्थानों के तापमान को मापने के लिए"
+          ],
+          "solution": "गोले पर अक्षांश और देशांतर खींचने का मुख्य उद्देश्य भूमि पर स्थानों की स्थिति ज्ञात करने में सुविधा के लिए है। अक्षांश और देशांतर काल्पनिक रेखाएं हैं जो गोले पर किसी भी स्थान की स्थिति ज्ञात करने में मदद करती हैं। अन्य विकल्प गलत हैं क्योंकि वे इन रेखाओं के मुख्य उद्देश्य की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गोलार्धावर अक्षांश आणि द्राघिमा रेषा काढण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "गोलार्धाला अधिक रंगीबेरंगी दिसण्यासाठी",
+            "भूमितीत वस्तूंच्या स्थानाचा शोध घेणे सोपे करण्यासाठी",
+            "भूमितीच्या खर्या आकाराचे दर्शन करण्यासाठी",
+            "विविध ठिकाणांच्या तापमानाचे मोजण्यासाठी"
+          ],
+          "solution": "गोलार्धावर अक्षांश आणि द्राघिमा रेषा काढण्याचा मुख्य उद्देश भूमितीत वस्तूंच्या स्थानाचा शोध घेणे सोपे करणे आहे. अक्षांश आणि द्राघिमा रेषा काल्पनिक रेषा आहेत ज्या गोलार्धावर कोणत्याही ठिकाणाचा शोध घेण्यास मदत करतात. इतर विकल्प अयोग्य आहेत कारण ते या रेषांच्या मुख्य उद्देशाचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of lines on a globe with aesthetics",
+        null,
+        "Does not understand the role of latitudes and longitudes in geography",
+        "Thinks the lines are for measuring physical properties of the Earth"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning for the correct answer is accurate, and the misconceptions listed for the wrong options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 20,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 21,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the base latitude used for measuring other latitudes?",
+      "choices": [
+        "Tropic of Cancer",
+        "Equator",
+        "Arctic Circle",
+        "Prime Meridian"
+      ],
+      "answerIndex": 1,
+      "solution": "The base latitude used for measuring other latitudes is the Equator. It is defined as 0°, and all other latitudes are measured north or south from it. The Tropic of Cancer, Arctic Circle, and Prime Meridian are not used as the starting point for latitude measurements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अन्य अक्षांशों के मापन के लिए आधार अक्षांश क्या है?",
+          "choices": [
+            "कर्क रेखा",
+            "भूमध्य रेखा",
+            "आर्कटिक वृत्त",
+            "मूल मेरिडियन"
+          ],
+          "solution": "अन्य अक्षांशों के मापन के लिए आधार अक्षांश भूमध्य रेखा है। इसे 0° के रूप में परिभाषित किया गया है, और अन्य सभी अक्षांश इसके उत्तर या दक्षिण में मापे जाते हैं। कर्क रेखा, आर्कटिक वृत्त और मूल मेरिडियन अक्षांश मापन के लिए आरंभिक बिंदु के रूप में उपयोग नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are standard in Hindi geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इतर अक्षांशांच्या मोजणीसाठी वापरल्या जाणार्‍या अक्षांशाची तळागात असते?",
+          "choices": [
+            "कर्क रेखा",
+            "भूमध्य रेखा",
+            "आर्क्टिक वर्तुळ",
+            "प्राइम मेरिडियन"
+          ],
+          "solution": "इतर अक्षांशांच्या मोजणीसाठी वापरल्या जाणार्‍या अक्षांशाची तळागात भूमध्य रेखा असते. तिला 0° म्हणून व्यवस्थित केले गेले आहे, आणि इतर सर्व अक्षांश तिच्यापासून उत्तर किंवा दक्षिण वाटतात. कर्क रेखा, आर्क्टिक वर्तुळ आणि प्राइम मेरिडियन अक्षांश मोजणीसाठी प्रारंभ बिंदू म्हणून वापरले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate geographical terminology as found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the Tropic of Cancer with the base latitude",
+        null,
+        "Does not know the role of the Equator in latitude measurement",
+        "Thinks the Arctic Circle is the base for latitudes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the Equator (option 1), which is the base latitude for measuring other latitudes. The author's solution is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 20,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 21,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the purpose of a graticule?",
+      "choices": [
+        "To fix the location of places on Earth",
+        "To measure time",
+        "To calculate temperature",
+        "To draw maps"
+      ],
+      "answerIndex": 0,
+      "solution": "A graticule is used to fix the location of places on Earth by providing a system of lines that represent latitude and longitude. This allows for precise identification of positions on the globe. The other options, such as measuring time or calculating temperature, are not related to the function of a graticule. Drawing maps may use a graticule, but it is not its primary purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ग्रेटिक्यूल का उद्देश्य क्या है?",
+          "choices": [
+            "पृथ्वी पर स्थानों की स्थिति निर्धारित करना",
+            "समय मापना",
+            "तापमान की गणना करना",
+            "मानचित्र बनाना"
+          ],
+          "solution": "एक ग्रेटिक्यूल का उपयोग पृथ्वी पर स्थानों की स्थिति निर्धारित करने के लिए किया जाता है, जो अक्षांश और देशांतर के रूप में रेखाओं के एक प्रणाली प्रदान करता है। इससे गोलार्द्ध पर स्थितियों की सटीक पहचान संभव होती है। अन्य विकल्प, जैसे समय मापना या तापमान की गणना, ग्रेटिक्यूल के कार्य से संबंधित नहीं हैं। मानचित्र बनाने में ग्रेटिक्यूल का उपयोग किया जा सकता है, लेकिन यह इसका प्राथमिक उद्देश्य नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for geography.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ग्रॅटिक्यूलचा उद्देश काय आहे?",
+          "choices": [
+            "पृथ्वीवरील ठिकाणांची जागा निश्चित करणे",
+            "वेळ मोजणे",
+            "तापमान काढणे",
+            "नकाशे काढणे"
+          ],
+          "solution": "ग्रॅटिक्यूल हा पृथ्वीवरील ठिकाणांची जागा निश्चित करण्यासाठी वापरला जातो, ज्यामुळे अक्षांश आणि रेखांश दर्शविणारे रेषा प्रणाली प्रदान केली जाते. हे गोलाकारावरील स्थानांच्या अचूक ओळखीसाठी वापरले जाते. इतर विकल्प, जसे की वेळ मोजणे किंवा तापमान काढणे, ग्रॅटिक्यूलच्या कार्याशी संबंधित नाहीत. नकाशे काढण्यासाठी ग्रॅटिक्यूल वापरला जाऊ शकतो, परंतु त्याचा मुख्य उद्देश नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the purpose of a graticule with measuring time, which is related to time zones.",
+        "Confuses the purpose of a graticule with calculating temperature, which is unrelated.",
+        "Confuses the purpose of a graticule with drawing maps, which is not its primary function."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a graticule is indeed used to fix the location of places on Earth. The other options are plausible misconceptions, as they reflect common misunderstandings about the functions of a graticule.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 25,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a place is located at 30° North latitude, which direction is it from the equator?",
+      "choices": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "answerIndex": 0,
+      "solution": "A place located at 30° North latitude is in the northern direction from the equator. Latitudes are measured from the equator, and the values increase as we move towards the North Pole or the South Pole. The other options are incorrect because they do not represent the direction of 30° North latitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई स्थान 30° उत्तर अक्षांश पर स्थित है, तो भूमध्य रेखा से यह किस दिशा में है?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "30° उत्तर अक्षांश पर स्थित कोई स्थान भूमध्य रेखा से उत्तर दिशा में होता है। अक्षांशों को भूमध्य रेखा से मापा जाता है, और हम उत्तर ध्रुव या दक्षिण ध्रुव की ओर जाने पर मान बढ़ते हैं। अन्य विकल्प गलत हैं क्योंकि वे 30° उत्तर अक्षांश की दिशा का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका जागेचे 30° उत्तर अक्षांशावर असल्यास, ती भूमध्य रेखेपासून कोणत्या दिशेत असेल?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "30° उत्तर अक्षांशावर असलेली जागा भूमध्य रेखेपासून उत्तर दिशेत असते. अक्षांश भूमध्य रेखेपासून मोजले जातात आणि उत्तर ध्रुवाकडे किंवा दक्षिण ध्रुवाकडे जात जात त्यांच्या मूल्यात वाढ होते. इतर विकल्प चुकीचे आहेत कारण ते 30° उत्तर अक्षांशाच्या दिशेचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi geographical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of latitudes with other directions",
+        "Thinks the latitude value indicates a different direction",
+        "Does not understand the concept of latitude measurement"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is North, as latitude values increase northward from the equator. The distractors reflect plausible misconceptions about latitude direction and measurement.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 20,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 21,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the distance between two consecutive longitudes on the equator?",
+      "choices": [
+        "0 km",
+        "44 km",
+        "102 km",
+        "111 km"
+      ],
+      "answerIndex": 3,
+      "solution": "The distance between two consecutive longitudes at the equator is 111 km because the Earth's circumference is approximately 40,075 km, and there are 360 degrees of longitude. Each degree of longitude at the equator therefore covers about 111 km. Other options represent distances at different latitudes where the distance between longitudes decreases as you move toward the poles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भूमध्य रेखा पर दो क्रमागत देशांतरों के बीच की दूरी क्या है?",
+          "choices": [
+            "0 किमी",
+            "44 किमी",
+            "102 किमी",
+            "111 किमी"
+          ],
+          "solution": "भूमध्य रेखा पर दो क्रमागत देशांतरों के बीच की दूरी 111 किमी होती है क्योंकि पृथ्वी की परिधि लगभग 40,075 किमी है और देशांतर के 360 डिग्री होते हैं। इसलिए भूमध्य रेखा पर प्रत्येक डिग्री देशांतर लगभग 111 किमी को कवर करती है। अन्य विकल्प विभिन्न अक्षांशों पर देशांतरों के बीच की दूरी को दर्शाते हैं जहां ध्रुवों के पास जाने पर देशांतरों के बीच की दूरी कम हो जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate geographical terminology and correct positioning of the answer.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमिगत वर्तुळावर दोन लगतच्या द्रोणींमधील अंतर किती असते?",
+          "choices": [
+            "0 किमी",
+            "44 किमी",
+            "102 किमी",
+            "111 किमी"
+          ],
+          "solution": "भूमिगत वर्तुळावर दोन लगतच्या द्रोणींमधील अंतर 111 किमी असते कारण पृथ्वीची परिमाण 40,075 किमी आहे आणि 360 अंश द्रोणी आहेत. भूमिगत वर्तुळावर प्रत्येक अंश द्रोणी जवळपास 111 किमी अंतर कव्हर करतो. इतर विकल्पांमध्ये विविध अक्षांशांवर द्रोणींमधील अंतर असतो जेथे ध्रुवांकडे जाऊन द्रोणींमधील अंतर कमी होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the distance at the poles",
+        "Refers to the distance at the tropics",
+        "Confuses the distance between longitudes at the equator with that at the tropics",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 111 km, as the distance between consecutive longitudes at the equator is approximately 111 km. The other options reflect common misconceptions about how longitude distances vary with latitude.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 25,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following statements is true about the 0 latitude?",
+      "choices": [
+        "It divides the Earth into two equal hemispheres.",
+        "It divides the Earth into the eastern and western hemispheres.",
+        "It is the same as the Prime Meridian.",
+        "It is the longest latitude."
+      ],
+      "answerIndex": 0,
+      "solution": "The 0 latitude, known as the Equator, divides the Earth into the Northern and Southern Hemispheres, making it the line that splits the planet into two equal parts. The other options are incorrect because the division into eastern and western hemispheres is done by lines of longitude, not latitude, the 0 latitude is not the same as the Prime Meridian (which is a line of longitude), and all latitudes are the same length, so the 0 latitude is not the longest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन 0 अक्षांश के बारे में सत्य है?",
+          "choices": [
+            "यह पृथ्वी को दो समान गोलार्धों में विभाजित करता है।",
+            "यह पृथ्वी को पूर्वी और पश्चिमी गोलार्धों में विभाजित करता है।",
+            "यह प्राइम मेरिडियन के समान होता है।",
+            "यह सबसे लंबा अक्षांश होता है।"
+          ],
+          "solution": "0 अक्षांश, जिसे भूमध्य रेखा कहा जाता है, पृथ्वी को उत्तरी और दक्षिणी गोलार्धों में विभाजित करता है, जिससे यह ग्रह को दो समान भागों में विभाजित करने वाली रेखा बन जाती है। अन्य विकल्प गलत हैं क्योंकि पूर्वी और पश्चिमी गोलार्धों का विभाजन अक्षांश के बजाय देशांतर रेखाओं द्वारा किया जाता है, 0 अक्षांश प्राइम मेरिडियन (जो एक देशांतर रेखा है) के समान नहीं होता है, और सभी अक्षांश एक ही लंबाई के होते हैं, इसलिए 0 अक्षांश सबसे लंबा अक्षांश नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान 0 अक्षांशाबद्दल खरा आहे?",
+          "choices": [
+            "तो खांब दोन समान गोलार्धांमध्ये विभाजित करतो.",
+            "तो खांब पूर्व आणि पश्चिम गोलार्धांमध्ये विभाजित करतो.",
+            "तो प्राइम मेरिडियन च्या बरोबर आहे.",
+            "तो सर्वात लांब अक्षांश आहे."
+          ],
+          "solution": "0 अक्षांश, ज्याला भूमध्य रेखा म्हणतात, खांब उत्तर आणि दक्षिण गोलार्धांमध्ये विभाजित करते, ज्यामुळे तो ग्रहाला दोन समान भागांमध्ये विभाजित करणारा रेषा बनते. इतर विकल्प चुकीचे आहेत कारण पूर्व आणि पश्चिम गोलार्धांमध्ये विभाजन अक्षांशांऐवजी रेखांमध्ये केले जाते, 0 अक्षांश प्राइम मेरिडियन च्या बरोबर नाही (जो रेखांचा एक रेषा आहे), आणि सर्व अक्षांश समान लांबीचे असतात, म्हणून 0 अक्षांश सर्वात लांब नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geographical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the role of the 0 latitude with that of the 0 and 180 longitudes, which divide the Earth into eastern and western hemispheres",
+        "Confuses the 0 latitude with the Prime Meridian, which is the 0 longitude",
+        "Incorrectly assumes that the 0 latitude is the longest, when all latitudes are of equal length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the Equator as the 0 latitude, which divides the Earth into the Northern and Southern Hemispheres. The reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 26,
+          "pageStart": 36,
+          "pageEnd": 36,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 27,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do longitudes converge at the poles?",
+      "choices": [
+        "Because they are meridians of longitude",
+        "Because they are parallel to each other",
+        "Because they are circles of equal size",
+        "Because they are measured in degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "Because they are meridians of longitude, they all meet at the poles. Meridians are half-circles that run from the North Pole to the South Pole, which is why they converge at the poles. The other options are incorrect because longitudes are not parallel, not all the same size, and being measured in degrees does not explain their convergence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ऊंचाई वाले देशांतर क्यों ध्रुवों पर मिलते हैं?",
+          "choices": [
+            "क्योंकि वे देशांतर हैं",
+            "क्योंकि वे एक दूसरे के समांतर हैं",
+            "क्योंकि वे समान आकार के वृत्त हैं",
+            "क्योंकि वे डिग्री में मापे जाते हैं"
+          ],
+          "solution": "क्योंकि वे देशांतर हैं, इसलिए वे सभी ध्रुवों पर मिलते हैं। देशांतर आधा वृत्त हैं जो उत्तरी ध्रुव से दक्षिणी ध्रुव तक जाते हैं, इसलिए वे ध्रुवों पर मिलते हैं। अन्य विकल्प गलत हैं क्योंकि देशांतर समांतर नहीं हैं, सभी समान आकार के नहीं हैं, और डिग्री में मापे जाना उनके मिलने की व्याख्या नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लॉन्जिट्यूड्स का ध्रुवां पर एकत्र होते हैं?",
+          "choices": [
+            "क्योंकि वे लॉन्जिट्यूड के मेरिडियन हैं",
+            "क्योंकि वे एक दूसरे के समांतर हैं",
+            "क्योंकि वे समान आकार के वृत्त हैं",
+            "क्योंकि वे डिग्री में मापे जाते हैं"
+          ],
+          "solution": "क्योंकि वे लॉन्जिट्यूड के मेरिडियन हैं, वे सभी ध्रुवों पर मिलते हैं. मेरिडियन उत्तरी ध्रुव से दक्षिणी ध्रुव तक चलने वाले अर्धवृत्त होते हैं, जिसके कारण वे ध्रुवों पर एकत्र होते हैं. अन्य विकल्प गलत हैं क्योंकि लॉन्जिट्यूड समांतर नहीं होते, सभी एक ही आकार के नहीं होते, और डिग्री में मापे जाना उनके एकत्र होने की व्याख्या नहीं करता.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a statement that is true but does not explain the convergence of longitudes.",
+        "Misunderstands the nature of longitudes, thinking they are parallel, which is false.",
+        "Confuses the concept of longitude with that of latitude, which is different."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as longitudes are meridians that converge at the poles. The other options are incorrect and represent common misconceptions about the nature of longitudes.",
+      "sources": [
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        },
+        {
+          "document": "balbharati/6/geography/603050011.pdf",
+          "ordinal": 25,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "3. World of Coordinates",
+            "questions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-13T06:18:56.861Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:32:13.470Z",
+  "generatedAt": "2026-11-07T15:30:31.810Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -877,6 +877,631 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T17:43:18.933Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a use of cement in construction?",
+      "choices": [
+        "Making roads",
+        "Making soap",
+        "Making water pipes",
+        "Making soft drinks"
+      ],
+      "answerIndex": 0,
+      "solution": "Cement is used to make concrete, which is used for constructing roads, slabs, and other structures. Making roads is a direct use of cement in construction. Making soap, water pipes, and soft drinks are not related to cement's primary use.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सीमेंट का उपयोग निर्माण में है?",
+          "choices": [
+            "सड़क बनाना",
+            "साबुन बनाना",
+            "पानी के पाइप बनाना",
+            "नरम पेय बनाना"
+          ],
+          "solution": "सीमेंट का उपयोग कंक्रीट बनाने में किया जाता है, जिसका उपयोग सड़कों, प्लेटों और अन्य संरचनाओं के निर्माण में किया जाता है। सड़क बनाना सीमेंट के निर्माण में सीधा उपयोग है। साबुन, पानी के पाइप और नरम पेय बनाना सीमेंट के प्राथमिक उपयोग से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बांधकामात सीमेंटचे वापर आहे?",
+          "choices": [
+            "रस्ते बनवणे",
+            "साबण बनवणे",
+            "पाणी पाइप बनवणे",
+            "मऊ पेय बनवणे"
+          ],
+          "solution": "सीमेंट बांधकामात बांधकामासाठी वापरले जाते. रस्ते बनवणे हे सीमेंटचे बांधकामात सीधा वापर आहे. साबण, पाणी पाइप आणि मऊ पेय बनवणे हे सीमेंटच्या मुख्य वापराशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for construction materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses cement with other materials",
+        "Misunderstands the purpose of cement",
+        "Thinks cement is used in everyday items like drinks and soaps instead of construction materials"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Making roads), as cement is directly used in road construction. The other options represent common misconceptions about cement's uses.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 114,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 115,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a component of Portland cement?",
+      "choices": [
+        "Silica",
+        "Sugar",
+        "Wood",
+        "Plastic"
+      ],
+      "answerIndex": 0,
+      "solution": "Portland cement contains silica, which is a key ingredient. Sugar, wood, and plastic are not components of cement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पोर्टलैंड सीमेंट का घटक है?",
+          "choices": [
+            "सिलिका",
+            "चीनी",
+            "लकड़ी",
+            "प्लास्टिक"
+          ],
+          "solution": "पोर्टलैंड सीमेंट में सिलिका होता है, जो एक मुख्य घटक है। चीनी, लकड़ी और प्लास्टिक सीमेंट के घटक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पोर्टलॅंड सीमेंटचा घटक आहे?",
+          "choices": [
+            "सिलिका",
+            "शक्कर",
+            "लाकडे",
+            "प्लास्टिक"
+          ],
+          "solution": "पोर्टलॅंड सीमेंटमध्ये सिलिका असते, जो एक मुख्य घटक आहे. शक्कर, लाकडे आणि प्लास्टिक सीमेंटचे घटक नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses cement with other substances",
+        "Thinks cement contains organic materials",
+        "Believes cement is made from non-inorganic materials"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Silica), as it is a known component of Portland cement. The other options are clearly not materials used in cement, and the author's reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 114,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 115,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of cement in concrete?",
+      "choices": [
+        "To make it soft",
+        "To bind the materials together",
+        "To give it colour",
+        "To make it light in weight"
+      ],
+      "answerIndex": 1,
+      "solution": "The main function of cement in concrete is to bind the materials like sand, gravel, and water together, forming a strong and solid structure. Making it soft, giving it color, or making it light are not its main functions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कॉन्क्रीट में सीमेंट का मुख्य कार्य क्या है?",
+          "choices": [
+            "इसे नरम बनाना",
+            "इसे सामग्री के साथ जोड़ना",
+            "इसे रंग देना",
+            "इसे हल्का बनाना"
+          ],
+          "solution": "कॉन्क्रीट में सीमेंट का मुख्य कार्य सैंड, ग्रेवल और पानी जैसी सामग्री को एक साथ जोड़ना है, जो एक मजबूत और ठोस संरचना बनाता है। इसे नरम बनाना, इसे रंग देना या हल्का बनाना इसका मुख्य कार्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॉन्क्रीटमध्ये सीमेंटचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "त्याला नरम बनवणे",
+            "सामग्री एकत्र बांधणे",
+            "त्याला रंग देणे",
+            "त्याला हलके वजन बनवणे"
+          ],
+          "solution": "कॉन्क्रीटमध्ये सीमेंटचे मुख्य कार्य सॅंड, ग्रेव्हल आणि पाणी यासारख्या सामग्री एकत्र बांधणे आहे, जे एक मजबूत आणि घन संरचना तयार करते. त्याला नरम बनवणे, रंग देणे किंवा हलके वजन बनवणे त्याचे मुख्य कार्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of cement",
+        null,
+        "Thinks cement is used for aesthetic purposes",
+        "Believes cement affects the weight of the structure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is well-supported. The distractors reflect common misconceptions about cement's role in concrete.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 114,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 115,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why are roads made of concrete?",
+      "choices": [
+        "To make them look attractive",
+        "To make them strong and durable",
+        "To reduce the cost of construction",
+        "To allow water to pass through"
+      ],
+      "answerIndex": 1,
+      "solution": "Concrete is used to make roads because it is strong and durable, which is necessary for withstanding traffic and weather conditions. Making roads attractive, reducing costs, or allowing water to pass through are not the primary reasons for using concrete.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सड़कें कॉन्क्रीट से क्यों बनाई जाती हैं?",
+          "choices": [
+            "उन्हें आकर्षक बनाने के लिए",
+            "उन्हें मजबूत और टिकाऊ बनाने के लिए",
+            "निर्माण की लागत कम करने के लिए",
+            "जल के पार होने की अनुमति देने के लिए"
+          ],
+          "solution": "कॉन्क्रीट का उपयोग सड़कें बनाने के लिए किया जाता है क्योंकि यह मजबूत और टिकाऊ होता है, जो यातायात और वातावरणीय स्थितियों के सामना करने के लिए आवश्यक है। सड़कों को आकर्षक बनाना, लागत कम करना या जल के पार होने की अनुमति देना कॉन्क्रीट के उपयोग के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi technical terms and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रस्ते कॉन्क्रीटमुळे का बनवले जातात?",
+          "choices": [
+            "त्यांना आकर्षक बनवण्यासाठी",
+            "त्यांना मजबूत आणि टिकाऊ बनवण्यासाठी",
+            "बांधकामाचा खर्च कमी करण्यासाठी",
+            "पाणी वाहू देण्यासाठी"
+          ],
+          "solution": "कॉन्क्रीट रस्त्यांच्या बांधकामासाठी वापरला जातो कारण तो मजबूत आणि टिकाऊ असतो, जे वाहतूक आणि हवामानाच्या परिस्थितींचा सामना करण्यासाठी आवश्यक आहे. रस्ते आकर्षक बनवणे, खर्च कमी करणे किंवा पाणी वाहू देणे हे कॉन्क्रीटच्या वापराचे प्राथमिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks appearance is the main purpose",
+        null,
+        "Confuses concrete with other materials",
+        "Believes concrete is used for cost-effective solutions rather than durability"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as concrete is indeed chosen for its strength and durability. The other options reflect common misconceptions about the purpose of concrete in road construction.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 114,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 115,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens if cement is not used in making concrete?",
+      "choices": [
+        "It becomes stronger",
+        "It becomes weaker and less durable",
+        "It changes colour",
+        "It becomes more expensive"
+      ],
+      "answerIndex": 1,
+      "solution": "Without cement, concrete would not be strong or durable, as cement acts as the binding agent. It would not become stronger, change color, or become more expensive without cement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सीमेंट के बिना कंक्रीट बनाने पर क्या होता है?",
+          "choices": [
+            "यह मजबूत हो जाता है",
+            "यह कमजोर और कम टिकाऊ हो जाता है",
+            "यह रंग बदल जाता है",
+            "यह अधिक महंगा हो जाता है"
+          ],
+          "solution": "सीमेंट के बिना कंक्रीट मजबूत या टिकाऊ नहीं होता, क्योंकि सीमेंट बांधने वाले एजेंट के रूप में काम करता है। इसे मजबूत नहीं बनाया जा सकता, रंग बदल नहीं सकता, या सीमेंट के बिना अधिक महंगा नहीं हो सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Indian educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सीमेंट विना कॉन्क्रीट बनवल्यास काय होते?",
+          "choices": [
+            "तो जास्त शक्तिशाली होतो",
+            "तो कमजोर आणि कमी टिकाऊ होतो",
+            "तो रंग बदलतो",
+            "तो जास्त खर्चिक होतो"
+          ],
+          "solution": "सीमेंट विना कॉन्क्रीट शक्तिशाली किंवा टिकाऊ नसेल, कारण सीमेंट बांधकाम एजंट म्हणून कार्य करतो. तो जास्त शक्तिशाली, रंग बदलणे, किंवा जास्त खर्चिक होणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks cement has no effect on strength",
+        null,
+        "Confuses cement with other materials",
+        "Believes cement affects cost and color"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution correctly identifies the role of cement as a binding agent in concrete. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 114,
+          "pageStart": 112,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 115,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Materials we Use",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student uses a hard soap in hard water, what will happen?",
+      "choices": [
+        "It will form lather easily",
+        "It will form scum",
+        "It will not form lather",
+        "It will dissolve completely"
+      ],
+      "answerIndex": 1,
+      "solution": "Hard water contains minerals like calcium and magnesium. When hard soap is used in hard water, these minerals react with the soap to form an insoluble substance called scum. This prevents the soap from forming lather, making the other options incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र कठोर पानी में कठोर साबुन का उपयोग करता है, तो क्या होगा?",
+          "choices": [
+            "यह सरलता से झाग बनाएगा",
+            "यह झाग बनाएगा",
+            "यह झाग नहीं बनाएगा",
+            "यह पूरी तरह से घुल जाएगा"
+          ],
+          "solution": "कठोर पानी में कैल्शियम और मैग्नीशियम जैसे खनिज होते हैं। कठोर साबुन का उपयोग कठोर पानी में करने पर, ये खनिज साबुन के साथ अभिक्रिया करके एक अविलेय पदार्थ बनाते हैं जिसे झाग कहते हैं। यह साबुन के झाग बनाने से रोकता है, जिसके कारण अन्य विकल्प गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms (कठोर पानी, साबुन, झाग) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने कठोर पाण्यात कठोर साबणाचा वापर केला, तर काय होईल?",
+          "choices": [
+            "तो लाव जलद बनवितो",
+            "तो अवक्षेप बनवितो",
+            "तो लाव बनवित नाही",
+            "तो पूर्णपणे विरघळतो"
+          ],
+          "solution": "कठोर पाण्यात कॅल्शियम आणि मॅग्नेशियम अशा खनिजे असतात. कठोर साबणाचा कठोर पाण्यात वापर केल्यास, या खनिजांनी साबणाशी अभिक्रिया करून अविलेय द्रव्य अवक्षेप बनवतात. हे साबणाला लाव बनवण्यास अडवते, ज्यामुळे इतर विकल्प चुकीचे ठरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'अवक्षेप' (scum) and 'लाव' (lather).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of hard water on soap",
+        null,
+        "students may confuse the effect of hard water with the ability to lather, thinking hard soap cannot lather at all",
+        "Misunderstands the effect of hard water on soap"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as hard water reacts with soap to form scum, not lather. The reasoning in the author's solution is sound and matches the scientific explanation.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 111,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 112,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 113,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is soap considered a surfactant?",
+      "choices": [
+        "Because it is made from animal fat",
+        "Because it can mix oil and water",
+        "Because it can dissolve oil in water",
+        "Because it contains perfume"
+      ],
+      "answerIndex": 1,
+      "solution": "Soap is considered a surfactant because its molecules have a structure that allows them to interact with both oil and water, enabling them to mix. This unique property is what classifies soap as a surfactant. The other options do not explain how soap interacts with both oil and water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "साबुन को एक सतह सक्रिय पदार्थ क्यों माना जाता है?",
+          "choices": [
+            "क्योंकि यह जानवर के वसा से बना होता है",
+            "क्योंकि यह तेल और पानी को मिला सकता है",
+            "क्योंकि यह पानी में तेल को घोल सकता है",
+            "क्योंकि यह सुगंध युक्त होता है"
+          ],
+          "solution": "साबुन को एक सतह सक्रिय पदार्थ माना जाता है क्योंकि इसके अणु ऐसी संरचना रखते हैं जो तेल और पानी दोनों के साथ अंतःक्रिया करने की अनुमति देती है, जिससे इन्हें मिलाना संभव हो जाता है। यह विशिष्ट गुण ही साबुन को सतह सक्रिय पदार्थ के रूप में वर्गीकृत करता है। अन्य विकल्प पानी और तेल दोनों के साथ साबुन की अंतःक्रिया को समझाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साबण एक सर्फॅक्टंट मानला जातो कारण काय?",
+          "choices": [
+            "कारण तो प्राणीच्या चरबीपासून बनलेला असतो",
+            "कारण तो तेल आणि पाणी मिसळू शकतो",
+            "कारण तो पाण्यात तेल विरघळू शकतो",
+            "कारण त्यात वसंत असतो"
+          ],
+          "solution": "साबण एक सर्फॅक्टंट मानला जातो कारण त्याचे अणू तेल आणि पाणी दोन्हीशी अंतर्क्रिया करण्याची संरचना असते, ज्यामुळे ते मिसळू शकतात. ही विशिष्ट क्षमता साबणला सर्फॅक्टंट म्हणून वर्गीकृत करते. इतर विकल्प पाणी आणि तेल दोन्हीशी साबणच्या अंतर्क्रियेचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the chemical composition with the function of soap",
+        null,
+        "Believes surfactants dissolve oil rather than mix it with water",
+        "Confuses the use of soap with its function"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as soap acts as a surfactant by allowing oil and water to mix. The other options represent common misconceptions about soap's composition or function.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 111,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 112,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 113,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "15. Materials we Use"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:30:31.810Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

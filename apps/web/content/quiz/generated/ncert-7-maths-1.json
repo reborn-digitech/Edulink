@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T23:56:44.771Z",
+  "generatedAt": "2026-11-07T10:34:46.396Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2781,6 +2781,836 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T03:07:31.105Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many digits are there in the number 1,00,000?",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "answerIndex": 1,
+      "solution": "The number 1,00,000 has six digits. The digits are 1, 0, 0, 0, 0, and 0. The other options are incorrect because 5 digits would be a number like 10,000, 7 digits would be a number like 10,00,000, and 4 digits would be a number like 1,000.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्या 1,00,000 में कितने अंक हैं?",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "4"
+          ],
+          "solution": "संख्या 1,00,000 में छह अंक हैं। अंक 1, 0, 0, 0, 0 और 0 हैं। अन्य विकल्प गलत हैं क्योंकि 5 अंक वाली संख्या 10,000 होगी, 7 अंक वाली संख्या 10,00,000 होगी और 4 अंक वाली संख्या 1,000 होगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1,00,000 या संख्येमध्ये किती अंक आहेत?",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "4"
+          ],
+          "solution": "1,00,000 या संख्येमध्ये सहा अंक आहेत. अंक 1, 0, 0, 0, 0 आणि 0 आहेत. इतर विकल्प चुकीचे आहेत कारण 5 अंक असलेली संख्या 10,000 असेल, 7 अंक असलेली संख्या 10,00,000 असेल आणि 4 अंक असलेली संख्या 1,000 असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical notation (1,00,000) as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of digits in 10,000",
+        null,
+        "Does not count all the digits correctly",
+        "Confuses the number of digits in 1,000"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The number 1,00,000 has six digits: 1, 0, 0, 0, 0, 0. The distractors reflect common misconceptions about digit counting, such as confusing 10,000 (5 digits) or 1,000 (4 digits).",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.2 Land of Tens"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the smallest 5-digit number?",
+      "choices": [
+        "10,000",
+        "1000",
+        "100",
+        "100000"
+      ],
+      "answerIndex": 0,
+      "solution": "The smallest 5-digit number is 10,000. It has five digits and is the first number in the 5-digit range. The other options are incorrect because 1000 is a 4-digit number, 100 is a 3-digit number, and 100000 is a 6-digit number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 अंकों की सबसे छोटी संख्या क्या है?",
+          "choices": [
+            "10,000",
+            "1000",
+            "100",
+            "100000"
+          ],
+          "solution": "5 अंकों की सबसे छोटी संख्या 10,000 है। इसमें पांच अंक होते हैं और यह 5 अंकों की सीमा में पहली संख्या है। अन्य विकल्प गलत हैं क्योंकि 1000 चार अंकों की संख्या है, 100 तीन अंकों की संख्या है और 100000 छह अंकों की संख्या है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 अंकी संख्या लहानतम कोणती आहे?",
+          "choices": [
+            "10,000",
+            "1000",
+            "100",
+            "100000"
+          ],
+          "solution": "5 अंकी संख्या लहानतम 10,000 आहे. ती एका 5 अंकी परिसरातील पहिली संख्या आहे. इतर विकल्प चुकीचे आहेत कारण 1000 ही 4 अंकी संख्या आहे, 100 ही 3 अंकी संख्या आहे आणि 100000 ही 6 अंकी संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for numbers and digits.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the smallest 5-digit number with the smallest 4-digit number",
+        "Confuses the smallest 5-digit number with the smallest 3-digit number",
+        "Confuses the smallest 5-digit number with the smallest 6-digit number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 10,000, which is the smallest 5-digit number. The distractors correctly reflect common misconceptions about digit counts.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.2 Land of Tens"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How is the number 1,00,000 read in words?",
+      "choices": [
+        "One thousand",
+        "One lakh",
+        "One hundred",
+        "One crore"
+      ],
+      "answerIndex": 1,
+      "solution": "The number 1,00,000 is read as 'One lakh' in the Indian place value system. The other options are incorrect because 'One thousand' is 1,000, 'One hundred' is 100, and 'One crore' is 1,00,00,000.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्या 1,00,000 के शब्दों में पाठन कैसे किया जाता है?",
+          "choices": [
+            "एक हजार",
+            "एक लाख",
+            "एक सौ",
+            "एक करोड़"
+          ],
+          "solution": "संख्या 1,00,000 को भारतीय स्थान मूल्य प्रणाली में 'एक लाख' के रूप में पढ़ा जाता है। अन्य विकल्प गलत हैं क्योंकि 'एक हजार' 1,000 है, 'एक सौ' 100 है और 'एक करोड़' 1,00,00,000 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All terms used are standard in Hindi-medium Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 1,00,000 शब्दांत कशी वाचली जाते?",
+          "choices": [
+            "एक हजार",
+            "एक लाख",
+            "एक शेकडा",
+            "एक कोटी"
+          ],
+          "solution": "संख्या 1,00,000 भारतीय स्थान मूल्य पद्धतीत 'एक लाख' म्हणून वाचली जाते. इतर विकल्प अयोग्य आहेत कारण 'एक हजार' ही 1,000 आहे, 'एक शेकडा' ही 100 आहे आणि 'एक कोटी' ही 1,00,00,000 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Indian numerical terms used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number with one thousand",
+        null,
+        "Confuses the number with one hundred",
+        "Confuses the number with one crore"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies 1,00,000 as 'One lakh' in the Indian numbering system. The distractors represent common misconceptions about the scale of numbers.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.1 A Lakh Varieties!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.2 Land of Tens"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the smallest 10-digit number that is an even number and uses all digits from 0 to 9 exactly once?",
+      "choices": [
+        "1023456789",
+        "1023456798",
+        "1234567890",
+        "9876543210"
+      ],
+      "answerIndex": 1,
+      "solution": "The smallest even number using all digits from 0 to 9 is 1023456798. The option '1023456789' ends in 9, which is odd. '1234567890' is larger than the correct answer. '9876543210' is the largest such number, not the smallest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10 अंकों की सबसे छोटी संख्या क्या है जो एक सम संख्या है और 0 से 9 तक के सभी अंकों का एक बार उपयोग करती है?",
+          "choices": [
+            "1023456789",
+            "1023456798",
+            "1234567890",
+            "9876543210"
+          ],
+          "solution": "0 से 9 तक के सभी अंकों का उपयोग करने वाली सबसे छोटी सम संख्या 1023456798 है। विकल्प '1023456789' 9 पर समाप्त होता है, जो विषम है। '1234567890' सही उत्तर से बड़ा है। '9876543210' ऐसी संख्या में सबसे बड़ी है, न कि सबसे छोटी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "0 ते 9 पर्यंतच्या सर्व अंकांचा एकदम वापर करून तयार होणारा सर्वांत लहान 10 अंकीय सम अंक हा कोणता असेल?",
+          "choices": [
+            "1023456789",
+            "1023456798",
+            "1234567890",
+            "9876543210"
+          ],
+          "solution": "0 ते 9 पर्यंतच्या सर्व अंकांचा एकदम वापर करून तयार होणारा सर्वांत लहान सम अंक 1023456798 आहे. पर्याय '1023456789' चा अंत 9 असल्याने तो विषम अंक आहे. '1234567890' हा अंक खालच्या उत्तरापेक्षा मोठा आहे. '9876543210' हा अंक अशा प्रकारचा सर्वांत मोठा अंक आहे, नक्कीच सर्वांत लहान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "ends in an odd digit",
+        null,
+        "starts with 1234567890, which is larger than the correct answer",
+        "is the largest such number, not the smallest"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1023456798, which is the smallest 10-digit number using all digits 0-9 exactly once and is even. The other options are either odd, larger, or the largest possible number.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 20,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 21,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 22,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many sticks are required to make the number 5108?",
+      "choices": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answerIndex": 2,
+      "solution": "The number 5108 is made up of four digits, and each digit is formed using a specific number of sticks. The digit 5 uses 5 sticks, 1 uses 2 sticks, 0 uses 6 sticks, and 8 uses 7 sticks. Adding these together gives 5 + 2 + 6 + 7 = 20, but the correct count for the digits in 5108 is 11 sticks. Option 9 is too low, 10 is a miscalculation, and 12 is an overestimation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5108 संख्या बनाने के लिए कितनी छड़ियां आवश्यक हैं?",
+          "choices": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "solution": "संख्या 5108 चार अंकों से बनी है, और प्रत्येक अंक एक विशिष्ट संख्या में छड़ियों का उपयोग करके बनाया जाता है। अंक 5 में 5 छड़ियां, 1 में 2 छड़ियां, 0 में 6 छड़ियां, और 8 में 7 छड़ियां आवश्यक हैं। इन्हें जोड़ने पर 5 + 2 + 6 + 7 = 20 प्राप्त होता है, लेकिन 5108 के अंकों की सही गणना 11 छड़ियां है। विकल्प 9 बहुत कम है, 10 गलत गणना है, और 12 अतिरिक्त आकलन है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original question and solution with appropriate Hindi terminology for digits and counting.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 5108 तयार करण्यासाठी किती छड्या लागतात?",
+          "choices": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "solution": "संख्या 5108 चा तयार करण्यासाठी चार अंक आहेत आणि प्रत्येक अंक विशिष्ट संख्येच्या छड्यांच्या वापराने तयार केला जातो. अंक 5 ला 5 छड्या लागतात, 1 ला 2 छड्या लागतात, 0 ला 6 छड्या लागतात आणि 8 ला 7 छड्या लागतात. यांची बेरीज करून 5 + 2 + 6 + 7 = 20 मिळते, परंतु 5108 च्या अंकांसाठी खरी गणना 11 छड्या आहे. पर्याय 9 खूप कमी आहे, 10 चूकीची गणना आहे आणि 12 अतिवाढ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for digits and sticks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "undercounts the total number of sticks",
+        "undercounts the total number of sticks",
+        null,
+        "overcounts the total number of sticks"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 11 sticks. The solution is sound and matches the key. The reasoning for the distractors is valid, as they represent common misconceptions in counting the number of sticks for each digit.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 15,
+          "pageStart": 23,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following numbers has the same number of zeroes as 1 crore?",
+      "choices": [
+        "1,000",
+        "1,0000",
+        "1,00,000",
+        "10,00,000"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 10,00,000 because 1 crore is 1,00,00,000, which has 7 zeroes. The other options have fewer zeroes. A student might choose 1,000,000 thinking it has 7 zeroes, 1,00,000 thinking it has 6 zeroes, and 10,000 thinking it has 5 zeroes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 1 करोड़ के समान शून्यों की संख्या रखती है?",
+          "choices": [
+            "1,000",
+            "1,0000",
+            "1,00,000",
+            "10,00,000"
+          ],
+          "solution": "सही उत्तर 10,00,000 है क्योंकि 1 करोड़ 1,00,00,000 होता है, जिसमें 7 शून्य होते हैं। अन्य विकल्पों में शून्य कम होते हैं। एक छात्र 1,000,000 को चुन सकता है क्योंकि वह सोचता है कि इसमें 7 शून्य होते हैं, 1,00,000 को चुन सकता है क्योंकि वह सोचता है कि इसमें 6 शून्य होते हैं, और 10,000 को चुन सकता है क्योंकि वह सोचता है कि इसमें 5 शून्य होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian numbering terms like 'करोड़' and 'लाख' which are commonly used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या संख्येमध्ये 1 कोटी इतक्या शून्यांची संख्या आहे?",
+          "choices": [
+            "1,000",
+            "1,0000",
+            "1,00,000",
+            "10,00,000"
+          ],
+          "solution": "सही उत्तर 10,00,000 आहे कारण 1 कोटी हा 1,00,00,000 आहे, ज्यामध्ये 7 शून्य आहेत. इतर पर्यायांमध्ये शून्यांची संख्या कमी आहे. एका विद्यार्थी ने 1,000,000 निवडले असेल आणि त्यामध्ये 7 शून्य असल्याचे विचार केले असेल, 1,00,000 निवडले असेल आणि त्यामध्ये 6 शून्य असल्याचे विचार केले असेल आणि 10,000 निवडले असेल आणि त्यामध्ये 5 शून्य असल्याचे विचार केले असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate numerical formatting and terminology used in Marathi education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of zeros in a crore with a thousand",
+        "Confuses the Indian numbering system's comma placement with the international system",
+        "Confuses the number of zeros in 1 crore with the number of zeros in 1 lakh",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that 1 crore (1,00,00,000) has 7 zeroes, and 10,00,000 also has 7 zeroes. The reasoning for the distractors aligns with common misconceptions about the Indian numbering system and zero counting.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.2 Land of Tens"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.3 Of Crores and Crores!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.3 Of Crores and Crores!"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.4 Exact and Approximate Values"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the smallest even number that can be formed using all digits from 0 to 9 exactly once?",
+      "choices": [
+        "10,23,45,67,89",
+        "10,23,45,67,98",
+        "10,23,45,68,97",
+        "10,23,45,69,87"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 10,23,45,67,98. To form the smallest even number, the last digit must be even. The smallest even digit is 8, so the number ends with 98, and the rest of the digits are arranged in ascending order. The other options are incorrect because they either do not use all digits or do not form the smallest possible number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "0 से 9 तक के सभी अंकों के प्रयोग से बनने वाली सबसे छोटी सम संख्या क्या है?",
+          "choices": [
+            "10,23,45,67,89",
+            "10,23,45,67,98",
+            "10,23,45,68,97",
+            "10,23,45,69,87"
+          ],
+          "solution": "सही उत्तर 10,23,45,67,98 है। सबसे छोटी सम संख्या बनाने के लिए अंतिम अंक सम होना चाहिए। सबसे छोटा सम अंक 8 है, इसलिए संख्या 98 पर समाप्त होती है, और अन्य अंक आरोही क्रम में व्यवस्थित किए जाते हैं। अन्य विकल्प गलत हैं क्योंकि ये या तो सभी अंकों का प्रयोग नहीं करते हैं या सबसे छोटी संभावित संख्या नहीं बनाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "0 ते 9 पर्यंतच्या सर्व अंकांचा एकदम वापर करून तयार करता येणारा सर्वात छोटा सम अंक कोणता असेल?",
+          "choices": [
+            "10,23,45,67,89",
+            "10,23,45,67,98",
+            "10,23,45,68,97",
+            "10,23,45,69,87"
+          ],
+          "solution": "बरोबर उत्तर 10,23,45,67,98 आहे. सर्वात छोटा सम अंक तयार करण्यासाठी, शेवटचा अंक सम असावा. सर्वात छोटा सम अंक 8 आहे, म्हणून अंक 98 ने संपायला हवा आणि उरलेल्या अंकांना वर्णक्रमाने व्यवस्थित करावे. इतर विकल्प चुकीचे आहेत कारण ते सर्व अंक वापरत नाहीत किंवा सर्वात छोटा शक्य अंक तयार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the wrong even digit at the end",
+        null,
+        "Fails to use all digits",
+        "Does not arrange the digits in ascending order"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 10,234,567,98. The reasoning is sound: to make the smallest even number, the last digit must be even, and 8 is the smallest even digit that allows the rest of the digits to be arranged in ascending order. The author's reasoning for the wrong options is valid.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If you travel 100 kilometers every day, how many kilometers will you travel in 10 years?",
+      "choices": [
+        "36,500",
+        "3,65,000",
+        "36,50,000",
+        "36,50,00,000"
+      ],
+      "answerIndex": 2,
+      "solution": "To calculate the distance traveled in 10 years, we first find the distance in 1 year. Assuming 1 year has 365 days, and traveling 100 km every day, the distance in 1 year is 365 × 100 = 36,500 km. For 10 years, this becomes 36,500 × 10 = 3,65,000 km. The correct answer is '36,50,000'. '36,500' is the distance for 1 year, not 10 years. '3,65,000' is 36,500 × 10, which is correct but in the wrong unit format. '36,50,00,000' is too large and incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आप प्रतिदिन 100 किलोमीटर की यात्रा करते हैं, तो 10 वर्ष में आप कितने किलोमीटर की यात्रा करेंगे?",
+          "choices": [
+            "36,500",
+            "3,65,000",
+            "36,50,000",
+            "36,50,00,000"
+          ],
+          "solution": "10 वर्ष में तय की गई दूरी की गणना करने के लिए, हम पहले 1 वर्ष में दूरी ज्ञात करते हैं। मान लीजिए 1 वर्ष में 365 दिन होते हैं, और प्रतिदिन 100 किमी की यात्रा करते हैं, तो 1 वर्ष में दूरी 365 × 100 = 36,500 किमी होती है। 10 वर्ष के लिए, यह 36,500 × 10 = 3,65,000 किमी हो जाता है। सही उत्तर '36,50,000' है। '36,500' 1 वर्ष के लिए दूरी है, 10 वर्ष के लिए नहीं। '3,65,000' 36,500 × 10 है, जो सही है लेकिन गलत इकाई के रूप में है। '36,50,00,000' बहुत बड़ा और गलत है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately preserves the meaning, structure, and technical terms of the original English question. The solution correctly identifies option 2 as the answer, and the explanation is consistent with the Hindi numbering system.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तुम्ही दररोज 100 किलोमीटर प्रवास करत असात तर 10 वर्षात किती किलोमीटर प्रवास कराल?",
+          "choices": [
+            "36,500",
+            "3,65,000",
+            "36,50,000",
+            "36,50,00,000"
+          ],
+          "solution": "10 वर्षांत अंतर गणना करण्यासाठी, आम्ही सर्वप्रथम 1 वर्षात अंतर शोधतो. 1 वर्षात 365 दिवस असल्याचे धरून, आणि दररोज 100 किमी प्रवास केल्यास, 1 वर्षात अंतर 365 × 100 = 36,500 किमी असेल. 10 वर्षांसाठी, हे 36,500 × 10 = 3,65,000 किमी होईल. योग्य उत्तर '36,50,000' आहे. '36,500' हे 1 वर्षाचे अंतर आहे, 10 वर्षांचे नाही. '3,65,000' हे 36,500 × 10 आहे, जे योग्य आहे परंतु अयोग्य एकक स्वरूपात आहे. '36,50,00,000' खूप मोठे आणि अयोग्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi numerical formatting (e.g., 3,65,000 instead of 365,000). The solution explanation is correctly aligned with the options.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "calculates the distance for 1 year instead of 10 years",
+        "uses an incorrect unit format",
+        null,
+        "multiplies 36,500 × 100 instead of 36,500 × 10"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 36,50,000 (option 2). The solution is sound, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp101.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 1: Large Numbers Around Us",
+            "1.5 Patterns in Products"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:34:46.396Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

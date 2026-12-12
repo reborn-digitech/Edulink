@@ -2178,6 +2178,936 @@
       "generatedAt": "2026-10-21T03:12:33.253Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of tissues in multicellular animals?",
+      "choices": [
+        "To perform all the functions of the organism on their own",
+        "To divide the work among different cells for efficient functioning",
+        "To store food and energy for the organism",
+        "To protect the organism from external harm"
+      ],
+      "answerIndex": 1,
+      "solution": "Tissues are groups of similar cells that work together to perform specific functions. This organisation allows for division of labour, making the organism's activities more efficient. The other options are incorrect because tissues do not work independently, do not store food, and are not the main protective layer of the organism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बहुकोशिकीय जंतुओं में ऊतकों का मुख्य कार्य क्या है?",
+          "choices": [
+            "कार्य करने के लिए अपने आप में सभी कार्य करना",
+            "विभिन्न कोशिकाओं के बीच कार्य विभाजित करना ताकि कार्यक्षमता बरकरार रहे",
+            "जीव के लिए भोजन और ऊर्जा संग्रहित करना",
+            "बाहरी खतरे से जीव की रक्षा करना"
+          ],
+          "solution": "ऊतक समान कोशिकाओं के समूह होते हैं जो एक साथ काम करके विशिष्ट कार्य करते हैं। इस संगठन के कारण कार्य के विभाजन होता है, जिससे जीव के कार्यक्षमता बरकरार रहती है। अन्य विकल्प गलत हैं क्योंकि ऊतक स्वयं कार्य नहीं करते हैं, भोजन का संग्रह नहीं करते हैं और जीव की मुख्य रक्षा परत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बहुकोशिकीय प्राण्यांमध्ये ऊतींचा मुख्य कार्य काय आहे?",
+          "choices": [
+            "संपूर्ण जीवाचे सर्व कार्ये स्वतंत्रपणे करणे",
+            "विविध सेल्समध्ये काम विभागणे आणि प्रभावी कार्यक्षमता वाढवणे",
+            "जीवासाठी खाद्य आणि ऊर्जा जमा करणे",
+            "बाह्य जखमांपासून जीवाचे रक्षण करणे"
+          ],
+          "solution": "ऊती हे समान कोशिकांचे समूह असतात जे एकत्रितपणे विशिष्ट कार्य करतात. ही संरचना कामाचे विभाजन करते, जीवाच्या क्रियांना अधिक प्रभावी करते. इतर विकल्प अयोग्य आहेत कारण ऊती स्वतंत्रपणे काम करत नाहीत, खाद्य जमा करत नाहीत आणि जीवाच्या मुख्य रक्षक थर नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of cells with that of tissues",
+        null,
+        "Misunderstands the purpose of tissue organisation",
+        "Thinks tissues are for storage, not function\",\"Confuses tissues with the skin or other protective structures\"]},{"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as tissues are defined by their role in dividing labor among cells for efficient function. The other options reflect common misconceptions about the roles of cells, storage, and protection.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7",
+            "7.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a frog is found in a dry area and changes its skin colour, what is this an example of?",
+      "choices": [
+        "Camouflage",
+        "Hibernation",
+        "Aestivation",
+        "Mimicry"
+      ],
+      "answerIndex": 0,
+      "solution": "Camouflage refers to the ability of an organism to change its color to blend with the surroundings for protection. The other options are incorrect because hibernation is a state of dormancy during cold, aestivation is dormancy during hot, and mimicry is imitating another species, not changing color for protection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मेंढक शुष्क क्षेत्र में पाया जाता है और यह अपने रंग को बदल देता है, तो यह किसका उदाहरण है?",
+          "choices": [
+            "अंधकार गति",
+            "शीत निश्चेष्टता",
+            "ग्रीष्म निश्चेष्टता",
+            "अनुकरण"
+          ],
+          "solution": "अंधकार गति का अर्थ है एक जीव की ऐसी क्षमता जो अपने रंग को बदलकर अपने आसपास के वातावरण में मिल जाने के लिए होती है ताकि बचाव हो सके। अन्य विकल्प गलत हैं क्योंकि शीत निश्चेष्टता ठंड के दौरान निश्चेष्टता की स्थिति होती है, ग्रीष्म निश्चेष्टता गर्मी के दौरान निश्चेष्टता होती है और अनुकरण एक अन्य प्रजाति की नकल करना होता है, न कि बचाव के लिए रंग बदलना।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately conveys the original meaning with appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक मेंढक शुष्क भागात आढळला आणि तो त्याच्या त्वचेचा रंग बदलत असेल, तर हे कोणत्या उदाहरणाचे उदाहरण आहे?",
+          "choices": [
+            "मिथ्यावर्तन",
+            "शीतनिद्रा",
+            "उष्णनिद्रा",
+            "नकल करणे"
+          ],
+          "solution": "मिथ्यावर्तन म्हणजे एका सजीवाची आवरणाशी जुळण्यासाठी रंग बदलण्याची क्षमता आहे. इतर विकल्प अयोग्य आहेत कारण शीतनिद्रा ही थंडीत निष्क्रियतेची अवस्था आहे, उष्णनिद्रा ही उष्णतेत निष्क्रियतेची अवस्था आहे आणि नकल करणे ही दुसऱ्या प्रजातीची नकल करणे आहे, रक्षणासाठी रंग बदलणे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses appropriate Marathi terminology. The meaning, options, and solution align perfectly with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses camouflage with mimicry",
+        "Confuses hibernation with color change",
+        "Confuses aestivation with color change"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Camouflage), as the question describes an organism changing color to blend with the environment. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7",
+            "7.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the frog's circulatory system, which of the following is true about the red blood cells?",
+      "choices": [
+        "They are non-nucleated.",
+        "They are nucleated.",
+        "They are produced in the liver.",
+        "They are produced in the spleen."
+      ],
+      "answerIndex": 1,
+      "solution": "In the circulatory system of a frog, the red blood cells are nucleated. Unlike in humans, where red blood cells are non-nucleated, frogs have nucleated red blood cells. This is a distinguishing feature of their circulatory system. The correct answer is that the red blood cells are nucleated.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंढक के परिसंचरण तंत्र में, निम्नलिखित में से लाल रक्त कोशिकाओं के बारे में कौन सा सत्य है?",
+          "choices": [
+            "वे बिना नाभिक के होते हैं।",
+            "वे नाभिक युक्त होते हैं।",
+            "वे यकृत में उत्पन्न होते हैं।",
+            "वे तिल्ली में उत्पन्न होते हैं।"
+          ],
+          "solution": "मेंढक के परिसंचरण तंत्र में, लाल रक्त कोशिकाएं नाभिक युक्त होती हैं। मनुष्यों के विपरीत, जहां लाल रक्त कोशिकाएं बिना नाभिक के होती हैं, मेंढकों में लाल रक्त कोशिकाएं नाभिक युक्त होती हैं। इसका अर्थ है कि इसका एक विशिष्ट लक्षण है। सही उत्तर यह है कि लाल रक्त कोशिकाएं नाभिक युक्त होती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains option (2) as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माकडाच्या परिसंचरण प्रणालीत, खालीलपैकी कोणते लाल रक्ताणूबद्दल खरे आहे?",
+          "choices": [
+            "ते निरुद्देशक असतात.",
+            "ते नाभिक असलेले असतात.",
+            "ते यकृतात तयार होतात.",
+            "ते तिरस्कारात तयार होतात."
+          ],
+          "solution": "माकडाच्या परिसंचरण प्रणालीत, लाल रक्ताणू नाभिक असलेले असतात. मानवांमध्ये लाल रक्ताणू निरुद्देशक असतात, तर माकडांमध्ये लाल रक्ताणू नाभिक असलेले असतात. हे त्यांच्या परिसंचरण प्रणालीचे विशिष्ट लक्षण आहे. योग्य उत्तर असे की, लाल रक्ताणू नाभिक असलेले असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that red blood cells are non-nucleated",
+        null,
+        "Believes red blood cells are produced in the liver rather than the bone marrow",
+        "Students often confuse the site of red blood cell production in frogs with the spleen, thinking it functions similarly to the mammalian liver or bone marrow."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that frog RBCs are nucleated, which is accurate. The reasoning for the distractors also reflects common student misconceptions about RBC structure and production.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a frog's tongue were not bilobed, what would be the most likely effect on its feeding habits?",
+      "choices": [
+        "It would be unable to capture prey",
+        "It would have difficulty in swallowing",
+        "It would only eat plants",
+        "It would not be able to swim"
+      ],
+      "answerIndex": 0,
+      "solution": "The bilobed tongue of a frog helps it to capture prey effectively by extending quickly and sticking to the prey. If the tongue were not bilobed, it would not be able to capture prey properly. The other options are not directly related to the function of the tongue.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मेंढक की जीभ द्विभाजित न होती, तो इसके आहार आचरण पर सबसे संभावित प्रभाव क्या होता?",
+          "choices": [
+            "इसके शिकार करने में असमर्थ हो जाता",
+            "इसके निगलने में कठिनाई होती",
+            "इसके केवल पौधे खाने के लिए ही सक्षम होता",
+            "इसके तैरने में असमर्थ हो जाता"
+          ],
+          "solution": "मेंढक की द्विभाजित जीभ शिकार को पकड़ने में सहायता करती है क्योंकि यह तेजी से फैलती है और शिकार से चिपक जाती है। यदि जीभ द्विभाजित नहीं होती, तो शिकार को पकड़ने में असमर्थ हो जाती। अन्य विकल्प जीभ के कार्य से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर मांजराचा जिभा द्विभाजित नसता, तर त्याच्या खाद्याच्या क्रियांवर सर्वात जास्त परिणाम काय असेल?",
+          "choices": [
+            "तो शिकार करू शकणार नाही",
+            "त्याला निश्चय करण्यात अडचण येईल",
+            "तो केवळ वनस्पती खाईल",
+            "तो तरंगत नाही"
+          ],
+          "solution": "मांजराचा द्विभाजित जिभा त्याला शिकार अत्यंत वेगाने आणि जोडलेल्या पद्धतीने पकडण्यास मदत करतो. जर जिभा द्विभाजित नसेल तर तो शिकार पकडण्यास असमर्थ असेल. इतर विकल्प जिभेच्या कार्याशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. 'मांजराचा जिभा' (frog's tongue) is correctly used, and the technical terms like 'द्विभाजित' (bilobed) are appropriate for a Marathi textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students might think the shape of the tongue affects swallowing rather than capturing prey",
+        "believes that a non-bilobed tongue would change the frog's diet rather than its ability to catch prey",
+        "student thinks the tongue's shape affects swimming ability instead of prey capture"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the bilobed structure of the frog's tongue is essential for capturing prey, and the reasoning aligns with the biological function of the tongue. The distractors reflect common misconceptions about the role of the tongue in swallowing, diet, and swimming.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the frog's circulatory system, which of the following is responsible for carrying blood from the heart to all parts of the body?",
+      "choices": [
+        "Veins",
+        "Arteries",
+        "Lymphatic vessels",
+        "Capillaries"
+      ],
+      "answerIndex": 1,
+      "solution": "Arteries are responsible for carrying blood away from the heart to all parts of the body, while veins return blood to the heart. Lymphatic vessels are part of the immune system and not involved in blood circulation. Capillaries are tiny vessels where gas and nutrient exchange occurs, but they do not carry blood away from the heart. Therefore, the correct answer is arteries.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंढक के परिसंचरण तंत्र में, निम्नलिखित में से कौन शरीर के सभी हिस्सों में रक्त ले जाने के लिए जिम्मेदार है?",
+          "choices": [
+            "रक्तवाहिनियां",
+            "धमनियां",
+            "लिम्फ वाहिनियां",
+            "केशिकाएं"
+          ],
+          "solution": "धमनियां हृदय से शरीर के सभी हिस्सों में रक्त ले जाने के लिए जिम्मेदार होती हैं, जबकि रक्तवाहिनियां हृदय में रक्त वापस ले आती हैं। लिम्फ वाहिनियां प्रतिरक्षा प्रणाली का हिस्सा होती हैं और रक्त परिसंचरण में शामिल नहीं होती हैं। केशिकाएं छोटी वाहिनियां होती हैं जहां गैस और पोषक तत्वों का आदान-प्रदान होता है, लेकिन वे हृदय से रक्त ले जाने के लिए जिम्मेदार नहीं होती हैं। इसलिए सही उत्तर धमनियां है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मासेच्या परिसंचरण प्रणालीत, खालीलपैकी कोण देहाच्या सर्व भागांमध्ये रक्त वाहून नेण्यास जबाबदार आहे?",
+          "choices": [
+            "शिरा",
+            "रक्तवाहिन्या",
+            "लिम्फ वाहिन्या",
+            "केपिलरी"
+          ],
+          "solution": "रक्तवाहिन्या ही हृदयापासून देहाच्या सर्व भागांमध्ये रक्त वाहून नेण्यास जबाबदार आहेत, तर शिरा हृदयात रक्त परत आणतात. लिम्फ वाहिन्या प्रतिकार प्रणालीच्या भाग आहेत आणि रक्त परिसंचरणाशी संबंधित नाहीत. केपिलरी ही छोट्या वाहिन्या आहेत जिथे ऑक्सीजन आणि पोषक द्रव्यांचा विनिमय होतो, परंतु त्या हृदयापासून रक्त वाहून नेण्यास जबाबदार नाहीत. म्हणून, योग्य उत्तर रक्तवाहिन्या आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses veins with arteries",
+        null,
+        "Misunderstands the role of lymphatic vessels",
+        "Confuses capillaries with arteries"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed with a clear correct answer (arteries) and plausible distractors based on common misconceptions about circulatory system components.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observed a frog and noted that it has a well-developed closed circulatory system. Which of the following would be a correct inference?",
+      "choices": [
+        "The frog has a three-chambered heart",
+        "The frog has an open circulatory system",
+        "The frog has a four-chambered heart",
+        "The frog has no heart"
+      ],
+      "answerIndex": 0,
+      "solution": "A well-developed closed circulatory system in a frog indicates that it has a three-chambered heart, which is characteristic of amphibians. An open circulatory system is not consistent with a closed system, a four-chambered heart is found in birds and mammals, and all frogs have a heart to pump blood through their circulatory system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक मेंढक का अवलोकन किया और नोट किया कि इसके पास एक अच्छी तरह से विकसित बंद परिसंचरण प्रणाली है। निम्नलिखित में से कौन-सा एक सही निष्कर्ष होगा?",
+          "choices": [
+            "मेंढक के पास तीन कक्ष वाला हृदय होता है",
+            "मेंढक के पास खुला परिसंचरण प्रणाली होता है",
+            "मेंढक के पास चार कक्ष वाला हृदय होता है",
+            "मेंढक के पास कोई हृदय नहीं होता"
+          ],
+          "solution": "मेंढक में एक अच्छी तरह से विकसित बंद परिसंचरण प्रणाली के साथ तीन कक्ष वाला हृदय होता है, जो उभयचरों की विशेषता है। खुला परिसंचरण प्रणाली बंद प्रणाली के असंगत होता है, चार कक्ष वाला हृदय पक्षियों और स्तनधारियों में पाया जाता है, और सभी मेंढकों के पास रक्त के परिसंचरण के लिए हृदय होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने मेंढक पाहिले आणि त्याच्याकडे चांगल्या प्रकारे विकसित बंद परिसंचरण प्रणाली असल्याचे नोंदवले. खालीलपैकी कोणता योग्य अंदाज असेल?",
+          "choices": [
+            "मेंढकाला तीन खोली असलेले हृदय आहे",
+            "मेंढकाला खुले परिसंचरण प्रणाली आहे",
+            "मेंढकाला चार खोली असलेले हृदय आहे",
+            "मेंढकाला हृदय नाही"
+          ],
+          "solution": "मेंढकावर चांगल्या प्रकारे विकसित बंद परिसंचरण प्रणाली असल्याचे दर्शवते की त्याला तीन खोली असलेले हृदय आहे, जे हिरव्यामांसांची वैशिष्ट्ये आहे. खुले परिसंचरण प्रणाली बंद प्रणालीस अनुरूप नाही, चार खोली असलेले हृदय पक्ष्यां आणि स्तनधारकांमध्ये असते, आणि सर्व मेंढकांना रक्ताच्या परिसंचरणासाठी हृदय असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the frog's heart structure with that of mammals",
+        "incorrectly assumes the circulatory system is open",
+        "misunderstands the number of heart chambers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as frogs have a three-chambered heart in a closed circulatory system. The other options are incorrect and reflect common misconceptions about frog anatomy.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the context of the frog's anatomy, which of the following is true about the urinary and reproductive systems?",
+      "choices": [
+        "The male reproductive system consists of a pair of ovaries.",
+        "The female reproductive system consists of a pair of testes.",
+        "The urinogenital system includes the kidneys and urinogenital ducts.",
+        "The cloaca serves as the site of fertilisation and development."
+      ],
+      "answerIndex": 2,
+      "solution": "The urinogenital system in the frog includes the kidneys and urinogenital ducts. The male reproductive system consists of a pair of testes, and the female reproductive system consists of a pair of ovaries. Fertilisation and development occur externally, not in the cloaca. The correct answer is that the urinogenital system includes the kidneys and urinogenital ducts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंढक के शारीरिक रचना के संदर्भ में, निम्नलिखित में से कौन-सा मूत्र एवं जनन प्रणाली के बारे में सही है?",
+          "choices": [
+            "पुरुष जनन प्रणाली में एक जोड़ी अंडाशय होते हैं।",
+            "मादा जनन प्रणाली में एक जोड़ी वृषण होते हैं।",
+            "मूत्रजनन प्रणाली में किडनी एवं मूत्रजनन नलिकाएं शामिल होती हैं।",
+            "क्लोएका निषेचन एवं विकास के स्थान के रूप में कार्य करता है।"
+          ],
+          "solution": "मेंढक में मूत्रजनन प्रणाली में किडनी एवं मूत्रजनन नलिकाएं शामिल होती हैं। पुरुष जनन प्रणाली में एक जोड़ी वृषण होते हैं, एवं मादा जनन प्रणाली में एक जोड़ी अंडाशय होते हैं। निषेचन एवं विकास बाहरी रूप से होता है, क्लोएका में नहीं। सही उत्तर यह है कि मूत्रजनन प्रणाली में किडनी एवं मूत्रजनन नलिकाएं शामिल होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological systems.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माकडाच्या अभ्यासाच्या संदर्भात, खालीलपैकी कोणते मूत्रजनन प्रणालीबद्दल खरे आहे?",
+          "choices": [
+            "पुरुष जनन प्रणालीला एक जोडी अंडाशय असतात.",
+            "स्त्री जनन प्रणालीला एक जोडी वृषण असतात.",
+            "मूत्रजनन प्रणालीमध्ये किडनी आणि मूत्रजनन नलिका समाविष्ट असतात.",
+            "क्लोअका अंडास्रवण आणि विकासाचे स्थान असते."
+          ],
+          "solution": "माकडामध्ये मूत्रजनन प्रणालीमध्ये किडनी आणि मूत्रजनन नलिका समाविष्ट असतात. पुरुष जनन प्रणालीमध्ये एक जोडी वृषण असतात आणि स्त्री जनन प्रणालीमध्ये एक जोडी अंडाशय असतात. अंडास्रवण आणि विकास बाह्यरित्या होतो, क्लोअकामध्ये नाही. सही उत्तर म्हणजे मूत्रजनन प्रणालीमध्ये किडनी आणि मूत्रजनन नलिका समाविष्ट असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological systems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the male reproductive system with the female",
+        "Confuses the female reproductive system with the male",
+        null,
+        "Incorrectly states that fertilisation and development occur in the cloaca"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as the urinogenital system in frogs includes the kidneys and urinogenital ducts. The other options reflect common misconceptions about the reproductive and urinary systems in frogs.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student is given a diagram of a frog's internal anatomy and is asked to identify the organ that is responsible for storing and transporting eggs. Which of the following is the correct answer?",
+      "choices": [
+        "Ovary",
+        "Testis",
+        "Uterus",
+        "Oviduct"
+      ],
+      "answerIndex": 3,
+      "solution": "The oviduct is responsible for storing and transporting eggs in a female frog. The ovary produces the eggs, but the oviduct is the organ that transports them. The testis is part of the male reproductive system, and the uterus is not present in frogs. The other options are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को एक मेंढक के आंतरिक शारीरिक विज्ञान के चित्र दिया जाता है और उसे उस अंग की पहचान करने के लिए कहा जाता है जो अंडों के संग्रहण और परिवहन के लिए जिम्मेदार है। निम्नलिखित में से कौन-सा सही उत्तर है?",
+          "choices": [
+            "अंडाशय",
+            "अंडकोशिका",
+            "गर्भाशय",
+            "अंडनाल"
+          ],
+          "solution": "मादा मेंढक में अंडनाल अंडों के संग्रहण और परिवहन के लिए जिम्मेदार होता है। अंडाशय अंडों का उत्पादन करता है, लेकिन अंडनाल वह अंग है जो उन्हें परिवहन करता है। अंडकोशिका पुरुष जनन प्रणाली का हिस्सा होती है, और गर्भाशय मेंढक में नहीं होता है। अन्य विकल्प गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate biological terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला माकडाच्या आंतरिक शारीररचनेचा आकृती दिला जातो आणि त्याला अंडे जमा करण्यासाठी आणि परिवहन करण्यासाठी जबाबदार अवयव ओळखण्यास सांगितले जाते. खालीलपैकी कोणते बरोबर उत्तर आहे?",
+          "choices": [
+            "अंडाशय",
+            "वृषण",
+            "गर्भाशय",
+            "अंडनाल"
+          ],
+          "solution": "माकडाच्या आंतरिक शारीररचनेत अंडनाल अंडे जमा करण्यासाठी आणि परिवहन करण्यासाठी जबाबदार असते. अंडाशय अंडे तयार करते, परंतु अंडनाल हा अंडे परिवहन करण्यासाठी जबाबदार अवयव आहे. वृषण हे पुरुष जनन प्रणालीचा भाग आहे, आणि गर्भाशय माकडांमध्ये नसते. इतर विकल्प चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content, with appropriate biological terminology used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the ovary with that of the oviduct",
+        "Misidentifies the male reproductive organ as the female one",
+        "Misconceives the presence of a uterus in frogs",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The oviduct is indeed responsible for transporting eggs in frogs. The ovary produces eggs, the testis is male, and frogs lack a uterus.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the significance of the frog's ability to change its skin color?",
+      "choices": [
+        "It helps in regulating body temperature",
+        "It helps in attracting mates",
+        "It helps in avoiding predators",
+        "It helps in digestion"
+      ],
+      "answerIndex": 2,
+      "solution": "The ability to change skin color helps the frog blend into its surroundings, making it harder for predators to spot. This is a defense mechanism against being eaten. The other options are incorrect because skin color change does not affect body temperature, mating behavior, or the digestive process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंढक के त्वचा के रंग बदलने की क्षमता का क्या महत्व है?",
+          "choices": [
+            "यह शरीर के तापमान के नियमन में सहायता करता है",
+            "यह जनन भागीदार को आकर्षित करने में सहायता करता है",
+            "यह शिकारियों से बचने में सहायता करता है",
+            "यह पाचन में सहायता करता है"
+          ],
+          "solution": "त्वचा के रंग बदलने की क्षमता मेंढक को अपने आसपास के वातावरण में मिल जाने में सहायता करती है, जिससे शिकारी उसे देखने में कठिनाई होती है। यह खाने के लिए मारे जाने से बचने के लिए एक रक्षा युक्ति है। अन्य विकल्प गलत हैं क्योंकि त्वचा के रंग बदलना शरीर के तापमान, जनन व्यवहार या पाचन प्रक्रिया पर प्रभाव नहीं डालता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माकडाच्या त्वचेच्या रंग बदलण्याच्या क्षमतेचा काय अर्थ आहे?",
+          "choices": [
+            "त्वचेच्या रंगाच्या बदलामुळे शरीराचे तापमान नियंत्रित होते",
+            "त्वचेच्या रंगाच्या बदलामुळे जोडीदार आकर्षित होतात",
+            "त्वचेच्या रंगाच्या बदलामुळे शिकारी टाळली जाते",
+            "त्वचेच्या रंगाच्या बदलामुळे पचन होते"
+          ],
+          "solution": "माकडाच्या त्वचेच्या रंग बदलण्याची क्षमता त्याला आवरणाशी जुळवून घेण्यास मदत करते, ज्यामुळे शिकारी त्याला ओळखू शकत नाहीत. हा खाद्याच्या खात्रीशिवाय बचावाचा एक रक्षणात्मक यंत्रणा आहे. इतर विकल्प अयोग्य आहेत कारण त्वचेच्या रंग बदलाचा शरीराच्या तापमानावर, जोडीदार निवडेच्या वागण्यावर किंवा पचन प्रक्रियेवर परिणाम होत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains in the same position (option 2). All distractors remain incorrect in the translated context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses color change with temperature regulation",
+        "Confuses the purpose of color with mating",
+        null,
+        "Misunderstands the function of skin color"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the frog's ability to change skin color is primarily for camouflage and avoiding predators. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7",
+            "7.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student is given a diagram of a frog's internal anatomy and is asked to identify the organ that is responsible for the production of bile. Which of the following would be the most accurate explanation for the correct answer?",
+      "choices": [
+        "The liver is responsible for the production of bile.",
+        "The pancreas is responsible for the production of bile.",
+        "The stomach is responsible for the production of bile.",
+        "The intestine is responsible for the production of bile."
+      ],
+      "answerIndex": 0,
+      "solution": "The liver is responsible for the production of bile in the frog's digestive system. The pancreas produces enzymes, the stomach digests food, and the intestine absorbs nutrients. The correct answer is the liver, as it is the organ that produces bile, which is essential for the digestion of fats.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को एक मेंढक के आंतरिक शारीरिक विन्यास के चित्र दिया जाता है और उसे वह अंग पहचानने के लिए कहा जाता है जो पित्त के उत्पादन के लिए जिम्मेदार है। निम्नलिखित में से कौन सा सबसे सटीक स्पष्टीकरण सही उत्तर के लिए होगा?",
+          "choices": [
+            "यकृत पित्त के उत्पादन के लिए जिम्मेदार है।",
+            "अग्नाशय पित्त के उत्पादन के लिए जिम्मेदार है।",
+            "आमाशय पित्त के उत्पादन के लिए जिम्मेदार है।",
+            "आंत पित्त के उत्पादन के लिए जिम्मेदार है।"
+          ],
+          "solution": "मेंढक के पाचन तंत्र में यकृत पित्त के उत्पादन के लिए जिम्मेदार है। अग्नाशय एंजाइम उत्पन्न करता है, आमाशय भोजन का पाचन करता है और आंत पोषक तत्वों का अवशोषण करती है। सही उत्तर यकृत है, क्योंकि यह वह अंग है जो पित्त का उत्पादन करता है, जो वसा के पाचन के लिए आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English content with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला बापटाच्या आंतरिक अवयवांचा आकृती दिला जातो आणि त्याला अवयव ओळखण्यास सांगितले जाते जो बाइल उत्पादनासाठी जबाबदार आहे. खालीलपैकी कोणते उत्तर सही उत्तराचे सर्वात अचूक स्पष्टीकरण असेल?",
+          "choices": [
+            "यकृत बाइल उत्पादनासाठी जबाबदार आहे.",
+            "अग्न्याशय बाइल उत्पादनासाठी जबाबदार आहे.",
+            "आतडे बाइल उत्पादनासाठी जबाबदार आहे.",
+            "मलाशय बाइल उत्पादनासाठी जबाबदार आहे."
+          ],
+          "solution": "बापटाच्या पाचक प्रणालीमध्ये यकृत बाइल उत्पादनासाठी जबाबदार आहे. अग्न्याशय एन्झाइम उत्पादन करतो, आतडे खाद्य पाचन करते आणि मलाशय पोषक तत्वांचे अवशोषण करते. सही उत्तर यकृत आहे, कारण ते वस्तूंच्या पाचनासाठी आवश्यक असलेल्या बाइल उत्पादन करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi anatomical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the pancreas with bile production",
+        "Confuses the stomach's role with bile production",
+        "Confuses the intestine's role with bile production"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with biological knowledge. The liver is indeed the organ responsible for bile production in frogs, and the other options represent common misconceptions about the functions of the pancreas, stomach, and intestine.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7",
+            "7.2"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:39:59.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

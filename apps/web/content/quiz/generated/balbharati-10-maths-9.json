@@ -1,0 +1,979 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 9 — Circle",
+  "name": "Circle",
+  "slug": "balbharati-maths-10-circle",
+  "summary": "A circle is a closed curve with all points at the same distance from the center.",
+  "position": 9,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 9 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 3) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 9 - वृत्त",
+      "summary": "एक वृत्त एक बंद वक्र होता है जिसके सभी बिंदु केंद्र से एक ही दूरी पर होते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 9 - वर्तुळ",
+      "summary": "वर्तुळ हे एक बंद वक्र असते ज्याच्या सर्व बिंदू त्याच्या केंद्रापासून एकसारख्या अंतरावर असतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T18:13:49.211Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the angle whose vertex lies on the circle and whose arms intersect the circle at two points?",
+      "choices": [
+        "Inscribed angle",
+        "Central angle",
+        "Exterior angle",
+        "Acute angle"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Inscribed angle' because it is defined as an angle with its vertex on the circle and its sides intersecting the circle at two points. A central angle has its vertex at the center of the circle, not on the circumference. An exterior angle refers to an angle formed by one side of a polygon and the extension of an adjacent side, and an acute angle is classified by its measure being less than 90 degrees, not by its position relative to a circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वह कोण का नाम क्या है जिसका शीर्ष वृत्त पर होता है और जिसके दोनों भुजाएं वृत्त को दो बिंदुओं पर प्रतिच्छेद करती हैं?",
+          "choices": [
+            "अंतर्गत कोण",
+            "केंद्रीय कोण",
+            "बाह्य कोण",
+            "न्यून कोण"
+          ],
+          "solution": "सही उत्तर 'अंतर्गत कोण' है क्योंकि इसे एक कोण के रूप में परिभाषित किया जाता है जिसका शीर्ष वृत्त पर होता है और इसकी भुजाएं वृत्त को दो बिंदुओं पर प्रतिच्छेद करती हैं। एक केंद्रीय कोण का शीर्ष वृत्त के केंद्र पर होता है, न कि वृत्त की परिधि पर। एक बाह्य कोण एक बहुभुज के एक भुजा और एक आसन्न भुजा के विस्तार द्वारा बनाया गया कोण होता है, और एक न्यून कोण इसके माप के कारण कम या बराबर 90 डिग्री होता है, न कि वृत्त के संबंध में इसकी स्थिति के कारण।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळावरील शिरोबिंदू असलेल्या कोनाचे नाव काय आहे आणि त्याच्या बाजू वर्तुळाला दोन बिंदूंवर छेदतात?",
+          "choices": [
+            "अंतर्लिखित कोन",
+            "केंद्रीय कोन",
+            "बाह्य कोन",
+            "तीव्र कोन"
+          ],
+          "solution": "बरोबर उत्तर 'अंतर्लिखित कोन' आहे कारण त्याचा शिरोबिंदू वर्तुळावर असतो आणि त्याच्या बाजू वर्तुळाला दोन बिंदूंवर छेदतात. केंद्रीय कोनाचा शिरोबिंदू वर्तुळाच्या केंद्रावर असतो, नक्कीच वर्तुळाच्या परिघावर नाही. बाह्य कोन म्हणजे बहुभुजाच्या एका बाजू आणि जवळच्या बाजूच्या विस्तारित बाजूने तयार होणारा कोन आहे, आणि तीव्र कोन हा त्याच्या मापानुसार वर्गीकृत केला जातो, जो 90 अंशांपेक्षा कमी असतो, वर्तुळाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses inscribed angle with central angle",
+        "Misunderstands the definition of an inscribed angle",
+        "Incorrectly identifies the type of angle based on its measure, not its position on the circle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 'Inscribed angle' as it matches the definition given in the question. The other options are clearly incorrect and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 32,
+          "pageStart": 74,
+          "pageEnd": 76,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 33,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 34,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the measure of an angle formed by two intersecting chords inside a circle?",
+      "choices": [
+        "Half the sum of the intercepted arcs",
+        "Half the sum of the intercepted arcs minus the diameter",
+        "Equal to the measure of the intercepted arc",
+        "Twice the measure of the intercepted arc"
+      ],
+      "answerIndex": 0,
+      "solution": "The measure of an angle formed by two intersecting chords inside a circle is half the sum of the measures of the arcs intercepted by the angle and its vertical opposite. This is a geometric property based on the relationship between angles and arcs in a circle. The other options incorrectly describe different relationships, such as involving the diameter or directly equating the angle to an arc measure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त के अंदर दो प्रतिच्छेदी जीवाओं द्वारा बने कोण का माप क्या होता है?",
+          "choices": [
+            "अंतरित चापों के योग का आधा",
+            "अंतरित चापों के योग का आधा घटाकर व्यास",
+            "अंतरित चाप के माप के बराबर",
+            "अंतरित चाप के माप का दोगुना"
+          ],
+          "solution": "एक वृत्त के अंदर दो प्रतिच्छेदी जीवाओं द्वारा बने कोण का माप अंतरित चापों के मापों के योग का आधा होता है। यह वृत्त में कोणों और चापों के बीच संबंध पर आधारित एक ज्यामितीय गुण है। अन्य विकल्प व्यास या चाप माप के सीधे संबंध के बारे में गलत वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate geometric terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वृत्तात दोन छेदकांमुळे तयार होणाऱ्या कोनाचे माप किती असते?",
+          "choices": [
+            "अंतर्गत चापांच्या बेरजेच्या अर्ध्याइतके",
+            "अंतर्गत चापांच्या बेरजेच्या अर्ध्याइतके आणि व्यासाच्या बेरजेच्या अर्ध्याइतके",
+            "अंतर्गत चापाच्या मापाइतके",
+            "अंतर्गत चापाच्या मापाच्या दुप्पट"
+          ],
+          "solution": "एका वृत्तात दोन छेदकांमुळे तयार होणाऱ्या कोनाचे माप छेदकांद्वारे अंतर्गत केलेल्या चापांच्या मापांच्या बेरजेच्या अर्ध्याइतके असते. ही ज्यामितीय गुणधर्म वृत्तातील कोन आणि चापांमधील संबंधावर आधारित असते. इतर विकल्प व्यासाच्या बेरजेच्या अर्ध्याइतके किंवा लगतच्या चापाच्या मापाशी संबंधित असलेल्या चुकीच्या संबंधांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'छेदक' (chord), 'चाप' (arc), and 'व्यास' (diameter) are appropriately used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A student might confuse the formula with another and incorrectly subtract the diameter instead of considering only the arcs.",
+        "confuses with the angle formed outside the circle",
+        "confuses with the measure of an inscribed angle\",\"confuses with the measure of a central angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the measure of an angle formed by two intersecting chords inside a circle is indeed half the sum of the intercepted arcs. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 35,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 36,
+          "pageStart": 82,
+          "pageEnd": 85,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 37,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the relationship between a tangent and the radius at the point of contact?",
+      "choices": [
+        "They are perpendicular",
+        "They are parallel",
+        "They are equal in length",
+        "They intersect at the center"
+      ],
+      "answerIndex": 0,
+      "solution": "The tangent to a circle at any point forms a right angle with the radius drawn to that point, making them perpendicular. This geometric property is fundamental and does not depend on any specific text. Parallel lines never meet, equal length is not a general rule for tangents and radii, and intersection at the center is incorrect because the tangent does not pass through the center.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्पर्श रेखा और स्पर्श बिंदु पर त्रिज्या के बीच क्या संबंध है?",
+          "choices": [
+            "वे लंबवत होते हैं",
+            "वे समांतर होते हैं",
+            "वे लंबाई में बराबर होते हैं",
+            "वे केंद्र पर प्रतिच्छेद करते हैं"
+          ],
+          "solution": "किसी वृत्त की किसी बिंदु पर स्पर्श रेखा उस बिंदु पर खींची गई त्रिज्या के साथ समकोण बनाती है, जिसके कारण वे लंबवत होते हैं। यह ज्यामितीय गुण आधारभूत है और किसी विशिष्ट पाठ्यपुस्तक पर निर्भर नहीं करता है। समांतर रेखाएं कभी मिलती नहीं हैं, लंबाई में बराबर होना स्पर्श रेखा और त्रिज्या के लिए एक सामान्य नियम नहीं है और केंद्र पर प्रतिच्छेद करना गलत है क्योंकि स्पर्श रेखा केंद्र से नहीं गुजरती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate geometric terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वक्र आणि स्पर्श बिंदूवर त्रिज्येचा संबंध काय आहे?",
+          "choices": [
+            "ते लंब आहेत",
+            "ते समांतर आहेत",
+            "त्यांची लांबी समान आहे",
+            "ते केंद्रावर छेदतात"
+          ],
+          "solution": "कोणत्याही बिंदूवर वृत्ताला स्पर्श करणारा स्पर्शक त्या बिंदूवर खींचलेल्या त्रिज्येशी समकोन बनवतो, ज्यामुळे ते लंब असतात. ही भौमितिक गुणधर्म मूलभूत आहे आणि कोणत्याही विशिष्ट पाठ्यपुस्तकावर अवलंबून नाही. समांतर रेषा कधीही भेटत नाहीत, समान लांबी हा स्पर्शक आणि त्रिज्या साठी सामान्य नियम नाही आणि केंद्रावर छेदतात हे चुकीचे आहे कारण स्पर्शक केंद्रातून जात नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate geometric terminology as taught in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "misunderstands the geometric relationship between the tangent and the radius",
+        "confuses the properties of tangents with those of chords",
+        "incorrectly assumes a different geometric relationship between the tangent and the radius"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the tangent is always perpendicular to the radius at the point of contact. The author's reasoning aligns with standard geometric principles, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 23,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 24,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 25,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of an angle inscribed in a semicircle?",
+      "choices": [
+        "30°",
+        "60°",
+        "90°",
+        "180°"
+      ],
+      "answerIndex": 2,
+      "solution": "According to the corollary of the inscribed angle theorem, an angle inscribed in a semicircle is a right angle, which measures 90°. The option 30° is incorrect because it does not correspond to a right angle. The option 60° is incorrect because it does not correspond to a right angle. The option 180° is incorrect because it represents a straight line, not an angle inscribed in a semicircle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अर्धवृत्त में अंकित कोण का माप क्या है?",
+          "choices": [
+            "30°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "solution": "अंकित कोण प्रमेय के अनुसार, एक अर्धवृत्त में अंकित कोण एक समकोण होता है, जिसका माप 90° होता है। 30° विकल्प गलत है क्योंकि यह समकोण के अनुरूप नहीं है। 60° विकल्प गलत है क्योंकि यह समकोण के अनुरूप नहीं है। 180° विकल्प गलत है क्योंकि यह एक सीधी रेखा का प्रतिनिधित्व करता है, न कि एक अर्धवृत्त में अंकित कोण का।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धवृत्तात अंकित कोनाचे माप किती असते?",
+          "choices": [
+            "30°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "solution": "अंकित कोनाच्या सिद्धांताच्या अनुसूचीनुसार, अर्धवृत्तात अंकित कोन हा समकोन असतो, जो 90° मापाचा असतो. 30° चा विकल्प चुकीचा आहे कारण हा समकोनाशी जुळत नाही. 60° चा विकल्प चुकीचा आहे कारण हा समकोनाशी जुळत नाही. 180° चा विकल्प चुकीचा आहे कारण हा एक सरळ रेषा दर्शवतो, जो अर्धवृत्तात अंकित कोन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes a 30° angle",
+        "incorrectly assumes a 60° angle",
+        null,
+        "confuses a straight line with an inscribed angle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 90°, as an angle inscribed in a semicircle is always a right angle. The distractors represent common misconceptions, such as confusing 30°, 60°, or 180° with the correct measure.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 32,
+          "pageStart": 74,
+          "pageEnd": 76,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 33,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 34,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a circle, if the measure of a minor arc is 120°, what is the measure of its corresponding major arc?",
+      "choices": [
+        "240°",
+        "120°",
+        "180°",
+        "360°"
+      ],
+      "answerIndex": 0,
+      "solution": "The measure of a major arc is calculated as 360° minus the measure of its corresponding minor arc. Since the minor arc is 120°, the major arc is 360° - 120° = 240°. The option 120° is the measure of the minor arc, 180° is a semicircle, and 360° represents the entire circle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त में, यदि एक लघु चाप का माप 120° है, तो इसके संगत प्रमुख चाप का माप क्या है?",
+          "choices": [
+            "240°",
+            "120°",
+            "180°",
+            "360°"
+          ],
+          "solution": "प्रमुख चाप का माप 360° में से इसके संगत लघु चाप के माप को घटाकर निकाला जाता है। चूंकि लघु चाप 120° है, इसलिए प्रमुख चाप 360° - 120° = 240° होगा। विकल्प 120° लघु चाप के माप के बराबर है, 180° एक अर्धवृत्त है और 360° पूरे वृत्त के बराबर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळात, जर लहान चापाचे माप 120° असेल, तर त्याच्या संगत मोठ्या चापाचे माप किती असेल?",
+          "choices": [
+            "240°",
+            "120°",
+            "180°",
+            "360°"
+          ],
+          "solution": "मोठ्या चापाचे माप 360° वजा त्याच्या संगत लहान चापाचे माप असे गणले जाते. जर लहान चाप 120° असेल तर मोठा चाप 360° - 120° = 240° असेल. विकल्प 120° हा लहान चापाचे माप आहे, 180° हा अर्धवर्तुळ आहे आणि 360° हे पूर्ण वर्तुळ दर्शवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses major arc with minor arc",
+        "Does not subtract from 360°",
+        "Thinks a semicircle is the major arc"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning is sound and aligns with standard geometric principles.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 29,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 30,
+          "pageStart": 70,
+          "pageEnd": 72,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 31,
+          "pageStart": 72,
+          "pageEnd": 74,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a circle, two chords intersect inside the circle. If one chord is divided into segments of 4 cm and 6 cm, and the other chord is divided into segments of 3 cm and x cm, what is the value of x?",
+      "choices": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the theorem of intersecting chords, the product of the segments of one chord is equal to the product of the segments of the other chord. So, 4 × 6 = 3 × x, which gives 24 = 3x. Solving for x, we get x = 8. The option '6' is incorrect because it assumes the segments are added instead of multiplied. The option '10' is incorrect because it misapplies the theorem. The option '12' is incorrect because it multiplies 4 and 3 instead of 4 and 6.",
+      "checkExpr": "24/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त में दो जीवाएँ वृत्त के अंदर प्रतिच्छेद करती हैं। यदि एक जीवा 4 सेमी और 6 सेमी के खंडों में विभाजित होती है, और दूसरी जीवा 3 सेमी और x सेमी के खंडों में विभाजित होती है, तो x का मान क्या है?",
+          "choices": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "solution": "प्रतिच्छेदी जीवा के प्रमेय के अनुसार, एक जीवा के खंडों का गुणनफल दूसरी जीवा के खंडों के गुणनफल के बराबर होता है। अतः 4 × 6 = 3 × x, जिससे 24 = 3x प्राप्त होता है। x के लिए हल करने पर, हमें x = 8 प्राप्त होता है। विकल्प '6' गलत है क्योंकि यह खंडों को जोड़ने के बजाय गुणा करने के बारे में मान लेता है। विकल्प '10' गलत है क्योंकि यह प्रमेय के गलत उपयोग के कारण है। विकल्प '12' गलत है क्योंकि यह 4 और 3 के गुणन के बजाय 4 और 6 के गुणन को लेता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळात दोन जीवा वर्तुळाअंतर्गत छेदतात. जर एका जीवेचे खंड 4 सेंमी आणि 6 सेंमी असतील, आणि दुसर्‍या जीवेचे खंड 3 सेंमी आणि x सेंमी असतील, तर x ची किंमत काय असेल?",
+          "choices": [
+            "6",
+            "8",
+            "10",
+            "12"
+          ],
+          "solution": "छेदक जीवांच्या थ्योरमनुसार, एका जीवेच्या खंडांचा गुणाकार दुसर्‍या जीवेच्या खंडांच्या गुणाकारासारखा असतो. म्हणून, 4 × 6 = 3 × x, जे 24 = 3x देते. x चे समाधान करून, आपल्याला x = 8 मिळते. '6' ची निवड चूक असेल कारण ती खंड जोडण्याचा असा अंदाज घेते. '10' ची निवड चूक असेल कारण ती थ्योरमचा चुकीचा अवलंब करते. '12' ची निवड चूक असेल कारण ती 4 आणि 3 चा गुणाकार करते नाही तर 4 आणि 6 चा गुणाकार करते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options correctly align with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the segments instead of multiplying",
+        null,
+        "incorrectly applies the theorem",
+        "multiplies the wrong segments"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the intersecting chords theorem. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 38,
+          "pageStart": 87,
+          "pageEnd": 90,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 39,
+          "pageStart": 90,
+          "pageEnd": 93,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 40,
+          "pageStart": 93,
+          "pageEnd": 95,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a circle, if two points on a line subtend equal angles at two distinct points on the same side of the line, what can be concluded about the four points?",
+      "choices": [
+        "They form a triangle",
+        "They are collinear",
+        "They are concyclic",
+        "They are perpendicular"
+      ],
+      "answerIndex": 2,
+      "solution": "According to the theorem, if two points on a line subtend equal angles at two distinct points on the same side of the line, then the four points are concyclic. The option 'They form a triangle' is incorrect because the points may not form a triangle. The option 'They are collinear' is incorrect because collinearity means all points lie on the same line, which is not stated. The option 'They are perpendicular' is unrelated to the theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त में, यदि एक रेखा पर दो बिंदु रेखा के एक ही ओर दो अलग-अलग बिंदुओं पर समान कोण अंतरित करते हैं, तो चार बिंदुओं के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "वे एक त्रिभुज बनाते हैं",
+            "वे सरेख हैं",
+            "वे चक्रीय हैं",
+            "वे लंबवत हैं"
+          ],
+          "solution": "एक प्रमेय के अनुसार, यदि एक रेखा पर दो बिंदु रेखा के एक ही ओर दो अलग-अलग बिंदुओं पर समान कोण अंतरित करते हैं, तो चार बिंदु चक्रीय होते हैं। विकल्प 'वे एक त्रिभुज बनाते हैं' गलत है क्योंकि बिंदु एक त्रिभुज नहीं बना सकते। विकल्प 'वे सरेख हैं' गलत है क्योंकि सरेखता का अर्थ है कि सभी बिंदु एक ही रेखा पर हैं, जो कि कहा नहीं गया है। विकल्प 'वे लंबवत हैं' प्रमेय से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळात, जर एका रेषेवरील दोन बिंदू रेषेच्या एकाच बाजूस असलेल्या दोन वेगवेगळ्या बिंदूंवर समान कोन अंकित करतात, तर चार बिंदूंबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते त्रिकोण बनवतात",
+            "ते सरळरेषीय असतात",
+            "ते एकवर्तुळीय असतात",
+            "ते लंब असतात"
+          ],
+          "solution": "सिद्धांतानुसार, जर एका रेषेवरील दोन बिंदू रेषेच्या एकाच बाजूस असलेल्या दोन वेगवेगळ्या बिंदूंवर समान कोन अंकित करतात, तर चार बिंदू एकवर्तुळीय असतात. 'ते त्रिकोण बनवतात' हा विकल्प चुकीचा आहे कारण बिंदू त्रिकोण बनवू शकत नाहीत. 'ते सरळरेषीय असतात' हा विकल्प चुकीचा आहे कारण सरळरेषीयतेचा अर्थ असा आहे की सर्व बिंदू एका रेषेवर असतात, जे वर्णन केलेले नाही. 'ते लंब असतात' हा विकल्प तत्त्वाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes a triangle",
+        "misunderstands collinearity",
+        null,
+        "confuses perpendicularity with concyclicity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the circle theorem that states if two points on a line subtend equal angles at two distinct points on the same side of the line, then the four points are concyclic. The reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 32,
+          "pageStart": 74,
+          "pageEnd": 76,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 33,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 34,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a quadrilateral has opposite angles that are supplementary, what can be concluded about the quadrilateral?",
+      "choices": [
+        "It is a parallelogram",
+        "It is cyclic",
+        "It is a rectangle",
+        "It is a square"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the converse of the cyclic quadrilateral theorem, if a pair of opposite angles of a quadrilateral is supplementary, then the quadrilateral is cyclic. The option 'It is a parallelogram' is incorrect because not all parallelograms are cyclic. The option 'It is a rectangle' is incorrect because not all rectangles are cyclic. The option 'It is a square' is incorrect because not all squares are cyclic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चतुर्भुज के सम्मुख कोण संपूरक होते हैं, तो चतुर्भुज के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक समांतर चतुर्भुज है",
+            "यह एक चक्रीय चतुर्भुज है",
+            "यह एक आयत है",
+            "यह एक वर्ग है"
+          ],
+          "solution": "चक्रीय चतुर्भुज प्रमेय के विलोम के अनुसार, यदि एक चतुर्भुज के एक जोड़े सम्मुख कोण संपूरक होते हैं, तो चतुर्भुज चक्रीय होता है। विकल्प 'यह एक समांतर चतुर्भुज है' गलत है क्योंकि सभी समांतर चतुर्भुज चक्रीय नहीं होते। विकल्प 'यह एक आयत है' गलत है क्योंकि सभी आयत चक्रीय नहीं होते। विकल्प 'यह एक वर्ग है' गलत है क्योंकि सभी वर्ग चक्रीय नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौकोनाचे विरुद्ध कोन अनुलोमी असतील, तर चौकोनाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो समांतर चौकोन आहे",
+            "तो वृत्तीय आहे",
+            "तो आयत आहे",
+            "तो चौरस आहे"
+          ],
+          "solution": "वृत्तीय चौकोनाच्या थ्योरमच्या व्यस्तानुसार, जर चौकोनाच्या विरुद्ध कोनांचा एक जोडा अनुलोमी असेल, तर तो चौकोन वृत्तीय असतो. विकल्प 'तो समांतर चौकोन आहे' अयोग्य आहे कारण सर्व समांतर चौकोन वृत्तीय नसतात. विकल्प 'तो आयत आहे' अयोग्य आहे कारण सर्व आयत वृत्तीय नसतात. विकल्प 'तो चौरस आहे' अयोग्य आहे कारण सर्व चौरस वृत्तीय नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses parallelogram with cyclic quadrilateral",
+        null,
+        "misunderstands the properties of rectangles",
+        "confuses squares with cyclic quadrilaterals"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the converse of the cyclic quadrilateral theorem. However, the author's reasoning for the incorrect options is flawed: rectangles and squares are cyclic, so the reasoning that they 'are not cyclic' is incorrect.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 32,
+          "pageStart": 74,
+          "pageEnd": 76,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 33,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 34,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A circle has a tangent and a secant. The measure of the angle between the tangent and the secant is 37°, and the intercepted arc measures 74°. What is the relationship between the angle and the arc?",
+      "choices": [
+        "The angle is half the arc.",
+        "The angle is equal to the arc.",
+        "The angle is double the arc.",
+        "The angle is one-third of the arc."
+      ],
+      "answerIndex": 0,
+      "solution": "The angle formed by a tangent and a secant is half the measure of the intercepted arc. Since the angle is 37° and the arc is 74°, the angle is indeed half the arc. The other options incorrectly suggest different relationships between the angle and the arc, such as equality or doubling, which do not align with geometric principles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त में एक स्पर्श रेखा और एक छेदक रेखा है। स्पर्श रेखा और छेदक रेखा के बीच के कोण का माप 37° है, और अंतर्गत चाप का माप 74° है। कोण और चाप के बीच संबंध क्या है?",
+          "choices": [
+            "कोण चाप का आधा है।",
+            "कोण चाप के बराबर है।",
+            "कोण चाप का दुगुना है।",
+            "कोण चाप का एक तिहाई है।"
+          ],
+          "solution": "स्पर्श रेखा और छेदक रेखा द्वारा बना कोण अंतर्गत चाप के माप का आधा होता है। चूंकि कोण 37° है और चाप 74° है, कोण वास्तव में चाप का आधा है। अन्य विकल्प गलत रूप से कोण और चाप के बीच अन्य संबंधों का सुझाव देते हैं, जैसे समानता या दुगुना, जो ज्यामितीय सिद्धांतों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate geometric terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या स्पर्श रेषा आणि काटकोन रेषेच्या दरम्यान अंशाचे मोजमाप 37° आहे, आणि अंतर्गत चापाचे मोजमाप 74° आहे. खुर्ची आणि चाप दरम्यानचे संबंध काय आहे?",
+          "choices": [
+            "खुर्ची चापाच्या अर्ध्या आहे.",
+            "खुर्ची चापासारखी आहे.",
+            "खुर्ची चापाच्या दुप्पट आहे.",
+            "खुर्ची चापाच्या तृतीयांश आहे."
+          ],
+          "solution": "स्पर्श रेषा आणि काटकोन रेषेने तयार केलेला कोन अंतर्गत चापाच्या अर्ध्या आहे. खुर्ची 37° आहे आणि चाप 74° आहे, तर खुर्ची खालच्या चापाच्या अर्ध्या आहे. इतर विकल्प खुर्ची आणि चाप दरम्यान विचित्र संबंध सूचित करतात, जसे की समानता किंवा दुप्पट, जे भूमितीच्या सिद्धांताशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geometric terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the relationship with equality",
+        "mistakenly doubles the arc measure",
+        "misunderstands the proportional relationship"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the theorem that the angle between a tangent and a secant is half the measure of the intercepted arc. The given values (37° and 74°) confirm this relationship.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 35,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 36,
+          "pageStart": 82,
+          "pageEnd": 85,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 37,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A circle is inscribed in a parallelogram. What type of parallelogram must it be?",
+      "choices": [
+        "rectangle",
+        "rhombus",
+        "square",
+        "trapezium"
+      ],
+      "answerIndex": 1,
+      "solution": "A circle can be inscribed in a parallelogram only if the parallelogram is a rhombus, because all sides must be equal for the circle to touch all four sides. The option 'rectangle' is incorrect because a circle cannot be inscribed in a rectangle unless it is a square. The option 'square' is incorrect because it is a specific case of a rhombus. The option 'trapezium' is incorrect because a circle cannot be inscribed in a trapezium unless it is a special type.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चक्र एक समांतर चतुर्भुज में अंकित किया गया है। यह आवश्यक रूप से किस प्रकार का समांतर चतुर्भुज होना चाहिए?",
+          "choices": [
+            "आयत",
+            "समचतुर्भुज",
+            "वर्ग",
+            "समलंब चतुर्भुज"
+          ],
+          "solution": "केवल जब समांतर चतुर्भुज एक समचतुर्भुज होता है तभी एक वृत्त उसमें अंकित किया जा सकता है, क्योंकि सभी भुजाओं के बराबर होने की आवश्यकता होती है ताकि वृत्त सभी चार भुजाओं को स्पर्श कर सके। विकल्प 'आयत' गलत है क्योंकि एक आयत में एक वृत्त तभी अंकित किया जा सकता है जब वह एक वर्ग हो। विकल्प 'वर्ग' गलत है क्योंकि यह एक समचतुर्भुज का विशेष मामला है। विकल्प 'समलंब चतुर्भुज' गलत है क्योंकि एक समलंब चतुर्भुज में एक वृत्त तभी अंकित किया जा सकता है जब यह एक विशेष प्रकार का हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium math context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वर्तुळ एका समांतर चौकोनामध्ये अंकित केले आहे. ते समांतर चौकोन कोणत्या प्रकारचा असावा?",
+          "choices": [
+            "आयत",
+            "समभुज",
+            "वर्ग",
+            "समलंब"
+          ],
+          "solution": "एक वर्तुळ समांतर चौकोनामध्ये अंकित केले जाऊ शकते केवळ तेव्हाच जेव्हा समांतर चौकोन समभुज असेल, कारण सर्व बाजू बरोबर असाव्यात जेणेकरून वर्तुळ सर्व चार बाजूंना स्पर्श करू शकेल. आयत अयोग्य आहे कारण एक वर्तुळ आयतामध्ये अंकित करता येत नाही जेव्हा तो वर्ग नसेल. वर्ग अयोग्य आहे कारण तो समभुजाचा विशिष्ट उदाहरण आहे. समलंब अयोग्य आहे कारण एक वर्तुळ समलंबामध्ये अंकित करता येत नाही जेव्हा तो विशिष्ट प्रकार नसेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "a circle can only be inscribed in a square",
+        null,
+        "a square is a specific case of a rhombus",
+        "a circle cannot be inscribed in a trapezium"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A circle can only be inscribed in a parallelogram if all sides are equal, making it a rhombus. The author's reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 38,
+          "pageStart": 87,
+          "pageEnd": 90,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 39,
+          "pageStart": 90,
+          "pageEnd": 93,
+          "headingPath": [
+            "3. Circle"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 40,
+          "pageStart": 93,
+          "pageEnd": 95,
+          "headingPath": [
+            "3. Circle"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:13:49.211Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

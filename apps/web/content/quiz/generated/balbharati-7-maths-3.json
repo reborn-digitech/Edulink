@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:15:56.591Z",
+  "generatedAt": "2026-11-07T09:21:06.375Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -859,6 +859,798 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T10:42:44.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the HCF of 120 and 150?",
+      "choices": [
+        "30",
+        "25",
+        "20",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The HCF of 120 and 150 is the product of the common prime factors. The common prime factors are 2, 3, and 5, so HCF = 2 × 3 × 5 = 30. The other options are incorrect because they don't include all the common factors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "120 और 150 का एचसीएफ क्या है?",
+          "choices": [
+            "30",
+            "25",
+            "20",
+            "15"
+          ],
+          "solution": "120 और 150 का एचसीएफ सामान्य अभाज्य गुणनखंडों का गुणनफल है। सामान्य अभाज्य गुणनखंड 2, 3 और 5 हैं, अतः एचसीएफ = 2 × 3 × 5 = 30। अन्य विकल्प गलत हैं क्योंकि वे सभी सामान्य गुणनखंड नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms like 'HCF' and 'prime factors' are correctly rendered in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "120 आणि 150 चा एचसीएफ किती आहे?",
+          "choices": [
+            "30",
+            "25",
+            "20",
+            "15"
+          ],
+          "solution": "120 आणि 150 चा एचसीएफ सामाईक अविभाज्य अवयवांच्या गुणाकाराने मिळतो. सामाईक अविभाज्य अवयव 2, 3 आणि 5 आहेत, म्हणून एचसीएफ = 2 × 3 × 5 = 30. इतर विकल्प चुकीचे आहेत कारण ते सर्व सामाईक अवयव समाविष्ट करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Only considers 2 and 3 as common factors",
+        "Only considers 5 as a common factor",
+        "Only considers 2 and 5 as common factors"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The HCF of 120 and 150 is indeed 30, as it is the product of the common prime factors 2, 3, and 5. The reasoning for the distractors is also valid, as they reflect common misconceptions about which factors to include in the HCF.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the LCM of 24 and 36?",
+      "choices": [
+        "72",
+        "48",
+        "36",
+        "24"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the LCM of 24 and 36, factor both numbers: 24 = 2 × 2 × 2 × 3 and 36 = 2 × 2 × 3 × 3. The LCM is the product of the highest powers of all prime factors: 2³ × 3² = 8 × 9 = 72. The correct answer is 72. The option '48' is incorrect because it is not the least common multiple. '36' is a multiple of 24, but not the LCM. '24' is not a multiple of 36.",
+      "checkExpr": "2^3*3^2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "24 और 36 का ल.स.प. क्या है?",
+          "choices": [
+            "72",
+            "48",
+            "36",
+            "24"
+          ],
+          "solution": "24 और 36 का ल.स.प. ज्ञात करने के लिए दोनों संख्याओं के गुणनखंड करें: 24 = 2 × 2 × 2 × 3 और 36 = 2 × 2 × 3 × 3। ल.स.प. सभी अभाज्य गुणनखंडों की उच्चतम घातों के गुणनफल होता है: 2³ × 3² = 8 × 9 = 72। सही उत्तर 72 है। विकल्प '48' गलत है क्योंकि यह सबसे छोटा सामान्य गुणज नहीं है। '36' 24 का गुणज है, लेकिन ल.स.प. नहीं है। '24' 36 का गुणज नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "24 आणि 36 चा ल.सा.अ. किती आहे?",
+          "choices": [
+            "72",
+            "48",
+            "36",
+            "24"
+          ],
+          "solution": "24 आणि 36 चा ल.सा.अ. शोधण्यासाठी, दोन्ही संख्यांचे अविभाज्य अपघटन करा: 24 = 2 × 2 × 2 × 3 आणि 36 = 2 × 2 × 3 × 3. ल.सा.अ. हा सर्व अविभाज्य घटकांच्या उच्चतम घातांचा गुणाकार असतो: 2³ × 3² = 8 × 9 = 72. योग्य उत्तर 72 आहे. '48' अयोग्य आहे कारण ते सर्वात लहान सामाईक गुणिज नाही. '36' हा 24 चा गुणिज आहे, परंतु ल.सा.अ. नाही. '24' हा 36 चा गुणिज नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "chooses a multiple of one of the numbers",
+        "chooses a number that is not a multiple of both",
+        "chooses the smaller number instead of the LCM"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the LCM by taking the highest powers of all prime factors. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the HCF of 28 and 42?",
+      "choices": [
+        "7",
+        "14",
+        "21",
+        "28"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the HCF of 28 and 42, factor both numbers: 28 = 2 × 2 × 7 and 42 = 2 × 3 × 7. The HCF is the product of the common prime factors: 2 × 7 = 14. The correct answer is 14. The option '7' is incorrect because it is not the greatest common factor. '21' is not a factor of 28. '28' is not a factor of 42.",
+      "checkExpr": "2*7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "28 और 42 का एचसीएफ क्या है?",
+          "choices": [
+            "7",
+            "14",
+            "21",
+            "28"
+          ],
+          "solution": "28 और 42 का एचसीएफ ज्ञात करने के लिए, दोनों संख्याओं के गुणनखंड करें: 28 = 2 × 2 × 7 और 42 = 2 × 3 × 7। एचसीएफ सामान्य अभाज्य गुणनखंडों के गुणनफल होता है: 2 × 7 = 14। सही उत्तर 14 है। विकल्प '7' गलत है क्योंकि यह सबसे बड़ा सामान्य गुणनखंड नहीं है। '21' 28 का गुणनखंड नहीं है। '28' 42 का गुणनखंड नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "28 आणि 42 चा एचसीएफ किती आहे?",
+          "choices": [
+            "7",
+            "14",
+            "21",
+            "28"
+          ],
+          "solution": "28 आणि 42 चा एचसीएफ शोधण्यासाठी, दोन्ही संख्यांचे अविभाज्य अपवर्तक घ्या: 28 = 2 × 2 × 7 आणि 42 = 2 × 3 × 7. एचसीएफ हे सामान्य अविभाज्य अपवर्तकांचे गुणाकार आहे: 2 × 7 = 14. योग्य उत्तर 14 आहे. '7' अयोग्य आहे कारण ते सर्वात मोठा सामान्य अपवर्तक नाही. '21' हा 28 चा अपवर्तक नाही. '28' हा 42 चा अपवर्तक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses a common factor but not the greatest",
+        null,
+        "chooses a number that is not a common factor of both",
+        "chooses the larger number instead of the HCF"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the HCF by factoring both numbers and multiplying the common prime factors. The reasoning for each distractor is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the HCF of two numbers is 4 and their LCM is 320, what is the product of the two numbers?",
+      "choices": [
+        "1280",
+        "1200",
+        "1120",
+        "1080"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of the two numbers is equal to the product of their HCF and LCM. So, 4 × 320 = 1280. The other options are incorrect because they don't multiply the HCF and LCM correctly.",
+      "checkExpr": "4*320",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याओं का महत्तम समापवर्तक 4 है और उनका लघुत्तम समापवर्तक 320 है, तो दोनों संख्याओं का गुणनफल क्या है?",
+          "choices": [
+            "1280",
+            "1200",
+            "1120",
+            "1080"
+          ],
+          "solution": "दोनों संख्याओं का गुणनफल उनके महत्तम समापवर्तक और लघुत्तम समापवर्तक के गुणनफल के बराबर होता है। अतः 4 × 320 = 1280। अन्य विकल्प गलत हैं क्योंकि वे महत्तम समापवर्तक और लघुत्तम समापवर्तक को सही तरह से गुणा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्यांचा महत्तम सामान्य अपवर्तक 4 असेल आणि त्यांचा लघुत्तम सामान्य अपवर्त्य 320 असेल, तर दोन संख्यांचा गुणाकार किती असेल?",
+          "choices": [
+            "1280",
+            "1200",
+            "1120",
+            "1080"
+          ],
+          "solution": "दोन संख्यांचा गुणाकार त्यांच्या महत्तम सामान्य अपवर्तक आणि लघुत्तम सामान्य अपवर्त्यच्या गुणाकाराइतका असतो. म्हणून, 4 × 320 = 1280. इतर विकल्प चुकीचे आहेत कारण ते महत्तम सामान्य अपवर्तक आणि लघुत्तम सामान्य अपवर्त्य यांचा गुणाकार चुकीच्या पद्धतीने करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 4 and 320 instead of multiplying",
+        "Multiplies 4 × 300 instead of 4 × 320",
+        "Multiplies 4 × 270 instead of 4 × 320"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the mathematical relationship between HCF, LCM, and the product of two numbers. The reasoning for the distractors is plausible and reflects common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Find the HCF of 24 and 32 using the prime factorisation method.",
+      "choices": [
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "answerIndex": 1,
+      "solution": "The HCF of 24 and 32 is 8. The prime factorisation of 24 is 2 × 2 × 2 × 3 and of 32 is 2 × 2 × 2 × 2 × 2. The common prime factors are 2 × 2 × 2, which equals 8. The other options are incorrect because they do not represent the correct common factors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "24 और 32 का HCF अभाज्य गुणनखंड विधि द्वारा ज्ञात कीजिए।",
+          "choices": [
+            "6",
+            "8",
+            "12",
+            "16"
+          ],
+          "solution": "24 और 32 का HCF 8 है। 24 का अभाज्य गुणनखंड 2 × 2 × 2 × 3 है और 32 का अभाज्य गुणनखंड 2 × 2 × 2 × 2 × 2 है। सामान्य अभाज्य गुणनखंड 2 × 2 × 2 है जो 8 के बराबर है। अन्य विकल्प गलत हैं क्योंकि वे सही सामान्य गुणनखंड नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "24 आणि 32 चा HCF प्राथमिक अविभाज्य घटक पद्धतीने शोधा.",
+          "choices": [
+            "6",
+            "8",
+            "12",
+            "16"
+          ],
+          "solution": "24 आणि 32 चा HCF 8 आहे. 24 चा प्राथमिक अविभाज्य घटक 2 × 2 × 2 × 3 आहे आणि 32 चा 2 × 2 × 2 × 2 × 2 आहे. सामायिक प्राथमिक घटक 2 × 2 × 2 आहेत, जे 8 च्या बरोबर आहे. इतर विकल्प चुकीचे आहेत कारण ते योग्य सामायिक घटक प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Includes an extra 3",
+        null,
+        "Confuses LCM with HCF, thinking the answer is the larger common factor",
+        "Mistakenly takes the larger of the two numbers as the HCF"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the HCF as 8 by finding the common prime factors of 24 and 32. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 18,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 19,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The HCF and LCM of two numbers are 18 and 324 respectively. If one of the numbers is 54, what is the other number?",
+      "choices": [
+        "108",
+        "162",
+        "216",
+        "324"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of the two numbers is equal to the product of their HCF and LCM. So, the other number = (18 × 324) ÷ 54 = 5832 ÷ 54 = 108. The correct answer is 108. The option '162' is incorrect because it is not derived from the correct formula. '216' and '324' are higher and do not satisfy the relationship.",
+      "checkExpr": "(18*324)/54",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो संख्याओं का महत्तम समापवर्तक और लघुत्तम समापवर्तक क्रमशः 18 और 324 हैं। यदि एक संख्या 54 है, तो दूसरी संख्या क्या है?",
+          "choices": [
+            "108",
+            "162",
+            "216",
+            "324"
+          ],
+          "solution": "दोनों संख्याओं का गुणनफल उनके महत्तम समापवर्तक और लघुत्तम समापवर्तक के गुणनफल के बराबर होता है। अतः दूसरी संख्या = (18 × 324) ÷ 54 = 5832 ÷ 54 = 108। सही उत्तर 108 है। विकल्प '162' गलत है क्योंकि इसे सही सूत्र से निकाला नहीं गया है। '216' और '324' उच्च हैं और संबंध को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन संख्यांचे महत्तम सामायिक अपवर्तक आणि लघुतम सामायिक अपवर्त्य क्रमाने 18 आणि 324 आहेत. जर एका संख्येचे मूल्य 54 असेल, तर दुसरी संख्या काय असेल?",
+          "choices": [
+            "108",
+            "162",
+            "216",
+            "324"
+          ],
+          "solution": "दोन संख्यांचा गुणाकार त्यांच्या महत्तम सामायिक अपवर्तक आणि लघुतम सामायिक अपवर्त्यच्या गुणाकाराइतका असतो. म्हणून, दुसरी संख्या = (18 × 324) ÷ 54 = 5832 ÷ 54 = 108. योग्य उत्तर 108 आहे. '162' अयोग्य आहे कारण ते योग्य सूत्राच्या निर्मितीने मिळत नाही. '216' आणि '324' वरचे आहेत आणि ते संबंधाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses LCM and HCF by multiplying the given number by the LCM instead of dividing.",
+        "Confuses LCM with a multiple of the given number instead of using the HCF-LCM product formula",
+        "Confuses LCM with one of the numbers given"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and follows the standard formula for HCF and LCM: product of two numbers = HCF × LCM. The calculation (18 × 324) ÷ 54 = 108 is accurate. The author's reasoning for the wrong options is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The product of two two-digit numbers is 765 and their HCF is 3. What is their LCM?",
+      "choices": [
+        "255",
+        "225",
+        "210",
+        "180"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of the two numbers is equal to the product of their HCF and LCM. So, LCM = 765 ÷ 3 = 255. The other options are incorrect because they don't divide the product by the HCF correctly.",
+      "checkExpr": "765/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो द्विअंकीय संख्याओं का गुणनफल 765 है और उनका महत्तम समापवर्तक 3 है। उनका लघुत्तम समापवर्तक क्या है?",
+          "choices": [
+            "255",
+            "225",
+            "210",
+            "180"
+          ],
+          "solution": "दो संख्याओं का गुणनफल उनके महत्तम समापवर्तक और लघुत्तम समापवर्तक के गुणनफल के बराबर होता है। अतः, लघुत्तम समापवर्तक = 765 ÷ 3 = 255। अन्य विकल्प गलत हैं क्योंकि वे गुणनफल को महत्तम समापवर्तक से सही तरीके से विभाजित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as taught in Hindi-medium schools.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन द्विअंकी संख्यांचा गुणाकार 765 आहे आणि त्यांचा महा.सा. (HCF) 3 आहे. त्यांचा लि.सा. (LCM) किती आहे?",
+          "choices": [
+            "255",
+            "225",
+            "210",
+            "180"
+          ],
+          "solution": "दोन संख्यांचा गुणाकार त्यांच्या महा.सा. आणि लि.सा. च्या गुणाकार बरोबर असतो. म्हणून, लि.सा. = 765 ÷ 3 = 255. इतर विकल्प चुकीचे आहेत कारण ते गुणाकारला महा.सा. ने भागलेला नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies 765 × 3 instead of dividing",
+        "Adds 765 + 3 instead of dividing",
+        "Subtracts 765 - 3 instead of dividing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The product of two numbers is equal to the product of their HCF and LCM, so LCM = 765 ÷ 3 = 255. The other options result from incorrect operations (multiplication, addition, subtraction) instead of division.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If two numbers are co-prime, what is their HCF?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "answerIndex": 0,
+      "solution": "The HCF of two co-prime numbers is 1. By definition, co-prime numbers have no common factors other than 1. The other options are incorrect because they do not align with this definition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याएं सह-अभाज्य हैं, तो उनका महत्तम समापवर्तक क्या है?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "solution": "सह-अभाज्य संख्याओं का महत्तम समापवर्तक 1 होता है। परिभाषा के अनुसार, सह-अभाज्य संख्याएं केवल 1 के अलावा कोई अन्य सामान्य गुणनखंड नहीं रखती हैं। अन्य विकल्प गलत हैं क्योंकि वे इस परिभाषा के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्या सह-अभाज्य असतील, तर त्यांचा म.सा. (HCF) किती असतो?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "0"
+          ],
+          "solution": "सह-अभाज्य संख्यांचा म.सा. 1 असतो. व्याख्येनुसार, सह-अभाज्य संख्यांचा एकमेव सामायिक अपवर्तक 1 असतो. इतर विकल्प चूक आहेत कारण ते या व्याख्येशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The key is incorrect in Marathi version (should be 1, not 0).",
+          "flag": "translation critique: not one answer at the same position"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that co-prime numbers must have an even HCF, such as 2",
+        "Confuses HCF with the number of prime factors",
+        "Confuses HCF of co-prime numbers with the HCF of zero and another number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 1, and the author's reasoning aligns with the definition of co-prime numbers. The distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 18,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 19,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the LCM of two numbers is 144 and their HCF is 12, what is the sum of the two numbers?",
+      "choices": [
+        "60",
+        "72",
+        "84",
+        "96"
+      ],
+      "answerIndex": 2,
+      "solution": "Let the two numbers be 12a and 12b, where a and b are co-prime. Then, LCM = 12ab = 144, so ab = 12. The possible values of a and b are 3 and 4, giving the numbers 36 and 48. Their sum is 84. The other options are incorrect because they don't use the correct values of a and b.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याओं का ल.स. 144 है और उनका म.स. 12 है, तो दोनों संख्याओं का योग क्या है?",
+          "choices": [
+            "60",
+            "72",
+            "84",
+            "96"
+          ],
+          "solution": "मान लीजिए दो संख्याएँ 12a और 12b हैं, जहाँ a और b सह-अभाज्य हैं। तब, ल.स. = 12ab = 144, इसलिए ab = 12। a और b के संभावित मान 3 और 4 हैं, जिससे संख्याएँ 36 और 48 प्राप्त होती हैं। उनका योग 84 है। अन्य विकल्प गलत हैं क्योंकि वे सही मानों का उपयोग नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्यांचा ल.सा.अ. 144 असेल आणि त्यांचा म.सा.अ. 12 असेल, तर दोन संख्यांची बेरीज किती असेल?",
+          "choices": [
+            "60",
+            "72",
+            "84",
+            "96"
+          ],
+          "solution": "मानू दोन संख्या 12a आणि 12b असतील, जेथे a आणि b सह-अभाज्य असतील. तर, ल.सा.अ. = 12ab = 144, म्हणून ab = 12. a आणि b च्या शक्यताच्या मूल्यांमध्ये 3 आणि 4 असतील, ज्यामुळे संख्या 36 आणि 48 होतात. त्यांची बेरीज 84 असते. इतर विकल्प चुकीचे आहेत कारण ते a आणि b च्या योग्य मूल्यांचा वापर करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a and b as 2 and 6 instead of 3 and 4",
+        "Chooses a and b as 1 and 12 instead of 3 and 4",
+        null,
+        "Chooses a and b as 1 and 12 instead of 3 and 4"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The numbers are 36 and 48, which have an LCM of 144 and HCF of 12, and their sum is 84. The distractors reflect common misconceptions about the values of a and b.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 20,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 21,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "3. HCF and LCM"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:21:06.375Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

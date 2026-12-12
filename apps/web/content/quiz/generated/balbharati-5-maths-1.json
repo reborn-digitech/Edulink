@@ -1,0 +1,645 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 1 — Roman Numerals",
+  "name": "Roman Numerals",
+  "slug": "balbharati-maths-5-roman-numerals",
+  "summary": "This chapter teaches how to read and write Roman numerals from 1 to 100.",
+  "position": 1,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 1 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 1 - रोमन अंक",
+      "summary": "इस अध्याय में 1 से 100 तक रोमन अंक पढ़ना और लिखना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 1 - रोमन अंक",
+      "summary": "हा अध्याय 1 ते 100 पर्यंत रोमन अंक वाचणे आणि लिहिणे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:02:51.501Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the Roman numeral for 10?",
+      "choices": [
+        "I",
+        "V",
+        "X",
+        "L"
+      ],
+      "answerIndex": 2,
+      "solution": "The Roman numeral for 10 is 'X' because in the Roman numeral system, 'X' represents the value 10. 'I' stands for 1, 'V' stands for 5, and 'L' stands for 50, making them incorrect for the value 10.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 10 के लिए रोमन अंक है?",
+          "choices": [
+            "I",
+            "V",
+            "X",
+            "L"
+          ],
+          "solution": "10 के लिए रोमन अंक 'X' है क्योंकि रोमन अंक प्रणाली में 'X' के मान 10 का प्रतिनिधित्व करता है। 'I' 1 का प्रतिनिधित्व करता है, 'V' 5 का प्रतिनिधित्व करता है, और 'L' 50 का प्रतिनिधित्व करता है, जिसके कारण इन्हें 10 के मान के लिए गलत माना जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with correct use of Hindi terminology for Roman numerals.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी 10 चे रोमन अंक खालीलपैकी कोणता आहे?",
+          "choices": [
+            "I",
+            "V",
+            "X",
+            "L"
+          ],
+          "solution": "10 चे रोमन अंक 'X' आहे कारण रोमन अंक पद्धतीत 'X' ची किंमत 10 आहे. 'I' 1 चे दर्शवतो, 'V' 5 चे दर्शवतो आणि 'L' 50 चे दर्शवतो, जे 10 च्या किंमतीसाठी अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi terms for Roman numerals.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 'I' with 10",
+        "Confuses 'V' with 10",
+        null,
+        "Confuses the symbol for 50 with the symbol for 10"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is X for 10. The other options are standard misconceptions: I is 1, V is 5, and L is 50. The solution is accurate and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the Roman numeral for 5?",
+      "choices": [
+        "I",
+        "V",
+        "X",
+        "L"
+      ],
+      "answerIndex": 1,
+      "solution": "The Roman numeral for 5 is 'V' because in the Roman numeral system, 'V' represents the value 5. 'I' stands for 1, 'X' stands for 10, and 'L' stands for 50, making them incorrect for the value 5.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 5 के लिए रोमन अंक है?",
+          "choices": [
+            "I",
+            "V",
+            "X",
+            "L"
+          ],
+          "solution": "5 के लिए रोमन अंक 'V' है क्योंकि रोमन अंक प्रणाली में 'V' का मान 5 होता है। 'I' का मान 1 होता है, 'X' का मान 10 होता है और 'L' का मान 50 होता है, जो 5 के मान के लिए गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 5 चा रोमन अंक आहे?",
+          "choices": [
+            "I",
+            "V",
+            "X",
+            "L"
+          ],
+          "solution": "5 चा रोमन अंक 'V' आहे कारण रोमन अंक पद्धतीत, 'V' ची किंमत 5 आहे. 'I' 1 चे प्रतिनिधित्व करतो, 'X' 10 चे प्रतिनिधित्व करतो आणि 'L' 50 चे प्रतिनिधित्व करतो, ज्यामुळे ते 5 च्या किंमतीसाठी अयोग्य ठरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for Roman numerals.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 'I' with 5",
+        null,
+        "Confuses 'X' with 5",
+        "Confuses the symbol for 50 with the symbol for 5"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is V for 5. The other options are standard Roman numeral symbols for 1, 10, and 50, respectively. The author's reasoning aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct Roman numeral for 18?",
+      "choices": [
+        "XVIII",
+        "XVII",
+        "XIX",
+        "XV"
+      ],
+      "answerIndex": 0,
+      "solution": "XVIII is the correct Roman numeral for 18 because it represents 10 + 5 + 3. XVII equals 17, XIX equals 19, and XV equals 15, so they are all incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 18 के लिए सही रोमन अंक है?",
+          "choices": [
+            "XVIII",
+            "XVII",
+            "XIX",
+            "XV"
+          ],
+          "solution": "XVIII 18 के लिए सही रोमन अंक है क्योंकि यह 10 + 5 + 3 का प्रतिनिधित्व करता है। XVII 17 के बराबर है, XIX 19 के बराबर है, और XV 15 के बराबर है, इसलिए वे सभी गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (1) and the explanation is consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 18 चा खरा रोमन अंक आहे?",
+          "choices": [
+            "XVIII",
+            "XVII",
+            "XIX",
+            "XV"
+          ],
+          "solution": "XVIII हा 18 चा खरा रोमन अंक आहे कारण तो 10 + 5 + 3 चे प्रतिनिधित्व करतो. XVII हा 17 चे प्रतिनिधित्व करतो, XIX हा 19 चे प्रतिनिधित्व करतो आणि XV हा 15 चे प्रतिनिधित्व करतो, म्हणून ते सर्व अचूक नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 18 with 17",
+        "Confuses 18 with 19",
+        "Confuses 18 with 15"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is XVIII (10 + 5 + 3), and the author's reasoning is accurate. The distractors represent common misconceptions (confusing 18 with 17, 19, or 15).",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct Roman numeral for 14?",
+      "choices": [
+        "XIV",
+        "XV",
+        "XIII",
+        "XVII"
+      ],
+      "answerIndex": 0,
+      "solution": "XIV is the correct Roman numeral for 14 because it represents 10 + 4. XV equals 15, XIII equals 13, and XVII equals 17, so they do not match the value of 14.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 14 के लिए सही रोमन अंक है?",
+          "choices": [
+            "XIV",
+            "XV",
+            "XIII",
+            "XVII"
+          ],
+          "solution": "XIV, 14 के लिए सही रोमन अंक है क्योंकि यह 10 + 4 का प्रतिनिधित्व करता है। XV, 15 के बराबर है, XIII, 13 के बराबर है, और XVII, 17 के बराबर है, इसलिए ये 14 के मान के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 1) and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 14 चा योग्य रोमन अंक आहे?",
+          "choices": [
+            "XIV",
+            "XV",
+            "XIII",
+            "XVII"
+          ],
+          "solution": "XIV हा 14 चा योग्य रोमन अंक आहे कारण तो 10 + 4 चे प्रतिनिधित्व करतो. XV हा 15 चे, XIII हा 13 चे आणि XVII हा 17 चे प्रतिनिधित्व करतो, म्हणून ते 14 च्या मूल्यास सुसंगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for Roman numerals.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 14 with 15",
+        "Confuses 14 with 13",
+        "Confuses 14 with 17"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is XIV (10 + 4), and the author's reasoning aligns with standard Roman numeral rules. The distractors represent common misconceptions where students add or misinterpret the values.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is the correct Roman numeral for 20?",
+      "choices": [
+        "XX",
+        "XV",
+        "XIX",
+        "XXI"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct Roman numeral for 20 is XX, which represents 10 + 10. XV equals 15 because it is 10 + 5, XIX equals 19 as it is 10 + 9, and XXI is 21 because it is 10 + 10 + 1.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 20 के लिए सही रोमन अंक है?",
+          "choices": [
+            "XX",
+            "XV",
+            "XIX",
+            "XXI"
+          ],
+          "solution": "20 के लिए सही रोमन अंक XX है, जो 10 + 10 के बराबर है। XV का अर्थ 15 है क्योंकि यह 10 + 5 है, XIX का अर्थ 19 है क्योंकि यह 10 + 9 है और XXI का अर्थ 21 है क्योंकि यह 10 + 10 + 1 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology for Roman numerals as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता 20 चा बरोबर रोमन अंक आहे?",
+          "choices": [
+            "XX",
+            "XV",
+            "XIX",
+            "XXI"
+          ],
+          "solution": "20 चा बरोबर रोमन अंक XX आहे, जो 10 + 10 चे प्रतिनिधित्व करतो. XV 15 चे प्रतिनिधित्व करतो कारण तो 10 + 5 आहे, XIX 19 चे प्रतिनिधित्व करतो कारण तो 10 + 9 आहे आणि XXI 21 चे प्रतिनिधित्व करतो कारण तो 10 + 10 + 1 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi terms for Roman numerals.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 20 with 15",
+        "Confuses 20 with 19",
+        "Confuses 20 with 21"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is XX, which is 10 + 10. The other options represent 15, 19, and 21, which are all common misconceptions for students learning Roman numerals.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the Roman numeral for 19?",
+      "choices": [
+        "XIX",
+        "XVIII",
+        "XVII",
+        "XVI"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is XIX because in Roman numerals, X represents 10 and IX represents 9, making 10 + 9 = 19. XVIII equals 18, XVII equals 17, and XVI equals 16, so they are all incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "19 के रोमन अंक क्या है?",
+          "choices": [
+            "XIX",
+            "XVIII",
+            "XVII",
+            "XVI"
+          ],
+          "solution": "सही उत्तर XIX है क्योंकि रोमन अंकों में X 10 को दर्शाता है और IX 9 को दर्शाता है, जिससे 10 + 9 = 19 प्राप्त होता है। XVIII के बराबर 18, XVII के बराबर 17 और XVI के बराबर 16 होता है, इसलिए वे सभी गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Roman numeral notation as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "19 चे रोमन अंक काय आहेत?",
+          "choices": [
+            "XIX",
+            "XVIII",
+            "XVII",
+            "XVI"
+          ],
+          "solution": "बरोबर उत्तर XIX आहे कारण रोमन अंकांमध्ये X 10 चे आणि IX 9 चे प्रतिनिधित्व करतो, म्हणून 10 + 9 = 19. XVIII 18 चे, XVII 17 चे आणि XVI 16 चे प्रतिनिधित्व करतो, म्हणून ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 19 with 18",
+        "Confuses 19 with 17",
+        "Confuses 19 with 16"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is XIX for 19, and the other options are indeed common confusions with lower numbers. The reasoning is sound and matches typical student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the number 40 is written as 'XL', what is the correct Roman numeral for 45?",
+      "choices": [
+        "XLV",
+        "XVL",
+        "LXV",
+        "XLVX"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct Roman numeral for 45 is XLV because it follows the rule that a smaller numeral before a larger one is subtracted, so XL (40) plus V (5) makes 45. XVL is incorrect because V cannot be subtracted from L; the subtraction rule only applies to specific combinations. LXV equals 65, and XLVX is not a valid Roman numeral format as it repeats symbols incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि संख्या 40 को 'XL' लिखा जाता है, तो 45 के लिए सही रोमन अंक क्या है?",
+          "choices": [
+            "XLV",
+            "XVL",
+            "LXV",
+            "XLVX"
+          ],
+          "solution": "45 के लिए सही रोमन अंक XLV है क्योंकि यह नियम का अनुसरण करता है कि एक छोटा अंक एक बड़े अंक के पहले होने पर घटाया जाता है, इसलिए XL (40) में V (5) जोड़ने पर 45 प्राप्त होता है। XVL गलत है क्योंकि V को L से घटाया नहीं जा सकता; घटाने का नियम केवल कुछ विशिष्ट संयोजनों पर लागू होता है। LXV का अर्थ 65 है और XLVX सही रोमन अंक के रूप में अमान्य है क्योंकि इसमें पुनरावृत्ति अंक गलत तरीके से हुई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology for Roman numerals as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर संख्या 40 लिहिली गेली आहे 'XL' म्हणून, 45 चे योग्य रोमन अंक ओळखा?",
+          "choices": [
+            "XLV",
+            "XVL",
+            "LXV",
+            "XLVX"
+          ],
+          "solution": "45 चे योग्य रोमन अंक XLV आहे कारण ते नियमाचे पालन करते की लहान अंक जास्त अंकापूर्वी असल्यास तो वजा केला जातो, म्हणून XL (40) च्या V (5) च्या जोडीने 45 बनतो. XVL चूक आहे कारण V ला L पासून वजा करता येत नाही; वजा नियम केवळ विशिष्ट संयोजनांवर लागू होतो. LXV चे मूल्य 65 आहे आणि XLVX असे रोमन अंक नियमाप्रमाणे अयोग्य आहे कारण ते पुनरावृत्तीमुळे अवैध आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrect placement of V before L",
+        "Represents 65",
+        "Incorrect Roman numeral format"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is XLV, as 45 is 50 - 10 + 5. The other options reflect common misconceptions: XVL incorrectly places V before L, LXV is 65, and XLVX is an invalid format.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Roman Numerals",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:02:51.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

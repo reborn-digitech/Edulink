@@ -368,6 +368,178 @@
       "generatedAt": "2026-10-23T02:09:25.276Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the term 'gender bias' most likely mean?",
+      "choices": [
+        "A type of wall made of bricks",
+        "A belief that boys and girls should be treated differently",
+        "A way to prepare a team for a game",
+        "A type of game played by boys and girls"
+      ],
+      "answerIndex": 1,
+      "solution": "Gender bias refers to the belief that boys and girls should be treated differently based on their gender. This option directly reflects the concept of bias related to gender roles and expectations. The other options describe physical structures, sports activities, or team preparation, which have no connection to the idea of bias based on gender.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शब्द 'लिंग भेदभाव' का अर्थ सबसे अधिक क्या हो सकता है?",
+          "choices": [
+            "ईंटों से बनी एक दीवार",
+            "लड़कों और लड़कियों के लिए अलग-अलग व्यवहार करने का विश्वास",
+            "एक खेल के लिए टीम की तैयारी का तरीका",
+            "लड़कों और लड़कियों द्वारा खेला जाने वाला एक प्रकार का खेल"
+          ],
+          "solution": "लिंग भेदभाव का अर्थ है लिंग के आधार पर लड़कों और लड़कियों के लिए अलग-अलग व्यवहार करने का विश्वास। यह विकल्प लिंग के भेदभाव और अपेक्षाओं से संबंधित अवधारणा को सीधे दर्शाता है। अन्य विकल्प भौतिक संरचनाओं, खेल गतिविधियों या टीम तैयारी के बारे में वर्णन करते हैं, जो लिंग के आधार पर भेदभाव के विचार से कोई संबंध नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The term 'लिंग भेदभाव' is the standard term used in Hindi textbooks for 'gender bias'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लिंग भेदाचा शब्द सर्वात जास्त काय अर्थ असू शकतो?",
+          "choices": [
+            "इमारतीचा एक प्रकार इमारतीचा एक प्रकार",
+            "मुलांना आणि मुलींना वेगळ्या प्रकारे वागविण्याची विश्वास",
+            "एक खेळाच्या टीमच्या तयारीचा मार्ग",
+            "मुलांना आणि मुलींना खेळण्याचा एक प्रकार"
+          ],
+          "solution": "लिंग भेद म्हणजे मुलांना आणि मुलींना त्यांच्या लिंगावर आधारित वेगळ्या प्रकारे वागविण्याची विश्वास. हा विकल्प लिंग भेदाच्या अर्थाच्या सीमांमध्ये सीमांमध्ये निश्चितपणे आहे. इतर विकल्प भौतिक संरचना, खेळाच्या गतिविधी अथवा टीमच्या तयारीचा वर्णन करतात, जे लिंगावर आधारित भेदाच्या विचाराशी कोणताही संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "takes the phrase 'gender wall' literally",
+        null,
+        "focuses on the process of team preparation",
+        "confuses the term with a specific game"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly supported by the definition of 'gender bias' as a belief in differential treatment based on gender. The other options are clearly unrelated, and the author's reasoning for each is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap117.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 17: Across the Wall"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:50:45.336Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What did Afsana's father do to help her and her team?",
+      "choices": [
+        "He stopped them from playing",
+        "He gave them money for equipment",
+        "He taught them special moves",
+        "He played with them every day"
+      ],
+      "answerIndex": 2,
+      "solution": "Afsana's father taught them special moves that are used in the game, which helped them improve their skills. The other options are not supported by the information given, as there is no mention of him stopping them, giving money, or playing with them daily.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अफसाना के पिता ने उसके और उसकी टीम के साथ क्या किया?",
+          "choices": [
+            "उन्होंने उन्हें खेलने से रोक दिया",
+            "उन्होंने उपकरण के लिए उन्हें पैसा दिया",
+            "उन्होंने उन्हें विशेष गतियां सिखाईं",
+            "उन्होंने हर दिन उनके साथ खेला"
+          ],
+          "solution": "अफसाना के पिता ने उन्हें खेल में उपयोग की जाने वाली विशेष गतियां सिखाईं, जिससे उनके कौशल में सुधार हुआ। अन्य विकल्प जानकारी के अनुसार समर्थित नहीं हैं, क्योंकि उन्होंने उन्हें रोकने, पैसा देने या हर दिन खेलने के बारे में उल्लेख नहीं किया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the original meaning with appropriate terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अफ्सानाच्या वडिलांनी तिच्या आणि तिच्या टीमच्या मदतीसाठी काय केले?",
+          "choices": [
+            "त्यांनी त्यांना खेळण्यापासून रोखले",
+            "त्यांनी उपकरणांसाठी तिला पैसे दिले",
+            "त्यांनी त्यांना विशेष गती शिकवल्या",
+            "त्यांनी त्यांना दररोज खेळले"
+          ],
+          "solution": "अफ्सानाच्या वडिलांनी त्यांना खेळात वापरल्या जाणाऱ्या विशेष गती शिकवल्या, ज्यामुळे त्यांच्या कौशल्यात सुधारणा झाली. इतर विकल्पांच्या समर्थनासाठी माहिती नाही, कारण त्यांनी त्यांना रोखले, पैसे दिले किंवा दररोज खेळले असे उल्लेख नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the father's role",
+        "refers to an action not mentioned",
+        null,
+        "overstates the father's involvement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly states that Afsana's father taught them special moves. The other options are either unsupported or misrepresent the father's role.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap117.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 17: Across the Wall"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap117.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 17: Across the Wall"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap117.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 17: Across the Wall"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:50:45.336Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

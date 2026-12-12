@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:16:14.089Z",
+  "generatedAt": "2026-11-07T15:08:23.777Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2507,6 +2507,581 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T17:12:01.807Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the function of the oesophagus in the digestive system?",
+      "choices": [
+        "Absorbs nutrients",
+        "Produces bile",
+        "Pushes food to the stomach",
+        "Breaks down proteins"
+      ],
+      "answerIndex": 2,
+      "solution": "The oesophagus functions by moving food from the mouth to the stomach through muscular contractions. It does not absorb nutrients, produce bile, or break down proteins. Therefore, the correct answer is 'Pushes food to the stomach'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पाचन तंत्र में आहारनाल का कार्य क्या है?",
+          "choices": [
+            "पोषक तत्व अवशोषित करता है",
+            "पित्त उत्पन्न करता है",
+            "भोजन को पेट में धकेलता है",
+            "प्रोटीन का अपघटन करता है"
+          ],
+          "solution": "आहारनाल भोजन को मुंह से पेट में ले जाने के लिए मांसपेशी संकुचनों द्वारा कार्य करता है। यह पोषक तत्व अवशोषित नहीं करता, पित्त उत्पन्न नहीं करता और प्रोटीन का अपघटन नहीं करता। इसलिए सही उत्तर 'भोजन को पेट में धकेलता है' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are standard in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाचक प्रणालीमध्ये अन्ननालाचे कार्य काय आहे?",
+          "choices": [
+            "पोषक घटक अवशोषित करते",
+            "कॉलेस्ट्रॉल तयार करते",
+            "अन्न अंत्रात वाहून नेते",
+            "प्रोटीन विघटित करते"
+          ],
+          "solution": "अन्ननाल अन्न तोंडापासून अंत्रात वाहून नेण्यासाठी मांसपेशी आवर्तनाद्वारे कार्य करते. ते पोषक घटक अवशोषित करत नाही, कॉलेस्ट्रॉल तयार करत नाही किंवा प्रोटीन विघटित करत नाही. त्यामुळे, योग्य उत्तर 'अन्न अंत्रात वाहून नेते' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the small intestine with that of the oesophagus",
+        "Associates the liver with bile production",
+        null,
+        "Misunderstands the role of the stomach in digestion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning for the distractors reflects common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 94,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 95,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 96,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In which part of the digestive system does the majority of nutrient absorption take place?",
+      "choices": [
+        "Stomach",
+        "Oesophagus",
+        "Small intestine",
+        "Large intestine"
+      ],
+      "answerIndex": 2,
+      "solution": "The small intestine is where most nutrients from food are absorbed into the bloodstream due to its large surface area and specialized structures. The stomach is mainly for digestion, the oesophagus transports food, and the large intestine primarily absorbs water and forms waste.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पाचन तंत्र के किस भाग में अधिकांश पोषक तत्व अवशोषित होते हैं?",
+          "choices": [
+            "आमाशय",
+            "खाद्यनाल",
+            "छोटी आंत",
+            "बड़ी आंत"
+          ],
+          "solution": "छोटी आंत में भोजन से अधिकांश पोषक तत्व रक्त में अवशोषित हो जाते हैं क्योंकि इसके बड़े सतह क्षेत्र और विशेष संरचनाएं होती हैं। आमाशय मुख्य रूप से पाचन के लिए होता है, खाद्यनाल भोजन के परिवहन के लिए होता है, और बड़ी आंत मुख्य रूप से पानी के अवशोषण और अपशिष्ट के निर्माण के लिए होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi medical terminology, and the structure of the question and answer is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाचक प्रणालीच्या कोणत्या भागात पोषक घटकांचे अधिकांश अवशोषण होते?",
+          "choices": [
+            "मार्गशीर्ष",
+            "हृदयनाली",
+            "लहान आंत",
+            "मोठा आंत"
+          ],
+          "solution": "लहान आंत हा पोषक घटकांच्या रक्तात अवशोषणासाठी जबाबदार असतो कारण त्याचा मोठा सतह क्षेत्र आणि विशेष संरचना असतात. मार्गशीर्ष अंशतः पचनासाठी असते, हृदयनाली खाद्याचे परिवहन करते आणि मोठा आंत मुख्यतः पाणी आणि अपशिष्ट तयार करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the stomach with the small intestine",
+        "Confuses the oesophagus with the small intestine",
+        null,
+        "Confuses the large intestine with the small intestine"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, and the correct answer is clearly supported by scientific knowledge. The distractors reflect common misconceptions about the roles of different digestive organs.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 94,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 95,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 96,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best explains why the liver is considered an important organ in the digestive system?",
+      "choices": [
+        "It produces bile, which helps in the digestion of fats",
+        "It breaks down carbohydrates into glucose",
+        "It stores undigested food",
+        "It controls the movement of food through the digestive tract"
+      ],
+      "answerIndex": 0,
+      "solution": "The liver produces bile, which is essential for breaking down fats during digestion. Other options are incorrect because the liver does not break down carbohydrates into glucose, store undigested food, or control the movement of food through the digestive tract.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विकल्प पेट के एक महत्वपूर्ण अंग के रूप में यकृत के विचार को सबसे अच्छा समझाता है?",
+          "choices": [
+            "यह पित्त उत्पन्न करता है, जो वसा के पाचन में सहायता करता है",
+            "यह कार्बोहाइड्रेट के ग्लूकोज में विघटन करता है",
+            "यह अपचित भोजन का भंडारण करता है",
+            "यह पाचन तंत्र में भोजन के गति को नियंत्रित करता है"
+          ],
+          "solution": "यकृत पित्त उत्पन्न करता है, जो पाचन के दौरान वसा के विघटन में महत्वपूर्ण भूमिका निभाता है। अन्य विकल्प गलत हैं क्योंकि यकृत कार्बोहाइड्रेट के ग्लूकोज में विघटन नहीं करता, अपचित भोजन का भंडारण नहीं करता और पाचन तंत्र में भोजन के गति को नियंत्रित नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान पाचक प्रणालीत लिव्हरच्या महत्त्वाच्या भूमिकेचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "ते बाइल तयार करते, जे चरबीच्या पाचनामध्ये मदत करते",
+            "ते कार्बोहायड्रेटला ग्लुकोजमध्ये तोडते",
+            "ते अपच्य खाद्य जमा करते",
+            "ते पाचन प्रणालीमधून खाद्याच्या गतीचे नियंत्रण करते"
+          ],
+          "solution": "लिव्हर बाइल तयार करते, जे पाचनादरम्यान चरबी तोडण्यासाठी आवश्यक असते. इतर विकल्प चुकीचे आहेत कारण लिव्हर कार्बोहायड्रेटला ग्लुकोजमध्ये तोडत नाही, अपच्य खाद्य जमा करत नाही किंवा पाचन प्रणालीमधून खाद्याच्या गतीचे नियंत्रण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the liver with that of the pancreas",
+        "Misunderstands the role of the liver in digestion",
+        "Incorrectly assumes the liver stores undigested food"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the liver does produce bile for fat digestion. The other options reflect common misconceptions about the liver's role.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 94,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 95,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 96,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do muscles require a diet rich in proteins and carbohydrates?",
+      "choices": [
+        "To provide energy for daily activities",
+        "To repair and build muscle tissue",
+        "To increase body weight",
+        "To improve heart function"
+      ],
+      "answerIndex": 1,
+      "solution": "Proteins are necessary for repairing and building muscle tissue, which is essential after physical activity or exercise. Carbohydrates provide the energy needed for daily activities, but the primary role of proteins in the context of muscles is their repair and growth. Increasing body weight and improving heart function are not the main purposes of consuming proteins and carbohydrates for muscles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मांसपेशियां प्रोटीन और कार्बोहाइड्रेट से भरपूर आहार क्यों चाहती हैं?",
+          "choices": [
+            "दैनिक गतिविधियों के लिए ऊर्जा प्रदान करना",
+            "मांसपेशी ऊतक की मरम्मत और निर्माण करना",
+            "शरीर के वजन में वृद्धि करना",
+            "हृदय कार्य को सुधारना"
+          ],
+          "solution": "प्रोटीन मांसपेशी ऊतक की मरम्मत और निर्माण के लिए आवश्यक होते हैं, जो शारीरिक गतिविधि या व्यायाम के बाद आवश्यक होता है। कार्बोहाइड्रेट दैनिक गतिविधियों के लिए आवश्यक ऊर्जा प्रदान करते हैं, लेकिन मांसपेशियों के संदर्भ में प्रोटीन की मुख्य भूमिका उनकी मरम्मत और वृद्धि है। शरीर के वजन में वृद्धि और हृदय कार्य को सुधारना मांसपेशियों के लिए प्रोटीन और कार्बोहाइड्रेट के सेवन के मुख्य उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology as found in standard textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "का मांसपेशींना प्रोटीन आणि कार्बोहायड्रेट युक्त आहार आवश्यक असतो?",
+          "choices": [
+            "दैनिक क्रियाकलापांसाठी ऊर्जा पुरविणे",
+            "मांसपेशी तंतू दुरुस्त करणे आणि बांधणे",
+            "शरीराचा वजन वाढवणे",
+            "हृदय कार्य सुधारणे"
+          ],
+          "solution": "प्रोटीन मांसपेशी तंतू दुरुस्त करण्यासाठी आणि बांधण्यासाठी आवश्यक असतात, जे शारीरिक क्रियाकलाप किंवा व्यायामानंतर आवश्यक असते. कार्बोहायड्रेट दैनिक क्रियाकलापांसाठी आवश्यक ऊर्जा पुरवतात, परंतु मांसपेशींच्या संदर्भात प्रोटीनचा मुख्य भाग त्यांच्या दुरुस्ती आणि वाढीसाठी असतो. शरीराचा वजन वाढवणे आणि हृदय कार्य सुधारणे हे प्रोटीन आणि कार्बोहायड्रेट खाण्याचे मुख्य उद्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses carbohydrates with proteins, which are not the main purpose of consuming carbohydrates.",
+        null,
+        "Confuses body weight with muscle repair, which is not the primary function of proteins and carbohydrates.",
+        "Believes carbohydrates and proteins directly improve heart function rather than supporting muscle repair or energy."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as proteins are essential for muscle repair and growth. The other options reflect common misconceptions about the roles of proteins and carbohydrates.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 91,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 92,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 93,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person consumes tobacco, which part of the digestive system is most likely to be affected first?",
+      "choices": [
+        "Stomach",
+        "Liver",
+        "Mouth",
+        "Small intestine"
+      ],
+      "answerIndex": 2,
+      "solution": "Tobacco is introduced into the mouth first when consumed, making it the initial point of contact with the digestive system. The mouth is the first part of the digestive tract, so it is most likely to be affected first. The stomach, liver, and small intestine are not directly exposed to tobacco until later in the digestive process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति तंबाकू का उपभोग करता है, तो पाचन तंत्र का कौन-सा भाग सबसे पहले प्रभावित होने की संभावना है?",
+          "choices": [
+            "आमाशय",
+            "यकृत",
+            "मुंह",
+            "छोटी आंत"
+          ],
+          "solution": "तंबाकू के उपभोग के समय सबसे पहले मुंह में प्रवेश करता है, जिसके कारण पाचन तंत्र के साथ पहला संपर्क होता है। मुंह पाचन तंत्र का पहला भाग होता है, इसलिए इसे सबसे पहले प्रभावित होने की संभावना होती है। आमाशय, यकृत और छोटी आंत तंबाकू से सीधे संपर्क में तब आते हैं जब पाचन प्रक्रिया आगे बढ़ जाती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखादा माणूस तुबक खातो, तर पाचक प्रणालीचा कोणता भाग सर्वात प्रथम प्रभावित होण्याची शक्यता आहे?",
+          "choices": [
+            "मुख",
+            "लिव्हर",
+            "मुख",
+            "लहान आंत"
+          ],
+          "solution": "तुबक खाल्ल्यास तो सर्वात प्रथम मुखात जातो, जे पाचक प्रणालीचा प्रथम भाग आहे. मुख पाचक वाटेचा प्रथम भाग असल्याने, त्याला सर्वात प्रथम प्रभावित होण्याची शक्यता आहे. पेटी, लिव्हर आणि लहान आंत तुबकला प्रत्यक्षपणे उघड नसतात जोपर्यंत पाचक प्रक्रियेच्या नंतरच्या टप्प्यात ते पोहोचत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation has a critical error: option (1) and (3) are both 'मुख' (mouth), making the question invalid. The correct answer should be (1), but due to duplication, it's ambiguous.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the stomach is the first to be affected",
+        "Confuses the liver's role in digestion with its role in tobacco effects",
+        null,
+        "Misunderstands the sequence of digestive system involvement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the mouth as the first part of the digestive system to be affected by tobacco, and the reasoning aligns with the anatomical sequence of the digestive tract.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 94,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 95,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 96,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A person's small intestine is not functioning properly. How would this affect the body?",
+      "choices": [
+        "They would have difficulty chewing food",
+        "They would not be able to absorb water",
+        "They would not be able to digest carbohydrates",
+        "They would not be able to absorb nutrients"
+      ],
+      "answerIndex": 3,
+      "solution": "The small intestine is responsible for absorbing most of the nutrients from food. If it is not functioning properly, the body would not be able to absorb nutrients. Chewing occurs in the mouth, water is mainly absorbed in the large intestine, and carbohydrates are digested in the mouth and small intestine, so those options are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति के छोटी आंत सही ढंग से काम नहीं कर रही है। इसका शरीर पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "उन्हें भोजन को काटने में कठिनाई होगी",
+            "उन्हें पानी का अवशोषण नहीं कर पाएंगे",
+            "उन्हें कार्बोहाइड्रेट का पाचन नहीं कर पाएंगे",
+            "उन्हें पोषक तत्वों का अवशोषण नहीं कर पाएंगे"
+          ],
+          "solution": "छोटी आंत भोजन से अधिकांश पोषक तत्वों के अवशोषण के लिए उत्तरदायी होती है। यदि यह सही ढंग से काम नहीं कर रही है, तो शरीर पोषक तत्वों का अवशोषण नहीं कर पाएगा। काटना मुंह में होता है, पानी का मुख्य अवशोषण बड़ी आंत में होता है, और कार्बोहाइड्रेट का पाचन मुंह और छोटी आंत में होता है, इसलिए उन विकल्पों के गलत होने की संभावना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीच्या लहान आतड्याचे योग्य प्रकारे कार्य नाही. हे शरीरावर काय परिणाम करेल?",
+          "choices": [
+            "त्यांना खाद्य पाचनात अडचण येईल",
+            "त्यांना पाणी शोषू शकणार नाही",
+            "त्यांना कार्बोहायड्रेट पाचन करू शकणार नाही",
+            "त्यांना पोषक घटक शोषू शकणार नाही"
+          ],
+          "solution": "लहान आतड्याचे मुख्य कार्य खाद्यातील बहुतेक पोषक घटक शोषून घेणे हे असते. जर ते योग्य प्रकारे कार्य न करत असेल तर शरीराला पोषक घटक शोषून घेता येणार नाही. खाणे मुखात होते, पाणी अंतड्यात शोषले जाते आणि कार्बोहायड्रेट मुखात आणि लहान आतड्यात पाचन होते, म्हणून हे विकल्प चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for anatomy and physiology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the mouth with the small intestine",
+        "Confuses the large intestine with the small intestine",
+        "Confuses the mouth and small intestine with the small intestine",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the small intestine is responsible for nutrient absorption. The other options are incorrect due to common misconceptions about the functions of different digestive organs.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 94,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 95,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 96,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. The Muscular System and Digestive System in Human Beings",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:08:23.777Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

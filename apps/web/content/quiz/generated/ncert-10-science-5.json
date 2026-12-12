@@ -3392,6 +3392,1992 @@
       "generatedAt": "2026-10-22T19:33:13.549Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the role of ATP in cells?",
+      "choices": [
+        "It stores excess food in the cell",
+        "It provides energy for cellular activities",
+        "It helps in the process of photosynthesis",
+        "It helps in the formation of new cells"
+      ],
+      "answerIndex": 1,
+      "solution": "ATP is the energy currency of the cell. It is used to provide energy for various life processes such as muscle contraction, protein synthesis, and nerve impulse conduction. The other options are incorrect because ATP does not store food, help in photosynthesis, or form new cells directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिकाओं में ATP की भूमिका क्या है?",
+          "choices": [
+            "यह कोशिका में अतिरिक्त भोजन को भंडारित करता है",
+            "यह कोशिकीय गतिविधियों के लिए ऊर्जा प्रदान करता है",
+            "यह प्रकाश संश्लेषण की प्रक्रिया में सहायता करता है",
+            "यह नए कोशिकाओं के निर्माण में सहायता करता है"
+          ],
+          "solution": "ATP कोशिका की ऊर्जा करेंसी है। इसका उपयोग अंगों के संकुचन, प्रोटीन संश्लेषण और तंत्रिका आवेग चालन जैसी विभिन्न जीवन प्रक्रियाओं के लिए ऊर्जा प्रदान करने के लिए किया जाता है। अन्य विकल्प गलत हैं क्योंकि ATP भोजन को भंडारित नहीं करता है, प्रकाश संश्लेषण में सहायता नहीं करता है या सीधे नए कोशिकाओं के निर्माण में सहायता नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिकांमध्ये ATP चा भूमिका काय आहे?",
+          "choices": [
+            "ते कोशिकेमध्ये अतिरिक्त खाद्य जमा करते",
+            "ते कोशिकीय क्रियांसाठी ऊर्जा पुरवते",
+            "ते प्रकाशसंश्लेषणाच्या प्रक्रियेमध्ये मदत करते",
+            "ते नवीन कोशिकांच्या निर्मितीमध्ये मदत करते"
+          ],
+          "solution": "ATP ही कोशिकेची ऊर्जा मुद्रा आहे. ती मांसपेशी संकोचन, प्रोटीन संश्लेषण आणि तंतू आवेगाच्या वाहतुकीसारख्या विविध जीवन प्रक्रियांसाठी ऊर्जा पुरवते. इतर विकल्प चुकीचे आहेत कारण ATP खाद्य जमा करत नाही, प्रकाशसंश्लेषणामध्ये मदत करत नाही किंवा नवीन कोशिका सीधा निर्माण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ATP with a storage molecule",
+        null,
+        "Misunderstands the function of ATP",
+        "Confuses ATP with a process like photosynthesis\",\"Confuses ATP with a process of cell division"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the key is correct. The solution clearly explains why the other options are wrong, and the reasons for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.3 RESPIR5.3 RESPIRA5.3 RESPIRAATION"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 13,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.3 RESPIR5.3 RESPIRA5.3 RESPIRAATION"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 14,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.3 RESPIR5.3 RESPIRA5.3 RESPIRAATION",
+            "More to Know!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which part of the respiratory system is responsible for removing germs, dust, and other harmful particles from the air?",
+      "choices": [
+        "Alveoli",
+        "Diaphragm",
+        "Trachea",
+        "Cilia"
+      ],
+      "answerIndex": 3,
+      "solution": "The cilia are small hair-like structures in the respiratory tract that help remove germs, dust, and other harmful particles from the air. The alveoli are involved in gas exchange, the diaphragm helps in breathing, and the trachea is a passage for air. Therefore, the correct answer is cilia.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "श्वसन प्रणाली का कौन-सा भाग हवा में रोगजनक, धूल और अन्य हानिकारक कणों को हटाने के लिए जिम्मेदार है?",
+          "choices": [
+            "एल्वियोली",
+            "डायफ्राम",
+            "ट्रेकिया",
+            "सिलिया"
+          ],
+          "solution": "सिलिया श्वसन मार्ग में छोटी बाल जैसी संरचनाएं होती हैं जो हवा में रोगजनक, धूल और अन्य हानिकारक कणों को हटाने में मदद करती हैं। एल्वियोली गैस विनिमय में शामिल होती हैं, डायफ्राम सांस लेने में मदद करता है और ट्रेकिया हवा के लिए एक मार्ग होता है। इसलिए सही उत्तर सिलिया है।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi medical terminology. The translation is accurate and maintains the original meaning and intent of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्वासोच्छ्वास प्रणालीच्या कोणत्या भागाची जबाबदारी विषाणू, धूल आणि इतर हानिकारक कणांना हवेतून दूर करणे आहे?",
+          "choices": [
+            "अल्व्हिओली",
+            "डायफ्राम",
+            "ट्रॅकिया",
+            "सिलिया"
+          ],
+          "solution": "सिलिया हे श्वासोच्छ्वास प्रणालीतील लहान लाटांसारखे संरचना आहेत जी हवेतून विषाणू, धूल आणि इतर हानिकारक कणांना दूर करण्यात मदत करतात. अल्व्हिओली वायु विनिमयात भाग घेतात, डायफ्राम श्वासात घेण्यात मदत करतो आणि ट्रॅकिया हवेचा मार्ग आहे. म्हणूनच योग्य उत्तर सिलिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of alveoli with cilia",
+        "Confuses the role of diaphragm in breathing with cilia",
+        "Confuses the trachea as the part that filters air",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies cilia as the structures responsible for filtering air, and the reasons for the other options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.3 RESPIR5.3 RESPIRA5.3 RESPIRAATION",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 16,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.3 RESPIR5.3 RESPIRA5.3 RESPIRAATION",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 17,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of life processes in organisms?",
+      "choices": [
+        "To allow movement",
+        "To maintain order and prevent breakdown",
+        "To produce offspring",
+        "To absorb sunlight"
+      ],
+      "answerIndex": 1,
+      "solution": "Life processes are essential for maintaining the organised structure of living organisms. These processes help in repairing and maintaining the structures of the organism, preventing breakdown and ensuring survival. They are necessary even when the organism is not actively doing anything, such as when asleep or sitting in class.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जीवन प्रक्रियाओं का मुख्य उद्देश्य जीवों में क्या है?",
+          "choices": [
+            "गति की अनुमति देना",
+            "क्रम बनाए रखना और टूटने से रोकना",
+            "पैतृक पीढ़ी उत्पन्न करना",
+            "सूर्य के प्रकाश को अवशोषित करना"
+          ],
+          "solution": "जीवन प्रक्रियाएं जीवित जीवों की संगठित संरचना के बनाए रखने के लिए आवश्यक हैं। ये प्रक्रियाएं जीव की संरचना के मरम्मत और बनाए रखने में मदद करती हैं, टूटने से रोकती हैं और जीवित रहने की गारंटी देती हैं। ये तब भी आवश्यक होती हैं जब जीव कुछ भी नहीं कर रहा होता, जैसे जब वह सो रहा होता है या कक्षा में बैठा होता है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जीवांमध्ये जीवन प्रक्रियांचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "गती करणे",
+            "व्यवस्थित ठेवणे आणि बिघडू देणे",
+            "पुत्रपुत्री उत्पादित करणे",
+            "सूर्याचे प्रकाश शोषून घेणे"
+          ],
+          "solution": "जीवन प्रक्रिया जीवंत जीवांच्या व्यवस्थित संरचनेचे निर्वहन करण्यासाठी आवश्यक आहेत. या प्रक्रियांमुळे जीवाच्या संरचना दुरुस्त करण्यात आणि ठेवण्यात मदत होते, जीवन टिकवून ठेवण्यासाठी बिघडू देणे टाळले जाते. जीव झोपला असल्यास किंवा वर्गात बसला असल्यासही त्या आवश्यक असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a function of life processes with a visible action",
+        null,
+        "Confuses a reproductive function with a maintenance function",
+        "Confuses a specific function of plants with a general life process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as life processes are indeed about maintaining order and preventing breakdown. The reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Life Processes"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which process is responsible for the movement of water and minerals from the roots to the leaves in plants?",
+      "choices": [
+        "Transpiration",
+        "Photosynthesis",
+        "Respiration",
+        "Osmosis"
+      ],
+      "answerIndex": 0,
+      "solution": "The movement of water and minerals from roots to leaves in plants is due to transpiration. Transpiration creates a pull that helps in the upward movement of water and minerals. Photosynthesis is the process of making food, respiration is the process of releasing energy, and osmosis is the movement of water across a semi-permeable membrane, which is not the main process for this movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधों में जड़ों से पत्तियों तक जल एवं खनिज के गति के लिए कौन-सी प्रक्रिया उत्तरदायी है?",
+          "choices": [
+            "वाष्पोत्सर्जन",
+            "प्रकाशसंश्लेषण",
+            "श्वसन",
+            "परासरण"
+          ],
+          "solution": "पौधों में जड़ों से पत्तियों तक जल एवं खनिज की गति वाष्पोत्सर्जन के कारण होती है। वाष्पोत्सर्जन जल एवं खनिज के ऊपर की ओर गति में सहायता करने वाला एक आकर्षण बनाता है। प्रकाशसंश्लेषण भोजन बनाने की प्रक्रिया है, श्वसन ऊर्जा छोड़ने की प्रक्रिया है, एवं परासरण एक अर्द्धपारगम्य झिल्ली के माध्यम से जल के गति की प्रक्रिया है, जो इस गति के लिए मुख्य प्रक्रिया नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतींमध्ये मूळांपासून पानांकडे पाणी आणि खनिजांच्या गतीसाठी कोणता प्रक्रिया जबाबदार आहे?",
+          "choices": [
+            "वाष्पोत्सर्जन",
+            "प्रकाशसंश्लेषण",
+            "श्वसन",
+            "ओस्मोसिस"
+          ],
+          "solution": "वनस्पतींमध्ये मूळांपासून पानांकडे पाणी आणि खनिजांच्या गतीसाठी वाष्पोत्सर्जन जबाबदार आहे. वाष्पोत्सर्जन एक खीळ तयार करते जे पाणी आणि खनिजांच्या वरच्या दिशेने गतीला मदत करते. प्रकाशसंश्लेषण हा खाद्य तयार करण्याचा प्रक्रिया आहे, श्वसन हा ऊर्जा रिलीज करण्याचा प्रक्रिया आहे, आणि ओस्मोसिस हा अर्धपारदर्शक झिल्लीमार्फत पाणी चलनाचा प्रक्रिया आहे, जो या गतीसाठी मुख्य प्रक्रिया नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses transpiration with photosynthesis",
+        "Confuses transpiration with respiration",
+        "Confuses transpiration with osmosis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is transpiration, as it creates the pull that moves water and minerals upward. The author's solution is accurate, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 23,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 24,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 25,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.1 Excretion in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 26,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.1 Excretion in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 27,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.2 Excretion in Plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of the circulatory system in humans?",
+      "choices": [
+        "To transport oxygen and carbon dioxide",
+        "To provide energy to the cells",
+        "To store waste products",
+        "To synthesise complex organic material"
+      ],
+      "answerIndex": 0,
+      "solution": "The main purpose of the circulatory system in humans is to transport oxygen and carbon dioxide. This is because oxygen is carried from the lungs to the body's cells, and carbon dioxide is transported from the cells to the lungs for exhalation. The other options are incorrect because energy is produced by cellular respiration, waste products are removed by the excretory system, and complex organic material is synthesized through digestion and metabolic processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्यों में परिसंचरण तंत्र का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "ऑक्सीजन एवं कार्बन डाइऑक्साइड का परिवहन करना",
+            "कोशिकाओं को ऊर्जा प्रदान करना",
+            "अपशिष्ट उत्पादों का भंडारण करना",
+            "जटिल कार्बनिक सामग्री का संश्लेषण करना"
+          ],
+          "solution": "मनुष्यों में परिसंचरण तंत्र का मुख्य उद्देश्य ऑक्सीजन एवं कार्बन डाइऑक्साइड का परिवहन करना है। इसका कारण यह है कि ऑक्सीजन फेफड़ों से शरीर की कोशिकाओं तक ले जाई जाती है, और कार्बन डाइऑक्साइड को कोशिकाओं से फेफड़ों तक ले जाया जाता है जहां इसे श्वसन के द्वारा बाहर निकाला जाता है। अन्य विकल्प गलत हैं क्योंकि ऊर्जा कोशिकीय श्वसन द्वारा उत्पन्न की जाती है, अपशिष्ट उत्पादों को उत्सर्जन तंत्र द्वारा हटा दिया जाता है, और जटिल कार्बनिक सामग्री का संश्लेषण पाचन एवं उपापचयी प्रक्रियाओं द्वारा किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवांमध्ये परिसंचरण प्रणालीचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "ऑक्सीजन आणि कार्बन डायऑक्साइड वाहून नेणे",
+            "कोशिकांना ऊर्जा पुरवणे",
+            "अपशिष्ट पदार्थ भंडारण करणे",
+            "जटिल अर्थव्यवस्थात्मक पदार्थ तयार करणे"
+          ],
+          "solution": "मानवांमध्ये परिसंचरण प्रणालीचा मुख्य उद्देश ऑक्सीजन आणि कार्बन डायऑक्साइड वाहून नेणे आहे. हे त्यामुळे आहे कारण ऑक्सीजन फुफ्फुसांमधून शरीराच्या कोशिकांपर्यंत वाहून नेला जातो आणि कार्बन डायऑक्साइड कोशिकांमधून फुफ्फुसांमध्ये वाहून नेला जातो जेणेकरून तो निःश्वासासह बाहेर काढला जाऊ शकेल. इतर विकल्प चुकीचे आहेत कारण ऊर्जा सेल्युलर श्वसनाद्वारे तयार होते, अपशिष्ट पदार्थ निर्मोक प्रणालीद्वारे हटवले जातात आणि जटिल अर्थव्यवस्थात्मक पदार्थ अन्नपाचन आणि जैवरासायनिक प्रक्रियांद्वारे तयार होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the circulatory system with energy provision",
+        "Confuses excretion with the circulatory system's function",
+        "Confuses the function of the circulatory system with nutrient synthesis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the circulatory system's main purpose is to transport gases. The other options represent common misconceptions about the roles of other systems.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "What you have learnt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main source of carbon dioxide for photosynthesis in plants?",
+      "choices": [
+        "The atmosphere",
+        "The soil",
+        "The roots",
+        "The leaves"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'The atmosphere' because plants take in carbon dioxide from the air through their stomata. The other options are incorrect as soil, roots, and leaves are not the primary sources of carbon dioxide for photosynthesis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधों में प्रकाश संश्लेषण के लिए कार्बन डाइऑक्साइड का मुख्य स्रोत क्या है?",
+          "choices": [
+            "वातावरण",
+            "मिट्टी",
+            "जड़ें",
+            "पत्तियां"
+          ],
+          "solution": "सही उत्तर 'वातावरण' है क्योंकि पौधे अपने स्टोमेटा के माध्यम से हवा से कार्बन डाइऑक्साइड लेते हैं। अन्य विकल्प गलत हैं क्योंकि मिट्टी, जड़ें और पत्तियां प्रकाश संश्लेषण के लिए कार्बन डाइऑक्साइड के प्राथमिक स्रोत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिससाठी वनस्पतींचा कार्बन डायऑक्साइडचा मुख्य स्रोत कोणता असतो?",
+          "choices": [
+            "वातावरण",
+            "माती",
+            "मूळ",
+            "पाने"
+          ],
+          "solution": "बरोबर उत्तर 'वातावरण' आहे कारण वनस्पती आपल्या स्टोमेटामार्फत हवेतून कार्बन डायऑक्साइड घेतात. इतर विकल्प चुकीचे आहेत कारण माती, मूळ आणि पाने फोटोसिंथेसिससाठी कार्बन डायऑक्साइडचे प्रमुख स्रोत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses carbon dioxide with soil nutrients",
+        "Believes roots absorb carbon dioxide directly",
+        "Thinks leaves produce carbon dioxide"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is correctly identified. The distractors are plausible misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.2 Heterotrophic Nutrition"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is true about the role of food in living organisms?",
+      "choices": [
+        "It provides energy only",
+        "It provides materials for growth only",
+        "It provides energy and materials for growth",
+        "It provides energy for reproduction only"
+      ],
+      "answerIndex": 2,
+      "solution": "Food serves two main purposes in living organisms: it provides energy needed for various life processes and also provides the materials required for growth and development. This is because organisms need both energy to maintain their structures and raw materials to build new tissues and molecules.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीवित जीवों में भोजन के कार्य के बारे में सही है?",
+          "choices": [
+            "यह केवल ऊर्जा प्रदान करता है",
+            "यह केवल वृद्धि के लिए सामग्री प्रदान करता है",
+            "यह ऊर्जा और वृद्धि के लिए सामग्री प्रदान करता है",
+            "यह केवल प्रजनन के लिए ऊर्जा प्रदान करता है"
+          ],
+          "solution": "जीवित जीवों में भोजन के दो मुख्य कार्य होते हैं: यह विभिन्न जीवन प्रक्रियाओं के लिए आवश्यक ऊर्जा प्रदान करता है और साथ ही वृद्धि और विकास के लिए आवश्यक सामग्री भी प्रदान करता है। इसका कारण यह है कि जीवों को अपने संरचनाओं को बनाए रखने के लिए ऊर्जा की आवश्यकता होती है और नए ऊतकों और अणुओं के निर्माण के लिए कच्चे माल की आवश्यकता होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi science terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी जीवी जीवांमधील खाद्याच्या भूमिकेबद्दल खरे आहे?",
+          "choices": [
+            "ते ऊर्जा फक्त पुरवते",
+            "ते वाढीसाठी सामग्री फक्त पुरवते",
+            "ते ऊर्जा आणि वाढीसाठी सामग्री पुरवते",
+            "ते प्रजोत्पादनासाठी ऊर्जा पुरवते"
+          ],
+          "solution": "जीवी जीवांमध्ये खाद्याचे दोन मुख्य उद्देश असतात: ते विविध जीवन प्रक्रियांसाठी आवश्यक ऊर्जा पुरवते आणि वाढ आणि विकासासाठी आवश्यक सामग्री पुरवते. हे असे कारण आहे की जीव आपल्या संरचना बरोबर ठेवण्यासाठी ऊर्जा आणि नवीन ऊतके आणि अणू बांधण्यासाठी खाद्य आवश्यकता असते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses energy with only one function of food",
+        "Confuses growth with only one function of food",
+        null,
+        "Confuses a reproductive function with a general function of food"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as food provides both energy and materials for growth. The author's reasoning is sound and matches the scientific understanding of the role of food in living organisms.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Life Processes"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the starch produced by plants during photosynthesis?",
+      "choices": [
+        "It is used immediately for energy",
+        "It is stored as glycogen in the roots",
+        "It is converted into oxygen and carbon dioxide",
+        "It is stored as starch for later use"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'It is stored as starch for later use' because plants store excess carbohydrates in the form of starch. The other options are incorrect as starch is not directly used for energy, nor is it stored as glycogen, and it is not converted into oxygen and carbon dioxide during storage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधों द्वारा प्रकाश संश्लेषण के दौरान उत्पादित स्टार्च क्या होता है?",
+          "choices": [
+            "इसे तुरंत ऊर्जा के लिए उपयोग किया जाता है",
+            "इसे जड़ों में ग्लाइकोजन के रूप में संगृहीत किया जाता है",
+            "इसे ऑक्सीजन और कार्बन डाइऑक्साइड में परिवर्तित कर दिया जाता है",
+            "इसे बाद में उपयोग के लिए स्टार्च के रूप में संगृहीत किया जाता है"
+          ],
+          "solution": "सही उत्तर 'इसे बाद में उपयोग के लिए स्टार्च के रूप में संगृहीत किया जाता है' है क्योंकि पौधे अतिरिक्त कार्बोहाइड्रेट के रूप में स्टार्च के रूप में संगृहीत करते हैं। अन्य विकल्प गलत हैं क्योंकि स्टार्च का सीधे ऊर्जा के लिए उपयोग नहीं किया जाता है, न ही इसे ग्लाइकोजन के रूप में संगृहीत किया जाता है, और इसे संग्रहण के दौरान ऑक्सीजन और कार्बन डाइऑक्साइड में परिवर्तित नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिस दरम्यान वनस्पतींद्वारे तयार केलेले स्टार्च काय होते?",
+          "choices": [
+            "ते तात्काळ ऊर्जेसाठी वापरले जाते",
+            "ते मूळात ग्लायकोजन म्हणून भंडारित केले जाते",
+            "ते ऑक्सीजन आणि कार्बन डायऑक्साइडमध्ये रूपांतरित केले जाते",
+            "ते नंतरच्या वापरासाठी स्टार्च म्हणून भंडारित केले जाते"
+          ],
+          "solution": "हे बरोबर उत्तर आहे 'ते नंतरच्या वापरासाठी स्टार्च म्हणून भंडारित केले जाते' कारण वनस्पती अतिरिक्त कार्बोहायड्रेट स्टार्चच्या रूपात भंडारित करतात. इतर विकल्प अयोग्य आहेत कारण स्टार्च तात्काळ ऊर्जेसाठी वापरले जात नाही, ते ग्लायकोजन म्हणून भंडारित केले जात नाही, आणि ते भंडारणादरम्यान ऑक्सीजन आणि कार्बन डायऑक्साइडमध्ये रूपांतरित केले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks starch is used immediately for energy",
+        "Confuses plant storage with animal storage",
+        "Believes photosynthesis produces oxygen directly from starch",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning for the correct answer and the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.2 Heterotrophic Nutrition"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main function of the peristaltic movements in the alimentary canal?",
+      "choices": [
+        "To absorb nutrients",
+        "To break down complex food molecules",
+        "To push food forward through the digestive tract",
+        "To mix food with digestive juices"
+      ],
+      "answerIndex": 2,
+      "solution": "Peristaltic movements are wave-like muscle contractions that push food forward through the digestive tract. Absorbing nutrients occurs in the small intestine, not due to peristalsis. Breaking down food molecules is the job of enzymes, and mixing food with digestive juices is done by the stomach's muscular action. The correct answer is to push food forward through the digestive tract.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आहारनाल में पेरिस्टैल्टिक गतियों का मुख्य कार्य क्या है?",
+          "choices": [
+            "पोषक तत्वों का अवशोषण करना",
+            "जटिल भोजन अणुओं का अपघटन करना",
+            "भोजन को पाचन नाल में आगे बढ़ाना",
+            "भोजन को पाचक रसों के साथ मिलाना"
+          ],
+          "solution": "पेरिस्टैल्टिक गतियाँ तरंग जैसी मांसपेशी संकुचन होती हैं जो भोजन को पाचन नाल में आगे बढ़ाती हैं। पोषक तत्वों का अवशोषण छोटी आंत में होता है, पेरिस्टैल्टिक गतियों के कारण नहीं। भोजन अणुओं का अपघटन एंजाइमों का कार्य होता है, और भोजन को पाचक रसों के साथ मिलाना पेट के मांसपेशी क्रिया द्वारा किया जाता है। सही उत्तर भोजन को पाचन नाल में आगे बढ़ाना है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आहारनालातील पेरिस्टॅल्टिक गतींचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "पोषक द्रव्यांचे अवशोषण करणे",
+            "जटिल अन्न अणूंचे विघटन करणे",
+            "आहारनालातून अन्न आगली बाजूला धक्का देणे",
+            "अन्न आणि चावणारे रसांचे मिश्रण करणे"
+          ],
+          "solution": "पेरिस्टॅल्टिक गती ही तरंगासारख्या मांसपेशी आवर्तनांची आहेत जी आहारनालातून अन्न आगली बाजूला धक्का देतात. पोषक द्रव्यांचे अवशोषण लहान आतड्यात होते, पेरिस्टॅल्टिसच्या कारणामुळे नाही. अन्न अणूंचे विघटन एन्झाईमच्या कार्यामुळे होते आणि अन्न आणि चावणारे रसांचे मिश्रण आतड्याच्या मांसपेशी क्रियेने केले जाते. योग्य उत्तर आहारनालातून अन्न आगली बाजूला धक्का देणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses absorption with peristalsis",
+        "Confuses enzyme action with peristalsis",
+        null,
+        "Confuses stomach mixing with peristalsis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that peristalsis is responsible for moving food through the digestive tract, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.3 How do Organisms obtain their Nutrition?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the role of bile in the digestion of fats?",
+      "choices": [
+        "To break down fats into fatty acids",
+        "To emulsify fats into smaller globules",
+        "To neutralize the acidic food coming from the stomach",
+        "To protect the inner lining of the small intestine"
+      ],
+      "answerIndex": 1,
+      "solution": "Bile emulsifies fats into smaller globules, which increases the surface area for digestive enzymes to act on. This process is similar to how soap breaks down oils. Lipase, not bile, breaks down fats into fatty acids. Bicarbonate, not bile, neutralizes stomach acid. Bile does not protect the lining of the small intestine.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वसाओं के पाचन में पित्त की भूमिका क्या होती है?",
+          "choices": [
+            "वसाओं को वसा अम्ल में अलग करना",
+            "वसाओं को छोटे गोलिकाओं में एमल्सीकृत करना",
+            "पेट से आने वाले अम्लीय भोजन को उदासीन करना",
+            "छोटी आंत के आंतरिक आवरण की रक्षा करना"
+          ],
+          "solution": "पित्त वसाओं को छोटे गोलिकाओं में एमल्सीकृत करता है, जो पाचक एंजाइमों द्वारा कार्य करने के लिए सतह क्षेत्र को बढ़ाता है। यह प्रक्रिया साबुन द्वारा तेलों के विघटन के समान होती है। वसाओं के विघटन में लिपेज, पित्त के बजाय, भूमिका निभाता है। पेट के अम्ल के उदासीनीकरण में बाइकार्बोनेट, पित्त के बजाय, भूमिका निभाता है। पित्त छोटी आंत के आवरण की रक्षा नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, maintaining the same logical relationships and scientific accuracy.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तूपाची वस्तूंच्या पचनात कार्ये काय आहे?",
+          "choices": [
+            "तूप वस्तूंना तैल अम्लांमध्ये तुकडे करते",
+            "तूप वस्तूंना लहान गोल्यांमध्ये एमुल्सिफाय करते",
+            "तूप आतड्यातून येणार्या खारट खाद्याचे उदासीनीकरण करते",
+            "तूप लहान आतड्याच्या आतील रेणूला बचावते"
+          ],
+          "solution": "तूप वस्तूंना लहान गोल्यांमध्ये एमुल्सिफाय करते, ज्यामुळे पचन एंजाइम्सच्या क्रियेसाठी सतहाचा क्षेत्र वाढतो. हा प्रक्रिया साबणाच्या तेलाच्या विघटनाप्रमाणे आहे. तूप नसताना लिपेज वस्तूंना तैल अम्लांमध्ये तुकडे करते. तूप नसताना बाइकार्बोनेट आतड्यातून येणार्या खारट खाद्याचे उदासीनीकरण करते. तूप लहान आतड्याच्या आतील रेणूला बचावत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The meaning, options, and solution align perfectly with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses lipase action with bile",
+        null,
+        "Confuses pancreatic action with bile",
+        "Confuses protective function with bile"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that bile's role is to emulsify fats, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.3 How do Organisms obtain their Nutrition?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which part of the human body is responsible for the transport of water and minerals from the roots to the leaves in plants?",
+      "choices": [
+        "Xylem",
+        "Phloem",
+        "Lymph",
+        "Blood vessels"
+      ],
+      "answerIndex": 0,
+      "solution": "The xylem is the part of the plant responsible for transporting water and minerals from the roots to the leaves. The phloem is responsible for transporting food and other substances. Lymph is a fluid involved in the transport system of animals, not plants. Blood vessels are part of the animal circulatory system, not plant transport.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानव शरीर का कौन-सा भाग पौधों में जड़ों से पत्तियों तक जल एवं खनिज के परिवहन के लिए उत्तरदायी है?",
+          "choices": [
+            "जाइलम",
+            "फ्लोएम",
+            "लिम्फ",
+            "रक्त वाहिनियाँ"
+          ],
+          "solution": "जाइलम पौधे का वह भाग है जो जड़ों से पत्तियों तक जल एवं खनिज के परिवहन के लिए उत्तरदायी है। फ्लोएम भोजन एवं अन्य पदार्थों के परिवहन के लिए उत्तरदायी है। लिम्फ जानवरों के परिवहन प्रणाली में शामिल एक तरल पदार्थ है, पौधों में नहीं। रक्त वाहिनियाँ जानवरों के परिसंचरण प्रणाली के हिस्से हैं, पौधों के परिवहन के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवी शरीराचा कोणता भाग वनस्पतींमध्ये मूळांपासून पानांपर्यंत पाणी आणि खनिजांच्या परिवहनासाठी जबाबदार आहे?",
+          "choices": [
+            "काठीन",
+            "पातळीन",
+            "लिम्फ",
+            "रक्तवाहिन्या"
+          ],
+          "solution": "वनस्पतीमध्ये पाणी आणि खनिजांच्या परिवहनासाठी काठीन जबाबदार असतो. पातळीन खाद्यपदार्थ आणि इतर पदार्थांच्या परिवहनासाठी जबाबदार असतो. लिम्फ जीवांच्या परिवहन प्रणालीशी संबंधित असलेला द्रव आहे, वनस्पतींशी नाही. रक्तवाहिन्या जीवांच्या परिवहन प्रणालीचा भाग आहेत, वनस्पतींच्या परिवहनाशी नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of phloem with xylem",
+        "Refers to the lymph system, which is not involved in plant transport",
+        "Refers to the animal circulatory system, not plant transport"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is xylem, and the distractors are based on common misconceptions about plant and animal transport systems.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 21,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 22,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant is not showing visible growth, what can we infer about its life processes?",
+      "choices": [
+        "They have stopped completely",
+        "They are still happening but not visible",
+        "They are only occurring in the roots",
+        "They are only occurring in the leaves"
+      ],
+      "answerIndex": 1,
+      "solution": "Even if a plant is not showing visible growth, its life processes are still occurring but not visible to the naked eye. These processes, such as cellular respiration and nutrient movement, happen at a molecular level and do not always result in visible changes. The other options are incorrect because life processes occur throughout the entire plant, not just in specific parts like roots or leaves, and they do not stop completely if there is no visible growth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधा दृश्यमान वृद्धि नहीं दिखा रहा है, तो इसके जीवन प्रक्रियाओं के बारे में हम क्या निष्कर्ष निकाल सकते हैं?",
+          "choices": [
+            "वे पूरी तरह बंद हो गए हैं",
+            "वे अभी भी हो रहे हैं लेकिन दृश्यमान नहीं हैं",
+            "वे केवल जड़ों में हो रहे हैं",
+            "वे केवल पत्तियों में हो रहे हैं"
+          ],
+          "solution": "यदि एक पौधा दृश्यमान वृद्धि नहीं दिखा रहा है, तो इसकी जीवन प्रक्रियाएं अभी भी हो रही हैं लेकिन नग्न आंखों से दृश्यमान नहीं हैं। इन प्रक्रियाओं, जैसे कि कोशिका श्वसन और पोषक तत्व के गति, अणु स्तर पर होती हैं और हमेशा दृश्य परिवर्तन के कारण नहीं होती हैं। अन्य विकल्प गलत हैं क्योंकि जीवन प्रक्रियाएं पूरे पौधे में होती हैं, जड़ों या पत्तियों जैसे विशिष्ट हिस्सों में नहीं, और यदि कोई दृश्यमान वृद्धि नहीं है तो वे पूरी तरह बंद नहीं होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला दृश्यमान वाढ दिसत नसेल, तर तिच्या जीवन प्रक्रियांबद्दल आपण काय निष्कर्ष काढू शकतो?",
+          "choices": [
+            "ते पूर्णपणे थांबलेले आहेत",
+            "ते अजूनही होत आहेत पण दृश्यमान नाहीत",
+            "ते मात्र जडदांबरात घडत आहेत",
+            "ते मात्र पानांमध्ये घडत आहेत"
+          ],
+          "solution": "जर एका वनस्पतीला दृश्यमान वाढ दिसत नसेल, तर तिच्या जीवन प्रक्रिया अजूनही होत आहेत पण नग्न डोळ्यांनी दिसत नाहीत. या प्रक्रिया, जसे की सेलुलर श्वसन आणि पोषक तत्वांचा हलास, अणुस्तरावर होतात आणि त्यांचा आवश्यकतेप्रमाणे दृश्य बदल होत नाही. इतर विकल्प चुकीचे आहेत कारण जीवन प्रक्रिया पूर्ण वनस्पतीत होतात, जडदांबर किंवा पानांमध्ये फक्त नाहीत, आणि जर दृश्यमान वाढ नसेल तर त्या पूर्णपणे थांबत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes that life processes stop when there is no visible growth",
+        null,
+        "Confuses a specific part of the plant with the whole",
+        "Confuses a specific part of the plant with the whole"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that life processes continue even without visible growth, and the reasoning aligns with the scientific understanding of plant biology.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Life Processes"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.1 WHA5.1 WHAT ARE LIFE PROCESSES?5.1 WHAT ARE LIFE PROCESSES?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant is kept in a sealed container with no access to light, what will happen to its ability to perform photosynthesis?",
+      "choices": [
+        "It will continue to perform photosynthesis as long as there is carbon dioxide",
+        "It will stop performing photosynthesis because it needs sunlight",
+        "It will start using stored starch for energy",
+        "It will begin to absorb more carbon dioxide from the air"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It will stop performing photosynthesis because it needs sunlight' because photosynthesis requires light energy to proceed. The other options are incorrect as plants cannot perform photosynthesis without light, and they do not absorb more carbon dioxide in the absence of light.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को प्रकाश के बिना एक बंद कंटेनर में रखा जाए, तो इसकी प्रकाश संश्लेषण करने की क्षमता पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह कार्बन डाइऑक्साइड होने तक प्रकाश संश्लेषण जारी रखेगा",
+            "यह प्रकाश संश्लेषण बंद कर देगा क्योंकि इसे सूर्य के प्रकाश की आवश्यकता होती है",
+            "यह ऊर्जा के लिए संग्रहीत स्टार्च का उपयोग शुरू कर देगा",
+            "यह हवा से अधिक कार्बन डाइऑक्साइड अवशोषित करना शुरू कर देगा"
+          ],
+          "solution": "सही उत्तर 'यह प्रकाश संश्लेषण बंद कर देगा क्योंकि इसे सूर्य के प्रकाश की आवश्यकता होती है' है क्योंकि प्रकाश संश्लेषण के लिए प्रकाश ऊर्जा की आवश्यकता होती है। अन्य विकल्प गलत हैं क्योंकि प्रकाश के बिना पौधे प्रकाश संश्लेषण नहीं कर सकते हैं और अंधेरे में वे हवा से अधिक कार्बन डाइऑक्साइड अवशोषित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options are correctly translated and maintain their original intent. The correct answer is in the same position (option 2), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीला प्रकाशाच्या प्रवेशाशिवाय बंद वातावरणात ठेवले गेले तर तिच्या प्रकाशसंश्लेषण करण्याच्या क्षमतेवर काय परिणाम होईल?",
+          "choices": [
+            "ती कार्बन डायऑक्साइड असल्यास प्रकाशसंश्लेषण करत राहील",
+            "ती प्रकाशाची आवश्यकता असल्यामुळे प्रकाशसंश्लेषण थांबवील",
+            "ती ऊर्जेसाठी जमा केलेल्या स्टार्चचा वापर सुरू करील",
+            "ती हवेतून अधिक कार्बन डायऑक्साइड शोषून घेईल"
+          ],
+          "solution": "सही उत्तर 'ती प्रकाशाची आवश्यकता असल्यामुळे प्रकाशसंश्लेषण थांबवील' आहे कारण प्रकाशसंश्लेषण घडून यायला प्रकाश ऊर्जेची आवश्यकता असते. इतर विकल्प चुकीचे आहेत कारण प्रकाश नसल्यास वनस्पती प्रकाशसंश्लेषण करू शकत नाहीत आणि प्रकाश नसताना त्यांना हवेतून अधिक कार्बन डायऑक्साइड शोषून घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'प्रकाशसंश्लेषण' (photosynthesis) are correctly used as per Marathi educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes carbon dioxide is the only requirement for photosynthesis",
+        null,
+        "Thinks plants can use stored starch for photosynthesis without light",
+        "Assumes plants can absorb more carbon dioxide in darkness"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that light is essential for photosynthesis, and the reasoning aligns with the key. The distractors reflect common misconceptions about the requirements of photosynthesis.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.2 Heterotrophic Nutrition"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student performed an experiment where they added saliva to a starch solution and observed no colour change when iodine was added. What can be concluded about the action of saliva on starch?",
+      "choices": [
+        "Saliva has no effect on starch",
+        "Saliva breaks down starch into simpler sugars",
+        "Saliva prevents the formation of iodine-starch complex",
+        "Saliva converts starch into a non-reactive form"
+      ],
+      "answerIndex": 1,
+      "solution": "The absence of a colour change when iodine is added suggests that starch is no longer present, as iodine reacts with starch to form a blue-black colour. Saliva contains enzymes that break down starch into simpler sugars, which do not react with iodine. The other options do not align with the chemical interaction between starch, iodine, and the enzymes in saliva.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक प्रयोग किया जहां उसने स्टार्च विलयन में लार मिलाई और जब आयोडीन मिलाया गया तो कोई रंग परिवर्तन नहीं देखा गया। स्टार्च पर लार के कार्य के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "लार स्टार्च पर कोई प्रभाव नहीं डालती है",
+            "लार स्टार्च को सरल शर्करा में तोड़ देती है",
+            "लार आयोडीन-स्टार्च जटिल के निर्माण को रोकती है",
+            "लार स्टार्च को अभिक्रियाशील रूप में बदल देती है"
+          ],
+          "solution": "जब आयोडीन मिलाया जाता है तो रंग परिवर्तन की कमी से यह संकेत मिलता है कि स्टार्च अब उपलब्ध नहीं है, क्योंकि आयोडीन स्टार्च के साथ एक नीला-काला रंग बनाता है। लार में एंजाइम होते हैं जो स्टार्च को सरल शर्करा में तोड़ देते हैं, जो आयोडीन के साथ अभिक्रिया नहीं करते। अन्य विकल्प लार में एंजाइमों और स्टार्च, आयोडीन के रासायनिक अंतःक्रिया के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi science curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका प्रयोग केला जेथे त्यांनी एका स्टार्च द्रावणात लाळ जोडली आणि आयोडीन जोडल्यास रंग बदल न झाल्याचे निरीक्षण केले. लाळच्या स्टार्चवरील क्रियेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "लाळ स्टार्चवर कोणताही प्रभाव ठेवत नाही",
+            "लाळ स्टार्चला सोप्या साखरांमध्ये तोडते",
+            "लाळ आयोडीन-स्टार्च जटिलाच्या निर्मितीला अडवते",
+            "लाळ स्टार्चला अभावित रूपात बदलते"
+          ],
+          "solution": "आयोडीन जोडल्यास रंग बदल न झाल्यामुळे हे सूचित करते की स्टार्च आता उपलब्ध नाही, कारण आयोडीन स्टार्चसह नील-काळा रंग तयार करते. लाळमध्ये स्टार्चला सोप्या साखरांमध्ये तोडणारे एन्जाइम असतात, जे आयोडीनसह प्रतिक्रिया न करतात. इतर विकल्प लाळमधील स्टार्च, आयोडीन आणि एन्जाइमच्या रासायनिक अंतर्क्रियेशी सुसंगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology consistent with Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the experimental result",
+        null,
+        "Confuses the chemical reaction with enzyme action",
+        "Confuses the effect of saliva with other substances"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as saliva contains amylase that breaks down starch, which explains the lack of color change with iodine. The reasoning in the solution is sound and matches the scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.3 How do Organisms obtain their Nutrition?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a correct explanation for why plants require a transport system?",
+      "choices": [
+        "To allow for rapid movement of the entire plant to new locations",
+        "To ensure that all parts of the plant receive the necessary nutrients and energy",
+        "To prevent the plant from absorbing too much water from the soil",
+        "To help the plant grow taller and stronger"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that plants require a transport system to ensure that all parts of the plant receive the necessary nutrients and energy. Plants cannot move, and their bodies often have large distances between the parts that absorb resources (like roots) and those that use them (like leaves). Without a transport system, diffusion alone would not be sufficient. The other options are incorrect because plants do not move to new locations, absorbing too much water is not the purpose of the transport system, and while the system helps in growth, it is not the main reason for its existence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पौधों के लिए परिवहन प्रणाली की आवश्यकता होती है, इसके लिए सही स्पष्टीकरण है?",
+          "choices": [
+            "पूरे पौधे के नए स्थानों पर तेजी से गति की अनुमति देने के लिए",
+            "यह सुनिश्चित करने के लिए कि पौधे के सभी भाग आवश्यक पोषक तत्वों और ऊर्जा प्राप्त करें",
+            "पौधे के मिट्टी से अत्यधिक पानी के अवशोषण को रोकने के लिए",
+            "पौधे के लंबे और मजबूत होने में सहायता करने के लिए"
+          ],
+          "solution": "सही उत्तर यह है कि पौधों के परिवहन प्रणाली की आवश्यकता इसलिए होती है कि पौधे के सभी भाग आवश्यक पोषक तत्वों और ऊर्जा प्राप्त करें। पौधे गतिशील नहीं होते हैं और अक्सर वे भाग जो संसाधनों (जैसे जड़ें) को अवशोषित करते हैं और वे भाग जो उनका उपयोग करते हैं (जैसे पत्तियां) बड़ी दूरी पर होते हैं। बिना परिवहन प्रणाली के, अपवाह अकेले पर्याप्त नहीं होता है। अन्य विकल्प गलत हैं क्योंकि पौधे नए स्थानों में नहीं गति करते हैं, पानी के अत्यधिक अवशोषण का उद्देश्य परिवहन प्रणाली का नहीं है और यह वृद्धि में सहायता करता है, लेकिन इसकी उत्पत्ति का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology as used in Indian school textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वनस्पतींना परिवहन प्रणाली आवश्यक असते याचे योग्य स्पष्टीकरण आहे?",
+          "choices": [
+            "पूर्ण वनस्पतीला नवीन जागी वेगाने गती करण्यासाठी",
+            "वनस्पतीच्या सर्व भागांना आवश्यक पोषक द्रव्ये आणि ऊर्जा मिळावी याची खात्री करण्यासाठी",
+            "वनस्पतीला मातीतून जास्त पाणी शोषू नये यासाठी",
+            "वनस्पतीला जास्त उंच आणि शक्तिशाली वाढण्यास मदत करण्यासाठी"
+          ],
+          "solution": "वनस्पतींना परिवहन प्रणाली आवश्यक असते कारण वनस्पतींच्या सर्व भागांना आवश्यक पोषक द्रव्ये आणि ऊर्जा मिळावी याची खात्री करण्यासाठी. वनस्पती गती करू शकत नाहीत आणि त्यांच्या शरीरातील संसाधने शोषून घेणारे भाग (जसे की मूळ) आणि त्यांचा वापर करणारे भाग (जसे की पाने) यांच्यात मोठे अंतर असू शकते. परिवहन प्रणाली नसल्यास, अणुविसर्जन फक्त पुरेसे नसेल. इतर विकल्प चुकीचे आहेत कारण वनस्पती नवीन जागी जात नाहीत, पाणी जास्त शोषणे परिवहन प्रणालीचे उद्देश नाही आणि त्याच्या मदतीने वाढ होते, परंतु ती त्याच्या अस्तित्वाचा मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the transport system with plant movement",
+        null,
+        "Misunderstands the role of the transport system in nutrient distribution",
+        "Misinterprets the purpose of the transport system as water regulation rather than resource distribution"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the transport system ensures nutrients and energy reach all parts of the plant. The other options reflect common misconceptions about plant transport.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 20,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.1 Transportation in Human Beings",
+            "More to Know!"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 21,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 22,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it necessary for mammals and birds to have separate oxygenated and deoxygenated blood?",
+      "choices": [
+        "To increase the efficiency of gas exchange",
+        "To reduce the amount of oxygen in the body",
+        "To prevent the mixing of waste products",
+        "To make the heart work harder"
+      ],
+      "answerIndex": 0,
+      "solution": "It is necessary for mammals and birds to have separate oxygenated and deoxygenated blood to increase the efficiency of gas exchange. This separation allows for more effective delivery of oxygen to the body and removal of carbon dioxide. The other options do not explain the reason for this separation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मांसपेशी एवं पक्षियों के लिए ऑक्सीजनयुक्त एवं अऑक्सीजनयुक्त रक्त के अलग होना क्यों आवश्यक है?",
+          "choices": [
+            "गैस विनिमय की दक्षता बढ़ाने के लिए",
+            "शरीर में ऑक्सीजन की मात्रा कम करने के लिए",
+            "अपशिष्ट पदार्थों के मिश्रण को रोकने के लिए",
+            "हृदय को अधिक काम करने के लिए"
+          ],
+          "solution": "मांसपेशी एवं पक्षियों के लिए ऑक्सीजनयुक्त एवं अऑक्सीजनयुक्त रक्त के अलग होना गैस विनिमय की दक्षता बढ़ाने के लिए आवश्यक है। इस संरचना के कारण शरीर में ऑक्सीजन की अधिक प्रभावी वितरण एवं कार्बन डाइऑक्साइड के निष्कासन की संभावना होती है। अन्य विकल्प इस अलगाव के कारण की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'ऑक्सीजनयुक्त रक्त' (oxygenated blood) and 'गैस विनिमय' (gas exchange) are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मांसपेशी आणि पक्षींना वेगळे ऑक्सीजनीत आणि ऑक्सीजन रहित रक्त का आवश्यक आहे?",
+          "choices": [
+            "गॅस विनिमयाची दक्षता वाढविण्यासाठी",
+            "शरीरातील ऑक्सीजनचा प्रमाण कमी करण्यासाठी",
+            "अपशिष्ट पदार्थांच्या मिश्रणाला रोखण्यासाठी",
+            "हृदयाला जास्त काम करण्यासाठी"
+          ],
+          "solution": "मांसपेशी आणि पक्षींना वेगळे ऑक्सीजनीत आणि ऑक्सीजन रहित रक्त असणे आवश्यक आहे कारण गॅस विनिमयाची दक्षता वाढविण्यासाठी. ही वेगळेपणा शरीराला ऑक्सीजन प्रभावीपणे पुरवते आणि कार्बन डायऑक्साइड दूर करते. इतर विकल्प या वेगळेपणाच्या कारणाचे स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that reducing oxygen is necessary for the body",
+        "Confuses the function of blood with waste removal",
+        "Thinks that the heart's workload is the main reason"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as separating oxygenated and deoxygenated blood increases gas exchange efficiency. The other options reflect common misconceptions about blood function.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 23,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.4 TR5.4 TRANSPORT5.4 TRANSPORTAATION",
+            "5.4.2 Transportation in Plants"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 24,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 25,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.1 Excretion in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 26,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.1 Excretion in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 27,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.5 EX5.5 EXCRETION5.5 EXCRETION",
+            "5.5.2 Excretion in Plants"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do some desert plants take in carbon dioxide at night and use it during the day for photosynthesis?",
+      "choices": [
+        "To reduce water loss through stomata",
+        "To increase the amount of carbon dioxide absorbed",
+        "To store more energy in the form of starch",
+        "To avoid competition with other plants"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'To reduce water loss through stomata' because opening stomata at night allows desert plants to take in carbon dioxide without losing as much water through transpiration. The other options are incorrect as the main purpose is not to increase carbon dioxide absorption, store energy, or avoid competition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कुछ रेगिस्तानी पौधे रात के समय कार्बन डाइऑक्साइड लेते हैं और दिन के समय इसका उपयोग प्रकाश संश्लेषण के लिए क्यों करते हैं?",
+          "choices": [
+            "स्टोमेटा से जल के नुकसान को कम करने के लिए",
+            "कार्बन डाइऑक्साइड की मात्रा बढ़ाने के लिए",
+            "स्टार्च के रूप में अधिक ऊर्जा संग्रहित करने के लिए",
+            "अन्य पौधों के साथ प्रतिस्पर्धा से बचने के लिए"
+          ],
+          "solution": "सही उत्तर 'स्टोमेटा से जल के नुकसान को कम करने के लिए' है क्योंकि रात के समय स्टोमेटा खुले रहने से रेगिस्तानी पौधों को जल के वाष्पीकरण के माध्यम से ज्यादा जल नुकसान होता है। अन्य विकल्प गलत हैं क्योंकि मुख्य उद्देश्य कार्बन डाइऑक्साइड के अवशोषण को बढ़ाना, ऊर्जा संग्रहित करना या प्रतिस्पर्धा से बचना नहीं है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काही वाळवंटातील वनस्पतींनी रात्रीत कार्बन डायऑक्साइड घेऊन दिवसात फोटोसंश्लेषणासाठी वापर का करतात?",
+          "choices": [
+            "स्टोमेटा मार्फत पाणी गमावणे कमी करण्यासाठी",
+            "कार्बन डायऑक्साइड अधिक प्रमाणात शोषून घेण्यासाठी",
+            "स्टार्चच्या रूपात अधिक ऊर्जा जमा करण्यासाठी",
+            "इतर वनस्पतींशी स्पर्धा टाळण्यासाठी"
+          ],
+          "solution": "सही उत्तर 'स्टोमेटा मार्फत पाणी गमावणे कमी करण्यासाठी' आहे कारण रात्रीत स्टोमेटा उघडल्यामुळे वाळवंटातील वनस्पतींना पाणी वाफ वाढू नये यासाठी कार्बन डायऑक्साइड घेणे शक्य होते. इतर विकल्प चुकीचे आहेत कारण मुख्य उद्देश नाही कार्बन डायऑक्साइड अधिक प्रमाणात शोषून घेणे, ऊर्जा जमा करणे किंवा स्पर्धा टाळणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the main purpose is to absorb more carbon dioxide",
+        "Believes the main purpose is to store more energy",
+        "Assumes plants avoid competition by taking in carbon dioxide at night"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the main reason for the behavior, and the reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.1 Autotrophic Nutrition"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.2 Heterotrophic Nutrition"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person's stomach lining is damaged, what would be the most immediate consequence?",
+      "choices": [
+        "Loss of ability to absorb nutrients",
+        "Blockage of food movement through the digestive tract",
+        "Inability to digest carbohydrates",
+        "Damage to the inner lining of the stomach due to acid"
+      ],
+      "answerIndex": 3,
+      "solution": "The stomach lining is protected by mucus, which prevents the acidic environment from harming the tissue. If the lining is damaged, the acid would directly damage the stomach's inner surface. Nutrient absorption occurs in the small intestine, not the stomach, and carbohydrate digestion happens in the mouth and small intestine, not the stomach. The most immediate consequence is damage to the inner lining caused by acid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर किसी व्यक्ति के पेट के आवरण में क्षति हो जाए, तो सबसे आम परिणाम क्या होगा?",
+          "choices": [
+            "पोषक तत्वों के अवशोषण की क्षमता का नुकसान",
+            "पाचन तंत्र में भोजन के गति का अवरोध",
+            "कार्बोहाइड्रेट के पाचन में असमर्थता",
+            "अम्ल के कारण पेट के आंतरिक आवरण की क्षति"
+          ],
+          "solution": "पेट के आवरण में म्यूकस द्वारा सुरक्षा प्रदान की जाती है, जो अम्लीय वातावरण के कारण ऊतक के क्षति से बचाता है। यदि आवरण क्षतिग्रस्त हो जाता है, तो अम्ल बिना किसी सुरक्षा के पेट की आंतरिक सतह को नुकसान पहुंचा सकता है। पोषक तत्वों का अवशोषण छोटी आंत में होता है, न कि पेट में, और कार्बोहाइड्रेट के पाचन मुंह और छोटी आंत में होता है, न कि पेट में। सबसे आम परिणाम अम्ल के कारण पेट के आंतरिक आवरण की क्षति है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 3.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीच्या आतड्याच्या आतल्या भागाचा नुकसान झाला, तर त्याचे सर्वात आधीचे परिणाम काय असेल?",
+          "choices": [
+            "पोषक घटकांच्या अवशोषणाची क्षमता गमावणे",
+            "पचन मार्गातून खाद्याच्या गतीला अडथळा येणे",
+            "कार्बोहायड्रेटचे पचन करण्याची अक्षमता",
+            "आम्लामुळे आतड्याच्या आतल्या भागाचे नुकसान होणे"
+          ],
+          "solution": "आतड्याच्या आतल्या भागाची रक्षण करण्यासाठी म्यूकस असतो, जो आम्ल वातावरणामुळे तंतूंचा नुकसान होऊ नये म्हणून राखतो. जर आतड्याचा आतला भाग नुकसान पावला तर आम्ल आतड्याच्या आतल्या सतहला थेट नुकसान पोहोचविणार आहे. पोषक घटकांचे अवशोषण लहान आतड्यात होते, आतड्यात होत नाही आणि कार्बोहायड्रेटचे पचन म्हणजे मुख आणि लहान आतड्यात होते, आतड्यात होत नाही. सर्वात आधीचे परिणाम आम्लामुळे आतड्याच्या आतल्या भागाचे नुकसान होणे असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses absorption with stomach function",
+        "Confuses peristalsis with stomach lining function",
+        "Confuses carbohydrate digestion with stomach function",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the stomach lining's primary function is protection from acid, and that the other options relate to functions of different organs or processes. The reasoning aligns with the author's key and is scientifically sound.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.3 How do Organisms obtain their Nutrition?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc105.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Life Processes",
+            "5.2 NUTRITION",
+            "5.2.4 Nutrition in Human Beings"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T02:27:41.820Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

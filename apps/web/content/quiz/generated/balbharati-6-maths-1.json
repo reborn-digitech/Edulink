@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T12:38:37.118Z",
+  "generatedAt": "2026-11-06T23:30:49.060Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1546,6 +1546,318 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T12:02:10.128Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is not a three-dimensional shape?",
+      "choices": [
+        "Sphere",
+        "Cylinder",
+        "Cone",
+        "Square"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is Square. A square is a two-dimensional shape that exists on a flat surface. Sphere, cylinder, and cone are all three-dimensional shapes that occupy space.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा त्रिआयामी आकृति नहीं है?",
+          "choices": [
+            "गोला",
+            "बेलन",
+            "शंकु",
+            "वर्ग"
+          ],
+          "solution": "सही उत्तर वर्ग है। एक वर्ग एक द्वि-आयामी आकृति है जो एक तल पर रहती है। गोला, बेलन और शंकु सभी त्रि-आयामी आकृतियाँ हैं जो जगह लेती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता तीन-आयामी आकृती नाही?",
+          "choices": [
+            "गोल",
+            "बेलून",
+            "शंकू",
+            "चौरस"
+          ],
+          "solution": "बरोबर उत्तर चौरस आहे. चौरस ही एक द्वि-आयामी आकृती आहे जी एका समतलावर असते. गोल, बेलून आणि शंकू ह्या सर्व तीन-आयामी आकृती आहेत जी जागा घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses three-dimensional shapes with two-dimensional ones",
+        "Confuses three-dimensional shapes with two-dimensional ones",
+        "Confuses three-dimensional shapes with two-dimensional ones",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly formulated. The solution is sound, and the reasoning for the distractors is valid, as all three incorrect options are two-dimensional shapes that students might confuse with three-dimensional ones.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 16,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 17,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:12:25.832Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of a three-dimensional shape that has two circular faces and a curved surface?",
+      "choices": [
+        "Cuboid",
+        "Cylinder",
+        "Cone",
+        "Sphere"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is Cylinder. A cylinder has two circular faces and a curved surface that connects them. A cuboid has six rectangular faces, a cone has one circular face and a curved surface, and a sphere has only a curved surface.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रि-आयामी आकृति का नाम क्या है जिसमें दो वृत्ताकार फलक होते हैं और एक वक्र सतह होती है?",
+          "choices": [
+            "घनाभ",
+            "बेलन",
+            "शंकु",
+            "गोला"
+          ],
+          "solution": "सही उत्तर बेलन है। एक बेलन में दो वृत्ताकार फलक होते हैं और उन्हें जोड़ने वाली एक वक्र सतह होती है। एक घनाभ में छह आयताकार फलक होते हैं, एक शंकु में एक वृत्ताकार फलक और एक वक्र सतह होती है, और एक गोला केवल एक वक्र सतह वाला होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard geometric terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन आकाराच्या आकृतीचे नाव काय आहे जी दोन वर्तुळाकार पृष्ठे आणि वक्र पृष्ठ असते?",
+          "choices": [
+            "क्यूबॉइड",
+            "सिलिंडर",
+            "शंकू",
+            "गोल"
+          ],
+          "solution": "बरोबर उत्तर सिलिंडर आहे. सिलिंडर दोन वर्तुळाकार पृष्ठे आणि त्यांना जोडणारे वक्र पृष्ठ असते. क्यूबॉइड छह चौकोनी पृष्ठे असतात, शंकू एक वर्तुळाकार पृष्ठ आणि वक्र पृष्ठ असतो आणि गोल फक्त वक्र पृष्ठ असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of a cuboid with a cylinder",
+        null,
+        "Confuses a cone's single circular base with having two circular faces",
+        "Confuses the properties of a cone with a cylinder"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution is accurate. The correct answer is Cylinder, which has two circular faces and a curved surface. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 16,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 17,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T20:12:25.832Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If we keep on increasing the number of sides of a polygon, what closed figure will be formed?",
+      "choices": [
+        "Circle",
+        "Square",
+        "Triangle",
+        "Pentagon"
+      ],
+      "answerIndex": 0,
+      "solution": "If we keep on increasing the number of sides of a polygon, it will eventually form a circle. A square, triangle, and pentagon are all polygons with a fixed number of sides.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि हम एक बहुभुज के भुजाओं की संख्या बढ़ाते रहें, तो कौन-सी बंद आकृति बन जाएगी?",
+          "choices": [
+            "वृत्त",
+            "वर्ग",
+            "त्रिभुज",
+            "पंचभुज"
+          ],
+          "solution": "यदि हम एक बहुभुज के भुजाओं की संख्या बढ़ाते रहें, तो अंततः यह एक वृत्त बन जाएगा। वर्ग, त्रिभुज और पंचभुज सभी निश्चित संख्या में भुजाओं वाले बहुभुज हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आपण बहुभुजाच्या बाजूंची संख्या वाढीस देऊ शकतो, तर कोणता बंद आकृती तयार होईल?",
+          "choices": [
+            "वर्तुळ",
+            "चौरस",
+            "त्रिकोण",
+            "पंचभुज"
+          ],
+          "solution": "आपण बहुभुजाच्या बाजूंची संख्या वाढीस देऊ शकतो, तर तो अखेर वर्तुळ बनेल. चौरस, त्रिकोण आणि पंचभुज हे बाजूंच्या निश्चित संख्येने बनलेले बहुभुज आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes a polygon with many sides becomes a square",
+        "Incorrectly assumes a polygon with many sides becomes a triangle",
+        "Incorrectly assumes a polygon with many sides becomes a pentagon"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. As the number of sides of a polygon increases indefinitely, it approaches the shape of a circle. The other options are incorrect because they assume a fixed number of sides, which contradicts the premise of the question.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 16,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 17,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Three-Dimensional Shapes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T23:30:49.060Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

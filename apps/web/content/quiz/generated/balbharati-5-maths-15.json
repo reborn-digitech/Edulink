@@ -1,0 +1,459 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 15 — Patterns",
+  "name": "Patterns",
+  "slug": "balbharati-maths-5-patterns",
+  "summary": "This chapter teaches how to recognize and create number and shape patterns.",
+  "position": 15,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 15 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 15 - पैटर्न",
+      "summary": "इस अध्याय में संख्या और आकृति पैटर्न की पहचान और बनाना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 15 - आकृती",
+      "summary": "ही अध्यायात संख्या आणि आकृतीचे पॅटर्न ओळखणे आणि तयार करणे शिकवले जाते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T22:28:02.256Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is a triangular number?",
+      "choices": [
+        "16",
+        "25",
+        "15",
+        "9"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 15. Triangular numbers are numbers that can be represented in the form of an equilateral triangle. 15 is a triangular number because it can be formed by the sum of the first 5 natural numbers: 1 + 2 + 3 + 4 + 5 = 15. 16, 25, and 9 are not triangular numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या एक त्रिभुजाकार संख्या है?",
+          "choices": [
+            "16",
+            "25",
+            "15",
+            "9"
+          ],
+          "solution": "सही उत्तर 15 है। त्रिभुजाकार संख्याएँ वे होती हैं जिन्हें समबाहु त्रिभुज के रूप में दर्शाया जा सकता है। 15 एक त्रिभुजाकार संख्या है क्योंकि यह पहले 5 प्राकृतिक संख्याओं के योग द्वारा बनाई जा सकती है: 1 + 2 + 3 + 4 + 5 = 15। 16, 25 और 9 त्रिभुजाकार संख्याएँ नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या त्रिकोणी संख्या आहे?",
+          "choices": [
+            "16",
+            "25",
+            "15",
+            "9"
+          ],
+          "solution": "बरोबर उत्तर 15 आहे. त्रिकोणी संख्या ह्या अशा संख्या आहेत ज्या समभुज त्रिकोणाच्या रूपात दाखवता येतात. 15 ही त्रिकोणी संख्या आहे कारण ती पहिल्या 5 प्राकृतिक संख्यांच्या बेरजेने बनते: 1 + 2 + 3 + 4 + 5 = 15. 16, 25 आणि 9 त्रिकोणी संख्या नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses square numbers with triangular numbers",
+        "Confuses square numbers with triangular numbers",
+        null,
+        "Confuses square numbers with triangular numbers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 15, which is a triangular number. The author's reasoning is correct, and the distractors are plausible misconceptions where students might confuse square numbers with triangular numbers.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 67,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 68,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:28:02.256Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is both a square and a triangular number?",
+      "choices": [
+        "25",
+        "10",
+        "28",
+        "36"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 36. It is both a square number (6×6) and a triangular number (1 + 2 + 3 + ... + 8 = 36). 25 is a square number but not a triangular number, 10 is a triangular number but not a square number, and 6 is a triangular number but not a square number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या एक वर्ग और एक त्रिकोणीय संख्या दोनों है?",
+          "choices": [
+            "25",
+            "10",
+            "28",
+            "36"
+          ],
+          "solution": "सही उत्तर 36 है। यह एक वर्ग संख्या (6×6) और एक त्रिकोणीय संख्या (1 + 2 + 3 + ... + 8 = 36) दोनों है। 25 एक वर्ग संख्या है लेकिन एक त्रिकोणीय संख्या नहीं है, 10 एक त्रिकोणीय संख्या है लेकिन एक वर्ग संख्या नहीं है, और 6 एक त्रिकोणीय संख्या है लेकिन एक वर्ग संख्या नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या चौकोन आणि त्रिकोणी संख्या दोन्ही आहे?",
+          "choices": [
+            "25",
+            "10",
+            "28",
+            "36"
+          ],
+          "solution": "बरोबर उत्तर 36 आहे. ते चौकोन संख्या (6×6) आणि त्रिकोणी संख्या (1 + 2 + 3 + ... + 8 = 36) दोन्ही आहे. 25 चौकोन संख्या आहे पण त्रिकोणी संख्या नाही, 10 त्रिकोणी संख्या आहे पण चौकोन संख्या नाही, आणि 6 त्रिकोणी संख्या आहे पण चौकोन संख्या नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses square numbers with triangular numbers, thinking 25 is triangular because it's a square and a common number",
+        "Confuses triangular numbers with square numbers, thinking 10 is a square number",
+        "A student might think that triangular numbers are even numbers or numbers that are multiples of 7.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 36, which is both a square number (6×6) and a triangular number (sum of 1 through 8). The author's reasoning is accurate, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 67,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 68,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:28:02.256Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 4 is the first square number, what is the tenth square number?",
+      "choices": [
+        "100",
+        "81",
+        "64",
+        "121"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 100. The square numbers are formed by squaring the counting numbers: 1×1=1, 2×2=4, 3×3=9, ..., 10×10=100. So the tenth square number is 100. 81 is the ninth square number, 64 is the eighth, and 121 is the eleventh.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 पहली वर्ग संख्या है, तो दसवीं वर्ग संख्या क्या है?",
+          "choices": [
+            "100",
+            "81",
+            "64",
+            "121"
+          ],
+          "solution": "सही उत्तर 100 है। वर्ग संख्याएं गणना संख्याओं के वर्ग करके बनाई जाती हैं: 1×1=1, 2×2=4, 3×3=9, ..., 10×10=100। अतः दसवीं वर्ग संख्या 100 है। 81 नौवीं वर्ग संख्या है, 64 आठवीं है और 121 ग्यारहवीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 हा पहिला वर्ग संख्या असल्यास, दहावा वर्ग संख्या काय असेल?",
+          "choices": [
+            "100",
+            "81",
+            "64",
+            "121"
+          ],
+          "solution": "बरोबर उत्तर 100 आहे. वर्ग संख्या गणना संख्यांच्या वर्गाने तयार केल्या जातात: 1×1=1, 2×2=4, 3×3=9, ..., 10×10=100. म्हणून दहावी वर्ग संख्या 100 आहे. 81 ही नववी वर्ग संख्या आहे, 64 ही आठवी आहे आणि 121 ही अकरावी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the tenth square number with the ninth square number",
+        "Confuses the tenth square number with the eighth square number",
+        "Confuses the tenth square number with the eleventh square number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly solved. The tenth square number is indeed 100, and the author's reasoning for the distractors is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 67,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 68,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:28:02.256Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 3 is the first triangular number, what is the tenth triangular number?",
+      "choices": [
+        "55",
+        "66",
+        "45",
+        "36"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 55. The triangular numbers are formed by summing the first n natural numbers: 1 = 1, 1 + 2 = 3, 1 + 2 + 3 = 6, ..., 1 + 2 + ... + 10 = 55. So the tenth triangular number is 55. 66 is the eleventh triangular number, 45 is the ninth, and 36 is the eighth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 3 पहला त्रिकोणीय संख्या है, तो दसवां त्रिकोणीय संख्या क्या है?",
+          "choices": [
+            "55",
+            "66",
+            "45",
+            "36"
+          ],
+          "solution": "सही उत्तर 55 है। त्रिकोणीय संख्याएं प्रथम n प्राकृतिक संख्याओं के योग द्वारा बनाई जाती हैं: 1 = 1, 1 + 2 = 3, 1 + 2 + 3 = 6, ..., 1 + 2 + ... + 10 = 55। अतः दसवां त्रिकोणीय संख्या 55 है। 66 ग्यारहवां त्रिकोणीय संख्या है, 45 नौवां है और 36 आठवां है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used for triangular numbers and natural numbers.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 3 हा पहिला त्रिकोणीय संख्या असेल, तर दहावा त्रिकोणीय संख्या काय असेल?",
+          "choices": [
+            "55",
+            "66",
+            "45",
+            "36"
+          ],
+          "solution": "सही उत्तर 55 आहे. त्रिकोणीय संख्या पहिल्या n प्राकृतिक संख्यांच्या बेरजेने तयार होतात: 1 = 1, 1 + 2 = 3, 1 + 2 + 3 = 6, ..., 1 + 2 + ... + 10 = 55. म्हणून दहावा त्रिकोणीय संख्या 55 आहे. 66 हा अकरावा त्रिकोणीय संख्या आहे, 45 हा नववा आहे आणि 36 हा आठवा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the tenth triangular number with the eleventh triangular number",
+        "Confuses the tenth triangular number with the ninth triangular number",
+        "Confuses the tenth triangular number with the eighth triangular number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the tenth triangular number as 55 by summing the first 10 natural numbers. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 67,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 68,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:28:02.256Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the pattern of dots for triangular numbers continues, how many dots are there in the 10th triangular arrangement?",
+      "choices": [
+        "55",
+        "66",
+        "45",
+        "36"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 55. The pattern of triangular numbers is formed by adding the next natural number to the previous total. So, 1, 1+2=3, 1+2+3=6, ..., up to 1+2+...+10=55. 66 is the 11th triangular number, 45 is the 9th, and 36 is the 8th.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि त्रिकोणीय संख्याओं के बिंदुओं के पैटर्न जारी रहता है, तो 10वें त्रिकोणीय व्यवस्था में कितने बिंदु होते हैं?",
+          "choices": [
+            "55",
+            "66",
+            "45",
+            "36"
+          ],
+          "solution": "सही उत्तर 55 है। त्रिकोणीय संख्याओं का पैटर्न पिछले कुल में अगली प्राकृतिक संख्या जोड़कर बनाया जाता है। इसलिए, 1, 1+2=3, 1+2+3=6, ..., 1+2+...+10=55 तक। 66 ग्यारहवीं त्रिकोणीय संख्या है, 45 नौवीं और 36 आठवीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोणीय संख्यांच्या बिंदूंच्या आउटलाइनमध्ये चालू राहिल्यास, 10 व्या त्रिकोणीय व्यवस्थेत किती बिंदू असतील?",
+          "choices": [
+            "55",
+            "66",
+            "45",
+            "36"
+          ],
+          "solution": "बरोबर उत्तर 55 आहे. त्रिकोणीय संख्यांचा आउटलाइन आधीच्या एकूण बेरजेमध्ये अनुक्रमाने पुढील प्राकृतिक संख्या जोडून तयार केला जातो. म्हणून, 1, 1+2=3, 1+2+3=6, ..., 1+2+...+10=55. 66 ही 11 वी त्रिकोणीय संख्या आहे, 45 ही 9 वी आहे आणि 36 ही 8 वी आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the tenth triangular number with the eleventh triangular number",
+        "Confuses the tenth triangular number with the ninth triangular number",
+        "Confuses the tenth triangular number with the eighth triangular number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the 10th triangular number as 55 using the formula for the sum of the first n natural numbers. The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 67,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 68,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "15. Patterns"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T22:28:02.256Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -3027,6 +3027,1146 @@
       "generatedAt": "2026-10-19T06:38:13.307Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the expression n × n × n × n?",
+      "choices": [
+        "n to the power 4",
+        "n squared",
+        "n cubed",
+        "n to the power 2"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression n × n × n × n is read as 'n to the power 4' or 'the 4th power of n'. The other options refer to different powers of n and are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "n × n × n × n व्यंजक के लिए कौन सा शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "n की चौथी घात",
+            "n वर्ग",
+            "n घन",
+            "n की द्वितीय घात"
+          ],
+          "solution": "व्यंजक n × n × n × n को 'n की चौथी घात' या 'n की चौथी घात' कहा जाता है। अन्य विकल्प n की अलग-अलग घातों को संदर्भित करते हैं और गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "n × n × n × n या व्यंजकाला कोणते नाव दिले जाते?",
+          "choices": [
+            "n ची 4 वी घात",
+            "n चा वर्ग",
+            "n चा घन",
+            "n ची 2 वी घात"
+          ],
+          "solution": "n × n × n × n व्यंजक 'n ची 4 वी घात' किंवा 'n ची चौथी घात' म्हणून वाचला जातो. इतर विकल्पांमध्ये n च्या वेगवेगळ्या घातांचा उल्लेख आहे आणि ते चूक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "This refers to the square of n, not the 4th power.",
+        "This refers to the cube of n, not the 4th power.",
+        "This refers to the square of n, not the 4th power."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'n to the power 4' as it directly corresponds to the expression n × n × n × n. The other options refer to different powers (squared and cubed), which are valid terms but not applicable to the given expression.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Power Play"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Power Play"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of (– 1)^5?",
+      "choices": [
+        "Positive",
+        "Negative",
+        "Zero",
+        "Undefined"
+      ],
+      "answerIndex": 1,
+      "solution": "The expression (– 1)^5 means multiplying –1 by itself 5 times. Since the exponent is odd, the result is negative. A pupil who thinks that all negative numbers raised to any power are positive would choose 'Positive'. A pupil who is confused about the effect of odd and even exponents would choose 'Zero'. A pupil who thinks that negative numbers cannot be raised to any power would choose 'Undefined'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(-1)^5 का मान क्या है?",
+          "choices": [
+            "धनात्मक",
+            "ऋणात्मक",
+            "शून्य",
+            "अपरिभाषित"
+          ],
+          "solution": "अभिव्यक्ति (-1)^5 का अर्थ है -1 को स्वयं से 5 बार गुणा करना। चूंकि घात विषम है, परिणाम ऋणात्मक होता है। एक छात्र जो सोचता है कि किसी भी घात पर ऋणात्मक संख्याएं धनात्मक होती हैं, 'धनात्मक' चुनेगा। एक छात्र जो विषम और सम घातों के प्रभाव में भ्रमित होता है, 'शून्य' चुनेगा। एक छात्र जो सोचता है कि ऋणात्मक संख्याओं को किसी भी घात पर नहीं ले सकते, 'अपरिभाषित' चुनेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(-1)^5 ची किंमत किती आहे?",
+          "choices": [
+            "धनात्मक",
+            "ऋणात्मक",
+            "शून्य",
+            "अनिर्धारित"
+          ],
+          "solution": "प्रतीक (-1)^5 हा -1 ला 5 वेळा गुणण्याचा अर्थ आहे. कारण घात विषम आहे, तर परिणाम ऋणात्मक असतो. जर कोणत्याही ऋणात्मक संख्येचा घात कोणत्याही शक्तीवर असतो असे विचार करत असेल तर तो 'धनात्मक' निवडेल. जर विषम आणि सम घातांच्या परिणामाबद्दल गोंधळ असेल तर तो 'शून्य' निवडेल. जर ऋणात्मक संख्यांना कोणत्याही घातावर उचलता येत नाही असे विचार करत असेल तर तो 'अनिर्धारित' निवडेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of odd and even exponents",
+        null,
+        "Incorrectly assumes the result is zero",
+        "Believes negative numbers cannot be raised to a power"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 'Negative' because (-1) raised to an odd power remains negative.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 21,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 22,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 23,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the value of 10^12 in the Indian number system?",
+      "choices": [
+        "One crore",
+        "One lakh crore",
+        "One thousand crore",
+        "One arab"
+      ],
+      "answerIndex": 3,
+      "solution": "In the Indian number system, 10^12 is called one arab. The Indian system uses terms like lakh (10^5), crore (10^7), arab (10^12), and so on. The option 'One crore' is incorrect because it is 10^7. The option 'One lakh crore' is incorrect because it is 10^11. The option 'One thousand crore' is incorrect because it is 10^10.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10^12 का मान भारतीय संख्या पद्धति में क्या है?",
+          "choices": [
+            "एक करोड़",
+            "एक लाख करोड़",
+            "एक हजार करोड़",
+            "एक अरब"
+          ],
+          "solution": "भारतीय संख्या पद्धति में 10^12 को एक अरब कहा जाता है। भारतीय पद्धति में लाख (10^5), करोड़ (10^7), अरब (10^12) आदि शब्दों का उपयोग किया जाता है। विकल्प 'एक करोड़' गलत है क्योंकि यह 10^7 है। विकल्प 'एक लाख करोड़' गलत है क्योंकि यह 10^11 है। विकल्प 'एक हजार करोड़' गलत है क्योंकि यह 10^10 है।",
+          "imageAlt": null,
+          "critique": "The translation accurately preserves the meaning, technical terms, and logical structure of the original question. All numerical values and terminology align with standard Indian number system conventions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10^12 ची किंमत भारतीय संख्या पद्धतीत काय आहे?",
+          "choices": [
+            "एक कोटी",
+            "एक लाख कोटी",
+            "एक हजार कोटी",
+            "एक अरब"
+          ],
+          "solution": "भारतीय संख्या पद्धतीत, 10^12 ला एक अरब म्हणतात. भारतीय पद्धतीत लाख (10^5), कोटी (10^7), अरब (10^12) आणि अशा अनेक शब्द वापरले जातात. ऑप्शन 'एक कोटी' चुकीचा आहे कारण तो 10^7 आहे. ऑप्शन 'एक लाख कोटी' चुकीचा आहे कारण तो 10^11 आहे. ऑप्शन 'एक हजार कोटी' चुकीचा आहे कारण तो 10^10 आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English question and maintains the correct numerical values and terminology used in Indian number system education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the value of a crore",
+        "Confuses the value of one lakh crore with one arab",
+        "Confuses the value of one thousand crore with one arab",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The Indian number system defines 10^12 as one arab, and the reasoning for the incorrect options is valid.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 17,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 18,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 19,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 20,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the scientific notation of the number 5900?",
+      "choices": [
+        "5.9 × 10³",
+        "59 × 10²",
+        "590 × 10¹",
+        "5900 × 10⁰"
+      ],
+      "answerIndex": 0,
+      "solution": "The scientific notation of a number is written as x × 10ⁿ, where 1 ≤ x < 10. For 5900, the correct form is 5.9 × 10³. The other options are incorrect because they do not follow the rule that x must be between 1 and 10. 59 × 10² is not valid because 59 is greater than 10, 590 × 10¹ is also invalid, and 5900 × 10⁰ is just the original number, not in scientific notation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्या 5900 की वैज्ञानिक पद्धति क्या है?",
+          "choices": [
+            "5.9 × 10³",
+            "59 × 10²",
+            "590 × 10¹",
+            "5900 × 10⁰"
+          ],
+          "solution": "किसी संख्या की वैज्ञानिक पद्धति x × 10ⁿ के रूप में लिखी जाती है, जहां 1 ≤ x < 10 होता है। 5900 के लिए सही रूप 5.9 × 10³ है। अन्य विकल्प गलत हैं क्योंकि वे 1 और 10 के बीच x के नियम का पालन नहीं करते। 59 × 10² अमान्य है क्योंकि 59 10 से अधिक है, 590 × 10¹ भी अमान्य है, और 5900 × 10⁰ केवल मूल संख्या है, वैज्ञानिक पद्धति में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 5900 ची वैज्ञानिक पद्धती काय आहे?",
+          "choices": [
+            "5.9 × 10³",
+            "59 × 10²",
+            "590 × 10¹",
+            "5900 × 10⁰"
+          ],
+          "solution": "कोणत्याही संख्येची वैज्ञानिक पद्धती x × 10ⁿ अशी लिहिली जाते, जेथे 1 ≤ x < 10. 5900 साठी, योग्य रूप 5.9 × 10³ आहे. इतर विकल्प अयोग्य आहेत कारण ते 1 आणि 10 दरम्यान x असण्याच्या नियमाचे अनुसरण करत नाहीत. 59 × 10² अयोग्य आहे कारण 59 10 पेक्षा मोठे आहे, 590 × 10¹ देखील अयोग्य आहे, आणि 5900 × 10⁰ ही मूळ संख्या आहे, वैज्ञानिक पद्धतीत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for scientific notation.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the decimal placement and keeps the number greater than 10",
+        "Confuses the decimal placement and keeps the number greater than 10",
+        "Fails to move the decimal and keeps the number as is, not in scientific notation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 5.9 × 10³, as it satisfies the requirement for scientific notation that the coefficient be between 1 and 10. The other options fail because they do not meet this criterion.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.4 Powers of 10"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.4 Powers of 10"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 Did You Ever Wonder?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a pond is completely covered with lotuses on the 30th day and the number of lotuses doubles every day, what is the exponential form of the number of lotuses on the 29th day?",
+      "choices": [
+        "2^29",
+        "2^30",
+        "3^29",
+        "3^30"
+      ],
+      "answerIndex": 0,
+      "solution": "Since the number of lotuses doubles every day, the number on the 29th day is half of the number on the 30th day. The exponential form of the number on the 30th day is 2^30, so on the 29th day it is 2^29. The other options either use the wrong base or the wrong exponent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक तालाब 30वें दिन पूरी तरह से लोटस से ढक जाता है और लोटस की संख्या प्रतिदिन दोगुनी हो जाती है, तो 29वें दिन लोटस की संख्या का घातीय रूप क्या होगा?",
+          "choices": [
+            "2^29",
+            "2^30",
+            "3^29",
+            "3^30"
+          ],
+          "solution": "क्योंकि लोटस की संख्या प्रतिदिन दोगुनी हो जाती है, 29वें दिन की संख्या 30वें दिन की संख्या के आधे के बराबर होती है। 30वें दिन की संख्या का घातीय रूप 2^30 है, इसलिए 29वें दिन यह 2^29 होता है। अन्य विकल्प या तो गलत आधार का उपयोग करते हैं या गलत घात का।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 30 व्या दिवशी एक ताल लोटसने पूर्णपणे झांकला गेला असेल आणि लोटसची संख्या दररोज दुप्पट होत असेल, तर 29 व्या दिवशी लोटसची संख्या चुकीच्या रूपात कशी असेल?",
+          "choices": [
+            "2^29",
+            "2^30",
+            "3^29",
+            "3^30"
+          ],
+          "solution": "कारण लोटसची संख्या दररोज दुप्पट होत असते, तर 29 व्या दिवशीची संख्या 30 व्या दिवशीच्या संख्येच्या अर्ध्या असते. 30 व्या दिवशीची संख्या 2^30 च्या चुकीच्या रूपात असते, म्हणून 29 व्या दिवशी ती 2^29 असते. इतर विकल्पांमध्ये चुकीचा बेस किंवा चुकीचा अंक वापरला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The solution is correctly aligned with the options.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the correct base but the wrong exponent",
+        "uses the exponent from the 30th day instead of the 29th",
+        "uses the base 3 instead of 2"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the number of lotuses on the 29th day is half of the 30th day's count, which is 2^30. Therefore, the 29th day's count is 2^29. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the population of Kohima is 1.42 × 10⁵, what does this represent in standard form?",
+      "choices": [
+        "1,420",
+        "14,200",
+        "142,000",
+        "1,420,000"
+      ],
+      "answerIndex": 2,
+      "solution": "In standard form, 1.42 × 10⁵ means 1.42 multiplied by 100,000. This equals 142,000. The other options are incorrect because they do not correctly interpret the exponent. 1,420 is 1.42 × 10³, 14,200 is 1.42 × 10⁴, and 1,420,000 is 1.42 × 10⁶.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोहिमा की जनसंख्या 1.42 × 10⁵ है, तो यह मानक रूप में क्या दर्शाता है?",
+          "choices": [
+            "1,420",
+            "14,200",
+            "142,000",
+            "1,420,000"
+          ],
+          "solution": "मानक रूप में, 1.42 × 10⁵ का अर्थ 1.42 को 100,000 से गुणा करना है। इसके परिणामस्वरूप 142,000 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे घातांक के सही अर्थ को नहीं समझते। 1,420, 1.42 × 10³ के बराबर है, 14,200, 1.42 × 10⁴ के बराबर है, और 1,420,000, 1.42 × 10⁶ के बराबर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोहिमा ची लोकसंख्या 1.42 × 10⁵ असल्यास, हे मानक रूपात काय दर्शविते?",
+          "choices": [
+            "1,420",
+            "14,200",
+            "142,000",
+            "1,420,000"
+          ],
+          "solution": "मानक रूपात, 1.42 × 10⁵ म्हणजे 1.42 ला 100,000 ने गुणणे. हे 142,000 च्या बरोबरीत येते. इतर विकल्प अयोग्य आहेत कारण ते घाताचे योग्य अर्थ देत नाहीत. 1,420 हा 1.42 × 10³ च्या बरोबरीत येतो, 14,200 हा 1.42 × 10⁴ च्या बरोबरीत येतो आणि 1,420,000 हा 1.42 × 10⁶ च्या बरोबरीत येतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the exponent as 3 instead of 5",
+        "Misinterprets the exponent as 4 instead of 5",
+        null,
+        "Fails to move the decimal correctly, resulting in a smaller number than required"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. 1.42 × 10⁵ equals 142,000, and the reasoning for the distractors aligns with common misconceptions about scientific notation.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.4 Powers of 10"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.4 Powers of 10"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 Did You Ever Wonder?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a person walks 400 km to reach a place, and they started their journey at 5 km/h, how many hours would they have walked to reach there?",
+      "choices": [
+        "80 hours",
+        "100 hours",
+        "120 hours",
+        "150 hours"
+      ],
+      "answerIndex": 0,
+      "solution": "The person walked 400 km at a speed of 5 km/h. Time is calculated as distance divided by speed, so 400 / 5 = 80 hours. '100 hours' is incorrect because it assumes a speed of 4 km/h. '120 hours' assumes a speed of 3.3 km/h. '150 hours' assumes a speed of 2.67 km/h.",
+      "checkExpr": "400/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति एक स्थान तक पहुंचने के लिए 400 किमी चलता है, और वे अपनी यात्रा 5 किमी/घंटा की गति से शुरू करते हैं, तो उन्हें वहां पहुंचने में कितने घंटे लगेंगे?",
+          "choices": [
+            "80 घंटे",
+            "100 घंटे",
+            "120 घंटे",
+            "150 घंटे"
+          ],
+          "solution": "व्यक्ति ने 400 किमी की दूरी 5 किमी/घंटा की गति से तय की। समय की गणना दूरी को गति से भाग देकर की जाती है, अतः 400 / 5 = 80 घंटे। '100 घंटे' गलत है क्योंकि यह 4 किमी/घंटा की गति की मान्यता रखता है। '120 घंटे' 3.3 किमी/घंटा की गति की मान्यता रखता है। '150 घंटे' 2.67 किमी/घंटा की गति की मान्यता रखता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक व्यक्ती 400 किमी जाऊन एका ठिकाणी पोहोचली, आणि त्यांनी आपला प्रवास 5 किमी/तास वेगाने सुरू केला, तर त्यांना तिथे पोहोचण्यास किती तास लागले असतील?",
+          "choices": [
+            "80 तास",
+            "100 तास",
+            "120 तास",
+            "150 तास"
+          ],
+          "solution": "व्यक्तीने 400 किमी अंतर 5 किमी/तास वेगाने चालले. वेळ अंतराचे वेगाने भागाकार करून काढली जाते, म्हणून 400 / 5 = 80 तास. '100 तास' चूक असेल कारण त्याचा अंदाज 4 किमी/तास वेगावर आहे. '120 तास' चूक असेल कारण त्याचा अंदाज 3.3 किमी/तास वेगावर आहे. '150 तास' चूक असेल कारण त्याचा अंदाज 2.67 किमी/तास वेगावर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for speed and time.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes speed is 4 km/h",
+        "assumes speed is 3.3 km/h",
+        "assumes speed is 2.67 km/h"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is mathematically sound and correctly calculates time as distance divided by speed. The reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 Did You Ever Wonder?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 Did You Ever Wonder?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 13,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.5 Did You Ever Wonder?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the number of lotuses in a pond triples every day and Damayanti places 1 lotus on the first day, how many lotuses will be in the pond on the 5th day?",
+      "choices": [
+        "3^5",
+        "5^3",
+        "3^4",
+        "5^4"
+      ],
+      "answerIndex": 0,
+      "solution": "Since the number of lotuses triples every day and starts with 1 lotus on the first day, the number of lotuses on the 5th day is 3^5. The other options either use the wrong base or the wrong exponent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक तालाब में लीलियों की संख्या प्रतिदिन तीन गुना हो जाती है और दमयंती पहले दिन 1 लीलियां रखती है, तो पांचवें दिन तालाब में कितनी लीलियां होंगी?",
+          "choices": [
+            "3^5",
+            "5^3",
+            "3^4",
+            "5^4"
+          ],
+          "solution": "चूंकि लीलियों की संख्या प्रतिदिन तीन गुना हो जाती है और पहले दिन 1 लीलियां रखी जाती है, इसलिए पांचवें दिन लीलियों की संख्या 3^5 होगी। अन्य विकल्प गलत आधार या गलत घात का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the mathematical meaning, and uses appropriate Hindi terms like 'लीलियां' (lotuses) and 'घात' (exponent).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका तलावातील लिल्लांची संख्या दररोज तिप्पट होत असेल आणि दमयंतीने पहिल्या दिवशी 1 लिल्ला ठेवला असेल, तर पाचव्या दिवशी तलावात किती लिल्ला असतील?",
+          "choices": [
+            "3^5",
+            "5^3",
+            "3^4",
+            "5^4"
+          ],
+          "solution": "जर लिल्लांची संख्या दररोज तिप्पट होत असेल आणि पहिल्या दिवशी 1 लिल्ला असेल, तर पाचव्या दिवशी लिल्लांची संख्या 3^5 असेल. इतर विकल्पांमध्ये चुकीचा बेस किंवा चुकीचा घात वापरला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for exponents and bases.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the base and exponent, thinking the number of days is the base and the rate of growth is the exponent",
+        "confuses the base and the exponent",
+        "uses the wrong base and exponent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the number of lotuses triples daily, starting from 1 on day 1, leading to 3^5 on day 5. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which expression is equivalent to 2^3 × 2^5?",
+      "choices": [
+        "2^8",
+        "2^15",
+        "8 × 32",
+        "2^2"
+      ],
+      "answerIndex": 0,
+      "solution": "When multiplying powers with the same base, we add the exponents. So 2^3 × 2^5 = 2^(3+5) = 2^8. A pupil who multiplies the exponents would choose 2^15. A pupil who converts the powers to numbers and multiplies them would choose 8 × 32. A pupil who subtracts the exponents would choose 2^2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2^3 × 2^5 के बराबर कौन-सा व्यंजक है?",
+          "choices": [
+            "2^8",
+            "2^15",
+            "8 × 32",
+            "2^2"
+          ],
+          "solution": "समान आधार वाले घातांकों के गुणन में हम घातांकों को जोड़ देते हैं। अतः 2^3 × 2^5 = 2^(3+5) = 2^8। एक छात्र जो घातांकों को गुणा कर देता है, वह 2^15 चुन लेता है। एक छात्र जो घातांकों को संख्याओं में बदलकर गुणा कर देता है, वह 8 × 32 चुन लेता है। एक छात्र जो घातांकों को घटा देता है, वह 2^2 चुन लेता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2^3 × 2^5 च्या बरोबरीचे व्यंजक कोणते आहे?",
+          "choices": [
+            "2^8",
+            "2^15",
+            "8 × 32",
+            "2^2"
+          ],
+          "solution": "समान आधार असलेल्या घातांच्या गुणाकारासाठी, आम्ही घातांक जोडतो. म्हणून 2^3 × 2^5 = 2^(3+5) = 2^8. घातांक गुणाकार करणारा विद्यार्थी 2^15 निवडेल. घातांक अंकांमध्ये बदलून गुणाकार करणारा विद्यार्थी 8 × 32 निवडेल. घातांक वजा करणारा विद्यार्थी 2^2 निवडेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies the exponents instead of adding them",
+        "Converts the powers to numbers and multiplies them",
+        "Subtracts the exponents instead of adding them"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the rule for multiplying powers with the same base, adding the exponents. The author's reasoning for the distractors matches common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 21,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 22,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 23,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "SUMMARY",
+            "Tremendous in Ten!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a 5-digit lock has 10 options for each digit, how many total combinations are possible?",
+      "choices": [
+        "10^5",
+        "5^10",
+        "10^4",
+        "5^5"
+      ],
+      "answerIndex": 0,
+      "solution": "For a 5-digit lock with 10 options for each digit, the total number of combinations is 10 multiplied by itself 5 times, which is 10^5. The other options either use the wrong base or the wrong exponent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक 5 अंकीय ताला प्रत्येक अंक के लिए 10 विकल्प हैं, तो कुल कितने संयोजन संभव हैं?",
+          "choices": [
+            "10^5",
+            "5^10",
+            "10^4",
+            "5^5"
+          ],
+          "solution": "एक 5 अंकीय ताला जिसमें प्रत्येक अंक के लिए 10 विकल्प हैं, कुल संयोजनों की संख्या 10 को स्वयं के 5 बार गुणा करना होता है, जो 10^5 होता है। अन्य विकल्प गलत आधार या गलत घात का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 अंकी लॉकला प्रत्येक अंकासाठी 10 विकल्प असतील तर एकूण किती संयोजने शक्य आहेत?",
+          "choices": [
+            "10^5",
+            "5^10",
+            "10^4",
+            "5^5"
+          ],
+          "solution": "5 अंकी लॉकला प्रत्येक अंकासाठी 10 विकल्प असतील तर एकूण संयोजनांची संख्या 10 चे 5 वेळा गुणाकार असतो, जे 10^5 आहे. इतर विकल्पांमध्ये चूकीचे आधार किंवा चूकीचे घात वापरले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the exponent from the number of digits instead of the options per digit",
+        "confuses the base and the exponent",
+        "uses the wrong base and exponent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 10^5, as each of the 5 digits has 10 possible options, leading to 10 × 10 × 10 × 10 × 10 combinations. The other options represent common misconceptions about base and exponent roles.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.3 The Other Side of Powers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The expression 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 can be written as 2^10. What is the value of 2^10?",
+      "choices": [
+        "1024",
+        "1000",
+        "2000",
+        "512"
+      ],
+      "answerIndex": 0,
+      "solution": "2^10 is equal to 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2, which equals 1024. The other options are incorrect because they do not match the result of this calculation.",
+      "checkExpr": "2^10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 को 2^10 के रूप में लिखा जा सकता है। 2^10 का मान क्या है?",
+          "choices": [
+            "1024",
+            "1000",
+            "2000",
+            "512"
+          ],
+          "solution": "2^10 के बराबर 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 होता है, जो 1024 के बराबर होता है। अन्य विकल्प गलत हैं क्योंकि इनका परिणाम इस गणना के परिणाम से मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 या व्यंजकाला 2^10 असे लिहिता येते. 2^10 ची किंमत किती आहे?",
+          "choices": [
+            "1024",
+            "1000",
+            "2000",
+            "512"
+          ],
+          "solution": "2^10 हा 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 च्या बरोबर आहे, जो 1024 च्या बरोबर आहे. इतर विकल्प चुकीचे आहेत कारण ते ह्या गणनेच्या निकालाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 2^10 with 10^3, thinking that 2^10 is 10 multiplied by itself 3 times instead of 2 multiplied by itself 10 times.",
+        "This is double the correct value and is a common mistake in exponentiation.",
+        "This is half the correct value and is a common mistake in exponentiation."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 1024, and the author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Power Play"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Power Play"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Power Play",
+            "2.2 Exponential Notation and Operations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:17:56.888Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

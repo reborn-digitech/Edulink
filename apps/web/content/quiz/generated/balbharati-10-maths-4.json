@@ -784,6 +784,766 @@
       "generatedAt": "2026-11-06T18:47:13.412Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the rate of GST is 28%, what is the rate of CGST?",
+      "choices": [
+        "7%",
+        "14%",
+        "21%",
+        "56%"
+      ],
+      "answerIndex": 1,
+      "solution": "The rate of CGST is half of the total GST rate. So if GST is 28%, CGST is 14%. A pupil might confuse the total GST rate with CGST or SGST, leading to incorrect options.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि जीएसटी की दर 28% है, तो सीजीएसटी की दर क्या है?",
+          "choices": [
+            "7%",
+            "14%",
+            "21%",
+            "56%"
+          ],
+          "solution": "सीजीएसटी की दर कुल जीएसटी दर के आधे होती है। इसलिए यदि जीएसटी 28% है, तो सीजीएसटी 14% होगी। एक छात्र यह गलती कर सकता है कि कुल जीएसटी दर को सीजीएसटी या एसजीएसटी के बराबर मान ले ले, जिससे गलत विकल्प प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Hindi terms for tax rates.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर जीएसटीचा दर 28% असेल, तर सीजीएसटीचा दर किती असेल?",
+          "choices": [
+            "7%",
+            "14%",
+            "21%",
+            "56%"
+          ],
+          "solution": "सीजीएसटीचा दर एकूण जीएसटीच्या दराच्या अर्ध्या असतो. म्हणून जर जीएसटी 28% असेल तर सीजीएसटी 14% असेल. एखाद्या विद्यार्थ्याला एकूण जीएसटीच्या दराला सीजीएसटी किंवा एसजीएसटी असे वाटू शकते, ज्यामुळे चुकीचे उत्तर मिळते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The solution explains the relationship between GST, CGST, and SGST correctly in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses CGST with GST rate",
+        null,
+        "chooses the GST rate as CGST rate",
+        "believes CGST is double the GST rate instead of half"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that CGST is half of the total GST rate. The reasoning aligns with standard tax structure where CGST and SGST are each half of the total GST. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 44,
+          "pageStart": 94,
+          "pageEnd": 96,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 45,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 46,
+          "pageStart": 97,
+          "pageEnd": 99,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used when a trader deducts the input tax from the output tax to pay the remaining tax to the government?",
+      "choices": [
+        "Output tax",
+        "Input tax",
+        "GST payable",
+        "Input tax credit"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Input tax credit' because it refers to the process where a trader subtracts the tax paid on purchases (input tax) from the tax collected on sales (output tax), leaving the amount to be paid to the government. 'Output tax' is the tax collected on sales, 'Input tax' is the tax paid on purchases, and 'GST payable' is the remaining tax after the deduction, not the term for the deduction itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यापारी द्वारा आउटपुट कर से इनपुट कर को घटाकर सरकार को शेष कर क्या कहा जाता है?",
+          "choices": [
+            "आउटपुट कर",
+            "इनपुट कर",
+            "जीएसटी भुगतान कर",
+            "इनपुट कर क्रेडिट"
+          ],
+          "solution": "सही उत्तर 'इनपुट कर क्रेडिट' है क्योंकि इसके अंतर्गत एक व्यापारी अपनी खरीद पर भुगतान किए गए कर (इनपुट कर) को अपनी बिक्री पर एकत्रित कर (आउटपुट कर) से घटा देता है, जिससे सरकार को भुगतान के लिए शेष राशि बचती है। 'आउटपुट कर' बिक्री पर एकत्रित कर है, 'इनपुट कर' खरीद पर भुगतान किए गए कर है, और 'जीएसटी भुगतान कर' घटाव के बाद शेष कर है, न कि घटाव के लिए शब्द।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यापार्याने बाजारातून मिळालेल्या आउटपुट टॅक्समधून इनपुट टॅक्स काढून बाकी टॅक्स सरकारला पाठविण्यासाठी वापरलेल्या शब्दाचे नाव काय आहे?",
+          "choices": [
+            "आउटपुट टॅक्स",
+            "इनपुट टॅक्स",
+            "जीएसटी चुकविलेला",
+            "इनपुट टॅक्स क्रेडिट"
+          ],
+          "solution": "सही उत्तर 'इनपुट टॅक्स क्रेडिट' आहे कारण ते व्यापारी द्वारा खरेदीवर भरलेल्या टॅक्स (इनपुट टॅक्स) आउटपुट टॅक्समधून काढून बाकी टॅक्स सरकारला पाठविण्याच्या प्रक्रियेला संबोधित करते. 'आउटपुट टॅक्स' हा विक्रीवर गोळा केलेल्या टॅक्सचा शब्द आहे, 'इनपुट टॅक्स' हा खरेदीवर भरलेल्या टॅक्सचा शब्द आहे आणि 'जीएसटी चुकविलेला' हा वजावटनंतर बाकी राहिलेल्या टॅक्सचा शब्द आहे, नाही की वजावटीचा शब्द.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses output tax with the process of deduction",
+        "Confuses input tax with the process of deduction",
+        "Misunderstands the definition of GST payable as the term for the deduction process",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Input tax credit' as it refers to the process of deducting input tax from output tax. The reasoning provided by the author is accurate and aligns with standard tax terminology.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 47,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 48,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 49,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a trader collects GST of ₹ 8000 at the time of sale and pays GST of ₹ 6500 at the time of purchase, what is the amount of GST payable to the government?",
+      "choices": [
+        "₹ 1500",
+        "₹ 6500",
+        "₹ 8000",
+        "₹ 14500"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is ₹ 1500 because GST payable is calculated as Output tax minus Input tax, which is 8000 - 6500 = 1500. '₹ 6500' is the input tax, '₹ 8000' is the output tax, and '₹ 14500' is the sum of both, not the payable amount.",
+      "checkExpr": "8000-6500",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक व्यापारी बिक्री के समय ₹ 8000 का जीएसटी एकत्र करता है और खरीद के समय ₹ 6500 का जीएसटी देता है, तो सरकार को जीएसटी की राशि कितनी है?",
+          "choices": [
+            "₹ 1500",
+            "₹ 6500",
+            "₹ 8000",
+            "₹ 14500"
+          ],
+          "solution": "सही उत्तर ₹ 1500 है क्योंकि जीएसटी का भुगतान आउटपुट कर माइनस इनपुट कर के रूप में गणना किया जाता है, जो 8000 - 6500 = 1500 है। '₹ 6500' इनपुट कर है, '₹ 8000' आउटपुट कर है, और '₹ 14500' दोनों का योग है, लेकिन भुगतान कर नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर व्यापारी विक्रीच्या वेळी ₹ 8000 चा GST एकत्रित करतो आणि खरेदीच्या वेळी ₹ 6500 चा GST भरतो, तर सरकारला भरावयाचा GST चा एकूण रक्कम किती असेल?",
+          "choices": [
+            "₹ 1500",
+            "₹ 6500",
+            "₹ 8000",
+            "₹ 14500"
+          ],
+          "solution": "सही उत्तर ₹ 1500 आहे कारण GST चा भरण्यायोग्य रक्कम ऑउटपुट कर वजा इनपुट कर असे गणला जातो, जो 8000 - 6500 = 1500 आहे. '₹ 6500' हा इनपुट कर आहे, '₹ 8000' हा ऑउटपुट कर आहे आणि '₹ 14500' हा दोन्हींचा बेरीज आहे, परंतु भरण्यायोग्य रक्कम नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for GST, input tax, and output tax.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the output and input tax instead of subtracting",
+        "Chooses the input tax as the payable amount",
+        "Chooses the output tax as the payable amount"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the standard method of calculating GST payable as output tax minus input tax. The reasoning for the distractors is also valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 47,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 48,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 49,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A watch is sold by a manufacturer for `200, then by a wholesaler for `300, and finally by a retailer for `400. If GST is 12% at each stage, what is the total GST paid by the manufacturer?",
+      "choices": [
+        "`24",
+        "`36",
+        "`48",
+        "`60"
+      ],
+      "answerIndex": 0,
+      "solution": "The total GST paid by the manufacturer is 12% of the taxable value of `200, which is `24. A pupil might confuse the GST paid by the manufacturer with the total GST in the trading chain or miscalculate the percentage, leading to the incorrect options.",
+      "checkExpr": "0.12 * 200",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घड़ी को निर्माता द्वारा 200 रुपए में बेचा जाता है, फिर एक विक्रेता द्वारा 300 रुपए में बेचा जाता है, और अंत में एक डीलर द्वारा 400 रुपए में बेचा जाता है। यदि GST प्रत्येक चरण पर 12% है, तो निर्माता द्वारा भुगतान किया गया कुल GST क्या है?",
+          "choices": [
+            "24 रुपए",
+            "36 रुपए",
+            "48 रुपए",
+            "60 रुपए"
+          ],
+          "solution": "निर्माता द्वारा भुगतान किया गया कुल GST 200 रुपए के वैध कर योग्य मूल्य का 12% है, जो 24 रुपए है। एक छात्र निर्माता द्वारा भुगतान किया गया GST को व्यापारिक श्रृंखला में कुल GST से भ्रमित कर सकता है या प्रतिशत की गलत गणना कर सकता है, जिसके कारण गलत विकल्प प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for GST and taxable value.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घडी उत्पादकाने 200 रुपयांना विकली, तर व्होल्सेलरने 300 रुपयांना आणि अंततः रिटेलरने 400 रुपयांना विकली. जर GST प्रत्येक टप्प्यावर 12% असेल, तर उत्पादकाने दिलेला एकूण GST किती असेल?",
+          "choices": [
+            "24",
+            "36",
+            "48",
+            "60"
+          ],
+          "solution": "उत्पादकाने दिलेला एकूण GST हा 200 रुपयांच्या निर्गमन मूल्याचा 12% आहे, जो 24 रुपये आहे. एका विद्यार्थ्याला उत्पादकाने दिलेला GST आणि व्यापारी श्रृंखलेतील एकूण GST यात गोंधळ होऊ शकतो किंवा शेकडा गणना चुकून करण्याची चूक होऊ शकते, ज्यामुळे चुकीचे उत्तर मिळते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for GST and taxable value.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates GST on the final selling price instead of the manufacturer's selling price",
+        "Believes GST is calculated on the final selling price instead of the manufacturer's selling price",
+        "Calculates GST on the final selling price instead of the manufacturer's selling price"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly solved by calculating 12% GST on the manufacturer's selling price of `200, which gives `24. The distractors are based on common misconceptions where students incorrectly apply the GST to the final selling price instead of the manufacturer's price.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 44,
+          "pageStart": 94,
+          "pageEnd": 96,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 45,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 46,
+          "pageStart": 97,
+          "pageEnd": 99,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a transaction, the taxable value of a product is ₹ 8000 and the GST rate is 18%. What is the total amount paid by the customer if the price includes GST?",
+      "choices": [
+        "₹ 9440",
+        "₹ 8000",
+        "₹ 1440",
+        "₹ 6560"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is ₹ 9440 because the total amount paid includes both the taxable value and the GST. GST is 18% of 8000, which is 1440, so the total is 8000 + 1440 = 9440. '₹ 8000' is the taxable value, '₹ 1440' is the GST, and '₹ 6560' is the taxable value minus GST, which is incorrect.",
+      "checkExpr": "8000+8000*0.18",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक लेन-देन में, एक उत्पाद का करयोग्य मूल्य ₹ 8000 है और जीएसटी दर 18% है। यदि कीमत में जीएसटी शामिल है, तो ग्राहक द्वारा भुगतान की गई कुल राशि क्या है?",
+          "choices": [
+            "₹ 9440",
+            "₹ 8000",
+            "₹ 1440",
+            "₹ 6560"
+          ],
+          "solution": "सही उत्तर ₹ 9440 है क्योंकि भुगतान की गई कुल राशि करयोग्य मूल्य और जीएसटी दोनों को शामिल करती है। जीएसटी 8000 का 18% है, जो 1440 है, इसलिए कुल राशि 8000 + 1440 = 9440 है। '₹ 8000' करयोग्य मूल्य है, '₹ 1440' जीएसटी है और '₹ 6560' करयोग्य मूल्य में जीएसटी के बाद की राशि है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for GST and taxable value.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यवहारात, एका उत्पादनाची करयोग्य किंमत ₹ 8000 आहे आणि जीएसटी दर 18% आहे. जर किंमत जीएसटीसह समाविष्ट असेल तर ग्राहकाने किती एकूण रक्कम भरली असेल?",
+          "choices": [
+            "₹ 9440",
+            "₹ 8000",
+            "₹ 1440",
+            "₹ 6560"
+          ],
+          "solution": "योग्य उत्तर ₹ 9440 आहे कारण भरलेली एकूण रक्कम करयोग्य किंमत आणि जीएसटी दोन्ही समाविष्ट करते. जीएसटी ही ₹ 8000 च्या 18% आहे, जी ₹ 1440 आहे, म्हणून एकूण रक्कम ₹ 8000 + ₹ 1440 = ₹ 9440 आहे. '₹ 8000' ही करयोग्य किंमत आहे, '₹ 1440' ही जीएसटी आहे आणि '₹ 6560' ही करयोग्य किंमत कमी जीएसटी आहे, जी चुकीची आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the taxable value as the total amount",
+        "Chooses the GST as the total amount",
+        "Subtracts GST from the taxable value instead of adding it"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The calculation of 18% GST on ₹ 8000 is accurate, and the total is correctly calculated as ₹ 9440. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 47,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 48,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 49,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A trader collected ₹ 1,22,500 as GST at the time of sale and paid ₹ 1,00,500 as GST at the time of purchase. What is the GST payable by the trader?",
+      "choices": [
+        "₹ 22,000",
+        "₹ 1,00,500",
+        "₹ 1,22,500",
+        "₹ 2,23,000"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is ₹ 22,000 because GST payable is calculated as Output tax minus Input tax, which is 1,22,500 - 1,00,500 = 22,000. '₹ 1,00,500' is the input tax, '₹ 1,22,500' is the output tax, and '₹ 2,23,000' is the sum of both, not the payable amount.",
+      "checkExpr": "122500-100500",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यापारी बिक्री के समय ₹ 1,22,500 जीएसटी एकत्र करता है और खरीद के समय ₹ 1,00,500 जीएसटी का भुगतान करता है। व्यापारी द्वारा जीएसटी कितना देय है?",
+          "choices": [
+            "₹ 22,000",
+            "₹ 1,00,500",
+            "₹ 1,22,500",
+            "₹ 2,23,000"
+          ],
+          "solution": "सही उत्तर ₹ 22,000 है क्योंकि जीएसटी देय की गणना आउटपुट कर माइनस इनपुट कर के रूप में की जाती है, जो 1,22,500 - 1,00,500 = 22,000 है। '₹ 1,00,500' इनपुट कर है, '₹ 1,22,500' आउटपुट कर है, और '₹ 2,23,000' दोनों का योग है, न कि देय राशि।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as per Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यापारीने विक्रीच्या वेळी ₹ 1,22,500 जीएसटी एकत्रित केला आणि खरेदीच्या वेळी ₹ 1,00,500 जीएसटी भरला. व्यापारीने किती जीएसटी भरावा लागेल?",
+          "choices": [
+            "₹ 22,000",
+            "₹ 1,00,500",
+            "₹ 1,22,500",
+            "₹ 2,23,000"
+          ],
+          "solution": "बरोबर उत्तर ₹ 22,000 आहे कारण जीएसटी भरावा लागणारा रक्कम बाहेर काढलेला कर वजा आत आलेला कर असतो, जो 1,22,500 - 1,00,500 = 22,000 आहे. '₹ 1,00,500' हा आत आलेला कर आहे, '₹ 1,22,500' हा बाहेर काढलेला कर आहे आणि '₹ 2,23,000' हा दोन्हींचा बेरीज आहे, परंतु भरावा लागणारा रक्कम नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for GST and tax calculations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the input tax as the payable amount",
+        "Chooses the output tax as the payable amount",
+        "Adds the output and input tax instead of subtracting"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The calculation of GST payable as output tax minus input tax is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 47,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 48,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 49,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the total amount paid by a person for purchasing 100 shares with a market value of ₹150 and a brokerage rate of 0.5%?",
+      "choices": [
+        "₹15,000",
+        "₹15,075",
+        "₹15,088.50",
+        "₹15,150"
+      ],
+      "answerIndex": 1,
+      "solution": "The cost of one share is calculated as market value plus 0.5% of the market value, which is ₹150 + ₹0.75 = ₹150.75. For 100 shares, the total cost is 100 × ₹150.75 = ₹15,075. The option '₹15,000' is incorrect because it ignores the brokerage. '₹15,088.50' adds GST, which is not part of the question. '₹15,150' incorrectly adds 1% of the market value.",
+      "checkExpr": "100*(150 + 0.5*150/100)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति द्वारा 100 शेयर खरीदने के लिए भुगतान की गई कुल राशि क्या है जिनका बाजार मूल्य ₹150 है और ब्रोकरेज दर 0.5% है?",
+          "choices": [
+            "₹15,000",
+            "₹15,075",
+            "₹15,088.50",
+            "₹15,150"
+          ],
+          "solution": "एक शेयर की कीमत बाजार मूल्य में 0.5% ब्रोकरेज जोड़कर निकाली जाती है, जो ₹150 + ₹0.75 = ₹150.75 है। 100 शेयर के लिए कुल लागत 100 × ₹150.75 = ₹15,075 है। विकल्प '₹15,000' गलत है क्योंकि इसमें ब्रोकरेज को नजरअंदाज कर दिया गया है। '₹15,088.50' एजीएम जोड़ता है, जो प्रश्न का हिस्सा नहीं है। '₹15,150' बाजार मूल्य के 1% को गलती से जोड़ दिया गया है।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning with appropriate financial terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "100 शेअर खरेदी करणारा व्यक्ती एकूण किती रक्कम चुकवतो? ज्याचे बाजार विहिर ₹150 आहे आणि ब्रोकरेज दर 0.5% आहे?",
+          "choices": [
+            "₹15,000",
+            "₹15,075",
+            "₹15,088.50",
+            "₹15,150"
+          ],
+          "solution": "एका शेअरची किंमत बाजार विहिर आणि बाजार विहिरच्या 0.5% च्या बरोबरीने गणली जाते, जी ₹150 + ₹0.75 = ₹150.75 आहे. 100 शेअरसाठी, एकूण किंमत 100 × ₹150.75 = ₹15,075 आहे. '₹15,000' अयोग्य आहे कारण ते ब्रोकरेज नकारते. '₹15,088.50' मध्ये जीएसटी जोडला आहे, जो प्रश्नात नाही. '₹15,150' मध्ये बाजार विहिरच्या 1% ची चूक केली आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "ignores the brokerage amount",
+        null,
+        "includes GST which is not mentioned",
+        "adds 1% instead of 0.5% brokerage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the total cost by adding 0.5% brokerage to the market value of each share and multiplying by 100. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 56,
+          "pageStart": 112,
+          "pageEnd": 114,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 57,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 58,
+          "pageStart": 115,
+          "pageEnd": 116,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Market value of shares and dividend declared by two companies is given below. Face Value is same and it is ` 100 for both the shares. Investment in which company is more profitable? (1) Company A - `132, 12% (2) Company B - `144, 16%",
+      "choices": [
+        "Company A",
+        "Company B",
+        "Both are equally profitable",
+        "Cannot be determined"
+      ],
+      "answerIndex": 1,
+      "solution": "To determine profitability, we calculate the rate of return on investment. For Company A, the rate of return is 12% / 132 = 9.09%. For Company B, the rate of return is 16% / 144 = 11.11%. Therefore, Company B is more profitable. The other options are incorrect because they either compare the dividend rates directly or fail to account for the market value.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शेयरों का बाजार मूल्य और दो कंपनियों द्वारा घोषित लाभांश नीचे दिया गया है। अंकित मूल्य एक ही है और दोनों शेयरों के लिए ` 100 है। किस कंपनी में निवेश अधिक लाभदायक है? (1) कंपनी A - `132, 12% (2) कंपनी B - `144, 16%",
+          "choices": [
+            "कंपनी A",
+            "कंपनी B",
+            "दोनों एक जैसे लाभदायक हैं",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "लाभप्रदता निर्धारित करने के लिए, हम निवेश पर रिटर्न की दर की गणना करते हैं। कंपनी A के लिए, रिटर्न की दर 12% / 132 = 9.09% है। कंपनी B के लिए, रिटर्न की दर 16% / 144 = 11.11% है। इसलिए, कंपनी B अधिक लाभदायक है। अन्य विकल्प गलत हैं क्योंकि वे लाभांश दर की तुलना सीधे करते हैं या बाजार मूल्य को ध्यान में रखना भूल जाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning with appropriate financial terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेअरची बाजार किंमत आणि दोन वर्गांमध्ये घोषित लाभांश खाली दिले आहेत. दोन्ही शेअरसाठी चेंबर किंमत समान आहे आणि ती ` 100 आहे. कोणत्या वर्गामध्ये गुंतवणूक अधिक फायदेशीर आहे? (1) कंपनी A - `132, 12% (2) कंपनी B - `144, 16%",
+          "choices": [
+            "कंपनी A",
+            "कंपनी B",
+            "दोन्ही समान फायदेशीर आहेत",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "फायदेशीरता निश्चित करण्यासाठी, आम्ही गुंतवणूकीच्या दराची गणना करतो. कंपनी A साठी, गुंतवणूकीचा दर 12% / 132 = 9.09% आहे. कंपनी B साठी, गुंतवणूकीचा दर 16% / 144 = 11.11% आहे. म्हणून, कंपनी B अधिक फायदेशीर आहे. इतर विकल्प अयोग्य आहेत कारण ते लाभांश दरांची तुलना करतात किंवा बाजार किंमत लक्षात घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate financial terminology commonly found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Compares dividend rates directly without considering market value",
+        null,
+        "Fails to account for market value",
+        "Assumes the face value is the only factor"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the rate of return by dividing the dividend rate by the market value, which is the proper method to compare profitability of shares. The reasoning aligns with standard financial principles.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 62,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 63,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 64,
+          "pageStart": 122,
+          "pageEnd": 122,
+          "headingPath": [
+            "4. Financial Planning"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:22:24.087Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

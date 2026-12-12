@@ -1138,6 +1138,1056 @@
       "generatedAt": "2026-11-02T17:03:35.900Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "In a right-angled triangle with acute angles 30° and 60°, what is the relationship between the side opposite the 60° angle and the hypotenuse?",
+      "choices": [
+        "The side opposite the 60° angle is half the hypotenuse",
+        "The side opposite the 60° angle is equal to the hypotenuse",
+        "The side opposite the 60° angle is longer than the hypotenuse",
+        "The side opposite the 60° angle is √3/2 times the hypotenuse"
+      ],
+      "answerIndex": 3,
+      "solution": "In a right-angled triangle with angles 30° and 60°, the side opposite the 60° angle is always √3/2 times the hypotenuse, based on the properties of special triangles. This is because the sides of such a triangle are in a fixed ratio of 1 : √3 : 2. The option suggesting it is half the hypotenuse is incorrect because that applies to the side opposite the 30° angle. The option stating it is equal to the hypotenuse is wrong because no side in a right-angled triangle can be equal to the hypotenuse. The claim that it is longer than the hypotenuse is also false, as the hypotenuse is always the longest side.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "30° और 60° कोण वाले एक समकोण त्रिभुज में, 60° के कोण के सम्मुख भुजा और कर्ण के बीच क्या संबंध है?",
+          "choices": [
+            "60° के कोण के सम्मुख भुजा कर्ण के आधे के बराबर होती है",
+            "60° के कोण के सम्मुख भुजा कर्ण के बराबर होती है",
+            "60° के कोण के सम्मुख भुजा कर्ण से लंबी होती है",
+            "60° के कोण के सम्मुख भुजा कर्ण के √3/2 गुना होती है"
+          ],
+          "solution": "30° और 60° कोण वाले एक समकोण त्रिभुज में, 60° के कोण के सम्मुख भुजा हमेशा कर्ण के √3/2 गुना होती है, विशेष त्रिभुजों के गुणों के आधार पर। इसका कारण इस त्रिभुज की भुजाओं का निश्चित अनुपात 1 : √3 : 2 होता है। वह विकल्प गलत है जो कहता है कि यह कर्ण के आधे के बराबर होती है, क्योंकि यह 30° के कोण के सम्मुख भुजा के लिए लागू होता है। वह विकल्प गलत है जो कहता है कि यह कर्ण के बराबर होती है, क्योंकि किसी समकोण त्रिभुज में कोई भी भुजा कर्ण के बराबर नहीं हो सकती। यह दावा कि यह कर्ण से लंबी होती है, भी गलत है, क्योंकि कर्ण हमेशा सबसे लंबी भुजा होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, uses appropriate technical terms, and preserves the structure and logic of the original question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात तीन कोन 30° आणि 60° असतील तर 60° कोनाच्या समोरच्या बाजू आणि कर्णामध्ये काय संबंध असतो?",
+          "choices": [
+            "60° कोनाच्या समोरच्या बाजू कर्णाच्या अर्ध्या असते",
+            "60° कोनाच्या समोरच्या बाजू कर्णाच्या समान असते",
+            "60° कोनाच्या समोरच्या बाजू कर्णापेक्षा लांब असते",
+            "60° कोनाच्या समोरच्या बाजू कर्णाच्या √3/2 वेळा असते"
+          ],
+          "solution": "30° आणि 60° कोन असलेल्या समकोन त्रिकोणात, 60° कोनाच्या समोरच्या बाजू कर्णाच्या √3/2 वेळा असते, जे विशिष्ट त्रिकोणाच्या गुणधर्मांवर आधारित आहे. हे कारण असे आहे की, अशा त्रिकोणाच्या बाजू निश्चित गुणोत्तरात 1 : √3 : 2 असतात. अर्ध्या कर्णाच्या बरोबर असल्याचा विधान चूक आहे कारण ते 30° कोनाच्या समोरच्या बाजूसाठी लागू होते. कर्णाच्या समान असल्याचा विधान चूक आहे कारण समकोन त्रिकोणात कोणतीही बाजू कर्णाच्या समान असू शकत नाही. कर्णापेक्षा लांब असल्याचा विधान देखील खोटा आहे कारण कर्ण सदैव सर्वात लांब बाजू असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the 30° angle's property with the 60° angle's",
+        "Misunderstands the relationship as equality",
+        "Incorrectly assumes the side is longer than the hypotenuse",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, as the side opposite the 60° angle in a 30-60-90 triangle is indeed √3/2 times the hypotenuse. The other options reflect common misconceptions about the relationships in such triangles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 28,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 29,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the theorem that states that every point on the bisector of an angle is equidistant from the sides of the angle?",
+      "choices": [
+        "Angle bisector theorem",
+        "Perpendicular bisector theorem",
+        "Isosceles triangle theorem",
+        "Pythagoras theorem"
+      ],
+      "answerIndex": 0,
+      "solution": "The angle bisector theorem states that any point on the bisector of an angle is equidistant from the two sides of the angle. The other options describe different geometric principles, such as properties of perpendicular bisectors, isosceles triangles, or right triangles, which are not related to equidistance from the sides of an angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोण के समद्विभाजक पर किसी भी बिंदु के कोण के भुजाओं से समदूरस्थ होने का नियम कहलाता है?",
+          "choices": [
+            "कोण समद्विभाजक प्रमेय",
+            "लंब समद्विभाजक प्रमेय",
+            "समद्विबाहु त्रिभुज प्रमेय",
+            "पाइथागोरस प्रमेय"
+          ],
+          "solution": "कोण समद्विभाजक प्रमेय कहता है कि कोण के समद्विभाजक पर कोई भी बिंदु कोण की दोनों भुजाओं से समदूरस्थ होता है। अन्य विकल्प कोण के भुजाओं से समदूरस्थता से संबंधित नहीं हैं बल्कि लंब समद्विभाजक, समद्विबाहु त्रिभुज या समकोण त्रिभुज के गुणों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनाच्या द्विभाजकावरील प्रत्येक बिंदू कोनाच्या बाजूंपासून समदूर असतो, असा नियम कोणत्या थिअरमचा आहे?",
+          "choices": [
+            "कोनाच्या द्विभाजकाचा थिअरम",
+            "लंबद्विभाजकाचा थिअरम",
+            "समद्विबाहू त्रिकोणाचा थिअरम",
+            "पायथागोरसचा थिअरम"
+          ],
+          "solution": "कोनाच्या द्विभाजकाचा थिअरम सांगतो की कोनाच्या द्विभाजकावरील कोणताही बिंदू कोनाच्या दोन्ही बाजूंपासून समदूर असतो. इतर विकल्पांमध्ये लंबद्विभाजकांच्या, समद्विबाहू त्रिकोणांच्या किंवा समकोन त्रिकोणांच्या वैशिष्ट्यांचा उल्लेख असतो, जे कोनाच्या बाजूंपासून समदूर असण्याशी संबंधित नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the angle bisector theorem with the perpendicular bisector theorem",
+        "Confuses the angle bisector theorem with the isosceles triangle theorem",
+        "Confuses the angle bisector theorem with the Pythagoras theorem"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the angle bisector theorem, which states that any point on the bisector of an angle is equidistant from the sides of the angle. The other options are commonly confused with this theorem by students.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 31,
+          "pageStart": 52,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 32,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Triangles",
+            "ICT Tools or Links"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of an angle in an equilateral triangle?",
+      "choices": [
+        "60 degrees",
+        "90 degrees",
+        "120 degrees",
+        "180 degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "In an equilateral triangle, all three angles are equal, and the sum of the angles in any triangle is 180 degrees. Dividing 180 by 3 gives 60 degrees for each angle. 90 degrees is a right angle, 120 degrees is too large for a triangle's angle, and 180 degrees would make the triangle flat, not a triangle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समबाहु त्रिभुज के कोण का माप क्या है?",
+          "choices": [
+            "60 डिग्री",
+            "90 डिग्री",
+            "120 डिग्री",
+            "180 डिग्री"
+          ],
+          "solution": "एक समबाहु त्रिभुज में सभी तीन कोण बराबर होते हैं, और किसी भी त्रिभुज के कोणों का योग 180 डिग्री होता है। 180 को 3 से विभाजित करने पर प्रत्येक कोण के लिए 60 डिग्री प्राप्त होता है। 90 डिग्री एक समकोण है, 120 डिग्री त्रिभुज के कोण के लिए बहुत बड़ा है, और 180 डिग्री त्रिभुज को तल के रूप में बना देगा, त्रिभुज नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका समभुज त्रिकोणाचा कोनाचे माप किती असते?",
+          "choices": [
+            "60 अंश",
+            "90 अंश",
+            "120 अंश",
+            "180 अंश"
+          ],
+          "solution": "समभुज त्रिकोणात तीनही कोन समान असतात आणि कोणत्याही त्रिकोणाच्या कोनांची बेरीज 180 अंश असते. 180 ला 3 ने भागल्यास प्रत्येक कोनाचे माप 60 अंश येते. 90 अंश हा समकोन असतो, 120 अंश हा त्रिकोणाच्या कोनासाठी जास्त असतो आणि 180 अंश हा त्रिकोण चपटा बनतो, त्रिकोण नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses equilateral triangle with right triangle",
+        "Confuses the angle of an equilateral triangle with the angle of a regular hexagon",
+        "Believes that the sum of angles in a triangle is 180 degrees, so assumes each angle must be 180"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 60 degrees, and the reasoning is sound. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 31,
+          "pageStart": 52,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 32,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Triangles",
+            "ICT Tools or Links"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two triangles have three sides equal, what can be said about their angles?",
+      "choices": [
+        "All angles are equal",
+        "Only one angle is equal",
+        "No angles are equal",
+        "Two angles are equal"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'All angles are equal' because if two triangles have all three sides equal, they must be congruent by the Side-Side-Side (SSS) congruence rule, which means their corresponding angles are also equal. The other options are incorrect because congruent triangles have all corresponding angles equal, not just one or two, and they cannot have no angles equal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुजों में तीनों भुजाएँ बराबर हों, तो उनके कोणों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "सभी कोण बराबर हैं",
+            "केवल एक कोण बराबर है",
+            "कोई कोण बराबर नहीं है",
+            "दो कोण बराबर हैं"
+          ],
+          "solution": "सही उत्तर 'सभी कोण बराबर हैं' है क्योंकि यदि दो त्रिभुजों में सभी तीन भुजाएँ बराबर हों, तो वे SSS सर्वांगसमता नियम के अनुसार सर्वांगसम होंगे, जिसके कारण उनके संगत कोण भी बराबर होंगे। अन्य विकल्प गलत हैं क्योंकि सर्वांगसम त्रिभुजों में केवल एक या दो कोण नहीं, बल्कि सभी संगत कोण बराबर होते हैं, और वे कोई कोण भी बराबर नहीं हो सकते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन बाजू बरोबर असलेल्या दोन त्रिकोणांच्या कोनांबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "सर्व कोन बरोबर असतात",
+            "केवळ एक कोन बरोबर असतो",
+            "कोणताही कोन बरोबर असत नाही",
+            "दोन कोन बरोबर असतात"
+          ],
+          "solution": "हे बरोबर उत्तर 'सर्व कोन बरोबर असतात' आहे कारण जर दोन त्रिकोणांच्या तीन बाजू बरोबर असतील तर ते बाजू-बाजू-बाजू (SSS) संगतीच्या नियमानुसार संगत असतील, ज्यामुळे त्यांचे अनुरूप कोनही बरोबर असतील. इतर विकल्प चुकीचे आहेत कारण संगत त्रिकोणांचे सर्व अनुरूप कोन बरोबर असतात, फक्त एक किंवा दोन नव्हे, आणि त्यांचे कोणताही कोन बरोबर असू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes that only some angles are equal",
+        "Incorrectly assumes that no angles are equal",
+        "Incorrectly assumes that only two angles are equal"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is valid and the solution is correct. If two triangles have three sides equal, they are congruent by SSS, and hence all corresponding angles are equal. The key is correct, and the distractors reflect common misconceptions about congruence.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 24,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 25,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two triangles are congruent, which of the following must be true?",
+      "choices": [
+        "Only their corresponding sides are equal",
+        "Only their corresponding angles are equal",
+        "Neither their corresponding sides nor angles are equal",
+        "Both their corresponding sides and angles are equal"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Both their corresponding sides and angles are equal' because congruent triangles have all corresponding sides and angles exactly the same in measure. The other options are incorrect because congruence requires both sides and angles to match, not just one or neither.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुज सर्वांगसम हैं, तो निम्नलिखित में से कौन-सा आवश्यक रूप से सत्य होना चाहिए?",
+          "choices": [
+            "केवल उनके संगत भुजाएँ समान होती हैं",
+            "केवल उनके संगत कोण समान होते हैं",
+            "उनकी संगत भुजाएँ या कोण समान नहीं होती हैं",
+            "उनकी संगत भुजाएँ और कोण दोनों समान होते हैं"
+          ],
+          "solution": "सही उत्तर 'उनकी संगत भुजाएँ और कोण दोनों समान होते हैं' है क्योंकि सर्वांगसम त्रिभुजों की सभी संगत भुजाएँ और कोण माप में बिल्कुल समान होती हैं। अन्य विकल्प गलत हैं क्योंकि सर्वांगसमता के लिए भुजाओं और कोणों दोनों के मेल खाने की आवश्यकता होती है, केवल एक या न तो कोई नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन त्रिकोण सर्वसम असतील, तर खालीलपैकी कोणते खात्रीने खरे असेल?",
+          "choices": [
+            "मात्र त्यांच्या संगत बाजू बरोबर असतात",
+            "मात्र त्यांच्या संगत कोन बरोबर असतात",
+            "त्यांच्या संगत बाजू आणि कोन बरोबर नसतात",
+            "त्यांच्या संगत बाजू आणि कोन बरोबर असतात"
+          ],
+          "solution": "सही उत्तर 'त्यांच्या संगत बाजू आणि कोन बरोबर असतात' आहे कारण सर्वसम त्रिकोणांमध्ये सर्व संगत बाजू आणि कोन मापाने एकसारखे असतात. इतर विकल्प चुकीचे आहेत कारण सर्वसमतेसाठी बाजू आणि कोन दोन्ही एकसारखे असणे आवश्यक असते, केवळ एक किंवा दोन्ही नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that only sides are equal",
+        "Incorrectly assumes that only angles are equal",
+        "Incorrectly assumes that neither sides nor angles are equal",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 3. The author's reasoning aligns with mathematical definitions of congruence. The distractors represent common misconceptions about congruence, where students might focus only on sides or only on angles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 24,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 25,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the given passage, what is the name of the property that allows us to say that two triangles are similar if their corresponding angles are equal?",
+      "choices": [
+        "Angle-Angle similarity",
+        "Side-Side-Side similarity",
+        "Side-Angle-Side similarity",
+        "Angle-Side-Angle similarity"
+      ],
+      "answerIndex": 0,
+      "solution": "The property that allows us to say two triangles are similar if their corresponding angles are equal is called Angle-Angle similarity. This is because when two angles of one triangle are equal to two angles of another triangle, the third angles must also be equal, making the triangles similar. The other options involve side lengths and are not based solely on angle equality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए गद्यांश में, दो त्रिभुज समरूप होते हैं यदि उनके संगत कोण बराबर होते हैं, तो इस संपत्ति का नाम क्या है?",
+          "choices": [
+            "कोण-कोण समरूपता",
+            "भुजा-भुजा-भुजा समरूपता",
+            "भुजा-कोण-भुजा समरूपता",
+            "कोण-भुजा-कोण समरूपता"
+          ],
+          "solution": "जब दो त्रिभुजों के संगत कोण बराबर होते हैं, तो उन्हें समरूप कहा जाता है। इस संपत्ति का नाम कोण-कोण समरूपता है। इसके अलावा अन्य विकल्प भुजा की लंबाई पर आधारित हैं और केवल कोण समानता पर आधारित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi math textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या पाठात, दोन त्रिकोण समरूप आहेत असे म्हणण्यास आम्हाला ज्या संपत्तीचा वापर करता येतो त्याचे नाव काय आहे जेव्हा त्यांचे अनुरूप कोन बरोबर असतात?",
+          "choices": [
+            "कोन-कोन समरूपता",
+            "बाजू-बाजू-बाजू समरूपता",
+            "बाजू-कोन-बाजू समरूपता",
+            "कोन-बाजू-कोन समरूपता"
+          ],
+          "solution": "जेव्हा एका त्रिकोणाचे दोन कोन दुसऱ्या त्रिकोणाच्या अनुरूप कोनांसोबत बरोबर असतात, तेव्हा तिसरा कोन देखील बरोबर असतो, ज्यामुळे त्रिकोण समरूप ठरतात. त्यामुळे दोन त्रिकोण समरूप आहेत असे म्हणण्यासाठी ज्या संपत्तीचा वापर करता येतो त्याला कोन-कोन समरूपता म्हणतात. इतर विकल्पांमध्ये बाजूंच्या लांबीचा समावेश असतो आणि ते केवळ कोनांच्या समानतेवर आधारित नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Angle-Angle similarity with Side-Side-Side similarity",
+        "Confuses Angle-Angle similarity with Side-Angle-Side similarity",
+        "Confuses Angle-Angle similarity with Angle-Side-Angle similarity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Angle-Angle similarity' as it is the property that allows us to say two triangles are similar if their corresponding angles are equal. The other options refer to different similarity criteria, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 31,
+          "pageStart": 52,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 32,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Triangles",
+            "ICT Tools or Links"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If two triangles are similar, what must be true about their corresponding angles?",
+      "choices": [
+        "They are equal",
+        "They are supplementary",
+        "They are complementary",
+        "They are unequal"
+      ],
+      "answerIndex": 0,
+      "solution": "Similar triangles have corresponding angles that are equal because similarity preserves angle measures. Supplementary angles add up to 180 degrees, and complementary angles add up to 90 degrees, which is not necessarily true for similar triangles. Unequal angles would contradict the definition of similarity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुज समरूप हैं, तो उनके संगत कोणों के बारे में क्या आवश्यकता होती है?",
+          "choices": [
+            "वे बराबर होते हैं",
+            "वे पूरक होते हैं",
+            "वे संपूरक होते हैं",
+            "वे असमान होते हैं"
+          ],
+          "solution": "समरूप त्रिभुजों के संगत कोण बराबर होते हैं क्योंकि समरूपता कोण माप को बरकरार रखती है। पूरक कोण 180 डिग्री तक जाते हैं, और संपूरक कोण 90 डिग्री तक जाते हैं, जो समरूप त्रिभुजों के लिए आवश्यक नहीं है। असमान कोण समरूपता की परिभाषा के विरोध में होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन त्रिकोण समरूप असतील, तर त्यांच्या संगत कोनांबद्दल काय खरे असावे?",
+          "choices": [
+            "ते समान असतात",
+            "ते पूरक असतात",
+            "ते पूरक असतात",
+            "ते असमान असतात"
+          ],
+          "solution": "समरूप त्रिकोणांच्या संगत कोन समान असतात कारण समरूपता कोनांच्या मापांचे रखरखाव करते. पूरक कोन 180 अंशांच्या बरोबरीने जुडतात, आणि पूरक कोन 90 अंशांच्या बरोबरीने जुडतात, जे समरूप त्रिकोणांसाठी आवश्यक नाही. असमान कोन समरूपतेच्या व्याख्येला विरोधी असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate use of terms like 'समान' (equal), 'पूरक' (supplementary), and 'असमान' (unequal). The options are correctly ordered, and the solution aligns with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the definition of similar triangles with other angle relationships",
+        "refers to supplementary angles, which is not relevant to similarity",
+        "refers to complementary angles, which is not relevant to similarity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as similar triangles have corresponding angles that are equal. The other options represent incorrect angle relationships, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 31,
+          "pageStart": 52,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 32,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Triangles",
+            "ICT Tools or Links"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In △ABC and △PQR, it is given that AB = PQ, BC = QR, and ∠B = ∠Q. What can be concluded about the triangles?",
+      "choices": [
+        "They are congruent by S-S-S test",
+        "They are congruent by S-A-S test",
+        "They are congruent by A-S-A test",
+        "They are congruent by H-S test"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'They are congruent by S-A-S test' because when two sides and the included angle of one triangle are equal to the corresponding parts of another triangle, the triangles are congruent. Here, AB = PQ, BC = QR, and ∠B = ∠Q, which matches the S-A-S condition. The other options are incorrect because they require different combinations of sides and angles that are not provided here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "△ABC और △PQR में, यह दिया गया है कि AB = PQ, BC = QR और ∠B = ∠Q। त्रिभुजों के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "वे S-S-S परीक्षण द्वारा सर्वांगसम हैं",
+            "वे S-A-S परीक्षण द्वारा सर्वांगसम हैं",
+            "वे A-S-A परीक्षण द्वारा सर्वांगसम हैं",
+            "वे H-S परीक्षण द्वारा सर्वांगसम हैं"
+          ],
+          "solution": "सही उत्तर 'वे S-A-S परीक्षण द्वारा सर्वांगसम हैं' है क्योंकि जब एक त्रिभुज के दो भुजाएं और उनके अंतर्गत कोण दूसरे त्रिभुज के संगत भागों के बराबर होते हैं, तो त्रिभुज सर्वांगसम होते हैं। यहां, AB = PQ, BC = QR और ∠B = ∠Q, जो S-A-S की स्थिति के अनुरूप है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग भुजाओं और कोणों के संयोजन की आवश्यकता होती है जो यहां उपलब्ध नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms for triangle congruence tests.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "△ABC आणि △PQR मध्ये, दिले आहे की AB = PQ, BC = QR आणि ∠B = ∠Q. तर त्रिकोणांबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते S-S-S परीक्षणाने एकरूप आहेत",
+            "ते S-A-S परीक्षणाने एकरूप आहेत",
+            "ते A-S-A परीक्षणाने एकरूप आहेत",
+            "ते H-S परीक्षणाने एकरूप आहेत"
+          ],
+          "solution": "बरोबर उत्तर 'ते S-A-S परीक्षणाने एकरूप आहेत' आहे कारण एका त्रिकोणाच्या दोन बाजू आणि त्यांच्या अंतर्गत कोन दुसऱ्या त्रिकोणाच्या संगत भागांशी समान असल्यास, त्रिकोण एकरूप असतात. येथे AB = PQ, BC = QR आणि ∠B = ∠Q, जे S-A-S अटीशी जुळते. इतर पर्याय चुकीचे आहेत कारण त्यांना वेगळ्या बाजू आणि कोनांच्या संयोजनाची आवश्यकता असते जे येथे दिलेली नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the S-S-S test with the S-A-S test",
+        null,
+        "Confuses the A-S-A test with the S-A-S test",
+        "Confuses the H-S test with the S-A-S test"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly framed and the solution is accurate. The triangles are congruent by S-A-S, as the two sides and the included angle are equal. The other options are invalid because they do not match the given conditions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 24,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 25,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, if the medians intersect at point G, and the length of PG is 5 cm, what is the total length of the median PT?",
+      "choices": [
+        "5 cm",
+        "10 cm",
+        "15 cm",
+        "20 cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The centroid of a triangle divides each median into two segments with a ratio of 2:1, where the longer segment is closer to the vertex. If PG, the segment from the centroid to the midpoint, is 5 cm, then the entire median PT is three times this length, which is 15 cm. The other options are incorrect because they do not match the 2:1 ratio; 5 cm would mean the segments are equal, 10 cm suggests a 1:1 ratio, and 20 cm implies an incorrect 1:4 ratio.",
+      "checkExpr": "5*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि माध्यिकाएँ बिंदु G पर प्रतिच्छेद करती हैं, और PG की लंबाई 5 सेमी है, तो माध्यिका PT की कुल लंबाई क्या है?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "एक त्रिभुज के केन्द्रक प्रत्येक माध्यिका को दो खंडों में 2:1 के अनुपात में विभाजित करता है, जहाँ लंबा खंड शीर्ष के पास होता है। यदि केन्द्रक से मध्य बिंदु तक का खंड PG, 5 सेमी है, तो पूरी माध्यिका PT इस लंबाई का तीन गुना होगी, जो 15 सेमी है। अन्य विकल्प गलत हैं क्योंकि वे 2:1 अनुपात के साथ मेल नहीं खाते; 5 सेमी का अर्थ है कि खंड बराबर हैं, 10 सेमी का अर्थ एक 1:1 अनुपात है, और 20 सेमी का अर्थ एक गलत 1:4 अनुपात है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर मध्यगांचा छेद बिंदू G असेल आणि PG ची लांबी 5 सेमी असेल, तर मध्यगा PT ची एकूण लांबी किती असेल?",
+          "choices": [
+            "5 सेमी",
+            "10 सेमी",
+            "15 सेमी",
+            "20 सेमी"
+          ],
+          "solution": "त्रिकोणाच्या केंद्रबिंदूने प्रत्येक मध्यगा दोन खंडांमध्ये 2:1 अनुपातात विभाजित केली जाते, जेथे लांब खंड शिरोबिंदूच्या जवळ असतो. जर केंद्रबिंदूपासून मध्यबिंदूपर्यंतचा खंड PG 5 सेमी असेल, तर पूर्ण मध्यगा PT ही तीन पट असेल, जे 15 सेमी आहे. इतर विकल्प चुकीचे आहेत कारण ते 2:1 अनुपाताशी जुळत नाहीत; 5 सेमी हा खंड समान असल्याचा अर्थ आहे, 10 सेमी हा 1:1 अनुपाताचा अर्थ आहे, आणि 20 सेमी हा चुकीचा 1:4 अनुपाताचा अर्थ आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the centroid divides the median equally",
+        "Assumes the ratio is 1:1",
+        null,
+        "Misunderstands the ratio as 1:4"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the centroid property that it divides each median in a 2:1 ratio. Since PG is 5 cm (the smaller segment), the full median PT is 3 × 5 = 15 cm. All distractors reflect common misconceptions about the centroid ratio.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 28,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 29,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the given passage, if two triangles are similar, what is the relationship between their corresponding sides?",
+      "choices": [
+        "They are equal in length",
+        "They are proportional",
+        "They are perpendicular",
+        "They are parallel"
+      ],
+      "answerIndex": 1,
+      "solution": "Similar triangles have corresponding sides that maintain the same ratio, meaning they are proportional. This is a fundamental property of similarity in geometry. The other options—equal in length, perpendicular, or parallel—do not accurately describe the relationship between corresponding sides of similar triangles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए गद्यांश में, यदि दो त्रिभुज समरूप हैं, तो उनकी संगत भुजाओं के बीच संबंध क्या है?",
+          "choices": [
+            "उनकी लंबाई समान होती है",
+            "वे समानुपाती होती हैं",
+            "वे लंबवत होती हैं",
+            "वे समांतर होती हैं"
+          ],
+          "solution": "समरूप त्रिभुजों की संगत भुजाएँ एक ही अनुपात में होती हैं, जिसका अर्थ है कि वे समानुपाती होती हैं। यह ज्यामिति में समरूपता का एक मूलभूत गुण है। अन्य विकल्प- लंबाई में समान, लंबवत या समांतर- समरूप त्रिभुजों की संगत भुजाओं के बीच संबंध को सही ढंग से वर्णित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या विधानात, जर दोन त्रिकोण समरूप असतील, तर त्यांच्या संगत बाजूंमध्ये काय संबंध असतो?",
+          "choices": [
+            "त्यांच्या लांबी समान असते",
+            "त्यांच्या प्रमाणात असतात",
+            "त्यांच्या लंब असतात",
+            "त्यांच्या समांतर असतात"
+          ],
+          "solution": "समरूप त्रिकोणांच्या संगत बाजू एकाच गुणोत्तरात असतात, म्हणजे त्या प्रमाणात असतात. हे समरूपतेचे ज्यामितीमधील मूलभूत गुणधर्म आहे. इतर विकल्प - समान लांबी, लंब किंवा समांतर - समरूप त्रिकोणांच्या संगत बाजूंमधील संबंध योग्यरित्या वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the relationship between corresponding sides of similar triangles with equal length",
+        null,
+        "Confuses the relationship between corresponding sides of similar triangles with perpendicularity",
+        "Confuses the relationship between corresponding sides of similar triangles with parallelism"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as similar triangles have corresponding sides that are proportional. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 30,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 31,
+          "pageStart": 52,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 32,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Triangles",
+            "ICT Tools or Links"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a point P is equidistant from the endpoints of a segment AB, what can be said about the location of P?",
+      "choices": [
+        "P lies on the perpendicular bisector of AB",
+        "P lies on the segment AB",
+        "P lies outside the segment AB",
+        "P lies on the median of AB"
+      ],
+      "answerIndex": 0,
+      "solution": "If a point P is equidistant from the endpoints of a segment AB, it must lie on the perpendicular bisector of AB because this is the set of all points that are equidistant from both endpoints. The other options are incorrect because lying on the segment AB or outside of it does not guarantee equidistance, and a median is not necessarily the same as a perpendicular bisector.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बिंदु P एक खंड AB के अंत बिंदुओं से समान दूरी पर है, तो P की स्थिति के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "P, AB के लंब समद्विभाजक पर स्थित है",
+            "P, खंड AB पर स्थित है",
+            "P, खंड AB के बाहर स्थित है",
+            "P, AB के माध्यिका पर स्थित है"
+          ],
+          "solution": "यदि एक बिंदु P एक खंड AB के अंत बिंदुओं से समान दूरी पर है, तो यह आवश्यक रूप से AB के लंब समद्विभाजक पर स्थित होता है क्योंकि यह वह समुच्चय है जो दोनों अंत बिंदुओं से समान दूरी पर स्थित है। अन्य विकल्प गलत हैं क्योंकि AB के खंड पर या उसके बाहर स्थित होने से समान दूरी आवश्यक नहीं होती है और माध्यिका आवश्यक रूप से लंब समद्विभाजक नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बिंदू P एका खंड AB च्या अंत बिंदूंपासून समदूर असेल, तर P च्या स्थितीबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "P खंड AB च्या लंब समद्विभाजकावर असतो",
+            "P खंड AB वर असतो",
+            "P खंड AB बाहेर असतो",
+            "P खंड AB च्या मध्यगतीवर असतो"
+          ],
+          "solution": "जर बिंदू P खंड AB च्या अंत बिंदूंपासून समदूर असेल, तर तो AB च्या लंब समद्विभाजकावर असतो, कारण हा बिंदूंचा एकत्रित समूह आहे जे दोन्ही अंत बिंदूंपासून समदूर असतात. इतर विकल्प चुकीचे आहेत कारण खंड AB वर असणे किंवा बाहेर असणे समदूर असण्याची खात्री देत नाही, आणि मध्यगती लंब समद्विभाजकासारखी नसू शकते.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the theorem as applying to the segment itself",
+        "Confuses the perpendicular bisector with the segment",
+        "Confuses the median with the perpendicular bisector"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the perpendicular bisector theorem. The correct answer is 0, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 27,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 28,
+          "pageStart": 47,
+          "pageEnd": 49,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 29,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Triangles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:53:00.009Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

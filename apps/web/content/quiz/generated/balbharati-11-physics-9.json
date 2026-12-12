@@ -1,0 +1,941 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 9 — Optics",
+  "name": "Optics",
+  "slug": "balbharati-physics-11-optics",
+  "summary": "This chapter explains the properties and behavior of light, including reflection, refraction, lenses, and mirrors.",
+  "position": 9,
+  "source": "generated against Balbharati Physics, Class 11, chapter 9 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 9 - प्रकाशिकी",
+      "summary": "इस अध्याय में प्रकाश के गुण और व्यवहार, जैसे परावर्तन, अपवर्तन, लेंस और दर्पण के बारे में समझाया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 9 - प्रकाशिकी",
+      "summary": "हा अध्याय प्रकाशाच्या गुणधर्म आणि वर्तनाच्या विषयी समज देतो, जसे की परावर्तन, अपवर्तन, लेंस आणि दर्पण."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T07:20:42.991Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a category of phenomena explained by wave optics?",
+      "choices": [
+        "Ray optics",
+        "Geometrical optics",
+        "Reflection",
+        "Interference"
+      ],
+      "answerIndex": 3,
+      "solution": "Wave optics explains phenomena that depend on the wave nature of light, such as interference, which occurs when waves overlap and combine. Ray optics and geometrical optics describe light as traveling in straight lines, which does not involve wave behavior. Reflection is a phenomenon that can be explained by both ray and wave optics but is not a category of phenomena specific to wave optics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तरंग प्रकाशिकी द्वारा समझाए गए घटनाओं का एक वर्ग है?",
+          "choices": [
+            "किरण प्रकाशिकी",
+            "भौमिक प्रकाशिकी",
+            "परावर्तन",
+            "अंतरिक्ष"
+          ],
+          "solution": "तरंग प्रकाशिकी प्रकाश के तरंग प्रकृति पर निर्भर घटनाओं की व्याख्या करती है, जैसे अंतरिक्ष, जो तरंगों के ओवरलैप और संयोजन के कारण होता है। किरण प्रकाशिकी और भौमिक प्रकाशिकी प्रकाश के सीधी रेखा में यात्रा करने के बारे में वर्णन करती हैं, जो तरंग व्यवहार के बिना होता है। परावर्तन एक घटना है जिसे किरण और तरंग प्रकाशिकी दोनों द्वारा समझाया जा सकता है, लेकिन यह तरंग प्रकाशिकी के लिए विशिष्ट घटना के वर्ग के रूप में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते तरंग ऑप्टिक्स द्वारे स्पष्टीकरण दिलेल्या घटनांच्या श्रेणीत येते?",
+          "choices": [
+            "किरण ऑप्टिक्स",
+            "ज्यामितीय ऑप्टिक्स",
+            "प्रतिबिंबन",
+            "हस्तांतरण"
+          ],
+          "solution": "तरंग ऑप्टिक्स ही प्रकाशाच्या तरंग स्वरूपावर अवलंबून असलेल्या घटनांचे स्पष्टीकरण करते, उदाहरणार्थ हस्तांतरण, जे तरंग एकमेकांवर आढळल्यावर आणि जोडल्यावर होते. किरण ऑप्टिक्स आणि ज्यामितीय ऑप्टिक्स ही प्रकाशाला सरळ रेषेत जात असल्याचे वर्णन करतात, जे तरंग वर्तनाशी संबंधित नाही. प्रतिबिंबन ही घटना आहे जी किरण आणि तरंग ऑप्टिक्स दोन्हीने स्पष्टीकरण दिली जाऊ शकते परंतु ती तरंग ऑप्टिक्स विशिष्ट घटनांच्या श्रेणीत येत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ray optics with wave optics",
+        "Confuses ray optics with wave optics",
+        "Identifies a phenomenon, not a category of phenomena explained by wave optics",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Interference), as wave optics explains phenomena involving the wave nature of light. The other options either refer to ray optics or are specific phenomena, not categories of phenomena explained by wave optics.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 227,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 228,
+          "pageStart": 169,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 229,
+          "pageStart": 170,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary reason for the sparkle of a diamond?",
+      "choices": [
+        "Its high refractive index",
+        "Its high density",
+        "Its low density",
+        "Its low refractive index"
+      ],
+      "answerIndex": 0,
+      "solution": "The high refractive index of a diamond causes light to bend and reflect internally multiple times, which increases the amount of light that is returned to the observer, creating its sparkle. A low refractive index would not cause such strong internal reflection, while density affects weight and hardness, not the optical effect of sparkle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हीरे के चमकने का प्राथमिक कारण क्या है?",
+          "choices": [
+            "इसका उच्च अपवर्तनांक",
+            "इसका उच्च घनत्व",
+            "इसका कम घनत्व",
+            "इसका कम अपवर्तनांक"
+          ],
+          "solution": "हीरे के उच्च अपवर्तनांक के कारण प्रकाश के अंदर बार-बार अपवर्तन व परावर्तन होता है, जिससे अवलोकक को वापस आने वाले प्रकाश की मात्रा बढ़ जाती है, जिसके कारण इसकी चमक बनी रहती है। कम अपवर्तनांक के कारण ऐसे मजबूत आंतरिक परावर्तन नहीं होते, जबकि घनत्व भार व कठोरता को प्रभावित करता है, लेकिन चमक के ऑप्टिकल प्रभाव को नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हिरा चमकण्याचे प्राथमिक कारण काय आहे?",
+          "choices": [
+            "त्याचा उच्च अपवर्तनांक",
+            "त्याचा उच्च घनता",
+            "त्याचा कमी घनता",
+            "त्याचा कमी अपवर्तनांक"
+          ],
+          "solution": "हिर्याचा उच्च अपवर्तनांक प्रकाशाला वक्रीकृत करतो आणि त्याच्या आत बराच वेळा परावर्तित करतो, ज्यामुळे निरीक्षकाला परत येणाऱ्या प्रकाशाची प्रमाण वाढते, ज्यामुळे त्याची चमक निर्माण होते. कमी अपवर्तनांक असल्यास अशा तीव्र आतील परावर्तनाची निर्मिती होणार नाही, तर घनता वजन आणि कठीणतेवर प्रभाव टाकते, परंतु चमक या ऑप्टिकल प्रभावावर प्रभाव पाडत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The solution clearly explains the concept in simple Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses refractive index with density",
+        "Incorrectly assumes high density causes sparkle",
+        "Misunderstands the relationship between refractive index and sparkle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the high refractive index of diamond is the primary reason for its sparkle due to total internal reflection. The other options reflect common misconceptions about the relationship between refractive index, density, and sparkle.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 227,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 228,
+          "pageStart": 169,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 229,
+          "pageStart": 170,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the phenomenon when a ray of light is completely reflected back into the denser medium instead of refracting?",
+      "choices": [
+        "Refraction",
+        "Reflection",
+        "Total internal reflection",
+        "Diffraction"
+      ],
+      "answerIndex": 2,
+      "solution": "The phenomenon where a ray of light is completely reflected back into the denser medium instead of refracting is called total internal reflection. Refraction involves the bending of light as it passes from one medium to another. Reflection is the bouncing back of light without entering the second medium. Diffraction is the bending of light around obstacles or through openings. Total internal reflection specifically occurs when the angle of incidence is greater than the critical angle, causing complete reflection.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकाश किरण के पूरी तरह से घनी माध्यम में वापस परावर्तित होने की घटना क्या कहलाती है?",
+          "choices": [
+            "अपवर्तन",
+            "परावर्तन",
+            "पूर्ण आंतरिक परावर्तन",
+            "विवर्तन"
+          ],
+          "solution": "जब एक प्रकाश किरण अपवर्तन के बजाय पूरी तरह से घनी माध्यम में वापस परावर्तित हो जाती है, तो इस घटना को पूर्ण आंतरिक परावर्तन कहा जाता है। अपवर्तन में प्रकाश की किरण एक माध्यम से दूसरे माध्यम में गुजरते समय मुड़ जाती है। परावर्तन में प्रकाश किरण दूसरे माध्यम में प्रवेश किए बिना वापस बाहर आ जाती है। विवर्तन में प्रकाश बाधाओं या खुले स्थानों से गुजरते समय मुड़ जाता है। पूर्ण आंतरिक परावर्तन विशेष रूप से तब होता है जब आपतन कोण आलोकीय आलोकीय कोण से अधिक होता है, जिसके कारण पूर्ण परावर्तन होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate technical terms and maintains the correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रकाश किरणाचा पूर्णपणे घनतर माध्यमात फिरून येण्याचा घटना कोणत्या नावाने ओळखली जाते?",
+          "choices": [
+            "अपवर्तन",
+            "परावर्तन",
+            "पूर्ण आंतरिक परावर्तन",
+            "विवर्तन"
+          ],
+          "solution": "एका प्रकाश किरणाचा पूर्णपणे घनतर माध्यमात फिरून येण्याचा घटना पूर्ण आंतरिक परावर्तन म्हणून ओळखली जाते. अपवर्तन हा प्रकाशाच्या माध्यमातून जाताना वाकल्याचा घटना आहे. परावर्तन हा प्रकाशाच्या दुसऱ्या माध्यमात प्रवेश न करता परत येण्याचा घटना आहे. विवर्तन हा अंतर्गत अडथळ्यांच्या किंवा उघड्या जागांमार्फत प्रकाशाच्या वाकल्याचा घटना आहे. पूर्ण आंतरिक परावर्तन हा त्याच घटना आहे जेव्हा अपवर्तन कोनाचा कोन अपवर्तनाच्या आलेखापेक्षा जास्त असतो आणि पूर्ण परावर्तन होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reflection with total internal reflection",
+        "Does not understand the conditions for total internal reflection",
+        null,
+        "Confuses total internal reflection with diffraction, a different wave phenomenon"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Total internal reflection' as it accurately describes the phenomenon where light is completely reflected back into the denser medium. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 236,
+          "pageStart": 175,
+          "pageEnd": 176,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 237,
+          "pageStart": 176,
+          "pageEnd": 177,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 238,
+          "pageStart": 177,
+          "pageEnd": 177,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A convex mirror always forms an image that is",
+      "choices": [
+        "real and inverted",
+        "virtual and inverted",
+        "virtual and erect",
+        "real and erect"
+      ],
+      "answerIndex": 2,
+      "solution": "A convex mirror always forms a virtual and erect image because the light rays diverge after reflection and appear to come from a point behind the mirror. The image cannot be projected on a screen, making it virtual, and it is upright, not inverted. Real images are formed by concave mirrors under specific conditions, and inverted images are not produced by convex mirrors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उत्तल दर्पण हमेशा एक प्रतिबिंब बनाता है जो क्या होता है",
+          "choices": [
+            "वास्तविक और उल्टा",
+            "आभासी और उल्टा",
+            "आभासी और सीधा",
+            "वास्तविक और सीधा"
+          ],
+          "solution": "एक उत्तल दर्पण हमेशा एक आभासी और सीधा प्रतिबिंब बनाता है क्योंकि परावर्तन के बाद प्रकाश की किरणें बिखर जाती हैं और दर्पण के पीछे के एक बिंदु से आती हुई लगती हैं। प्रतिबिंब को स्क्रीन पर नहीं डाला जा सकता, इसलिए यह आभासी होता है, और यह उल्टा नहीं, सीधा होता है। वास्तविक प्रतिबिंब अवतल दर्पण विशिष्ट स्थितियों में बनाते हैं, और उत्तल दर्पण उल्टे प्रतिबिंब नहीं बनाते हैं।",
+          "imageAlt": "एक उत्तल दर्पण के साथ मुख्य अक्ष",
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक उत्तल दर्पण हमेशा एक छवि बनाता है जो होती है",
+          "choices": [
+            "वास्तविक आणि उलटी",
+            "काल्पनिक आणि उलटी",
+            "काल्पनिक आणि सीधी",
+            "वास्तविक आणि सीधी"
+          ],
+          "solution": "एक उत्तल दर्पण हमेशा एक काल्पनिक आणि सीधी छवि बनाता है क्योंकि परावर्तन के बाद प्रकाश की किरणें अपसारित हो जाती हैं आणि पीछे के दर्पण के एक बिंदु से आती हुई लगती हैं. छवि को स्क्रीन पर प्रक्षेपित नहीं किया जा सकता है, जिसके कारण यह काल्पनिक होती है, आणि यह उलटी नहीं बल्कि सीधी होती है. वास्तविक छवियाँ अवतल दर्पण विशिष्ट परिस्थितियों में बनाते हैं, आणि उत्तल दर्पण उलटी छवियाँ नहीं बनाते हैं.",
+          "imageAlt": "एक उत्तल दर्पण साथ मुख्य अक्ष",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for optical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A convex mirror with principal axis",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "convexLens",
+              "x": 50,
+              "y": 31,
+              "size": 20,
+              "labels": [
+                "lens",
+                "principalAxis"
+              ]
+            }
+          ],
+          "arrows": [],
+          "texts": []
+        },
+        "labels": {
+          "lens": {
+            "en": "convex mirror",
+            "hi": "उत्तल दर्पण",
+            "mr": "उत्तल दर्पण"
+          },
+          "principalAxis": {
+            "en": "principal axis",
+            "hi": "मुख्य अक्ष",
+            "mr": "मुख्य अक्ष"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the type of image formed by a convex mirror.",
+        "Incorrectly states the orientation of the image.",
+        null,
+        "Misunderstands the nature of the image formed by a convex mirror."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the known properties of convex mirrors, which always form virtual, erect, and diminished images. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 230,
+          "pageStart": 170,
+          "pageEnd": 171,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 231,
+          "pageStart": 171,
+          "pageEnd": 172,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 232,
+          "pageStart": 172,
+          "pageEnd": 173,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A ray of light is incident on a curved mirror. The rays are not close to the principal axis. What will be the effect on the image formed?",
+      "choices": [
+        "The image will be sharp and clear",
+        "The image will be focused at the pole",
+        "The image will be a circle of least confusion",
+        "The image will be a single point"
+      ],
+      "answerIndex": 2,
+      "solution": "When light rays are not close to the principal axis of a curved mirror, they do not converge to a single point due to the shape of the mirror. This results in a blurred image, which appears as a circle of least confusion rather than a sharp point. The other options describe idealized scenarios that do not account for the imperfections in the mirror's curvature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकाश की किरण वक्र दर्पण पर आपतित होती है। किरणें मुख्य अक्ष के निकट नहीं हैं। बने प्रतिबिंब पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "प्रतिबिंब तीक्ष्ण एवं स्पष्ट होगा",
+            "प्रतिबिंब ध्रुव पर फोकस होगा",
+            "प्रतिबिंब कम से कम अस्पष्टता का वृत्त होगा",
+            "प्रतिबिंब एक बिंदु होगा"
+          ],
+          "solution": "जब प्रकाश की किरणें वक्र दर्पण के मुख्य अक्ष के निकट नहीं होती हैं, तो दर्पण के आकार के कारण वे एक ही बिंदु पर अभिसरित नहीं होती हैं। इससे अस्पष्ट प्रतिबिंब बनता है, जो एक बिंदु के स्थान पर कम से कम अस्पष्टता के वृत्त के रूप में दिखाई देता है। अन्य विकल्प आदर्श स्थितियों का वर्णन करते हैं जो दर्पण के वक्रता में अनुचितता को ध्यान में नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. The correct answer remains option (2), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक जादा प्रकाशाचा किरण वक्र दर्पणावर आपतित होतो. किरण अक्षापासून जास्त दूर आहेत. तयार होणाऱ्या छायाचा परिणाम काय होईल?",
+          "choices": [
+            "छाया तीक्ष्ण आणि स्पष्ट असेल",
+            "छाया ध्रुवावर एकत्रित होईल",
+            "छाया कमाल अंतराचा वर्तुळ असेल",
+            "छाया एक बिंदू असेल"
+          ],
+          "solution": "जेव्हा प्रकाशाचे किरण वक्र दर्पणाच्या मुख्य अक्षापासून जास्त दूर असतात तेव्हा दर्पणाच्या आकृतीमुळे ते एकाच बिंदूवर एकत्रित होत नाहीत. यामुळे एक अस्पष्ट छाया तयार होते, जी एक बिंदूऐवजी कमाल अंतराचा वर्तुळ दिसतो. इतर पर्याय अद्वितीय वातावरणाचे वर्णन करतात जे दर्पणाच्या वक्रतेच्या अयोग्यतेचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content with appropriate technical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think the image remains sharp if they misunderstand the effect of spherical aberration.",
+        "A pupil might think the image focuses at the pole if they confuse the effect of spherical aberration with the position of the pole.",
+        null,
+        "A pupil might think the image is a single point if they ignore the presence of spherical aberration."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies spherical aberration as the cause of the image not being a single point, and correctly identifies option 2 as the correct answer. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 233,
+          "pageStart": 173,
+          "pageEnd": 174,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 234,
+          "pageStart": 174,
+          "pageEnd": 174,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 235,
+          "pageStart": 175,
+          "pageEnd": 175,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A parabolic mirror is used in a searchlight. Why is this the case?",
+      "choices": [
+        "It has a larger aperture",
+        "It eliminates spherical aberration",
+        "It focuses light more effectively",
+        "It has a higher refractive index"
+      ],
+      "answerIndex": 1,
+      "solution": "A parabolic mirror eliminates spherical aberration, which ensures that light rays converge to a single focal point, producing a focused beam. This property makes it suitable for use in searchlights. The other options are incorrect because aperture size, focusing effectiveness, and refractive index are not the primary reasons for using a parabolic shape in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परवलयिक दर्पण का उपयोग सर्चलाइट में किया जाता है। ऐसा क्यों होता है?",
+          "choices": [
+            "इसका बड़ा द्वारक होता है",
+            "इसके द्वारा गोलीय विच्छेदन दूर कर दिया जाता है",
+            "इसके द्वारा प्रकाश अधिक प्रभावी रूप से फोकस हो जाता है",
+            "इसका अपवर्तनांक अधिक होता है"
+          ],
+          "solution": "एक परवलयिक दर्पण गोलीय विच्छेदन को दूर कर देता है, जिससे प्रकाश की किरणें एक ही फोकस बिंदु पर अभिसरित हो जाती हैं, जिससे एक स्पष्ट किरण प्राप्त होती है। इस गुण के कारण इसका उपयोग सर्चलाइट में किया जाता है। अन्य विकल्प गलत हैं क्योंकि द्वारक का आकार, फोकस करने की प्रभावशीलता और अपवर्तनांक इस संदर्भ में परवलयिक आकृति के उपयोग के प्रमुख कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक परबोलिक दर्पण सर्चलाईटमध्ये वापरले जाते. का असे केले जाते?",
+          "choices": [
+            "त्याचा जास्त व्यास असतो",
+            "त्यामुळे गोलाकार विच्छेदन निर्मूलन होते",
+            "त्यामुळे प्रकाश जास्त व्यवस्थित फोकस होतो",
+            "त्याचा उच्च अपवर्तक गुणांक असतो"
+          ],
+          "solution": "एक परबोलिक दर्पण गोलाकार विच्छेदन निर्मूलन करतो, जे प्रकाश किरणांना एकाच फोकस बिंदूवर एकत्रित करते, ज्यामुळे एक जास्त व्यवस्थित बीम तयार होतो. ह्या गुणधर्मामुळे त्याचा वापर सर्चलाईटमध्ये केला जातो. इतर विकल्प अयोग्य आहेत कारण व्यासाच्या मोठेपणाचे, फोकस करण्याच्या व्यवस्थितपणाचे आणि अपवर्तक गुणांकाचे विषय या संदर्भात परबोलिक आकृतीच्या वापराचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think the aperture size is the reason if they confuse parabolic mirrors with other types of mirrors.",
+        null,
+        "A pupil might think focusing effectiveness is the reason if they misunderstand the function of a parabolic mirror.",
+        "A pupil might think refractive index is the reason if they confuse mirrors with lenses."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as parabolic mirrors eliminate spherical aberration, which is the key reason for their use in searchlights. The other options are plausible misconceptions, as noted by the author.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 233,
+          "pageStart": 173,
+          "pageEnd": 174,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 234,
+          "pageStart": 174,
+          "pageEnd": 174,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 235,
+          "pageStart": 175,
+          "pageEnd": 175,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A ray of light is incident on a glass prism. It is observed that the angle of incidence is equal to the angle of emergence, and the deviation is zero. What can be concluded about the ray?",
+      "choices": [
+        "It passes through the prism symmetrically",
+        "It undergoes total internal reflection",
+        "It is refracted at the first surface only",
+        "It is reflected at the second surface only"
+      ],
+      "answerIndex": 0,
+      "solution": "If the angle of incidence is equal to the angle of emergence and the deviation is zero, the ray must pass through the prism symmetrically. This is a deeper understanding of the concept of deviation and symmetry in prism refraction, which requires analyzing the relationship between the angles and the path of the light ray.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकाश किरण कांच के प्रिज्म पर आपतित होती है। यह देखा गया कि आपतन कोण अपवर्तन कोण के बराबर है, और विचलन शून्य है। किरण के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह प्रिज्म से सममित रूप से गुजरती है",
+            "इसका पूर्ण आंतरिक परावर्तन होता है",
+            "यह पहली सतह पर केवल अपवर्तित होती है",
+            "यह दूसरी सतह पर केवल परावर्तित होती है"
+          ],
+          "solution": "यदि आपतन कोण अपवर्तन कोण के बराबर है और विचलन शून्य है, तो किरण को प्रिज्म से सममित रूप से गुजरना चाहिए। यह प्रिज्म अपवर्तन में विचलन और सममिति की अवधारणा के गहरे समझ के साथ जुड़ा हुआ है, जिसके लिए कोणों और प्रकाश किरण के पथ के बीच संबंध का विश्लेषण आवश्यक है।",
+          "imageAlt": "एक सफेद प्रकाश की किरण एक प्रिज्म में प्रवेश करती है और वर्ण-रंग के रूप में बाहर निकलती है",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक ज्योतीचा किरण ग्लास प्रिझमवर आपतित होतो. त्याचा अवलोकन केल्यास, आपतन कोन अपवर्तन कोनासोबत समान आहे आणि विचलन शून्य आहे. किरणाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो प्रिझममधून सममितीतून जातो",
+            "तो पूर्ण आंतरिक प्रतिबिंबित होतो",
+            "तो पहिल्या पृष्ठभागावर फक्त अपवर्तित होतो",
+            "तो दुसऱ्या पृष्ठभागावर फक्त प्रतिबिंबित होतो"
+          ],
+          "solution": "जर आपतन कोन अपवर्तन कोनासोबत समान असेल आणि विचलन शून्य असेल, तर किरण प्रिझममधून सममितीतून जाणे आवश्यक आहे. हे प्रिझम अपवर्तनाच्या विचलन आणि सममितीच्या संकल्पनेच्या अधिक गहन बोधाचे उदाहरण आहे, ज्यामुळे प्रकाश किरणाच्या मार्गाच्या कोनांच्या संबंधाचा विश्लेषण करावा लागतो.",
+          "imageAlt": "एक श्वेत प्रकाशाचा किरण प्रिझममधून प्रवेश करतो आणि विविध रंगांचा विस्तार असलेला अपवर्तित होतो",
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms used for optics (e.g., 'अपवर्तन कोन' for 'refraction angle', 'पूर्ण आंतरिक प्रतिबिंबित' for 'total internal reflection').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A ray of white light entering a prism and emerging as a spectrum",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "prism",
+              "x": 50,
+              "y": 30,
+              "size": 40,
+              "labels": [
+                "prism",
+                "whiteLight",
+                "spectrum"
+              ],
+              "text": {
+                "whiteLight": "whiteLight",
+                "spectrum": "spectrum"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                30,
+                20
+              ],
+              "to": [
+                50,
+                30
+              ],
+              "label": "incidentRay",
+              "curved": false
+            },
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                70,
+                20
+              ],
+              "label": "emergentRay",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {
+          "prism": {
+            "en": "Prism",
+            "hi": "प्रिज्म",
+            "mr": "प्रिझम"
+          },
+          "whiteLight": {
+            "en": "White Light",
+            "hi": "सफेद प्रकाश",
+            "mr": "श्वेत प्रकाश"
+          },
+          "spectrum": {
+            "en": "Spectrum",
+            "hi": "वर्ण-रंग",
+            "mr": "विस्तार"
+          },
+          "incidentRay": {
+            "en": "Incident ray",
+            "hi": "आपतित किरण",
+            "mr": "आपतित किरण"
+          },
+          "emergentRay": {
+            "en": "Emergent ray",
+            "hi": "अपवर्तित किरण",
+            "mr": "अपवर्तित किरण"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Misinterprets the condition of zero deviation as something else",
+        "Incorrectly identifies total internal reflection as the phenomenon",
+        "Fails to understand the significance of symmetry in the ray path"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that when the angle of incidence equals the angle of emergence and the deviation is zero, the light ray must pass through the prism symmetrically. This is a well-established principle in prism optics.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 227,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 228,
+          "pageStart": 169,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 229,
+          "pageStart": 170,
+          "pageEnd": 170,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the purpose of using a compound microscope instead of a simple microscope for higher magnification?",
+      "choices": [
+        "To reduce chromatic aberration",
+        "To increase the focal length",
+        "To decrease the spherical aberration",
+        "To increase the least distance of distinct vision"
+      ],
+      "answerIndex": 0,
+      "solution": "The purpose of using a compound microscope instead of a simple microscope for higher magnification is to reduce chromatic aberration. Chromatic aberration occurs when different wavelengths of light focus at different points, causing color fringing. A compound microscope uses multiple lenses to correct this issue. The other options are incorrect because increasing focal length or decreasing spherical aberration does not directly address the main limitation of simple microscopes, and the least distance of distinct vision is a human visual factor, not a lens design feature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अधिक आवर्धन के लिए एक साधारण सूक्ष्मदर्शी के स्थान पर एक यौगिक सूक्ष्मदर्शी का उपयोग करने का उद्देश्य क्या है?",
+          "choices": [
+            "क्रोमेटिक विच्छेदन को कम करना",
+            "फोकस लंबाई बढ़ाना",
+            "गोलीय विच्छेदन को कम करना",
+            "स्पष्ट दृष्टि की न्यूनतम दूरी बढ़ाना"
+          ],
+          "solution": "एक साधारण सूक्ष्मदर्शी के स्थान पर एक यौगिक सूक्ष्मदर्शी का उपयोग अधिक आवर्धन के लिए करने का उद्देश्य क्रोमेटिक विच्छेदन को कम करना है। क्रोमेटिक विच्छेदन तब होता है जब विभिन्न तरंग लंबाई वाले प्रकाश अलग-अलग बिंदुओं पर फोकस होते हैं, जिसके कारण रंगीन छाया बनती है। एक यौगिक सूक्ष्मदर्शी इस समस्या को ठीक करने के लिए कई लेंसों का उपयोग करता है। अन्य विकल्प गलत हैं क्योंकि फोकस लंबाई बढ़ाना या गोलीय विच्छेदन कम करना साधारण सूक्ष्मदर्शी की मुख्य सीमा को सीधे से संबोधित नहीं करता है, और स्पष्ट दृष्टि की न्यूनतम दूरी मानव दृष्टि का गुण है, लेंस डिज़ाइन की विशेषता नहीं है।",
+          "imageAlt": "एक यौगिक सूक्ष्मदर्शी का चित्र जिसमें दो उत्तल लेंस हैं जिन्हें वस्तु लेंस और नेत्र लेंस के रूप में चिह्नित किया गया है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उच्च आवर्धनासाठी साधा मायक्रोस्कोप बदली एक योगज मायक्रोस्कोप वापरण्याचा उद्देश काय आहे?",
+          "choices": [
+            "क्रोमॅटिक अबरेशन कमी करण्यासाठी",
+            "फोकल लांबी वाढवण्यासाठी",
+            "गोलीय अबरेशन कमी करण्यासाठी",
+            "स्पष्ट दृष्टीची लहानतम अंतर वाढवण्यासाठी"
+          ],
+          "solution": "उच्च आवर्धनासाठी साधा मायक्रोस्कोप बदली एक योगज मायक्रोस्कोप वापरण्याचा उद्देश क्रोमॅटिक अबरेशन कमी करण्यासाठी आहे. क्रोमॅटिक अबरेशन होतो जेव्हा विविध तरंगलांबीचे प्रकाश वेगवेगळ्या बिंदूंवर फोकस होतो, ज्यामुळे रंगाचे फ्रिंजिंग होते. एक योगज मायक्रोस्कोप अबरेशन दूर करण्यासाठी अनेक लेन्स वापरतो. इतर विकल्प अयोग्य आहेत कारण फोकल लांबी वाढवणे किंवा गोलीय अबरेशन कमी करणे हे साध्या मायक्रोस्कोपच्या मुख्य मर्यादेला सीधा उत्तर देत नाहीत, आणि स्पष्ट दृष्टीचे लहानतम अंतर हे मानवी दृष्टीचे गुणधर्म आहे, लेन्स डिझाइनचा गुणधर्म नाही.",
+          "imageAlt": "योगज मायक्रोस्कोपचा आकृती ज्यामध्ये दोन उत्तल लेन्स असतात आणि त्यांना ऑब्जेक्टिव्ह आणि आय लेन्स म्हणून ओळखले जाते.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a compound microscope with two convex lenses labeled as objective and eye lens.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "convexLens",
+              "x": 30,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "lens"
+              ]
+            },
+            {
+              "part": "convexLens",
+              "x": 70,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "lens"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 30,
+              "y": 25,
+              "label": "objective"
+            },
+            {
+              "x": 70,
+              "y": 25,
+              "label": "eyeLens"
+            }
+          ]
+        },
+        "labels": {
+          "objective": {
+            "en": "Objective lens",
+            "hi": "वस्तु लेंस",
+            "mr": "ऑब्जेक्टिव्ह लेन्स"
+          },
+          "eyeLens": {
+            "en": "Eye lens",
+            "hi": "नेत्र लेंस",
+            "mr": "आय लेन्स"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Misunderstands the role of multiple lenses in reducing aberrations",
+        "Confuses the effect of focal length on magnification",
+        "Incorrectly assumes that increasing focal length helps"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (To reduce chromatic aberration), as the compound microscope uses multiple lenses to mitigate optical aberrations. The author's reasoning is sound, and the distractors reflect common misconceptions about lens systems and magnification.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 254,
+          "pageStart": 190,
+          "pageEnd": 191,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 255,
+          "pageStart": 191,
+          "pageEnd": 192,
+          "headingPath": [
+            "9. Optics"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 256,
+          "pageStart": 192,
+          "pageEnd": 193,
+          "headingPath": [
+            "9. Optics"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T07:20:42.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

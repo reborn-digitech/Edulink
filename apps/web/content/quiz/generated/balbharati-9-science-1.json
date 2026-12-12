@@ -1,0 +1,976 @@
+{
+  "subject": "SCIENCE",
+  "classLevel": 9,
+  "chapter": "Chapter 1 — Laws of Motion",
+  "name": "Laws of Motion",
+  "slug": "balbharati-science-9-laws-of-motion",
+  "summary": "The chapter explains Newton's laws of motion and related formulas for calculating velocity, acceleration, and force.",
+  "position": 1,
+  "source": "generated against Balbharati Science, Class 9, chapter 1 (First Edition 2017)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "गति के नियम",
+      "summary": "अध्याय गति के नियम और वेग, त्वरण और बल की गणना के लिए संबंधित सूत्रों की व्याख्या करता है।"
+    },
+    "mr": {
+      "name": "गतीचे नियम",
+      "summary": "अध्याय न्यूटनच्या गतीच्या नियमांची आणि वेग, त्वरण आणि बल गणनेसाठी संबंधित सूत्रांची व्याख्या करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी विज्ञान आणि तंत्रज्ञान इंग्रजी",
+  "edition": "First Edition 2017",
+  "generatedAt": "2026-11-08T17:13:40.183Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which law of motion is also called the law of inertia?",
+      "choices": [
+        "Newton's first law of motion",
+        "Newton's second law of motion",
+        "Newton's third law of motion",
+        "Newton's fourth law of motion"
+      ],
+      "answerIndex": 0,
+      "solution": "Newton's first law of motion is also called the law of inertia because it describes how an object will remain at rest or in uniform motion unless acted upon by an external force. The second law relates to force and acceleration, the third law describes action-reaction pairs, and there is no fourth law of motion in Newton's framework.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गति का कौन-सा नियम जड़ता के नियम कहलाता है?",
+          "choices": [
+            "गति का प्रथम नियम न्यूटन",
+            "गति का द्वितीय नियम न्यूटन",
+            "गति का तृतीय नियम न्यूटन",
+            "गति का चतुर्थ नियम न्यूटन"
+          ],
+          "solution": "गति का प्रथम नियम न्यूटन जड़ता के नियम कहलाता है क्योंकि यह बताता है कि कोई वस्तु विराम में रहेगी या एकसमान गति में रहेगी जब तक बाहरी बल द्वारा इस पर कार्य नहीं किया जाता। द्वितीय नियम बल और त्वरण से संबंधित है, तृतीय नियम क्रिया-प्रतिक्रिया जोड़े का वर्णन करता है, और न्यूटन के ढांचे में गति का चौथा नियम नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चलनाच्या कोणत्या नियमाला जडत्वाचा नियम म्हणतात?",
+          "choices": [
+            "न्यूटनचा पहिला चलनाचा नियम",
+            "न्यूटनचा दुसरा चलनाचा नियम",
+            "न्यूटनचा तृतीय चलनाचा नियम",
+            "न्यूटनचा चौथा चलनाचा नियम"
+          ],
+          "solution": "न्यूटनचा पहिला चलनाचा नियम जडत्वाचा नियम म्हणून ओळखला जातो कारण तो वस्तूच्या विश्रांतीत राहण्याच्या किंवा समान चलनात राहण्याच्या वर्णनाचा अंदाज देतो जो बाह्य बलामुळे बदलला जात नाही. दुसरा नियम बल आणि त्वरणाच्या संबंधाचा अंदाज देतो, तिसरा नियम क्रिया-प्रतिक्रिया जोड्यांचा अंदाज देतो आणि न्यूटनच्या फ्रेमवर्कमध्ये चौथा नियम चलनाचा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the law of inertia with the second law",
+        "confuses the law of inertia with the third law",
+        "incorrectly assumes there is a fourth law of motion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic physics knowledge. The correct answer is clearly Newton's first law of motion, which is indeed called the law of inertia. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "mv- mu = m (v- u) = ma"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the principle that states that the total momentum of two objects remains constant if no external force acts on them?",
+      "choices": [
+        "Law of inertia",
+        "Law of conservation of momentum",
+        "Newton's third law of motion",
+        "Law of acceleration"
+      ],
+      "answerIndex": 1,
+      "solution": "The principle that states the total momentum of two objects remains constant when no external force acts on them is the law of conservation of momentum. The law of inertia refers to an object's tendency to resist changes in motion, Newton's third law involves action and reaction forces, and the law of acceleration relates force, mass, and acceleration. Therefore, the correct answer is the law of conservation of momentum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो वस्तुओं के कुल गतिवेग का नियम क्या है जो बताता है कि यदि उन पर कोई बाहरी बल कार्य नहीं करता है तो उनका कुल गतिवेग स्थिर रहता है?",
+          "choices": [
+            "जड़ता का नियम",
+            "गतिवेग के संरक्षण का नियम",
+            "न्यूटन का गति का तीसरा नियम",
+            "त्वरण का नियम"
+          ],
+          "solution": "जब कोई बाहरी बल दो वस्तुओं पर कार्य नहीं करता है तो उनके कुल गतिवेग का नियम गतिवेग के संरक्षण का नियम होता है। जड़ता का नियम एक वस्तु के गति में परिवर्तन का विरोध करने की प्रवृत्ति को दर्शाता है, न्यूटन का तीसरा नियम क्रिया-प्रतिक्रिया बलों पर आधारित होता है और त्वरण का नियम बल, द्रव्यमान और त्वरण के बीच संबंध को दर्शाता है। इसलिए सही उत्तर गतिवेग के संरक्षण का नियम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन वस्तूंचा एकूण वेगवेगळा वेग बदलत नाही, जेव्हा त्यांवर कोणताही बाह्य बल लागू होत नाही, असा नियम कोणता आहे?",
+          "choices": [
+            "जडत्वाचा नियम",
+            "वेगवेगळा वेगाचा संरक्षण नियम",
+            "न्यूटनचा गतीचा तृतीय नियम",
+            "त्वरणाचा नियम"
+          ],
+          "solution": "जेव्हा कोणताही बाह्य बल दोन वस्तूंवर लागू होत नाही, तेव्हा दोन वस्तूंचा एकूण वेगवेगळा वेग बदलत नाही, असा नियम वेगवेगळा वेगाचा संरक्षण नियम आहे. जडत्वाचा नियम वस्तूच्या गतीत बदलाच्या प्रतिकाराच्या विषयी आहे, न्यूटनचा तृतीय नियम एकमेकांवर लागणाऱ्या क्रिया आणि प्रतिक्रिया बलांच्या विषयी आहे, आणि त्वरणाचा नियम बल, द्रव्यमान आणि त्वरणाच्या संबंधांच्या विषयी आहे. त्यामुळे योग्य उत्तर वेगवेगळा वेगाचा संरक्षण नियम आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the law of inertia with the conservation of momentum",
+        null,
+        "Incorrectly identifies Newton's third law as the principle",
+        "Misunderstands the law of acceleration as the principle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies the law of conservation of momentum. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 22,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v -u ) (v -u ) (v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v -u ) (v -u ) (v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 24,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the rate of change of velocity?",
+      "choices": [
+        "Speed",
+        "Acceleration",
+        "Distance",
+        "Displacement"
+      ],
+      "answerIndex": 1,
+      "solution": "Acceleration is the term used to describe the rate of change of velocity. Speed refers to the rate of change of distance, not velocity. Distance is the total path traveled, and displacement is the straight-line distance between two points. Therefore, the correct answer is acceleration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वेग के परिवर्तन की दर के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "चाल",
+            "त्वरण",
+            "दूरी",
+            "स्थानांतरण"
+          ],
+          "solution": "त्वरण वेग के परिवर्तन की दर के लिए उपयोग किया जाने वाला शब्द है। चाल दूरी के परिवर्तन की दर को संदर्भित करती है, न कि वेग को। दूरी कुल पथ के बराबर होती है और स्थानांतरण दो बिंदुओं के बीच सीधी दूरी होती है। इसलिए सही उत्तर त्वरण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेगाच्या बदलाच्या दराला कोणते नाव दिले जाते?",
+          "choices": [
+            "वेग",
+            "त्वरण",
+            "अंतर",
+            "विस्थापन"
+          ],
+          "solution": "त्वरण हे वेगाच्या बदलाच्या दराला म्हणतात. वेग हा अंतराच्या बदलाच्या दराला म्हणतात, वेगाच्या बदलाच्या नाही. अंतर हे एकूण मार्गाचे अंतर असते आणि विस्थापन हे दोन बिंदूंमधील सरळ रेषेचे अंतर असते. म्हणूनच योग्य उत्तर त्वरण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses speed with acceleration",
+        null,
+        "Does not understand the definition of acceleration",
+        "Does not understand the difference between distance and displacement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed, and the correct answer is clearly 1 (Acceleration). The author's solution and reasoning are accurate, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v-u)"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the area under the velocity-time graph represent?",
+      "choices": [
+        "Acceleration",
+        "Displacement",
+        "Force",
+        "Mass"
+      ],
+      "answerIndex": 1,
+      "solution": "The area under the velocity-time graph represents the displacement of the object. This is because the velocity is the rate of change of displacement, and integrating velocity over time gives total displacement. The other options are not directly represented by the area under the velocity-time graph.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वेग-समय ग्राफ के नीचे के क्षेत्र का क्या अर्थ होता है?",
+          "choices": [
+            "त्वरण",
+            "स्थानांतरण",
+            "बल",
+            "द्रव्यमान"
+          ],
+          "solution": "वेग-समय ग्राफ के नीचे के क्षेत्र वस्तु के स्थानांतरण का प्रतिनिधित्व करता है। इसका कारण यह है कि वेग स्थानांतरण की दर होता है और समय के साथ वेग का समाकलन करने पर कुल स्थानांतरण प्राप्त होता है। अन्य विकल्प वेग-समय ग्राफ के नीचे के क्षेत्र द्वारा सीधे प्रतिनिधित्व नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेग-वेळ आलेखाच्या क्षेत्राचा अर्थ काय आहे?",
+          "choices": [
+            "त्वरण",
+            "स्थानांतरण",
+            "बल",
+            "द्रव्यमान"
+          ],
+          "solution": "वेग-वेळ आलेखाच्या क्षेत्राचा अर्थ स्थानांतरण आहे. हे कारण वेग स्थानांतरणाच्या दराचे दर्शवितो आणि वेगाचे वेळानुसार समाकलन करून एकूण स्थानांतरण मिळते. इतर विकल्प वेग-वेळ आलेखाच्या क्षेत्राद्वारे सीधा दर्शविले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses displacement with acceleration",
+        null,
+        "Does not understand the meaning of the area under the graph",
+        "Confuses the concept of force with displacement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The area under a velocity-time graph indeed represents displacement, as it is the integral of velocity over time. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 17,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "\\ 2 as =(v+u) ( v-u) = v -u"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "\\ 2 as =(v+u) ( v-u) = v -u"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which of the following scenarios would an object continue moving in a straight line at a constant speed?",
+      "choices": [
+        "A car accelerating on a highway",
+        "A ball rolling on a frictionless surface",
+        "A ball thrown vertically upwards",
+        "A train coming to a stop at a station"
+      ],
+      "answerIndex": 1,
+      "solution": "According to Newton’s first law of motion, an object in motion will continue to move in a straight line at a constant speed unless acted upon by an unbalanced force. A ball rolling on a frictionless surface would experience no unbalanced force and hence continue moving at a constant speed. The other options involve forces that change the state of motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस परिस्थिति में एक वस्तु सीधी रेखा में नियत गति से आगे बढ़ती रहेगी?",
+          "choices": [
+            "एक हाईवे पर त्वरित हो रही कार",
+            "एक घर्षण रहित सतह पर लुढ़कती गेंद",
+            "ऊर्ध्वाधर ऊपर की ओर फेंकी गई गेंद",
+            "एक स्टेशन पर रुकती ट्रेन"
+          ],
+          "solution": "न्यूटन के गति के प्रथम नियम के अनुसार, गति में एक वस्तु सीधी रेखा में नियत गति से आगे बढ़ती रहेगी जब तक कि असंतुलित बल द्वारा इसके गति की अवस्था पर प्रभाव नहीं पड़ता। घर्षण रहित सतह पर लुढ़कती गेंद के साथ कोई असंतुलित बल नहीं लगेगा और इसलिए यह नियत गति से आगे बढ़ती रहेगी। अन्य विकल्पों में गति की अवस्था को बदलने वाले बल शामिल हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील परिस्थितींमध्ये कोणत्या वेळी वस्तू स्थिर वेगाने सरळ रेषेत चालत राहील?",
+          "choices": [
+            "रस्त्यावर वेग वाढविणारा एक कार",
+            "घर्षण रहित सतहवर फिरणारा एक गोला",
+            "ऊर्ध्वाकाशाकडे फेकलेला एक गोला",
+            "स्टेशनवर थांबणारा एक रेल्वे"
+          ],
+          "solution": "न्यूटनच्या गतीच्या पहिल्या नियमानुसार, गतीत असलेल्या वस्तू स्थिर वेगाने सरळ रेषेत चालत राहील जोपर्यंत असमतोल बलाने त्यावर प्रभाव न टाकला जाईल. घर्षण रहित सतहवर फिरणारा गोला असमतोल बलाच्या अभावाने स्थिर वेगाने चालत राहील. इतर परिस्थितीत गतीच्या स्थितीत बदल करणारे बल आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses acceleration with constant speed",
+        null,
+        "mistakenly believes vertical motion involves constant speed",
+        "fails to understand the effect of stopping forces"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly applies Newton's first law. The correct answer is option 1, as a frictionless surface would not exert a force to change the ball's motion. The other options involve forces that alter motion, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "mv- mu = m (v- u) = ma"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A bullet of mass 50 g is fired from a gun of mass 5 kg. If the bullet's velocity is 300 m/s, what is the gun's recoil velocity?",
+      "choices": [
+        "3 m/s",
+        "15 m/s",
+        "1 m/s",
+        "10 m/s"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the law of conservation of momentum, the total momentum before firing is zero. After firing, the momentum of the bullet and the gun must be equal and opposite. So, 0.05 kg * 300 m/s = 5 kg * v, which gives v = 3 m/s. The other options result from incorrect calculations or misunderstandings of the law.",
+      "checkExpr": "0.05*300/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "50 ग्राम द्रव्यमान की एक गोली 5 किग्रा द्रव्यमान की बंदूक से छोड़ी जाती है। यदि गोली का वेग 300 मी/से है, तो बंदूक का प्रतिक्षेप वेग क्या है?",
+          "choices": [
+            "3 मी/से",
+            "15 मी/से",
+            "1 मी/से",
+            "10 मी/से"
+          ],
+          "solution": "गति के संरक्षण के नियम का उपयोग करके, छोड़ने से पहले कुल संवेग शून्य है। छोड़ने के बाद, गोली और बंदूक का संवेग बराबर और विपरीत होना चाहिए। इसलिए, 0.05 किग्रा * 300 मी/से = 5 किग्रा * v, जिससे v = 3 मी/से प्राप्त होता है। अन्य विकल्प गलत गणना या नियम के गलत समझ के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "50 ग्रॅम द्रव्यमानाचा एक गोळा 5 किलोग्रॅम द्रव्यमानाच्या बंदूकमधून फेकला जातो. जर गोळ्याचा वेग 300 मी/से असेल तर बंदूकचा प्रतिध्वनी वेग किती असेल?",
+          "choices": [
+            "3 मी/से",
+            "15 मी/से",
+            "1 मी/से",
+            "10 मी/से"
+          ],
+          "solution": "गतीच्या संरक्षणाच्या कायद्याचा वापर करून, फायर करण्यापूर्वी सर्व गती शून्य असते. फायर केल्यानंतर, गोळ्याची आणि बंदूकची गती समान आणि विरुद्ध असते. तर, 0.05 किलोग्रॅम * 300 मी/से = 5 किलोग्रॅम * v, जे v = 3 मी/से देते. इतर विकल्प चुकीच्या गणना किंवा कायद्याच्या चुकीच्या समजूतीमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mass ratio with velocity ratio, thinking the gun's velocity is proportional to the bullet's mass instead of inversely proportional.",
+        "Adds the masses instead of using the law of conservation",
+        "Divides by 50 instead of 5 kg in the calculation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the law of conservation of momentum. The correct answer is 3 m/s, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 22,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v -u ) (v -u ) (v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v -u ) (v -u ) (v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 24,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "From the velocity-time graph shown in figure 1.8, what can be inferred about the motion of the object?",
+      "choices": [
+        "It is moving with uniform velocity",
+        "It is moving with uniform acceleration",
+        "It is moving with non-uniform velocity",
+        "It is at rest"
+      ],
+      "answerIndex": 1,
+      "solution": "The graph shows a straight line, which means the velocity changes by equal amounts in equal time intervals, indicating uniform acceleration. A horizontal line would mean uniform velocity, a curved line would indicate non-uniform velocity, and a line at zero would mean the object is at rest. Therefore, the correct answer is that the object is moving with uniform acceleration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र 1.8 में दिखाए गए वेग-समय ग्राफ से वस्तु की गति के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एकसमान वेग के साथ गतिमान है",
+            "यह एकसमान त्वरण के साथ गतिमान है",
+            "यह असमान वेग के साथ गतिमान है",
+            "यह विरामावस्था में है"
+          ],
+          "solution": "ग्राफ एक सीधी रेखा दर्शाता है, जो इंगित करता है कि समान समय अंतराल में वेग में समान मात्रा में परिवर्तन होता है, जो एकसमान त्वरण को दर्शाता है। क्षैतिज रेखा एकसमान वेग को दर्शाती है, वक्र रेखा असमान वेग को दर्शाती है, और शून्य पर रेखा वस्तु के विरामावस्था में होने को दर्शाती है। इसलिए, सही उत्तर यह है कि वस्तु एकसमान त्वरण के साथ गतिमान है।",
+          "imageAlt": "एक वेग-समय ग्राफ जो एक सीधी रेखा के साथ एक धनात्मक ढलान दर्शाता है, जो एकसमान त्वरण को दर्शाता है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृती 1.8 मध्ये दाखवलेल्या वेग-वेळ आलेखावरून वस्तूच्या गतीबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती समान वेगाने चालत आहे",
+            "ती समान त्वरणाने चालत आहे",
+            "ती असमान वेगाने चालत आहे",
+            "ती विरामात आहे"
+          ],
+          "solution": "आलेखात एक सरळ रेषा दाखवली आहे, जी वेग समान वेळेत समान प्रमाणात बदलत असल्याचे दर्शवते, जे समान त्वरणाचा संकेत देते. एक क्षैतिज रेषा समान वेगाचा आणि वक्र रेषा असमान वेगाचा संकेत देते. शून्य रेषा वस्तू विरामात असल्याचे दर्शवते. त्यामुळे योग्य उत्तर असे आहे की वस्तू समान त्वरणाने चालत आहे.",
+          "imageAlt": "एक वेग-वेळ आलेख ज्यात सरळ रेषा आहे आणि ती समान त्वरणाचा संकेत देत आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A velocity-time graph showing a straight line with a positive slope, indicating uniform acceleration.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 30,
+            "step": 5,
+            "label": "time"
+          },
+          "y": {
+            "min": 0,
+            "max": 50,
+            "step": 10,
+            "label": "velocity"
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                0,
+                0,
+                30,
+                50
+              ],
+              "label": "velocity"
+            }
+          ]
+        },
+        "labels": {
+          "time": {
+            "en": "Time (seconds)",
+            "hi": "समय (सेकंड)",
+            "mr": "वेळ (सेकंद)"
+          },
+          "velocity": {
+            "en": "Velocity (m/s)",
+            "hi": "वेग (मी/से)",
+            "mr": "वेग (मी/से)"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Misinterprets a straight line as uniform velocity",
+        null,
+        "Thinks a straight line means non-uniform velocity",
+        "Misunderstands the graph as showing rest"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies that a straight line on a velocity-time graph indicates uniform acceleration. The author's solution and reasoning are sound, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v-u)"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "(v-u)"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A gun recoils when a bullet is fired. What explains this phenomenon?",
+      "choices": [
+        "The force on the bullet is greater than the force on the gun",
+        "The force on the bullet is equal to the force on the gun",
+        "The force on the bullet is less than the force on the gun",
+        "There is no force on the gun"
+      ],
+      "answerIndex": 1,
+      "solution": "The force on the bullet is equal to the force on the gun because of Newton's third law of motion, which states that every action has an equal and opposite reaction. The other options are incorrect because they violate the principle of equal and opposite forces.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बंदूक जब गोली छोड़ती है, तो वह पीछे की ओर झुक जाती है। इस घटना को क्या समझाता है?",
+          "choices": [
+            "गोली पर बल बंदूक पर बल से अधिक होता है",
+            "गोली पर बल बंदूक पर बल के बराबर होता है",
+            "गोली पर बल बंदूक पर बल से कम होता है",
+            "बंदूक पर कोई बल नहीं होता"
+          ],
+          "solution": "गोली पर बल बंदूक पर बल के बराबर होता है, क्योंकि न्यूटन के गति के तीसरे नियम के अनुसार प्रत्येक क्रिया के बराबर विपरीत प्रतिक्रिया होती है। अन्य विकल्प बराबर विपरीत बलों के स principio के उल्लंघन के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 1.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गनचा गोळा फेकल्यानंतर तो परत जातो. हा घटनाक्रम कशाने समजावून सांगता येईल?",
+          "choices": [
+            "गोळ्यावरील बल गनवरील बलापेक्षा जास्त असते",
+            "गोळ्यावरील बल गनवरील बलाबर असते",
+            "गोळ्यावरील बल गनवरील बलापेक्षा कमी असते",
+            "गनवर कोणतेही बल नसते"
+          ],
+          "solution": "गोळ्यावरील बल गनवरील बलाबर असते, कारण न्यूटनच्या गतीच्या तिसऱ्या नियमाने सांगितले आहे की प्रत्येक क्रिया बरोबर विरुद्ध प्रतिक्रिया असते. इतर विकल्प बरोबर बलांच्या नियमाचे उल्लंघन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the forces are not equal",
+        null,
+        "confuses the direction of forces",
+        "believes the gun experiences no force"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as Newton's third law states that the force on the bullet is equal and opposite to the force on the gun. The author's reasoning is sound and aligns with the physics of the situation.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "mv- mu = m (v- u) = ma"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Two objects of different masses are subjected to the same force for the same duration. Which of the following will be the same for both objects?",
+      "choices": [
+        "Change in velocity",
+        "Change in acceleration",
+        "Change in momentum",
+        "Change in kinetic energy"
+      ],
+      "answerIndex": 2,
+      "solution": "The change in momentum will be the same for both objects because impulse equals the change in momentum, and impulse is force multiplied by time, which is the same for both. Change in velocity and acceleration differ because they depend on mass, and change in kinetic energy also varies because it depends on both mass and velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अलग-अलग द्रव्यमान वाले दो वस्तुओं को समान बल के लिए समान अवधि के लिए लागू किया जाता है। निम्नलिखित में से कौन-सा दोनों वस्तुओं के लिए समान होगा?",
+          "choices": [
+            "वेग में परिवर्तन",
+            "त्वरण में परिवर्तन",
+            "संवेग में परिवर्तन",
+            "गतिज ऊर्जा में परिवर्तन"
+          ],
+          "solution": "संवेग में परिवर्तन दोनों वस्तुओं के लिए समान होगा क्योंकि आवेग संवेग में परिवर्तन के बराबर होता है, और आवेग बल गुणा समय होता है, जो दोनों के लिए समान होता है। वेग और त्वरण में परिवर्तन अलग होते हैं क्योंकि वे द्रव्यमान पर निर्भर करते हैं, और गतिज ऊर्जा में परिवर्तन भी अलग होता है क्योंकि यह द्रव्यमान और वेग दोनों पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning and structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वेगळ्या द्रव्यमानाच्या दोन वस्तूंवर समान बलाचा समान काळासाठी प्रभाव पडतो. खालीलपैकी कोणते दोन्ही वस्तूंसाठी समान असेल?",
+          "choices": [
+            "वेगातील बदल",
+            "त्वरणातील बदल",
+            "गतिज वेगातील बदल",
+            "गतिज ऊर्जेतील बदल"
+          ],
+          "solution": "गतिवेगातील बदल दोन्ही वस्तूंसाठी समान असेल कारण आवेग म्हणजे गतिवेगातील बदल असून, आवेग म्हणजे बलाचा समयाने गुणाकार, जो दोन्हीसाठी समान असतो. वेगातील बदल आणि त्वरणातील बदल वस्तूच्या द्रव्यमानावर अवलंबून असतात आणि गतिज ऊर्जेतील बदल द्रव्यमान आणि वेग दोन्हीवर अवलंबून असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses change in velocity with change in momentum",
+        "mistakenly believes acceleration is the same",
+        null,
+        "fails to recognize that kinetic energy depends on mass"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The key is 2, as impulse (force × time) equals change in momentum, which is the same for both objects. The other options depend on mass, making them incorrect.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 19,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 20,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "s = ut +"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 21,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Laws of Motion",
+            "1. गतीचे नियम",
+            "mv- mu = m (v- u) = ma"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:13:40.183Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

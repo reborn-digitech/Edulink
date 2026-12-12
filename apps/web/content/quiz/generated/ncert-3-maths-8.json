@@ -416,6 +416,104 @@
       "generatedAt": "2026-10-22T21:14:53.053Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If Lakshanya tied half of her flowers and Peehu tied a quarter of her flowers, then Lakshanya tied ______ of the number of flowers that Peehu tied.",
+      "choices": [
+        "Double",
+        "Half",
+        "Three quarters",
+        "Three times"
+      ],
+      "answerIndex": 0,
+      "solution": "If Lakshanya tied half of her flowers and Peehu tied a quarter of her flowers, then Lakshanya tied double the number of flowers that Peehu tied because half is twice as much as a quarter. 'Half' would mean they tied the same amount, which is not true. 'Three quarters' suggests a smaller amount than half, which is incorrect. 'Three times' is greater than double and not supported by the given fractions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि लक्षणा ने अपने फूलों के आधे और पीहू ने अपने फूलों के एक चौथाई बांधे, तो लक्षणा ने पीहू द्वारा बांधे गए फूलों की संख्या के ______ बांधे।",
+          "choices": [
+            "दोगुना",
+            "आधा",
+            "तीन चौथाई",
+            "तीन गुना"
+          ],
+          "solution": "यदि लक्षणा ने अपने फूलों के आधे और पीहू ने अपने फूलों के एक चौथाई बांधे, तो लक्षणा ने पीहू द्वारा बांधे गए फूलों की संख्या के दोगुना बांधे क्योंकि आधा एक चौथाई के दोगुना होता है। 'आधा' का अर्थ होगा कि दोनों ने समान मात्रा में बांधा, जो सही नहीं है। 'तीन चौथाई' आधे से कम मात्रा को संकेतित करता है, जो गलत है। 'तीन गुना' दोगुने से अधिक है और दिए गए अंशों द्वारा समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate mathematical terminology and logical structure. All options and the solution maintain the same meaning and correctness as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लक्षण्याने तिच्या फुलांच्या अर्ध्या बाजू बांधल्या आणि पीहूने तिच्या फुलांच्या चौथ्या बाजू बांधल्या, तर लक्षण्याने पीहूने बांधलेल्या फुलांच्या ______ बाजू बांधल्या.",
+          "choices": [
+            "दुप्पट",
+            "अर्धा",
+            "तीन चौथाई",
+            "तीन पट"
+          ],
+          "solution": "लक्षण्याने तिच्या फुलांच्या अर्ध्या बाजू बांधल्या आणि पीहूने तिच्या फुलांच्या चौथ्या बाजू बांधल्या, तर लक्षण्याने पीहूने बांधलेल्या फुलांच्या दुप्पट बाजू बांधल्या, कारण अर्धा चौथ्याच्या दुप्पट आहे. 'अर्धा' म्हणजे त्यांनी एकसारखे प्रमाण बांधले, जे खरे नाही. 'तीन चौथाई' हे अर्ध्यापेक्षा लहान प्रमाण सूचित करते, जे चुकीचे आहे. 'तीन पट' हे दुप्पटपेक्षा जास्त आहे आणि दिलेल्या अपूर्णांकांनी समर्थित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks the fractions refer to the same whole instead of comparing the quantities tied by each person",
+        "Confuses fractions of different quantities as proportional relationships",
+        "Confuses double with three times"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Double' because if Lakshanya tied half of her flowers and Peehu tied a quarter of hers, Lakshanya tied twice as many flowers as Peehu. The author's reasoning is sound and the misconceptions identified are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Fair S hare",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm108.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Fair S hare",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm108.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Fair S hare",
+            "Let us Discuss"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:09:32.039Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

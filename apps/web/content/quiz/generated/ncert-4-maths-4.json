@@ -1354,6 +1354,814 @@
       "generatedAt": "2026-10-22T21:54:13.752Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of 10 Hundreds?",
+      "choices": [
+        "1000",
+        "100",
+        "10",
+        "1"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of 10 Hundreds is 1000. The correct answer is 1000. 100 is 10 Tens, 10 is 1 Ten, and 1 is 1 One.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10 सैकड़े का मान क्या है?",
+          "choices": [
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "solution": "10 सैकड़े का मान 1000 है। सही उत्तर 1000 है। 100 में 10 दस होते हैं, 10 में 1 दस होता है और 1 में 1 एक होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 शेकडे म्हणजे किती किंमत?",
+          "choices": [
+            "1000",
+            "100",
+            "10",
+            "1"
+          ],
+          "solution": "10 शेकडे ची किंमत 1000 आहे. योग्य उत्तर 1000 आहे. 100 हे 10 दहावे आहे, 10 हे 1 दहावे आहे आणि 1 हे 1 एकक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 10 Hundreds with 100 (10 Tens)",
+        "Confuses 10 Hundreds with 10 (1 Ten)",
+        "Confuses 10 Hundreds with 1 (1 One)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic place value understanding. The correct answer is 1000, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10One Thousand (1000)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 3,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Grouping and Regrouping"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following represents the number one thousand one?",
+      "choices": [
+        "1001",
+        "1010",
+        "1100",
+        "1000"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1001 because it is the number that has 1 thousand, 0 hundreds, 0 tens, and 1 one. The other options do not match this breakdown.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक हजार एक की संख्या का प्रतिनिधित्व करता है?",
+          "choices": [
+            "1001",
+            "1010",
+            "1100",
+            "1000"
+          ],
+          "solution": "सही उत्तर 1001 है क्योंकि यह वह संख्या है जिसमें 1 हजार, 0 सौ, 0 दहाई और 1 एक होता है। अन्य विकल्प इस बिखंडन के अनुरूप नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक हजार एक चे नंबर दर्शविते?",
+          "choices": [
+            "1001",
+            "1010",
+            "1100",
+            "1000"
+          ],
+          "solution": "सही उत्तर 1001 आहे कारण हा नंबर 1 हजार, 0 शेकडे, 0 दहाचे आणि 1 एकक असतो. इतर नंबर ह्या विभाजनाशी मेळ खात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the place values of hundreds and ones",
+        "confuses the place values of hundreds and tens",
+        "confuses the place values of hundreds and thousands"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic place value understanding. The correct answer is 1001, and the author's reasoning aligns with common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 4,
+          "pageStart": 13,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 5,
+          "pageStart": 18,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 6,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following represents 3 Hundreds, 5 Tens, and 2 Ones?",
+      "choices": [
+        "300 + 50 + 2",
+        "30 + 5 + 20",
+        "300 + 50 + 20",
+        "300 + 5 + 2"
+      ],
+      "answerIndex": 0,
+      "solution": "3 Hundreds, 5 Tens, and 2 Ones is represented as 300 + 50 + 2. The correct answer is 300 + 50 + 2. 30 + 50 + 2 is 3 Tens, 5 Tens, and 2 Ones, 300 + 5 + 20 is 3 Hundreds, 5 Ones, and 2 Tens, and 3 + 5 + 2 is 3 Ones, 5 Ones, and 2 Ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 3 सैकड़ा, 5 दहाई और 2 इकाई का प्रतिनिधित्व करता है?",
+          "choices": [
+            "300 + 50 + 2",
+            "30 + 5 + 20",
+            "300 + 50 + 20",
+            "300 + 5 + 2"
+          ],
+          "solution": "3 सैकड़ा, 5 दहाई और 2 इकाई का प्रतिनिधित्व 300 + 50 + 2 के रूप में किया जाता है। सही उत्तर 300 + 50 + 2 है। 30 + 50 + 2 तीन दहाई, पांच दहाई और दो इकाई का प्रतिनिधित्व करता है, 300 + 5 + 20 तीन सैकड़ा, पांच इकाई और दो दहाई का प्रतिनिधित्व करता है, और 3 + 5 + 2 तीन इकाई, पांच इकाई और दो इकाई का प्रतिनिधित्व करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 3 शेकडे, 5 दहावे आणि 2 एकक दर्शविते?",
+          "choices": [
+            "300 + 50 + 2",
+            "30 + 5 + 20",
+            "300 + 50 + 20",
+            "300 + 5 + 2"
+          ],
+          "solution": "3 शेकडे, 5 दहावे आणि 2 एकक हे 300 + 50 + 2 अशा प्रकारे दर्शविले जाते. योग्य उत्तर 300 + 50 + 2 आहे. 30 + 50 + 2 हे 3 दहावे, 5 दहावे आणि 2 एकक दर्शविते, 300 + 5 + 20 हे 3 शेकडे, 5 एकक आणि 2 दहावे दर्शविते, आणि 3 + 5 + 2 हे 3 एकक, 5 एकक आणि 2 एकक दर्शविते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terms for place values.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses place values, thinking tens and ones can be combined in different ways",
+        "Confuses tens and ones place values, thinking 2 ones is 20",
+        "Confuses tens place value with ones place value"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 300 + 50 + 2, which matches the place values of 3 hundreds, 5 tens, and 2 ones. The author's solution is accurate and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10One Thousand (1000)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 3,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Grouping and Regrouping"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is written as 'seven thousand two hundred four' in words?",
+      "choices": [
+        "7204",
+        "724",
+        "7024",
+        "7004"
+      ],
+      "answerIndex": 0,
+      "solution": "The number 'seven thousand two hundred four' is 7204. The other options misrepresent the place values, such as omitting the hundreds place or misplacing the digits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या शब्दों में 'सात हजार दो सौ चार' के रूप में लिखी जाती है?",
+          "choices": [
+            "7204",
+            "724",
+            "7024",
+            "7004"
+          ],
+          "solution": "शब्दों में 'सात हजार दो सौ चार' की संख्या 7204 है। अन्य विकल्प अंकों के स्थान मान को गलत तरीके से दर्शाते हैं, जैसे कि सैकड़ों के स्थान को छोड़ देना या अंकों को गलत स्थान पर रख देना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with equivalent numerical values, correct terminology, and the same correct answer in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 'सात हजार बावीस चार' म्हणून शब्दांत लिहिलेली आहे?",
+          "choices": [
+            "7204",
+            "724",
+            "7024",
+            "7004"
+          ],
+          "solution": "संख्या 'सात हजार बावीस चार' ही 7204 आहे. इतर विकल्पांमध्ये स्थान मूल्याचे चुकीचे प्रतिनिधित्व केले गेले आहे, जसे की शेकडे स्थान वगळले गेले आहे किंवा अंक चुकीच्या स्थानावर ठेवले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question, with appropriate numerical terms and structure. The correct answer remains in the same position (option 1), and the distractors still represent incorrect interpretations of the number.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "omits the hundreds place",
+        "confuses the tens and hundreds place",
+        "ignores the hundreds and tens places"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 7204, as 'seven thousand two hundred four' translates directly to 7000 + 200 + 4 = 7204. The other options misrepresent the place values, and the author's reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 4,
+          "pageStart": 13,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 5,
+          "pageStart": 18,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 6,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is read as 'three thousand four hundred fifty two'?",
+      "choices": [
+        "3452",
+        "3542",
+        "3425",
+        "4352"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 3452 because it is the number that has 3 thousands, 4 hundreds, 5 tens, and 2 ones. The other options do not match this breakdown.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 'तीन हजार चार सौ पचास दो' के रूप में पढ़ी जाती है?",
+          "choices": [
+            "3452",
+            "3542",
+            "3425",
+            "4352"
+          ],
+          "solution": "सही उत्तर 3452 है क्योंकि यह वह संख्या है जिसमें 3 हजार, 4 सौ, 5 दहाई और 2 इकाई होती है। अन्य विकल्प इस विवरण के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard numerical terms as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 'तीन हजार चार सौ पाच बावीस' म्हणून वाचला जातो?",
+          "choices": [
+            "3452",
+            "3542",
+            "3425",
+            "4352"
+          ],
+          "solution": "हा बरोबर उत्तर 3452 आहे कारण ही संख्या 3 हजार, 4 शेकडा, 5 दशक आणि 2 एकक असते. इतर विकल्प ह्या विभाजनाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "mixes up the tens and hundreds place",
+        "mixes up the tens and ones place",
+        "mixes up the hundreds and tens place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3452, as it matches the place values for 'three thousand four hundred fifty two'. The author's reasoning for the distractors aligns with common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 4,
+          "pageStart": 13,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 5,
+          "pageStart": 18,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 6,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 800 + ____ = 1000, what number should replace the blank?",
+      "choices": [
+        "100",
+        "200",
+        "300",
+        "400"
+      ],
+      "answerIndex": 1,
+      "solution": "To get 1000, 800 needs 200 more. The correct answer is 200. 100 is not enough to reach 1000, 300 would make 1100, and 400 would make 1200.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 800 + ____ = 1000, खाली स्थान के स्थान पर कौन-सी संख्या आएगी?",
+          "choices": [
+            "100",
+            "200",
+            "300",
+            "400"
+          ],
+          "solution": "1000 प्राप्त करने के लिए, 800 को 200 अधिक चाहिए। सही उत्तर 200 है। 100 कम है, 300 के कारण 1100 हो जाएगा और 400 के कारण 1200 हो जाएगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "800 + ____ = 1000 असल्यास, खालील रिक्त जागेसाठी कोणता संख्या बदलावा?",
+          "choices": [
+            "100",
+            "200",
+            "300",
+            "400"
+          ],
+          "solution": "1000 मिळविण्यासाठी 800 ला 200 अधिक लागतात. योग्य उत्तर 200 आहे. 100 1000 पर्यंत पोहोचण्यासाठी पुरेसे नाही, 300 असल्यास 1100 होईल आणि 400 असल्यास 1200 होईल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 100 instead of 200",
+        null,
+        "Adds 300 instead of 200",
+        "Adds 400 instead of 200"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward arithmetic. The correct answer is 200, and the author's reasoning is sound. All distractors are plausible errors for a student who misunderstands the addition to 1000.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 1,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 2,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10One Thousand (1000)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 3,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Grouping and Regrouping"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number is increased by 10, what will be the new number if the original was 2785?",
+      "choices": [
+        "2795",
+        "2785",
+        "2775",
+        "2885"
+      ],
+      "answerIndex": 0,
+      "solution": "When 2785 is increased by 10, the new number is 2795. The other options either keep the number the same or reduce it instead of increasing it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या में 10 बढ़ा दिया जाए, तो मूल संख्या 2785 होने पर नई संख्या क्या होगी?",
+          "choices": [
+            "2795",
+            "2785",
+            "2775",
+            "2885"
+          ],
+          "solution": "जब 2785 में 10 बढ़ा दिया जाता है, तो नई संख्या 2795 होती है। अन्य विकल्प या तो संख्या को वही रख देते हैं या बढ़ाने के बजाय घटा देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या 10 ने वाढली, तर मूळ संख्या 2785 असल्यास नवीन संख्या काय असेल?",
+          "choices": [
+            "2795",
+            "2785",
+            "2775",
+            "2885"
+          ],
+          "solution": "2785 ला 10 ने वाढवल्यास नवीन संख्या 2795 असते. इतर विकल्पांमध्ये संख्या तीच राहते किंवा वाढत नसून घटते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not add the increase",
+        "reduces the number instead of increasing it",
+        "adds 100 instead of 10"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2795, as adding 10 to 2785 results in 2795. The other options are clearly incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 4,
+          "pageStart": 13,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 5,
+          "pageStart": 18,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 6,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you increase 1895 by 1, what is the result?",
+      "choices": [
+        "1896",
+        "1894",
+        "1900",
+        "1905"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 1896 because adding 1 to 1895 results in 1896. The other options do not match this calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आप 1895 में 1 बढ़ाते हैं, तो परिणाम क्या होता है?",
+          "choices": [
+            "1896",
+            "1894",
+            "1900",
+            "1905"
+          ],
+          "solution": "सही उत्तर 1896 है क्योंकि 1895 में 1 जोड़ने पर 1896 प्राप्त होता है। अन्य विकल्प इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1895 ला 1 ने वाढवल्यास फलित निघते?",
+          "choices": [
+            "1896",
+            "1894",
+            "1900",
+            "1905"
+          ],
+          "solution": "बरोबर उत्तर 1896 आहे कारण 1895 ला 1 ने जोडल्यास 1896 मिळतो. इतर उत्तरे या गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts 1 instead of adding 1",
+        "adds 5 instead of 1",
+        "adds 10 instead of 1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. Adding 1 to 1895 clearly results in 1896. The distractors reflect common errors such as subtracting instead of adding, adding 5 instead of 1, and adding 10 instead of 1, which are plausible misconceptions for students.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 4,
+          "pageStart": 13,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 5,
+          "pageStart": 18,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm104.pdf",
+          "ordinal": 6,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Thousands Around Us",
+            "Times-10Numbers Beyond 1000 (One Thousand)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:59:25.102Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

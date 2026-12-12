@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:51:37.159Z",
+  "generatedAt": "2026-11-07T14:35:05.903Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1621,6 +1621,995 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T16:29:18.566Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main reason for the attraction between a charged comb and flowing water?",
+      "choices": [
+        "The water is positively charged",
+        "The water is negatively charged",
+        "The water becomes temporarily charged",
+        "The water is neutral"
+      ],
+      "answerIndex": 2,
+      "solution": "The charged comb induces a temporary opposite charge in the water, causing attraction. The water is initially neutral, but when the comb is brought close, the charges in the water separate, making one part positively charged and the other negatively charged. This temporary charge causes the water to be attracted to the comb. The other options are incorrect because they suggest the water is permanently charged or not charged at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आवेशित कंघी और प्रवाहित जल के बीच आकर्षण का मुख्य कारण क्या है?",
+          "choices": [
+            "जल सकारात्मक आवेशित है",
+            "जल ऋणात्मक आवेशित है",
+            "जल अस्थायी रूप से आवेशित हो जाता है",
+            "जल उदासीन है"
+          ],
+          "solution": "आवेशित कंघी जल में अस्थायी विपरीत आवेश को प्रेरित करती है, जिसके कारण आकर्षण होता है। जल प्रारंभ में उदासीन होता है, लेकिन जब कंघी के पास लाया जाता है, तो जल में आवेश अलग हो जाते हैं, जिससे एक हिस्सा सकारात्मक आवेशित और दूसरा ऋणात्मक आवेशित हो जाता है। इस अस्थायी आवेश के कारण जल कंघी के प्रति आकर्षित हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे जल के स्थायी आवेशित होने या पूर्ण रूप से अनावेशित होने का सुझाव देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options and the solution are correctly translated and maintain the intended logic.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाण्याच्या प्रवाहावर आवेशित कंगवाच्या आकर्षणाचा मुख्य कारण काय आहे?",
+          "choices": [
+            "पाणी धनावेशित आहे",
+            "पाणी ऋणावेशित आहे",
+            "पाणी अस्थायी आवेशित होते",
+            "पाणी निरपेक्ष आहे"
+          ],
+          "solution": "आवेशित कंगवा पाण्यामध्ये अस्थायी विरुद्ध आवेश उत्पन्न करतो, ज्यामुळे आकर्षण होते. पाणी सुरुवातीला निरपेक्ष असते, परंतु कंगवा जवळ आल्यानंतर पाण्यातील आवेश विभक्त होतात, ज्यामुळे एक भाग धनावेशित आणि दुसरा ऋणावेशित होतो. हा अस्थायी आवेश पाण्याला कंगवाकडे आकर्षित करतो. इतर विकल्प चुकीचे आहेत कारण ते पाण्याच्या निरंतर आवेशित असण्याचा किंवा त्याच्या आवेश नसण्याचा दावा करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the water is already positively charged",
+        "Assumes the water is already negatively charged",
+        null,
+        "Misunderstands the temporary nature of the induced charge"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that the water becomes temporarily charged due to induction, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 62,
+          "pageStart": 63,
+          "pageEnd": 64,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 63,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 64,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of a lightning conductor?",
+      "choices": [
+        "To create electric charges",
+        "To protect a building from lightning strikes",
+        "To store electric charges",
+        "To generate electricity"
+      ],
+      "answerIndex": 1,
+      "solution": "A lightning conductor is designed to provide a safe path for lightning to reach the ground, thus protecting a building from damage. Creating or storing electric charges is not its function, nor does it generate electricity. The main purpose is to prevent structural harm caused by lightning.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिजली के तीर का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "विद्युत आवेश उत्पन्न करना",
+            "एक इमारत को बिजली के झटके से बचाना",
+            "विद्युत आवेश संग्रहित करना",
+            "विद्युत उत्पन्न करना"
+          ],
+          "solution": "एक बिजली के तीर को बिजली के झटके के लिए जमीन तक सुरक्षित मार्ग प्रदान करने के लिए डिज़ाइन किया गया है, इस प्रकार इमारत को नुकसान से बचाया जाता है। विद्युत आवेश उत्पन्न करना या संग्रहित करना इसका कार्य नहीं है, न ही यह विद्युत उत्पन्न करता है। मुख्य उद्देश्य बिजली के कारण होने वाले संरचनात्मक नुकसान को रोकना है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तुफानाच्या विद्युत कनेक्शनचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "विद्युत आवेश तयार करणे",
+            "काही इमारतीला तुफानाच्या धोक्यापासून बचाव करणे",
+            "विद्युत आवेश जमा करणे",
+            "विद्युत उत्पादन करणे"
+          ],
+          "solution": "तुफानाच्या विद्युत कनेक्शनचा उद्देश तुफानाच्या विद्युत लाईन जमिनीवर पोहोचविण्यासाठी सुरक्षित मार्ग प्रदान करणे आहे, जेणेकरून इमारतीला नुकसान होऊ नये. विद्युत आवेश तयार करणे किंवा जमा करणे त्याचे कार्य नाही, आणि ते विद्युत उत्पादन करत नाही. मुख्य उद्देश तुफानामुळे होणारा विनाश टाळणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electrical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of a lightning conductor with a charge generator",
+        null,
+        "Confuses the function of a lightning conductor with that of a capacitor",
+        "Confuses the function with energy storage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a lightning conductor's main purpose is to protect a building from lightning strikes. The other options represent common misconceptions about static electricity devices.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which material is used to make the strip of a lightning conductor?",
+      "choices": [
+        "Steel",
+        "Plastic",
+        "Copper",
+        "Gold"
+      ],
+      "answerIndex": 2,
+      "solution": "Copper is used because it is an excellent conductor of electricity, allowing the lightning current to safely reach the ground. Steel and plastic are poor conductors, and gold, while conductive, is too expensive and not typically used for this purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिजली के तीर के पट्टे के निर्माण के लिए कौन-सा सामग्री का उपयोग किया जाता है?",
+          "choices": [
+            "इस्पात",
+            "प्लास्टिक",
+            "तांबा",
+            "सोना"
+          ],
+          "solution": "तांबा का उपयोग इसलिए किया जाता है क्योंकि यह विद्युत का एक अच्छा चालक है, जो बिजली के धारा को भूमि तक सुरक्षित रूप से पहुंचाता है। इस्पात और प्लास्टिक खराब चालक हैं, और सोना, यद्यपि चालक है, लेकिन इसकी कीमत बहुत अधिक है और इसका उपयोग इस उद्देश्य के लिए आमतौर पर नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तडाख्याच्या कंडक्टरचा झुंजा कोणत्या सामग्रीतून बनवला जातो?",
+          "choices": [
+            "इस्पात",
+            "प्लास्टिक",
+            "तांबे",
+            "सोने"
+          ],
+          "solution": "तांबे विद्युत चांगला वाहक असल्याने वादळाच्या विद्युतप्रवाहाला खाली नेण्यासाठी वापरला जातो. इस्पात आणि प्लास्टिक वाईट वाहक आहेत, आणि सोने, विद्युत वाहक असल्याने, पण खूप खर्चिक असल्याने या उद्देशासाठी वापरले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for materials and electrical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses copper with steel",
+        "Confuses the material with an insulator",
+        null,
+        "Assuming gold is a good conductor because it is a metal, without knowing its specific properties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is copper (option 2). The solution is sound, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following does not get electrically charged easily by rubbing?",
+      "choices": [
+        "Inflated balloon",
+        "Charged object",
+        "Plastic",
+        "Copper"
+      ],
+      "answerIndex": 3,
+      "solution": "Copper does not get electrically charged easily by rubbing because it is a good conductor of electricity, allowing charges to move freely and not remain on its surface. In contrast, materials like plastic and inflated balloons are insulators and can hold electric charges when rubbed. A charged object is not a material that can be charged by rubbing, but the question asks for the material that does not get charged easily, making copper the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रगड़ने से बिजली रूप से आसानी से आवेशित नहीं होता है?",
+          "choices": [
+            "फूला हुआ बैलून",
+            "आवेशित वस्तु",
+            "प्लास्टिक",
+            "तांबा"
+          ],
+          "solution": "तांबा रगड़ने से बिजली रूप से आसानी से आवेशित नहीं होता है क्योंकि यह विद्युत का अच्छा चालक होता है, जिसके कारण आवेश मुक्त रूप से गति कर सकते हैं और इसकी सतह पर नहीं रह सकते। विपरीत, प्लास्टिक और फूले हुए बैलून जैसे सामग्री विद्युत के कुचालक होते हैं और रगड़ने पर बिजली आवेश धारण कर सकते हैं। एक आवेशित वस्तु रगड़ने से आवेशित होने वाली सामग्री नहीं होती है, लेकिन प्रश्न उस सामग्री के बारे में पूछता है जो आसानी से आवेशित नहीं होता है, जिसके कारण तांबा सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate technical terms and maintains the correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घर्षणाने विद्युतीय रूपाने चार्ज होऊ शकत नाही?",
+          "choices": [
+            "भरलेला बेलून",
+            "विद्युतीय वस्तू",
+            "प्लास्टिक",
+            "तांबे"
+          ],
+          "solution": "तांबे घर्षणाने विद्युतीय रूपाने चार्ज होऊ शकत नाही कारण तो विद्युतचालक आहे, जो आवेशांना मुक्तपणे हलवतो आणि त्याच्या सतहवर राहू देत नाही. तर, प्लास्टिक आणि भरलेल्या बेलूनसारख्या वस्तू अविद्युतचालक असतात आणि घर्षणाने विद्युत आवेश धारण करू शकतात. विद्युतीय वस्तू ही घर्षणाने चार्ज होऊ शकणारी वस्तू नाही, परंतु प्रश्नात घर्षणाने चार्ज होऊ शकत नसलेली वस्तू विचारली गेली आहे, ज्यामुळे तांबा योग्य उत्तर ठरतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'विद्युतचालक' (conductor) and 'अविद्युतचालक' (insulator), which are standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Inflated balloons are often charged by rubbing",
+        "A charged object is already charged",
+        "Confuses the material with a conductor",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Copper), as copper is a conductor and does not retain electric charge easily when rubbed. The reasoning in the solution is sound, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is responsible for the generation of electric charge in an object?",
+      "choices": [
+        "Atom",
+        "Molecule",
+        "Plastic",
+        "Inflated balloon"
+      ],
+      "answerIndex": 0,
+      "solution": "Atoms are responsible for the generation of electric charge in an object because they can gain or lose electrons, which creates an imbalance of charge. Molecules, plastic, and inflated balloons are not fundamental units that directly generate charge; they are made up of atoms and do not inherently produce electric charge on their own.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन वस्तु में विद्युत आवेश के उत्पादन के लिए उत्तरदायी है?",
+          "choices": [
+            "परमाणु",
+            "अणु",
+            "प्लास्टिक",
+            "फूला हुआ बैलून"
+          ],
+          "solution": "परमाणु वस्तु में विद्युत आवेश के उत्पादन के लिए उत्तरदायी हैं क्योंकि वे इलेक्ट्रॉन ग्रहण कर सकते हैं या खो सकते हैं, जो आवेश के असंतुलन का कारण बनता है। अणु, प्लास्टिक और फूला हुआ बैलून आवेश के सीधे उत्पादन के लिए मूल इकाइयाँ नहीं हैं; वे परमाणुओं से बने होते हैं और अपने आप विद्युत आवेश का उत्पादन नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the solution maintains the same reasoning. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोण वस्तूमध्ये विद्युत आवेशाच्या निर्मितीसाठी जबाबदार आहे?",
+          "choices": [
+            "अणू",
+            "अणूसंख्या",
+            "प्लास्टिक",
+            "भरलेला बॅलून"
+          ],
+          "solution": "अणू वस्तूमध्ये विद्युत आवेशाच्या निर्मितीसाठी जबाबदार आहेत कारण ते इलेक्ट्रॉन ग्रहण करू शकतात किंवा गमावू शकतात, जे आवेशाच्या असंतुलनाची निर्मिती करतात. अणूसंख्या, प्लास्टिक आणि भरलेला बॅलून आवेशाची निर्मिती करणारे तत्व नाहीत; ते अणूंनी बनलेले असतात आणि त्यांच्याकडे स्वतःचा विद्युत आवेश नसतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses atom with molecule, which is a group of atoms.",
+        "Confuses atom with plastic, which is an insulator.",
+        "Confuses atom with inflated balloon, which is an object that can be charged but not the source of charge."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Atom' as it is the basic unit that can gain or lose electrons to generate charge. The distractors are plausible misconceptions: confusing atoms with molecules, insulators, or charged objects.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens when opposite electric charges come near each other?",
+      "choices": [
+        "They repel each other",
+        "They attract each other",
+        "They neutralize each other",
+        "They remain the same"
+      ],
+      "answerIndex": 1,
+      "solution": "Opposite electric charges attract each other due to the fundamental nature of electric forces. This attraction occurs because positive and negative charges create an electric field that pulls them together. The other options are incorrect because like charges repel, and neutralization or no change does not describe the interaction between opposite charges.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब विपरीत वैद्युत आवेश एक दूसरे के पास आते हैं तो क्या होता है?",
+          "choices": [
+            "वे एक दूसरे को प्रतिकर्षित करते हैं",
+            "वे एक दूसरे को आकर्षित करते हैं",
+            "वे एक दूसरे को उदासीन कर देते हैं",
+            "वे अपरिवर्तित रहते हैं"
+          ],
+          "solution": "विपरीत वैद्युत आवेश एक दूसरे को आकर्षित करते हैं क्योंकि वैद्युत बलों की मूल विशेषता के कारण। धनात्मक और ऋणात्मक आवेश एक वैद्युत क्षेत्र बनाते हैं जो उन्हें एक साथ खींचता है। अन्य विकल्प गलत हैं क्योंकि समान आवेश प्रतिकर्षित करते हैं, और उदासीनीकरण या कोई परिवर्तन विपरीत आवेशों के बीच अंतर का वर्णन नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत आवेशांच्या विरुद्ध बाजू जवळ येतात तेव्हा काय होते?",
+          "choices": [
+            "ते एकमेकांना प्रतिकर्षित करतात",
+            "ते एकमेकांना आकर्षित करतात",
+            "ते एकमेकांना निष्क्रिय करतात",
+            "ते एकमेकांच्या सारखे रहातात"
+          ],
+          "solution": "विरुद्ध विद्युत आवेश एकमेकांना आकर्षित करतात कारण विद्युत बलाची मूलभूत प्रकृती असते. धनात्मक आणि ऋणात्मक आवेश एकमेकांना आकर्षित करतात. इतर विकल्प चुकीचे आहेत कारण समान आवेश प्रतिकर्षित करतात आणि निष्क्रिय करणे किंवा कोणताही बदल विरुद्ध आवेशांच्या अंतर्क्रियेचे वर्णन करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses attraction with repulsion",
+        null,
+        "Believes opposite charges cancel each other out immediately upon contact",
+        "Confuses the interaction with neutralization"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly framed and the solution aligns with the correct scientific principle. The distractors reflect common misconceptions about electric charges.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the purpose of the pit dug in the ground for the lightning conductor?",
+      "choices": [
+        "To hold the copper strip",
+        "To hold the cast iron plate",
+        "To spread the electric charge into the ground",
+        "To protect the building from rain"
+      ],
+      "answerIndex": 2,
+      "solution": "The pit is dug to spread the electric charge into the ground, which safely dissipates the energy from a lightning strike and prevents damage. Holding a copper strip or a cast iron plate is not the primary function of the pit. Protecting the building from rain is unrelated to the purpose of the pit in a lightning conductor system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिजली के तीर के लिए जमीन में खोदे गए गड्ढे का उद्देश्य क्या है?",
+          "choices": [
+            "तांबे के पट्टे को धारण करना",
+            "गुटका लोहे के प्लेट को धारण करना",
+            "जमीन में विद्युत आवेश को फैलाना",
+            "भवन को बारिश से बचाना"
+          ],
+          "solution": "गड्ढा जमीन में विद्युत आवेश को फैलाने के लिए खोदा जाता है, जो बिजली के झटके से ऊर्जा को सुरक्षित रूप से बाहर निकाल देता है और क्षति से बचाता है। तांबे के पट्टे या गुटका लोहे की प्लेट को धारण करना गड्ढे का मुख्य कार्य नहीं है। भवन को बारिश से बचाना बिजली के तीर के प्रणाली में गड्ढे के उद्देश्य से असंबंधित है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains technical terminology appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लाइटनिंग कॉन्डक्टरसाठी जमीनीत खोदलेल्या खड्ड्याचा उद्देश काय आहे?",
+          "choices": [
+            "तांब्याचा पट्टा ठेवणे",
+            "कास्ट आयरन प्लेट ठेवणे",
+            "जमीनीत विद्युत आवेश पसरवणे",
+            "भवनाला पावसापासून बचाव करणे"
+          ],
+          "solution": "खड्डा जमीनीत विद्युत आवेश पसरवण्यासाठी खोदला जातो, जो विजेच्या धोक्यापासून सुरक्षितपणे ऊर्जा विसर्जित करतो आणि नुकसान टाळतो. तांब्याचा पट्टा किंवा कास्ट आयरन प्लेट ठेवणे हे खड्ड्याचे मुख्य कार्य नाही. भवनाला पावसापासून बचाव करणे हे लाइटनिंग कॉन्डक्टरच्या प्रणालीत खड्ड्याच्या उद्देशाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electrical components.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks the pit's main function is to physically support the copper strip rather than to disperse the charge",
+        "Student thinks the pit's main function is to hold the iron plate rather than facilitate grounding",
+        null,
+        "Believes the pit's main function is weather protection rather than electrical grounding"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the pit's purpose is to spread the electric charge into the ground. The author's reasoning aligns with the scientific purpose of a lightning conductor, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the role of coal and salt in the pit of a lightning conductor?",
+      "choices": [
+        "To increase the resistance of the system",
+        "To store electric charges",
+        "To spread the electric charge quickly into the ground",
+        "To generate electric charges"
+      ],
+      "answerIndex": 2,
+      "solution": "Coal and salt in the pit of a lightning conductor help to spread electric charge quickly into the ground by improving conductivity. Increasing resistance would hinder the flow of electricity, which is the opposite of what a lightning conductor needs. Storing or generating electric charges is not the function of a lightning conductor, which is designed to safely direct electricity to the ground.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिजली के तीर के गड्ढे में कोयला और नमक की भूमिका क्या है?",
+          "choices": [
+            "प्रणाली का प्रतिरोध बढ़ाना",
+            "विद्युत आवेशों को संग्रहित करना",
+            "जमीन में विद्युत आवेश को तेजी से फैलाना",
+            "विद्युत आवेश उत्पन्न करना"
+          ],
+          "solution": "बिजली के तीर के गड्ढे में कोयला और नमक विद्युत आवेश को जमीन में तेजी से फैलाने में सहायता करते हैं क्योंकि यह चालकता में सुधार करते हैं। प्रतिरोध बढ़ाना विद्युत के प्रवाह को बाधित करेगा, जो बिजली के तीर की आवश्यकता के विपरीत है। विद्युत आवेशों को संग्रहित करना या उत्पन्न करना बिजली के तीर का कार्य नहीं है, जिसका उद्देश्य सुरक्षित रूप से विद्युत को जमीन में दिशा देना है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate technical terms used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तडाख्याच्या खड्ड्यातील कोळसा आणि खाराचे कार्य काय आहे?",
+          "choices": [
+            "प्रणालीचा प्रतिरोध वाढवणे",
+            "विद्युत आवेश जमा करणे",
+            "जमिनीत विद्युत आवेश वेगाने पसरवणे",
+            "विद्युत आवेश उत्पन्न करणे"
+          ],
+          "solution": "तडाख्याच्या खड्ड्यातील कोळसा आणि खार विद्युत आवेश जमिनीत वेगाने पसरवण्यास मदत करतात, जेणेकरून विद्युत प्रवाहाची वाढ होते. प्रतिरोध वाढवल्यास विद्युत प्रवाह अडवला जाईल, जे तडाख्याच्या खड्ड्याला आवश्यक नाही. विद्युत आवेश जमा करणे किंवा उत्पन्न करणे हे तडाख्याच्या खड्ड्याचे कार्य नाही, जे विद्युत वितरणासाठी जमिनीत सुरक्षितपणे दिशाभूल करण्यासाठी डिझाइन केले गेले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Coal and salt reduce resistance",
+        "They do not store charges",
+        null,
+        "They do not generate charges"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as coal and salt help in conducting the electric charge to the ground. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 65,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 66,
+          "pageStart": 67,
+          "pageEnd": 67,
+          "headingPath": [
+            "8. Static Electricity",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If two objects are repelled by each other, what can be said about their charges?",
+      "choices": [
+        "They are both neutral",
+        "They have opposite charges",
+        "They have similar charges",
+        "One is charged and the other is not"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that they have similar charges. Like charges repel each other according to the fundamental principles of electrostatics. Neutral objects do not exert repulsive forces, opposite charges attract, and a charged object and a neutral object would not repel each other.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो वस्तुएं एक दूसरे को प्रतिकर्षित करती हैं, तो उनके आवेशों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे दोनों उदासीन हैं",
+            "उनके आवेश विपरीत हैं",
+            "उनके आवेश समान हैं",
+            "एक आवेशित है और दूसरा उदासीन है"
+          ],
+          "solution": "सही उत्तर यह है कि उनके आवेश समान हैं। विद्युत स्थैतिकी के मूल सिद्धांत के अनुसार, समान आवेश एक दूसरे को प्रतिकर्षित करते हैं। उदासीन वस्तुएं प्रतिकर्षण बल नहीं डालती हैं, विपरीत आवेश आकर्षित करते हैं, और एक आवेशित वस्तु और एक उदासीन वस्तु एक दूसरे को प्रतिकर्षित नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन वस्तू एकमेकांना प्रतिकर्षित करत असतील, तर त्यांच्या आवेशाबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "ते दोन्ही निरावेशी आहेत",
+            "त्यांचे विरुद्ध आवेश आहेत",
+            "त्यांचे समान आवेश आहेत",
+            "एकाचा आवेश असतो आणि दुसऱ्याला नसतो"
+          ],
+          "solution": "योग्य उत्तर म्हणजे त्यांचे समान आवेश आहेत. विद्युत स्थैतिक नियमांनुसार, समान आवेश एकमेकांना प्रतिकर्षित करतात. निरावेशी वस्तू एकमेकांना प्रतिकर्षित करत नाहीत, विरुद्ध आवेश एकमेकांना आकर्षित करतात आणि एका आवेशित वस्तू आणि निरावेशी वस्तू एकमेकांना प्रतिकर्षित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electrostatics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes neutrality",
+        "Confuses attraction with repulsion",
+        null,
+        "Incorrectly assumes attraction between charged and uncharged objects"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that like charges repel, and the reasoning aligns with the fundamental principle of electrostatics. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 59,
+          "pageStart": 61,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 60,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 61,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In an experiment, a negatively charged glass rod is brought near a neutral metal ball. What happens next?",
+      "choices": [
+        "The metal ball is repelled by the glass rod.",
+        "The metal ball is attracted to the glass rod.",
+        "The metal ball remains in the same position.",
+        "The metal ball becomes positively charged."
+      ],
+      "answerIndex": 1,
+      "solution": "A negatively charged glass rod induces a positive charge on the side of the neutral metal ball closest to it, causing an attractive force. The metal ball is not repelled because it is initially neutral, and it does not remain in the same position due to the attraction. It does not become positively charged because no charge is transferred in this process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक ऋणात्मक रूप से आवेशित कांच की छड़ को एक उदासीन धातु की गेंद के पास ले जाया जाता है। अगला क्या होता है?",
+          "choices": [
+            "धातु की गेंद कांच की छड़ से प्रतिकर्षित होती है।",
+            "धातु की गेंद कांच की छड़ के प्रति आकर्षित होती है।",
+            "धातु की गेंद एक ही स्थिति में रहती है।",
+            "धातु की गेंद धनात्मक आवेशित हो जाती है।"
+          ],
+          "solution": "एक ऋणात्मक रूप से आवेशित कांच की छड़ उदासीन धातु की गेंद के निकटतम पक्ष पर धनात्मक आवेश को प्रेरित करती है, जिसके कारण आकर्षण बल उत्पन्न होता है। धातु की गेंद आरंभ में उदासीन होने के कारण प्रतिकर्षित नहीं होती है और आकर्षण के कारण एक ही स्थिति में नहीं रहती है। इस प्रक्रिया में कोई आवेश स्थानांतरित नहीं होता है इसलिए यह धनात्मक आवेशित नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, ऋणात्मक रूपात आवेशित काचेच्या छडीला एका निर्विषय धातूच्या गोल्याजवळ आणले जाते. नंतर काय होते?",
+          "choices": [
+            "धातूची गोली काचेच्या छडीपासून प्रतिकर्षित होते.",
+            "धातूची गोली काचेच्या छडीकडे आकर्षित होते.",
+            "धातूची गोली त्याच ठिकाणी राहते.",
+            "धातूची गोली धनात्मक रूपात आवेशित होते."
+          ],
+          "solution": "ऋणात्मक रूपात आवेशित काचेच्या छडीमुळे निर्विषय धातूच्या गोल्याच्या छडीजवळच्या बाजूला धनात्मक आवेश उत्पन्न होतो, ज्यामुळे आकर्षक बल उत्पन्न होतो. धातूची गोली प्रतिकर्षित होत नाही कारण ती सुरुवातीला निर्विषय आहे आणि आकर्षणामुळे ती त्याच ठिकाणी राहत नाही. ती धनात्मक रूपात आवेशित होत नाही कारण या प्रक्रियेत कोणताही आवेश प्रसारित होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'आवेशित' (charged), 'धातू' (metal), and 'आकर्षित' (attracted) are appropriately used in the Marathi context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks that charged objects always repel each other.",
+        null,
+        "Believes that the metal ball remains stationary.",
+        "Thinks that the metal ball gains a positive charge without any transfer."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A negatively charged glass rod induces a positive charge on the near side of the neutral metal ball, causing attraction. The ball is not repelled, does not remain in place, and does not become permanently charged.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 59,
+          "pageStart": 61,
+          "pageEnd": 61,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 60,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 61,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does a charged balloon stick to a wall?",
+      "choices": [
+        "Because the wall is positively charged",
+        "Because the balloon induces opposite charges on the wall",
+        "Because the wall is neutral",
+        "Because the balloon is repelled by the wall"
+      ],
+      "answerIndex": 1,
+      "solution": "A charged balloon sticks to a wall because the balloon's charge causes the wall's molecules to rearrange, creating opposite charges on the surface. This induced charge results in an attractive force between the balloon and the wall. The other options are incorrect because a neutral wall cannot be positively charged, and repulsion would not cause the balloon to stick.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आवेशित बैलून दीवार से क्यों चिपक जाता है?",
+          "choices": [
+            "क्योंकि दीवार धनावेशित है",
+            "क्योंकि बैलून दीवार पर विपरीत आवेश उत्पन्न करता है",
+            "क्योंकि दीवार उदासीन है",
+            "क्योंकि बैलून दीवार से प्रतिकर्षित होता है"
+          ],
+          "solution": "एक आवेशित बैलून दीवार से चिपक जाता है क्योंकि बैलून के आवेश के कारण दीवार के अणुओं की व्यवस्था बदल जाती है, जिससे सतह पर विपरीत आवेश उत्पन्न हो जाते हैं। इस उत्पन्न आवेश के कारण बैलून और दीवार के बीच आकर्षण बल होता है। अन्य विकल्प गलत हैं क्योंकि उदासीन दीवार धनावेशित नहीं हो सकती, और प्रतिकर्षण बैलून को दीवार से चिपकने के लिए नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आवेशित बॅलून दिवाला का लागते?",
+          "choices": [
+            "कारण दिवाला धनावेशित आहे",
+            "कारण बॅलून दिवाला विरुद्ध आवेश उत्पन्न करतो",
+            "कारण दिवाला निरपेक्ष आहे",
+            "कारण बॅलून दिवालाला प्रतिकर्षित करतो"
+          ],
+          "solution": "एक आवेशित बॅलून दिवालाला लागतो कारण बॅलूनच्या आवेशामुळे दिवालाच्या अणूंची पुनर्व्यवस्थापना होते, ज्यामुळे दिवालाच्या सतहीवर विरुद्ध आवेश उत्पन्न होतो. हा उत्पन्न आवेश बॅलून आणि दिवालामध्ये आकर्षक बल निर्माण करतो. इतर विकल्प अयोग्य आहेत कारण निरपेक्ष दिवाला धनावेशित नसू शकतो आणि प्रतिकर्षण बॅलूनला दिवालाला लागू देत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately conveys the scientific concepts and maintains the structure and meaning of the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes the wall is positively charged",
+        null,
+        "incorrectly states that the wall is neutral",
+        "confuses attraction with repulsion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a charged balloon induces opposite charges on a neutral wall, causing attraction. The other options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 62,
+          "pageStart": 63,
+          "pageEnd": 64,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 63,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 64,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "8. Static Electricity"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:35:05.903Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

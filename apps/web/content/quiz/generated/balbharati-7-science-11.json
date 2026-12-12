@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:11:10.078Z",
+  "generatedAt": "2026-11-07T14:58:03.671Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1582,6 +1582,861 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T17:02:43.363Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which scientist first observed the structure of a cell?",
+      "choices": [
+        "Robert Hooke",
+        "Anton van Leeuwenhoek",
+        "M. J. Schleiden",
+        "Rudolph Virchow"
+      ],
+      "answerIndex": 0,
+      "solution": "Robert Hooke was the first scientist to observe the structure of a cell. He saw hexagonal compartments in a thin section of cork and named them 'cells'. Anton van Leeuwenhoek observed live cells, M. J. Schleiden and Theodore Schwann proposed the cell theory, and Rudolph Virchow stated that all cells come from pre-existing cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस वैज्ञानिक ने पहले कोशिका की संरचना का अवलोकन किया?",
+          "choices": [
+            "रॉबर्ट हुक",
+            "एंटॉन वॉन लीयूवेनहूक",
+            "एम. जे. श्लाइडेन",
+            "रुडॉल्फ वर्क"
+          ],
+          "solution": "रॉबर्ट हुक पहले वैज्ञानिक थे जिन्होंने कोशिका की संरचना का अवलोकन किया। उन्होंने एक पतले कॉर्क के अनुप्रस्थ काट में षट्भुजाकार कोष्ठक देखे और उन्हें 'कोशिकाएं' कहा। एंटॉन वॉन लीयूवेनहूक जीवित कोशिकाओं का अवलोकन करते थे, एम. जे. श्लाइडेन और थियोडोर स्वान ने कोशिका सिद्धांत प्रस्तुत किया, और रुडॉल्फ वर्क ने कहा कि सभी कोशिकाएं पूर्व उत्पन्न कोशिकाओं से उत्पन्न होती हैं।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi science textbooks. 'रुडॉल्फ वर्क' is the correct Hindi transliteration of 'Rudolph Virchow'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता वैज्ञानिक प्रथमच कोशिकेची संरचना निरीक्षण केली?",
+          "choices": [
+            "रॉबर्ट हूक",
+            "एंटॉन वॉन लीवेनहूक",
+            "एम. जे. श्लाइडेन",
+            "रुडॉल्फ विर्चॉव"
+          ],
+          "solution": "रॉबर्ट हूक हा प्रथम वैज्ञानिक होता जो कोशिकेची संरचना निरीक्षण केली. त्याने लाकडाच्या एका थरात षड्भुज खोल्या बघितल्या आणि त्यांना 'कोशिका' असे नाव दिले. एंटॉन वॉन लीवेनहूक जीवित कोशिका निरीक्षण केली, एम. जे. श्लाइडेन आणि थियोडोर स्वॅन यांनी कोशिका सिद्धांत मांडला, आणि रुडॉल्फ विर्चॉव यांनी सांगितले की सर्व कोशिका अस्तित्वात असलेल्या कोशिकांपासून निर्माण होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Robert Hooke with Anton van Leeuwenhoek",
+        "Confuses M. J. Schleiden with the first observer",
+        "Confuses Rudolph Virchow with the first observer"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is factually correct. Robert Hooke is indeed credited with being the first to observe and name cells. The distractors are all plausible misconceptions, as Leeuwenhoek observed living cells, Schleiden contributed to the cell theory, and Virchow proposed the idea that all cells come from pre-existing cells.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the outermost covering of a plant cell?",
+      "choices": [
+        "Cell membrane",
+        "Cell wall",
+        "Cytoplasm",
+        "Nucleus"
+      ],
+      "answerIndex": 1,
+      "solution": "The cell wall is the outermost covering of a plant cell. It gives the cell a definite shape and provides structural support. The cell membrane is the outer covering of animal cells, cytoplasm is the liquid inside the cell, and the nucleus is the control center of the cell.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे की कोशिका का बाहरी सबसे बाहरी आवरण क्या है?",
+          "choices": [
+            "कोशिका झिल्ली",
+            "कोशिका भित्ति",
+            "साइटोप्लाज्म",
+            "केंद्रक"
+          ],
+          "solution": "कोशिका भित्ति एक पौधे की कोशिका का बाहरी सबसे बाहरी आवरण होती है। यह कोशिका को निश्चित आकृति प्रदान करती है और संरचनात्मक समर्थन प्रदान करती है। कोशिका झिल्ली जंतु कोशिकाओं का बाहरी आवरण होती है, साइटोप्लाज्म कोशिका के अंदर का तरल होता है और केंद्रक कोशिका का नियंत्रण केंद्र होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi biology terminology, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीच्या कोशिकेचा बाहेरील आवरण कोणता असतो?",
+          "choices": [
+            "कोशिका झिल्ली",
+            "कोशिका भिंत",
+            "कोशिकाद्रव्य",
+            "केंद्रक"
+          ],
+          "solution": "कोशिका भिंत हा वनस्पतीच्या कोशिकेचा बाहेरील आवरण असतो. तो कोशिकेला निश्चित आकार देतो आणि संरचनात्मक समर्थन पुरवतो. कोशिका झिल्ली हा प्राण्यांच्या कोशिकांचा बाहेरील आवरण असतो, कोशिकाद्रव्य हा कोशिकेमधील द्रव असतो आणि केंद्रक हा कोशिकेचा नियंत्रक केंद्र असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology as used in standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cell wall with cell membrane",
+        null,
+        "Confuses cytoplasm with cell wall",
+        "Confuses nucleus with cell wall"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the cell wall as the outermost covering of a plant cell. The reasoning for the distractors aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is not found in animal cells?",
+      "choices": [
+        "Nucleus",
+        "Mitochondria",
+        "Chloroplasts",
+        "Vacuoles"
+      ],
+      "answerIndex": 2,
+      "solution": "Chloroplasts are not found in animal cells. They are present in plant cells and are responsible for photosynthesis. Animal cells have a nucleus, mitochondria, and vacuoles, but not chloroplasts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन जंतु कोशिकाओं में नहीं पाया जाता है?",
+          "choices": [
+            "केंद्रक",
+            "माइटोकॉन्ड्रिया",
+            "क्लोरोप्लास्ट",
+            "रिक्तिका"
+          ],
+          "solution": "क्लोरोप्लास्ट जंतु कोशिकाओं में नहीं पाए जाते हैं। वे पौधों की कोशिकाओं में पाए जाते हैं और प्रकाश संश्लेषण के लिए जिम्मेदार होते हैं। जंतु कोशिकाओं में केंद्रक, माइटोकॉन्ड्रिया और रिक्तिका होती हैं, लेकिन क्लोरोप्लास्ट नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीवनात आढळू शकत नाही?",
+          "choices": [
+            "न्यूक्लियस",
+            "माइटोकॉन्ड्रिया",
+            "क्लोरोप्लास्ट",
+            "वैक्यूओल"
+          ],
+          "solution": "क्लोरोप्लास्ट जीवनात आढळू शकत नाही. ते वनस्पतीच्या कोशिका मध्ये असतात आणि प्रकाशसंश्लेषणासाठी जबाबदार असतात. जीवनात न्यूक्लियस, माइटोकॉन्ड्रिया आणि वैक्यूओल असतात, परंतु क्लोरोप्लास्ट नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses nucleus with chloroplast",
+        "Confuses mitochondria with chloroplast",
+        null,
+        "Confuses vacuoles with chloroplast"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 2 (Chloroplasts), as they are not found in animal cells. The distractors are plausible misconceptions for students who confuse organelles between plant and animal cells.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the nucleus?",
+      "choices": [
+        "It is the control center of the cell",
+        "It is the outermost covering of the cell",
+        "It is responsible for cell division",
+        "It is the site of protein synthesis"
+      ],
+      "answerIndex": 0,
+      "solution": "The nucleus is the control center of the cell. It contains the genetic material and controls all the activities of the cell. The cell membrane is the outer covering, cell division is controlled by the nucleus, and protein synthesis occurs in ribosomes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा केंद्रक के बारे में सही है?",
+          "choices": [
+            "यह कोशिका का नियंत्रण केंद्र है",
+            "यह कोशिका का बाहरी आवरण है",
+            "यह कोशिका विभाजन के लिए उत्तरदायी है",
+            "यह प्रोटीन संश्लेषण का स्थल है"
+          ],
+          "solution": "केंद्रक कोशिका का नियंत्रण केंद्र है। यह आनुवंशिक पदार्थ रखता है और कोशिका के सभी क्रियाकलापों का नियंत्रण करता है। कोशिका झिल्ली बाहरी आवरण है, कोशिका विभाजन का नियंत्रण केंद्रक द्वारा किया जाता है और प्रोटीन संश्लेषण राइबोसोम में होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "न्यूक्लियस बद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "ते कोशिकेचे नियंत्रण केंद्र आहे",
+            "ते कोशिकेचे बाह्य आवरण आहे",
+            "ते कोशिका विभाजनाची जबाबदार आहे",
+            "ते प्रोटीन संश्लेषणाचे स्थान आहे"
+          ],
+          "solution": "न्यूक्लियस कोशिकेचे नियंत्रण केंद्र आहे. त्यामध्ये आनुवंशिक द्रव्य असते आणि कोशिकेच्या सर्व क्रिया नियंत्रित करते. कोशिका कला बाह्य आवरण आहे, कोशिका विभाजन न्यूक्लियस द्वारे नियंत्रित केले जाते आणि प्रोटीन संश्लेषण राइबोसोममध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses nucleus with cell membrane",
+        "Confuses cell division with nucleus function",
+        "Confuses protein synthesis with nucleus function"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with the correct answer. The nucleus is indeed the control center of the cell, and the author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observed a cell with a cell wall, chloroplasts, and a large vacuole. What type of cell is it likely to be?",
+      "choices": [
+        "Animal cell",
+        "Plant cell",
+        "Bacterial cell",
+        "Fungal cell"
+      ],
+      "answerIndex": 1,
+      "solution": "It is likely a plant cell. Plant cells have a cell wall, chloroplasts, and a large vacuole. Animal cells lack a cell wall and chloroplasts. Bacterial and fungal cells do not have chloroplasts or a large vacuole.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक कोशिका को देखा जिसमें कोशिका भित्ति, क्लोरोप्लास्ट और एक बड़ा रसधानी है। यह कोशिका किस प्रकार की हो सकती है?",
+          "choices": [
+            "जंतु कोशिका",
+            "पौधा कोशिका",
+            "जीवाणु कोशिका",
+            "फफूंदी कोशिका"
+          ],
+          "solution": "यह एक पौधा कोशिका हो सकती है। पौधा कोशिकाओं में कोशिका भित्ति, क्लोरोप्लास्ट और एक बड़ा रसधानी होता है। जंतु कोशिकाओं में कोशिका भित्ति और क्लोरोप्लास्ट नहीं होते हैं। जीवाणु और फफूंदी कोशिकाओं में क्लोरोप्लास्ट या एक बड़ा रसधानी नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने सेल वॉल, क्लोरोप्लास्ट आणि मोठा वॅक्यूओल असलेला सेल निरीक्षित केला. तो सेल असण्याची शक्यता कोणत्या प्रकारचा सेल असण्याची आहे?",
+          "choices": [
+            "प्राणी सेल",
+            "वनस्पती सेल",
+            "बॅक्टेरियल सेल",
+            "कवक सेल"
+          ],
+          "solution": "तो असण्याची शक्यता वनस्पती सेल असण्याची आहे. वनस्पती सेलमध्ये सेल वॉल, क्लोरोप्लास्ट आणि मोठा वॅक्यूओल असतो. प्राणी सेलमध्ये सेल वॉल आणि क्लोरोप्लास्ट नसतात. बॅक्टेरियल आणि कवक सेलमध्ये क्लोरोप्लास्ट किंवा मोठा वॅक्यूओल नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses plant cell with animal cell",
+        null,
+        "Confuses bacterial cell with plant cell",
+        "Confuses fungal cell with plant cell"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning is sound and matches the biological facts.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen to garbage in a pot if no micro-organisms were present?",
+      "choices": [
+        "It would decompose quickly",
+        "It would remain unchanged",
+        "It would turn into manure",
+        "It would be eaten by animals"
+      ],
+      "answerIndex": 1,
+      "solution": "Micro-organisms play a key role in breaking down organic matter through decomposition. Without them, garbage would not break down and would remain in its original form. The other options involve processes that require micro-organisms to occur.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बर्तन में बिना सूक्ष्मजीवों के अपशिष्ट क्या होगा?",
+          "choices": [
+            "यह तेजी से अपघटित हो जाएगा",
+            "यह अपरिवर्तित रहेगा",
+            "यह खाद में बदल जाएगा",
+            "यह जानवरों द्वारा खाया जाएगा"
+          ],
+          "solution": "सूक्ष्मजीव जैविक पदार्थ के अपघटन में मुख्य भूमिका निभाते हैं। बिना उनके, अपशिष्ट अपघटित नहीं होगा और अपने मूल रूप में रहेगा। अन्य विकल्प सूक्ष्मजीवों के कारण होने वाली प्रक्रियाओं में शामिल हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गारबेज एका भांड्यात काय होईल जर त्यात कोणतीही जीवाणू नसतील?",
+          "choices": [
+            "ते वेगाने विघटित होईल",
+            "ते अपरिवर्तित राहील",
+            "ते खतामध्ये बदलेल",
+            "ते प्राण्यांद्वारे खाल्ले जाईल"
+          ],
+          "solution": "जीवाणूंचा कार्बनिक पदार्थांच्या विघटनामध्ये महत्त्वपूर्ण भूमिका असते. जीवाणू नसल्यास, गारबेज विघटित होणार नाही आणि ते आपल्या मूळ रूपात राहील. इतर विकल्पांमध्ये जीवाणूंच्या उपस्थितीमुळे घडणारे प्रक्रिया आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes decomposition occurs without micro-organisms",
+        null,
+        "Misunderstands the role of micro-organisms in decomposition",
+        "Confuses manure formation with other processes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about the role of microorganisms in decomposition.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 84,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 85,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 86,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a function of the mitochondria?",
+      "choices": [
+        "Protein synthesis",
+        "Photosynthesis",
+        "Energy production",
+        "Waste removal"
+      ],
+      "answerIndex": 2,
+      "solution": "Mitochondria are responsible for energy production. They are known as the powerhouse of the cell. Protein synthesis occurs in ribosomes, photosynthesis occurs in chloroplasts, and waste removal is done by vacuoles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा माइटोकॉन्ड्रिया का कार्य है?",
+          "choices": [
+            "प्रोटीन संश्लेषण",
+            "प्रकाशसंश्लेषण",
+            "ऊर्जा उत्पादन",
+            "अपशिष्ट निष्कासन"
+          ],
+          "solution": "माइटोकॉन्ड्रिया ऊर्जा उत्पादन के लिए जिम्मेदार होते हैं। उन्हें कोशिका का ऊर्जा केंद्र कहा जाता है। प्रोटीन संश्लेषण राइबोसोम में होता है, प्रकाशसंश्लेषण क्लोरोप्लास्ट में होता है, और अपशिष्ट निष्कासन रिक्तिका द्वारा किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी माइटोकॉन्ड्रिया चे कार्य कोणते आहे?",
+          "choices": [
+            "प्रोटीन संश्लेषण",
+            "प्रकाशसंश्लेषण",
+            "ऊर्जा उत्पादन",
+            "अपशिष्ट दूर करणे"
+          ],
+          "solution": "माइटोकॉन्ड्रिया ऊर्जा उत्पादनासाठी जबाबदार आहेत. त्यांना कोशिकेचे शक्तिशाली घटक म्हणतात. प्रोटीन संश्लेषण राइबोसोममध्ये होते, प्रकाशसंश्लेषण क्लोरोप्लास्टमध्ये होते आणि अपशिष्ट दूर करणे वैक्यूओलमध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mitochondria with ribosomes",
+        "Confuses mitochondria with chloroplasts",
+        null,
+        "Confuses mitochondria with vacuoles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies energy production as the function of mitochondria and accurately explains the misconceptions behind the other options.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 81,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 82,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 83,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a feature of prokaryotic cells?",
+      "choices": [
+        "They have a nucleus",
+        "They have membrane-bound organelles",
+        "They have a nucleoid",
+        "They have a cell wall made of cellulose"
+      ],
+      "answerIndex": 2,
+      "solution": "Prokaryotic cells do not have a nucleus or membrane-bound organelles, but they do have a nucleoid, which is the region where their genetic material is located. Cell walls in prokaryotes are typically made of peptidoglycan, not cellulose. Therefore, the correct answer is 'They have a nucleoid.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी प्रोकैरियोटिक कोशिकाओं की विशेषता है?",
+          "choices": [
+            "उनके पास एक केंद्रक होता है",
+            "उनके पास कला-सीमित अंगक होते हैं",
+            "उनके पास एक न्यूक्लियॉइड होता है",
+            "उनके पास सेलुलोज़ से बना कोशिका भित्ति होती है"
+          ],
+          "solution": "प्रोकैरियोटिक कोशिकाओं में केंद्रक या कला-सीमित अंगक नहीं होते हैं, लेकिन उनके पास एक न्यूक्लियॉइड होता है, जो उनके आनुवंशिक पदार्थ के स्थान के रूप में कार्य करता है। प्रोकैरियोट्स में कोशिका भित्ति सामान्यतः सेलुलोज़ के बजाय पेप्टिडोग्लाइकन से बनी होती है। इसलिए सही उत्तर 'उनके पास एक न्यूक्लियॉइड होता है' है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original question and solution, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रोकॅरियोटिक कोशिकेचे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्यांना कोशिकाकेंद्र असते",
+            "त्यांना कल्पित मार्गदर्शक अंगरेखा असतात",
+            "त्यांना न्यूक्लिओइड असतो",
+            "त्यांच्या कोशिकाभित्तीला सेल्युलोज असतो"
+          ],
+          "solution": "प्रोकॅरियोटिक कोशिकांमध्ये कोशिकाकेंद्र किंवा कल्पित मार्गदर्शक अंगरेखा असत नाहीत, परंतु त्यांना न्यूक्लिओइड असतो, जेथे त्यांचे आनुवंशिक विषय असतो. प्रोकॅरियोट्समध्ये कोशिकाभित्ती अक्सर सेल्युलोजऐवजी पेप्टिडोग्लायकन बनलेली असते. म्हणूनच योग्य उत्तर 'त्यांना न्यूक्लिओइड असतो' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prokaryotic with eukaryotic cells",
+        "Misunderstands the structure of prokaryotic cells",
+        null,
+        "Incorrectly assumes cell wall composition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that prokaryotic cells lack a nucleus and membrane-bound organelles, and have a nucleoid. The reasoning aligns with biological facts.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 84,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 85,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 86,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes a micro-organism that has a cell wall and lacks a nucleus. What could it be?",
+      "choices": [
+        "A virus",
+        "A plant cell",
+        "A bacteria",
+        "A protozoan"
+      ],
+      "answerIndex": 2,
+      "solution": "Bacteria are prokaryotic organisms that have a cell wall and lack a nucleus, which matches the observed characteristics. Viruses are not considered living cells and do not have a cell wall or nucleus. Plant cells and protozoa are eukaryotic, meaning they have a nucleus. Therefore, the correct answer is 'A bacteria.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक सूक्ष्मजीव का अवलोकन करता है जिसमें कोशिका भित्ति होती है लेकिन केंद्रक नहीं होता। यह क्या हो सकता है?",
+          "choices": [
+            "एक वायरस",
+            "एक पौधे की कोशिका",
+            "एक बैक्टीरिया",
+            "एक प्रोटोजोआ"
+          ],
+          "solution": "बैक्टीरिया प्रोकैरियोटिक जीव होते हैं जिनमें कोशिका भित्ति होती है और केंद्रक नहीं होता, जो अवलोकित विशेषताओं के अनुरूप होता है। वायरस जीवित कोशिकाओं के रूप में नहीं माने जाते हैं और उनमें कोशिका भित्ति या केंद्रक नहीं होता है। पौधे की कोशिकाएं और प्रोटोजोआ यूकैरियोटिक होते हैं, जिनके पास केंद्रक होता है। अतः सही उत्तर 'एक बैक्टीरिया' है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला एका जीवाणू ज्याचा कोशिकाभित्ती असून नाभिक नाही असा अवलोकन करतो. तो काय असू शकतो?",
+          "choices": [
+            "एका व्हायरस",
+            "एका वनस्पती कोशिका",
+            "एका बॅक्टेरिया",
+            "एका प्रोटोजोआन"
+          ],
+          "solution": "बॅक्टेरिया हे प्रोकॅरियोटिक जीव आहेत ज्यांचा कोशिकाभित्ती असून नाभिक नाही, जे अवलोकित वैशिष्ट्यांच्या जुळत आहे. व्हायरस जीवित कोशिका मानले जात नाहीत आणि त्यांचा कोशिकाभित्ती किंवा नाभिक नसतो. वनस्पती कोशिका आणि प्रोटोजोआन यांचे युकॅरियोटिक असतात, ज्यांचा नाभिक असतो. म्हणूनच योग्य उत्तर 'एका बॅक्टेरिया' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses viruses with micro-organisms",
+        "Assumes all micro-organisms have a nucleus",
+        null,
+        "Incorrectly identifies protozoa as lacking a nucleus"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. Bacteria are prokaryotes with cell walls and no nucleus, matching the description. The distractors reflect common misconceptions about viruses, plant cells, and protozoa.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 84,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 85,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 86,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "11. Cell Structure and Micro-organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:58:03.671Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

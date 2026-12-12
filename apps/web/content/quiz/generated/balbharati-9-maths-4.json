@@ -1166,6 +1166,1233 @@
       "generatedAt": "2026-11-02T15:54:13.236Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used when a number is the geometric mean of two other numbers?",
+      "choices": [
+        "Mean proportional",
+        "Continued proportion",
+        "Ratio",
+        "Proportion"
+      ],
+      "answerIndex": 0,
+      "solution": "The term used when a number is the geometric mean of two other numbers is 'mean proportional'. A pupil who understands the definition of mean proportional would know this. The other options are general terms related to ratios and proportions but do not specifically refer to the geometric mean.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी संख्या के लिए जिसे दूसरी दो संख्याओं के ज्यामितीय माध्य के रूप में उपयोग किया जाता है, उसके लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "माध्य समानुपाती",
+            "लगातार समानुपात",
+            "अनुपात",
+            "समानुपात"
+          ],
+          "solution": "जब किसी संख्या को दूसरी दो संख्याओं के ज्यामितीय माध्य के रूप में उपयोग किया जाता है, तो उसके लिए 'माध्य समानुपाती' शब्द प्रयोग किया जाता है। जो छात्र माध्य समानुपाती के परिभाषा को समझता है, वह इसे जानता है। अन्य विकल्प अनुपात और समानुपात से संबंधित सामान्य शब्द हैं लेकिन ज्यामितीय माध्य के लिए विशिष्ट रूप से संदर्भित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन इतर संख्यांच्या भूमितीय सरासरी असलेल्या संख्येला कोणते नाव दिले जाते?",
+          "choices": [
+            "मीन प्रोपोर्शनल",
+            "कॉन्टिन्यूड प्रोपोर्शन",
+            "अनुपात",
+            "प्रोपोर्शन"
+          ],
+          "solution": "जेव्हा एक संख्या दुसर्या दोन संख्यांच्या भूमितीय सरासरी असते, तेव्हा तिला 'मीन प्रोपोर्शनल' म्हणतात. मीन प्रोपोर्शनल च्या व्याख्येचे ज्ञान असलेल्या विद्यार्थ्याला हे माहीत असते. इतर विकल्प अनुपात आणि प्रोपोर्शन शब्दांशी संबंधित सामान्य शब्द आहेत परंतु भूमितीय सरासरी ला विशिष्टरित्या हवा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mean proportional with continued proportion",
+        "Confuses mean proportional with ratio",
+        "Confuses mean proportional with proportion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'mean proportional' as it is the term used when a number is the geometric mean of two other numbers. The other options are related but do not specifically refer to the geometric mean.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 46,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 47,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 48,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Ratio and Proportion",
+            "Problem set 4"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the percentage of 3 out of 5?",
+      "choices": [
+        "30%",
+        "40%",
+        "50%",
+        "60%"
+      ],
+      "answerIndex": 3,
+      "solution": "To find the percentage, multiply (3/5) by 100, which equals 60%. A pupil might think that 3 out of 5 is 30%, or 50%, or 40% due to a miscalculation.",
+      "checkExpr": "(3/5)*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 में से 3 का प्रतिशत क्या है?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "प्रतिशत ज्ञात करने के लिए, (3/5) को 100 से गुणा करें, जो 60% के बराबर है। एक छात्र 3 के 5 में से 30%, 50% या 40% के रूप में गलती से सोच सकता है क्योंकि गणना में त्रुटि हो सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 मधून 3 चा टक्का किती आहे?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "टक्केवारी शोधण्यासाठी, (3/5) ला 100 ने गुणा, जे 60% च्या बरोबरीत येते. एका विद्यार्थी लक्षात ठेवू शकतो की 5 मधून 3 हा 30%, किंवा 50%, किंवा 40% असू शकतो कारण गणना चूक झाली असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinking that 3 out of 5 is 3 divided by 10 instead of 5",
+        "Mistakenly calculates 3/5 as 3/10 instead of 3/5",
+        "Student incorrectly assumes that the percentage is determined by the difference between the numbers rather than the ratio",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 60%, and the solution is accurate. The reasons for the wrong options are plausible misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 37,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 38,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 39,
+          "pageStart": 69,
+          "pageEnd": 71,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the reduced form of the ratio 14 rupees : 12 rupees 40 paise?",
+      "choices": [
+        "140 : 124",
+        "70 : 62",
+        "35 : 31",
+        "15 : 13"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 35 : 31. Convert both amounts to paise: 14 rupees = 1400 paise and 12 rupees 40 paise = 1240 paise. Simplify the ratio 1400 : 1240 by dividing both by 40, resulting in 35 : 31. 140 : 124 is incorrect because it does not simplify completely. 70 : 62 is incorrect because it simplifies further to 35 : 31. 15 : 13 is incorrect because it is not a simplified form of the original ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "14 रुपये : 12 रुपये 40 पैसे के अनुपात का सरलतम रूप क्या है?",
+          "choices": [
+            "140 : 124",
+            "70 : 62",
+            "35 : 31",
+            "15 : 13"
+          ],
+          "solution": "सही उत्तर 35 : 31 है। दोनों राशियों को पैसे में बदलें: 14 रुपये = 1400 पैसे और 12 रुपये 40 पैसे = 1240 पैसे। अनुपात 1400 : 1240 को 40 से विभाजित करके सरल करें, जिससे 35 : 31 प्राप्त होता है। 140 : 124 गलत है क्योंकि इसे पूरी तरह से सरल नहीं किया गया है। 70 : 62 गलत है क्योंकि इसे आगे 35 : 31 में सरल किया जा सकता है। 15 : 13 गलत है क्योंकि यह मूल अनुपात का सरलतम रूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "14 रुपये : 12 रुपये 40 पैसे या गुणोत्तराचे लहान करण्याचे रूप काय आहे?",
+          "choices": [
+            "140 : 124",
+            "70 : 62",
+            "35 : 31",
+            "15 : 13"
+          ],
+          "solution": "बरोबर उत्तर 35 : 31 आहे. दोन्ही रकमा पैसे मध्ये बदला: 14 रुपये = 1400 पैसे आणि 12 रुपये 40 पैसे = 1240 पैसे. गुणोत्तर 1400 : 1240 ला 40 ने भागून सोपे करा, जे 35 : 31 मध्ये येते. 140 : 124 चुकीचे आहे कारण ते पूर्णपणे सोपे करता येत नाही. 70 : 62 चुकीचे आहे कारण ते पुढे 35 : 31 मध्ये सोपे करता येते. 15 : 13 चुकीचे आहे कारण ते मूळ गुणोत्तराचे सोपे करण्याचे रूप नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for ratios and currency.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "does not simplify completely",
+        "simplifies further to 35 : 31",
+        null,
+        "is not a simplified form of the original ratio"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The ratio is properly converted to paise and simplified by dividing by 40, leading to 35:31. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 40,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 41,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 42,
+          "pageStart": 75,
+          "pageEnd": 78,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the ratio of ages of Abha and her mother is 2 : 5 and her mother was 27 years old when Abha was born, what is Abha's present age?",
+      "choices": [
+        "18 years",
+        "15 years",
+        "12 years",
+        "10 years"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 18 years. Let Abha's age be 2x and her mother's age be 5x. The difference in their ages is 5x - 2x = 3x. Given that the mother was 27 years old when Abha was born, 3x = 27, so x = 9. Therefore, Abha's age is 2x = 18 years. 15 years is incorrect because it assumes x = 7.5, which is not possible. 12 years is incorrect because it assumes x = 6, which does not satisfy the age difference. 10 years is incorrect because it assumes x = 5, which does not satisfy the age difference.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अब्बा और उसकी माँ की आयु का अनुपात 2 : 5 है और अब्बा के जन्म के समय उसकी माँ 27 वर्ष की थी, अब्बा की वर्तमान आयु क्या है?",
+          "choices": [
+            "18 वर्ष",
+            "15 वर्ष",
+            "12 वर्ष",
+            "10 वर्ष"
+          ],
+          "solution": "सही उत्तर 18 वर्ष है। मान लीजिए अब्बा की आयु 2x है और उसकी माँ की आयु 5x है। उनकी आयु का अंतर 5x - 2x = 3x है। दिया गया है कि अब्बा के जन्म के समय माँ 27 वर्ष की थी, अतः 3x = 27, इसलिए x = 9। अतः अब्बा की आयु 2x = 18 वर्ष है। 15 वर्ष गलत है क्योंकि यह x = 7.5 मानता है, जो संभव नहीं है। 12 वर्ष गलत है क्योंकि यह x = 6 मानता है, जो आयु अंतर को संतुष्ट नहीं करता। 10 वर्ष गलत है क्योंकि यह x = 5 मानता है, जो आयु अंतर को संतुष्ट नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अब्हाच्या आणि तिच्या आईच्या वयाचे गुणोत्तर 2 : 5 आहे आणि अब्हा जन्माला आली तेव्हा तिच्या आईला 27 वर्षे होती, तर अब्हाचे आजचे वय किती आहे?",
+          "choices": [
+            "18 वर्ष",
+            "15 वर्ष",
+            "12 वर्ष",
+            "10 वर्ष"
+          ],
+          "solution": "बरोबर उत्तर 18 वर्ष आहे. अब्हाचे वय 2x आणि तिच्या आईचे वय 5x असे घ्यायचे. त्यांच्या वयाच्या फरकाचे गुणोत्तर 5x - 2x = 3x असते. अब्हा जन्माला आली तेव्हा आईला 27 वर्षे होती, म्हणून 3x = 27, तर x = 9. त्यामुळे अब्हाचे वय 2x = 18 वर्ष असते. 15 वर्ष चूक आहे कारण ते x = 7.5 चे असो आणि ते शक्य नाही. 12 वर्ष चूक आहे कारण ते x = 6 चे असो आणि वयाच्या फरकाचे असो. 10 वर्ष चूक आहे कारण ते x = 5 चे असो आणि वयाच्या फरकाचे असो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution explanation is correctly aligned with the options.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes x = 7.5, which is not possible",
+        "assumes x = 6, which does not satisfy the age difference",
+        "assumes x = 5, which does not satisfy the age difference"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is logically sound and correctly arrives at the answer. The reasoning for the distractors is based on plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 40,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 41,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 42,
+          "pageStart": 75,
+          "pageEnd": 78,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a : b = 3 : 5 and b : c = 2 : 7, what is the ratio of a : c?",
+      "choices": [
+        "3 : 7",
+        "6 : 35",
+        "15 : 14",
+        "5 : 2"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the ratio of a : c, we need to make the middle term (b) the same in both ratios. Multiply the first ratio by 2 and the second by 5, resulting in a : b = 6 : 10 and b : c = 10 : 35. Combining these, a : c = 6 : 35. The option '3 : 7' incorrectly assumes b is the same without adjusting. '15 : 14' and '5 : 2' are unrelated to the correct calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि a : b = 3 : 5 और b : c = 2 : 7 है, तो a : c का अनुपात क्या है?",
+          "choices": [
+            "3 : 7",
+            "6 : 35",
+            "15 : 14",
+            "5 : 2"
+          ],
+          "solution": "a : c का अनुपात ज्ञात करने के लिए, हमें दोनों अनुपातों में मध्य पद (b) को समान बनाना होता है। पहले अनुपात को 2 से और दूसरे अनुपात को 5 से गुणा करें, जिससे a : b = 6 : 10 और b : c = 10 : 35 प्राप्त होता है। इन्हें जोड़ने पर, a : c = 6 : 35 प्राप्त होता है। '3 : 7' गलत रूप से मान लेता है कि b समान है बिना समायोजन के। '15 : 14' और '5 : 2' सही गणना से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर a : b = 3 : 5 आणि b : c = 2 : 7, तर a : c चे गुणोत्तर किती आहे?",
+          "choices": [
+            "3 : 7",
+            "6 : 35",
+            "15 : 14",
+            "5 : 2"
+          ],
+          "solution": "a : c चे गुणोत्तर शोधण्यासाठी, आम्हाला दोन्ही गुणोत्तरांमध्ये मध्यम पद (b) समान करावे लागेल. पहिले गुणोत्तर 2 ने गुणावे आणि दुसरे गुणोत्तर 5 ने गुणावे, ज्यामुळे a : b = 6 : 10 आणि b : c = 10 : 35 होते. यावरून a : c = 6 : 35 होते. '3 : 7' हा विकल्प ब चे समान असल्याचे चुकीचे असमान गृहीत धरतो. '15 : 14' आणि '5 : 2' हे चुकीच्या गणनेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes b is the same without adjusting the ratios",
+        null,
+        "incorrectly combines the ratios without adjusting for common terms",
+        "confuses the order of the ratio"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically arrives at the key. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 43,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 44,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 45,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a triangle, the sides are in the ratio 3 : 4 : 5. What type of triangle is it?",
+      "choices": [
+        "Equilateral",
+        "Isosceles",
+        "Right-angled",
+        "Scalene"
+      ],
+      "answerIndex": 2,
+      "solution": "A triangle with sides in the ratio 3 : 4 : 5 satisfies the Pythagorean theorem (3² + 4² = 5²), making it a right-angled triangle. 'Equilateral' and 'Isosceles' do not match the given ratio. 'Scalene' is true but less specific than 'Right-angled'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, भुजाएं 3 : 4 : 5 के अनुपात में हैं। यह किस प्रकार का त्रिभुज है?",
+          "choices": [
+            "समबाहु",
+            "समद्विबाहु",
+            "समकोणीय",
+            "विषमबाहु"
+          ],
+          "solution": "3 : 4 : 5 के अनुपात में भुजाओं वाला एक त्रिभुज पाइथागोरस प्रमेय को संतुष्ट करता है (3² + 4² = 5²), जिसके कारण यह एक समकोणीय त्रिभुज है। 'समबाहु' और 'समद्विबाहु' दिए गए अनुपात के अनुरूप नहीं हैं। 'विषमबाहु' सही है लेकिन 'समकोणीय' की तुलना में कम विशिष्ट है।",
+          "imageAlt": "एक समकोणीय त्रिभुज जिसकी भुजाएं 3 इकाई, 4 इकाई और 5 इकाई हैं।",
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात बाजू 3 : 4 : 5 च्या गुणोत्तरात आहेत. तो त्रिकोण कोणत्या प्रकारचा आहे?",
+          "choices": [
+            "समभुज",
+            "समद्विबाहु",
+            "समकोनी",
+            "विषमभुज"
+          ],
+          "solution": "3 : 4 : 5 च्या गुणोत्तरातील बाजू असलेला त्रिकोण पायथागोरसच्या थ्योरम च्या पालन करतो (3² + 4² = 5²), ज्यामुळे तो समकोनी त्रिकोण असतो. 'समभुज' आणि 'समद्विबाहू' दिलेल्या गुणोत्तराशी जुमानत नाहीत. 'विषमभुज' हे खरे आहे परंतु 'समकोनी' पेक्षा कमी विशिष्ट आहे.",
+          "imageAlt": "समकोनी त्रिकोण ज्याच्या बाजू 3 एकक, 4 एकक आणि 5 एकक असलेल्या आहेत.",
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A right-angled triangle with sides labeled 3 units, 4 units, and 5 units.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 1,
+              "y": 4,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "length": {
+                "value": 4,
+                "unit": "units"
+              },
+              "label": "AB"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "length": {
+                "value": 5,
+                "unit": "units"
+              },
+              "label": "BC"
+            },
+            {
+              "from": "C",
+              "to": "A",
+              "length": {
+                "value": 3,
+                "unit": "units"
+              },
+              "label": "CA"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "C",
+              "to": "B",
+              "mark": "right"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "4 units",
+            "hi": "4 इकाई",
+            "mr": "4 एकक"
+          },
+          "BC": {
+            "en": "5 units",
+            "hi": "5 इकाई",
+            "mr": "5 एकक"
+          },
+          "CA": {
+            "en": "3 units",
+            "hi": "3 इकाई",
+            "mr": "3 एकक"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses the properties of equilateral triangles",
+        "assumes two sides are equal",
+        null,
+        "overlooks the specific property of a 3-4-5 triangle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a 3:4:5 triangle satisfies the Pythagorean theorem and is therefore right-angled. The reasoning for the distractors is valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 43,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 44,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 45,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 4, 12, 36 are in continued proportion, what is the geometric mean of 4 and 36?",
+      "choices": [
+        "6",
+        "12",
+        "18",
+        "24"
+      ],
+      "answerIndex": 1,
+      "solution": "In continued proportion, the middle term is the geometric mean of the first and the third terms. Here, 12 is the geometric mean of 4 and 36 because 12 squared equals 4 * 36 (144 = 144). Therefore, the correct answer is 12. The other options do not satisfy the condition of being the geometric mean.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4, 12, 36 सतत अनुपात में हैं, तो 4 और 36 का ज्यामितीय माध्य क्या है?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "solution": "सतत अनुपात में, मध्य पद पहले और तीसरे पद के ज्यामितीय माध्य होता है। यहां, 12, 4 और 36 का ज्यामितीय माध्य है क्योंकि 12 का वर्ग 4 * 36 के बराबर है (144 = 144)। अतः सही उत्तर 12 है। अन्य विकल्प ज्यामितीय माध्य होने की शर्त को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4, 12, 36 हे चक्रीय अनुपातात असतील तर 4 आणि 36 चे भूमितीमान किती असेल?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "solution": "चक्रीय अनुपातात, मध्य पद पहिल्या आणि तिसऱ्या पदांचे भूमितीमान असते. येथे, 12 हे 4 आणि 36 चे भूमितीमान आहे कारण 12 चा वर्ग 4 * 36 (144 = 144) च्या बरोबरीत असतो. म्हणून, योग्य उत्तर 12 आहे. इतर विकल्प भूमितीमान असण्याच्या अटीला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the first term instead of the middle term",
+        null,
+        "Confuses geometric mean with arithmetic mean of the two numbers",
+        "Incorrectly calculates the square root of 4 and 36 separately"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies 12 as the geometric mean of 4 and 36, and the reasoning is sound. The author's explanation of the distractors is also valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 43,
+          "pageStart": 78,
+          "pageEnd": 80,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 44,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 45,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the ratio of expenditure to income is 3 : 5, what percentage of income is spent?",
+      "choices": [
+        "30%",
+        "40%",
+        "50%",
+        "60%"
+      ],
+      "answerIndex": 3,
+      "solution": "The ratio 3 : 5 means 3 parts of expenditure out of 5 parts of income. To find the percentage, convert the second term to 100: (3/5) × 100 = 60%. A pupil might incorrectly convert the first term to 100 and pick 30%, or divide 3 by 5 and get 0.6, but not multiply by 100, and pick 40%, or think the ratio is 5 : 3 and pick 50%.",
+      "checkExpr": "(3/5)*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि व्यय और आय का अनुपात 3 : 5 है, तो आय का कितना प्रतिशत व्यय कर दिया जाता है?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "अनुपात 3 : 5 का अर्थ है आय के 5 भागों में से 3 भाग व्यय किया जाता है। प्रतिशत ज्ञात करने के लिए दूसरे पद को 100 में बदलें: (3/5) × 100 = 60%। एक छात्र गलती से पहले पद को 100 में बदलकर 30% चुन सकता है, या 3 को 5 से भाग करके 0.6 प्राप्त कर सकता है, लेकिन 100 से गुणा नहीं करके 40% चुन सकता है, या अनुपात को 5 : 3 मानकर 50% चुन सकता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर खर्चाचे उत्पन्नाशी अनुपात 3 : 5 असेल, उत्पन्नाच्या किती टक्के खर्च केले जाते?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "अनुपात 3 : 5 म्हणजे उत्पन्नाच्या 5 भागांपैकी 3 भाग खर्च केले जातात. टक्केवारी शोधण्यासाठी दुसरा भाग 100 वर बदलावा: (3/5) × 100 = 60%. एका विद्यार्थ्याला अशक्य असे अनुपात 3 : 5 चा पहिला भाग 100 वर बदलून 30% निवडता येईल, किंवा 3 ला 5 ने भागून 0.6 मिळेल, परंतु 100 ने गुणून 40% निवडता येईल, किंवा अनुपात 5 : 3 असल्याचे समजून 50% निवडता येईल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "converts the first term to 100 instead of the second",
+        "fails to convert to a percentage by not multiplying by 100",
+        "confuses the ratio with the inverse",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 60%, as the ratio 3:5 means 3/5 of income is spent, which equals 60%. The author's solution and reasoning for the distractors are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 37,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 38,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 39,
+          "pageStart": 69,
+          "pageEnd": 71,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the ratio of present ages of Albert and Salim is 5 : 9 and five years later the ratio of their ages will be 3 : 5, what is Albert's present age?",
+      "choices": [
+        "15 years",
+        "10 years",
+        "20 years",
+        "25 years"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 15 years. Let Albert's age be 5x and Salim's age be 9x. After 5 years, their ages will be 5x + 5 and 9x + 5 respectively. The ratio (5x + 5) : (9x + 5) = 3 : 5. Solving this equation gives x = 3. Therefore, Albert's age is 5x = 15 years. 10 years is incorrect because it assumes x = 2, which does not satisfy the equation. 20 years is incorrect because it assumes x = 4, which does not satisfy the equation. 25 years is incorrect because it assumes x = 5, which does not satisfy the equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अल्बर्ट और सलीम की वर्तमान आयु का अनुपात 5 : 9 है और पांच वर्ष बाद उनकी आयु का अनुपात 3 : 5 हो जाएगा। अल्बर्ट की वर्तमान आयु क्या है?",
+          "choices": [
+            "15 वर्ष",
+            "10 वर्ष",
+            "20 वर्ष",
+            "25 वर्ष"
+          ],
+          "solution": "सही उत्तर 15 वर्ष है। मान लीजिए अल्बर्ट की आयु 5x है और सलीम की आयु 9x है। पांच वर्ष बाद, उनकी आयु क्रमशः 5x + 5 और 9x + 5 होगी। अनुपात (5x + 5) : (9x + 5) = 3 : 5 है। इस समीकरण को हल करने पर x = 3 प्राप्त होता है। अतः, अल्बर्ट की आयु 5x = 15 वर्ष है। 10 वर्ष गलत है क्योंकि यह x = 2 मानता है, जो समीकरण को संतुष्ट नहीं करता। 20 वर्ष गलत है क्योंकि यह x = 4 मानता है, जो समीकरण को संतुष्ट नहीं करता। 25 वर्ष गलत है क्योंकि यह x = 5 मानता है, जो समीकरण को संतुष्ट नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and the technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अल्बर्ट आणि सलिम यांच्या आजच्या वयांचे गुणोत्तर 5 : 9 आहे आणि पाच वर्षांनंतर त्यांच्या वयांचे गुणोत्तर 3 : 5 असेल, तर अल्बर्टचे आजचे वय किती आहे?",
+          "choices": [
+            "15 वर्ष",
+            "10 वर्ष",
+            "20 वर्ष",
+            "25 वर्ष"
+          ],
+          "solution": "योग्य उत्तर 15 वर्ष आहे. अल्बर्टचे वय 5x आणि सलिमचे वय 9x असेल. पाच वर्षांनंतर, त्यांचे वय क्रमशः 5x + 5 आणि 9x + 5 असेल. गुणोत्तर (5x + 5) : (9x + 5) = 3 : 5. हा समीकरण सोडविल्याने x = 3 मिळते. त्यामुळे, अल्बर्टचे वय 5x = 15 वर्ष आहे. 10 वर्ष अयोग्य आहे कारण ते x = 2 चे अस्वीकृत करते, जे समीकरण संतुष्ट करत नाही. 20 वर्ष अयोग्य आहे कारण ते x = 4 चे अस्वीकृत करते, जे समीकरण संतुष्ट करत नाही. 25 वर्ष अयोग्य आहे कारण ते x = 5 चे अस्वीकृत करते, जे समीकरण संतुष्ट करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for age problems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes x = 2, which does not satisfy the equation",
+        "assumes x = 4, which does not satisfy the equation",
+        "assumes x = 5, which does not satisfy the equation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and the key is accurate. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 40,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 41,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 42,
+          "pageStart": 75,
+          "pageEnd": 78,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If (28 - x) is the mean proportional of (23 - x) and (19 - x), what is the value of x?",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answerIndex": 2,
+      "solution": "The mean proportional of two numbers is the square root of their product. So, (28 - x)^2 = (23 - x)(19 - x). Expanding and simplifying gives x = 7. Adding 23 and 19 gives 42, which is not correct. Multiplying 23 and 19 gives 437, which is not correct. Adding 28 and 19 gives 47, which is not correct.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (28 - x), (23 - x) और (19 - x) का माध्य समानुपाती है, तो x का मान क्या है?",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "solution": "दो संख्याओं का माध्य समानुपाती उनके गुणनफल के वर्गमूल होता है। अतः (28 - x)^2 = (23 - x)(19 - x)। विस्तार और सरलीकरण करने पर x = 7 प्राप्त होता है। 23 और 19 को जोड़ने पर 42 प्राप्त होता है, जो गलत है। 23 और 19 को गुणा करने पर 437 प्राप्त होता है, जो गलत है। 28 और 19 को जोड़ने पर 47 प्राप्त होता है, जो गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (28 - x) हे (23 - x) आणि (19 - x) चे मध्य समानुपाती असेल, तर x ची किंमत काय असेल?",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "solution": "दोन संख्यांचा मध्य समानुपाती त्यांच्या गुणाकाराचा वर्गमूळ असतो. म्हणून, (28 - x)^2 = (23 - x)(19 - x). विस्तारित करून सोपे केल्यास x = 7 मिळतो. 23 आणि 19 जोडल्यास 42 मिळतो, जे चुकीचे आहे. 23 आणि 19 गुणिल्यास 437 मिळतो, जे चुकीचे आहे. 28 आणि 19 जोडल्यास 47 मिळतो, जे चुकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses addition with mean proportional",
+        "confuses multiplication with mean proportional",
+        null,
+        "confuses addition with mean proportional"
+      ],
+      "solverAnswers": [
+        2,
+        3,
+        2,
+        3,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the definition of mean proportional, leading to x = 7. The author's explanation of the wrong options is somewhat unclear, but the reasons provided (confusing addition/multiplication with mean proportional) are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 46,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 47,
+          "pageStart": 86,
+          "pageEnd": 88,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 48,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Ratio and Proportion",
+            "Problem set 4"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a : b = 2 : 3 and b : c = 4 : 5, what is the ratio of a : b : c?",
+      "choices": [
+        "2 : 3 : 5",
+        "8 : 12 : 15",
+        "6 : 9 : 10",
+        "4 : 6 : 5"
+      ],
+      "answerIndex": 1,
+      "solution": "To find a continuous ratio, make the b terms equal. Multiply the first ratio by 4 and the second by 3, giving 8 : 12 and 12 : 15. Thus, a : b : c = 8 : 12 : 15. A pupil might not adjust the ratios correctly and pick 2 : 3 : 5, or fail to scale both ratios and pick 6 : 9 : 10, or incorrectly assume the second term is the same and pick 4 : 6 : 5.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि a : b = 2 : 3 और b : c = 4 : 5, तो a : b : c का अनुपात क्या है?",
+          "choices": [
+            "2 : 3 : 5",
+            "8 : 12 : 15",
+            "6 : 9 : 10",
+            "4 : 6 : 5"
+          ],
+          "solution": "एक लगातार अनुपात ज्ञात करने के लिए, b के पदों को समान बनाएं। पहले अनुपात को 4 से गुणा करें और दूसरे को 3 से गुणा करें, जिससे 8 : 12 और 12 : 15 प्राप्त होता है। इस प्रकार, a : b : c = 8 : 12 : 15। एक छात्र अनुपात को सही तरीके से समायोजित न करके 2 : 3 : 5 चुन सकता है, या दोनों अनुपातों को स्केल न करके 6 : 9 : 10 चुन सकता है, या दूसरा पद समान मानकर 4 : 6 : 5 चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर a : b = 2 : 3 आणि b : c = 4 : 5, तर a : b : c चे गुणोत्तर किती?",
+          "choices": [
+            "2 : 3 : 5",
+            "8 : 12 : 15",
+            "6 : 9 : 10",
+            "4 : 6 : 5"
+          ],
+          "solution": "संतत गुणोत्तर शोधण्यासाठी, b चे अंक बरोबर करा. पहिल्या गुणोत्तरला 4 ने आणि दुसऱ्या गुणोत्तरला 3 ने गुणा, ज्यामुळे 8 : 12 आणि 12 : 15 मिळते. त्यामुळे a : b : c = 8 : 12 : 15. एखादा विद्यार्थी गुणोत्तर चुकून बदलून 2 : 3 : 5 निवडू शकतो, किंवा दोन्ही गुणोत्तर वाढविण्याचा विचार न करता 6 : 9 : 10 निवडू शकतो, किंवा दुसरा अंक समान असल्याचे चुकून वाटते आणि 4 : 6 : 5 निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "fails to adjust the ratios to make the middle term equal",
+        null,
+        "scales only one ratio and not both",
+        "confuses the ratios and keeps the second term unchanged"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The key is 1, and the reasoning aligns with standard methods for combining ratios. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 37,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 38,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 39,
+          "pageStart": 69,
+          "pageEnd": 71,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the ratio of two numbers is 31 : 23 and their sum is 216, what is the difference between the two numbers?",
+      "choices": [
+        "32",
+        "24",
+        "48",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 32. Let the two numbers be 31x and 23x. Their sum is 31x + 23x = 54x = 216. So x = 4. The numbers are 124 and 92, and their difference is 124 - 92 = 32. 24 is incorrect because it assumes x = 3, which does not satisfy the sum condition. 48 is incorrect because it assumes x = 6, which does not satisfy the sum condition. 16 is incorrect because it assumes x = 2, which does not satisfy the sum condition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो संख्याओं का अनुपात 31 : 23 है और उनका योग 216 है, तो दोनों संख्याओं के बीच अंतर क्या है?",
+          "choices": [
+            "32",
+            "24",
+            "48",
+            "16"
+          ],
+          "solution": "सही उत्तर 32 है। मान लीजिए दो संख्याएँ 31x और 23x हैं। उनका योग 31x + 23x = 54x = 216 है। इसलिए x = 4 है। संख्याएँ 124 और 92 हैं, और उनका अंतर 124 - 92 = 32 है। 24 गलत है क्योंकि यह मान लेता है कि x = 3, जो योग की शर्त को पूरा नहीं करता। 48 गलत है क्योंकि यह मान लेता है कि x = 6, जो योग की शर्त को पूरा नहीं करता। 16 गलत है क्योंकि यह मान लेता है कि x = 2, जो योग की शर्त को पूरा नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन संख्यांचे गुणोत्तर 31 : 23 असून त्यांची बेरीज 216 असेल, तर दोन संख्यांमधील फरक किती असेल?",
+          "choices": [
+            "32",
+            "24",
+            "48",
+            "16"
+          ],
+          "solution": "योग्य उत्तर 32 आहे. दोन संख्यांना 31x आणि 23x असे घ्यावे. त्यांची बेरीज 31x + 23x = 54x = 216 असेल. म्हणून x = 4 असेल. संख्या 124 आणि 92 असतील आणि त्यांचा फरक 124 - 92 = 32 असेल. 24 चूक आहे कारण ते x = 3 असे घेते, जे बेरीजच्या अटीला अनुरूप नाही. 48 चूक आहे कारण ते x = 6 असे घेते, जे बेरीजच्या अटीला अनुरूप नाही. 16 चूक आहे कारण ते x = 2 असे घेते, जे बेरीजच्या अटीला अनुरूप नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes x = 3, which does not satisfy the sum condition",
+        "assumes x = 6, which does not satisfy the sum condition",
+        "assumes x = 2, which does not satisfy the sum condition"
+      ],
+      "solverAnswers": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically sound. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 40,
+          "pageStart": 71,
+          "pageEnd": 73,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 41,
+          "pageStart": 73,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 42,
+          "pageStart": 75,
+          "pageEnd": 78,
+          "headingPath": [
+            "4. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T04:00:21.369Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:24:59.056Z",
+  "generatedAt": "2026-11-07T19:17:12.740Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -809,6 +809,725 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:34:55.459Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of each angle of a square?",
+      "choices": [
+        "90°",
+        "60°",
+        "120°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "solution": "A square is a special type of quadrilateral where all angles are right angles. Therefore, each angle of a square measures 90°. The other options represent angles of different shapes like equilateral triangles (60°), regular hexagons (120°), and straight lines (180°).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ग के प्रत्येक कोण का माप क्या है?",
+          "choices": [
+            "90°",
+            "60°",
+            "120°",
+            "180°"
+          ],
+          "solution": "एक वर्ग एक विशेष प्रकार का चतुर्भुज होता है जिसमें सभी कोण समकोण होते हैं। अतः एक वर्ग के प्रत्येक कोण का माप 90° होता है। अन्य विकल्प विभिन्न आकृतियों जैसे समबाहु त्रिभुज (60°), नियमित षट्भुज (120°) और सीधी रेखा (180°) के कोणों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चौरसाच्या प्रत्येक कोनाचे माप किती असते?",
+          "choices": [
+            "90°",
+            "60°",
+            "120°",
+            "180°"
+          ],
+          "solution": "चौरस हा एक विशिष्ट प्रकारचा चतुर्भुज असतो ज्यात सर्व कोन लंबकोन असतात. म्हणून चौरसाच्या प्रत्येक कोनाचे माप 90° असते. इतर विकल्पांमध्ये समबाहू त्रिकोणाचे कोन (60°), नियमित षटकोणाचे कोन (120°) आणि सरळ रेषा (180°) यांचे माप असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses square with equilateral triangle",
+        "confuses square with regular hexagon",
+        "confuses square with a straight line"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 90°, as a square has four right angles. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the sum of the measures of the angles of a quadrilateral?",
+      "choices": [
+        "180°",
+        "360°",
+        "90°",
+        "270°"
+      ],
+      "answerIndex": 1,
+      "solution": "The sum of the interior angles of any quadrilateral is always 360°. This is a fundamental property of quadrilaterals. The other options represent the sum of angles of triangles (180°), right angles (90°), and a portion of a full circle (270°).",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज के कोणों के मापों का योग क्या है?",
+          "choices": [
+            "180°",
+            "360°",
+            "90°",
+            "270°"
+          ],
+          "solution": "किसी भी चतुर्भुज के आंतरिक कोणों के मापों का योग हमेशा 360° होता है। यह चतुर्भुज का एक मूलभूत गुण है। अन्य विकल्प त्रिभुज के कोणों के योग (180°), समकोण (90°) और एक पूर्ण वृत्त के भाग (270°) के बराबर हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुजाच्या कोनांच्या मापांची बेरीज किती आहे?",
+          "choices": [
+            "180°",
+            "360°",
+            "90°",
+            "270°"
+          ],
+          "solution": "कोणत्याही चतुर्भुजाच्या आंतरिक कोनांच्या मापांची बेरीज नेहमी 360° असते. हे चतुर्भुजांचे एक मूलभूत गुणधर्म आहे. इतर विकल्पांमध्ये त्रिकोणाच्या कोनांच्या बेरीज (180°), लंबकोन (90°) आणि पूर्ण वर्तुळाच्या भागाची बेरीज (270°) आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses quadrilateral with triangle",
+        null,
+        "confuses quadrilateral with a right angle",
+        "confuses quadrilateral with a portion of a circle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 360°, as the sum of the interior angles of a quadrilateral is always 360°. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of a parallelogram?",
+      "choices": [
+        "Opposite sides are perpendicular",
+        "One pair of opposite angles is congruent",
+        "Diagonals are congruent",
+        "Opposite sides are congruent"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that opposite sides are congruent. This is a well-known property of parallelograms. The other options are incorrect because opposite sides are not perpendicular, only one pair of opposite angles is not necessarily congruent, and diagonals are not congruent in a general parallelogram.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक समांतर चतुर्भुज का गुण है?",
+          "choices": [
+            "विपरीत भुजाएँ लम्ब होती हैं",
+            "एक जोड़ी विपरीत कोण सर्वांगसम होती है",
+            "विकर्ण सर्वांगसम होते हैं",
+            "विपरीत भुजाएँ सर्वांगसम होती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि विपरीत भुजाएँ सर्वांगसम होती हैं। यह एक ज्ञात गुण है। अन्य विकल्प गलत हैं क्योंकि विपरीत भुजाएँ लम्ब नहीं होती हैं, केवल एक जोड़ी विपरीत कोण आवश्यक रूप से सर्वांगसम नहीं होती हैं, और सामान्य समांतर चतुर्भुज में विकर्ण सर्वांगसम नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक समांतरभुज चौकोनाचे गुणधर्म आहे?",
+          "choices": [
+            "विरुद्ध बाजू लंब असतात",
+            "एक जोडी विरुद्ध कोन एकरूप असतात",
+            "कर्ण एकरूप असतात",
+            "विरुद्ध बाजू एकरूप असतात"
+          ],
+          "solution": "योग्य उत्तर म्हणजे विरुद्ध बाजू एकरूप असतात. हे समांतरभुज चौकोनाचे चांगल्या प्रकारे ओळखलेले गुणधर्म आहे. इतर विकल्प अयोग्य आहेत कारण विरुद्ध बाजू लंब असत नाहीत, फक्त एक जोडी विरुद्ध कोन एकरूप असत नाहीत आणि सामान्य समांतरभुज चौकोनात कर्ण एकरूप असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of a parallelogram with those of a rectangle",
+        "Misunderstands the properties of a parallelogram",
+        "Misinterprets the properties of a parallelogram",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as opposite sides being congruent is a defining property of a parallelogram. The other options are incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A quadrilateral is constructed with four equal sides and four right angles. What type of quadrilateral is it?",
+      "choices": [
+        "Rectangle",
+        "Rhombus",
+        "Square",
+        "Parallelogram"
+      ],
+      "answerIndex": 2,
+      "solution": "A square has four equal sides and four right angles. A rectangle has four right angles but not necessarily equal sides. A rhombus has four equal sides but not necessarily right angles. A parallelogram can have sides of different lengths and angles other than right angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज चार समान भुजाओं और चार समकोणों के साथ बनाया गया है। यह किस प्रकार का चतुर्भुज है?",
+          "choices": [
+            "आयत",
+            "समचतुर्भुज",
+            "वर्ग",
+            "समांतर चतुर्भुज"
+          ],
+          "solution": "वर्ग में चार समान भुजाएं और चार समकोण होते हैं। आयत में चार समकोण होते हैं लेकिन भुजाएं आवश्यक रूप से समान नहीं होती हैं। समचतुर्भुज में चार समान भुजाएं होती हैं लेकिन समकोण आवश्यक रूप से होते हैं। समांतर चतुर्भुज की भुजाएं अलग-अलग लंबाई की हो सकती हैं और कोण समकोण नहीं हो सकते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौकोन चार समान बाजू आणि चार समकोन असलेला बनवला गेला. तो चौकोन कोणत्या प्रकारचा असेल?",
+          "choices": [
+            "आयत",
+            "समभुज",
+            "वर्ग",
+            "समांतरभुज"
+          ],
+          "solution": "वर्गाच्या चार समान बाजू आणि चार समकोन असतात. आयताच्या चार समकोन असतात पण बाजू समान असल्याची ग्वाही नसते. समभुजाच्या चार समान बाजू असतात पण समकोन असल्याची ग्वाही नसते. समांतरभुजाला वेगवेगळ्या लांबीच्या बाजू आणि समकोन विना कोन असू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a square with a rectangle, which has four right angles but not necessarily equal sides.",
+        "Confuses a square with a rhombus, which has four equal sides but not necessarily right angles.",
+        null,
+        "Confuses a square with a parallelogram, which can have sides of different lengths and angles other than right angles."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Square' and the explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 31,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 32,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 33,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a kite, if one pair of adjacent sides is 6 cm and the other pair is 8 cm, what is the perimeter of the kite?",
+      "choices": [
+        "28 cm",
+        "22 cm",
+        "14 cm",
+        "16 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "A kite has two pairs of adjacent sides that are equal. So, if one pair is 6 cm and the other pair is 8 cm, the perimeter is 2×(6 + 8) = 28 cm. The other options result from incorrect calculations, such as adding only one pair of sides or multiplying incorrectly.",
+      "checkExpr": "2*(6+8)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पतंग में, यदि एक जोड़ा संलग्न भुजाएं 6 सेमी हैं और दूसरा जोड़ा 8 सेमी है, तो पतंग का परिमाप क्या है?",
+          "choices": [
+            "28 सेमी",
+            "22 सेमी",
+            "14 सेमी",
+            "16 सेमी"
+          ],
+          "solution": "एक पतंग में दो जोड़े संलग्न भुजाएं समान होती हैं। इसलिए, यदि एक जोड़ा 6 सेमी है और दूसरा जोड़ा 8 सेमी है, तो परिमाप 2×(6 + 8) = 28 सेमी है। अन्य विकल्प गलत गणना के कारण होते हैं, जैसे कि केवल एक जोड़े की भुजाओं को जोड़ देना या गलती से गुणा कर देना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पानात जर एका जोडी जवळच्या बाजू 6 सेमी आहेत आणि दुसरी जोडी 8 सेमी आहे, तर पानाचा परिमाण किती आहे?",
+          "choices": [
+            "28 सेमी",
+            "22 सेमी",
+            "14 सेमी",
+            "16 सेमी"
+          ],
+          "solution": "एका पानात दोन जोडी जवळच्या बाजू बरोबर असतात. म्हणून, जर एका जोडी 6 सेमी असेल आणि दुसरी जोडी 8 सेमी असेल, तर परिमाण 2×(6 + 8) = 28 सेमी असेल. इतर विकल्प चुकीच्या गणना, जसे की फक्त एका जोडीच्या बाजू जोडणे किंवा चुकीचे गुणाकार करणे यामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds only one pair of sides",
+        "adds sides incorrectly",
+        "multiplies sides incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the definition of a kite. The correct answer is 28 cm, and the reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the diagonals of a quadrilateral bisect each other at right angles, what type of quadrilateral is it?",
+      "choices": [
+        "Rectangle",
+        "Parallelogram",
+        "Rhombus",
+        "Trapezium"
+      ],
+      "answerIndex": 2,
+      "solution": "A quadrilateral whose diagonals bisect each other at right angles is a rhombus. This is a defining property of a rhombus. A rectangle has diagonals that bisect each other but not at right angles, a parallelogram does not necessarily have this property, and a trapezium does not have diagonals that bisect each other.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चतुर्भुज के विकर्ण एक दूसरे को समकोण पर समद्विभाजित करते हैं, तो यह कौन-सा चतुर्भुज है?",
+          "choices": [
+            "आयत",
+            "समांतर चतुर्भुज",
+            "समचतुर्भुज",
+            "समलंब चतुर्भुज"
+          ],
+          "solution": "एक चतुर्भुज जिसके विकर्ण एक दूसरे को समकोण पर समद्विभाजित करते हैं, वह समचतुर्भुज होता है। यह समचतुर्भुज का परिभाषित गुण है। आयत के विकर्ण एक दूसरे को समद्विभाजित करते हैं लेकिन समकोण पर नहीं, समांतर चतुर्भुज के विकर्ण आवश्यक रूप से ऐसा गुण नहीं होता है, और समलंब चतुर्भुज के विकर्ण एक दूसरे को समद्विभाजित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard geometric terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुजाच्या विकर्णांनी एकमेकांना समद्विभाजित केले जाते आणि समकोनात विभाजित केले जाते, तर तो चतुर्भुज कोणत्या प्रकारचा असेल?",
+          "choices": [
+            "आयत",
+            "समांतरभुज चौकोन",
+            "हर्षभुज",
+            "समलंब चौकोन"
+          ],
+          "solution": "चतुर्भुजाच्या विकर्णांनी एकमेकांना समद्विभाजित केले जाते आणि समकोनात विभाजित केले जाते, तर तो हर्षभुज असतो. हे हर्षभुजचे निर्वचन गुणधर्म आहे. आयताच्या विकर्णांनी एकमेकांना समद्विभाजित केले जाते परंतु समकोनात नाही, समांतरभुज चौकोनाला या गुणधर्माची आवश्यकता नसते आणि समलंब चौकोनाच्या विकर्णांनी एकमेकांना समद्विभाजित केले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses with rectangle",
+        "confuses with parallelogram",
+        null,
+        "confuses with trapezium"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A rhombus is the only quadrilateral with diagonals that bisect each other at right angles. The other options are correctly ruled out.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a quadrilateral has one pair of opposite sides parallel, what type of quadrilateral is it?",
+      "choices": [
+        "Parallelogram",
+        "Rhombus",
+        "Trapezium",
+        "Kite"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is trapezium, as a trapezium is defined as a quadrilateral with only one pair of opposite sides parallel. The other options are incorrect because a parallelogram has two pairs of opposite sides parallel, a rhombus is a type of parallelogram, and a kite has two pairs of adjacent sides congruent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चतुर्भुज में एक जोड़ा विपरीत भुजाएं समांतर हैं, तो यह किस प्रकार का चतुर्भुज है?",
+          "choices": [
+            "समांतर चतुर्भुज",
+            "समचतुर्भुज",
+            "समलम्ब चतुर्भुज",
+            "बिंदु"
+          ],
+          "solution": "सही उत्तर समलम्ब चतुर्भुज है, क्योंकि समलम्ब चतुर्भुज की परिभाषा है कि एक चतुर्भुज में केवल एक जोड़ा विपरीत भुजाएं समांतर होती हैं। अन्य विकल्प गलत हैं क्योंकि एक समांतर चतुर्भुज में दो जोड़े विपरीत भुजाएं समांतर होती हैं, समचतुर्भुज एक प्रकार का समांतर चतुर्भुज है, और बिंदु में दो जोड़े समान आसन्न भुजाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately preserves the meaning, technical terms, and logical structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चौकोनाच्या विरुद्ध बाजूंपैकी एक जोडी समांतर असल्यास, तो कोणत्या प्रकारचा चौकोन असेल?",
+          "choices": [
+            "समांतरभुज चौकोन",
+            "समभुज चौकोन",
+            "समलंब चौकोन",
+            "त्रिकोण"
+          ],
+          "solution": "बरोबर उत्तर समलंब चौकोन आहे, कारण समलंब चौकोन म्हणजे केवळ एक जोडी विरुद्ध बाजू समांतर असलेला चौकोन आहे. इतर विकल्प चूक आहेत कारण समांतरभुज चौकोन दोन जोडी विरुद्ध बाजू समांतर असतात, समभुज चौकोन समांतरभुज चौकोनाचा प्रकार आहे आणि त्रिकोण दोन जोडी जवळच्या बाजू एकरूप असतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms used (e.g., 'समलंब चौकोन' for trapezium). The solution correctly identifies option 3 as the answer, and the distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a trapezium with that of a parallelogram",
+        "Misunderstands the properties of a rhombus",
+        null,
+        "Confuses the properties of a kite with those of a trapezium"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A trapezium is defined as a quadrilateral with exactly one pair of opposite sides parallel, which matches the question. The other options are correctly ruled out.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 34,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 36,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 37,
+          "pageStart": 60,
+          "pageEnd": 60,
+          "headingPath": [
+            "8. Quadrilateral : Constructions and Types"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:17:12.740Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

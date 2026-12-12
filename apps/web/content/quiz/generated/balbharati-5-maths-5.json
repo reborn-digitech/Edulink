@@ -1,0 +1,641 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 5 — Fractions",
+  "name": "Fractions",
+  "slug": "balbharati-maths-5-fractions",
+  "summary": "This chapter explains what fractions are and how to write and compare them.",
+  "position": 5,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 5 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 5 - भिन्न",
+      "summary": "इस अध्याय में भिन्न क्या हैं और उन्हें कैसे लिखा जाता है और तुलना करना सीखा गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 5 - भिन्न",
+      "summary": "हा अध्याय भिन्न काय आहेत आणि त्यांचे लेखन आणि तुलना कसे करायचे हे समजावून सांगितले आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:28:46.590Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the fraction of the disc that is coloured red in the magic spinner?",
+      "choices": [
+        "1/6",
+        "1/5",
+        "1/4",
+        "1/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The disc is divided into six equal parts, and one of them is coloured red. So, the fraction of the disc that is red is 1/6. The other options represent different fractions of the disc, but they are not correct for the red part.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चक्र के कितने हिस्से लाल रंग से रंगे हुए हैं जो जादू के स्पिनर में हैं?",
+          "choices": [
+            "1/6",
+            "1/5",
+            "1/4",
+            "1/3"
+          ],
+          "solution": "चक्र को छह बराबर भागों में विभाजित किया गया है और उनमें से एक भाग लाल रंग से रंगा हुआ है। इसलिए चक्र के लाल भाग का भिन्न 1/6 है। अन्य विकल्प चक्र के अलग-अलग भागों का भिन्न दर्शाते हैं, लेकिन लाल भाग के लिए वे सही नहीं हैं।",
+          "imageAlt": "छह बराबर भागों में विभाजित एक चक्र, जिसका एक भाग लाल रंग से रंगा हुआ है।",
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चक्राच्या किती भागाचा रंग लाल आहे याचा अंश किती आहे?",
+          "choices": [
+            "1/6",
+            "1/5",
+            "1/4",
+            "1/3"
+          ],
+          "solution": "चक्राचे छह समान भागांमध्ये विभाजित केले गेले आहे आणि त्यापैकी एक भाग लाल रंगाने छायाचित्रित केला गेला आहे. म्हणून, चक्राच्या लाल भागाचा अंश 1/6 आहे. इतर विकल्प चक्राच्या वेगळ्या भागांचा अंश दर्शवतात, परंतु लाल भागासाठी ते बरोबर नाहीत.",
+          "imageAlt": "छह समान भागांमध्ये विभाजित चक्र, ज्यापैकी एक भाग लाल रंगाने छायाचित्रित केला गेला आहे.",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology for a Marathi-medium textbook.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A disc divided into six equal parts, with one part shaded red.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "O",
+              "x": 5,
+              "y": 3.5,
+              "label": "O"
+            }
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "radius": 3,
+              "dashed": false,
+              "shade": false
+            }
+          ],
+          "arcs": [
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 0,
+              "to": 60,
+              "sector": true,
+              "shade": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 60,
+              "to": 120,
+              "sector": true,
+              "shade": false
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 120,
+              "to": 180,
+              "sector": true,
+              "shade": false
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 180,
+              "to": 240,
+              "sector": true,
+              "shade": false
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 240,
+              "to": 300,
+              "sector": true,
+              "shade": false
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 300,
+              "to": 360,
+              "sector": true,
+              "shade": false
+            }
+          ]
+        },
+        "labels": {
+          "O": {
+            "en": "Center"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "confuses the number of parts with the fraction",
+        "assumes the disc is divided into five parts",
+        "assumes the disc is divided into four parts and one is red, but the disc is actually divided into six parts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and well-constructed. The correct answer is clearly 1/6, and the distractors reflect common misconceptions about fractions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 30,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 31,
+          "pageStart": 43,
+          "pageEnd": 43,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:28:46.590Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What fraction of the disc is each of the coloured parts after dividing it into six equal parts?",
+      "choices": [
+        "1/3",
+        "1/4",
+        "1/5",
+        "1/6"
+      ],
+      "answerIndex": 3,
+      "solution": "The disc is divided into six equal parts, so each part represents 1/6 of the whole disc. Other options like 1/3, 1/4, and 1/5 do not match the equal division into six parts. The correct answer is 1/6 because it accurately reflects the fraction of the disc each part occupies.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "छह समान भागों में विभाजित डिस्क का प्रत्येक रंगीन भाग कौन-सा भिन्न है?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "1/5",
+            "1/6"
+          ],
+          "solution": "डिस्क को छह समान भागों में विभाजित किया गया है, अतः प्रत्येक भाग पूरी डिस्क का 1/6 भाग होता है। अन्य विकल्पों में 1/3, 1/4 और 1/5 छह भागों में समान विभाजन के अनुरूप नहीं हैं। सही उत्तर 1/6 है क्योंकि यह डिस्क के प्रत्येक भाग द्वारा घेरे गए भाग को सही ढंग से दर्शाता है।",
+          "imageAlt": "छह समान भागों में विभाजित एक डिस्क, जिसका प्रत्येक भाग अलग-अलग रंग में है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डिस्कच्या प्रत्येक रंगीत भागाचा भाग किती असेल जेव्हा ती सहा समान भागांमध्ये विभागली जाते?",
+          "choices": [
+            "1/3",
+            "1/4",
+            "1/5",
+            "1/6"
+          ],
+          "solution": "डिस्क सहा समान भागांमध्ये विभागली गेली आहे, म्हणून प्रत्येक भाग एकूण डिस्कचा 1/6 भाग दर्शवतो. इतर विकल्प 1/3, 1/4 आणि 1/5 सहा भागांमध्ये समान विभाजनास सुटत नाहीत. योग्य उत्तर 1/6 आहे कारण ते डिस्कच्या प्रत्येक भागाचा भाग योग्यरित्या दर्शवते.",
+          "imageAlt": "एक डिस्क जी सहा समान भागांमध्ये विभागली गेली आहे, प्रत्येक भाग वेगळा रंग दर्शवतो.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for fractions and geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A disc divided into six equal parts, each representing a different color.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "O",
+              "x": 5,
+              "y": 3.5
+            }
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "radius": 3
+            }
+          ],
+          "arcs": [
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 0,
+              "to": 60,
+              "sector": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 60,
+              "to": 120,
+              "sector": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 120,
+              "to": 180,
+              "sector": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 180,
+              "to": 240,
+              "sector": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 240,
+              "to": 300,
+              "sector": true
+            },
+            {
+              "center": "O",
+              "radius": 3,
+              "from": 300,
+              "to": 360,
+              "sector": true
+            }
+          ]
+        },
+        "labels": {
+          "O": {
+            "en": "Centre of disc"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the number of parts with the fraction",
+        "Confuses the number of parts with the fraction",
+        "Confuses the number of parts with the fraction",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. Dividing a disc into six equal parts means each part is 1/6 of the whole. The author's reasoning is sound, and the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 30,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 31,
+          "pageStart": 43,
+          "pageEnd": 43,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:28:46.590Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the result of adding 1/3 and 1/6?",
+      "choices": [
+        "1/2",
+        "2/6",
+        "2/3",
+        "5/6"
+      ],
+      "answerIndex": 0,
+      "solution": "To add 1/3 and 1/6, we first find a common denominator. 1/3 is equivalent to 2/6, and adding 2/6 and 1/6 gives 3/6, which simplifies to 1/2. Option 2 (2/3) and option 3 (3/4) are incorrect because they do not follow the addition process. Option 4 (5/6) is also incorrect as it overestimates the sum.",
+      "checkExpr": "3/6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1/3 और 1/6 के जोड़ने पर परिणाम क्या होता है?",
+          "choices": [
+            "1/2",
+            "2/6",
+            "2/3",
+            "5/6"
+          ],
+          "solution": "1/3 और 1/6 को जोड़ने के लिए, हम सबसे पहले एक सामान्य हर ढूंढते हैं। 1/3 समतुल्य 2/6 है, और 2/6 और 1/6 को जोड़ने पर 3/6 प्राप्त होता है, जो 1/2 में सरलीकृत हो जाता है। विकल्प 2 (2/3) और विकल्प 3 (3/4) गलत हैं क्योंकि वे जोड़ने की प्रक्रिया का अनुसरण नहीं करते हैं। विकल्प 4 (5/6) भी गलत है क्योंकि यह योग का अतिरेक करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1/3 आणि 1/6 ची बेरीज करून काय परिणाम मिळेल?",
+          "choices": [
+            "1/2",
+            "2/6",
+            "2/3",
+            "5/6"
+          ],
+          "solution": "1/3 आणि 1/6 ची बेरीज करण्यासाठी, आम्ही सर्वात प्रथम सामान्य छेद शोधतो. 1/3 हे 2/6 च्या बरोबरीत आहे, आणि 2/6 आणि 1/6 ची बेरीज करून 3/6 मिळतो, जो 1/2 मध्ये सोपा केला जातो. विकल्प 2 (2/3) आणि विकल्प 3 (3/4) चुकीचे आहेत कारण ते बेरीज प्रक्रिया अनुसरत नाहीत. विकल्प 4 (5/6) देखील चुकीचा आहे कारण तो बेरीजच्या मूल्याचा अतिरेक करतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains mathematical meaning, with appropriate Marathi terminology for fractions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student adds numerators but keeps the denominator as the smaller one instead of finding a common denominator.",
+        "Confuses adding fractions by adding numerators and denominators separately",
+        "Believes that adding fractions just involves adding numerators and denominators separately"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1/2, and the solution is accurate. The author's reasoning for the distractors is valid and reflects common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 28,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 29,
+          "pageStart": 39,
+          "pageEnd": 42,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:28:46.590Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 1/4 of a collection is 10 items, what is the total number of items in the collection?",
+      "choices": [
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "answerIndex": 2,
+      "solution": "If 1/4 of the collection is 10, then the total collection is 4 times 10, which is 40. Option 1 (20) and option 2 (30) are too low. Option 4 (50) is too high. The correct answer is 40 based on the multiplication of 10 by 4.",
+      "checkExpr": "10*4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक संग्रह का 1/4 10 वस्तुएं हैं, तो संग्रह में वस्तुओं की कुल संख्या क्या है?",
+          "choices": [
+            "20",
+            "30",
+            "40",
+            "50"
+          ],
+          "solution": "यदि संग्रह का 1/4 10 है, तो कुल संग्रह 4 गुना 10 होगा, जो 40 है। विकल्प 1 (20) और विकल्प 2 (30) बहुत कम हैं। विकल्प 4 (50) बहुत अधिक है। 10 के 4 गुना के आधार पर सही उत्तर 40 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1/4 एका संग्रहाचे 10 वस्तू आहेत, तर त्या संग्रहातील एकूण वस्तूंची संख्या किती आहे?",
+          "choices": [
+            "20",
+            "30",
+            "40",
+            "50"
+          ],
+          "solution": "जर संग्रहाचे 1/4 10 असेल, तर एकूण संग्रह 4 वेळा 10 असेल, जे 40 आहे. पर्याय 1 (20) आणि पर्याय 2 (30) खूप कमी आहेत. पर्याय 4 (50) खूप जास्त आहे. 10 चे 4 ने गुणाकार करून 40 हे योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies by 2 instead of 4",
+        "Multiplies by 3 instead of 4",
+        null,
+        "Adds 10 four times incorrectly"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct: 1/4 of the collection is 10, so the total is 4 × 10 = 40. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 28,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 29,
+          "pageStart": 39,
+          "pageEnd": 42,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:28:46.590Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of an improper fraction?",
+      "choices": [
+        "1/2",
+        "2/3",
+        "5/4",
+        "3: 5/3"
+      ],
+      "answerIndex": 2,
+      "solution": "An improper fraction is a fraction where the numerator is greater than the denominator. The fraction 5/4 has a numerator (5) that is larger than its denominator (4), making it an improper fraction. The other options have numerators smaller than their denominators, which classifies them as proper fractions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक असंयुक्त भिन्न का उदाहरण है?",
+          "choices": [
+            "1/2",
+            "2/3",
+            "5/4",
+            "5/3"
+          ],
+          "solution": "एक असंयुक्त भिन्न वह होती है जिसमें अंश भाजक से बड़ा होता है। भिन्न 5/4 में अंश (5) भाजक (4) से बड़ा है, जिसके कारण यह एक असंयुक्त भिन्न है। अन्य विकल्पों में अंश भाजक से छोटा होता है, जिसके कारण इन्हें संयुक्त भिन्न माना जाता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, structure, and terminology. 'असंयुक्त भिन्न' is the correct term used for 'improper fraction' in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अयोग्य अपूर्णांकाचे उदाहरण आहे?",
+          "choices": [
+            "1/2",
+            "2/3",
+            "5/4",
+            "5/3"
+          ],
+          "solution": "अयोग्य अपूर्णांक हा अपूर्णांक आहे ज्यामध्ये अंश छेदापेक्षा मोठा असतो. 5/4 अपूर्णांकामध्ये अंश (5) छेदापेक्षा मोठा असतो, ज्यामुळे तो अयोग्य अपूर्णांक बनतो. इतर विकल्पांमध्ये अंश छेदापेक्षा लहान असतो, ज्यामुळे त्यांना योग्य अपूर्णांक म्हणतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses proper and improper fractions",
+        "Believes that a fraction is improper if the numerator is smaller than the denominator",
+        null,
+        "Confuses improper fraction with having a larger numerator than denominator but not understanding the actual definition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly formulated. The correct answer is 5/4 (option 2), as it is an improper fraction where the numerator is greater than the denominator. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 27,
+          "pageStart": 35,
+          "pageEnd": 37,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 28,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 29,
+          "pageStart": 39,
+          "pageEnd": 42,
+          "headingPath": [
+            "5. Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:28:46.590Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

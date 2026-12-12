@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:36:46.941Z",
+  "generatedAt": "2026-11-07T15:38:43.810Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2040,6 +2040,101 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T17:59:14.260Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best explains why natural gas is considered an eco-friendly fuel?",
+      "choices": [
+        "It is easy to store",
+        "It produces no pollutants when burned",
+        "It is cheaper than other fuels",
+        "It is available in large quantities"
+      ],
+      "answerIndex": 1,
+      "solution": "Natural gas is considered eco-friendly because when it is burned, it primarily produces carbon dioxide and water, which are less harmful compared to other pollutants. The option 'It produces no pollutants when burned' is correct because it reflects the minimal environmental impact of its combustion. Other options are incorrect because ease of storage, cost, and availability do not directly relate to being eco-friendly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विकल्प प्राकृतिक गैस को एक पर्यावरण अनुकूल ईंधन माना जाता है, इसकी व्याख्या सबसे अच्छा करता है?",
+          "choices": [
+            "इसे संग्रहीत करना आसान है",
+            "जब जलाया जाता है तो यह कोई प्रदूषक उत्पन्न नहीं करता",
+            "इसकी कीमत अन्य ईंधनों की तुलना में कम होती है",
+            "इसकी बड़ी मात्रा उपलब्ध होती है"
+          ],
+          "solution": "प्राकृतिक गैस को पर्यावरण अनुकूल माना जाता है क्योंकि जब इसे जलाया जाता है तो यह मुख्य रूप से कार्बन डाइऑक्साइड और पानी उत्पन्न करता है, जो अन्य प्रदूषकों की तुलना में कम हानिकारक होते हैं। विकल्प 'जब जलाया जाता है तो यह कोई प्रदूषक उत्पन्न नहीं करता' सही है क्योंकि इसके दहन के न्यूनतम पर्यावरणीय प्रभाव को प्रतिबिंबित करता है। अन्य विकल्प गलत हैं क्योंकि संग्रहीत करने में आसानी, लागत और उपलब्धता सीधे पर्यावरण अनुकूल होने से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology. The correct answer remains option (2), and the distractors are still incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान प्राकृतिक वायू एक वातावरण अनुकूल इंधन मानला जातो याचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "त्याचे संग्रहण सोपे असते",
+            "ज्वलन केल्यास त्यामुळे कोणतेही अपशिष्ट उत्पन्न होत नाही",
+            "इतर इंधनांपेक्षा तो स्वस्त असतो",
+            "त्याची मोठ्या प्रमाणात उपलब्धता असते"
+          ],
+          "solution": "प्राकृतिक वायू वातावरण अनुकूल मानला जातो कारण ज्वलन केल्यास तो मुख्यतः कार्बन डायऑक्साइड आणि पाणी उत्पन्न करतो, जे इतर अपशिष्टांच्या तुलनेत कमी हानिकारक असतात. 'ज्वलन केल्यास त्यामुळे कोणतेही अपशिष्ट उत्पन्न होत नाही' या विधानाचा अर्थ त्याच्या ज्वलनामुळे वातावरणावर होणारा कमी प्रभाव आहे. इतर विधाने चुकीची आहेत कारण संग्रहणाची सुलभता, किंमत आणि उपलब्धता वातावरण अनुकूल असण्याशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses storage with environmental benefits",
+        null,
+        "Thinks all fuels are eco-friendly",
+        "Focuses on availability rather than environmental impact"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as natural gas is considered eco-friendly due to its clean combustion, producing mainly CO2 and water. The other options are incorrect: storage, cost, and availability are not environmental benefits.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 119,
+          "pageStart": 117,
+          "pageEnd": 118,
+          "headingPath": [
+            "16. Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 120,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "16. Natural Resources"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 121,
+          "pageStart": 119,
+          "pageEnd": 120,
+          "headingPath": [
+            "16. Natural Resources"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:38:43.810Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

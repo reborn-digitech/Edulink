@@ -540,6 +540,350 @@
       "generatedAt": "2026-10-22T23:48:04.257Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which spice is described as looking like a pearl, being black when whole, and having a sharp and spicy taste?",
+      "choices": [
+        "Red chilli",
+        "Cumin seed",
+        "Black pepper",
+        "Cardamom"
+      ],
+      "answerIndex": 2,
+      "solution": "Black pepper is described as small and round like a pearl, black when whole, and having a sharp and spicy taste. Red chilli is not described as resembling a pearl, cumin seed is not black when whole, and cardamom does not have a sharp and spicy taste.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी मसाला एक मुक्ता के समान दिखाई देती है, पूरी हालत में काली रहती है और एक तीखा और मसालेदार स्वाद होता है?",
+          "choices": [
+            "लाल मिर्च",
+            "जीरा के बीज",
+            "काला मिर्च",
+            "इलायची"
+          ],
+          "solution": "काला मिर्च छोटा और गोल मुक्ता के समान होता है, पूरी हालत में काला रहता है और एक तीखा और मसालेदार स्वाद होता है। लाल मिर्च के बारे में मुक्ता के समान नहीं कहा जाता है, जीरा के बीज पूरी हालत में काला नहीं होता है और इलायची के पास एक तीखा और मसालेदार स्वाद नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate Indian terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता मसाला अंगूठा सारखा दिसतो, पूर्ण असताना काळा असतो आणि तीव्र आणि मसालेदार वास असतो?",
+          "choices": [
+            "लाल मिरची",
+            "कुमात बिया",
+            "काळा मसूर",
+            "गुळाची"
+          ],
+          "solution": "काळा मसूर अंगूठा सारखा छोटा आणि गोल असतो, पूर्ण असताना काळा असतो आणि तीव्र आणि मसालेदार वास असतो. लाल मिरची अंगूठा सारखा दिसत नाही, कुमात बिया पूर्ण असताना काळी नसतात आणि गुळाची तीव्र आणि मसालेदार वास नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for spices.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the description of red chilli with black pepper",
+        "Confuses cumin seed with black pepper",
+        null,
+        "Confuses cardamom with black pepper due to similar appearance and spicy flavor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is black pepper, which matches the description of being small, round like a pearl, black when whole, and having a sharp and spicy taste. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:55:39.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which spice is described as looking like a nail but a bud is it, with a chocolate brown colour and a strong smell?",
+      "choices": [
+        "Cinnamon",
+        "Clove",
+        "Cardamom",
+        "Cumin"
+      ],
+      "answerIndex": 1,
+      "solution": "Clove is a small, dark brown bud that resembles a nail and has a strong, aromatic smell. Cinnamon is a rolled bark, cardamom is a green pod, and cumin is a small, ridged seed. Therefore, the correct answer is clove.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी मसाला एक कील के दिखने वाले लेकिन एक कली होने के साथ, चॉकलेट भूरे रंग और मजबूत गंध वाला होता है?",
+          "choices": [
+            "सींचून",
+            "लौंग",
+            "इलायची",
+            "जीरा"
+          ],
+          "solution": "लौंग एक छोटी, गहरे भूरे रंग की कली होती है जो एक कील के लगभग दिखती है और एक मजबूत, सुगंधित गंध रखती है। सींचून एक लपेटे हुए छाल होता है, इलायची हरी बरसों के रूप में होती है और जीरा एक छोटे, झुरीदार बीज होता है। इसलिए, सही उत्तर लौंग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used for spices.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता मसाला नाखून सारखा दिसतो पण तो एक पानखुरा आहे, चॉकलेट ब्राउन रंग असतो आणि तीव्र वास असतो?",
+          "choices": [
+            "इंगुर",
+            "लौकी",
+            "गुळाचा बीज",
+            "कुमीन"
+          ],
+          "solution": "लौकी हा लहान, गडद ब्राउन पानखुरा आहे जो नाखून सारखा दिसतो आणि तीव्र, सुगंधी वास असतो. इंगुर हा वाकलेला छाल आहे, गुळाचा बीज हा हिरवा पोट आहे आणि कुमीन हा लहान, अंगुलीदार बीज आहे. म्हणून, योग्य उत्तर लौकी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for spices. 'लौकी' is the correct term for 'clove' in Marathi, and the other options are correctly translated as well.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the shape and appearance of cinnamon with the description.",
+        null,
+        "Misunderstands the characteristics of cardamom.",
+        "Mixes up the features of cumin with the given description."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear and accurate description of clove. The reasoning in the solution is sound and matches the correct answer. The distractors are plausible and based on common misconceptions about the appearance of different spices.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:55:39.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which spice is described as being used to make food look yellow and is mixed in oil to heal wounds?",
+      "choices": [
+        "Turmeric",
+        "Cumin seed",
+        "Ginger",
+        "Cloves"
+      ],
+      "answerIndex": 0,
+      "solution": "Turmeric is the spice that is used to make food look yellow and is mixed in oil to heal wounds. Cumin seed does not have the property of making food yellow, ginger is not associated with wound healing in this way, and cloves are not used for this purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी मसाला खाना पीला दिखाने के लिए उपयोग किया जाता है और घाव ठीक करने के लिए तेल में मिलाया जाता है?",
+          "choices": [
+            "हल्दी",
+            "जीरा के बीज",
+            "अदरक",
+            "लौंग"
+          ],
+          "solution": "हल्दी वह मसाला है जिसका उपयोग खाना पीला दिखाने के लिए किया जाता है और घाव ठीक करने के लिए तेल में मिलाया जाता है। जीरा के बीज के पास खाना पीला बनाने का गुण नहीं होता, अदरक इस तरह से घाव ठीक करने से जुड़ा नहीं होता है और लौंग का इस उद्देश्य के लिए उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for spices as found in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पदार्थांना पिवळा रंग देण्यासाठी वापरल्या जाणारा मसाला आणि घाणेला बरा करण्यासाठी तेलात मिसळलेला कोणता मसाला आहे?",
+          "choices": [
+            "हळद",
+            "गवताचे दाणे",
+            "लिंबूची गार गार चव",
+            "केसर"
+          ],
+          "solution": "हळद हा मसाला खाद्य पदार्थांना पिवळा रंग देण्यासाठी वापरला जातो आणि घाणेला बरा करण्यासाठी तेलात मिसळला जातो. गवताचे दाणे खाद्य पदार्थांना पिवळा रंग देण्याची क्षमता नाही, लिंबूची गार गार चव घाणेला बरा करण्यासाठी अशा प्रकारे वापरली जात नाही आणि केसर या उद्देशासाठी वापरली जात नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The solution correctly identifies turmeric as the answer, and the distractors remain incorrect as in the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the description of turmeric with cumin seed",
+        "Confuses the description of turmeric with ginger",
+        "Confuses the description of turmeric with cloves"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear correct answer and plausible distractors based on common misconceptions about the uses of different spices.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:55:39.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which spice is described as being ground and powdered to make food look yellow?",
+      "choices": [
+        "Turmeric",
+        "Cumin",
+        "Clove",
+        "Cardamom"
+      ],
+      "answerIndex": 0,
+      "solution": "Turmeric is a spice that is ground and powdered, and it gives food a yellow color. Cumin is used mainly for its flavor, clove for its strong aroma, and cardamom for its sweet and aromatic taste. Therefore, the correct answer is turmeric.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी मसाला बर्तन में चूरा करके खाना पीला दिखाई देने के लिए बनाया जाता है?",
+          "choices": [
+            "हल्दी",
+            "जीरा",
+            "तेज पत्ता",
+            "इलायची"
+          ],
+          "solution": "हल्दी एक मसाला है जो चूरा करके बनाया जाता है, और यह खाना पीला रंग देता है। जीरा मुख्य रूप से इसके स्वाद के लिए उपयोग किया जाता है, तेज पत्ता मुख्य रूप से इसकी मजबूत गंध के लिए और इलायची मुख्य रूप से इसके मीठे और सुगंधित स्वाद के लिए। इसलिए, सही उत्तर हल्दी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate terminology used for spices.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पदार्थाला पिवळा रंग देण्यासाठी चूर्ण केलेला व विकृत केलेला कोणता मसाला वापरला जातो?",
+          "choices": [
+            "हळद",
+            "जीरा",
+            "तुपरी",
+            "गुट्टा"
+          ],
+          "solution": "हळद हा मसाला चूर्ण केला जातो आणि खाद्य पदार्थाला पिवळा रंग देतो. जीरा त्याच्या स्वादासाठी वापरला जातो, तुपरी तिच्या तीव्र वासासाठी आणि गुट्टा तिच्या मधुर आणि सुगंधी स्वादासाठी. त्यामुळे योग्य उत्तर हळद आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terms for spices.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the use of cumin in making food yellow.",
+        "Mixes up the characteristics of clove with the description.",
+        "Fails to associate cardamom with the yellow color described."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear and correct answer. The reasoning for the correct option and the distractors aligns with common misconceptions about the uses of these spices.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap125.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 25"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:55:39.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

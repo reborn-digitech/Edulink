@@ -3264,6 +3264,300 @@
       "generatedAt": "2026-10-22T07:36:16.131Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of a neutralization reaction?",
+      "choices": [
+        "Acid + Base → Salt + Water",
+        "Acid + Metal → Salt + Hydrogen gas",
+        "Base + Non-metal oxide → Salt + Water",
+        "Acid + Carbonate → Salt + Water + Carbon dioxide"
+      ],
+      "answerIndex": 0,
+      "solution": "Acid + Base → Salt + Water is a neutralization reaction. The other options describe different types of reactions, not neutralization.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन उदासीनीकरण अभिक्रिया का उदाहरण है?",
+          "choices": [
+            "अम्ल + क्षार → लवण + जल",
+            "अम्ल + धातु → लवण + हाइड्रोजन गैस",
+            "क्षार + अधातु ऑक्साइड → लवण + जल",
+            "अम्ल + कार्बोनेट → लवण + जल + कार्बन डाइऑक्साइड"
+          ],
+          "solution": "अम्ल + क्षार → लवण + जल उदासीनीकरण अभिक्रिया है। अन्य विकल्प उदासीनीकरण के अलावा अन्य प्रकार की अभिक्रियाओं को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उदाहरण उदासीनीकरण अभिक्रियेचे आहे?",
+          "choices": [
+            "अम्ल + क्षार → लवण + पाणी",
+            "अम्ल + धातू → लवण + हायड्रोजन वायू",
+            "क्षार + अधातू ऑक्साइड → लवण + पाणी",
+            "अम्ल + कार्बोनेट → लवण + पाणी + कार्बन डायऑक्साइड"
+          ],
+          "solution": "अम्ल + क्षार → लवण + पाणी ही उदासीनीकरण अभिक्रिया आहे. इतर विकल्प उदासीनीकरणाच्या विरुद्ध वेगळ्या प्रकारच्या अभिक्रियांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses other reactions with neutralization",
+        "Confuses other reactions with neutralization",
+        "Confuses other reactions with neutralization"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as neutralization reactions are defined as acid + base → salt + water. The other options describe different chemical reactions (e.g., acid-metal, base-non-metal oxide, acid-carbonate), which are not neutralization reactions. The author's reasoning for the distractors is valid, as students often confuse these types of reactions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 110,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 111,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 112,
+          "pageStart": 98,
+          "pageEnd": 98,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:44:09.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a solution turns phenolphthalein pink, which of the following is most likely true about the solution?",
+      "choices": [
+        "It is acidic",
+        "It is basic",
+        "It is neutral",
+        "It is a salt"
+      ],
+      "answerIndex": 1,
+      "solution": "Phenolphthalein turns pink in basic solutions, so if a solution turns it pink, the solution is likely basic. Acidic solutions do not cause this color change, and neutral or salt solutions also do not produce this reaction with phenolphthalein.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई विलयन फीनॉल्फथेलीन को गुलाबी बना दे, तो निम्नलिखित में से कौन-सा विलयन के बारे में सबसे अधिक संभावित सत्य है?",
+          "choices": [
+            "यह अम्लीय है",
+            "यह क्षारीय है",
+            "यह उदासीन है",
+            "यह लवण है"
+          ],
+          "solution": "फीनॉल्फथेलीन क्षारीय विलयन में गुलाबी हो जाता है, इसलिए यदि कोई विलयन इसे गुलाबी बना दे, तो विलयन क्षारीय होने की संभावना है। अम्लीय विलयन इस रंग परिवर्तन के कारण नहीं होते हैं, और उदासीन या लवण विलयन भी फीनॉल्फथेलीन के साथ इस प्रतिक्रिया के कारण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका द्रावणाने फिनॉल्फथेलिनला गुलाबी रंग दिला, तर खालीलपैकी कोणते सत्य असू शकते?",
+          "choices": [
+            "ते अम्लीय आहे",
+            "ते क्षारीय आहे",
+            "ते उदासीन आहे",
+            "ते लवण आहे"
+          ],
+          "solution": "फिनॉल्फथेलिन क्षारीय द्रावणात गुलाबी रंग देते, म्हणून जर एखादे द्रावण त्याला गुलाबी रंग देत असेल तर द्रावण क्षारीय असण्याची शक्यता असते. अम्लीय द्रावणांमुळे हा रंग बदल होत नाही, आणि उदासीन किंवा लवण द्रावणांमुळे फिनॉल्फथेलिनशी हा प्रतिक्रिया होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes phenolphthalein reacts with acid",
+        null,
+        "Confuses with neutral solutions",
+        "Confuses with salt solutions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Phenolphthalein turns pink in basic solutions, so option 1 is correct. The other options reflect common misconceptions about pH indicators.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 107,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 108,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 109,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:44:09.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student adds a few drops of phenolphthalein to a solution and observes no color change. What can be concluded about the solution?",
+      "choices": [
+        "It is acidic",
+        "It is basic",
+        "It is neutral",
+        "It is a salt"
+      ],
+      "answerIndex": 0,
+      "solution": "Phenolphthalein remains colorless in acidic and neutral solutions but turns pink in basic solutions. Since there is no color change, the solution is acidic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक घोल में कुछ बूंदें फीनॉलफथेलीन मिलाता है और रंग में कोई परिवर्तन नहीं देखता है। घोल के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह अम्लीय है",
+            "यह क्षारीय है",
+            "यह उदासीन है",
+            "यह लवण है"
+          ],
+          "solution": "फीनॉलफथेलीन अम्लीय और उदासीन घोल में बिना रंग का रहता है लेकिन क्षारीय घोल में गुलाबी हो जाता है। चूंकि कोई रंग परिवर्तन नहीं होता है, घोल अम्लीय है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका द्रावणात थोडे फिनॉल्फथेलिन घालते आणि रंगात कोणताही बदल न दिसल्यामुळे तिच्या द्रावणाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते अम्लीय आहे",
+            "ते क्षारीय आहे",
+            "ते उदासीन आहे",
+            "ते लवण आहे"
+          ],
+          "solution": "फिनॉल्फथेलिन अम्लीय आणि उदासीन द्रावणांमध्ये रंगहीन राहते परंतु क्षारीय द्रावणांमध्ये ते गुलाबी रंगाचे होते. रंगात कोणताही बदल न झाल्यामुळे, द्रावण अम्लीय आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the solution is basic because it is not pink",
+        "Thinks the solution is neutral but phenolphthalein does not change color in neutral solutions",
+        "Thinks the solution is a salt but salt solutions can be acidic, basic, or neutral"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Phenolphthalein is colorless in acidic and neutral solutions, so no color change implies the solution is acidic. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 110,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 111,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "12. Introduction to Acid & Base"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 112,
+          "pageStart": 98,
+          "pageEnd": 98,
+          "headingPath": [
+            "12. Introduction to Acid and Base",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:44:09.286Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

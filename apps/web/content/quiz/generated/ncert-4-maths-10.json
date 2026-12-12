@@ -309,6 +309,101 @@
       "generatedAt": "2026-10-22T22:33:37.448Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many leopards are there in Gujarat, Karnataka, and Madhya Pradesh combined?",
+      "choices": [
+        "4303",
+        "4330",
+        "4033",
+        "4300"
+      ],
+      "answerIndex": 0,
+      "solution": "The population of leopards in Gujarat is 1355, in Karnataka is 1131, and in Madhya Pradesh is 1817. Adding these numbers gives 1355 + 1131 + 1817 = 4303. The answer 4330 is incorrect because it adds the numbers incorrectly. The answer 4033 is incorrect because it uses a wrong value for one of the numbers. The answer 4300 is incorrect because it rounds the sum incorrectly.",
+      "checkExpr": "1355+1131+1817",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गुजरात, कर्नाटक और मध्य प्रदेश में बाघ कितने हैं?",
+          "choices": [
+            "4303",
+            "4330",
+            "4033",
+            "4300"
+          ],
+          "solution": "गुजरात में बाघों की संख्या 1355 है, कर्नाटक में 1131 है और मध्य प्रदेश में 1817 है। इन संख्याओं को जोड़ने पर 1355 + 1131 + 1817 = 4303 प्राप्त होता है। 4330 उत्तर गलत है क्योंकि संख्याओं को गलत तरीके से जोड़ा गया है। 4033 उत्तर गलत है क्योंकि एक संख्या के गलत मान का उपयोग किया गया है। 4300 उत्तर गलत है क्योंकि योग को गलत तरीके से गोल किया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गुजरात, कर्नाटक आणि मध्य प्रदेशमध्ये एकत्रितपणे किती बाघ आहेत?",
+          "choices": [
+            "4303",
+            "4330",
+            "4033",
+            "4300"
+          ],
+          "solution": "गुजरातमधील बाघांची लोकसंख्या 1355 आहे, कर्नाटकमध्ये 1131 आहे आणि मध्य प्रदेशमध्ये 1817 आहे. या संख्यांची बेरीज करून 1355 + 1131 + 1817 = 4303 मिळते. 4330 उत्तर चुकीचे आहे कारण संख्या चुकीच्या पद्धतीने जोडल्या गेल्या आहेत. 4033 उत्तर चुकीचे आहे कारण एका संख्येच्या चुकीच्या मूल्याचा वापर केला गेला आहे. 4300 उत्तर चुकीचे आहे कारण बेरीज चुकीच्या पद्धतीने फेरफटका दिला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the numbers incorrectly",
+        "Uses an incorrect value for one of the numbers",
+        "Rounds the sum incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Elephants, Tigers, and Leopards"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm110.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: Elephants, Tigers, and Leopards"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm110.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10: Elephants, Tigers, and Leopards"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:36:51.332Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

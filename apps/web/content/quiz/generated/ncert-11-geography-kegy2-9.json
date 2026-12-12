@@ -1745,6 +1745,811 @@
       "generatedAt": "2026-10-21T07:01:50.649Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the pattern of wind direction in cyclones in the Northern Hemisphere?",
+      "choices": [
+        "Anticlockwise",
+        "Clockwise",
+        "Straight",
+        "Random"
+      ],
+      "answerIndex": 0,
+      "solution": "In the Northern Hemisphere, cyclones have winds that move in an anticlockwise direction due to the Coriolis effect. Clockwise movement occurs in the Southern Hemisphere, straight movement does not align with the rotational nature of cyclones, and random movement is inconsistent with the organized wind patterns in cyclones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा उत्तर उत्तरी गोलार्ध में चक्रवातों में हवा की दिशा के पैटर्न का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "विपरीत घड़ी की दिशा में",
+            "घड़ी की दिशा में",
+            "सीधा",
+            "यादृच्छिक"
+          ],
+          "solution": "उत्तरी गोलार्ध में चक्रवातों में हवाएं घूमती हैं विपरीत घड़ी की दिशा में कोरियोलिस प्रभाव के कारण। दक्षिणी गोलार्ध में घड़ी की दिशा में गति होती है, सीधी गति चक्रवातों के घूर्णन प्रकृति के साथ मेल नहीं खाती है और यादृच्छिक गति चक्रवातों में संगठित हवा के पैटर्न के असंगत होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for meteorological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते उत्तमरीत्या उत्तर गोलार्धातील चक्रीवादळांमध्ये हवामानाच्या दिशेच्या आकाराचे वर्णन करते?",
+          "choices": [
+            "विरुद्ध घड्याळाच्या दिशेने",
+            "घड्याळाच्या दिशेने",
+            "रेषात्मक",
+            "यादृच्छिक"
+          ],
+          "solution": "उत्तर गोलार्धात चक्रीवादळांच्या हवामानाची दिशा विरुद्ध घड्याळाच्या दिशेने असते, कारण कॉरिओलिस प्रभावामुळे. दक्षिण गोलार्धात घड्याळाच्या दिशेने चालते, रेषात्मक चाल चक्रीवादळांच्या घूर्णन प्रकृतीशी असंगत असते आणि यादृच्छिक चाल चक्रीवादळांमधील संगठित हवामान पॅटर्नशी असंगत असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi textbooks. The meaning, options, and solution are all correctly preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of wind in the Southern Hemisphere",
+        "Misunderstands the nature of cyclone winds",
+        "Incorrectly assumes wind direction is random"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Anticlockwise), as cyclones in the Northern Hemisphere rotate counterclockwise due to the Coriolis effect. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A region experiences a sudden drop in atmospheric pressure. What is the most likely effect on the weather in this region?",
+      "choices": [
+        "It will become colder and drier",
+        "It will become warmer and more humid",
+        "It will experience high pressure and clear skies",
+        "It will experience strong winds and possible precipitation"
+      ],
+      "answerIndex": 3,
+      "solution": "A drop in atmospheric pressure often leads to strong winds and possible precipitation because the pressure gradient force increases, causing air to move rapidly from high to low pressure areas. This movement can lead to the formation of clouds and rain. The other options are incorrect because lower pressure is associated with stormy weather, not clear skies or temperature changes alone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक क्षेत्र में वायुमंडलीय दबाव में अचानक गिरावट आती है। इस क्षेत्र में मौसम पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "इसका तापमान कम हो जाएगा और सूखा हो जाएगा",
+            "इसका तापमान अधिक हो जाएगा और अधिक आर्द्रता होगी",
+            "इसके साथ उच्च दबाव और स्पष्ट आकाश होगा",
+            "इसके साथ तीव्र हवाएं और संभावित वर्षा होगी"
+          ],
+          "solution": "वायुमंडलीय दबाव में गिरावट अक्सर तीव्र हवाओं और संभावित वर्षा के कारण होती है क्योंकि दबाव प्रवणता बल बढ़ जाता है, जिसके कारण हवा उच्च दबाव क्षेत्रों से निम्न दबाव क्षेत्रों में तेजी से गति करती है। इस गति के कारण बादलों का निर्माण हो सकता है और वर्षा हो सकती है। अन्य विकल्प गलत हैं क्योंकि कम दबाव तूफानी मौसम के साथ जुड़ा होता है, न कि स्पष्ट आकाश या तापमान में बदलाव के साथ।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi meteorological terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रदेशात वातावरणातील दाबात अचानक घट होते. या प्रदेशातील हवामानावर सर्वात शक्य असलेला परिणाम काय असेल?",
+          "choices": [
+            "ते थंड आणि शुष्क होईल",
+            "ते उबदार आणि अधिक आर्द्र होईल",
+            "त्याला उच्च दाब आणि स्पष्ट आकाश होईल",
+            "त्याला जोरदार हवा आणि संभाव्य वृष्टी होईल"
+          ],
+          "solution": "वातावरणातील दाबात घट होणे जोरदार हवा आणि संभाव्य वृष्टी घडवून आणते कारण दाबाच्या ढालाचा बल वाढतो, ज्यामुळे हवा उच्च दाबापासून कमी दाबाकडे जलद गतीने हलते. ही गती बादले आणि पाऊस तयार करू शकते. इतर विकल्प अयोग्य आहेत कारण कमी दाबाचा संबंध अवर्णनात्मक हवामानाशी असतो, स्पष्ट आकाशाशी किंवा तापमानात बदलाशी नसतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology for atmospheric pressure and weather phenomena.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly associates pressure with temperature",
+        "Incorrectly assumes pressure drop leads to warmth",
+        "Confuses high pressure with the situation described",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that a drop in atmospheric pressure leads to strong winds and possible precipitation due to the pressure gradient force. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of wind is formed when air moves from the valley to the mountains during the day?",
+      "choices": [
+        "Mountain wind",
+        "Valley wind",
+        "Sea breeze",
+        "Land breeze"
+      ],
+      "answerIndex": 1,
+      "solution": "During the day, the air in the valley is heated and rises, causing air to move from the valley up the slopes, which is known as a valley wind. A mountain wind occurs at night when cooler air descends from the mountains to the valley. A sea breeze involves air moving from the sea to the land, and a land breeze involves air moving from the land to the sea. Therefore, the correct answer is valley wind.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिन के समय जब हवा घाटी से पहाड़ों की ओर चलती है तो किस प्रकार की हवा बनती है?",
+          "choices": [
+            "पहाड़ की हवा",
+            "घाटी की हवा",
+            "सागरीय हवा",
+            "भूमि की हवा"
+          ],
+          "solution": "दिन के समय घाटी में हवा गर्म हो जाती है और ऊपर उठती है, जिसके कारण हवा घाटी से ढलानों की ओर चलती है, जिसे घाटी की हवा कहा जाता है। रात के समय पहाड़ों से ठंडी हवा घाटी में नीचे आती है, जिसे पहाड़ की हवा कहा जाता है। सागरीय हवा में हवा सागर से भूमि की ओर चलती है और भूमि की हवा में हवा भूमि से सागर की ओर चलती है। इसलिए सही उत्तर घाटी की हवा है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिवसात खडकातून पर्वतांकडे हवा चालतो तेव्हा कोणत्या प्रकारचा हवा तयार होतो?",
+          "choices": [
+            "पर्वतीय हवा",
+            "खडकीय हवा",
+            "समुद्राचा हवा",
+            "भूमीचा हवा"
+          ],
+          "solution": "दिवसात खडकातील हवा गरम होऊन वर जातो, ज्यामुळे हवा खडकातून पर्वतांकडे जाते, ज्याला खडकीय हवा म्हणतात. रात्री थंड हवा पर्वतांपासून खडकात खाली येते, ज्याला पर्वतीय हवा म्हणतात. समुद्राचा हवा हवा समुद्रापासून भूमीकडे जातो आणि भूमीचा हवा हवा भूमीपासून समुद्राकडे जातो. म्हणूनच योग्य उत्तर खडकीय हवा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi terminology for geographical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of wind movement with mountain wind",
+        null,
+        "Incorrectly associates the phenomenon with sea or land breeze",
+        "Does not understand the role of slope heating in wind formation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the valley wind as the correct answer, and the reasoning aligns with the physical process described. The distractors are all plausible misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to a tropical cyclone when it reaches the land?",
+      "choices": [
+        "It intensifies further",
+        "It dissipates",
+        "It changes direction",
+        "It becomes a tornado"
+      ],
+      "answerIndex": 1,
+      "solution": "Tropical cyclones dissipate when they reach the land because they lose their primary energy source, which is warm ocean water. Without this moisture and heat, they weaken and eventually fade away. They do not intensify further, change direction, or become tornadoes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब एक उष्णकटिबंधीय चक्रवात भूमि पर पहुंचता है तो क्या होता है?",
+          "choices": [
+            "यह अधिक तीव्र हो जाता है",
+            "यह नष्ट हो जाता है",
+            "यह दिशा बदल देता है",
+            "यह तूफान बन जाता है"
+          ],
+          "solution": "उष्णकटिबंधीय चक्रवात भूमि पर पहुंचने पर नष्ट हो जाता है क्योंकि इसे अपना मुख्य ऊर्जा स्रोत, जो गर्म महासागरीय पानी है, खो देता है। इस नमी और गर्मी के बिना, यह कमजोर हो जाता है और अंततः लुप्त हो जाता है। यह अधिक तीव्र नहीं होता है, दिशा नहीं बदलता है या तूफान नहीं बनता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमध्यरेखीय चक्रीय वादळ जेव्हा भूमीवर पोहोचते तेव्हा काय होते?",
+          "choices": [
+            "ते अधिक तीव्र होते",
+            "ते विघटित होते",
+            "ते दिशा बदलते",
+            "ते टॉर्नाडो होते"
+          ],
+          "solution": "भूमध्यरेखीय चक्रीय वादळ भूमीवर पोहोचल्यावर विघटित होतात कारण त्यांना आपला मुख्य ऊर्जा स्रोत, जो उबदार समुद्राचा पाणी आहे, गमवतो. या आर्द्रता आणि उष्णतेशिवाय ते कमकुवत होतात आणि अखेर लपून जातात. ते अधिक तीव्र होत नाहीत, दिशा बदलत नाहीत किंवा टॉर्नाडो होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for weather phenomena.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the lifecycle of a cyclone",
+        null,
+        "Believes cyclones are affected by landmasses in ways that alter their path rather than their strength",
+        "Does not understand the role of moisture in cyclone formation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the scientific understanding that tropical cyclones lose energy when moving over land due to the lack of moisture and heat from the ocean.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Based on the given passage, what can be inferred about the relationship between atmospheric pressure and air movement?",
+      "choices": [
+        "Air movement is not affected by pressure",
+        "High pressure leads to rising air and cloud formation",
+        "Low pressure leads to sinking air and clear skies",
+        "Air moves from high pressure to low pressure areas"
+      ],
+      "answerIndex": 3,
+      "solution": "Air moves from high pressure to low pressure areas because this pressure difference drives wind. High pressure is associated with sinking air, not rising, and low pressure with rising air, not sinking. Therefore, the other options contradict the basic principles of atmospheric movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए गद्यांश के आधार पर, वातावरणीय दबाव और हवा के गति के बीच संबंध के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "हवा की गति दबाव से प्रभावित नहीं होती",
+            "उच्च दबाव हवा के ऊपर उठने और बादल बनने के कारण होता है",
+            "निम्न दबाव हवा के नीचे गिरने और स्पष्ट आकाश के कारण होता है",
+            "हवा उच्च दबाव से निम्न दबाव क्षेत्रों में गति करती है"
+          ],
+          "solution": "हवा उच्च दबाव से निम्न दबाव क्षेत्रों में गति करती है क्योंकि इस दबाव अंतर के कारण हवा चलती है। उच्च दबाव के साथ नीचे गिरती हवा होती है, न कि ऊपर उठती है, और निम्न दबाव के साथ ऊपर उठती हवा होती है, न कि नीचे गिरती है। इसलिए, अन्य विकल्प वातावरणीय गति के मूल सिद्धांतों के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या पाठावर आधारित, वातावरणातील दाब आणि हवेच्या गतीमधील संबंधाबद्दल काय अंदाज लावता येईल?",
+          "choices": [
+            "हवेची गती दाबावर प्रभावित होत नाही",
+            "उच्च दाब हवेच्या उतरणास आणि ढग तयार होण्यास कारणीभूत होतो",
+            "निम्न दाब हवेच्या उतरणास आणि स्पष्ट आकाशास कारणीभूत होतो",
+            "हवा उच्च दाबापासून निम्न दाबाकडे गती करते"
+          ],
+          "solution": "उच्च दाबापासून निम्न दाबाकडे हवेची गती होते कारण हा दाबाचा फरक वाऱ्याच्या उद्गमास कारणीभूत होतो. उच्च दाब उतरणाच्या हवेशी जोडला जातो, नकारात्मक नाही, आणि निम्न दाब उतरणाच्या हवेशी जोडला जातो, नकारात्मक नाही. त्यामुळे, इतर विकल्प वातावरणीय गतीच्या मूलभूत तत्वांच्या विरुद्ध आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for atmospheric pressure and air movement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes no effect on movement",
+        "Confuses high pressure with rising air",
+        "Confuses low pressure with sinking air",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as air moving from high to low pressure is a fundamental principle of atmospheric circulation. The other options reflect common misconceptions about pressure and air movement.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A coastal town is experiencing a storm. The local weather department has observed a low-pressure system moving in. What is the most likely outcome for the town?",
+      "choices": [
+        "It will experience a cold front",
+        "It will have clear and sunny weather",
+        "It will experience strong winds and heavy rain",
+        "It will remain unaffected"
+      ],
+      "answerIndex": 2,
+      "solution": "A low-pressure system is associated with rising air, which can lead to cloud formation and precipitation. This is a direct application of the concept that low pressure leads to stormy conditions. The other options are incorrect because heatwaves and clear weather are associated with high pressure, and no weather system is completely unaffected by a storm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समुद्रतटीय शहर तूफान का अनुभव कर रहा है। स्थानीय मौसम विभाग ने एक कम दबाव प्रणाली के पास आने का अवलोकन किया है। शहर के लिए सबसे संभावित परिणाम क्या है?",
+          "choices": [
+            "इसे एक ठंडा झोंका अनुभव होगा",
+            "इसके पास स्पष्ट और सूर्यमुखी मौसम होगा",
+            "इसे मजबूत हवाएं और भारी बारिश का अनुभव होगा",
+            "इसे अप्रभावित रहने की संभावना है"
+          ],
+          "solution": "एक कम दबाव प्रणाली ऊपर की ओर बढ़ती हवा के साथ जुड़ी होती है, जो बादल बनाने और वर्षा के कारण बन सकती है। यह अवधारणा के सीधे अनुप्रयोग है कि कम दबाव तूफानी स्थिति के कारण होता है। अन्य विकल्प गलत हैं क्योंकि गर्मी लहर और स्पष्ट मौसम उच्च दबाव के साथ जुड़े हुए हैं, और कोई भी मौसम प्रणाली एक तूफान से पूरी तरह अप्रभावित नहीं रहती है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "किनारपट्टीच्या शहरात वादळ होत आहे. त्या शहराच्या स्थानिक हवामान विभागाने एक खालचे दाब प्रणाली जवळ येत असल्याचे नोंदवले आहे. शहरासाठी सर्वात शक्य निकाल काय असेल?",
+          "choices": [
+            "त्याला थंड हवा फ्रंट अनुभव होईल",
+            "त्याला स्पष्ट आणि सूर्यास्त वातावरण असेल",
+            "त्याला जोरदार हवा आणि भारी पाऊस अनुभव होईल",
+            "त्याला असर नसेल"
+          ],
+          "solution": "खालचे दाब प्रणाली वाफ उत्थानासह जोडली जाते, ज्यामुळे बादले तयार होऊ शकतात आणि पाऊस होऊ शकतो. हे खालच्या दाबामुळे वादळी परिस्थिती असते या संकल्पनेचे सीधे अनुसरण आहे. इतर विकल्प अयोग्य आहेत कारण उष्णता लाटा आणि स्पष्ट हवामान उच्च दाबसह जोडली जातात, आणि कोणतेही हवामान प्रणाली वादळापासून पूर्णपणे असर टाळू शकत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students often confuse low-pressure systems with cold fronts, thinking they always bring cold weather",
+        "Incorrectly associates low pressure with clear weather",
+        null,
+        "Incorrectly assumes no effect from the system"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that low-pressure systems lead to stormy weather with strong winds and heavy rain. The reasoning aligns with the scientific understanding of atmospheric circulation.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do pressure belts like the equatorial low and subtropical highs shift seasonally?",
+      "choices": [
+        "Due to changes in the Earth's rotation speed",
+        "Due to the apparent movement of the sun",
+        "Due to changes in ocean currents",
+        "Due to the Earth's distance from the sun"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is due to the apparent movement of the sun, which causes changes in where the Earth is heated most intensely, leading to shifts in pressure belts. The Earth's rotation speed and distance from the sun do not significantly affect the seasonal movement of pressure systems. Ocean currents influence climate but are not the primary cause of pressure belt shifts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों दबाव पट्टियाँ जैसे कि भूमध्य निम्न और उपोष्णकटिबंधीय उच्च ऋतु के अनुसार स्थानांतरित होती हैं?",
+          "choices": [
+            "पृथ्वी के घूर्णन वेग में परिवर्तन के कारण",
+            "सूर्य के आभासी गति के कारण",
+            "महासागरीय धाराओं में परिवर्तन के कारण",
+            "पृथ्वी के सूर्य से दूरी के कारण"
+          ],
+          "solution": "सही उत्तर आभासी गति के कारण है, जो पृथ्वी के जिस स्थान पर अधिकतम गर्मी होती है, में परिवर्तन लाता है, जिसके परिणामस्वरूप दबाव पट्टियों में स्थानांतरण होता है। पृथ्वी के घूर्णन वेग और सूर्य से दूरी ऋतु के अनुसार दबाव प्रणालियों के गति के लिए महत्वपूर्ण प्रभाव नहीं डालते हैं। महासागरीय धाराएँ जलवायु को प्रभावित करती हैं लेकिन दबाव पट्टियों के स्थानांतरण के प्राथमिक कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दक्षिण आणि उष्णकटिबंधीय उच्च दाब विभाग यांसारखे दाब विभाग वर्षांनुसार का खाली आणि वर हलतात?",
+          "choices": [
+            "भूमीच्या फिरत्या वेगात बदलामुळे",
+            "सूर्याच्या दिसणार्या गतीमुळे",
+            "समुद्रातील धारांत बदलामुळे",
+            "भूमीच्या सूर्यापासून अंतरामुळे"
+          ],
+          "solution": "उत्तर योग्य आहे की सूर्याच्या दिसणार्या गतीमुळे, जो भूमीच्या जास्तीत जास्त उबदार ठिकाणांमध्ये बदल होतो, ज्यामुळे दाब विभागांच्या खाली आणि वर हलतात. भूमीच्या फिरत्या वेगात आणि सूर्यापासून अंतरात बदल दाब विभागांच्या वर्षांनुसार खाली आणि वर हलण्यास अस्पष्ट परिणाम होतो. समुद्रातील धारा जलवायूला प्रभावित करतात पण दाब विभागांच्या खाली आणि वर हलण्याचे प्रमुख कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses Earth's rotation with seasonal effects",
+        null,
+        "Incorrectly attributes shifts to ocean currents",
+        "Incorrectly assumes distance from sun affects belts"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the apparent movement of the sun drives seasonal shifts in pressure belts. The author's reasoning is sound and aligns with the scientific explanation.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do tropical cyclones originate over the seas?",
+      "choices": [
+        "Due to the high temperature of the sea",
+        "Due to the low pressure over the sea",
+        "Due to the presence of moist air",
+        "Due to the convergence of winds"
+      ],
+      "answerIndex": 0,
+      "solution": "Tropical cyclones originate over the seas because the high temperature of the sea provides the heat and moisture needed to fuel their development. Low pressure and moist air are effects of this heating, not causes. Wind convergence influences their movement but not their origin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समुद्र पर उष्णकटिबंधीय चक्रवात क्यों उत्पन्न होते हैं?",
+          "choices": [
+            "समुद्र के उच्च तापमान के कारण",
+            "समुद्र पर निम्न वायुदाब के कारण",
+            "आर्द्र हवा की उपस्थिति के कारण",
+            "हवाओं के संगम के कारण"
+          ],
+          "solution": "उष्णकटिबंधीय चक्रवात समुद्र पर उत्पन्न होते हैं क्योंकि समुद्र के उच्च तापमान से चक्रवात के विकास के लिए आवश्यक ऊष्मा और आर्द्रता प्राप्त होती है। निम्न वायुदाब और आर्द्र हवा इस गर्मी के परिणाम हैं, न कि कारण। हवाओं के संगम के कारण चक्रवात की गति प्रभावित होती है लेकिन इसकी उत्पत्ति नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi meteorological terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "का उष्णकटिबंधीय चक्रीय वादळे सागरावर उद्भवतात?",
+          "choices": [
+            "सागराच्या उच्च तापमानामुळे",
+            "सागरावरील खालावलेल्या दाबामुळे",
+            "आर्द्र हवेच्या उपस्थितीमुळे",
+            "हवामानाच्या वाहनांच्या एकत्रित होण्यामुळे"
+          ],
+          "solution": "उष्णकटिबंधीय चक्रीय वादळे सागरावर उद्भवतात कारण सागराच्या उच्च तापमानामुळे त्यांच्या विकासासाठी आवश्यक ऊष्मा आणि आर्द्रता पुरवली जाते. खालावलेला दाब आणि आर्द्र हवा हे या उष्माच्या परिणामांचे उदाहरण आहेत, निर्मितीचे कारण नाहीत. हवामानाच्या वाहनांच्या एकत्रित होण्यामुळे त्यांच्या गतीचा अंदाज लावला जातो पण त्यांच्या उद्भवाचा अंदाज नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses low pressure with the cause of cyclone formation",
+        "Confuses moist air with the main cause of cyclone formation",
+        "Confuses wind convergence with the cause of cyclone origin"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as high sea temperatures provide the necessary energy for cyclone formation. The other options are plausible but are effects or secondary factors, not the primary cause.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy209.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Atmospheric Circulation and Weather Systems"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:20:35.991Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

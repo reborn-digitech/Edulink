@@ -1079,6 +1079,486 @@
       "generatedAt": "2026-11-01T00:49:50.127Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the average of a set of numbers in statistics?",
+      "choices": [
+        "Median",
+        "Mode",
+        "Arithmetic mean",
+        "Range"
+      ],
+      "answerIndex": 2,
+      "solution": "The term for the average of a set of numbers in statistics is the arithmetic mean, which is calculated by summing all the values and dividing by the number of values. The median is the middle value when the numbers are ordered, the mode is the most frequently occurring value, and the range is the difference between the largest and smallest values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सांख्यिकी में संख्याओं के सेट के औसत के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "माध्यिका",
+            "बहुलक",
+            "अंकगणितीय माध्य",
+            "परास"
+          ],
+          "solution": "सांख्यिकी में संख्याओं के सेट के औसत के लिए शब्द अंकगणितीय माध्य है, जिसे सभी मानों के योग को मानों की संख्या से विभाजित करके गणना की जाती है। माध्यिका संख्याओं के क्रम में मध्य मान होता है, बहुलक सबसे अधिक बार आने वाला मान होता है और परास सबसे बड़े और सबसे छोटे मानों के बीच का अंतर होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, with appropriate statistical terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सांख्यिकीमध्ये संख्यांच्या सेटच्या सरासरीसाठी वापरलेला शब्द काय आहे?",
+          "choices": [
+            "मध्यमान",
+            "बहुलक",
+            "अंकगणितीय सरासरी",
+            "परिसर"
+          ],
+          "solution": "सांख्यिकीमध्ये संख्यांच्या सेटच्या सरासरीसाठी वापरलेला शब्द अंकगणितीय सरासरी आहे, जी सर्व मूल्यांच्या बेरजेला मूल्यांच्या संख्येने भागल्याने मिळते. मध्यमान हा क्रमवारी लावलेल्या संख्यांचा मध्यम मूल्य आहे, बहुलक हा सर्वात जास्त वेळा आलेला मूल्य आहे आणि परिसर हा सर्वात मोठ्या आणि सर्वात लहान मूल्यांमधील फरक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses average with median",
+        "Confuses average with mode",
+        null,
+        "Confuses average with the difference between highest and lowest values"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic statistical terms. The correct answer is 'Arithmetic mean', and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 48,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 49,
+          "pageStart": 79,
+          "pageEnd": 81,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 50,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a type of bar graph discussed in the chapter?",
+      "choices": [
+        "Subdivided bar graph",
+        "Pie chart",
+        "Line graph",
+        "Histogram"
+      ],
+      "answerIndex": 0,
+      "solution": "A subdivided bar graph is a type of bar graph that shows how different categories contribute to a whole. The other options, such as a pie chart, line graph, and histogram, are different types of data visualizations and not classified as bar graphs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक बार ग्राफ का प्रकार है जिसकी अध्याय में चर्चा की गई है?",
+          "choices": [
+            "उपविभाजित बार ग्राफ",
+            "चाइ चार्ट",
+            "रेखा ग्राफ",
+            "हिस्टोग्राम"
+          ],
+          "solution": "एक उपविभाजित बार ग्राफ एक प्रकार का बार ग्राफ है जो विभिन्न श्रेणियों के एक पूर्ण के योगदान को दर्शाता है। अन्य विकल्प, जैसे चाइ चार्ट, रेखा ग्राफ और हिस्टोग्राम, विभिन्न प्रकार के डेटा दृश्यीकरण हैं और बार ग्राफ के रूप में वर्गीकृत नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology commonly found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक बार ग्राफचा प्रकार अभ्यास केलेला आहे?",
+          "choices": [
+            "उपविभागित बार ग्राफ",
+            "चित्रपट चार्ट",
+            "रेखा ग्राफ",
+            "हिस्टोग्राम"
+          ],
+          "solution": "उपविभागित बार ग्राफ हा बार ग्राफचा प्रकार आहे जो विविध वर्ग एकूणात कसे योगदान देतात याचे दर्शन करतो. इतर विकल्प, चित्रपट चार्ट, रेखा ग्राफ आणि हिस्टोग्राम, विविध डेटा दर्शविण्याचे प्रकार आहेत आणि बार ग्राफ म्हणून वर्गीकृत केले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms used for statistical graphs. 'चित्रपट चार्ट' (pie chart) is correctly translated, and all other terms are standard in Marathi educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses percentage bar graph with a general term",
+        "Refers to a different type of graph",
+        "Refers to a different type of graph"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Subdivided bar graph), as the chapter mentions a percentage bar graph, which is a type of subdivided bar graph. The other options are not discussed in the chapter, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 51,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In a percentage bar graph, what does the remaining part of the bar represent?",
+      "choices": [
+        "Percentage of trees that did not survive",
+        "Total number of trees",
+        "Average number of trees",
+        "Percentage of trees that survived"
+      ],
+      "answerIndex": 0,
+      "solution": "In a percentage bar graph, the remaining part of the bar represents the percentage of trees that did not survive because the bar is divided to show the proportion of different categories. The other options are incorrect because the total number of trees would be shown as a whole bar, not a portion of it, and the average number of trees is unrelated to the concept of a percentage bar graph.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रतिशत बार ग्राफ में, बार का शेष भाग क्या प्रस्तुत करता है?",
+          "choices": [
+            "जो पेड़ जीवित नहीं रहे उनका प्रतिशत",
+            "पेड़ों की कुल संख्या",
+            "पेड़ों की औसत संख्या",
+            "जो पेड़ जीवित रहे उनका प्रतिशत"
+          ],
+          "solution": "एक प्रतिशत बार ग्राफ में, बार का शेष भाग जो पेड़ जीवित नहीं रहे उनका प्रतिशत प्रस्तुत करता है क्योंकि बार को विभिन्न श्रेणियों के अनुपात को दर्शाने के लिए विभाजित किया जाता है। अन्य विकल्प गलत हैं क्योंकि पेड़ों की कुल संख्या पूरे बार के रूप में दर्शाई जाएगी, न कि इसके एक हिस्से के रूप में, और पेड़ों की औसत संख्या प्रतिशत बार ग्राफ के अवधारणा से असंबद्ध है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "टक्केवारी बार ग्राफमध्ये, बारच्या उरलेल्या भागाचा अर्थ काय असतो?",
+          "choices": [
+            "जीवित राहिलेल्या झाडांचा टक्केवारी",
+            "एकूण झाडांची संख्या",
+            "झाडांची सरासरी संख्या",
+            "जीवित राहिलेल्या झाडांचा टक्केवारी"
+          ],
+          "solution": "टक्केवारी बार ग्राफमध्ये, बारच्या उरलेल्या भागाचा अर्थ जीवित राहिलेल्या झाडांचा टक्केवारी असतो, कारण बार विविध वर्गांच्या प्रमाणाचे दर्शविण्यासाठी विभागला जातो. इतर विकल्प अयोग्य आहेत कारण एकूण झाडांची संख्या पूर्ण बार म्हणून दर्शविली जाईल, आणि झाडांची सरासरी संख्या टक्केवारी बार ग्राफच्या अवधारणेशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and maintains the same meaning, with appropriate terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the meaning of the remaining part",
+        "Refers to total number instead of percentage",
+        "Miscalculates the meaning of the bar"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the remaining part of the bar in a percentage bar graph represents the percentage of trees that did not survive. The other options are incorrect because they misinterpret the meaning of the bar.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 51,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 70% of trees survived in Arvi, what percentage of trees did not survive?",
+      "choices": [
+        "30%",
+        "40%",
+        "50%",
+        "70%"
+      ],
+      "answerIndex": 0,
+      "solution": "If 70% of trees survived, then the remaining percentage that did not survive is calculated by subtracting 70% from 100%, which equals 30%. The other options do not result from this simple subtraction and are therefore incorrect.",
+      "checkExpr": "100-70",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अरवी में 70% पेड़ बच गए, तो कितने प्रतिशत पेड़ बच नहीं पाए?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "70%"
+          ],
+          "solution": "अगर 70% पेड़ बच गए, तो बच नहीं पाए पेड़ों का शेष प्रतिशत 100% में से 70% को घटाकर निकाला जाता है, जो 30% के बराबर होता है। अन्य विकल्प इस सरल घटाव से प्राप्त नहीं होते हैं और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 1) and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "70% झाडे अर्वी मध्ये जिवंत राहिली, तर किती टक्के झाडे जिवंत राहिली नाहीत?",
+          "choices": [
+            "30%",
+            "40%",
+            "50%",
+            "70%"
+          ],
+          "solution": "जर 70% झाडे जिवंत राहिली, तर जिवंत राहिली नाहीत अशा झाडांचा टक्का 100% मधून 70% वजा करून काढला जातो, जो 30% एवढा असतो. इतर विकल्प ह्या सोप्या वजाबाकीमुळे मिळत नाहीत आणि म्हणूनच अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the percentage of survived trees with the percentage of not survived trees without subtracting from 100",
+        "Mistakenly assumes the same percentage survived",
+        "Mistakenly assumes the same percentage survived"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The question tests basic understanding of percentages, and the correct answer is 30%.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 51,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 300 students are in a school and 60% are inclined towards science, how many students are inclined towards commerce?",
+      "choices": [
+        "120",
+        "180",
+        "200",
+        "240"
+      ],
+      "answerIndex": 0,
+      "solution": "If 60% are inclined towards science, then 40% are inclined towards commerce. 40% of 300 is 120. The other options are incorrect as they do not match the calculation.",
+      "checkExpr": "300*(100-60)/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक स्कूल में 300 छात्र हैं और 60% विज्ञान की ओर झुकाव रखते हैं, तो कितने छात्र वाणिज्य की ओर झुकाव रखते हैं?",
+          "choices": [
+            "120",
+            "180",
+            "200",
+            "240"
+          ],
+          "solution": "यदि 60% विज्ञान की ओर झुकाव रखते हैं, तो 40% वाणिज्य की ओर झुकाव रखते हैं। 300 का 40% 120 है। अन्य विकल्प गलत हैं क्योंकि वे गणना के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1). All distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "300 विद्यार्थी एका शाळेत असल्यास 60% विद्यार्थी विज्ञानाकडे झुकलेले असतील तर व्यापाराकडे किती विद्यार्थी झुकलेले असतील?",
+          "choices": [
+            "120",
+            "180",
+            "200",
+            "240"
+          ],
+          "solution": "जर 60% विज्ञानाकडे झुकलेले असतील तर 40% व्यापाराकडे झुकलेले असतील. 300 चे 40% हे 120 आहे. इतर विकल्प चुकीचे आहेत कारण ते गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terms for percentages and subjects.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly calculates 60% of the total",
+        "Mistakenly assumes the percentage of commerce is 60%",
+        "Mistakenly assumes the percentage of commerce is 20%"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, as 40% of 300 is indeed 120. The distractors reflect common misconceptions about percentage calculations.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 51,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A percentage bar graph is a type of which graph?",
+      "choices": [
+        "Subdivided bar graph",
+        "Pie chart",
+        "Line graph",
+        "Histogram"
+      ],
+      "answerIndex": 0,
+      "solution": "A percentage bar graph is a type of subdivided bar graph because it shows the proportion of each category within a whole. A pie chart represents data as slices of a circle, a line graph shows trends over time, and a histogram displays distributions of continuous data.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रतिशत बार ग्राफ एक किस प्रकार के ग्राफ का एक प्रकार है?",
+          "choices": [
+            "उपविभाजित बार ग्राफ",
+            "पाई चार्ट",
+            "रेखा ग्राफ",
+            "हिस्टोग्राम"
+          ],
+          "solution": "एक प्रतिशत बार ग्राफ उपविभाजित बार ग्राफ का एक प्रकार है क्योंकि यह पूरे में प्रत्येक श्रेणी के अनुपात को दर्शाता है। एक पाई चार्ट डेटा को एक वृत्त के टुकड़ों के रूप में दर्शाता है, एक रेखा ग्राफ समय के साथ तर्क को दर्शाता है, और एक हिस्टोग्राम निरंतर डेटा के वितरण को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for statistical graphs.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक शेकडा बार ग्राफ हा कोणत्या ग्राफचा प्रकार आहे?",
+          "choices": [
+            "पाटलेला बार ग्राफ",
+            "पाई चार्ट",
+            "रेखा ग्राफ",
+            "हिस्टोग्राम"
+          ],
+          "solution": "एक शेकडा बार ग्राफ हा पाटलेला बार ग्राफचा प्रकार आहे कारण तो पूर्णांकातील प्रत्येक वर्गाचा अंश दर्शवतो. पाई चार्ट डेटा वर्तुळाच्या तुकड्यांमध्ये दर्शवतो, रेखा ग्राफ वेळाच्या पार्श्वभूमीवर ट्रेंड दर्शवतो आणि हिस्टोग्राम सतत डेटाच्या वितरणाचे दर्शन करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses percentage bar graph with a different type",
+        "Refers to a different type of graph",
+        "Refers to a different type of graph"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Subdivided bar graph), as a percentage bar graph is a specific type of subdivided bar graph. The other options are not correct, and the author's reasoning for the wrong options is valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 51,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "11. Statistics"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:39:44.258Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

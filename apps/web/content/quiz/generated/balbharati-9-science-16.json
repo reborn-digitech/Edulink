@@ -1,0 +1,939 @@
+{
+  "subject": "SCIENCE",
+  "classLevel": 9,
+  "chapter": "Chapter 16 — Heredity and Variation",
+  "name": "Heredity and Variation",
+  "slug": "balbharati-science-9-heredity-and-variation",
+  "summary": "This chapter explains how traits are passed from parents to offspring and the differences that occur in offspring.",
+  "position": 16,
+  "source": "generated against Balbharati Science, Class 9, chapter 16 (First Edition 2017)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "16. वंशागति और भिन्नता।",
+      "summary": "यह अध्याय यह समझाता है कि गुण माता-पिता से बच्चों तक कैसे पहुंचते हैं और बच्चों में कैसे अंतर उत्पन्न होते हैं।"
+    },
+    "mr": {
+      "name": "16. वंशागति आणि विविधता.",
+      "summary": "ही अध्याय गुणांचे माता-पित्यांपासून मुलांमध्ये प्रसार आणि मुलांमध्ये होणारी विविधता समजावून सांगते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी विज्ञान आणि तंत्रज्ञान इंग्रजी",
+  "edition": "First Edition 2017",
+  "generatedAt": "2026-11-09T18:39:20.451Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which type of reproduction results in organisms with minor variations?",
+      "choices": [
+        "Sexual reproduction",
+        "Asexual reproduction",
+        "Both",
+        "None"
+      ],
+      "answerIndex": 1,
+      "solution": "Asexual reproduction results in organisms with minor variations because it involves a single parent and produces offspring that are genetically nearly identical. Sexual reproduction, which involves two parents, leads to more genetic variation due to the combination of genetic material. Therefore, the correct answer is asexual reproduction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के जनन में छोटे अंतर वाले जीव बनते हैं?",
+          "choices": [
+            "लैंगिक जनन",
+            "अलैंगिक जनन",
+            "दोनों",
+            "कोई नहीं"
+          ],
+          "solution": "अलैंगिक जनन में छोटे अंतर वाले जीव बनते हैं क्योंकि इसमें एक माता-पिता शामिल होता है और उत्पन्न संतति आनुवंशिक रूप से लगभग एक ही होती है। लैंगिक जनन, जिसमें दो माता-पिता शामिल होते हैं, आनुवंशिक विविधता में अधिक वृद्धि के कारण होता है। इसलिए, सही उत्तर अलैंगिक जनन है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या प्रजोत्पादनामुळे अल्प विचलन असलेले जीव तयार होतात?",
+          "choices": [
+            "लैंगिक प्रजोत्पादन",
+            "अलैंगिक प्रजोत्पादन",
+            "दोन्ही",
+            "कोणतेही नाही"
+          ],
+          "solution": "अलैंगिक प्रजोत्पादनामुळे अल्प विचलन असलेले जीव तयार होतात कारण त्यामध्ये एक जनक असतो आणि उत्पन्न होणारे संतती जेनेटिकरित्या खूप जवळ जवळ एकसारखी असतात. लैंगिक प्रजोत्पादनामध्ये दोन जनक असतात आणि जीनच्या संयोजनामुळे जास्त जीनेटिक विचलन होतो. म्हणूनच, योग्य उत्तर अलैंगिक प्रजोत्पादन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks sexual reproduction leads to minor variations",
+        null,
+        "Believes both types of reproduction have the same effect",
+        "Does not understand the difference between reproduction types"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies asexual reproduction as the process with minor variations, and the reasoning aligns with the scientific understanding of genetic inheritance.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the component in the nucleus that carries hereditary characteristics?",
+      "choices": [
+        "DNA",
+        "Chromosomes",
+        "RNA",
+        "Gene"
+      ],
+      "answerIndex": 1,
+      "solution": "Chromosomes are the structures within the nucleus that carry hereditary characteristics, as they contain DNA organized into distinct units. DNA is the molecule that holds genetic information, but it is not the term for the overall structure. RNA is involved in protein synthesis, not heredity, and a gene is a segment of DNA, not the entire structure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "नाभिक में आनुवंशिक विशेषताओं को ले जाने वाले घटक के लिए क्या शब्द है?",
+          "choices": [
+            "DNA",
+            "गुणसूत्र",
+            "RNA",
+            "जीन"
+          ],
+          "solution": "गुणसूत्र नाभिक के भीतर आनुवंशिक विशेषताओं को ले जाने वाले संरचनाएं होती हैं, क्योंकि वे अलग-अलग इकाइयों में व्यवस्थित DNA के साथ होते हैं। DNA आनुवंशिक सूचना रखने वाला अणु है, लेकिन यह संरचना के समग्र शब्द के रूप में नहीं है। RNA प्रोटीन संश्लेषण में शामिल होता है, आनुवंशिकता में नहीं, और जीन DNA के एक खंड होता है, पूरी संरचना नहीं।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains original meaning, and uses standard biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "न्यूक्लियसमधील वंशानुक्रमी वैशिष्ट्ये वहन करणाऱ्या घटकाचा शब्द काय आहे?",
+          "choices": [
+            "DNA",
+            "क्रोमोझोम",
+            "RNA",
+            "जीन"
+          ],
+          "solution": "क्रोमोझोम हे न्यूक्लियसमधील असे संरचना आहेत ज्या वंशानुक्रमी वैशिष्ट्ये वहन करतात, कारण त्यांमध्ये विशिष्ट एककांमध्ये व्यवस्थित झालेले DNA असते. DNA हा आनुवंशिक माहिती ठेवणारा अणू आहे, परंतु तो एकूण संरचनेचा शब्द नाही. RNA प्रोटीन संश्लेषणात सहभागी असतो, वंशानुक्रमाशी संबंधित नाही, आणि जीन हा DNA चा एक खंड आहे, पूर्ण संरचना नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses DNA with the component in the nucleus",
+        null,
+        "Thinks RNA is the component in the nucleus",
+        "Confuses gene with the component in the nucleus"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Chromosomes' as they are the structures in the nucleus that carry hereditary characteristics. The author's reasoning is sound, and the misconceptions listed for the wrong options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What are chromosomes mainly made up of?",
+      "choices": [
+        "DNA",
+        "RNA",
+        "Proteins",
+        "Gene"
+      ],
+      "answerIndex": 0,
+      "solution": "Chromosomes are mainly made up of DNA because DNA contains the genetic instructions and is the primary component of chromosomes. RNA is involved in protein synthesis but is not a main part of chromosomes. Proteins are present but not the main component. A gene is a segment of DNA, not a structural part of the chromosome itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्रोमोसोम किनके मुख्य रूप से बने होते हैं?",
+          "choices": [
+            "डीएनए",
+            "आरएनए",
+            "प्रोटीन",
+            "जीन"
+          ],
+          "solution": "क्रोमोसोम मुख्य रूप से डीएनए से बने होते हैं क्योंकि डीएनए में आनुवंशिक निर्देश होते हैं और यह क्रोमोसोम का मुख्य घटक है। आरएनए प्रोटीन संश्लेषण में लगा हुआ है लेकिन क्रोमोसोम का मुख्य हिस्सा नहीं है। प्रोटीन मौजूद हैं लेकिन मुख्य घटक नहीं हैं। एक जीन डीएनए का एक खंड है, क्रोमोसोम के आकार का हिस्सा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्रोमोसोम कोणत्या वस्तूने बनलेले असतात?",
+          "choices": [
+            "DNA",
+            "RNA",
+            "प्रोटीन",
+            "जीन"
+          ],
+          "solution": "क्रोमोसोम मुख्यतः DNA ने बनलेले असतात कारण DNA मध्ये आनुवंशिक सूचना असतात आणि हे क्रोमोसोमचे प्रमुख घटक आहे. RNA प्रोटीन संश्लेषणात सहभागी असते परंतु हे क्रोमोसोमचे प्रमुख भाग नाही. प्रोटीन उपलब्ध असतात परंतु प्रमुख घटक नाहीत. जीन हे DNA चा एक भाग असतो, क्रोमोसोमच्या आत एक संरचनात्मक भाग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks RNA is the main component of chromosomes",
+        "Believes proteins are the main component of chromosomes",
+        "Confuses gene with the main component of chromosomes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of reproduction results in organisms with major variations?",
+      "choices": [
+        "Sexual reproduction",
+        "Asexual reproduction",
+        "Both",
+        "None"
+      ],
+      "answerIndex": 0,
+      "solution": "Sexual reproduction results in organisms with major variations because it involves the combination of genetic material from two parents, leading to unique genetic combinations in the offspring. Asexual reproduction, on the other hand, produces offspring that are genetically identical to the parent, resulting in little to no variation. Both and None are incorrect because only sexual reproduction consistently leads to significant genetic differences.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के जनन में विविधता के साथ जीव बनते हैं?",
+          "choices": [
+            "यौन प्रजनन",
+            "अयौन प्रजनन",
+            "दोनों",
+            "कोई नहीं"
+          ],
+          "solution": "यौन प्रजनन विविधता के साथ जीव बनाता है क्योंकि इसमें दो माता-पिता के आनुवंशिक सामग्री के संयोजन शामिल होते हैं, जिसके परिणामस्वरूप बच्चों में अद्वितीय आनुवंशिक संयोजन होता है। अयौन प्रजनन के बाद, बच्चे माता-पिता के समान आनुवंशिक रूप से होते हैं, जिसके परिणामस्वरूप बहुत कम या कोई विविधता नहीं होती। दोनों और कोई नहीं गलत हैं क्योंकि केवल यौन प्रजनन निश्चित रूप से महत्वपूर्ण आनुवंशिक अंतर लाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या प्रजोत्पादनामुळे मोठ्या प्रमाणावर विविधता असलेले सजीव तयार होतात?",
+          "choices": [
+            "लैंगिक प्रजोत्पादन",
+            "अलैंगिक प्रजोत्पादन",
+            "दोन्ही",
+            "कोणतेही नाही"
+          ],
+          "solution": "लैंगिक प्रजोत्पादन मोठ्या प्रमाणावर विविधता असलेले सजीव तयार करते कारण त्यामध्ये दोन जनकांच्या आनुवंशिक सामग्रीचे संयोजन होते, ज्यामुळे पुत्रपुत्रीमध्ये विशिष्ट आनुवंशिक संयोजन तयार होते. अलैंगिक प्रजोत्पादनामुळे जनकासारखेच पुत्रपुत्री तयार होतात, ज्यामुळे अत्यल्प किंवा शून्य विविधता होते. दोन्ही आणि कोणतेही नाही हे चुकीचे आहेत कारण केवळ लैंगिक प्रजोत्पादनामुळे निश्चितपणे मोठ्या प्रमाणावर आनुवंशिक फरक होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks asexual reproduction leads to major variations",
+        "Believes both types of reproduction have the same effect",
+        "Does not understand the difference between reproduction types"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the scientific understanding that sexual reproduction leads to greater genetic variation due to the combination of genetic material from two parents.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a structural and functional unit of heredity?",
+      "choices": [
+        "DNA",
+        "RNA",
+        "Chromosomes",
+        "Gene"
+      ],
+      "answerIndex": 3,
+      "solution": "A gene is the fundamental unit that carries hereditary information and determines specific traits. DNA and RNA are molecules involved in storing and transmitting genetic information but are not the basic units of heredity. Chromosomes are structures made of DNA and proteins that contain many genes, but they are not the smallest functional unit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन आनुवंशिकता की संरचनात्मक एवं कार्यात्मक इकाई है?",
+          "choices": [
+            "डीएनए",
+            "आरएनए",
+            "गुणसूत्र",
+            "जीन"
+          ],
+          "solution": "जीन आनुवंशिक सूचना की मूल इकाई है जो विशिष्ट लक्षणों को निर्धारित करती है। डीएनए एवं आरएनए आनुवंशिक सूचना के संग्रह एवं संचरण में भाग लेने वाले अणु हैं लेकिन वे आनुवंशिकता की मूल इकाई नहीं हैं। गुणसूत्र डीएनए एवं प्रोटीन से बने संरचनाएं हैं जिनमें कई जीन होते हैं, लेकिन वे सबसे छोटी कार्यात्मक इकाई नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वंशानुक्रमाचा संरचनात्मक आणि कार्यात्मक एकक आहे?",
+          "choices": [
+            "DNA",
+            "RNA",
+            "क्रोमोसोम",
+            "जीन"
+          ],
+          "solution": "जीन हे वंशानुक्रमाची माहिती वहन करणारे मूलभूत एकक आहे आणि विशिष्ट लक्षणे निर्धारित करते. DNA आणि RNA ही आनुवंशिक माहिती जतन करण्यात आणि प्रसारित करण्यात वापरली जाणारी अणू आहेत परंतु ते वंशानुक्रमाचे मूलभूत एकक नाहीत. क्रोमोसोम हे DNA आणि प्रोटीन्स द्वारे बनलेली संरचना आहेत जी अनेक जीन्स घेऊन येतात परंतु ते सर्वात छोटे कार्यात्मक एकक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses DNA with the basic unit of heredity",
+        "Confuses RNA with the basic unit of heredity",
+        "Thinks chromosomes are the basic unit of heredity",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'gene' as the structural and functional unit of heredity, and the reasoning for the other options reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant with tall height (VV) is crossed with a plant with short height (vv), what will be the height of the offspring in the F1 generation?",
+      "choices": [
+        "All tall",
+        "All short",
+        "Half tall and half short",
+        "Some tall and some short"
+      ],
+      "answerIndex": 0,
+      "solution": "The tall trait is dominant, so when a plant with genotype VV is crossed with a plant with genotype vv, all offspring will inherit one dominant allele (V) and one recessive allele (v), making them Vv. Since the dominant allele for tallness is expressed, all offspring will be tall. 'All short' is incorrect because the recessive trait is not expressed when a dominant allele is present. 'Half tall and half short' and 'Some tall and some short' are incorrect because the F1 generation will all be heterozygous and express the dominant trait.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक लंबी ऊंचाई वाले पौधे (VV) का पौधे के साथ क्रॉस कराया जाता है जिसकी ऊंचाई छोटी है (vv), तो F1 पीढ़ी में पौधे की ऊंचाई क्या होगी?",
+          "choices": [
+            "सभी लंबे",
+            "सभी छोटे",
+            "आधा लंबे और आधा छोटे",
+            "कुछ लंबे और कुछ छोटे"
+          ],
+          "solution": "लंबाई की लक्षण अधिकारी होती है, इसलिए जब VV जीनोटाइप वाले पौधे का vv जीनोटाइप वाले पौधे के साथ क्रॉस कराया जाता है, तो सभी बच्चे एक अधिकारी एलील (V) और एक प्रभावहीन एलील (v) को विरासत में मिलते हैं, जिससे उनका जीनोटाइप Vv होता है। चूंकि लंबाई के लिए अधिकारी एलील व्यक्त होता है, इसलिए सभी बच्चे लंबे होते हैं। 'सभी छोटे' गलत है क्योंकि प्रभावहीन लक्षण तब व्यक्त नहीं होता जब अधिकारी एलील मौजूद होता है। 'आधा लंबे और आधा छोटे' और 'कुछ लंबे और कुछ छोटे' गलत हैं क्योंकि F1 पीढ़ी सभी हेटेरोजाइगस होती है और अधिकारी लक्षण को व्यक्त करती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology, and preserves the logical structure of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर उंच उंचीचे वनस्पती (VV) एका लहान उंचीच्या वनस्पतीस (vv) जोडले जाते, तर F1 पिढीत वनस्पतीची उंची काय असेल?",
+          "choices": [
+            "सर्व उंच",
+            "सर्व लहान",
+            "अर्धा उंच आणि अर्धा लहान",
+            "काही उंच आणि काही लहान"
+          ],
+          "solution": "उंच लक्षण अधिक प्रभावी आहे, म्हणून जेव्हा VV जीनोटाइप असलेल्या वनस्पतीला vv जीनोटाइप असलेल्या वनस्पतीस जोडले जाते, तेव्हा सर्व वंशज एक अधिक प्रभावी अलिल (V) आणि एक प्रतिकूल अलिल (v) वारसा मिळतात, ज्यामुळे त्यांचा जीनोटाइप Vv होतो. अधिक प्रभावी अलिल उंचीसाठी व्यक्त होतो, म्हणून सर्व वंशज उंच असतात. 'सर्व लहान' चूक आहे कारण प्रतिकूल लक्षण अधिक प्रभावी अलिल उपस्थित असताना व्यक्त होत नाही. 'अर्धा उंच आणि अर्धा लहान' आणि 'काही उंच आणि काही लहान' चूक आहेत कारण F1 पिढीत सर्व वंशज हेटेरोजाइगस असतात आणि अधिक प्रभावी लक्षण व्यक्त करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes recessive trait is dominant",
+        "Incorrectly assumes incomplete dominance",
+        "Incorrectly assumes equal distribution"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with Mendelian genetics. The F1 generation from a cross between a homozygous dominant (VV) and homozygous recessive (vv) plant will all be heterozygous (Vv) and express the dominant trait (tall). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 189,
+          "pageStart": 189,
+          "pageEnd": 190,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 190,
+          "pageStart": 190,
+          "pageEnd": 190,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 191,
+          "pageStart": 190,
+          "pageEnd": 191,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a dihybrid cross, what is the phenotype of the F1 generation if the parents have genotypes RRYY and rryy?",
+      "choices": [
+        "Rounded-yellow seeds",
+        "Rounded-green seeds",
+        "Wrinkled-yellow seeds",
+        "Wrinkled-green seeds"
+      ],
+      "answerIndex": 0,
+      "solution": "The F1 generation of a dihybrid cross between RRYY and rryy would have the genotype RrYy. Since yellow (Y) is dominant over green (y) and round (R) is dominant over wrinkled (r), the phenotype would be rounded-yellow seeds. The other options represent combinations of recessive traits which would not appear in the F1 generation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विसंकर क्रॉस में, यदि माता-पिता के जीनोटाइप RRYY और rryy हैं तो F1 पीढ़ी का फीनोटाइप क्या होता है?",
+          "choices": [
+            "गोल-पीले बीज",
+            "गोल-हरे बीज",
+            "झुरीदार-पीले बीज",
+            "झुरीदार-हरे बीज"
+          ],
+          "solution": "RRYY और rryy के बीच द्विसंकर क्रॉस की F1 पीढ़ी का जीनोटाइप RrYy होगा। चूंकि पीला (Y) हरे (y) के लिए प्रभावी है और गोल (R) झुरीदार (r) के लिए प्रभावी है, फीनोटाइप गोल-पीले बीज होगा। अन्य विकल्प रिसेसिव लक्षणों के संयोजन हैं जो F1 पीढ़ी में दिखाई नहीं देंगे।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms match standard Hindi biology terminology, and the correct answer remains option 1.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्विसंकर क्रॉसमध्ये, जर जनकांचे जीनोटाईप RRYY आणि rryy असतील तर F1 पिढीचे फीनोटाईप काय असेल?",
+          "choices": [
+            "गोल-पांढरे बीज",
+            "गोल-हिरवे बीज",
+            "डोरकलेले-पांढरे बीज",
+            "डोरकलेले-हिरवे बीज"
+          ],
+          "solution": "RRYY आणि rryy या द्विसंकर क्रॉसच्या F1 पिढीला RrYy जीनोटाईप असतो. कारण पांढरा (Y) हिरव्यापेक्षा प्रभावी आहे आणि गोल (R) डोरकलेल्यापेक्षा प्रभावी आहे, तर फीनोटाईप गोल-पांढरे बीज असेल. इतर विकल्प हिरवे आणि डोरकलेले या रुपांचे संयोजन असतात जे F1 पिढीमध्ये दिसणार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The solution correctly identifies the dominant traits and explains why other options are incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses dominant and recessive traits",
+        "mistakenly assumes both traits are recessive",
+        "assumes only one trait is dominant and the other is recessive in the F1 generation without considering the cross parents' genotypes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The F1 generation from a dihybrid cross between RRYY and rryy will be heterozygous for both traits (RrYy), and since both R and Y are dominant, the phenotype will be rounded-yellow seeds.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 197,
+          "pageStart": 197,
+          "pageEnd": 198,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 198,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 199,
+          "pageStart": 199,
+          "pageEnd": 200,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a pea plant with white flowers (vv) is crossed with a pea plant with violet flowers (VV), what percentage of the F1 generation will have violet flowers?",
+      "choices": [
+        "0%",
+        "25%",
+        "50%",
+        "100%"
+      ],
+      "answerIndex": 3,
+      "solution": "In the cross between a pea plant with white flowers (vv) and a pea plant with violet flowers (VV), the F1 generation will have the genotype Vv, which is heterozygous. Since violet is a dominant trait, all F1 plants will express the violet flower phenotype. Therefore, 100% of the F1 generation will have violet flowers. The other options represent incorrect interpretations of Mendelian inheritance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मटर के पौधे जिसके सफेद फूल हैं (vv) का एक मटर के पौधे जिसके बैंगनी फूल हैं (VV) के साथ संकरण कराया जाता है, तो F1 पीढ़ी के कितने प्रतिशत पौधों में बैंगनी फूल होंगे?",
+          "choices": [
+            "0%",
+            "25%",
+            "50%",
+            "100%"
+          ],
+          "solution": "सफेद फूल वाले मटर के पौधे (vv) और बैंगनी फूल वाले मटर के पौधे (VV) के बीच संकरण में F1 पीढ़ी का जीनोटाइप Vv होगा, जो असमान गुणक होता है। चूंकि बैंगनी एक प्रभावी लक्षण है, इसलिए F1 पौधे सभी बैंगनी फूल के फीनोटाइप को प्रदर्शित करेंगे। अतः F1 पीढ़ी के 100% पौधों में बैंगनी फूल होंगे। अन्य विकल्प में मेंडेलियन वंशानुगति के गलत अर्थात्करण हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Hindi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "व्ही (vv) रंगाच्या पांढर्या फुलांसह एक बटाटा वाटा आणि व्ही (VV) रंगाच्या बैजेट फुलांसह एक बटाटा वाटा यांच्या जोडीने केलेल्या क्रॉसमध्ये, F1 पिढीच्या किती टक्के वाट्यांना बैजेट फुले असतील?",
+          "choices": [
+            "0%",
+            "25%",
+            "50%",
+            "100%"
+          ],
+          "solution": "व्ही (vv) रंगाच्या पांढर्या फुलांसह एक बटाटा वाटा आणि व्ही (VV) रंगाच्या बैजेट फुलांसह एक बटाटा वाटा यांच्या जोडीने केलेल्या क्रॉसमध्ये, F1 पिढीला Vv जीनोटाईप मिळतो, जो परिपक्व असतो. कारण बैजेट रंग हा अधिक प्रभावी लक्षण आहे, तर F1 पिढीतील सर्व वाट्यांना बैजेट फुलांचा फीनोटाईप असतो. म्हणून, F1 पिढीच्या 100% वाट्यांना बैजेट फुले असतील. इतर विकल्प मेंडेलियन वंशाच्या चुकीच्या अटलक्षणांना दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks no offspring will have violet flowers",
+        "Believes only 25% will have violet flowers",
+        "Believes only 50% will have violet flowers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Mendelian genetics, noting that the F1 generation will all be heterozygous (Vv) and express the dominant violet phenotype. All three distractors represent common misconceptions about Mendelian inheritance.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a family, if both parents are carriers of sickle-cell anaemia, what is the probability of their child being a sufferer?",
+      "choices": [
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "answerIndex": 0,
+      "solution": "If both parents are carriers of sickle-cell anaemia, each child has a 25% chance of inheriting two copies of the sickle-cell gene and thus being a sufferer. This is based on the Mendelian inheritance pattern where each parent contributes one allele. A 50% chance would mean the child is a carrier, not a sufferer, and 75% or 100% would not align with the genetic probabilities of this condition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिवार में, यदि दोनों माता-पिता सिकल-सेल एनीमिया के वाहक हैं, तो उनके बच्चे के रोगी होने की संभावना क्या है?",
+          "choices": [
+            "25%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "solution": "यदि दोनों माता-पिता सिकल-सेल एनीमिया के वाहक हैं, तो प्रत्येक बच्चे के दोनों सिकल-सेल जीन की दो प्रतिलिपियाँ विरासत में मिलने की 25% संभावना होती है और इस प्रकार वह रोगी हो जाता है। यह मेंडलियन वंशानुगति के पैटर्न पर आधारित है जहाँ प्रत्येक माता-पिता एक एलील योगदान देता है। 50% की संभावना का अर्थ है कि बच्चा वाहक है, रोगी नहीं, और 75% या 100% इस स्थिति के आनुवंशिक संभावनाओं के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कुटुंबात, जर दोन्ही पालक सिकल-सेल एनीमियाचे वाहक असतील, तर त्यांच्या मुलाच्या रुग्ण असण्याची शक्यता किती असेल?",
+          "choices": [
+            "25%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "solution": "जर दोन्ही पालक सिकल-सेल एनीमियाचे वाहक असतील, तर प्रत्येक मुलाला दोन सिकल-सेल जीन वारसा मिळण्याची 25% शक्यता असते आणि त्यामुळे तो रुग्ण बनतो. हे मेंडेलियन वारसावारीच्या प्रतिमेनुसार असते जेथे प्रत्येक पालक एक अलिल देतो. 50% शक्यता म्हणजे मुला वाहक असेल, रुग्ण नसेल, आणि 75% किंवा 100% ही वारसावारीच्या या स्थितीशी जुळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that being a carrier means the child has a 50% chance of inheriting the disease, not understanding the genetic inheritance pattern of recessive traits.",
+        "Believes that if both parents are carriers, the child has a 75% chance of having the disease, not accounting for the 25% chance of being unaffected and 50% chance of being a carrier.",
+        "Believes that if both parents are carriers, the child will definitely inherit the disease"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 25% (option 0). The author's solution is accurate, and the reasoning for the distractors reflects common misconceptions about recessive genetic inheritance.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 200,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 201,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 202,
+          "pageStart": 202,
+          "pageEnd": 202,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "1. गतीचे नियम"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a Mendelian cross, a tall plant with round seeds (TTRR) is crossed with a short plant with wrinkled seeds (ttrr). What is the expected phenotypic ratio in the F2 generation?",
+      "choices": [
+        "9:3:3:1",
+        "1:2:1",
+        "3:1",
+        "1:1"
+      ],
+      "answerIndex": 0,
+      "solution": "The expected phenotypic ratio in the F2 generation of a dihybrid cross is 9:3:3:1. This is based on Mendel's law of independent assortment, where the traits for height and seed shape are inherited independently. The other options represent ratios from monohybrid crosses or incorrect interpretations of the dihybrid cross.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंडलियन क्रॉस में, एक लंबा पौधा जिसके बीज गोल हैं (TTRR) को एक छोटे पौधे जिसके बीज झुर्रीदार हैं (ttrr) के साथ क्रॉस कराया जाता है। F2 पीढ़ी में अपेक्षित फीनोटाइपिक अनुपात क्या होगा?",
+          "choices": [
+            "9:3:3:1",
+            "1:2:1",
+            "3:1",
+            "1:1"
+          ],
+          "solution": "एक द्विसंकर क्रॉस के F2 पीढ़ी में अपेक्षित फीनोटाइपिक अनुपात 9:3:3:1 होता है। यह मेंडल के स्वतंत्र आनुवंशिक नियम पर आधारित है, जहां ऊंचाई और बीज के आकार के लक्षण स्वतंत्र रूप से वंशानुगत होते हैं। अन्य विकल्प मोनोहाइब्रिड क्रॉस से अनुपात या द्विसंकर क्रॉस के गलत अर्थात्करण का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेंडलियन क्रॉस मध्ये, उंच वनस्पती आणि गोल बीज (TTRR) ला लहान वनस्पती आणि झुरलेले बीज (ttrr) ला क्रॉस केले जाते. F2 पिढीत अपेक्षित फीनोटाईपिक गुणोत्तर काय असेल?",
+          "choices": [
+            "9:3:3:1",
+            "1:2:1",
+            "3:1",
+            "1:1"
+          ],
+          "solution": "द्विसंकर क्रॉसच्या F2 पिढीत अपेक्षित फीनोटाईपिक गुणोत्तर 9:3:3:1 असते. हे मेंडेलच्या स्वतंत्र विन्यासाच्या कायद्यावर आधारित आहे, जेथे उंची आणि बीज आकाराचे लक्षण स्वतंत्रपणे वंशानुक्रमित होतात. इतर विकल्प मोनोहायब्रिड क्रॉसमधील गुणोत्तर किंवा द्विसंकर क्रॉसच्या चुकीच्या अर्थाने असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses dihybrid ratio with monohybrid ratio",
+        "incorrectly assumes equal distribution of traits",
+        "mixes up monohybrid and dihybrid results"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly framed and the solution is sound. The expected phenotypic ratio in a dihybrid cross (TTRR × ttrr) is indeed 9:3:3:1 in the F2 generation, as per Mendel's law of independent assortment.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 203,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 204,
+          "pageStart": 203,
+          "pageEnd": 203,
+          "headingPath": [
+            "16. Heredity and Variation",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-09T18:39:20.451Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

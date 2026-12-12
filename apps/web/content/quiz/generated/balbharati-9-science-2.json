@@ -1,0 +1,596 @@
+{
+  "subject": "SCIENCE",
+  "classLevel": 9,
+  "chapter": "Chapter 2 — Work and Energy",
+  "name": "Work and Energy",
+  "slug": "balbharati-science-9-work-and-energy",
+  "summary": "Work is done when a force moves an object, and energy is the ability to do work.",
+  "position": 2,
+  "source": "generated against Balbharati Science, Class 9, chapter 2 (First Edition 2017)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "कार्य और ऊर्जा",
+      "summary": "जब कोई बल वस्तु को गति में लाता है, तो कार्य होता है, और ऊर्जा कार्य करने की क्षमता होती है।"
+    },
+    "mr": {
+      "name": "कार्य आणि ऊर्जा",
+      "summary": "जेव्हा एक बल वस्तूला गतीमध्ये आणतो तेव्हा कार्य होते आणि ऊर्जा हे कार्य करण्याची क्षमता असते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी विज्ञान आणि तंत्रज्ञान इंग्रजी",
+  "edition": "First Edition 2017",
+  "generatedAt": "2026-11-08T17:28:03.950Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the form of the eventual total energy of the balls in the activity?",
+      "choices": [
+        "Kinetic energy",
+        "Potential energy",
+        "Both kinetic and potential energy",
+        "Heat energy"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the total energy of the balls is a combination of kinetic and potential energy. This is because energy is conserved and transforms between these two forms as the balls move. Heat energy is not the main form of energy in this scenario, and potential energy alone is not sufficient as the balls are in motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गतिशीलता में गेंदों की अंतिम कुल ऊर्जा का रूप क्या है?",
+          "choices": [
+            "गतिज ऊर्जा",
+            "स्थितिज ऊर्जा",
+            "गतिज और स्थितिज ऊर्जा दोनों",
+            "ऊष्मा ऊर्जा"
+          ],
+          "solution": "सही उत्तर यह है कि गेंदों की कुल ऊर्जा गतिज और स्थितिज ऊर्जा के संयोजन है। ऐसा इसलिए है क्योंकि ऊर्जा संरक्षित रहती है और गेंदों के गतिशील होने पर यह दोनों रूपों में परिवर्तित होती रहती है। इस स्थिति में ऊष्मा ऊर्जा मुख्य ऊर्जा के रूप में नहीं होती है और गतिशील गेंदों के लिए स्थितिज ऊर्जा अकेले पर्याप्त नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्यक्रमात गोल्यांच्या अंतिम एकूण ऊर्जेचा रूप काय आहे?",
+          "choices": [
+            "गतीज ऊर्जा",
+            "स्थितिज ऊर्जा",
+            "गतीज आणि स्थितिज ऊर्जा दोन्ही",
+            "ऊष्मा ऊर्जा"
+          ],
+          "solution": "बरोबर उत्तर हे आहे की गोल्यांची एकूण ऊर्जा गतीज आणि स्थितिज ऊर्जेचा संयोजन आहे. हे कारण ऊर्जा संवर्धन आहे आणि गोल्यांच्या गतीमुळे या दोन्ही रूपांमध्ये ऊर्जेचा रूपांतर होत असतो. हा परिस्थितीत ऊष्मा ऊर्जा हा मुख्य ऊर्जेचा रूप नाही आणि गोल्या गतीमध्ये असल्यामुळे स्थितिज ऊर्जा एकटीच अपुरी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for energy types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Ignores the presence of kinetic energy",
+        "Assumes potential energy is the only form of energy",
+        null,
+        "Misunderstands the concept of total energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (both kinetic and potential energy), as the total energy of moving objects includes both forms. The reasoning in the solution is sound and aligns with the key.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 34,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 35,
+          "pageStart": 39,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the type of work done when the displacement of an object is perpendicular to the direction of the applied force?",
+      "choices": [
+        "Positive work",
+        "Negative work",
+        "Zero work",
+        "Maximum work"
+      ],
+      "answerIndex": 2,
+      "solution": "The work done is zero because the displacement is perpendicular to the applied force. When the angle between the force and displacement is 90°, the cosine of 90° is zero, resulting in zero work. A pupil might confuse this with negative work if they think the force is opposing the motion, or with positive work if they assume the force is in the direction of displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब एक वस्तु के विस्थापन की दिशा आरोपित बल के लंबवत होती है, तो किए गए कार्य का प्रकार क्या होता है?",
+          "choices": [
+            "धनात्मक कार्य",
+            "ऋणात्मक कार्य",
+            "शून्य कार्य",
+            "अधिकतम कार्य"
+          ],
+          "solution": "किया गया कार्य शून्य होता है क्योंकि विस्थापन आरोपित बल के लंबवत होता है। जब बल और विस्थापन के बीच कोण 90° होता है, तो 90° के कोसाइन का मान शून्य होता है, जिसके परिणामस्वरूप कार्य शून्य होता है। एक छात्र यह गलती कर सकता है कि वह इसे ऋणात्मक कार्य मान लेता है यदि वह सोचता है कि बल गति के विरोध में है, या धनात्मक कार्य मान लेता है यदि वह मान लेता है कि बल विस्थापन की दिशा में है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the structure matches the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्तूच्या खेचण्याच्या दिशेशी लंब असलेल्या विस्थापनाच्या वेळी केलेल्या कार्याचा प्रकार काय असतो?",
+          "choices": [
+            "धनात्मक कार्य",
+            "ऋणात्मक कार्य",
+            "शून्य कार्य",
+            "महाकार्य"
+          ],
+          "solution": "कार्य शून्य असते कारण विस्थापन लागू बलाशी लंब असते. जेव्हा बल आणि विस्थापन यांच्यातील कोन 90° असतो तेव्हा 90° चा कोसाइन शून्य असतो, ज्यामुळे कार्य शून्य होते. एका विद्यार्थ्याला जर बल गतीला विरोधी असल्याचा विचार असेल तर तो ऋणात्मक कार्य विचारू शकतो, किंवा जर बल विस्थापनाच्या दिशेत असल्याचा विचार असेल तर तो धनात्मक कार्य विचारू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks work is always positive when force is applied",
+        "Student thinks that perpendicular forces always do negative work",
+        null,
+        "Confuses perpendicular force with maximum work instead of zero work"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for work (W = Fd cosθ) and correctly identifies that cos(90°) = 0, leading to zero work. The reasoning for the distractors is also valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 28,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 29,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 30,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "m(at)"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of potential energy?",
+      "choices": [
+        "A running athlete",
+        "A moving car",
+        "A stretched rubber band",
+        "A falling apple"
+      ],
+      "answerIndex": 2,
+      "solution": "A stretched rubber band is an example of potential energy because it stores energy due to its position or state. A running athlete and a moving car have kinetic energy, while a falling apple is converting potential energy into kinetic energy. A pupil might mistake a moving object for having potential energy if they confuse the concepts of kinetic and potential energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा स्थितिज ऊर्जा का उदाहरण है?",
+          "choices": [
+            "एक दौड़ता एथलीट",
+            "एक चलती कार",
+            "एक खींचा हुआ रबर का बैंड",
+            "एक गिरता सेब"
+          ],
+          "solution": "एक खींचा हुआ रबर का बैंड स्थितिज ऊर्जा का उदाहरण है क्योंकि यह अपनी स्थिति या अवस्था के कारण ऊर्जा संचित करता है। एक दौड़ता एथलीट और एक चलती कार के पास गतिज ऊर्जा होती है, जबकि एक गिरता सेब स्थितिज ऊर्जा को गतिज ऊर्जा में बदल रहा होता है। एक छात्र संभवतः गतिज और स्थितिज ऊर्जा की अवधारणाओं को गलत तरीके से समझ सकता है और एक गतिमान वस्तु को स्थितिज ऊर्जा वाला मान सकता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गुरुत्वीय स्थितिज ऊर्जेचे उदाहरण आहे?",
+          "choices": [
+            "दौडणारा अथलीट",
+            "चालणारी कार",
+            "ताणलेला रबरी बॅन्ड",
+            "पडत असलेला आंबा"
+          ],
+          "solution": "ताणलेला रबरी बॅन्ड हा गुरुत्वीय स्थितिज ऊर्जेचा उदाहरण आहे कारण तो आपल्या स्थितीमुळे ऊर्जा संचयित करतो. दौडणारा अथलीट आणि चालणारी कार गतीज ऊर्जेच्या असतात, तर पडत असलेला आंबा स्थितिज ऊर्जेचे गतीज ऊर्जेमध्ये रूपांतर करत असतो. जर एखादा विद्यार्थी गतीज आणि स्थितिज ऊर्जेच्या संकल्पना गैरसमजले तर तो चालत असलेल्या वस्तूला स्थितिज ऊर्जेचे उदाहरण मानू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses kinetic energy with potential energy",
+        "Confuses kinetic energy with potential energy",
+        null,
+        "Student thinks that any moving object has kinetic energy, not recognizing that falling apple is kinetic, not potential"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear distinction between kinetic and potential energy. The correct answer is 2, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 28,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 29,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 30,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "m(at)"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a measure of the rapidity with which work is done?",
+      "choices": [
+        "Force",
+        "Work",
+        "Power",
+        "Energy"
+      ],
+      "answerIndex": 2,
+      "solution": "Power is the rate at which work is performed, making it a measure of how quickly work is done. Force is a push or pull acting on an object, work is the transfer of energy through force, and energy is the capacity to do work, none of which directly measure the rate of work.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन कार्य के किए जाने की गति का माप है?",
+          "choices": [
+            "बल",
+            "कार्य",
+            "शक्ति",
+            "ऊर्जा"
+          ],
+          "solution": "शक्ति कार्य के किए जाने की दर है, जो कार्य के किए जाने की गति का माप है। बल वस्तु पर लगने वाला धक्का या खींचाव है, कार्य बल के माध्यम से ऊर्जा का स्थानांतरण है, और ऊर्जा कार्य करने की क्षमता है, जो कि कार्य की दर को सीधे मापते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi physics curriculum, and the correct answer remains option 3 (शक्ति).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते कार्य करण्याच्या वेगाचे मापन आहे?",
+          "choices": [
+            "बल",
+            "कार्य",
+            "शक्ती",
+            "ऊर्जा"
+          ],
+          "solution": "शक्ती हे कार्य करण्याच्या दराचे मापन आहे, जे कार्य करण्याच्या वेगाचे मापन बनवते. बल हे वस्तूवर लागू केलेल्या धक्का किंवा खींचण्याचे बल आहे, कार्य हे बलामुळे ऊर्जेचे हस्तांतरण आहे, आणि ऊर्जा हे कार्य करण्याची क्षमता आहे, ज्यापैकी कोणाचेही कार्य करण्याच्या दराचे थेट मापन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses power with force",
+        "Confuses power with work",
+        null,
+        "Confuses power with energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies 'Power' as the measure of the rapidity with which work is done. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 34,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 35,
+          "pageStart": 39,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A force of 100 N is applied on an object at an angle of 60° to the horizontal, and the object is displaced horizontally by 8 m. What is the work done?",
+      "choices": [
+        "400 J",
+        "800 J",
+        "1000 J",
+        "1600 J"
+      ],
+      "answerIndex": 0,
+      "solution": "Work done is calculated as W = F * s * cosθ. Here, F = 100 N, s = 8 m, and cos60° = 0.5. So, W = 100 * 8 * 0.5 = 400 J. A pupil might multiply F and s directly (100 * 8 = 800 J), or use incorrect values for cosθ, leading to wrong answers.",
+      "checkExpr": "100*8*0.5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "100 न्यूटन का बल एक वस्तु पर क्षैतिज से 60° के कोण पर लगाया जाता है, और वस्तु क्षैतिज रूप से 8 मीटर विस्थापित हो जाती है। किया गया कार्य क्या है?",
+          "choices": [
+            "400 जूल",
+            "800 जूल",
+            "1000 जूल",
+            "1600 जूल"
+          ],
+          "solution": "कार्य की गणना W = F * s * cosθ के रूप में की जाती है। यहां, F = 100 न्यूटन, s = 8 मीटर, और cos60° = 0.5। इसलिए, W = 100 * 8 * 0.5 = 400 जूल। एक छात्र F और s को सीधे गुणा कर सकता है (100 * 8 = 800 जूल), या cosθ के गलत मान का उपयोग कर सकता है, जिससे गलत उत्तर प्राप्त होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "100 N चा बल वस्तूवर क्षैतिज दिशेसह 60° कोनात लावला जातो आणि वस्तूला 8 मी अंतर जागा दिली जाते. कार्याचे प्रमाण किती असेल?",
+          "choices": [
+            "400 J",
+            "800 J",
+            "1000 J",
+            "1600 J"
+          ],
+          "solution": "कार्याचे मूल्य W = F * s * cosθ या सूत्राने गणले जाते. इथे, F = 100 N, s = 8 मी आणि cos60° = 0.5. म्हणून, W = 100 * 8 * 0.5 = 400 J. एखादा विद्यार्थी F आणि s चा सीधा गुणाकार करू शकतो (100 * 8 = 800 J), किंवा cosθ च्या चुकीच्या मूल्याचा वापर करू शकतो, ज्यामुळे चुकीचे उत्तर मिळते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Multiplies F and s directly without considering the angle",
+        "Uses incorrect value for cosθ",
+        "Uses incorrect value for cosθ"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The work done is calculated properly using W = F * s * cosθ. The distractors are reasonable misconceptions: multiplying F and s directly, and using incorrect values for cosθ.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 28,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 29,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 30,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "m(at)"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the velocity of a car is increased to four times its original speed, how does its potential energy change?",
+      "choices": [
+        "It will be twice its original energy",
+        "It will not change",
+        "It will be 4 times its original energy",
+        "It will be 16 times its original energy"
+      ],
+      "answerIndex": 1,
+      "solution": "Potential energy depends on an object's position or height, not its speed. Since the car's height remains the same, its potential energy does not change. Increasing velocity affects kinetic energy, not potential energy, making the other options incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कार के वेग को अपने मूल वेग के चार गुना तक बढ़ा दिया जाए, तो इसकी स्थितिज ऊर्जा कैसे बदलती है?",
+          "choices": [
+            "इसकी मूल ऊर्जा के दोगुना हो जाएगी",
+            "इसकी ऊर्जा नहीं बदलेगी",
+            "इसकी मूल ऊर्जा के चार गुना हो जाएगी",
+            "इसकी मूल ऊर्जा के सोलह गुना हो जाएगी"
+          ],
+          "solution": "स्थितिज ऊर्जा वस्तु की स्थिति या ऊंचाई पर निर्भर करती है, न कि इसके वेग पर। कार की ऊंचाई समान रहती है, इसलिए इसकी स्थितिज ऊर्जा बदल नहीं जाती है। वेग में वृद्धि गतिज ऊर्जा को प्रभावित करती है, न कि स्थितिज ऊर्जा को, जिसके कारण अन्य विकल्प गलत हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका गाडीच्या वेगाला तिच्या मूळ वेगाच्या चार पट केला गेला, तर तिच्या स्थितिज ऊर्जेचा काय बदल होईल?",
+          "choices": [
+            "ती मूळ ऊर्जेच्या दुप्पट होईल",
+            "ती बदलणार नाही",
+            "ती मूळ ऊर्जेच्या चार पट होईल",
+            "ती मूळ ऊर्जेच्या सोळ पट होईल"
+          ],
+          "solution": "स्थितिज ऊर्जा वस्तूच्या स्थिती किंवा उंचीवर अवलंबून असते, वेगावर नाही. गाडीची उंची बदलत नसल्यामुळे तिची स्थितिज ऊर्जा बदलत नाही. वेग वाढवल्याने गतिज ऊर्जेचा बदल होतो, स्थितिज ऊर्जेचा नाही, ज्यामुळे इतर विकल्प चुकीचे ठरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'स्थितिज ऊर्जा' and 'गतिज ऊर्जा' which are standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses potential energy with kinetic energy",
+        null,
+        "Misunderstands the relationship between velocity and potential energy",
+        "Confuses potential energy with kinetic energy"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is flawed because it asks about potential energy in relation to velocity, which is a misunderstanding of physics. Potential energy is not affected by velocity, but the question is misleading because it implies a relationship that does not exist. The correct answer is 1, but the question is conceptually incorrect.",
+      "sources": [
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 34,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/9/science/903020456.pdf",
+          "ordinal": 35,
+          "pageStart": 39,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Work and Energy",
+            "1. गतीचे नियम",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-08T17:28:03.950Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

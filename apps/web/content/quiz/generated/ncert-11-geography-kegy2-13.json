@@ -2411,6 +2411,671 @@
       "generatedAt": "2026-10-21T07:27:55.692Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a result of the gravitational pull of the moon?",
+      "choices": [
+        "High and low tides",
+        "Ocean currents",
+        "Wind patterns",
+        "Temperature changes"
+      ],
+      "answerIndex": 0,
+      "solution": "The gravitational pull of the moon causes the ocean to bulge on the side facing the moon and the side facing away from the moon, resulting in high and low tides. Ocean currents are primarily driven by wind and temperature differences, not the moon's gravity. Wind patterns are influenced by atmospheric conditions and the Earth's rotation, not the moon's gravitational pull. Temperature changes are affected by solar radiation and other environmental factors, not the moon's gravity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चंद्रमा के गुरुत्वाकर्षण का परिणाम है?",
+          "choices": [
+            "उच्च एवं निम्न ज्वार",
+            "महासागरीय धाराएं",
+            "हवा के पैटर्न",
+            "तापमान परिवर्तन"
+          ],
+          "solution": "चंद्रमा के गुरुत्वाकर्षण के कारण समुद्र के चंद्रमा के सामने वाले भाग एवं चंद्रमा से दूर वाले भाग में उभार बनता है, जिसके परिणामस्वरूप उच्च एवं निम्न ज्वार बनते हैं। महासागरीय धाराएं मुख्य रूप से हवा एवं तापमान अंतर द्वारा चलाई जाती हैं, चंद्रमा के गुरुत्वाकर्षण द्वारा नहीं। हवा के पैटर्न वातावरणीय स्थितियों एवं पृथ्वी के घूर्णन द्वारा प्रभावित होते हैं, चंद्रमा के गुरुत्वाकर्षण द्वारा नहीं। तापमान परिवर्तन सौर विकिरण एवं अन्य पर्यावरणीय कारकों द्वारा प्रभावित होते हैं, चंद्रमा के गुरुत्वाकर्षण द्वारा नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते चंद्राच्या गुरुत्वाकर्षणाचे परिणाम आहे?",
+          "choices": [
+            "उंच आणि खालचे भारतीय तरंग",
+            "समुद्र धारा",
+            "हवामान पॅटर्न",
+            "तापमान बदल"
+          ],
+          "solution": "चंद्राच्या गुरुत्वाकर्षणामुळे समुद्र चंद्राच्या बाजूला आणि चंद्राच्या बाजूला बुंगा तयार होतो, ज्यामुळे उंच आणि खालचे भारतीय तरंग होतात. समुद्र धारा मुख्यतः हवा आणि तापमान फरकांमुळे चालतात, चंद्राच्या गुरुत्वाकर्षणामुळे नाही. हवामान पॅटर्न वातावरणीय परिस्थिती आणि पृथ्वीच्या फिरत्यामुळे प्रभावित होतात, चंद्राच्या गुरुत्वाकर्षणामुळे नाही. तापमान बदल सूर्याच्या विकिरणामुळे आणि इतर पर्यावरणीय कारकांमुळे प्रभावित होतात, चंद्राच्या गुरुत्वाकर्षणामुळे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. Technical terms like 'tides' and 'ocean currents' are correctly translated using standard Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the effect of the moon's gravitational pull with other natural phenomena",
+        "Confuses the effect of the moon's gravitational pull with other natural phenomena",
+        "Confuses the effect of the moon's gravitational pull with other natural phenomena, such as wind patterns or temperature changes, which are not directly influenced by the moon's gravity."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 0 (High and low tides), as the moon's gravitational pull is the primary cause of tides. The other options are correctly identified as not directly caused by the moon's gravity. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A coastal region with an indented coastline is likely to have which of the following?",
+      "choices": [
+        "Stronger tides",
+        "More frequent storms",
+        "Better ports",
+        "Larger waves"
+      ],
+      "answerIndex": 2,
+      "solution": "A coastal region with an indented coastline is likely to have better ports. Indented coastlines provide natural harbors that are sheltered and suitable for building and maintaining ports. Stronger tides, more frequent storms, and larger waves are not directly influenced by the indentation of the coastline.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तटीय क्षेत्र जिसका खाड़ीदार तट है, निम्न में से किसके लिए संभावित है?",
+          "choices": [
+            "मजबूत ज्वार",
+            "अधिक आवृत्ति वाले तूफान",
+            "अच्छे बंदरगाह",
+            "बड़ी लहरें"
+          ],
+          "solution": "एक तटीय क्षेत्र जिसका खाड़ीदार तट है, अच्छे बंदरगाह के लिए संभावित है। खाड़ीदार तट प्राकृतिक बंदरगाह प्रदान करते हैं जो सुरक्षित और बंदरगाह बनाने और बनाए रखने के लिए उपयुक्त होते हैं। मजबूत ज्वार, अधिक आवृत्ति वाले तूफान और बड़ी लहरें तट के खाड़ीदार होने से सीधे प्रभावित नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Indian geography terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समुद्रकिनारा असलेल्या भागात असलेल्या अंतर्निहित किनारपट्टीची शक्यता खालीलपैकी कोणत्या असेल?",
+          "choices": [
+            "अधिक तीव्र ज्वारी",
+            "अधिक वारंवार वादळे",
+            "चांगले बंदरे",
+            "मोठ्या लाटा"
+          ],
+          "solution": "समुद्रकिनारा असलेल्या भागात असलेल्या अंतर्निहित किनारपट्टीची शक्यता खालीलपैकी चांगले बंदरे असेल. अंतर्निहित किनारपट्टी नैसर्गिक बंदरे तयार करतात जी आश्रयदायक आणि बंदरांच्या बांधकामासाठी उपयुक्त असतात. ज्वारीची तीव्रता, वादळांची वारंवारता आणि लाटांच्या मोठेपणाचा अंतर्निहित किनारपट्टीवर प्रत्यक्ष प्रभाव होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of coastline shape on tides",
+        "Misinterprets the impact of coastline on weather",
+        null,
+        "Overlooks the relationship between coastline and port development"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Better ports), as an indented coastline provides natural harbors. The author's reasoning is sound, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a port is located in an area with a shallow 'bar' at the entrance, which of the following is most likely to be affected?",
+      "choices": [
+        "The frequency of tides",
+        "The direction of ocean currents",
+        "The depth of the water",
+        "The movement of ships"
+      ],
+      "answerIndex": 3,
+      "solution": "A shallow 'bar' at the entrance of a harbour can prevent ships and boats from entering, as it restricts the depth of water. This directly affects the movement of ships. The other options are not as directly impacted by the presence of a shallow bar. The depth of the water is the most immediate concern, but the movement of ships is the most directly affected.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई बन्दरगाह एक ऐसे क्षेत्र में स्थित है जिसमें प्रवेश के साथ एक हल्का 'बार' है, तो निम्नलिखित में से कौन सा सबसे अधिक प्रभावित होने की संभावना है?",
+          "choices": [
+            "ज्वार की आवृत्ति",
+            "महासागरीय धाराओं की दिशा",
+            "जल की गहराई",
+            "जहाजों की गति"
+          ],
+          "solution": "बन्दरगाह के प्रवेश पर एक हल्का 'बार' जहाजों और नावों के प्रवेश को रोक सकता है, क्योंकि यह जल की गहराई को सीमित करता है। इसका सीधा प्रभाव जहाजों की गति पर पड़ता है। अन्य विकल्प एक हल्के बार की उपस्थिति से इतना सीधा प्रभावित नहीं होते हैं। जल की गहराई सबसे आगे की चिंता है, लेकिन जहाजों की गति सबसे सीधा प्रभावित होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All options and the solution are correctly translated, with the correct answer remaining in the same position. The distractors remain incorrect, and the terminology used is appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका बंदराची जागा एखाद्या उथल्या 'बार' असलेल्या क्षेत्रात असेल, तर खालीलपैकी कोणते सर्वात जास्त प्रभावित होणार आहे?",
+          "choices": [
+            "ज्वारीची वारंवारता",
+            "समुद्र धारांचा दिशा",
+            "पाण्याची खोली",
+            "जहाजांचा चाल वर्तन"
+          ],
+          "solution": "बंदराच्या प्रवेशद्वारावर उथला 'बार' असल्याने जहाजे आणि नाविक जाण्यास अडथळा येतो, कारण तो पाण्याच्या खोलीला बाधित करतो. हे जहाजांच्या चाल वर्तनाला सीधा प्रभावित करते. इतर विकल्पांना उथल्या बारच्या उपस्थितीमुळे जास्त प्रभाव पडत नाही. पाण्याची खोली हा सर्वात तात्काळ चिंतेचा विषय आहे, परंतु जहाजांचा चाल वर्तन हा सर्वात जास्त प्रभावित होणार आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and natural, with appropriate technical terms used in the context of maritime geography.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the impact of a bar with tidal patterns",
+        "Misinterprets the effect of a bar on currents",
+        "Focuses on depth rather than the practical effect on ships",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that a shallow bar affects ship movement. The reasoning for the other options is also valid, as they represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a reason for the formation of surface currents in the ocean?",
+      "choices": [
+        "The gravitational pull of the sun",
+        "The density of the water",
+        "The movement of the Earth on its axis",
+        "The heating of the water by solar energy"
+      ],
+      "answerIndex": 3,
+      "solution": "Surface currents in the ocean are primarily formed due to the heating of the water by solar energy. This heating causes water to expand and creates a slight gradient, leading to water movement. The gravitational pull of the sun and the movement of the Earth on its axis are not the primary causes of surface currents. While water density affects deep currents, it is not the main reason for surface currents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा महासागर में सतही धाराओं के बनने का कारण है?",
+          "choices": [
+            "सूर्य के गुरुत्वाकर्षण बल",
+            "जल की घनत्व",
+            "पृथ्वी के अपने अक्ष पर घूमने के कारण",
+            "सौर ऊर्जा द्वारा जल के गर्म होने के कारण"
+          ],
+          "solution": "महासागर में सतही धाराएं मुख्य रूप से सौर ऊर्जा द्वारा जल के गर्म होने के कारण बनती हैं। इस गर्मी के कारण जल फैलता है और थोड़ा ढलान बन जाता है, जिसके कारण जल के गति होती है। सूर्य के गुरुत्वाकर्षण बल और पृथ्वी के अपने अक्ष पर घूमने के कारण सतही धाराओं के बनने के मुख्य कारण नहीं हैं। जल के घनत्व गहरी धाराओं को प्रभावित करता है, लेकिन यह सतही धाराओं के बनने का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते समुद्राच्या पृष्ठभागाच्या वाहिन्यांच्या निर्मितीसाठी कारण आहे?",
+          "choices": [
+            "सूर्याच्या गुरुत्वाकर्षणाचा परिणाम",
+            "पाण्याची घनता",
+            "पृथ्वीच्या अक्षावर चालणे",
+            "सौर ऊर्जेने पाण्याचे उकळणे"
+          ],
+          "solution": "समुद्राच्या पृष्ठभागाच्या वाहिन्या मुख्यतः सौर ऊर्जेने पाण्याचे उकळण्यामुळे तयार होतात. हे उकळणे पाण्याला विस्तार करते आणि थोडा ढाल तयार करते, ज्यामुळे पाण्याचा गती होतो. सूर्याच्या गुरुत्वाकर्षणाचा परिणाम आणि पृथ्वीच्या अक्षावर चालणे समुद्राच्या पृष्ठभागाच्या वाहिन्यांच्या मुख्य कारणांमध्ये नाहीत. पाण्याची घनता खालच्या वाहिन्यांना प्रभावित करते, परंतु ती समुद्राच्या पृष्ठभागाच्या वाहिन्यांच्या मुख्य कारणांमध्ये नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English content with appropriate Marathi terminology for oceanography.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses surface currents with other forces",
+        "Misattributes the cause to density",
+        "Overlooks the role of solar heating",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as solar heating drives surface currents through temperature and density gradients. The author's solution is accurate, and the reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a port is located on a coast that is indented, what is the most likely advantage it has?",
+      "choices": [
+        "better access for ships",
+        "more protection from storms",
+        "higher volume of trade",
+        "lower cost of construction"
+      ],
+      "answerIndex": 1,
+      "solution": "An indented coastline can shelter a port from strong winds and waves, providing more protection from storms. While better access for ships might be a benefit, the primary advantage is the natural defense against severe weather. Higher volume of trade and lower cost of construction are not directly related to the shape of the coastline.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बन्दरगाह एक खाड़ी में स्थित हो, तो इसके पास सबसे अधिक संभावना क्या होगी?",
+          "choices": [
+            "जहाजों के लिए बेहतर पहुंच",
+            "तूफानों से अधिक सुरक्षा",
+            "व्यापार की अधिक मात्रा",
+            "निर्माण की निम्न लागत"
+          ],
+          "solution": "एक खाड़ी वाला तट बन्दरगाह को मजबूत हवाओं और लहरों से छिपा सकता है, जिससे तूफानों से अधिक सुरक्षा प्रदान होती है। जहाजों के लिए बेहतर पहुंच एक लाभ हो सकता है, लेकिन मुख्य लाभ खतरनाक वायु गतिविधि से प्राकृतिक रक्षा है। व्यापार की अधिक मात्रा और निर्माण की निम्न लागत तट के आकार से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बंदर किनारपट्टीवर असेल जी अंतर्निहित आहे, तर त्याचा सर्वात शक्य फायदा काय असेल?",
+          "choices": [
+            "जहाजांसाठी चांगला प्रवेश",
+            "तूफानांपासून जास्त संरक्षण",
+            "व्यापाराचा जास्त आयता",
+            "बांधकामाचा कमी खर्च"
+          ],
+          "solution": "अंतर्निहित किनारपट्टी बंदराला जोरदार हवां आणि लाटांपासून आश्रय देऊ शकते, जेणेकरून तूफानांपासून जास्त संरक्षण मिळते. जहाजांसाठी चांगला प्रवेश हा फायदा असू शकतो, परंतु मुख्य फायदा खतरनाक हवामानापासून प्राकृतिक रक्षण आहे. व्यापाराचा जास्त आयता आणि बांधकामाचा कमी खर्च हे किनारपट्टीच्या आकाराशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "focuses on accessibility rather than protection",
+        null,
+        "assumes trade volume is the main benefit",
+        "relates to construction costs"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as an indented coastline provides natural protection from storms, which is a key advantage for a port. The other options are plausible but not directly supported by the reasoning provided.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the moon were to move farther away from the Earth, what would happen to the tides?",
+      "choices": [
+        "They would become more intense",
+        "They would become less intense",
+        "They would remain the same",
+        "They would disappear completely"
+      ],
+      "answerIndex": 1,
+      "solution": "If the moon were to move farther away, the tides would become less intense. The moon's gravitational pull is the primary force that causes tides, so a greater distance would reduce this force, leading to weaker tides. The other options are incorrect because the tides would not become more intense, remain unchanged, or vanish entirely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि चंद्रमा पृथ्वी से दूर हट जाए, तो ज्वार-भाटा क्या होगा?",
+          "choices": [
+            "वे अधिक तीव्र हो जाएंगे",
+            "वे कम तीव्र हो जाएंगे",
+            "वे एक ही रहेंगे",
+            "वे पूरी तरह लुप्त हो जाएंगे"
+          ],
+          "solution": "यदि चंद्रमा दूर हट जाए, तो ज्वार-भाटा कम तीव्र हो जाएंगे। चंद्रमा का गुरुत्वाकर्षण बल ज्वार-भाटा के कारण होता है, अतः अधिक दूरी पर रहने से इस बल में कमी आएगी, जिसके कारण ज्वार-भाटा कमजोर हो जाएंगे। अन्य विकल्प गलत हैं क्योंकि ज्वार-भाटा अधिक तीव्र नहीं होंगे, अपरिवर्तित नहीं रहेंगे और पूरी तरह लुप्त नहीं होंगे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. The correct answer remains option (2), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चंद्र भूमीपासून दूर जाईल तर भारतीय तरंग काय होईल?",
+          "choices": [
+            "ते अधिक तीव्र होतील",
+            "ते कमी तीव्र होतील",
+            "ते बरोबर राहतील",
+            "ते पूर्णपणे नाहीसे होतील"
+          ],
+          "solution": "जर चंद्र दूर जाईल तर भारतीय तरंग कमी तीव्र होतील. चंद्रच्या गुरुत्वाकर्षणामुळे भारतीय तरंग घडतात, म्हणून अधिक अंतरामुळे हा बल कमी होईल आणि तरंग कमजोर होतील. इतर विकल्प चुकीचे आहेत कारण भारतीय तरंग अधिक तीव्र होणार नाहीत, बदललेले राहणार नाहीत किंवा पूर्णपणे नाहीसे होणार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the moon's distance affects tides in the opposite way",
+        null,
+        "Fails to consider the role of the moon in tide formation",
+        "Overestimates the moon's role in tidal intensity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the scientific understanding that the moon's gravitational pull is the primary cause of tides, and a decrease in this pull would result in less intense tides.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do cold currents cause a distinct marine climate with cool summers and mild winters?",
+      "choices": [
+        "They bring cold air from polar regions",
+        "They reduce evaporation and moisture",
+        "They affect the temperature of the surrounding air",
+        "They increase the salinity of the water"
+      ],
+      "answerIndex": 2,
+      "solution": "Cold currents affect the temperature of the surrounding air, which leads to cooler summer temperatures and milder winter conditions. This occurs because the cold water cools the air above it, influencing the local climate. The other options do not directly explain how currents impact the climate in this way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ठंडे धाराएं ठंडे गर्मियों और मध्यम सर्दियों के साथ एक अलग समुद्री जलवायु क्यों बनाती हैं?",
+          "choices": [
+            "वे ध्रुवीय क्षेत्रों से ठंडी हवा लाती हैं",
+            "वे वाष्पीकरण और नमी को कम करती हैं",
+            "वे परिसर के वायु के तापमान को प्रभावित करती हैं",
+            "वे पानी की लवणता बढ़ाती हैं"
+          ],
+          "solution": "ठंडी धाराएं परिसर के वायु के तापमान को प्रभावित करती हैं, जिसके कारण गर्मियों में ठंडे तापमान और सर्दियों में मध्यम स्थिति होती है। यह तब होता है जब ठंडा पानी ऊपर के हवा के तापमान को कम कर देता है, जो स्थानीय जलवायु पर प्रभाव डालता है। अन्य विकल्प इस तरह धाराओं के जलवायु पर प्रभाव को सीधे से स्पष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ठार वारे का एक विशिष्ट समुद्री जलवायु तयार करतात जी थंड उन्हाळा आणि आरामदायक हिवाळा असतो?",
+          "choices": [
+            "ते ध्रुवीय प्रदेशातून थंड हवा आणतात",
+            "ते वाफीकरण आणि आर्द्रता कमी करतात",
+            "ते आजूबाजूच्या हवेच्या तापमानावर प्रभाव टाकतात",
+            "ते पाण्याची लवणता वाढवतात"
+          ],
+          "solution": "ठार वारे आजूबाजूच्या हवेच्या तापमानावर प्रभाव टाकतात, जे उन्हाळ्यात थंड तापमान आणि हिवाळ्यात आरामदायक स्थिती तयार करते. हे त्यामुळे होते कारण ठार पाणी हवेला थंड करते, जे स्थानिक जलवायूला प्रभावित करते. इतर पर्याय या प्रकारे वारे जलवायूवर प्रभाव टाकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for climate and ocean currents.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the effect of currents on air",
+        "relates to evaporation, not climate",
+        null,
+        "focuses on water properties rather than air"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as cold currents influence the temperature of the surrounding air, which directly affects the climate. The other options are either incorrect or not directly related to the climate effect.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy213.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 13: Movements of Ocean Water"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:58:52.043Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

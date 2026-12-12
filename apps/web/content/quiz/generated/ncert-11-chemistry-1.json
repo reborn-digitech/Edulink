@@ -2114,6 +2114,671 @@
       "generatedAt": "2026-10-28T11:15:52.668Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of solids?",
+      "choices": [
+        "They have a definite volume and shape",
+        "They have no definite volume or shape",
+        "They take the shape of the container they are in",
+        "They are easily compressible"
+      ],
+      "answerIndex": 0,
+      "solution": "Solids have a definite volume and shape because their particles are closely packed and held in a fixed position. Liquids take the shape of the container, and gases have neither definite volume nor shape. Solids are not easily compressible because their particles are already close together.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ठोस का गुण है?",
+          "choices": [
+            "उनका निश्चित आयतन और आकृति होता है",
+            "उनका कोई निश्चित आयतन या आकृति नहीं होता है",
+            "वे अपने अंदर रखे जाने वाले बर्तन की आकृति ले लेते हैं",
+            "वे आसानी से संपीड़ित हो जाते हैं"
+          ],
+          "solution": "ठोसों में निश्चित आयतन और आकृति होती है क्योंकि उनके कण निकट रहते हैं और एक निश्चित स्थिति में रहते हैं। द्रव बर्तन की आकृति ले लेते हैं, और गैसों में न तो निश्चित आयतन होता है और न ही निश्चित आकृति होती है। ठोस आसानी से संपीड़ित नहीं होते हैं क्योंकि उनके कण पहले से ही निकट होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard scientific terminology appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते घन पदार्थांचे गुणधर्म आहे?",
+          "choices": [
+            "त्यांना निश्चित आयतन आणि आकृती असते",
+            "त्यांना निश्चित आयतन किंवा आकृती नसते",
+            "ते त्यांना ठेवलेल्या बरोबरीच्या आकृती घेतात",
+            "ते सहज दाबले जाऊ शकतात"
+          ],
+          "solution": "घन पदार्थांना निश्चित आयतन आणि आकृती असते कारण त्यांचे कण निकट एकमेकांशी बांधलेले असतात आणि निश्चित स्थितीत असतात. द्रव त्यांना ठेवलेल्या बरोबरीच्या आकृती घेतात, आणि वायूंना निश्चित आयतन किंवा आकृती नसते. घन पदार्थ दाबले जाऊ शकत नाहीत कारण त्यांचे कण आधीच जवळ असतात.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses properties of solids with liquids",
+        "Confuses properties of solids with gases",
+        "Misunderstands the behavior of liquids in a container"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as solids have a definite volume and shape. The other options correctly represent properties of liquids or gases, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of gases?",
+      "choices": [
+        "They have a definite volume and shape",
+        "They have a definite volume but not a definite shape",
+        "They have neither a definite volume nor shape",
+        "They are tightly packed and have fixed positions"
+      ],
+      "answerIndex": 2,
+      "solution": "Gases have neither a definite volume nor shape because their particles are far apart and move freely. Solids have a definite volume and shape, and liquids have a definite volume but not a definite shape. Gases are not tightly packed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गैसों का गुण है?",
+          "choices": [
+            "उनका निश्चित आयतन और आकृति होता है",
+            "उनका निश्चित आयतन होता है लेकिन निश्चित आकृति नहीं होती",
+            "उनका न तो निश्चित आयतन होता है और न ही निश्चित आकृति होती है",
+            "वे घने रूप से पैक किए गए होते हैं और निश्चित स्थिति में होते हैं"
+          ],
+          "solution": "गैसों का न तो निश्चित आयतन होता है और न ही निश्चित आकृति होती है क्योंकि उनके कण दूर अलग-अलग होते हैं और मुक्त रूप से घूमते हैं। ठोसों का निश्चित आयतन और आकृति होती है, और द्रवों का निश्चित आयतन होता है लेकिन निश्चित आकृति नहीं होती। गैसें घने रूप से पैक नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वायूंचे लक्षण आहे?",
+          "choices": [
+            "त्यांना निश्चित आकार आणि आकृती आहे",
+            "त्यांना निश्चित आकृती आहे पण निश्चित आकार नाही",
+            "त्यांना निश्चित आकार आणि आकृती दोन्ही नाहीत",
+            "त्यांना घन बसलेले असते आणि निश्चित स्थान असते"
+          ],
+          "solution": "वायू निश्चित आकार आणि आकृती दोन्ही नाहीत कारण त्यांचे कण दूर असतात आणि मुक्तपणे चालतात. घन पदार्थांना निश्चित आकार आणि आकृती असते आणि द्रवांना निश्चित आकार असतो पण आकृती नसते. वायू घन बसलेले नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of solids with gases",
+        "Confuses properties of liquids with gases",
+        null,
+        "Misunderstands the arrangement of gas particles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as gases do not have a definite volume or shape. The solution is sound and matches the correct reasoning. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following prefixes matches with 'giga'?",
+      "choices": [
+        "10^-6",
+        "10^-3",
+        "10^9",
+        "10^6"
+      ],
+      "answerIndex": 2,
+      "solution": "The prefix 'giga' represents a factor of 10^9. '10^-6' corresponds to 'micro', '10^-3' corresponds to 'milli', and '10^6' corresponds to 'mega', making them incorrect for 'giga'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा उपसर्ग 'गिगा' के साथ मेल खाता है?",
+          "choices": [
+            "10^-6",
+            "10^-3",
+            "10^9",
+            "10^6"
+          ],
+          "solution": "उपसर्ग 'गिगा' के लिए 10^9 के कारक होते हैं। '10^-6' के लिए 'माइक्रो' होता है, '10^-3' के लिए 'मिली' होता है, और '10^6' के लिए 'मेगा' होता है, जो 'गिगा' के लिए गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'माइक्रो', 'मिली', and 'मेगा' are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उपसर्ग 'गिगा' शी जुळतो?",
+          "choices": [
+            "10^-6",
+            "10^-3",
+            "10^9",
+            "10^6"
+          ],
+          "solution": "उपसर्ग 'गिगा' हा 10^9 च्या घटकाचा प्रतिनिधित्व करतो. '10^-6' हा 'मायक्रो' शी जुळतो, '10^-3' हा 'मिली' शी जुळतो आणि '10^6' हा 'मेगा' शी जुळतो, जे 'गिगा' शी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses micro with giga",
+        "Confuses milli with giga",
+        null,
+        "Confuses mega with giga"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (10^9) for 'giga'. The author's solution and reasoning are accurate, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 36,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 37,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 38,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to a solid when it is heated?",
+      "choices": [
+        "It becomes a gas directly",
+        "It becomes a liquid and then a gas",
+        "It becomes a liquid and then a solid",
+        "It remains a solid"
+      ],
+      "answerIndex": 1,
+      "solution": "When a solid is heated, it first changes to a liquid and then to a gas. This process is called melting and then vaporization. Solids do not become a gas directly in most cases, and they do not turn back into a solid when heated.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्या होता है जब एक ठोस को गर्म किया जाता है?",
+          "choices": [
+            "यह सीधे गैस में बदल जाता है",
+            "यह तरल में बदल जाता है और फिर गैस में बदल जाता है",
+            "यह तरल में बदल जाता है और फिर ठोस में बदल जाता है",
+            "यह ठोस रहता है"
+          ],
+          "solution": "जब एक ठोस को गर्म किया जाता है, तो यह सबसे पहले तरल में बदल जाता है और फिर गैस में बदल जाता है। इस प्रक्रिया को पिघलना और फिर वाष्पीकरण कहते हैं। अधिकांश मामलों में ठोस सीधे गैस में नहीं बदलता है, और गर्म करने पर यह फिर से ठोस में नहीं बदलता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate scientific terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घन पदार्थाच्या उष्णता घेतल्यानंतर काय होते?",
+          "choices": [
+            "तो थेट वायूमध्ये बदलतो",
+            "तो द्रव आणि नंतर वायूमध्ये बदलतो",
+            "तो द्रव आणि नंतर घनामध्ये बदलतो",
+            "तो घन राहतो"
+          ],
+          "solution": "जेव्हा घन पदार्थ उष्णता घेतो तेव्हा तो सर्वप्रथम द्रव आणि नंतर वायूमध्ये बदलतो. हा प्रक्रिया द्रवीकरण आणि नंतर वाष्पीकरण म्हणून ओळखली जाते. बहुतेक वेळा घन पदार्थ थेट वायूमध्ये बदलत नाहीत आणि ते उष्णता घेत असताना पुन्हा घनामध्ये बदलत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi scientific terms like 'द्रवीकरण' (melting) and 'वाष्पीकरण' (vaporization) used correctly.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes sublimation occurs without a liquid phase",
+        null,
+        "Misunderstands the process of solid to liquid to gas",
+        "Confuses the behavior of solids when heated"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as heating a solid typically results in melting followed by vaporization. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the molecular mass of glucose (C6H12O6)?",
+      "choices": [
+        "180.162 u",
+        "160.162 u",
+        "170.162 u",
+        "190.162 u"
+      ],
+      "answerIndex": 0,
+      "solution": "The molecular mass of glucose is calculated by summing the atomic masses of all the atoms in the molecule. Carbon (C) has an atomic mass of 12.011 u, hydrogen (H) has 1.008 u, and oxygen (O) has 16.00 u. For C6H12O6, the calculation is: (6 × 12.011 u) + (12 × 1.008 u) + (6 × 16.00 u) = 72.066 u + 12.096 u + 96.00 u = 180.162 u. The other options have incorrect sums or values.",
+      "checkExpr": "6*12.011+12*1.008+6*16.00",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ग्लूकोज (C6H12O6) का अणु द्रव्यमान क्या है?",
+          "choices": [
+            "180.162 u",
+            "160.162 u",
+            "170.162 u",
+            "190.162 u"
+          ],
+          "solution": "ग्लूकोज का अणु द्रव्यमान अणु में सभी परमाणुओं के परमाणु द्रव्यमानों के योग से गणना की जाती है। कार्बन (C) का परमाणु द्रव्यमान 12.011 u है, हाइड्रोजन (H) का 1.008 u और ऑक्सीजन (O) का 16.00 u है। C6H12O6 के लिए, गणना इस प्रकार है: (6 × 12.011 u) + (12 × 1.008 u) + (6 × 16.00 u) = 72.066 u + 12.096 u + 96.00 u = 180.162 u। अन्य विकल्प गलत योग या मानों के साथ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ग्लूकोज (C6H12O6) चे अणु द्रव्यमान किती आहे?",
+          "choices": [
+            "180.162 u",
+            "160.162 u",
+            "170.162 u",
+            "190.162 u"
+          ],
+          "solution": "ग्लूकोज चे अणु द्रव्यमान अणूमधील सर्व अणूंच्या परमाणू द्रव्यमानांच्या बेरजेने काढले जाते. कार्बन (C) चे परमाणू द्रव्यमान 12.011 u आहे, हायड्रोजन (H) चे 1.008 u आहे आणि ऑक्सीजन (O) चे 16.00 u आहे. C6H12O6 साठी, गणना अशी असते: (6 × 12.011 u) + (12 × 1.008 u) + (6 × 16.00 u) = 72.066 u + 12.096 u + 96.00 u = 180.162 u. इतर विकल्पांमध्ये चुकीच्या बेरजा किंवा मूल्यांचा समावेश आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the atomic mass of oxygen incorrectly",
+        "Uses a lower value for carbon",
+        "Uses a higher value for hydrogen and lower for oxygen without recalculating the total correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The calculation is correct and matches the author's key. The distractors represent plausible errors in atomic mass values or arithmetic.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 24,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 25,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 26,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student measures the mass of a sample as 500 g. Which of the following is the correct SI unit of mass?",
+      "choices": [
+        "Kilogram",
+        "Gram",
+        "Milligram",
+        "Ton"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct SI unit of mass is the kilogram. Gram and milligram are smaller units of mass but not the base SI unit. A ton is a unit of mass used in some countries but is not part of the SI system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक नमूने के द्रव्यमान को 500 ग्राम मापता है। निम्नलिखित में से कौन-सा द्रव्यमान का सही एसआई इकाई है?",
+          "choices": [
+            "किलोग्राम",
+            "ग्राम",
+            "मिलीग्राम",
+            "टन"
+          ],
+          "solution": "द्रव्यमान की सही एसआई इकाई किलोग्राम है। ग्राम और मिलीग्राम द्रव्यमान की छोटी इकाइयाँ हैं लेकिन आधार एसआई इकाई नहीं हैं। टन कुछ देशों में द्रव्यमान की इकाई के रूप में उपयोग की जाती है लेकिन एसआई प्रणाली का हिस्सा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard Indian educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका नमुन्याचे वजन 500 ग्रॅम असे मोजले. खालीलपैकी कोणते वजनाचे योग्य SI एकक आहे?",
+          "choices": [
+            "किलोग्रॅम",
+            "ग्रॅम",
+            "मिलीग्रॅम",
+            "टन"
+          ],
+          "solution": "वजनाचे योग्य SI एकक किलोग्रॅम आहे. ग्रॅम आणि मिलीग्रॅम वजनाचे लहान एकक आहेत परंतु ते मूलभूत SI एकक नाहीत. टन एका देशांमध्ये वजनाचे एकक वापरले जाते परंतु SI प्रणालीचा भाग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the base unit of mass with a smaller unit commonly used in everyday measurements",
+        "Confuses gram with the SI unit of mass",
+        "Confuses milligram with the SI unit of mass and uses a non-SI unit in the options"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the solution correctly identifies the SI unit of mass as the kilogram. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 11,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the formula mass of sodium chloride (NaCl)?",
+      "choices": [
+        "58.5 u",
+        "56.5 u",
+        "57.5 u",
+        "59.5 u"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula mass of sodium chloride is calculated by adding the atomic mass of sodium (Na) and chlorine (Cl). Sodium has an atomic mass of 23.0 u, and chlorine has 35.5 u. So, 23.0 u + 35.5 u = 58.5 u. The other options have incorrect atomic masses or miscalculations.",
+      "checkExpr": "23.0+35.5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोडियम क्लोराइड (NaCl) का सूत्र द्रव्यमान क्या है?",
+          "choices": [
+            "58.5 u",
+            "56.5 u",
+            "57.5 u",
+            "59.5 u"
+          ],
+          "solution": "सोडियम क्लोराइड का सूत्र द्रव्यमान सोडियम (Na) और क्लोरीन (Cl) के परमाणु द्रव्यमान को जोड़कर गणना की जाती है। सोडियम का परमाणु द्रव्यमान 23.0 u है, और क्लोरीन का 35.5 u है। इसलिए, 23.0 u + 35.5 u = 58.5 u। अन्य विकल्प गलत परमाणु द्रव्यमान या गणना त्रुटि के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोडियम क्लोराइड (NaCl) चे फॉर्म्युला द्रव्यमान किती आहे?",
+          "choices": [
+            "58.5 u",
+            "56.5 u",
+            "57.5 u",
+            "59.5 u"
+          ],
+          "solution": "सोडियम क्लोराइड चे फॉर्म्युला द्रव्यमान सोडियम (Na) आणि क्लोरीन (Cl) च्या परमाणु द्रव्यमानाच्या बेरजेने काढले जाते. सोडियम चे परमाणु द्रव्यमान 23.0 u आहे, आणि क्लोरीन चे 35.5 u आहे. म्हणून, 23.0 u + 35.5 u = 58.5 u. इतर विकल्पांमध्ये अयोग्य परमाणु द्रव्यमान किंवा चूकीची गणना आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses an incorrect atomic mass for sodium",
+        "Uses a lower value for chlorine",
+        "Uses a higher value for chlorine without correcting the total properly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct formula mass of NaCl is 23.0 + 35.5 = 58.5 u. The distractors reflect plausible atomic mass errors, making them valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 24,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 25,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech101.pdf",
+          "ordinal": 26,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 1: Some Basic Concepts of Chemistry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:15:52.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

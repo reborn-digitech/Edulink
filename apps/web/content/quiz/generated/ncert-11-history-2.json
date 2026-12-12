@@ -1672,6 +1672,1044 @@
       "generatedAt": "2026-10-21T05:20:53.342Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following empires was established by Alexander?",
+      "choices": [
+        "The Roman Empire",
+        "The Maurya Empire",
+        "The Hellenistic Empire",
+        "The Persian Empire"
+      ],
+      "answerIndex": 2,
+      "solution": "Alexander's conquests led to the creation of an empire that blended Greek and local cultures, known as the Hellenistic Empire. The Roman Empire was founded centuries later by the Romans, the Maurya Empire was established in India by Chandragupta Maurya, and the Persian Empire predated Alexander's reign.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा साम्राज्य अलेक्जेंडर द्वारा स्थापित किया गया था?",
+          "choices": [
+            "रोमन साम्राज्य",
+            "मौर्य साम्राज्य",
+            "हेलेनिस्टिक साम्राज्य",
+            "फारसी साम्राज्य"
+          ],
+          "solution": "अलेक्जेंडर की विजयों ने ग्रीक और स्थानीय संस्कृतियों के मिश्रण से बने एक साम्राज्य के निर्माण का नेतृत्व किया, जिसे हेलेनिस्टिक साम्राज्य कहा जाता है। रोमन साम्राज्य कई शताब्दियों बाद रोमनों द्वारा स्थापित किया गया था, मौर्य साम्राज्य भारत में चंद्रगुप्त मौर्य द्वारा स्थापित किया गया था और फारसी साम्राज्य अलेक्जेंडर के शासन के पहले था।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of standard Hindi terms for historical empires.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते साम्राज्य अलेक्झांडरने स्थापन केले?",
+          "choices": [
+            "रोमन साम्राज्य",
+            "मौर्य साम्राज्य",
+            "हेलेनिस्टिक साम्राज्य",
+            "फारसी साम्राज्य"
+          ],
+          "solution": "अलेक्झांडरच्या विजयांमुळे ग्रीक आणि स्थानिक संस्कृतींचा एक जुळवलेला साम्राज्य तयार झाला, जो हेलेनिस्टिक साम्राज्य म्हणून ओळखला जातो. रोमन साम्राज्य रोमनांद्वारे शतकांनंतर स्थापन केले गेले, मौर्य साम्राज्य भारतात चंद्रगुप्त मौर्याद्वारे स्थापन केले गेले आणि फारसी साम्राज्य अलेक्झांडरच्या राजवटीपूर्वी होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical empires.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the Hellenistic Empire with the Roman Empire",
+        "Confuses the Maurya Empire with Alexander's empire",
+        null,
+        "Confuses Alexander's conquests with those of the Persians, thinking he established the Persian Empire instead of Hellenistic culture"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (The Hellenistic Empire), as Alexander's empire is historically known as the Hellenistic Empire. The author's reasoning is accurate, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is mentioned as a significant event in the history of the Roman Empire?",
+      "choices": [
+        "The invention of the magnetic compass",
+        "The construction of the Colosseum",
+        "The establishment of the Delhi Sultanate",
+        "The conquest of the Maya civilization"
+      ],
+      "answerIndex": 1,
+      "solution": "The construction of the Colosseum is a well-known historical event associated with the Roman Empire, reflecting its architectural and cultural achievements. The magnetic compass was developed much later and is not linked to the Roman Empire. The Delhi Sultanate was a medieval Indian dynasty, and the Maya civilization was in Mesoamerica, unrelated to Roman history.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी रोमन साम्राज्य के इतिहास में एक महत्वपूर्ण घटना के रूप में उल्लिखित है?",
+          "choices": [
+            "चुंबकीय सुई का आविष्कार",
+            "कॉलोसियम का निर्माण",
+            "दिल्ली सल्तनत की स्थापना",
+            "माया सभ्यता का विजय"
+          ],
+          "solution": "कॉलोसियम का निर्माण रोमन साम्राज्य से संबंधित एक प्रसिद्ध ऐतिहासिक घटना है, जो इसकी वास्तुकला और सांस्कृतिक उपलब्धियों के प्रतीक है। चुंबकीय सुई का आविष्कार बाद में हुआ था और रोमन साम्राज्य से जुड़ा नहीं है। दिल्ली सल्तनत एक मध्यकालीन भारतीय राजवंश था, और माया सभ्यता मेसोअमेरिका में रहती थी, जो रोमन इतिहास से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical events and terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता रोमन साम्राज्याच्या इतिहासातील महत्त्वपूर्ण घटना म्हणून उल्लेखिला गेला आहे?",
+          "choices": [
+            "चुंबकीय दिशासूचकाचा शोध",
+            "कॉलेसियम बांधकाम",
+            "दिल्ली सुलतानत स्थापना",
+            "माया संस्कृतीचा विजय"
+          ],
+          "solution": "कॉलेसियम बांधकाम ही रोमन साम्राज्याशी संबंधित लोकप्रिय इतिहासातील घटना आहे, जी त्याच्या वास्तुकला आणि सांस्कृतिक उपलब्धींचे प्रतिनिधित्व करते. चुंबकीय दिशासूचकाचा शोध बर्याच नंतर झाला आणि रोमन साम्राज्याशी जोडला जात नाही. दिल्ली सुलतानत ही मध्ययुगीन भारतीय राजवंश होता आणि माया संस्कृती मेसोअमेरिकामध्ये होती, जी रोमन इतिहासाशी संबंधित नव्हती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the Roman Empire with other historical events",
+        null,
+        "Confusing the Delhi Sultanate with a Roman event due to similar-sounding names and lack of chronological awareness",
+        "Mistakenly links the Delhi Sultanate to the Roman Empire due to its name alone"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (The construction of the Colosseum), as it is a well-known historical event associated with the Roman Empire. The other options are either unrelated or refer to events from different regions or time periods.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "This timeline focuses on kingdoms and empires. Some of these such as the Roman Empire were very large, spreading across three continents. This was also the time when some of the major religious and cultural traditions developed. It was a time when institutions of intellectual activity emerged. Books were written and ideas travelled across continents. Some things that are now part of our everyday lives were used for the first time during this period."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "This timeline focuses on kingdoms and empires. Some of these such as the Roman Empire were very large, spreading across three continents. This was also the time when some of the major religious and cultural traditions developed. It was a time when institutions of intellectual activity emerged. Books were written and ideas travelled across continents. Some things that are now part of our everyday lives were used for the first time during this period."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "This timeline focuses on kingdoms and empires. Some of these such as the Roman Empire were very large, spreading across three continents. This was also the time when some of the major religious and cultural traditions developed. It was a time when institutions of intellectual activity emerged. Books were written and ideas travelled across continents. Some things that are now part of our everyday lives were used for the first time during this period."
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the name of the Mongol courier system?",
+      "choices": [
+        "Yam",
+        "Qubcur",
+        "Paiza",
+        "Gerege"
+      ],
+      "answerIndex": 0,
+      "solution": "The Mongol courier system was called the 'yam,' which allowed for rapid communication across their vast empire. 'Qubcur' refers to a tax, while 'Paiza' and 'Gerege' were documents granting safe passage, not a system for couriers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मंगोल डिलीवरी प्रणाली का नाम क्या था?",
+          "choices": [
+            "याम",
+            "कुबचूर",
+            "पैजा",
+            "गेरेगे"
+          ],
+          "solution": "मंगोल डिलीवरी प्रणाली को 'याम' कहा जाता था, जिसके माध्यम से उनके विशाल साम्राज्य में तेजी से संचार संभव हो गया। 'कुबचूर' एक कर था, जबकि 'पैजा' और 'गेरेगे' सुरक्षित पास के लिए दस्तावेज थे, डिलीवरी के लिए एक प्रणाली नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मंगोल पत्ता व्यवस्थेचे नाव काय होते?",
+          "choices": [
+            "याम",
+            "कुबचूर",
+            "पैजा",
+            "गेरेगे"
+          ],
+          "solution": "मंगोल पत्ता व्यवस्था 'याम' म्हणून ओळखली जात होती, जी त्यांच्या मोठ्या साम्राज्यात वेगवान संदेश वितरणासाठी वापरली जात होती. 'कुबचूर' हा एक शुल्क आहे, तर 'पैजा' आणि 'गेरेगे' हे सुरक्षित पारगंतीचे पत्र आहेत, पत्ता व्यवस्था नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi equivalents for historical terms. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the courier system with the tax",
+        "Confuses the tax with the courier system",
+        "Confuses the pass with the courier system"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Yam', as it was the actual name of the Mongol courier system. The other options are correctly identified as taxes or passes, not the courier system itself.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 47,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Social, Political and Military Organisation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 48,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Social, Political and Military Organisation"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 49,
+          "pageStart": 44,
+          "pageEnd": 44,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Ghazan Khan’s Speech"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What was the main language of the Roman Empire?",
+      "choices": [
+        "Greek",
+        "Latin",
+        "Persian",
+        "Arabic"
+      ],
+      "answerIndex": 1,
+      "solution": "Latin was the main language of the Roman Empire, as it was the official language used throughout the empire for administration, law, and military purposes. Greek was widely spoken in the eastern provinces but was not the primary language of the empire as a whole. Persian and Arabic were not associated with the Roman Empire's linguistic identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रोमन साम्राज्य की मुख्य भाषा क्या थी?",
+          "choices": [
+            "ग्रीक",
+            "लैटिन",
+            "फारसी",
+            "अरबी"
+          ],
+          "solution": "रोमन साम्राज्य की मुख्य भाषा लैटिन थी, क्योंकि यह साम्राज्य के पूरे क्षेत्र में प्रशासन, कानून और सैन्य उद्देश्यों के लिए आधिकारिक भाषा के रूप में उपयोग की जाती थी। ग्रीक पूर्वी प्रांतों में व्यापक रूप से बोली जाती थी लेकिन साम्राज्य के समग्र के रूप में यह मुख्य भाषा नहीं थी। फारसी और अरबी रोमन साम्राज्य के भाषाई पहचान से जुड़ी नहीं थीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रोमन साम्राज्याची मुख्य भाषा कोणती होती?",
+          "choices": [
+            "ग्रीक",
+            "लॅटिन",
+            "फारसी",
+            "अरबी"
+          ],
+          "solution": "रोमन साम्राज्याची मुख्य भाषा लॅटिन होती, कारण ती साम्राज्याच्या सर्वत्र प्रशासन, कायदा आणि सैन्य उद्देशांसाठी अधिकृत भाषा होती. ग्रीक भाषा पूर्वेकडील प्रांतांमध्ये व्यापकपणे बोलली जात होती परंतु एकूणपणे साम्राज्याची प्राथमिक भाषा नव्हती. फारसी आणि अरबी ह्या रोमन साम्राज्याच्या भाषांच्या ओळखीशी संबंधित नव्हत्या.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the language of the eastern part of the empire with the main language of the entire empire",
+        null,
+        "Confuses the language of the Persian Empire with that of the Roman Empire",
+        "Confuses the languages of other regions with the main language of the Roman Empire"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following statements best explains the role of cities in the Roman Empire?",
+      "choices": [
+        "Cities were the main source of wealth for the empire",
+        "Cities were the main centers of military power",
+        "Cities were the main means through which the empire collected taxes and governed",
+        "Cities were the main places where emperors were chosen"
+      ],
+      "answerIndex": 2,
+      "solution": "Cities were the main means through which the empire collected taxes and governed because they served as administrative hubs where officials managed resources and enforced laws. This allowed the empire to maintain control over its vast territories. The other options are incorrect because wealth and military power were not primarily centered in cities, and emperors were not chosen there.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन रोमन साम्राज्य में शहरों के कार्य की सबसे अच्छी व्याख्या करता है?",
+          "choices": [
+            "शहर साम्राज्य के लिए मुख्य सम्पत्ति के स्रोत थे",
+            "शहर साम्राज्य के सैन्य शक्ति के मुख्य केंद्र थे",
+            "शहर साम्राज्य द्वारा कर वसूल करने और शासन करने के मुख्य साधन थे",
+            "शहर साम्राज्य के सम्राट के चयन के मुख्य स्थान थे"
+          ],
+          "solution": "शहर साम्राज्य द्वारा कर वसूल करने और शासन करने के मुख्य साधन थे क्योंकि वे प्रशासनिक केंद्र थे जहां अधिकारी संसाधनों के प्रबंधन और कानूनों के अनुपालन के लिए जिम्मेदार रहे। इससे साम्राज्य के विस्तारित क्षेत्रों पर नियंत्रण बनाए रखना संभव हुआ। अन्य विकल्प गलत हैं क्योंकि सम्पत्ति और सैन्य शक्ति शहरों में मुख्य रूप से केंद्रित नहीं थीं, और सम्राटों का चयन वहां नहीं किया जाता था।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology and correct answer position. All distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान रोमन साम्राज्यातील शहरांच्या भूमिकेचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "शहरे साम्राज्याच्या मुख्य संपत्तीचे स्रोत होती",
+            "शहरे सैन्य शक्तीचे मुख्य केंद्र होती",
+            "शहरे साम्राज्याने कर गोळा करण्यासाठी आणि शासन करण्यासाठी मुख्य माध्यम होती",
+            "शहरे साम्राज्यातील सम्राट निवडले जाण्याचे मुख्य जागा होती"
+          ],
+          "solution": "शहरे साम्राज्याने कर गोळा करण्यासाठी आणि शासन करण्यासाठी मुख्य माध्यम होती कारण ते प्रशासकीय केंद्र होती जेथे अधिकारी संसाधनांची व्यवस्था करत आणि कायदे लागू करत. हे साम्राज्याला त्याच्या मोठ्या क्षेत्रावर नियंत्रण ठेवण्यास मदत केली. इतर विकल्प अयोग्य आहेत कारण संपत्ती आणि सैन्य शक्ती शहरांमध्ये मुख्यतः केंद्रित नव्हती, आणि सम्राट तेथे निवडले जात नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes cities were the main source of wealth",
+        "Confuses the role of the army with the role of cities",
+        null,
+        "Thinks the emperor was chosen in cities"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as cities were central to the Roman Empire's administration and taxation. The other options reflect common misconceptions about the role of cities in the empire.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "The Early Empire"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "The Emperor Trajan’s Dream – A Conquest of India?"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "The Emperor Trajan’s Dream – A Conquest of India?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why did the Mongols refer to the yasa as 'Genghis Khan's code of law'?",
+      "choices": [
+        "To show that it was a sacred law given by a great leader",
+        "To make it easier for their subjects to understand",
+        "To replace the previous legal systems",
+        "To make it more powerful than other laws"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'To show that it was a sacred law given by a great leader'. The yasa was considered a divine and authoritative set of laws, reinforcing the legitimacy of Genghis Khan's rule. The other options are incorrect because there is no evidence that the yasa was simplified, replaced existing laws, or was inherently more powerful than other legal systems.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मंगोल क्यों 'यासा' को 'गेंगिस खान के कानून के संहिता' कहते थे?",
+          "choices": [
+            "एक महान नेता द्वारा दिए गए धार्मिक कानून को दर्शाने के लिए",
+            "अपने नागरिकों के लिए इसे समझना आसान बनाने के लिए",
+            "पूर्व विधि प्रणालियों को बदलने के लिए",
+            "इसे अन्य कानूनों की तुलना में अधिक शक्तिशाली बनाने के लिए"
+          ],
+          "solution": "सही उत्तर 'एक महान नेता द्वारा दिए गए धार्मिक कानून को दर्शाने के लिए' है। यासा को ईश्वरीय और अधिकारी कानूनों के समूह के रूप में माना जाता था, जो गेंगिस खान के शासन की वैधता को मजबूत करता था। अन्य विकल्प गलत हैं क्योंकि यासा को सरल बनाए जाने के कोई प्रमाण नहीं है, पूर्व विधि प्रणालियों को बदल दिया गया था, या अन्य कानूनों की तुलना में इसकी शक्ति अधिक थी।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मंगोल का यासा ला 'गेंगिस खानचे कायद्याचे संहिता' म्हणतात?",
+          "choices": [
+            "एक महान नेत्याने दिलेले धार्मिक कायदा दर्शविण्यासाठी",
+            "त्यांच्या नागरिकांना समजून घेणे सोपे करण्यासाठी",
+            "मूळ कायदेव्यवस्था बदलण्यासाठी",
+            "त्याला इतर कायद्यांपेक्षा अधिक शक्तिशाली बनवण्यासाठी"
+          ],
+          "solution": "सही उत्तर 'एक महान नेत्याने दिलेले धार्मिक कायदा दर्शविण्यासाठी' आहे. यासाला ईश्वरी आणि अधिकृत कायद्यांचा संग्रह मानले जात होते, जे गेंगिस खानच्या शासनाची वैधता बलवत ठेवत होते. इतर विकल्प चुकीचे आहेत कारण यासाला सोपे करण्यात आले नव्हते, आधीच्या कायदेव्यवस्था बदलल्या गेल्या नव्हत्या, किंवा इतर कायद्यांपेक्षा ते आत्मसात शक्तिशाली नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the yasa was made easier to understand",
+        "Thinks the yasa replaced previous systems",
+        "Assumes the yasa was more powerful than other laws"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0. The reasoning aligns with the historical context of the Yasa as a sacred law attributed to Genghis Khan, reinforcing his authority and the legitimacy of the Mongol rule. The other options reflect common misconceptions about the purpose and impact of the Yasa.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 50,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Ghazan Khan’s Speech"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 51,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Ghazan Khan’s Speech"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 52,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Conclusion: Situating Genghis Khan and the Mongols in World History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What was one of the main reasons for the collapse of the Western Roman Empire?",
+      "choices": [
+        "Internal dissensions and attacks by tribes",
+        "A failure in trade networks",
+        "A decrease in military strength",
+        "A lack of religious unity"
+      ],
+      "answerIndex": 0,
+      "solution": "The collapse of the Western Roman Empire was significantly influenced by internal conflicts and invasions from various tribes, which weakened its stability and governance. Other factors like trade failures or military decline were present but were not the primary causes. Religious divisions, while they played a role in some aspects, were not the main reason for the empire's fall.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पश्चिमी रोमन साम्राज्य के ढांचे का एक मुख्य कारण क्या था?",
+          "choices": [
+            "आंतरिक असंगति और जातियों द्वारा हमला",
+            "व्यापार नेटवर्क में असफलता",
+            "सैन्य शक्ति में कमी",
+            "धार्मिक एकता की कमी"
+          ],
+          "solution": "पश्चिमी रोमन साम्राज्य के ढांचे के लिए आंतरिक संघर्ष और विभिन्न जातियों द्वारा आक्रमण महत्वपूर्ण रूप से प्रभावित रहे, जिससे इसकी स्थिरता और शासन में कमी आई। व्यापार विफलता या सैन्य कमजोरी जैसे अन्य कारक मौजूद रहे, लेकिन ये मुख्य कारण नहीं रहे। धार्मिक विभाजन ने कुछ पहलुओं में भूमिका निभाई, लेकिन साम्राज्य के ढांचे के लिए यह मुख्य कारण नहीं रहा।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पश्चिम रोमन साम्राज्याच्या पतनाचे एक मुख्य कारण काय होते?",
+          "choices": [
+            "आंतरिक विरोध आणि गटांकडून आक्रमण",
+            "व्यापार नेटवर्कमध्ये अपयश",
+            "सैन्य शक्तीत कमी होणे",
+            "धार्मिक एकात्मतेचा अभाव"
+          ],
+          "solution": "पश्चिम रोमन साम्राज्याच्या पतनावर आंतरिक विरोध आणि विविध गटांकडून आक्रमणांचा महत्त्वपूर्ण प्रभाव पडला, ज्यामुळे त्याची स्थिरता आणि शासन बिघडले. व्यापार नेटवर्कमध्ये अपयश किंवा सैन्य शक्तीत कमी होणे असे इतर कारणे होते परंतु ते मुख्य कारणे नव्हते. धार्मिक विभाजनाचा असे काही अंशांमध्ये भाग होता, परंतु साम्राज्याच्या पतनाचे मुख्य कारण नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cause of the collapse with the failure of trade networks, which is not directly stated as the main cause",
+        "Confuses the cause of the collapse with a decrease in military strength, which is not directly stated as the main cause",
+        "Confuses the cause of the collapse with a lack of religious unity, which is not directly stated as the main cause"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as internal dissensions and external attacks by tribes are widely recognized as key factors in the fall of the Western Roman Empire. The other options, while potentially related to broader issues, are not presented as the main reasons in the author's solution.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What does the incident of 'Abdullah Khan' praying at the festival ground suggest about the yasa?",
+      "choices": [
+        "It was a tool for religious persecution",
+        "It was used to justify Mongol dominance over Muslims",
+        "It was a flexible code that could be interpreted in different ways",
+        "It was a sacred law that could not be altered"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'It was a flexible code that could be interpreted in different ways'. The incident of 'Abdullah Khan' praying at the festival ground suggests that the yasa allowed for varying applications depending on context. The other options are incorrect because there is no evidence of religious persecution, Mongol dominance, or an unchangeable law in the event described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अब्दुल्लाह खान के त्योहार के मैदान में प्रार्थना करने की घटना यासा के बारे में क्या संकेत देती है?",
+          "choices": [
+            "यह धार्मिक अत्याचार के लिए एक साधन था",
+            "यह मंगोल विजय के लिए एक आधार बनाया गया था",
+            "यह एक लचीला कोड था जिसकी विभिन्न तरीकों से व्याख्या की जा सकती थी",
+            "यह एक पवित्र कानून था जिसे बदला नहीं जा सकता था"
+          ],
+          "solution": "सही उत्तर 'यह एक लचीला कोड था जिसकी विभिन्न तरीकों से व्याख्या की जा सकती थी' है। 'अब्दुल्लाह खान' के त्योहार के मैदान में प्रार्थना करने की घटना यह संकेत देती है कि यासा संदर्भ के आधार पर अलग-अलग अनुप्रयोगों की अनुमति देता था। अन्य विकल्प गलत हैं क्योंकि वर्णित घटना में धार्मिक अत्याचार, मंगोल विजय या अपरिवर्तनीय कानून के कोई सबूत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "यासाच्या बाबतीत 'अब्दुल्लाह खान' च्या उत्सव मैदानावर प्रार्थना करण्याचा घटना काय सुचवतो?",
+          "choices": [
+            "तो धार्मिक अत्याचाराचा एक साधन होता",
+            "तो मंगोल वर्चस्वाच्या निर्देशाने मुस्लिमांवर वापरला जात होता",
+            "तो लचका कोड होता जो विविध प्रकारे व्याख्यात केला जाऊ शकत होता",
+            "तो अपरिवर्तनीय कायदा होता जो बदलू शकत नव्हता"
+          ],
+          "solution": "सही उत्तर 'तो लचका कोड होता जो विविध प्रकारे व्याख्यात केला जाऊ शकत होता' आहे. 'अब्दुल्लाह खान' च्या उत्सव मैदानावर प्रार्थना करण्याचा घटना यासाने विविध अर्थांमध्ये व्याख्यात केले जाऊ शकत असल्याचे सुचवते. इतर विकल्प चुकीचे आहेत कारण उल्लेखित घटनेमध्ये धार्मिक अत्याचाराचे, मंगोल वर्चस्वाचे किंवा अपरिवर्तनीय कायद्याचे कोणतेही पुरावे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the yasa as a tool for persecution",
+        "Incorrectly assumes the yasa was used for Mongol dominance",
+        null,
+        "Believes the yasa was fixed and unchangeable"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the yasa was flexible, as shown by its varied application. The reasoning for the other options aligns with common misconceptions about the yasa.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 50,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Ghazan Khan’s Speech"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 51,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Ghazan Khan’s Speech"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 52,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Conclusion: Situating Genghis Khan and the Mongols in World History"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following empires is described as having been established by pastoral people?",
+      "choices": [
+        "The Roman Empire",
+        "The Maurya Empire",
+        "The Sassanid Empire",
+        "The Mongol Empire"
+      ],
+      "answerIndex": 3,
+      "solution": "The Mongol Empire is the correct answer because it was established and sustained by nomadic pastoral people who used their mobility and military strategies to control vast territories. The Roman Empire was a classical civilization centered on urban and agricultural societies, the Maurya Empire was an Indian empire rooted in agrarian structures, and the Sassanid Empire was a Persian empire with a strong centralized administration, none of which were primarily based on pastoral lifestyles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित साम्राज्यों में से कौन-सा चरागाह लोगों द्वारा स्थापित किया गया था?",
+          "choices": [
+            "रोमन साम्राज्य",
+            "मौर्य साम्राज्य",
+            "सासानी साम्राज्य",
+            "मंगोल साम्राज्य"
+          ],
+          "solution": "मंगोल साम्राज्य सही उत्तर है क्योंकि इसकी स्थापना और बरकरार रखने में नौगांव चरागाह लोगों ने अपनी गतिशीलता और सैन्य रणनीति का उपयोग किया था। रोमन साम्राज्य एक पाश्चात्य सभ्यता थी जो शहरी और कृषि समाजों पर केंद्रित थी, मौर्य साम्राज्य एक भारतीय साम्राज्य था जो कृषि संरचनाओं पर आधारित था, और सासानी साम्राज्य एक पारसी साम्राज्य था जिसमें मजबूत केंद्रीकृत प्रशासन था, जिनमें से कोई भी मुख्य रूप से चरागाह जीवन शैली पर आधारित नहीं था।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology for historical empires.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते साम्राज्य शेती करणारे लोक बनवलेले मानले जाते?",
+          "choices": [
+            "रोमन साम्राज्य",
+            "मौर्य साम्राज्य",
+            "सासानिड साम्राज्य",
+            "मंगोल साम्राज्य"
+          ],
+          "solution": "मंगोल साम्राज्य हा बरोबर उत्तर आहे कारण ते नॉमॅडिक शेती करणारे लोक बनवलेले होते जे त्यांच्या गतिशीलतेच्या आणि सैन्य रणनीतीच्या वापराने विस्तीर्ण क्षेत्रांचा नियंत्रण केला. रोमन साम्राज्य हे शहरी आणि शेती आधारित संस्कृतीवर आधारित होते, मौर्य साम्राज्य हे भारतीय साम्राज्य होते जे शेती आधारित संरचनांवर आधारित होते आणि सासानिड साम्राज्य हे पारसी साम्राज्य होते ज्याची एक शक्तिशाली केंद्रीकृत व्यवस्था होती, ज्यापैकी कोणाचेही मुख्यतः शेती आधारित जीवनशैली नव्हती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical empires.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that the Romans were pastoral people due to their early origins in the Italian countryside",
+        "Confuses the Maurya Empire with a pastoral empire due to its Indian origin and perceived nomadic influence",
+        "Confusing the Sassanid Empire with a nomadic or pastoral origin, when it was actually a centralized, sedentary empire.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The Mongol Empire was indeed established by nomadic pastoral people, while the other options were not. The author's reasoning for the distractors reflects common misconceptions about the origins of these empires.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: empires",
+            "An Empire Across Three Continents"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best describes the outcome of Genghis Khan's military campaigns in the regions of Transoxiana and Khwarazm?",
+      "choices": [
+        "The Mongols completely destroyed only a few cities and spared most of the population",
+        "The cities of Transoxiana and Khwarazm were completely destroyed and their populations massacred",
+        "The Mongols established permanent settlements and integrated the local population into their military",
+        "The Mongols quickly retreated after facing strong resistance from local forces"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is supported by historical accounts of the Mongol campaigns, which included the destruction of cities and large-scale massacres, such as the reported killing of 1.7 million people at Nishapur. The other options are incorrect because there is no evidence that the Mongols spared most of the population, established permanent settlements, or quickly retreated after facing resistance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ट्रांसऑक्सियाना और ख्वारज़म के क्षेत्रों में गेंगही खान के सैन्य अभियानों के परिणाम का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "मंगोल केवल कुछ शहरों को पूरी तरह नष्ट कर दिया और अधिकांश आबादी को बचा लिया",
+            "ट्रांसऑक्सियाना और ख्वारज़म के शहर बर्बाद कर दिए गए और उनकी आबादी को मार डाला गया",
+            "मंगोल स्थायी बस्तियां स्थापित कर दीं और स्थानीय आबादी को अपनी सेना में शामिल कर लिया",
+            "स्थानीय बलों के मजबूत प्रतिरोध के बाद मंगोल तेजी से पीछे हट गए"
+          ],
+          "solution": "सही विकल्प ऐतिहासिक गवाही के समर्थन में है जो मंगोल अभियानों के साथ-साथ शहरों के नाश और बड़े पैमाने पर हत्याओं के साथ-साथ निशापुर में 1.7 मिलियन लोगों के हत्या की रिपोर्ट के साथ है। अन्य विकल्प गलत हैं क्योंकि कोई साक्ष्य नहीं है कि मंगोल अधिकांश आबादी को बचा लिया, स्थायी बस्तियां स्थापित कर दीं या प्रतिरोध के बाद तेजी से पीछे हट गए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (1). The distractors remain incorrect in the Hindi version, and the technical terms used are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ट्रान्सोक्सियाना आणि ख्वारझमच्या प्रदेशात गेंगिस खानच्या सैन्य कारवाईंच्या निकालाचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "मंगोल फक्त काही शहरे नष्ट केली आणि बहुतेक लोकांना बचावले",
+            "ट्रान्सोक्सियाना आणि ख्वारझमची शहरे पूर्णपणे नष्ट करण्यात आली आणि त्यांच्या लोकसंख्येचा विनाश करण्यात आला",
+            "मंगोल नियत बस्ती स्थापन केल्या आणि स्थानिक लोकांना त्यांच्या सैन्यात समाविष्ट केले",
+            "स्थानिक बलाच्या तीव्र प्रतिकाराने भितीने मंगोल लवकर परत गेले"
+          ],
+          "solution": "हे बरोबर विकल्प इतिहासातील मंगोल कारवाईंच्या समर्थनाने आहे, ज्यामध्ये शहरांचे नाश आणि निश्चितपणे मोठ्या प्रमाणात खून झाला, जसे की निशापूरमध्ये 1.7 दशलक्ष लोकांच्या हत्येची अहवाल. इतर विकल्प चुकीचे आहेत कारण असे कोणतेही पुरावे नाहीत की मंगोल बहुतेक लोकांना बचावले, नियत बस्ती स्थापन केल्या किंवा प्रतिकाराने भितीने लवकर परत गेले.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical events and military terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that the Mongols were not as destructive as historical accounts suggest",
+        null,
+        "Believes the Mongols assimilated local populations rather than destroying them",
+        "Believes Mongols were easily repelled by local defenses despite historical evidence of their dominance"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the passage supports the idea of complete destruction and mass killing. The author's reasoning for the other options aligns with common misconceptions about the Mongols.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 40,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "The Career of Genghis Khan"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 41,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Estimated Extent of Mongol Destruction"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs102.pdf",
+          "ordinal": 42,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 2: empires",
+            "Timeline ii",
+            "Estimated Extent of Mongol Destruction"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:08:25.442Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

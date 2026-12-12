@@ -1,0 +1,755 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 12 — Trigonometry",
+  "name": "Trigonometry",
+  "slug": "balbharati-maths-10-trigonometry",
+  "summary": "This chapter covers various trigonometry problems and their solutions.",
+  "position": 12,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 12 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 6) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 12 - त्रिकोणमिति",
+      "summary": "इस अध्याय में विभिन्न त्रिकोणमिति के समस्याओं और उनके हल का अध्ययन किया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 12 - त्रिकोणमिती",
+      "summary": "हा अध्याय विविध त्रिकोणमितीय समस्यांचे उपाय आणि त्यांचे उपाय शाळा मध्ये अभ्यास केले गेले आहेत."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T18:44:33.081Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the reciprocal of the sine ratio called?",
+      "choices": [
+        "Cosecant",
+        "Secant",
+        "Tangent",
+        "Cotangent"
+      ],
+      "answerIndex": 0,
+      "solution": "The reciprocal of the sine ratio is called cosecant. This is because cosecant is defined as 1 divided by sine, making it the multiplicative inverse. Secant is the reciprocal of cosine, tangent is sine divided by cosine, and cotangent is the reciprocal of tangent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ज्या अनुपात का व्युत्क्रम क्या कहलाता है?",
+          "choices": [
+            "कोसेकेंट",
+            "सेकेंट",
+            "स्पर्शज्या",
+            "कोटेंजेंट"
+          ],
+          "solution": "ज्या अनुपात का व्युत्क्रम कोसेकेंट कहलाता है। ऐसा इसलिए क्योंकि कोसेकेंट को ज्या के 1 भाग के रूप में परिभाषित किया गया है, जो गुणात्मक व्युत्क्रम है। सेकेंट कोसाइन का व्युत्क्रम है, स्पर्शज्या ज्या के भाग के रूप में परिभाषित है, और कोटेंजेंट स्पर्शज्या का व्युत्क्रम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जिन अनुपाताचा व्युत्क्रम काय म्हणतात?",
+          "choices": [
+            "कोसेकंट",
+            "सेकंट",
+            "टॅंजेंट",
+            "कोटॅंजेंट"
+          ],
+          "solution": "जिन अनुपाताचा व्युत्क्रम कोसेकंट म्हणतात. हे कारण कोसेकंट जिनच्या 1 च्या भागात विभाजित केल्यामुळे ते गुणाकारात्मक व्युत्क्रम बनते. सेकंट कोसाइनचा व्युत्क्रम आहे, टॅंजेंट साइन भागिले कोसाइन आहे आणि कोटॅंजेंट टॅंजेंटचा व्युत्क्रम आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in a Marathi-medium math context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses cosecant with secant",
+        "Confuses cosecant with tangent",
+        "Confuses cosecant with cotangent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of trigonometric identities. The correct answer is 'Cosecant' and the reasoning provided by the author is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 62,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 63,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is 1 + tan²θ equal to?",
+      "choices": [
+        "cot²θ",
+        "sec²θ",
+        "cosec²θ",
+        "tan²θ"
+      ],
+      "answerIndex": 1,
+      "solution": "1 + tan²θ is equal to sec²θ according to the Pythagorean identity in trigonometry. The option 'cot²θ' is incorrect because it is the reciprocal of tan²θ. The option 'cosec²θ' is incorrect because it is the identity for 1 + cot²θ. The option 'tan²θ' is incorrect because it does not include the 1 in the expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1 + tan²θ किसके बराबर होता है?",
+          "choices": [
+            "cot²θ",
+            "sec²θ",
+            "cosec²θ",
+            "tan²θ"
+          ],
+          "solution": "त्रिकोणमिति में पाइथागोरस पहचान के अनुसार 1 + tan²θ, sec²θ के बराबर होता है। विकल्प 'cot²θ' गलत है क्योंकि यह tan²θ का व्युत्क्रम है। विकल्प 'cosec²θ' गलत है क्योंकि यह 1 + cot²θ के लिए पहचान है। विकल्प 'tan²θ' गलत है क्योंकि यह व्यंजक में 1 को शामिल नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard trigonometric terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 + tan²θ किंवा किती बरोबर आहे?",
+          "choices": [
+            "cot²θ",
+            "sec²θ",
+            "cosec²θ",
+            "tan²θ"
+          ],
+          "solution": "त्रिकोणमितीमधील पायथागोरस अभेदानुसार 1 + tan²θ ला sec²θ बरोबर आहे. 'cot²θ' अपूर्णांक tan²θ चा अपूर्णांक आहे म्हणून चूक आहे. 'cosec²θ' 1 + cot²θ चा अभेद आहे म्हणून चूक आहे. 'tan²θ' 1 चा समावेश नसल्यामुळे चूक आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate trigonometric terminology as taught in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the identity with cot squared",
+        null,
+        "confuses the identity with cosec squared",
+        "confuses the identity with tan squared"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is sec²θ, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 65,
+          "pageStart": 142,
+          "pageEnd": 144,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 66,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 67,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which trigonometric identity is used to find the value of cosq when sinq is given?",
+      "choices": [
+        "sin²θ + cos²θ = 1",
+        "sinθ + cosθ = 1",
+        "tanθ = cosθ/sinθ",
+        "secθ = cosθ/sinθ"
+      ],
+      "answerIndex": 0,
+      "solution": "The identity sin²θ + cos²θ = 1 is used to find the value of cosθ when sinθ is given. The other options are valid identities but not directly used for this purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी त्रिकोणमितीय सर्वसमिका का उपयोग sinθ दिया जाने पर cosθ के मान को ज्ञात करने के लिए किया जाता है?",
+          "choices": [
+            "sin²θ + cos²θ = 1",
+            "sinθ + cosθ = 1",
+            "tanθ = cosθ/sinθ",
+            "secθ = cosθ/sinθ"
+          ],
+          "solution": "sin²θ + cos²θ = 1 सर्वसमिका का उपयोग sinθ दिया जाने पर cosθ के मान को ज्ञात करने के लिए किया जाता है। अन्य विकल्प सही सर्वसमिकाएँ हैं लेकिन इस उद्देश्य के लिए सीधे उपयोग नहीं की जाती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोसाइन ची किंमत शोधण्यासाठी साइन ची किंमत दिलेली असताना कोणती त्रिकोणमितीय ओळख वापरली जाते?",
+          "choices": [
+            "सिन²थेटा + कॉस²थेटा = 1",
+            "सिनथेटा + कॉसथेटा = 1",
+            "टॅनथेटा = कॉसथेटा/सिनथेटा",
+            "सेकथेटा = कॉसथेटा/सिनथेटा"
+          ],
+          "solution": "सिन²थेटा + कॉस²थेटा = 1 ओळख वापरली जाते जेव्हा सिनथेटा दिलेला असतो आणि कॉसथेटा शोधायचा असतो. इतर पर्याय वैध ओळखी आहेत पण ह्या उद्देशासाठी थेट वापरल्या जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that trigonometric functions can be added directly like algebraic terms",
+        "confuses the reciprocal of the tangent identity",
+        "Confuses reciprocal and quotient identities"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct identity is sin²θ + cos²θ = 1, which directly relates sinθ and cosθ. The other options are either incorrect identities or not useful for solving for cosθ when sinθ is known.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 68,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Trigonometry",
+            "Problem set 6"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If sinθ = 20/29, what is the value of cosθ?",
+      "choices": [
+        "21/29",
+        "20/21",
+        "21/20",
+        "29/21"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 21/29. Using the Pythagorean identity sin²θ + cos²θ = 1, we know sinθ = 20/29. So, cos²θ = 1 - (20/29)² = 1 - 400/841 = 441/841. Taking the square root gives cosθ = 21/29. The other options result from incorrect calculations or misapplication of the identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sinθ = 20/29 है, तो cosθ का मान क्या है?",
+          "choices": [
+            "21/29",
+            "20/21",
+            "21/20",
+            "29/21"
+          ],
+          "solution": "सही उत्तर 21/29 है। पाइथागोरस पहचान sin²θ + cos²θ = 1 का उपयोग करके, हम जानते हैं कि sinθ = 20/29 है। इसलिए, cos²θ = 1 - (20/29)² = 1 - 400/841 = 441/841। वर्गमूल लेने पर cosθ = 21/29 प्राप्त होता है। अन्य विकल्प गलत गणना या पहचान के गलत उपयोग के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sinθ = 20/29 असेल, तर cosθ ची किंमत काय असेल?",
+          "choices": [
+            "21/29",
+            "20/21",
+            "21/20",
+            "29/21"
+          ],
+          "solution": "बरोबर उत्तर 21/29 आहे. पायथागोरस अभेद sin²θ + cos²θ = 1 चा वापर करून, आम्हाला sinθ = 20/29 माहित आहे. म्हणून, cos²θ = 1 - (20/29)² = 1 - 400/841 = 441/841. वर्गमूळ घेतल्यास cosθ = 21/29 मिळते. इतर उत्तरांमध्ये चुकीच्या गणना किंवा अभेदाच्या चुकीच्या अॅप्लिकेशनमुळे उत्तर मिळते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the numerator and denominator in the Pythagorean identity",
+        "Incorrectly uses the value of sinθ as the denominator",
+        "Incorrectly uses the value of sinθ as the numerator in the denominator of cosθ's fraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Pythagorean identity and arrives at the correct answer. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 62,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 63,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If secθ = 13/12, what is the value of sinθ?",
+      "choices": [
+        "5/13",
+        "12/13",
+        "13/5",
+        "12/5"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the identity sec²θ - tan²θ = 1, we find tanθ = 5/12. Then, using the identity sin²θ + cos²θ = 1, we find sinθ = 5/13. The other options are incorrect calculations or misunderstandings.",
+      "checkExpr": "5/13",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि secθ = 13/12 है, तो sinθ का मान क्या है?",
+          "choices": [
+            "5/13",
+            "12/13",
+            "13/5",
+            "12/5"
+          ],
+          "solution": "पहचान sec²θ - tan²θ = 1 का उपयोग करके हम tanθ = 5/12 पाते हैं। फिर पहचान sin²θ + cos²θ = 1 का उपयोग करके हम sinθ = 5/13 पाते हैं। अन्य विकल्प गलत गणना या गलत समझ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर secθ = 13/12 असेल, तर sinθ ची किंमत काय असेल?",
+          "choices": [
+            "5/13",
+            "12/13",
+            "13/5",
+            "12/5"
+          ],
+          "solution": "संबंध sec²θ - tan²θ = 1 वापरून, आम्ही tanθ = 5/12 शोधतो. नंतर संबंध sin²θ + cos²θ = 1 वापरून, आम्ही sinθ = 5/13 शोधतो. इतर विकल्प चुकीच्या गणना किंवा चूकीच्या समजांमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for trigonometric functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the adjacent side with the hypotenuse in the right triangle",
+        "confuses the value of cosθ with sinθ",
+        "makes an error in the Pythagorean identity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Using secθ = 13/12, we find cosθ = 12/13, then use sin²θ + cos²θ = 1 to find sinθ = 5/13. The other options reflect common misconceptions about trigonometric identities and triangle sides.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 68,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "6. Trigonometry",
+            "Problem set 6"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a right-angled triangle, if sin q = 3/5, what is the value of cos q?",
+      "choices": [
+        "4/5",
+        "3/5",
+        "5/4",
+        "3/4"
+      ],
+      "answerIndex": 0,
+      "solution": "If sin q = 3/5, then the opposite side is 3 and the hypotenuse is 5. Using the Pythagorean theorem, the adjacent side is 4, so cos q = adjacent/hypotenuse = 4/5. This is based on the fundamental trigonometric identity sin²q + cos²q = 1. The other options are incorrect because cos q is not 3/5, 5/4, or 5/3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, यदि sin q = 3/5 है, तो cos q का मान क्या है?",
+          "choices": [
+            "4/5",
+            "3/5",
+            "5/4",
+            "3/4"
+          ],
+          "solution": "यदि sin q = 3/5 है, तो विपरीत भुजा 3 है और कर्ण 5 है। पाइथागोरस प्रमेय के उपयोग से, समीप भुजा 4 है, अतः cos q = समीप भुजा/कर्ण = 4/5। यह मूल त्रिकोणमितीय सर्वसमिका sin²q + cos²q = 1 पर आधारित है। अन्य विकल्प गलत हैं क्योंकि cos q, 3/5, 5/4 या 5/3 नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, जर sin q = 3/5 असेल, तर cos q ची किंमत काय असेल?",
+          "choices": [
+            "4/5",
+            "3/5",
+            "5/4",
+            "3/4"
+          ],
+          "solution": "जर sin q = 3/5 असेल, तर विरुद्ध बाजू 3 आहे आणि कर्ण 5 आहे. पायथागोरसच्या प्रमेयानुसार, जवळची बाजू 4 आहे, म्हणून cos q = जवळची बाजू/कर्ण = 4/5. हे मूलभूत त्रिकोणमितीय ओळखीवर आधारित आहे sin²q + cos²q = 1. इतर विकल्प चुकीचे आहेत कारण cos q 3/5, 5/4 किंवा 5/3 नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for trigonometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sin q with cos q",
+        "Thinks cos q is hypotenuse/adjacent",
+        "Confuses the sides of the triangle, using the opposite side instead of the adjacent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the trigonometric identity. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 62,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 63,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a right-angled triangle, if the hypotenuse is 25 and one side is 7, what is the value of tanθ?",
+      "choices": [
+        "24/7",
+        "7/24",
+        "25/24",
+        "24/25"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 24/7. Using the Pythagorean theorem, the other side is √(25² - 7²) = √(625 - 49) = √576 = 24. Therefore, tanθ = opposite/adjacent = 24/7. The other options result from incorrect use of the Pythagorean theorem or misinterpreting the sides.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, यदि कर्ण 25 है और एक भुजा 7 है, तो tanθ का मान क्या है?",
+          "choices": [
+            "24/7",
+            "7/24",
+            "25/24",
+            "24/25"
+          ],
+          "solution": "सही उत्तर 24/7 है। पाइथागोरस प्रमेय का उपयोग करके, अन्य भुजा √(25² - 7²) = √(625 - 49) = √576 = 24 है। इसलिए, tanθ = विपरीत/समीप = 24/7। अन्य विकल्प पाइथागोरस प्रमेय के गलत उपयोग या भुजाओं के गलत व्याख्या के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, जर कर्ण 25 आणि एक बाजू 7 असेल, तर tanθ ची किंमत काय असेल?",
+          "choices": [
+            "24/7",
+            "7/24",
+            "25/24",
+            "24/25"
+          ],
+          "solution": "बरोबर उत्तर 24/7 आहे. पायथागोरसच्या प्रमेयाचा वापर करून, इतर बाजू √(25² - 7²) = √(625 - 49) = √576 = 24 आहे. म्हणून, tanθ = विरुद्ध/समीप = 24/7. इतर उत्तरे पायथागोरसच्या प्रमेयाच्या चुकीच्या वापरामुळे किंवा बाजूंच्या चुकीच्या व्याख्येमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Correctly calculates the third side but misidentifies the opposite and adjacent sides",
+        "Confuses the adjacent and opposite sides in the tanθ formula",
+        "Incorrectly uses the hypotenuse as the numerator in the tanθ ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The Pythagorean theorem is applied properly, and the identification of the opposite and adjacent sides leads to the correct tanθ = 24/7. The distractors reflect common misconceptions about trigonometric ratios and side identification.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 62,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 63,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If tan q = 3/4, what is the value of sec q?",
+      "choices": [
+        "5/4",
+        "4/3",
+        "3/4",
+        "5/3"
+      ],
+      "answerIndex": 0,
+      "solution": "If tan q = 3/4, then the opposite side is 3 and the adjacent side is 4. Using the Pythagorean theorem, the hypotenuse is 5, so sec q = hypotenuse/adjacent = 5/4. This is based on the fundamental trigonometric identity 1 + tan²q = sec²q. The other options are incorrect because sec q is not 4/3, 3/4, or 5/3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि tan q = 3/4 है, तो sec q का मान क्या है?",
+          "choices": [
+            "5/4",
+            "4/3",
+            "3/4",
+            "5/3"
+          ],
+          "solution": "यदि tan q = 3/4 है, तो विपरीत भुजा 3 और समीपवर्ती भुजा 4 है। पाइथागोरस प्रमेय के उपयोग से कर्ण 5 है, अतः sec q = कर्ण/समीपवर्ती = 5/4। यह मूल त्रिकोणमितीय सर्वसमिका 1 + tan²q = sec²q पर आधारित है। अन्य विकल्प गलत हैं क्योंकि sec q, 4/3, 3/4 या 5/3 नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "tan q = 3/4 असल्यास sec q ची किंमत काय असेल?",
+          "choices": [
+            "5/4",
+            "4/3",
+            "3/4",
+            "5/3"
+          ],
+          "solution": "tan q = 3/4 असल्यास विरुद्ध बाजू 3 आणि समांतर बाजू 4 असते. पायथागोरसच्या प्रमेयानुसार, कर्ण 5 असतो, म्हणून sec q = कर्ण/समांतर = 5/4. हे मूलभूत त्रिकोणमितीय ओळखीवर आधारित आहे 1 + tan²q = sec²q. इतर विकल्प चुकीचे आहेत कारण sec q 4/3, 3/4 किंवा 5/3 नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sec q with 1/tan q",
+        "Confuses sec q with 1/tan q",
+        "Thinks sec q is hypotenuse/opposite"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the trigonometric identity. The correct answer is 5/4, and the reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 62,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 63,
+          "pageStart": 136,
+          "pageEnd": 138,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 64,
+          "pageStart": 138,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Trigonometry"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:44:33.081Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

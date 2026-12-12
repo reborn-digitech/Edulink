@@ -1829,6 +1829,576 @@
       "generatedAt": "2026-10-23T00:22:11.135Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How much kitchen waste does a family of 4 produce in a year?",
+      "choices": [
+        "30 kg",
+        "35 kg",
+        "420 kg",
+        "4200 kg"
+      ],
+      "answerIndex": 2,
+      "solution": "If a family of 4 produces 35 kg of kitchen waste each month, multiplying that by 12 months gives 420 kg per year. The other options are incorrect because they do not match this calculation. 30 kg is too low, 4200 kg is 10 times too high, and 35 kg is just a monthly amount.",
+      "checkExpr": "12*35",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिवार द्वारा एक वर्ष में कितना रसोई कचरा उत्पन्न होता है?",
+          "choices": [
+            "30 किग्रा",
+            "35 किग्रा",
+            "420 किग्रा",
+            "4200 किग्रा"
+          ],
+          "solution": "यदि एक परिवार 35 किग्रा रसोई कचरा प्रति माह उत्पन्न करता है, तो 12 माह के लिए गुणा करने पर एक वर्ष में 420 किग्रा होता है। अन्य विकल्प गलत हैं क्योंकि ये इस गणना से मेल नहीं खाते। 30 किग्रा बहुत कम है, 4200 किग्रा दस गुना अधिक है, और 35 किग्रा केवल एक माह की राशि है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कुटुंबाने एका वर्षात किती रस्ता कचरा तयार करते?",
+          "choices": [
+            "30 किलोग्राम",
+            "35 किलोग्राम",
+            "420 किलोग्राम",
+            "4200 किलोग्राम"
+          ],
+          "solution": "जर एका कुटुंबाने एका महिन्याला 35 किलोग्राम रस्ता कचरा तयार केला तर त्याचा 12 महिन्यांनी गुणाकार करून एका वर्षाला 420 किलोग्राम रस्ता कचरा मिळतो. इतर पर्याय अयोग्य आहेत कारण ते या गणनेशी जुळत नाहीत. 30 किलोग्राम खूप कमी आहे, 4200 किलोग्राम 10 पट जास्त आहे आणि 35 किलोग्राम महिन्याला एक वजन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'kitchen waste' and correct numerical values.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the monthly waste with the annual waste.",
+        "Chooses the monthly waste directly.",
+        null,
+        "Incorrectly multiplies 35 by 10 instead of 12."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is mathematically sound and correctly calculates 12 × 35 = 420 kg. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What pattern is observed when the number of groups and the group size are interchanged in multiplication?",
+      "choices": [
+        "The total number of items changes.",
+        "The total number of items remains the same.",
+        "The total number of items doubles.",
+        "The total number of items is halved."
+      ],
+      "answerIndex": 1,
+      "solution": "When the number of groups and the group size are interchanged in multiplication, the total number of items remains the same because multiplication is commutative. This means that changing the order of the factors does not change the product. The other options are incorrect because the total does not change, double, or halve when the factors are swapped.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब गुणन में समूहों की संख्या और समूह का आकार आपस में बदल जाते हैं तो कौन सा पैटर्न देखा जाता है?",
+          "choices": [
+            "वस्तुओं की कुल संख्या बदल जाती है।",
+            "वस्तुओं की कुल संख्या एक ही रहती है।",
+            "वस्तुओं की कुल संख्या दुगनी हो जाती है।",
+            "वस्तुओं की कुल संख्या आधी हो जाती है।"
+          ],
+          "solution": "जब गुणन में समूहों की संख्या और समूह का आकार आपस में बदल जाते हैं तो वस्तुओं की कुल संख्या एक ही रहती है क्योंकि गुणन साहचर्य होता है। इसका अर्थ है कि गुणकों के क्रम को बदलने से गुणनफल नहीं बदलता है। अन्य विकल्प गलत हैं क्योंकि जब गुणकों को बदला जाता है तो कुल संख्या नहीं बदलती, न ही दुगनी हो जाती है और न ही आधी हो जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The term 'साहचर्य' (associative) is incorrectly used instead of 'क्रमविनिमेय' (commutative), which is the correct term for the commutative property in mathematics. This is a minor terminology issue but does not affect the overall correctness of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गुणाकारात समूहांची संख्या आणि समूहाचा आकार बदलल्यास कोणता पॅटर्न अवलोकित केला जातो?",
+          "choices": [
+            "वस्तूंची एकूण संख्या बदलते.",
+            "वस्तूंची एकूण संख्या बदलत नाही.",
+            "वस्तूंची एकूण संख्या दुप्पट होते.",
+            "वस्तूंची एकूण संख्या अर्धी होते."
+          ],
+          "solution": "जेव्हा गुणाकारात समूहांची संख्या आणि समूहाचा आकार बदलला जातो, तेव्हा वस्तूंची एकूण संख्या बदलत नाही कारण गुणाकार संबद्ध आहे. हे असे आहे कारण गुणकांच्या क्रमाचे बदलणे गुणाकाराला बदलत नाही. इतर विकल्प अयोग्य आहेत कारण गुणकांच्या बदलाने एकूण संख्या बदलत नाही, दुप्पट होत नाही किंवा अर्धी होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the total number of items changes with the arrangement.",
+        null,
+        "Misunderstands the concept of the commutative property.",
+        "Confuses the commutative property with other mathematical rules."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies the commutative property of multiplication, and the solution aligns with the correct answer. The distractors reflect common misconceptions about multiplication and the commutative property.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 4 × 19 = 76, what is 4 × 20?",
+      "choices": [
+        "76",
+        "80",
+        "84",
+        "90"
+      ],
+      "answerIndex": 1,
+      "solution": "Since 4 × 19 = 76, adding one more 4 gives 4 × 20 = 80. The correct answer is 80 because multiplying by 20 is the same as multiplying by 19 and then adding 4. 76 is the result of 4 × 19, 84 is 4 more than 80, and 90 is 14 more than 80, which does not follow the pattern.",
+      "checkExpr": "4*20",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 × 19 = 76, तो 4 × 20 क्या है?",
+          "choices": [
+            "76",
+            "80",
+            "84",
+            "90"
+          ],
+          "solution": "चूँकि 4 × 19 = 76, एक और 4 जोड़ने से 4 × 20 = 80 प्राप्त होता है। सही उत्तर 80 है क्योंकि 20 से गुणा करना 19 से गुणा करने और फिर 4 जोड़ने के समान है। 76, 4 × 19 के परिणाम है, 84, 80 से 4 अधिक है, और 90, 80 से 14 अधिक है, जो पैटर्न का अनुसरण नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 × 19 = 76 असल्यास 4 × 20 किती?",
+          "choices": [
+            "76",
+            "80",
+            "84",
+            "90"
+          ],
+          "solution": "4 × 19 = 76 असल्यास एक अधिक 4 जोडल्यास 4 × 20 = 80 होते. योग्य उत्तर 80 आहे कारण 20 ने गुणणे हे 19 ने गुणणे आणि नंतर 4 जोडणे यासारखे आहे. 76 हे 4 × 19 चे निकाल आहे, 84 हे 80 पेक्षा 4 अधिक आहे, आणि 90 हे 80 पेक्षा 14 अधिक आहे, जे पॅटर्न अनुसरत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize the relationship between 19 and 20.",
+        null,
+        "Adds the difference incorrectly.",
+        "Confuses multiplication with addition."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward. Since 4 × 19 = 76, adding 4 to 76 gives 4 × 20 = 80. The solution and key are correct. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "How much money does the dairy cooperative earn by selling 125 kg of ghee in a month?",
+      "choices": [
+        "₹71,750",
+        "₹57,400",
+        "₹11,480",
+        "₹3,000"
+      ],
+      "answerIndex": 0,
+      "solution": "The dairy cooperative earns ₹574 for each kilogram of ghee sold. By multiplying this rate by 125 kg, the total earnings are 574 × 125 = ₹71,750. The other options do not result from this correct multiplication and are therefore incorrect.",
+      "checkExpr": "574*125",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक डेयरी सहकारी कितनी राशि एक महीने में 125 किग्रा घी बेचकर कमाती है?",
+          "choices": [
+            "₹71,750",
+            "₹57,400",
+            "₹11,480",
+            "₹3,000"
+          ],
+          "solution": "डेयरी सहकारी प्रति किलोग्राम घी बेचकर ₹574 कमाती है। इस दर को 125 किग्रा से गुणा करके कुल कमाई 574 × 125 = ₹71,750 होती है। अन्य विकल्प इस सही गुणन से प्राप्त नहीं होते और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गोठा सहकारी समितीला एका महिन्यात 125 किलो घी विकल्याने किती पैसे मिळतात?",
+          "choices": [
+            "₹71,750",
+            "₹57,400",
+            "₹11,480",
+            "₹3,000"
+          ],
+          "solution": "गोठा सहकारी समितीला प्रत्येक किलो घी विकल्याने ₹574 मिळतात. हा दर 125 किलो घीने गुणाकार केल्यास एकूण मिळणारे पैसे 574 × 125 = ₹71,750 असतात. इतर विकल्प ह्या योग्य गुणाकारापासून मिळत नाहीत आणि म्हणून अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Miscalculating the price per kg as ₹458 instead of ₹574",
+        "Miscalculating 125 × 57.4 instead of 125 × 574",
+        "Confuses the price per kg with the total quantity sold"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The calculation 574 × 125 = 71,750 is accurate. The distractors reflect plausible errors such as using incorrect prices, decimal placement errors, and confusing price with quantity.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 4,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Using the halving and doubling strategy, what is 25 × 12?",
+      "choices": [
+        "125",
+        "250",
+        "300",
+        "400"
+      ],
+      "answerIndex": 2,
+      "solution": "The halving and doubling strategy involves halving one number and doubling the other. 25 × 12 = (25 × 2) × (12 ÷ 2) = 50 × 6 = 300. This is an efficient way to multiply, especially with numbers like 25. The other options do not follow this strategy correctly.",
+      "checkExpr": "25*12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अर्धन और दोगुना रणनीति का उपयोग करके 25 × 12 क्या है?",
+          "choices": [
+            "125",
+            "250",
+            "300",
+            "400"
+          ],
+          "solution": "अर्धन और दोगुना रणनीति में एक संख्या को आधा करते हैं और दूसरे को दोगुना करते हैं। 25 × 12 = (25 × 2) × (12 ÷ 2) = 50 × 6 = 300। यह गुणा करने के लिए एक कुशल तरीका है, विशेष रूप से 25 जैसी संख्याओं के साथ। अन्य विकल्प इस रणनीति का सही तरीके से अनुसरण नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The mathematical terms used are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हाल्विंग आणि डबलिंग रणनीतीचा वापर करून 25 × 12 किती आहे?",
+          "choices": [
+            "125",
+            "250",
+            "300",
+            "400"
+          ],
+          "solution": "हाल्विंग आणि डबलिंग रणनीतीमध्ये एका संख्येला अर्धा करून आणि दुसर्‍याला दुप्पट करून गुणाकार केला जातो. 25 × 12 = (25 × 2) × (12 ÷ 2) = 50 × 6 = 300. ही गुणाकार करण्याची एक अत्यंत उपयुक्त रणनीती आहे, विशेषतः 25 सारख्या संख्यांसाठी. इतर विकल्प या रणनीतीच्या चुकीच्या अनुसरणामुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical strategies.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks halving 25 gives 12.5 and doubles 12 to 24, then multiplies 12.5 × 24 = 125",
+        "Student incorrectly halves 25 to 12.5 and doubles 12 to 24, then multiplies 12.5 × 24 = 250",
+        null,
+        "Adds instead of multiplying."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the halving and doubling strategy. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 12 × 125 = 1500, what is 12 × 124?",
+      "choices": [
+        "1500 - 12",
+        "1500 - 125",
+        "1500 × 12",
+        "1500 × 125"
+      ],
+      "answerIndex": 0,
+      "solution": "To find 12 × 124, we can subtract one 12 from the result of 12 × 125, since 124 is 125 - 1. Therefore, 12 × 124 = 1500 - 12. The other options either multiply instead of subtract or use the wrong number to subtract.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 12 × 125 = 1500, तो 12 × 124 क्या है?",
+          "choices": [
+            "1500 - 12",
+            "1500 - 125",
+            "1500 × 12",
+            "1500 × 125"
+          ],
+          "solution": "12 × 124 ज्ञात करने के लिए, हम 12 × 125 के परिणाम में एक 12 घटा सकते हैं, क्योंकि 124, 125 - 1 है। अतः 12 × 124 = 1500 - 12। अन्य विकल्प घटाने के बजाय गुणा करते हैं या गलत संख्या घटाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "12 × 125 = 1500 असल्यास 12 × 124 किती?",
+          "choices": [
+            "1500 - 12",
+            "1500 - 125",
+            "1500 × 12",
+            "1500 × 125"
+          ],
+          "solution": "12 × 124 शोधण्यासाठी, आम्ही 12 × 125 च्या निकालापासून एक 12 वजा करू शकतो, कारण 124 हे 125 - 1 आहे. म्हणून, 12 × 124 = 1500 - 12. इतर विकल्पांमध्ये वजा करण्याऐवजी गुणाकार केला गेला आहे किंवा चुकीचा नंबर वजा केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Subtracts the wrong number",
+        "Multiplies instead of subtracts",
+        "Uses the wrong multiplier"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning is sound and aligns with the mathematical relationship between 12 × 125 and 12 × 124.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 6,
+          "pageStart": 15,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 7,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm106.pdf",
+          "ordinal": 8,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 6: The Dairy Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:15:38.607Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

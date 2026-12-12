@@ -1152,6 +1152,898 @@
       "generatedAt": "2026-10-28T16:05:31.932Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the primary function of the nephron?",
+      "choices": [
+        "To produce urine",
+        "To filter blood and form urine",
+        "To store urine",
+        "To transport urine to the bladder"
+      ],
+      "answerIndex": 1,
+      "solution": "The nephron is the functional unit of the kidney and is responsible for filtering blood and forming urine. It performs filtration, reabsorption, and secretion to maintain the body's fluid balance. The other options describe functions of other parts of the excretory system, not the nephron itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा नेफ्रॉन का प्राथमिक कार्य है?",
+          "choices": [
+            "मूत्र का उत्पादन करना",
+            "रक्त का छानना और मूत्र का निर्माण करना",
+            "मूत्र को संग्रहित करना",
+            "मूत्र के परिवहन को बल्लभ में परिवहन करना"
+          ],
+          "solution": "नेफ्रॉन किडनी की क्रियात्मक इकाई है और रक्त का छानना और मूत्र का निर्माण करने के लिए उत्तरदायी है। यह तरल संतुलन को बनाए रखने के लिए छानना, पुनः अवशोषण और स्राव करता है। अन्य विकल्प अन्य उत्सर्जन प्रणाली के भागों के कार्यों का वर्णन करते हैं, नेफ्रॉन के नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते नेफ्रॉनचे प्राथमिक कार्य आहे?",
+          "choices": [
+            "मूत्र तयार करणे",
+            "रक्त फिल्टर करणे आणि मूत्र तयार करणे",
+            "मूत्र जमा करणे",
+            "मूत्र ब्लॅडरपर्यंत परिवहन करणे"
+          ],
+          "solution": "नेफ्रॉन किडनीचे क्रियात्मक एकक आहे आणि रक्त फिल्टर करून मूत्र तयार करण्याची जबाबदारी घेते. ते फिल्टरिंग, पुनरावर्तन आणि सेक्रेशन करून शरीराच्या द्रव पातळीचे नियमन करते. इतर विकल्पांमध्ये इतर भागांचे कार्य वर्णन केले गेले आहेत, नेफ्रॉनचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the kidney with that of the nephron",
+        null,
+        "Misunderstands the role of the nephron in urine formation",
+        "Confuses the function of the urinary bladder with that of the nephron"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the nephron's primary function is to filter blood and form urine. The other options describe functions of other parts of the excretory system, and the author's reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the excretory system in humans?",
+      "choices": [
+        "The kidneys are the only organs involved in excretion",
+        "The urinary bladder stores urine until it is excreted",
+        "The ureters transport urine from the bladder to the kidneys",
+        "The urethra is a part of the nephron"
+      ],
+      "answerIndex": 1,
+      "solution": "The urinary bladder is responsible for storing urine until it is excreted. The other options incorrectly describe the functions of the excretory system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्यों में उत्सर्जन प्रणाली के बारे में निम्नलिखित में से कौन-सा कथन सही है?",
+          "choices": [
+            "गुर्दे उत्सर्जन में एकमात्र अंग होते हैं",
+            "मूत्राशय मूत्र को उत्सर्जित करने तक संग्रहीत करता है",
+            "मूत्र नलिकाएं मूत्राशय से गुर्दे तक मूत्र का परिवहन करती हैं",
+            "मूत्रमार्ग नेफ्रॉन का एक हिस्सा होता है"
+          ],
+          "solution": "मूत्राशय मूत्र को उत्सर्जित करने तक संग्रहीत करता है। अन्य विकल्प उत्सर्जन प्रणाली के कार्यों का गलत वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवाच्या उत्सर्जन प्रणालीबद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "किडनी हा उत्सर्जनात भाग घेणारा एकमेव अवयव आहे",
+            "मूत्राशय मूत्र जमा करतो जेव्हा तो उत्सर्जित केला जातो",
+            "मूत्रनलिका मूत्राशयातून किडनीत मूत्र वाहते",
+            "मूत्रमार्ग नेफ्रॉनचा एक भाग आहे"
+          ],
+          "solution": "मूत्राशय मूत्र जमा करतो जेव्हा तो उत्सर्जित केला जातो. इतर विधाने उत्सर्जन प्रणालीच्या कार्याचे चुकीचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for the excretory system.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the kidneys with that of the entire excretory system",
+        null,
+        "Misunderstands the role of the ureters in the excretory system",
+        "Incorrectly assumes that the urethra is a part of the nephron"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the urinary bladder does store urine. The other options contain common misconceptions about the excretory system.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the functional unit of the kidney?",
+      "choices": [
+        "Protonephridia",
+        "Nephridia",
+        "Nephron",
+        "Malpighian tubules"
+      ],
+      "answerIndex": 2,
+      "solution": "The nephron is the functional unit of the kidney because it is responsible for filtering blood and producing urine through a series of specialized structures. Protonephridia and nephridia are excretory systems found in invertebrates, not in the kidneys of vertebrates. Malpighian tubules are part of the excretory system in insects and do not function in the kidneys of mammals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन वृक्क की क्रियात्मक इकाई है?",
+          "choices": [
+            "प्रोटोनेफ्रिडिया",
+            "नेफ्रिडिया",
+            "नेफ्रॉन",
+            "मैलपिगियन नलिकाएं"
+          ],
+          "solution": "नेफ्रॉन वृक्क की क्रियात्मक इकाई है क्योंकि यह रक्त के फिल्टरिंग और विशेष संरचनाओं के माध्यम से मूत्र के उत्पादन के लिए उत्तरदायी है। प्रोटोनेफ्रिडिया और नेफ्रिडिया अकशेरुकी में पाए जाने वाले उत्सर्जन प्रणालियां हैं, जबकि कशेरुकी वृक्क में नहीं। मैलपिगियन नलिकाएं कीटों के उत्सर्जन प्रणाली के हिस्से हैं और स्तनधारी वृक्क में कार्य नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi as per standard biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बुबुळाचे क्रियात्मक एकक आहे?",
+          "choices": [
+            "प्रोटोनेफ्रिडिया",
+            "नेफ्रिडिया",
+            "नेफ्रॉन",
+            "मॅल्पिगियन नलिका"
+          ],
+          "solution": "नेफ्रॉन हे बुबुळाचे क्रियात्मक एकक आहे कारण ते रक्त फिल्टर करून मूत्र तयार करते. प्रोटोनेफ्रिडिया आणि नेफ्रिडिया हे अस्थिर जीवांमध्ये असलेले उत्सर्जक प्रणाली आहेत, मानवांच्या बुबुळांमध्ये नाहीत. मॅल्पिगियन नलिका हे कीटकांच्या उत्सर्जक प्रणालीचा भाग आहेत आणि मानवांच्या बुबुळांमध्ये कार्य करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses excretory structures with the functional unit",
+        "Confuses excretory structures with the functional unit",
+        null,
+        "Confuses excretory structures in different organisms with the human kidney's functional unit"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 'Nephron' as the functional unit of the kidney. The distractors are plausible but incorrect excretory structures in other organisms, and the author's reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens when there is an increase in body fluid volume?",
+      "choices": [
+        "Osmoreceptors are activated and ADH is released",
+        "Osmoreceptors are switched off and ADH release is suppressed",
+        "ADH is released and causes vasoconstriction",
+        "Osmoreceptors are activated and ANF is released"
+      ],
+      "answerIndex": 1,
+      "solution": "An increase in body fluid volume can switch off the osmoreceptors and suppress the ADH release. The other options are incorrect because they either misrepresent the effect of body fluid volume or confuse ADH with ANF.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शरीर के तरल पदार्थ के आयतन में वृद्धि होने पर क्या होता है?",
+          "choices": [
+            "ओस्मोरिसेप्टर्स सक्रिय हो जाते हैं और एएचडी रिलीज होती है",
+            "ओस्मोरिसेप्टर्स बंद हो जाते हैं और एएचडी रिलीज को दबाया जाता है",
+            "एएचडी रिलीज होती है और रक्त वाहिनी के संकुचन का कारण बनती है",
+            "ओस्मोरिसेप्टर्स सक्रिय हो जाते हैं और एएनएफ रिलीज होती है"
+          ],
+          "solution": "शरीर के तरल पदार्थ के आयतन में वृद्धि ओस्मोरिसेप्टर्स को बंद कर सकती है और एएचडी रिलीज को दबा सकती है। अन्य विकल्प गलत हैं क्योंकि वे शरीर के तरल पदार्थ के आयतन के प्रभाव को गलत तरीके से दर्शाते हैं या एएचडी को एएनएफ से भ्रमित करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शरीराच्या द्रव परिमाणात वाढ झाल्यास काय होते?",
+          "choices": [
+            "ओस्मोरिसेप्टर्स चालू होतात आणि एएडीएच निर्माण होते",
+            "ओस्मोरिसेप्टर्स बंद होतात आणि एएडीएच निर्माणाचा अवरोध होतो",
+            "एएडीएच निर्माण होते आणि रक्ताच्या नलिकांचे संकुचन होते",
+            "ओस्मोरिसेप्टर्स चालू होतात आणि एएनएफ निर्माण होते"
+          ],
+          "solution": "शरीराच्या द्रव परिमाणात वाढ झाल्यास ओस्मोरिसेप्टर्स बंद होतात आणि एएडीएच निर्माणाचा अवरोध होतो. इतर विकल्प अयोग्य आहेत कारण ते शरीराच्या द्रव परिमाणाच्या परिणामाचे चुकीचे वर्णन करतात किंवा एएडीएच आणि एएनएफ यांच्यात गोंधळ करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of fluid volume on osmoreceptors",
+        null,
+        "Incorrectly assumes ADH is released in this situation",
+        "Confuses ADH with ANF"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as increased body fluid volume suppresses ADH release by switching off osmoreceptors. The other options reflect common misconceptions about the roles of ADH and ANF in fluid regulation.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the function of the micturition reflex?",
+      "choices": [
+        "To increase the production of urine",
+        "To initiate the release of urine from the bladder",
+        "To regulate the levels of ADH in the blood",
+        "To filter waste products from the blood"
+      ],
+      "answerIndex": 1,
+      "solution": "The micturition reflex is a neural mechanism that causes the bladder to contract and the urethral sphincter to relax, leading to the release of urine. The other options are incorrect: urine production is not directly controlled by this reflex, ADH regulation is a separate process, and filtering of waste is the function of the kidneys.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मिक्टरिशन प्रतिक्रिया का कार्य क्या है?",
+          "choices": [
+            "मूत्र के उत्पादन को बढ़ाना",
+            "मूत्राशय से मूत्र के निकलने की शुरुआत करना",
+            "रक्त में एएडीएच के स्तर को नियंत्रित करना",
+            "रक्त से अपशिष्ट पदार्थों के छानने का कार्य करना"
+          ],
+          "solution": "मिक्टरिशन प्रतिक्रिया एक तंत्रिका यंत्र है जो मूत्राशय के संकुचन और मूत्रमार्ग बंद करने वाली मांसपेशी के आराम के कारण मूत्र के निकलने का कारण बनता है। अन्य विकल्प गलत हैं: मूत्र के उत्पादन को इस प्रतिक्रिया द्वारा सीधे नियंत्रित नहीं किया जाता है, एएडीएच के स्तर का नियंत्रण एक अलग प्रक्रिया है और अपशिष्ट पदार्थों के छानने का कार्य मूत्राशय का होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate medical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मिक्टरीशन रिफ्लेक्सचे कार्य काय आहे?",
+          "choices": [
+            "मूत्र उत्पादन वाढवणे",
+            "मूत्र बॅलीमधून मूत्र विसर्जन सुरू करणे",
+            "रक्तातील ADH च्या पातळी नियंत्रित करणे",
+            "रक्तातून अपशिष्ट पदार्थ फिल्टर करणे"
+          ],
+          "solution": "मिक्टरीशन रिफ्लेक्स हे एक तंत्रिका यंत्रणा आहे जी मूत्र बॅली आणि मूत्रनाळीच्या स्फिंक्टर च्या आरामामुळे मूत्र विसर्जनाला प्रेरित करते. इतर विकल्प अयोग्य आहेत: मूत्र उत्पादन हा या रिफ्लेक्सद्वारे सीधा नियंत्रित केला जात नाही, ADH च्या नियंत्रणाचे कार्य एक वेगळे प्रक्रिया आहे आणि अपशिष्ट पदार्थ फिल्टर करणे हे किडनीचे कार्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the micturition reflex with the process of urine formation",
+        null,
+        "Confuses the micturition reflex with the regulation of ADH, which is part of the fluid balance system",
+        "Confuses the function of the kidneys with the function of the micturition reflex"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the micturition reflex as the mechanism that initiates urine release. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the role of the JGA in regulating kidney function?",
+      "choices": [
+        "It releases ADH to increase water reabsorption",
+        "It detects changes in blood volume and activates osmoreceptors",
+        "It releases renin when glomerular blood flow decreases",
+        "It produces angiotensin II to lower blood pressure"
+      ],
+      "answerIndex": 2,
+      "solution": "The JGA (juxtaglomerular apparatus) releases renin when glomerular blood flow or pressure decreases. This initiates the renin-angiotensin mechanism, which helps restore blood pressure and GFR. The other options reflect incorrect associations: ADH is released by the hypothalamus, osmoreceptors detect fluid changes, and angiotensin II increases blood pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जेजीए की किडनी के कार्य के नियमन में क्या भूमिका है?",
+          "choices": [
+            "यह एडीएच छोड़ता है जो जल पुनः अवशोषण बढ़ाता है",
+            "यह रक्त आयतन में परिवर्तन का पता लगाता है और ऑस्मोरिसेप्टर को सक्रिय करता है",
+            "जब ग्लोमेरुलर रक्त प्रवाह कम होता है तो यह रेनिन छोड़ता है",
+            "यह एंजियोटेंसिन द्वितीय उत्पादित करता है जो रक्त दबाव कम करता है"
+          ],
+          "solution": "जेजीए (जैक्सटा ग्लोमेरुलर एपरेटस) जब ग्लोमेरुलर रक्त प्रवाह या दबाव कम होता है तो रेनिन छोड़ता है। यह रेनिन-एंजियोटेंसिन यांत्रिकी की शुरुआत करता है, जो रक्त दबाव और जीएफआर के बहाली में मदद करता है। अन्य विकल्प गलत संबंध प्रस्तुत करते हैं: एडीएच हाइपोथैलेमस द्वारा छोड़ा जाता है, ऑस्मोरिसेप्टर तरल परिवर्तन का पता लगाते हैं, और एंजियोटेंसिन द्वितीय रक्त दबाव बढ़ाता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original content with appropriate medical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूत्रपिंड कार्याच्या नियमनात JGA ची भूमिका काय आहे?",
+          "choices": [
+            "ते ADH निर्माण करते जेणेकरून पाणी पुनर्अवशोषित होते",
+            "ते रक्त आयतनातील बदल ओळखते आणि ऑस्मोरेसेप्टर्स चालू करते",
+            "जेव्हा ग्लोमेरुलर रक्त प्रवाह कमी होतो तेव्हा ते रेनिन निर्माण करते",
+            "ते अंगिओटेन्सिन II निर्माण करते जेणेकरून रक्तदाब घटतो"
+          ],
+          "solution": "JGA (ज्युक्स्टाग्लोमेरुलर अॅपरेटस) ग्लोमेरुलर रक्त प्रवाह किंवा दाब कमी झाल्यास रेनिन निर्माण करते. हे रेनिन-एंजिओटेन्सिन यंत्रणा सुरू करते, जी रक्तदाब आणि GFR चे पुनर्स्थिती करते. इतर विकल्प चुकीच्या संबंधांचे प्रतिनिधित्व करतात: ADH हायपोथॅलेमस द्वारे निर्माण केला जातो, ऑस्मोरेसेप्टर्स द्रव बदल ओळखतात आणि अंगिओटेन्सिन II रक्तदाब वाढवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of the hypothalamus with the JGA",
+        "mistakenly attributes osmoreceptor function to the JGA",
+        null,
+        "Confuses the effect of angiotensin II with that of ANF, thinking it lowers blood pressure instead of raising it"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the JGA releases renin in response to decreased glomerular blood flow. The other options reflect common misconceptions about the roles of ADH, osmoreceptors, and angiotensin II.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a patient with uremia, which of the following is a correct treatment method?",
+      "choices": [
+        "Kidney transplantation from any donor",
+        "Hemodialysis using a dialysing unit",
+        "Surgical removal of the kidneys",
+        "Use of antibiotics to treat the infection"
+      ],
+      "answerIndex": 1,
+      "solution": "Hemodialysis is a method used to remove urea from the blood in uremic patients. The other options are not correct treatments for uremia.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यूरेमिया वाले रोगी में निम्नलिखित में से कौन-सी एक सही उपचार विधि है?",
+          "choices": [
+            "किडनी का किसी भी दाता से प्रत्यारोपण",
+            "डायलाइजिंग यूनिट के उपयोग से हेमोडायलिसिस",
+            "किडनी के शल्यक्रिया द्वारा हटाना",
+            "संक्रमण के उपचार के लिए एंटीबायोटिक्स का उपयोग"
+          ],
+          "solution": "हेमोडायलिसिस एक विधि है जिसका उपयोग यूरेमिया रोगी के रक्त से यूरिया को हटाने के लिए किया जाता है। अन्य विकल्प यूरेमिया के लिए सही उपचार नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium medical curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उरीमिया असलेल्या रुग्णासाठी खालीलपैकी कोणता उपचार पद्धती बरोबर आहे?",
+          "choices": [
+            "कोणत्याही दात्याकडून किडनी लागून करणे",
+            "डायलिसिंग युनिट वापरून हेमोडायलिसिस",
+            "किडनी शस्त्रक्रियेने काढून टाकणे",
+            "संसर्ग उपचार करण्यासाठी एंटीबायोटिक्स वापरणे"
+          ],
+          "solution": "उरीमिया रुग्णांमध्ये रक्तातील यूरिया दूर करण्यासाठी हेमोडायलिसिस एक पद्धत आहे. इतर पर्याय उरीमियासाठी योग्य उपचार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes any donor can be used for transplantation",
+        null,
+        "Confuses the purpose of hemodialysis",
+        "Incorrectly assumes surgery is the primary treatment"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is hemodialysis, which is a standard treatment for uremia. The other options are either incorrect or not primary treatments for the condition.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is true about the excretory system of humans?",
+      "choices": [
+        "The kidneys are the only excretory organs",
+        "The excretory system includes the kidneys, ureters, bladder, and urethra",
+        "The kidneys are responsible for producing urine",
+        "The ureters transport urine from the bladder to the kidneys"
+      ],
+      "answerIndex": 1,
+      "solution": "The excretory system includes the kidneys, ureters, bladder, and urethra, as these structures work together to remove waste from the body. The kidneys are not the only excretory organs because other parts like the skin and lungs also play roles in excretion. The kidneys are responsible for filtering blood and producing urine, but they are not solely responsible for urine production. The ureters carry urine from the kidneys to the bladder, not from the bladder to the kidneys.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्य के उत्सर्जन प्रणाली के बारे में निम्नलिखित में से कौन सा सही है?",
+          "choices": [
+            "गुर्दे केवल उत्सर्जन अंग हैं",
+            "उत्सर्जन प्रणाली में गुर्दे, मूत्राशय, बल्ब और मूत्रमार्ग शामिल हैं",
+            "गुर्दे मूत्र के उत्पादन के लिए जिम्मेदार हैं",
+            "मूत्राशय से गुर्दे तक मूत्र के परिवहन के लिए मूत्रमार्ग जिम्मेदार हैं"
+          ],
+          "solution": "उत्सर्जन प्रणाली में गुर्दे, मूत्राशय, बल्ब और मूत्रमार्ग शामिल हैं, क्योंकि ये संरचनाएं शरीर से अपशिष्ट के उत्सर्जन में एक साथ काम करती हैं। गुर्दे केवल उत्सर्जन अंग नहीं हैं क्योंकि त्वचा और फेफड़े भी उत्सर्जन में भूमिका निभाते हैं। गुर्दे रक्त के फिल्टरिंग और मूत्र के उत्पादन के लिए जिम्मेदार हैं, लेकिन वे मूत्र के उत्पादन के लिए एकल जिम्मेदार नहीं हैं। मूत्रमार्ग गुर्दे से मूत्राशय तक मूत्र के परिवहन के लिए जिम्मेदार हैं, न कि मूत्राशय से गुर्दे तक।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवाच्या उत्सर्जन प्रणालीबद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "किडनी हे एकमेव उत्सर्जन अंग आहेत",
+            "उत्सर्जन प्रणाली किडनी, यूरेटर, मूत्राशय आणि मूत्रमार्गांचा समावेश करते",
+            "किडनी यूरिन तयार करण्याची जबाबदार आहेत",
+            "यूरेटर मूत्राशयातून किडनीत यूरिन परिवहन करतात"
+          ],
+          "solution": "उत्सर्जन प्रणाली किडनी, यूरेटर, मूत्राशय आणि मूत्रमार्गांचा समावेश करते, कारण ही संरचना शरीरातून अवशिष्ट पदार्थ काढण्यासाठी एकत्र कार्य करतात. किडनी एकमेव उत्सर्जन अंग नाहीत कारण त्वचा आणि फुफ्फुस उत्सर्जनातही भूमिका बजावतात. किडनी रक्त शुद्ध करून यूरिन तयार करतात, परंतु यूरिन तयार करण्याची जबाबदारी किडनीच नाहीत. यूरेटर यूरिन किडनीतून मूत्राशयात परिवहन करतात, मूत्राशयातून किडनीत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of the kidneys with that of the entire excretory system",
+        null,
+        "Confuses the function of the kidneys with that of the entire excretory system",
+        "Confuses the function of the ureters with that of the kidneys"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1. The excretory system includes the kidneys, ureters, bladder, and urethra. The other options contain common misconceptions about the roles of individual organs in the excretory system.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is hemodialysis an effective treatment for uremia?",
+      "choices": [
+        "It removes glucose and ketone bodies from the blood",
+        "It filters the blood using a dialysing fluid with the same composition as plasma",
+        "It replaces damaged kidney cells with healthy ones",
+        "It increases the production of ADH to regulate fluid balance"
+      ],
+      "answerIndex": 1,
+      "solution": "Hemodialysis uses a dialysing fluid with a composition similar to plasma but without nitrogenous wastes. This allows the diffusion of waste substances out of the blood into the dialysing fluid. The other options are incorrect: glucose and ketone bodies are not the main focus, hemodialysis does not restore kidney function, and ADH is not involved in the process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हेमोडायलिसिस मूत्राशय के लिए एक प्रभावी उपचार क्यों है?",
+          "choices": [
+            "यह रक्त से ग्लूकोज और कीटोन बॉडीज को हटा देता है",
+            "यह एक डायलेसिंग द्रव का उपयोग करके रक्त को छानता है जिसकी संरचना प्लाज्मा के समान होती है",
+            "यह क्षतिग्रस्त गुर्दे कोशिकाओं को स्वस्थ एकलों से बदल देता है",
+            "यह तरल संतुलन को नियंत्रित करने के लिए ADH के उत्पादन को बढ़ा देता है"
+          ],
+          "solution": "हेमोडायलिसिस प्लाज्मा के समान लेकिन नाइट्रोजनी अपशिष्टों के बिना एक डायलेसिंग द्रव का उपयोग करता है। इससे रक्त से अपशिष्ट पदार्थों के डायलेसिंग द्रव में विसरण हो जाता है। अन्य विकल्प गलत हैं: ग्लूकोज और कीटोन बॉडीज मुख्य लक्ष्य नहीं हैं, हेमोडायलिसिस गुर्दे के कार्य को पुनर्स्थापित नहीं करता है और ADH प्रक्रिया में शामिल नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi medical terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हेमोडायलिसिस ही यूरेमियासाठी अस्तित्वात असलेली उपचार आहे कारण?",
+          "choices": [
+            "ते रक्तातून ग्लुकोज आणि कीटोन बॉडीज दूर करते",
+            "ते प्लाझ्माच्या समान रचनेसह एका डायलिसिंग द्रवाद्वारे रक्त फिल्टर करते",
+            "ते नुकसान झालेल्या किडनी कोशिका आरोग्यप्रद कोशिकांनी बदलते",
+            "ते द्रव संतुलन नियंत्रित करण्यासाठी ADH ची उत्पादन वाढवते"
+          ],
+          "solution": "हेमोडायलिसिस एका डायलिसिंग द्रवाद्वारे रक्त फिल्टर करते ज्याची रचना प्लाझ्मासारखी असते परंतु नाइट्रोजनसंबंधी अपशिष्टांशिवाय. यामुळे अपशिष्ट पदार्थांचा रक्तातून डायलिसिंग द्रवात प्रसरण होतो. इतर विकल्प चुकीचे आहेत: ग्लुकोज आणि कीटोन बॉडीज हे मुख्य लक्ष नाहीत, हेमोडायलिसिस किडनीची कार्यक्षमता पुन्हा स्थापित करत नाही, आणि ADH हा प्रक्रियेत समाविष्ट नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "glucose and ketone bodies are not the main waste removed in uremia",
+        null,
+        "Believes dialysis can regenerate kidney tissue instead of filtering blood",
+        "hemodialysis does not restore kidney function"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as hemodialysis uses a dialysing fluid with a composition similar to plasma but without nitrogenous wastes. The other options reflect common misconceptions about the function of hemodialysis.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo116.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 16: Roducts and Their",
+            "16.1"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:39:07.503Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

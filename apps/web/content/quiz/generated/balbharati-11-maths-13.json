@@ -1,0 +1,771 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 13 — Methods of Induction and Binomial Theorem",
+  "name": "Methods of Induction and Binomial Theorem",
+  "slug": "balbharati-maths-11-methods-of-induction-and-binomial-theore",
+  "summary": "The chapter explains the method of mathematical induction and the binomial theorem for expanding expressions.",
+  "position": 13,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 13 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 4) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 13 - आगमन विधि और द्विपद प्रमेय",
+      "summary": "अध्याय में गणितीय आगमन विधि और व्यंजकों के विस्तार के लिए द्विपद प्रमेय की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 13 - आगमन पद्धती आणि द्विपद सिद्धांत",
+      "summary": "अध्यायात गणितीय आगमन पद्धती आणि व्यंजकांच्या विस्तारासाठी द्विपद सिद्धांताचे विवरण आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T01:34:01.756Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the first step in the Principle of Mathematical Induction?",
+      "choices": [
+        "Assume P(n) is true for n = k",
+        "Prove P(n) is true for n = k + 1",
+        "Conclude that P(n) is true for all n ∈ N",
+        "Verify P(n) is true for n = 1"
+      ],
+      "answerIndex": 3,
+      "solution": "The first step in the Principle of Mathematical Induction is to verify that the statement P(n) is true for n = 1. This is known as the foundation step. The other options describe the assumption, succession, and induction steps respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणितीय आगमन के सिद्धांत में पहला चरण क्या है?",
+          "choices": [
+            "P(n) को n = k के लिए सत्य मान लें",
+            "सिद्ध करें कि P(n) n = k + 1 के लिए सत्य है",
+            "निष्कर्ष निकालें कि P(n) सभी n ∈ N के लिए सत्य है",
+            "सत्यापित करें कि P(n) n = 1 के लिए सत्य है"
+          ],
+          "solution": "गणितीय आगमन के सिद्धांत में पहला चरण P(n) के कथन को n = 1 के लिए सत्य साबित करना होता है। इसे आधार चरण कहा जाता है। अन्य विकल्प क्रमशः अनुमान, अनुक्रम और आगमन चरणों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितीय गणनेच्या सिद्धांताचा पहिला टप्पा काय आहे?",
+          "choices": [
+            "P(n) हा n = k ला सत्य आहे असे माना",
+            "n = k + 1 ला P(n) सत्य आहे असे सिद्ध करा",
+            "P(n) हा सर्व n ∈ N ला सत्य आहे असे निष्कर्ष काढा",
+            "n = 1 ला P(n) सत्य आहे असे तपासा"
+          ],
+          "solution": "गणितीय गणनेच्या सिद्धांताचा पहिला टप्पा म्हणजे P(n) हा n = 1 ला सत्य आहे असे तपासणे. हा तयारीचा टप्पा म्हणून ओळखला जातो. इतर विकल्पांमध्ये असे विधान आहेत जे अनुमान, अनुवांशिकता आणि गणना टप्प्यांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical induction.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the assumption step with the first step",
+        "Confuses the succession step with the first step",
+        "Confuses the induction step with the first step",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the first step in mathematical induction is to verify the base case, typically n = 1. The other options describe subsequent steps in the process.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 64,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 65,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 66,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the Principle of Mathematical Induction help prove?",
+      "choices": [
+        "The sum of the first n positive integers",
+        "The divisibility of numbers",
+        "The truth of statements for all positive integers",
+        "The properties of geometric shapes"
+      ],
+      "answerIndex": 2,
+      "solution": "The Principle of Mathematical Induction is a powerful method used to prove that a statement is true for all positive integers. While it can be applied to specific cases like the sum of the first n positive integers or divisibility of numbers, its main purpose is to prove statements for all positive integers. The other options are specific examples or applications of the principle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणितीय आगमन के सिद्धांत की सहायता से क्या सिद्ध करता है?",
+          "choices": [
+            "प्रथम n धनात्मक पूर्णांकों का योग",
+            "संख्याओं के विभाज्यता",
+            "सभी धनात्मक पूर्णांकों के लिए कथन की सत्यता",
+            "ज्यामितीय आकृतियों के गुण"
+          ],
+          "solution": "गणितीय आगमन के सिद्धांत एक शक्तिशाली विधि है जिसका उपयोग किसी कथन की सभी धनात्मक पूर्णांकों के लिए सत्यता सिद्ध करने के लिए किया जाता है। यह विशिष्ट मामलों जैसे प्रथम n धनात्मक पूर्णांकों के योग या संख्याओं की विभाज्यता के लिए भी लागू किया जा सकता है, लेकिन इसका मुख्य उद्देश्य सभी धनात्मक पूर्णांकों के लिए कथन की सत्यता सिद्ध करना है। अन्य विकल्प कथन के विशिष्ट उदाहरण या अनुप्रयोग हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and intent of the original English question. Technical terms like 'गणितीय आगमन' (mathematical induction) and 'धनात्मक पूर्णांक' (positive integers) are correctly used in the context of Hindi-medium mathematics education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितीय आगमनाच्या सिद्धांताचा उपयोग कोणते सिद्ध करण्यास मदत करतो?",
+          "choices": [
+            "पहिल्या n सकारात्मक पूर्णांकांची बेरीज",
+            "संख्यांची भाज्यता",
+            "सर्व सकारात्मक पूर्णांकांसाठी विधानांची खरेपणाची खात्री",
+            "भूमितीय आकृतींच्या गुणधर्मांची खात्री"
+          ],
+          "solution": "गणितीय आगमनाचा सिद्धांत सर्व सकारात्मक पूर्णांकांसाठी विधानांची खरेपणाची खात्री करण्यासाठी वापरला जाणारा शक्तिशाली पद्धत आहे. त्याचा वापर पहिल्या n सकारात्मक पूर्णांकांची बेरीज किंवा संख्यांची भाज्यता यासारख्या विशिष्ट प्रकरणांसाठी केला जाऊ शकतो, परंतु त्याचा मुख्य उद्देश सर्व सकारात्मक पूर्णांकांसाठी विधानांची खरेपणाची खात्री करणे आहे. इतर विकल्प या सिद्धांताचे विशिष्ट उदाहरण किंवा अनुप्रयोग आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a specific example of the principle",
+        "Describes a specific application of the principle",
+        null,
+        "Confuses the scope of the principle with specific examples"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the Principle of Mathematical Induction is used to prove statements for all positive integers, and the reasoning for the other options is valid as they represent specific examples or applications rather than the general purpose.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 64,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 65,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 66,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the expansion of (a + b)^n has 11 terms, what is the value of n?",
+      "choices": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answerIndex": 0,
+      "solution": "The number of terms in the expansion of (a + b)^n is n + 1. So, if there are 11 terms, n must be 10. The other options do not satisfy the formula for the number of terms.",
+      "checkExpr": "11-1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a + b)^n के विस्तार में 11 पद हैं, तो n का मान क्या है?",
+          "choices": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "solution": "(a + b)^n के विस्तार में पदों की संख्या n + 1 होती है। अतः यदि 11 पद हैं, तो n का मान 10 होगा। अन्य विकल्प पदों की संख्या के सूत्र को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a + b)^n ची विस्ताराच्या 11 अवयव असतील, तर n ची किंमत किती असेल?",
+          "choices": [
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "solution": "(a + b)^n च्या विस्तारात अवयवांची संख्या n + 1 असते. म्हणून, जर 11 अवयव असतील तर n ची किंमत 10 असेल. इतर विकल्प अवयवांच्या संख्येच्या सूत्राला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of terms with the exponent value",
+        "Confuses the number of terms with the exponent plus one, thinking it's exponent plus two",
+        "Confuses the number of terms with the exponent plus one"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the number of terms in the binomial expansion (a + b)^n is n + 1, so n = 10 when there are 11 terms. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 76,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the expansion of (2x - 1/x)^9, which terms are the middle terms?",
+      "choices": [
+        "4th and 5th terms",
+        "5th and 6th terms",
+        "6th and 7th terms",
+        "7th and 8th terms"
+      ],
+      "answerIndex": 1,
+      "solution": "Since n = 9 is odd, the expansion has 10 terms. The middle terms are the 5th and 6th terms. The formula for the middle terms when n is odd is (n+1)/2 and (n+3)/2. The other options incorrectly identify the term positions based on an even n or miscalculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(2x - 1/x)^9 के विस्तार में मध्य पद कौन-से हैं?",
+          "choices": [
+            "4 वां और 5 वां पद",
+            "5 वां और 6 वां पद",
+            "6 वां और 7 वां पद",
+            "7 वां और 8 वां पद"
+          ],
+          "solution": "चूंकि n = 9 विषम है, इसलिए विस्तार में 10 पद हैं। मध्य पद 5 वां और 6 वां पद हैं। जब n विषम होता है तो मध्य पदों के लिए सूत्र (n+1)/2 और (n+3)/2 होता है। अन्य विकल्प गलती से n के सम होने या गणना त्रुटि के कारण पद स्थिति को बताते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the mathematical meaning, with appropriate Hindi terminology for 'middle terms' and 'expansion'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(2x - 1/x)^9 च्या विस्तारात मध्य अवतरणे कोणती आहेत?",
+          "choices": [
+            "4 वे आणि 5 वे अवतरण",
+            "5 वे आणि 6 वे अवतरण",
+            "6 वे आणि 7 वे अवतरण",
+            "7 वे आणि 8 वे अवतरण"
+          ],
+          "solution": "कारण n = 9 अजोड आहे, तर विस्तारात 10 अवतरणे आहेत. मध्य अवतरणे 5 वे आणि 6 वे अवतरण आहेत. जेव्हा n अजोड असतो तेव्हा मध्य अवतरणांची सूत्र (n+1)/2 आणि (n+3)/2 आहे. इतर विकल्पांमध्ये चूकीने अवतरण स्थान ओळखले गेले आहे जे सम n वर आधारित आहे किंवा गणना चूकीने केली गेली आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the middle terms for an even n",
+        null,
+        "Chooses the wrong term positions based on an incorrect formula",
+        "Chooses the later terms in the expansion instead of the middle ones"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that for an odd exponent n = 9, the expansion has 10 terms, and the middle terms are the 5th and 6th. The reasoning aligns with standard binomial expansion principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 70,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 71,
+          "pageStart": 87,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 72,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Given that P(n) = 2 > n, what is the smallest value of n for which P(n) is true?",
+      "choices": [
+        "n = 1",
+        "1: n = 2",
+        "n = 3",
+        "n = 4"
+      ],
+      "answerIndex": 0,
+      "solution": "The inequality 2 > n is true when n is less than 2. The smallest natural number that satisfies this is n = 1, since 2 is greater than 1. Option n = 2 is incorrect because 2 is not greater than 2, and n = 3 or n = 4 are also incorrect because 2 is less than both.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि P(n) = 2 > n है, तो P(n) सत्य होने के लिए n का सबसे छोटा मान क्या है?",
+          "choices": [
+            "n = 1",
+            "n = 2",
+            "n = 3",
+            "n = 4"
+          ],
+          "solution": "असमानता 2 > n तब सत्य होती है जब n, 2 से कम होता है। इसके लिए सबसे छोटी प्राकृतिक संख्या n = 1 है, क्योंकि 2, 1 से बड़ा है। विकल्प n = 2 गलत है क्योंकि 2, 2 से बड़ा नहीं है, और n = 3 या n = 4 भी गलत हैं क्योंकि 2, दोनों से कम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "P(n) = 2 > n असल्यास, P(n) सत्य असलेल्या n ची सर्वात लहान किंमत काय आहे?",
+          "choices": [
+            "n = 1",
+            "n = 2",
+            "n = 3",
+            "n = 4"
+          ],
+          "solution": "असमानता 2 > n तेव्हा सत्य असते जेव्हा n 2 पेक्षा लहान असते. हे पूर्णांक संख्या n = 1 ची निवड करते, कारण 2 ही 1 पेक्षा मोठी आहे. n = 2 ची निवड चुकीची आहे कारण 2 ही 2 पेक्षा मोठी नाही, आणि n = 3 किंवा n = 4 ही देखील चुकीच्या आहेत कारण 2 ही दोन्हींपेक्षा लहान आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes the inequality is true for n=2 because 2^2 = 4 is greater than 2, ignoring the actual condition 2^n > n.",
+        "Confuses the base case with a higher value",
+        "Misunderstands the inequality or the base case of the proof"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is n = 1, as 2 > 1 is true. The author's solution is correct, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 67,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 68,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 69,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Using the binomial theorem, find the value of (1.02)^5 correct to four decimal places.",
+      "choices": [
+        "1.1041",
+        "1.1040",
+        "1.1042",
+        "1.1043"
+      ],
+      "answerIndex": 0,
+      "solution": "Expanding (1.02)^5 using the binomial theorem, we consider only the first few terms since higher powers of 0.02 become negligible. The expansion is 1 + 5(0.02) + 10(0.02)^2 + 10(0.02)^3 + 5(0.02)^4 + (0.02)^5. Calculating these gives approximately 1.1041. The other options are rounding errors or miscalculations of the expansion terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बाइनोमियल प्रमेय का उपयोग करके (1.02)^5 का मान चार दशमलव स्थानों तक ज्ञात कीजिए।",
+          "choices": [
+            "1.1041",
+            "1.1040",
+            "1.1042",
+            "1.1043"
+          ],
+          "solution": "बाइनोमियल प्रमेय का उपयोग करके (1.02)^5 का विस्तार करने पर हम केवल पहले कुछ पदों को ध्यान में रखते हैं क्योंकि 0.02 की उच्च घातें नगण्य हो जाती हैं। विस्तार 1 + 5(0.02) + 10(0.02)^2 + 10(0.02)^3 + 5(0.02)^4 + (0.02)^5 है। इनकी गणना लगभग 1.1041 देती है। अन्य विकल्प विस्तार के पदों की गणना में त्रुटि या बराबरी के कारण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बायनॉमियल प्रमेयाचा वापर करून (1.02)^5 ची किंमत चार दशांश स्थळांपर्यंत शोधा.",
+          "choices": [
+            "1.1041",
+            "1.1040",
+            "1.1042",
+            "1.1043"
+          ],
+          "solution": "बायनॉमियल प्रमेयाचा वापर करून (1.02)^5 चा विस्तार करताना आम्ही केवळ पहिल्या काही अवयवांचा विचार करतो कारण 0.02 च्या उच्च घातांमुळे ते नगण्य होतात. विस्तार 1 + 5(0.02) + 10(0.02)^2 + 10(0.02)^3 + 5(0.02)^4 + (0.02)^5 असतो. याची गणना केल्यास ती अंदाजे 1.1041 येते. इतर विकल्प विस्ताराच्या अवयवांच्या फरकामुळे असतात किंवा चूकीच्या गणनेमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the result rounded down incorrectly",
+        "Chooses a result that is not accurate due to missing higher-order terms",
+        "Chooses an incorrect rounding based on a miscalculation of the expansion terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the binomial theorem, truncating the expansion after the first few terms and calculating the value as approximately 1.1041. The other options are reasonably explained as errors in rounding or term omission.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 70,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 71,
+          "pageStart": 87,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 72,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the coefficient of x^k in the expansion of (1 + x)^{2n} is equal to the coefficient of x^{k+1} in the expansion of (1 + x)^{2n+1}, what is the value of k?",
+      "choices": [
+        "n",
+        "n - 1",
+        "n + 1",
+        "2n - 1"
+      ],
+      "answerIndex": 0,
+      "solution": "The coefficient of x^k in (1 + x)^{2n} is C(2n, k), and the coefficient of x^{k+1} in (1 + x)^{2n+1} is C(2n+1, k+1). Setting these equal, C(2n, k) = C(2n+1, k+1), which is true only when k = n. The other options do not satisfy this condition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (1 + x)^{2n} के विस्तार में x^k का गुणांक (1 + x)^{2n+1} के विस्तार में x^{k+1} के गुणांक के बराबर है, तो k का मान क्या है?",
+          "choices": [
+            "n",
+            "n - 1",
+            "n + 1",
+            "2n - 1"
+          ],
+          "solution": "x^k का गुणांक (1 + x)^{2n} में C(2n, k) है और x^{k+1} का गुणांक (1 + x)^{2n+1} में C(2n+1, k+1) है। इन्हें बराबर रखने पर, C(2n, k) = C(2n+1, k+1), जो केवल तभी सत्य होता है जब k = n। अन्य विकल्प इस स्थिति को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (1 + x)^{2n} च्या विस्तारात x^k चा गुणक (1 + x)^{2n+1} च्या विस्तारात x^{k+1} च्या गुणकास समान असेल, तर k ची किंमत काय असेल?",
+          "choices": [
+            "n",
+            "n - 1",
+            "n + 1",
+            "2n - 1"
+          ],
+          "solution": "x^k चा गुणक (1 + x)^{2n} मध्ये C(2n, k) असतो आणि x^{k+1} चा गुणक (1 + x)^{2n+1} मध्ये C(2n+1, k+1) असतो. यांना समान ठेवल्यास, C(2n, k) = C(2n+1, k+1), जे केवळ k = n वर खरे असते. इतर विकल्प ह्या अटीला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for binomial coefficients.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses the relationship between binomial coefficients of consecutive terms in different expansions",
+        "Confuses the relationship between coefficients in consecutive binomial expansions.",
+        "Confuses the relationship between the coefficients in expansions of different binomials"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the conclusion that k = n. The reasoning is sound and the key is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 73,
+          "pageStart": 91,
+          "pageEnd": 93,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 74,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 75,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the expansion of (1 + x)^n is given as 1 + nx + n(n-1)/2 x^2 + ..., what is the value of the coefficient of x^3?",
+      "choices": [
+        "n(n-1)(n-2)/6",
+        "n(n-1)(n-2)/3",
+        "n(n-1)(n-2)/2",
+        "n(n-1)(n-2)/4"
+      ],
+      "answerIndex": 0,
+      "solution": "The coefficient of x^3 in the expansion of (1 + x)^n is n(n-1)(n-2)/6. This follows from the general binomial coefficient formula, which is C(n, k) = n! / (k!(n-k)!). The first option is correct. The second option is incorrect as the denominator is 3 instead of 6. The third option is incorrect as the denominator is 2 instead of 6. The fourth option is incorrect as the denominator is 4 instead of 6.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (1 + x)^n के विस्तार को 1 + nx + n(n-1)/2 x^2 + ... के रूप में दिया गया है, तो x^3 के गुणांक का मान क्या है?",
+          "choices": [
+            "n(n-1)(n-2)/6",
+            "n(n-1)(n-2)/3",
+            "n(n-1)(n-2)/2",
+            "n(n-1)(n-2)/4"
+          ],
+          "solution": "विस्तार (1 + x)^n में x^3 का गुणांक n(n-1)(n-2)/6 होता है। यह सामान्य द्विपद गुणांक सूत्र, जो C(n, k) = n! / (k!(n-k)!) है, से अनुसरण करता है। पहला विकल्प सही है। दूसरा विकल्प गलत है क्योंकि हर में 3 के स्थान पर 6 है। तीसरा विकल्प गलत है क्योंकि हर में 2 के स्थान पर 6 है। चौथा विकल्प गलत है क्योंकि हर में 4 के स्थान पर 6 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (1 + x)^n चा विस्तार 1 + nx + n(n-1)/2 x^2 + ... असेल, तर x^3 चा गुणक किंमत किती असेल?",
+          "choices": [
+            "n(n-1)(n-2)/6",
+            "n(n-1)(n-2)/3",
+            "n(n-1)(n-2)/2",
+            "n(n-1)(n-2)/4"
+          ],
+          "solution": "(1 + x)^n च्या विस्तारात x^3 चा गुणक n(n-1)(n-2)/6 असतो. हे सामान्य द्विपद गुणक सूत्रावरून असते, जे C(n, k) = n! / (k!(n-k)!) असते. पहिला विकल्प बरोबर आहे. दुसरा विकल्प चुकीचा आहे कारण छेद 3 ऐवजी 6 असतो. तिसरा विकल्प चुकीचा आहे कारण छेद 2 ऐवजी 6 असतो. चौथा विकल्प चुकीचा आहे कारण छेद 4 ऐवजी 6 असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the wrong denominator in the binomial coefficient formula",
+        "uses the wrong denominator in the binomial coefficient formula",
+        "uses the wrong denominator in the binomial coefficient formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The coefficient of x^3 in the binomial expansion of (1 + x)^n is indeed n(n-1)(n-2)/6, which matches the first option. The other options incorrectly use denominators 3, 2, and 4, which are common misconceptions about the binomial coefficient formula.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 67,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 68,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 69,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "4. Methods of Induction and Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:34:01.756Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

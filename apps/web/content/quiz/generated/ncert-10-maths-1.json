@@ -1425,6 +1425,940 @@
       "generatedAt": "2026-10-22T16:49:01.310Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the Fundamental Theorem of Arithmetic state about composite numbers?",
+      "choices": [
+        "They can be divided by any integer",
+        "They can be expressed as a product of primes in a unique way",
+        "They can only be divided by 1 and themselves",
+        "They can never be factorised into smaller numbers"
+      ],
+      "answerIndex": 1,
+      "solution": "The Fundamental Theorem of Arithmetic states that every composite number can be expressed as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur. The other options are incorrect because they either misstate the theorem or provide incorrect information about composite numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आधुनिक संख्या प्रमेय क्या कहता है कि संयुक्त संख्याओं के बारे में?",
+          "choices": [
+            "उन्हें किसी भी पूर्णांक द्वारा विभाजित किया जा सकता है",
+            "उन्हें अभाज्यों के गुणनफल के रूप में अद्वितीय रूप से व्यक्त किया जा सकता है",
+            "उन्हें केवल 1 और स्वयं द्वारा विभाजित किया जा सकता है",
+            "उन्हें कभी भी छोटी संख्याओं में गुणनखंडित नहीं किया जा सकता"
+          ],
+          "solution": "आधुनिक संख्या प्रमेय कहता है कि प्रत्येक संयुक्त संख्या अभाज्यों के गुणनफल के रूप में व्यक्त की जा सकती है, और इस गुणनखंडन अद्वितीय होता है, केवल अभाज्य कारकों के क्रम के अलावा। अन्य विकल्प गलत हैं क्योंकि वे प्रमेय को गलत तरीके से बताते हैं या संयुक्त संख्याओं के बारे में गलत जानकारी प्रदान करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संयुक्त संख्यांबद्दल मूलभूत प्रमेय काय म्हणते?",
+          "choices": [
+            "त्यांना कोणताही पूर्णांक द्वारे विभाजित केले जाऊ शकते",
+            "त्यांना अविशिष्ट पद्धतीने अभाज्यांच्या गुणाकाराप्रमाणे व्यक्त केले जाऊ शकते",
+            "त्यांना केवळ 1 आणि स्वतः असे विभाजित केले जाऊ शकते",
+            "त्यांना कधीही लहान संख्यांमध्ये अपघटित केले जाऊ शकत नाही"
+          ],
+          "solution": "अभाज्य संख्यांचे मूलभूत प्रमेय सांगते की प्रत्येक संयुक्त संख्या अभाज्यांच्या गुणाकाराप्रमाणे व्यक्त केली जाऊ शकते आणि त्या अपघटन अद्वितीय असते, अभाज्य घटकांच्या क्रमाच्या बाबतीत वगळून. इतर विकल्प चूक आहेत कारण ते प्रमेय चुकीचे वर्णन करतात किंवा संयुक्त संख्यांबद्दल चूक माहिती पुरवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of composite numbers with divisibility rules",
+        null,
+        "Incorrectly assumes the theorem is about division",
+        "Misunderstands the definition of prime numbers and composite numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, which aligns with the Fundamental Theorem of Arithmetic. The other options reflect common misconceptions about composite numbers and prime factorization.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a composite number is factorised into primes, what can be said about the order of the prime factors?",
+      "choices": [
+        "It must be in descending order",
+        "It must be in ascending order",
+        "It can be in any order",
+        "It must be in a specific fixed order"
+      ],
+      "answerIndex": 2,
+      "solution": "According to the Fundamental Theorem of Arithmetic, the prime factorisation of a natural number is unique, except for the order of its factors. This means the prime factors can be in any order. The other options are incorrect because they suggest a specific order that is not required by the theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक भाज्य संख्या के अभाज्य गुणनखंडन किया जाता है, तो अभाज्य गुणनखंडों के क्रम के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसका क्रम अवरोही होना चाहिए",
+            "इसका क्रम आरोही होना चाहिए",
+            "इसका क्रम किसी भी क्रम में हो सकता है",
+            "इसका क्रम एक निश्चित निश्चित क्रम में होना चाहिए"
+          ],
+          "solution": "अंकगणित की मूल अभिधारणा के अनुसार, किसी प्राकृतिक संख्या का अभाज्य गुणनखंडन अद्वितीय होता है, गुणनखंडों के क्रम के अलावा। इसका अर्थ यह है कि अभाज्य गुणनखंड किसी भी क्रम में हो सकते हैं। अन्य विकल्प गलत हैं क्योंकि वे एक विशिष्ट क्रम का सुझाव देते हैं जो अभिधारणा द्वारा आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक युग्म संख्या अविभाज्य अविभाज्यांमध्ये विभाजित केली गेली असतील, अविभाज्य घटकांच्या क्रमाबद्दल काय म्हणाल जाऊ शकते?",
+          "choices": [
+            "तो अवश्य घटत असावा",
+            "तो अवश्य वाढत असावा",
+            "तो कोणत्याही क्रमात असू शकतो",
+            "तो विशिष्ट फिक्स क्रमात असावा"
+          ],
+          "solution": "अंकगणिताच्या मूलभूत प्रमेयानुसार, एका प्राकृतिक संख्येचे अविभाज्य अपघटन अद्वितीय असते, घटकांच्या क्रमाच्या अपवादाने. हे अर्थात अविभाज्य घटक कोणत्याही क्रमात असू शकतात. इतर विकल्प चुकीचे आहेत कारण ते एक विशिष्ट क्रमाची अपेक्षा करतात जे प्रमेयाने आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the theorem's statement about uniqueness",
+        "Confuses the theorem with a different mathematical rule",
+        null,
+        "Misinterprets the meaning of 'unique' in the theorem"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Fundamental Theorem of Arithmetic, which states that prime factorization is unique up to the order of the factors. The correct answer is option 2, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number is factorised as 2^3 × 3^2, what is the total number of factors of this number?",
+      "choices": [
+        "6",
+        "12",
+        "18",
+        "24"
+      ],
+      "answerIndex": 1,
+      "solution": "The total number of factors of a number is found by adding 1 to each of the exponents in its prime factorisation and then multiplying the results. Here, (3 + 1) × (2 + 1) = 4 × 3 = 12. The other options are incorrect because they do not apply the correct formula for calculating the number of factors.",
+      "checkExpr": "(3+1)*(2+1)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या को 2^3 × 3^2 के रूप में अभाज्य गुणनखंड में विभाजित किया जाता है, तो इस संख्या के कुल गुणनखंडों की संख्या क्या होगी?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "solution": "किसी संख्या के कुल गुणनखंडों की संख्या उस संख्या के अभाज्य गुणनखंड में घातों में 1 जोड़कर फिर परिणामों को गुणा करके ज्ञात की जाती है। यहाँ, (3 + 1) × (2 + 1) = 4 × 3 = 12। अन्य विकल्प गलत हैं क्योंकि वे गुणनखंडों की संख्या की गणना के लिए सही सूत्र का उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका संख्येचे अविभाज्य अपघटन 2^3 × 3^2 असल्यास, या संख्येच्या एकूण अविभाजकांची संख्या किती असेल?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "24"
+          ],
+          "solution": "एका संख्येच्या अविभाजकांची एकूण संख्या अविभाज्य अपघटनातील घातांवर 1 मिळवून त्यांच्या गुणाकाराने शोधली जाते. येथे, (3 + 1) × (2 + 1) = 4 × 3 = 12. इतर विकल्प असतील कारण ते अविभाजकांची संख्या गणनेच्या योग्य सूत्राचा अपलब्ध करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, retains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to add 1 to the exponents before multiplying",
+        null,
+        "Mistakenly multiplies the exponents directly",
+        "Incorrectly assumes the number of factors is equal to the sum of exponents"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for finding the number of factors by adding 1 to each exponent and multiplying. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the prime factorisation of 96 is 2^5 × 3 and that of 404 is 2^2 × 101, what is the HCF of 96 and 404?",
+      "choices": [
+        "4",
+        "2",
+        "8",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "The HCF is obtained by taking the smallest power of the common prime factors. The common prime factor is 2, and the smallest power is 2^2, which equals 4. The other options incorrectly use higher powers of 2 or do not consider the common factors properly.",
+      "checkExpr": "2^2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 96 का अभाज्य गुणनखंडन 2^5 × 3 है और 404 का अभाज्य गुणनखंडन 2^2 × 101 है, तो 96 और 404 का महत्तम समापवर्तक क्या है?",
+          "choices": [
+            "4",
+            "2",
+            "8",
+            "16"
+          ],
+          "solution": "महत्तम समापवर्तक को सामान्य अभाज्य गुणनखंडों की छोटी घात लेकर प्राप्त किया जाता है। सामान्य अभाज्य गुणनखंड 2 है और छोटी घात 2^2 है, जो 4 के बराबर है। अन्य विकल्प गलती से अधिक घात वाले 2 का उपयोग करते हैं या सामान्य गुणनखंडों को ठीक से ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains mathematical meaning, and uses standard Hindi terminology for HCF (महत्तम समापवर्तक) and prime factorization (अभाज्य गुणनखंडन).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "96 चे अभाज्य अपघटन 2^5 × 3 आहे आणि 404 चे 2^2 × 101 आहे, 96 आणि 404 चा म.सा. (HCF) किती आहे?",
+          "choices": [
+            "4",
+            "2",
+            "8",
+            "16"
+          ],
+          "solution": "म.सा. सामान्य अभाज्य घटकांच्या लहानतम घाताने मिळतो. सामान्य अभाज्य घटक 2 आहे आणि लहानतम घात 2^2 आहे, जो 4 च्या बरोबरीत येतो. इतर विकल्प 2 च्या जास्त घातांचा वापर करतात किंवा सामान्य घटकांचा योग्य प्रकारे विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the highest power of 2 instead of the lowest",
+        "Confuses the highest power of common primes with the product of common primes",
+        "Uses an incorrect value for 2^4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the HCF by taking the lowest power of the common prime factor 2, which is 2^2 = 4. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A number is factorised into primes as 2 × 3 × 5 × 7. What can be concluded about this number?",
+      "choices": [
+        "It is a prime number",
+        "It is a perfect square",
+        "It is a composite number",
+        "It is an irrational number"
+      ],
+      "answerIndex": 2,
+      "solution": "The number is a composite number because it can be expressed as a product of prime numbers. A prime number has only two distinct factors, and a perfect square has an even number of each prime factor. An irrational number cannot be expressed as a fraction of integers. The other options are incorrect based on the properties of prime factorisation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक संख्या के अभाज्य गुणनखंड 2 × 3 × 5 × 7 हैं। इस संख्या के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक अभाज्य संख्या है",
+            "यह एक पूर्ण वर्ग संख्या है",
+            "यह एक भाज्य संख्या है",
+            "यह एक अपरिमेय संख्या है"
+          ],
+          "solution": "संख्या एक भाज्य संख्या है क्योंकि इसे अभाज्य संख्याओं के गुणनफल के रूप में व्यक्त किया जा सकता है। एक अभाज्य संख्या के केवल दो भिन्न गुणनखंड होते हैं, और एक पूर्ण वर्ग संख्या में प्रत्येक अभाज्य गुणनखंड की सम संख्या होती है। एक अपरिमेय संख्या पूर्णांकों के अनुपात के रूप में व्यक्त नहीं की जा सकती है। अन्य विकल्प प्राकृतिक गुणनखंडन के गुणों के आधार पर गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक संख्या अविभाज्य अवयवांमध्ये 2 × 3 × 5 × 7 असे अवयवित केली गेली आहे. याबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती अविभाज्य संख्या आहे",
+            "ती एक पूर्ण वर्ग संख्या आहे",
+            "ती एक भाज्य संख्या आहे",
+            "ती अतिसंख्य आहे"
+          ],
+          "solution": "संख्या भाज्य संख्या आहे कारण ती अविभाज्य संख्यांच्या गुणाकाराद्वारे व्यक्त केली जाऊ शकते. अविभाज्य संख्येला केवळ दोन विशिष्ट अवयव असतात आणि पूर्ण वर्ग संख्येला प्रत्येक अविभाज्य अवयवाची सम संख्या असते. अतिसंख्य अखंड अंकांच्या अपवर्तकाद्वारे व्यक्त करता येत नाही. इतर विकल्प अविभाज्य अवयवीकरणाच्या गुणधर्मांमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of prime numbers with composite numbers",
+        "Misunderstands the properties of perfect squares",
+        null,
+        "Misinterprets the definition of irrational numbers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that the number is composite because it has more than two distinct prime factors. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct representation of the prime factorisation of 32760, according to the Fundamental Theorem of Arithmetic?",
+      "choices": [
+        "2 × 3 × 5 × 7 × 13",
+        "2³ × 3² × 5 × 7 × 13",
+        "2² × 3² × 5 × 7 × 13",
+        "2 × 3² × 5 × 7 × 13"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct prime factorisation of 32760 is 2³ × 3² × 5 × 7 × 13 because when you multiply these prime numbers with their respective exponents, you get 32760. The other options are incorrect because they either have the wrong exponents or omit some prime factors necessary to reach the original number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा 32760 के अभाज्य गुणनखंडन का सही प्रतिनिधित्व है, आधुनिक अंकगणित के मूल प्रमेय के अनुसार?",
+          "choices": [
+            "2 × 3 × 5 × 7 × 13",
+            "2³ × 3² × 5 × 7 × 13",
+            "2² × 3² × 5 × 7 × 13",
+            "2 × 3² × 5 × 7 × 13"
+          ],
+          "solution": "32760 का सही अभाज्य गुणनखंडन 2³ × 3² × 5 × 7 × 13 है क्योंकि जब आप इन अभाज्य संख्याओं के साथ उनके संगत घातों को गुणा करते हैं, तो आपको 32760 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि उनमें गलत घात हैं या मूल संख्या प्राप्त करने के लिए आवश्यक कुछ अभाज्य गुणनखंड लुप्त हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 32760 च्या अविभाज्य अपघटनाचे योग्य प्रतिनिधित्व आहे, अंकगणिताच्या मूलभूत प्रमेयानुसार?",
+          "choices": [
+            "2 × 3 × 5 × 7 × 13",
+            "2³ × 3² × 5 × 7 × 13",
+            "2² × 3² × 5 × 7 × 13",
+            "2 × 3² × 5 × 7 × 13"
+          ],
+          "solution": "32760 चे योग्य अविभाज्य अपघटन 2³ × 3² × 5 × 7 × 13 आहे कारण जेव्हा आपण या अविभाज्य संख्यांचे त्यांच्या संबंधित घातांसह गुणाकार करतो तेव्हा आपल्याला 32760 मिळतो. इतर विकल्प चुकीचे आहेत कारण त्यांमध्ये चुकीचे घात आहेत किंवा मूळ संख्या प्राप्त करण्यासाठी आवश्यक असलेले काही अविभाज्य घटक गमावले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the primes but ignores their exponents",
+        null,
+        "Confuses the exponents of 2 and 3 due to a mix-up in the factorization process",
+        "Chooses the primes but ignores their exponents"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct prime factorization of 32760 is 2³ × 3² × 5 × 7 × 13. The author's key and solution are correct. The distractors reflect common misconceptions, such as ignoring exponents or mixing up exponents of 2 and 3.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student claims that 12 can be factorised into primes as 2 × 2 × 3. Another student claims it can be factorised as 3 × 2 × 2. Who is correct?",
+      "choices": [
+        "Only the first student is correct",
+        "Only the second student is correct",
+        "Both students are correct",
+        "Neither student is correct"
+      ],
+      "answerIndex": 2,
+      "solution": "Both students are correct because the Fundamental Theorem of Arithmetic states that the prime factorisation of a number is unique except for the order of the prime factors. The other options are incorrect because they fail to recognize the flexibility in the order of prime factors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र का कहना है कि 12 को अभाज्य गुणनखंडों में 2 × 2 × 3 के रूप में गुणनखंडित किया जा सकता है। दूसरे छात्र का कहना है कि इसे 3 × 2 × 2 के रूप में गुणनखंडित किया जा सकता है। कौन सही है?",
+          "choices": [
+            "केवल पहला छात्र सही है",
+            "केवल दूसरा छात्र सही है",
+            "दोनों छात्र सही हैं",
+            "कोई भी छात्र सही नहीं है"
+          ],
+          "solution": "दोनों छात्र सही हैं क्योंकि अंकगणित की मूल अभिधारणा बताती है कि किसी संख्या का अभाज्य गुणनखंडन अद्वितीय होता है, बशर्ते अभाज्य गुणनखंडों के क्रम को छोड़कर। अन्य विकल्प गलत हैं क्योंकि वे अभाज्य गुणनखंडों के क्रम में लचीलापन को नहीं समझते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने दावा केला की 12 ला अविभाज्य अपघटन 2 × 2 × 3 मध्ये केले जाऊ शकते. दुसऱ्या विद्यार्थ्याने ते 3 × 2 × 2 मध्ये केले जाऊ शकते असे दावा केला. कोण सही आहे?",
+          "choices": [
+            "मात्र पहिला विद्यार्थी बरोबर आहे",
+            "मात्र दुसरा विद्यार्थी बरोबर आहे",
+            "दोन्ही विद्यार्थी बरोबर आहेत",
+            "कोणताही विद्यार्थी बरोबर नाही"
+          ],
+          "solution": "दोन्ही विद्यार्थी बरोबर आहेत कारण अविभाज्य अपघटनाचा मूलभूत प्रमेय सांगतो की एका संख्येचे अविभाज्य अपघटन अविभाज्य घटकांच्या क्रमानुसार अद्वितीय असते. इतर विकल्प चुकीचे आहेत कारण ते अविभाज्य घटकांच्या क्रमानुसार लचकेशीरतेचा अभाव ओळखत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the theorem's statement about uniqueness",
+        "Overlooks the role of order in prime factorisation",
+        null,
+        "Fails to grasp the meaning of 'unique' in the theorem"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Both factorizations are valid because the order of prime factors does not affect the uniqueness of the prime factorization as per the Fundamental Theorem of Arithmetic.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 3 is irrational, which of the following is true?",
+      "choices": [
+        "The sum of 3 and a rational number is always rational.",
+        "The product of 3 and a non-zero rational number is always irrational.",
+        "2: The difference of 3 and a rational number is always rational.",
+        "3: The quotient of 3 and a non-zero rational number is always rational."
+      ],
+      "answerIndex": 1,
+      "solution": "The product of an irrational number and a non-zero rational number is always irrational because multiplying by a non-zero rational number does not make the result rational. The other options are incorrect because adding, subtracting, or dividing an irrational number by a rational number does not produce a rational number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 3 अपरिमेय है, तो निम्नलिखित में से कौन-सा सत्य है?",
+          "choices": [
+            "3 और एक परिमेय संख्या का योग हमेशा परिमेय होता है।",
+            "3 और एक शून्येतर परिमेय संख्या का गुणन हमेशा अपरिमेय होता है।",
+            "3 और एक परिमेय संख्या का अंतर हमेशा परिमेय होता है।",
+            "3 और एक शून्येतर परिमेय संख्या का भागफल हमेशा परिमेय होता है।"
+          ],
+          "solution": "अपरिमेय संख्या और शून्येतर परिमेय संख्या का गुणन हमेशा अपरिमेय होता है क्योंकि शून्येतर परिमेय संख्या से गुणा करने से परिणाम परिमेय नहीं होता है। अन्य विकल्प गलत हैं क्योंकि अपरिमेय संख्या में परिमेय संख्या को जोड़ना, घटाना या विभाजित करना परिमेय संख्या उत्पन्न नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 3 अपरिमेय असेल, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "3 आणि एका परिमेय संख्येचा बेरीज हमेशा परिमेय असते.",
+            "3 आणि शून्येतर परिमेय संख्येचा गुणाकार हमेशा अपरिमेय असतो.",
+            "3 आणि एका परिमेय संख्येचा फरक हमेशा परिमेय असतो.",
+            "3 आणि शून्येतर परिमेय संख्येचा भागाकार हमेशा परिमेय असतो."
+          ],
+          "solution": "अपरिमेय संख्येचा शून्येतर परिमेय संख्येने गुणाकार हमेशा अपरिमेय असतो कारण शून्येतर परिमेय संख्येने गुणणे परिणाम परिमेय करत नाही. इतर विकल्प चुकीचे आहेत कारण अपरिमेय संख्येला परिमेय संख्येने जोडणे, वजा करणे किंवा भागाकार करणे परिमेय संख्या तयार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the rule for products with sums",
+        null,
+        "Confuses the properties of irrational numbers with rational ones, thinking that subtracting a rational from an irrational gives a rational result.",
+        "Believes that dividing an irrational number by a rational number results in a rational number."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed, and the correct answer is 1. The author's reasoning aligns with standard mathematical principles. The distractors reflect common misconceptions about operations involving irrational and rational numbers.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS",
+            "A NOTE TO THE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 5 is irrational, which of the following is true?",
+      "choices": [
+        "The sum of 5 and a rational number is always rational.",
+        "The product of 5 and a non-zero rational number is always irrational.",
+        "2: The difference of 5 and a rational number is always irrational.",
+        "The quotient of 5 and a non-zero rational number is always rational."
+      ],
+      "answerIndex": 1,
+      "solution": "The product of an irrational number and a non-zero rational number is always irrational, which makes the second option correct. The sum, difference, and quotient of an irrational number and a rational number are not always rational, so the other options are incorrect. This follows from the fundamental properties of irrational and rational numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 5 अपरिमेय है, तो निम्नलिखित में से कौन-सा सत्य है?",
+          "choices": [
+            "5 और एक परिमेय संख्या का योग हमेशा परिमेय होता है।",
+            "5 और एक शून्येतर परिमेय संख्या का गुणन हमेशा अपरिमेय होता है।",
+            "5 और एक परिमेय संख्या का अंतर हमेशा अपरिमेय होता है।",
+            "5 और एक शून्येतर परिमेय संख्या का भागफल हमेशा परिमेय होता है।"
+          ],
+          "solution": "एक अपरिमेय संख्या और एक शून्येतर परिमेय संख्या का गुणन हमेशा अपरिमेय होता है, जिसके कारण दूसरा विकल्प सही है। एक अपरिमेय संख्या और एक परिमेय संख्या के योग, अंतर और भागफल हमेशा परिमेय नहीं होते, इसलिए अन्य विकल्प गलत हैं। यह अपरिमेय और परिमेय संख्याओं के मूलभूत गुणों के अनुसार है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 5 अपरिमेय असेल, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "5 आणि एका परिमेय संख्येचा बेरीज हमेशा परिमेय असते.",
+            "5 आणि शून्येतर परिमेय संख्येचा गुणाकार हमेशा अपरिमेय असतो.",
+            "5 आणि एका परिमेय संख्येचा फरक हमेशा अपरिमेय असतो.",
+            "5 आणि शून्येतर परिमेय संख्येचा भागाकार हमेशा परिमेय असतो."
+          ],
+          "solution": "अपरिमेय संख्येचा शून्येतर परिमेय संख्येने गुणाकार हमेशा अपरिमेय असतो, ज्यामुळे दुसरा विकल्प बरोबर ठरतो. अपरिमेय संख्येचा परिमेय संख्येने बेरीज, फरक आणि भागाकार हमेशा परिमेय असत नाहीत, त्यामुळे इतर विकल्प अयोग्य ठरतात. हे अपरिमेय आणि परिमेय संख्यांच्या मूलभूत गुणधर्मांवर आधारलेले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for rational and irrational numbers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the rule for products with sums",
+        null,
+        "Student thinks subtracting a rational number from an irrational number can sometimes result in a rational number.",
+        "Thinks that addition and subtraction are the only operations that result in irrational numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is flawed because it begins with the incorrect premise that 5 is irrational. 5 is a rational number.  This invalidates the entire question.  The author's solution and reasoning are based on the incorrect assumption that 5 is irrational.  The question is not valid as written.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS",
+            "A NOTE TO THE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the significance of the Fundamental Theorem of Arithmetic in mathematics?",
+      "choices": [
+        "It proves that all numbers are prime",
+        "It provides a method to find the square root of numbers",
+        "It guarantees the uniqueness of prime factorisation",
+        "It explains how to divide numbers"
+      ],
+      "answerIndex": 2,
+      "solution": "The Fundamental Theorem of Arithmetic is significant because it guarantees the uniqueness of prime factorisation, which is a fundamental concept in number theory. The other options are incorrect because they misrepresent the theorem's importance and purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणित में अंकगणित की मूल बात का क्या महत्व है?",
+          "choices": [
+            "यह सभी संख्याएं अभाज्य हैं का प्रमाण देता है",
+            "यह संख्याओं के वर्गमूल ज्ञात करने की विधि प्रदान करता है",
+            "यह अभाज्य गुणनखंडन की अद्वितीयता की गारंटी देता है",
+            "यह संख्याओं के भाग करने का वर्णन करता है"
+          ],
+          "solution": "अंकगणित की मूल बात इसलिए महत्वपूर्ण है क्योंकि यह अभाज्य गुणनखंडन की अद्वितीयता की गारंटी देता है, जो संख्या सिद्धांत में एक मूलभूत अवधारणा है। अन्य विकल्प गलत हैं क्योंकि वे इस प्रमेय के महत्व और उद्देश्य के गलत वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितात अंकगणिताच्या मूलभूत सिद्धांताची काय अर्थकटता आहे?",
+          "choices": [
+            "ते सर्व संख्या अभाज्य असल्याचे सिद्ध करते",
+            "ते संख्यांच्या वर्गमूळाचे शोधण्याचे एक पद्धत प्रदान करते",
+            "ते अभाज्य अपघटनाच्या अद्वितीयतेची खात्री देते",
+            "ते संख्यांच्या भागाकाराचे कसे करायचे ते समजावून सांगते"
+          ],
+          "solution": "अंकगणिताच्या मूलभूत सिद्धांताची अर्थकटता असी आहे की तो अभाज्य अपघटनाच्या अद्वितीयतेची खात्री देतो, जे संख्या सिद्धांतातील मूलभूत संकल्पना आहे. इतर विकल्प चुकीचे आहेत कारण ते सिद्धांताच्या महत्त्वाच्या आणि उद्दिष्टाच्या अपुर्णपणाचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the theorem's statement about prime numbers",
+        "Confuses the theorem with a different mathematical concept",
+        null,
+        "Fails to understand the core idea of the theorem"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors that reflect common misconceptions about the Fundamental Theorem of Arithmetic.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: EAL UMBERS"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:06:43.593Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

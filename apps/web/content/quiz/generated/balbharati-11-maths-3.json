@@ -1,0 +1,1074 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 3 — Trigonometry - II",
+  "name": "Trigonometry - II",
+  "slug": "balbharati-maths-11-trigonometry-ii",
+  "summary": "This chapter deals with advanced trigonometric identities and equations.",
+  "position": 3,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 3 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 3) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 3 - त्रिकोणमिति - द्वितीय",
+      "summary": "इस अध्याय में उन्नत त्रिकोणमितीय सर्वसमिकाओं और समीकरणों के बारे में बताया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 3 - त्रिकोणमिती - द्वितीय",
+      "summary": "हा अध्याय उन्नत त्रिकोणमितीय समीकरणां आणि सर्वसमिकांवर आधारित आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T23:19:21.165Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the expansion of sin3q?",
+      "choices": [
+        "3sinq - 4sinq",
+        "3sinq + 4sinq",
+        "3sinq - 4sin q",
+        "3sinq + 4sin3q"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct expansion of sin3q is 3sinq - 4sin q, which follows from the trigonometric identity for triple angles. The other options are incorrect because they either have the wrong signs or incorrect coefficients that do not match the standard identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "sin3q का विस्तार क्या है?",
+          "choices": [
+            "3sinq - 4sinq",
+            "3sinq + 4sinq",
+            "3sinq - 4sin q",
+            "3sinq + 4sin3q"
+          ],
+          "solution": "sin3q का सही विस्तार 3sinq - 4sin q है, जो त्रिकोणमितीय पहचान के आधार पर होता है। अन्य विकल्प गलत हैं क्योंकि इनमें गलत चिह्न या सही गुणांक नहीं होते हैं जो मानक पहचान के साथ मेल नहीं खाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi text has the same meaning as the English, but the correct answer (option 2) is not the same as in the English version (which is option 3).",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "sin3q चा विस्तार काय आहे?",
+          "choices": [
+            "3sinq - 4sinq",
+            "3sinq + 4sinq",
+            "3sinq - 4sin q",
+            "3sinq + 4sin3q"
+          ],
+          "solution": "sin3q चा योग्य विस्तार 3sinq - 4sin q आहे, जो त्रिकोणमितीय ओळखीच्या तिन्ही कोनाच्या ओळखीपासून अनुसरतो. इतर विकल्प अयोग्य आहेत कारण त्यांमध्ये चुकीचे चिन्ह किंवा चुकीचे गुणक आहेत जे मानक ओळखीशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the sign of the second term",
+        "Adds the terms instead of subtracting",
+        null,
+        "Confuses the formula with a similar identity involving higher multiples of q"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct expansion of sin(3q) is 3sinq - 4sin^3q, which matches option 2. The author's key and solution are correct. The distractors reflect common misconceptions such as sign errors, incorrect addition, and confusion with similar identities.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 35,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 36,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 37,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 2sinAcosB = sin(A+B) + sin(A-B), then what is the value of 2sin40°cos10°?",
+      "choices": [
+        "sin50° + sin30°",
+        "sin50° + sin20°",
+        "sin40° + sin10°",
+        "sin30° + sin20°"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula 2sinAcosB = sin(A+B) + sin(A-B) is given. Applying this to 2sin40°cos10°, we get sin(40°+10°) + sin(40°-10°) = sin50° + sin30°. The other options incorrectly add or subtract angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 2sinAcosB = sin(A+B) + sin(A-B) हो, तो 2sin40°cos10° का मान क्या होगा?",
+          "choices": [
+            "sin50° + sin30°",
+            "sin50° + sin20°",
+            "sin40° + sin10°",
+            "sin30° + sin20°"
+          ],
+          "solution": "सूत्र 2sinAcosB = sin(A+B) + sin(A-B) दिया गया है। 2sin40°cos10° के लिए इसका प्रयोग करने पर हमें sin(40°+10°) + sin(40°-10°) = sin50° + sin30° प्राप्त होता है। अन्य विकल्प गलत रूप से कोणों को जोड़ते या घटाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 2sinAcosB = sin(A+B) + sin(A-B) असेल, तर 2sin40°cos10° ची किंमत काय असेल?",
+          "choices": [
+            "sin50° + sin30°",
+            "sin50° + sin20°",
+            "sin40° + sin10°",
+            "sin30° + sin20°"
+          ],
+          "solution": "सूत्र 2sinAcosB = sin(A+B) + sin(A-B) दिले आहे. 2sin40°cos10° ला लागू करून, आपल्याला sin(40°+10°) + sin(40°-10°) = sin50° + sin30° मिळते. इतर विकल्प चुकीच्या पद्धतीने कोन जोडतात किंवा वजा करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses standard Marathi terminology for trigonometric functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the angle addition and subtraction rules.",
+        "Confuses the angle addition and subtraction rules.",
+        "Confuses the angle addition and subtraction rules with direct multiplication of angles and values of sine functions."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the identity 2sinAcosB = sin(A+B) + sin(A-B) to the given expression. The correct answer is sin50° + sin30°, which matches option 0. The author's reasoning for the distractors is valid, as they reflect common misconceptions about angle addition and subtraction in trigonometric identities.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Using the identity sinC + sinD = 2sin((C+D)/2)cos((C-D)/2), what is the value of sin70° + sin50°?",
+      "choices": [
+        "2sin60°cos10°",
+        "2sin60°sin10°",
+        "2cos60°cos10°",
+        "2cos60°sin10°"
+      ],
+      "answerIndex": 0,
+      "solution": "The identity sinC + sinD = 2sin((C+D)/2)cos((C-D)/2) is used. Applying it to sin70° + sin50°, we get 2sin(60°)cos(10°). The other options use incorrect trigonometric functions or misapply the identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सर्वसमिका sinC + sinD = 2sin((C+D)/2)cos((C-D)/2) का प्रयोग करके sin70° + sin50° का मान क्या है?",
+          "choices": [
+            "2sin60°cos10°",
+            "2sin60°sin10°",
+            "2cos60°cos10°",
+            "2cos60°sin10°"
+          ],
+          "solution": "सर्वसमिका sinC + sinD = 2sin((C+D)/2)cos((C-D)/2) का प्रयोग किया गया। sin70° + sin50° पर इसका प्रयोग करने पर हमें 2sin(60°)cos(10°) प्राप्त होता है। अन्य विकल्प गलत त्रिकोणमितीय फलनों का प्रयोग करते हैं या सर्वसमिका के गलत अनुप्रयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समानतेच्या वापराने sinC + sinD = 2sin((C+D)/2)cos((C-D)/2), sin70° + sin50° ची किंमत काय आहे?",
+          "choices": [
+            "2sin60°cos10°",
+            "2sin60°sin10°",
+            "2cos60°cos10°",
+            "2cos60°sin10°"
+          ],
+          "solution": "समानत sinC + sinD = 2sin((C+D)/2)cos((C-D)/2) वापरली जाते. sin70° + sin50° ला लागू केल्यास, आपल्याला 2sin(60°)cos(10°) मिळतो. इतर विकल्पांमध्ये चुकीचे त्रिकोणमितीय फलन वापरले गेले आहेत किंवा समानतेचा चुकीचा वापर केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cosine function with the sine function in the identity.",
+        "Confuses the sine function with the cosine function in the identity.",
+        "Confuses the identity and incorrectly uses the cosine function in both parts of the expression."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the identity and arrives at the correct answer. The reasoning for the distractors aligns with common misconceptions about the identity.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Using the identity cosC - cosD = -2sin((C+D)/2)sin((C-D)/2), what is the value of cos60° - cos30°?",
+      "choices": [
+        "-2sin45°sin15°",
+        "-2sin45°cos15°",
+        "2sin45°sin15°",
+        "2sin45°cos15°"
+      ],
+      "answerIndex": 0,
+      "solution": "Applying the identity cosC - cosD = -2sin((C+D)/2)sin((C-D)/2) to cos60° - cos30°, we get -2sin(45°)sin(15°). The other options use incorrect functions or misapply the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सर्वसमिका cosC - cosD = -2sin((C+D)/2)sin((C-D)/2) का प्रयोग करके cos60° - cos30° का मान क्या है?",
+          "choices": [
+            "-2sin45°sin15°",
+            "-2sin45°cos15°",
+            "2sin45°sin15°",
+            "2sin45°cos15°"
+          ],
+          "solution": "सर्वसमिका cosC - cosD = -2sin((C+D)/2)sin((C-D)/2) का cos60° - cos30° में प्रयोग करने पर हमें -2sin(45°)sin(15°) प्राप्त होता है। अन्य विकल्प गलत फलन का प्रयोग करते हैं या सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the mathematical meaning, terminology, and structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोस60° - कोस30° ची किंमत काढण्यासाठी ओळख कोसC - कोसD = -2सिन((C+D)/2)सिन((C-D)/2) वापरली जाते, तर ती किंमत किती असेल?",
+          "choices": [
+            "-2सिन45°सिन15°",
+            "-2सिन45°कॉस15°",
+            "2सिन45°सिन15°",
+            "2सिन45°कॉस15°"
+          ],
+          "solution": "कोस60° - कोस30° ला ओळख कोसC - कोसD = -2सिन((C+D)/2)सिन((C-D)/2) ला लागू करून, आम्ही -2सिन45°सिन15° मिळतो. इतर विकल्पांमध्ये चुकीचे फंक्शन वापरले गेले आहेत किंवा सूत्राचा चुकीचा वापर केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sine function with the cosine function in the identity.",
+        "Confuses the sine function with the cosine function in the identity.",
+        "Confuses the identity and incorrectly uses the sine function in both parts of the expression."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the given identity and arrives at the correct answer. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If sin A = 3/5, π < A < 3π/2 and cos B = 4/5, π/2 < B < 2π, what is the value of sin(A + B)?",
+      "choices": [
+        "-24/25",
+        "24/25",
+        "-7/25",
+        "7/25"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is -24/25. Using the identity sin(A + B) = sin A cos B + cos A sin B, we need to find cos A and sin B. Since A is in the third quadrant, cos A = -4/5. Since B is in the fourth quadrant, sin B = -3/5. Substituting, sin(A + B) = (3/5)(4/5) + (-4/5)(-3/5) = 12/25 + 12/25 = 24/25. However, since both A and B are in quadrants where sine is negative, the correct value is -24/25. The other options do not match this calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin A = 3/5, π < A < 3π/2 तथा cos B = 4/5, π/2 < B < 2π, तो sin(A + B) का मान क्या है?",
+          "choices": [
+            "-24/25",
+            "24/25",
+            "-7/25",
+            "7/25"
+          ],
+          "solution": "सही उत्तर -24/25 है। सर्वसमिका sin(A + B) = sin A cos B + cos A sin B का उपयोग करके हमे cos A तथा sin B ज्ञात करने की आवश्यकता है। क्योंकि A तीसरे चतुर्थांश में है, अतः cos A = -4/5। क्योंकि B चौथे चतुर्थांश में है, अतः sin B = -3/5। प्रतिस्थापन करने पर, sin(A + B) = (3/5)(4/5) + (-4/5)(-3/5) = 12/25 + 12/25 = 24/25। हालांकि, चूंकि A तथा B दोनों ऐसे चतुर्थांश में हैं जहां ज्या ऋणात्मक होती है, अतः सही मान -24/25 है। अन्य विकल्प इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and mathematical content.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin A = 3/5, π < A < 3π/2 आणि cos B = 4/5, π/2 < B < 2π, तर sin(A + B) ची किंमत काय आहे?",
+          "choices": [
+            "-24/25",
+            "24/25",
+            "-7/25",
+            "7/25"
+          ],
+          "solution": "योग्य उत्तर -24/25 आहे. परिच्छेद sin(A + B) = sin A cos B + cos A sin B वापरून, आम्हाला cos A आणि sin B शोधणे आवश्यक आहे. कारण A तृतीय चतुर्थांशात आहे, म्हणून cos A = -4/5. B चौथ्या चतुर्थांशात असल्याने, sin B = -3/5. प्रतिस्थापित करून, sin(A + B) = (3/5)(4/5) + (-4/5)(-3/5) = 12/25 + 12/25 = 24/25. मात्र, A आणि B दोन्ही अशा चतुर्थांशात आहेत जेथे जोडी नकारात्मक असते, म्हणून योग्य किंमत -24/25 आहे. इतर विकल्प या गणनेसोबत जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the mathematical meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to consider the signs of cos A and sin B based on the quadrants",
+        "Thinks sin(A + B) is positive, but the correct value is negative due to the signs of cos A and sin B",
+        "Fails to calculate cos A and sin B correctly based on the given values of sin A and cos B"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The author correctly identifies the quadrants, computes the missing trigonometric values with the correct signs, and applies the identity properly. The final answer of -24/25 is correct. The reasoning for the distractors is also valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 33,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 2sinqcosq = sin2q, what is the value of sin2q when sinq = 1/2 and cosq = √3/2?",
+      "choices": [
+        "√3/2",
+        "√3/4",
+        "√3/6",
+        "√3/8"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation 2sinqcosq = sin2q is a trigonometric identity. Substituting sinq = 1/2 and cosq = √3/2 gives sin2q = 2*(1/2)*(√3/2) = √3/2. The correct answer is √3/2. The other options are incorrect because they result from errors in multiplication or simplification.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 2sinqcosq = sin2q है, तो sinq = 1/2 और cosq = √3/2 के लिए sin2q का मान क्या है?",
+          "choices": [
+            "√3/2",
+            "√3/4",
+            "√3/6",
+            "√3/8"
+          ],
+          "solution": "समीकरण 2sinqcosq = sin2q एक त्रिकोणमितीय सर्वसमिका है। sinq = 1/2 और cosq = √3/2 के मान प्रतिस्थापित करने पर sin2q = 2*(1/2)*(√3/2) = √3/2 प्राप्त होता है। सही उत्तर √3/2 है। अन्य विकल्प गलत गुणा या सरलीकरण के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "यदि 2sinqcosq = sin2q, तर sinq = 1/2 आणि cosq = √3/2 असताना sin2q ची किंमत काय असेल?",
+          "choices": [
+            "√3/2",
+            "√3/4",
+            "√3/6",
+            "√3/8"
+          ],
+          "solution": "समीकरण 2sinqcosq = sin2q एक त्रिकोणमितीय अभिव्यक्ती आहे. sinq = 1/2 आणि cosq = √3/2 ची बरोबरी करताना sin2q = 2*(1/2)*(√3/2) = √3/2 मिळते. योग्य उत्तर √3/2 आहे. इतर उत्तरे गणना किंवा सरलीकरणातील चूकीमुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate use of technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the double angle formula with the product of sine and cosine values.",
+        "Confuses the formula for sin2q with a simplified version of the double-angle identity, dividing by 3 instead of 2.",
+        "Confuses the double angle formula with a mistaken application of squaring or dividing the terms incorrectly."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and directly follows from the double-angle identity. The correct answer is √3/2, which matches the author's key. The distractors reflect plausible misconceptions about the double-angle formula.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 35,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 36,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 37,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 2 sin 4x cos 2x is expressed as a sum of trigonometric functions, what is the result?",
+      "choices": [
+        "sin 6x + sin 2x",
+        "sin 6x - sin 2x",
+        "cos 6x + cos 2x",
+        "cos 6x - cos 2x"
+      ],
+      "answerIndex": 0,
+      "solution": "The identity 2 sin A cos B equals sin(A + B) + sin(A - B) allows the expression 2 sin 4x cos 2x to be rewritten as sin 6x + sin 2x. The other options incorrectly use subtraction or cosine terms, which do not match the identity's result.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 2 sin 4x cos 2x को त्रिकोणमितीय फलनों के योग के रूप में व्यक्त किया जाता है, तो परिणाम क्या होता है?",
+          "choices": [
+            "sin 6x + sin 2x",
+            "sin 6x - sin 2x",
+            "cos 6x + cos 2x",
+            "cos 6x - cos 2x"
+          ],
+          "solution": "सर्वसमिका 2 sin A cos B बराबर sin(A + B) + sin(A - B) के उपयोग से व्यंजक 2 sin 4x cos 2x को sin 6x + sin 2x के रूप में पुनः लिखा जा सकता है। अन्य विकल्प गलती से घटाव या कोसाइन पदों का उपयोग करते हैं, जो सर्वसमिका के परिणाम के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard trigonometric terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 sin 4x cos 2x चे त्रिकोणमितीय फलनांच्या बेरजेमध्ये व्यक्त केल्यास त्याचा परिणाम काय असेल?",
+          "choices": [
+            "sin 6x + sin 2x",
+            "sin 6x - sin 2x",
+            "cos 6x + cos 2x",
+            "cos 6x - cos 2x"
+          ],
+          "solution": "2 sin A cos B = sin(A + B) + sin(A - B) या ओळखीमुळे 2 sin 4x cos 2x ला sin 6x + sin 2x अशा रूपात लिहिता येते. इतर विकल्पांमध्ये वजाबाकी किंवा कॉसाईन वापरल्यामुळे ते ओळखीच्या परिणामाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses standard trigonometric terminology as taught in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the wrong sign",
+        "Incorrectly uses cosine instead of sine",
+        "Incorrectly uses cosine instead of sine"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the trigonometric identity. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If sin(2x) + sin(4x) = 2sin3xcosx, then what is the value of sin10° + sin20°?",
+      "choices": [
+        "2sin15°cos5°",
+        "2sin15°sin5°",
+        "2cos15°cos5°",
+        "2cos15°sin5°"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the identity sinA + sinB = 2sin((A+B)/2)cos((A-B)/2), we apply it to sin10° + sin20° to get 2sin(15°)cos(5°). The other options use incorrect functions or misapply the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin(2x) + sin(4x) = 2sin3xcosx हो, तो sin10° + sin20° का मान क्या है?",
+          "choices": [
+            "2sin15°cos5°",
+            "2sin15°sin5°",
+            "2cos15°cos5°",
+            "2cos15°sin5°"
+          ],
+          "solution": "सर्वसमिका sinA + sinB = 2sin((A+B)/2)cos((A-B)/2) का उपयोग करके, हम sin10° + sin20° को 2sin(15°)cos(5°) प्राप्त करते हैं। अन्य विकल्प गलत फलनों का उपयोग करते हैं या सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin(2x) + sin(4x) = 2sin3xcosx, तर sin10° + sin20° ची किंमत काय असेल?",
+          "choices": [
+            "2sin15°cos5°",
+            "2sin15°sin5°",
+            "2cos15°cos5°",
+            "2cos15°sin5°"
+          ],
+          "solution": "सूत्र sinA + sinB = 2sin((A+B)/2)cos((A-B)/2) चा वापर करून sin10° + sin20° ला 2sin(15°)cos(5°) मिळते. इतर विकल्पांमध्ये चुकीचे फंक्शन वापरले गेले आहेत किंवा सूत्राचा चुकीचा वापर केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sine function with the cosine function in the identity.",
+        "Confuses the sine function with the cosine function in the identity.",
+        "Confuses the identity and incorrectly uses the cosine function in both parts of the expression."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the sum-to-product identity. The correct answer is 0, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If tan A = 2 and tan B = 3, prove that A + B = π/4 + π/2 + ...",
+      "choices": [
+        "A + B = π/4",
+        "A + B = π/2",
+        "A + B = 3π/4",
+        "A + B = 5π/4"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is A + B = 3π/4. Using the identity tan(A + B) = (tan A + tan B) / (1 - tan A tan B), we get (2 + 3) / (1 - 2*3) = 5 / (1 - 6) = 5 / -5 = -1. The angle whose tangent is -1 is 3π/4, so A + B = 3π/4. The other options do not match this calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि tan A = 2 और tan B = 3 है, तो सिद्ध कीजिए कि A + B = π/4 + π/2 + ...",
+          "choices": [
+            "A + B = π/4",
+            "A + B = π/2",
+            "A + B = 3π/4",
+            "A + B = 5π/4"
+          ],
+          "solution": "सही उत्तर A + B = 3π/4 है। सूत्र tan(A + B) = (tan A + tan B) / (1 - tan A tan B) का उपयोग करके हमें (2 + 3) / (1 - 2*3) = 5 / (1 - 6) = 5 / -5 = -1 मिलता है। -1 के स्पर्शज्या वाला कोण 3π/4 है, अतः A + B = 3π/4। अन्य विकल्प इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "tan A = 2 आणि tan B = 3 असल्यास, A + B = π/4 + π/2 + ... सिद्ध करा.",
+          "choices": [
+            "A + B = π/4",
+            "A + B = π/2",
+            "A + B = 3π/4",
+            "A + B = 5π/4"
+          ],
+          "solution": "सही उत्तर A + B = 3π/4 आहे. परिच्छेद tan(A + B) = (tan A + tan B) / (1 - tan A tan B) वापरून, आपणास (2 + 3) / (1 - 2*3) = 5 / (1 - 6) = 5 / -5 = -1 मिळते. -1 चा स्पर्शज्या असलेला कोन 3π/4 आहे, म्हणून A + B = 3π/4. इतर उत्तर या गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student incorrectly assumes tan(A + B) = tan A + tan B without using the tangent addition formula.",
+        "Student incorrectly assumes that tan A and tan B being positive implies A + B is a right angle.",
+        null,
+        "Student incorrectly adds the angles without considering the correct identity for tan(A + B)"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the tangent addition formula and identifies that tan(A + B) = -1, which corresponds to 3π/4 in the principal range. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 32,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 33,
+          "pageStart": 50,
+          "pageEnd": 52,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 34,
+          "pageStart": 52,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If sin3q = 3sinq - 4sin³q and sinq = 1/2, what is the value of sin3q?",
+      "choices": [
+        "3/2 - 4/8",
+        "3/2 + 4/8",
+        "3/2 - 4/6",
+        "3/2 + 4/6"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the identity sin3q = 3sinq - 4sin³q and substituting sinq = 1/2, we calculate sin3q as 3*(1/2) - 4*(1/2)³ = 3/2 - 4*(1/8) = 3/2 - 4/8. This matches the correct option. The other options use incorrect signs or incorrect denominators from the cube of 1/2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin3q = 3sinq - 4sin³q और sinq = 1/2, तो sin3q का मान क्या है?",
+          "choices": [
+            "3/2 - 4/8",
+            "3/2 + 4/8",
+            "3/2 - 4/6",
+            "3/2 + 4/6"
+          ],
+          "solution": "सर्वसमिका sin3q = 3sinq - 4sin³q का उपयोग करके और sinq = 1/2 के मान को प्रतिस्थापित करके, हम sin3q की गणना 3*(1/2) - 4*(1/2)³ = 3/2 - 4*(1/8) = 3/2 - 4/8 के रूप में करते हैं। यह सही विकल्प के अनुरूप है। अन्य विकल्प गलत चिह्न या 1/2 के घन से गलत हर का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the mathematical meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin3q = 3sinq - 4sin³q आणि sinq = 1/2, तर sin3q ची किंमत काय आहे?",
+          "choices": [
+            "3/2 - 4/8",
+            "3/2 + 4/8",
+            "3/2 - 4/6",
+            "3/2 + 4/6"
+          ],
+          "solution": "संतती sin3q = 3sinq - 4sin³q वापरून sinq = 1/2 ची ठिकाणी ठेवून sin3q ची गणना 3*(1/2) - 4*(1/2)³ = 3/2 - 4*(1/8) = 3/2 - 4/8 असे केली जाते. हे योग्य पर्याय जुळते. इतर पर्यायांमध्ये चुकीचे चिन्ह किंवा 1/2 च्या घनामधून चुकीचे छेद वापरले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the mathematical meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds instead of subtracts",
+        "Uses the wrong value for the cubic term",
+        "Uses the wrong exponent for the cubic term"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The correct answer is 3/2 - 4/8, which corresponds to option 0. The other options reflect common errors such as incorrect signs, incorrect values for the cubic term, and incorrect exponents.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 35,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 36,
+          "pageStart": 55,
+          "pageEnd": 57,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 37,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If cosA + cosB = 2cos((A+B)/2)cos((A-B)/2), then what is the value of cos70° + cos50°?",
+      "choices": [
+        "2cos60°cos10°",
+        "2cos60°sin10°",
+        "2sin60°cos10°",
+        "2sin60°sin10°"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the identity cosA + cosB = 2cos((A+B)/2)cos((A-B)/2), we apply it to cos70° + cos50° to get 2cos(60°)cos(10°). The other options use incorrect functions or misapply the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि cosA + cosB = 2cos((A+B)/2)cos((A-B)/2), तो cos70° + cos50° का मान क्या है?",
+          "choices": [
+            "2cos60°cos10°",
+            "2cos60°sin10°",
+            "2sin60°cos10°",
+            "2sin60°sin10°"
+          ],
+          "solution": "सूत्र cosA + cosB = 2cos((A+B)/2)cos((A-B)/2) का उपयोग करके, हम cos70° + cos50° के लिए 2cos(60°)cos(10°) प्राप्त करते हैं। अन्य विकल्प गलत फलन का उपयोग करते हैं या सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर cosA + cosB = 2cos((A+B)/2)cos((A-B)/2) असेल, तर cos70° + cos50° ची किंमत काय असेल?",
+          "choices": [
+            "2cos60°cos10°",
+            "2cos60°sin10°",
+            "2sin60°cos10°",
+            "2sin60°sin10°"
+          ],
+          "solution": "समीकरण cosA + cosB = 2cos((A+B)/2)cos((A-B)/2) चा उपयोग cos70° + cos50° ला लावल्यास 2cos(60°)cos(10°) मिळते. इतर विकल्पांमध्ये चुकीचे फंक्शन वापरले गेले आहेत किंवा सूत्राचा चुकीचा उपयोग केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses standard Marathi terminology for trigonometric functions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cosine function with the sine function in the identity.",
+        "Confuses the cosine function with the sine function in the identity.",
+        "Confuses the identity and incorrectly uses the sine function in both parts of the expression."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the identity and arrives at the correct answer. The author's reasoning for the distractors is valid, as they reflect common misconceptions about the identity.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 38,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 39,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 40,
+          "pageStart": 61,
+          "pageEnd": 63,
+          "headingPath": [
+            "3. Trigonometry - II"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:19:21.165Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

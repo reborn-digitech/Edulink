@@ -746,6 +746,426 @@
       "generatedAt": "2026-11-02T17:15:19.843Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a triangle construction where BC = 7.5 cm, angle at B = 40°, and AB - AC = 3 cm, what is the purpose of constructing the perpendicular bisector of segment CD?",
+      "choices": [
+        "To find the midpoint of CD",
+        "To locate point A on the ray BL",
+        "To find the length of AC",
+        "To locate point C on the ray BL"
+      ],
+      "answerIndex": 1,
+      "solution": "The perpendicular bisector of segment CD is constructed to locate point A on the ray BL. This is because AB - AC = 3 cm, and the perpendicular bisector helps ensure that A is positioned correctly to satisfy this condition. The other options are incorrect because the midpoint of BC is not needed, the height is not directly calculated, and the angle at B is already given.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज निर्माण में जहां BC = 7.5 सेमी, कोण B पर 40° है, और AB - AC = 3 सेमी है, खंड CD के लंब समद्विभाजक का उद्देश्य क्या है?",
+          "choices": [
+            "CD के मध्य बिंदु का पता लगाना",
+            "किरण BL पर बिंदु A की स्थिति निर्धारित करना",
+            "AC की लंबाई का पता लगाना",
+            "किरण BL पर बिंदु C की स्थिति निर्धारित करना"
+          ],
+          "solution": "खंड CD के लंब समद्विभाजक का निर्माण किरण BL पर बिंदु A की स्थिति निर्धारित करने के लिए किया जाता है। इसका कारण AB - AC = 3 सेमी है, और लंब समद्विभाजक बिंदु A की सही स्थिति सुनिश्चित करने में मदद करता है। अन्य विकल्प गलत हैं क्योंकि BC के मध्य बिंदु की आवश्यकता नहीं है, ऊंचाई सीधे नहीं गणना की जाती है, और B पर कोण पहले से ही दिया गया है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves the technical terms and logical structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण निर्माणात, BC = 7.5 सेंमी, B कोन = 40°, आणि AB - AC = 3 सेंमी असल्यास, खंड CD च्या लंब समद्विभाजकाचा उद्देश काय आहे?",
+          "choices": [
+            "CD च्या मध्यबिंदू शोधणे",
+            "BL किरणावर बिंदू A शोधणे",
+            "AC ची लांबी शोधणे",
+            "BL किरणावर बिंदू C शोधणे"
+          ],
+          "solution": "खंड CD च्या लंब समद्विभाजकाचा उद्देश BL किरणावर बिंदू A शोधणे आहे. हे कारण असे आहे की AB - AC = 3 सेंमी आहे आणि लंब समद्विभाजक बिंदू A च्या योग्य ठिकाणी ठेवण्यास मदत करतो. इतर विकल्प अयोग्य आहेत कारण BC च्या मध्यबिंदूची आवश्यकता नाही, उंची थेट गणित केली जात नाही आणि B कोन आधीच दिलेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (1), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student assumes the perpendicular bisector is used to find the midpoint of the segment, not to find a point equidistant from its endpoints",
+        null,
+        "A student might think the perpendicular bisector helps measure a specific side rather than locating a point of intersection.",
+        "Confuses the role of the perpendicular bisector with locating an existing point instead of a newly constructed one"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question involves constructing a triangle with given conditions, and the perpendicular bisector of CD is used to locate point A on the ray BL. This is a valid geometric construction to satisfy the condition AB - AC = 3 cm. The reasoning in the solution is sound and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 35,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 36,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 37,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 38,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "4. Constructions of Triangles",
+            "11.3"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:04:32.334Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A triangle is to be constructed with base BC = 4.2 cm, angle at Q = 40°, and PQ + PR = 8.5 cm. If the construction involves drawing a ray making an angle of 40° at Q and marking point D such that QD = PQ + PR, what is the next step in the construction?",
+      "choices": [
+        "Draw the perpendicular bisector of segment CD",
+        "Draw segment QR of length 4.2 cm",
+        "Draw segment PQ of length 8.5 cm",
+        "Draw a ray making an angle of 40° at R"
+      ],
+      "answerIndex": 0,
+      "solution": "The next step after marking point D is to draw the perpendicular bisector of segment CD. This helps locate point P on the ray such that PQ + PR = 8.5 cm. The other options are incorrect because segment QR is already drawn, segment PQ is not drawn directly, and the angle at R is not used at this stage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज के निर्माण के लिए आधार BC = 4.2 सेमी, कोण Q पर 40°, और PQ + PR = 8.5 सेमी है। यदि निर्माण में Q पर 40° का कोण बनाने वाली किरण खींची जाती है और बिंदु D इस प्रकार चिह्नित किया जाता है कि QD = PQ + PR, तो निर्माण के अगला चरण क्या है?",
+          "choices": [
+            "किरण CD के लंब समद्विभाजक को खींचें",
+            "4.2 सेमी लंबाई के QR खंड को खींचें",
+            "8.5 सेमी लंबाई के PQ खंड को खींचें",
+            "R पर 40° का कोण बनाने वाली किरण खींचें"
+          ],
+          "solution": "बिंदु D को चिह्नित करने के बाद अगला चरण CD खंड के लंब समद्विभाजक को खींचना है। इससे खंड पर बिंदु P की स्थिति निर्धारित की जाती है जिससे PQ + PR = 8.5 सेमी हो जाता है। अन्य विकल्प गलत हैं क्योंकि QR खंड पहले से ही खींचा गया है, PQ खंड सीधे खींचा नहीं जाता है, और R पर कोण इस चरण में उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer is in the same position (option 1). All distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण तयार करायचा आहे ज्याचा आधार BC = 4.2 सेंमी, कोन Q वर 40° आहे, आणि PQ + PR = 8.5 सेंमी आहे. जर निर्माणाच्या प्रक्रियेमध्ये Q वर 40° चा कोन बनवण्यासाठी एक रे आखून आणि D बिंदू असा निर्दिष्ट करून ज्यासाठी QD = PQ + PR असेल, तर नंतरचा निर्माणाचा टप्पा काय असेल?",
+          "choices": [
+            "CD च्या खंडाच्या लंबसमद्विभाजकाची रेखा काढा",
+            "QR च्या खंडाची 4.2 सेंमी लांबीची रेखा काढा",
+            "PQ च्या खंडाची 8.5 सेंमी लांबीची रेखा काढा",
+            "R वर 40° चा कोन बनवण्यासाठी रे काढा"
+          ],
+          "solution": "D बिंदू निर्दिष्ट केल्यानंतर खंड CD च्या लंबसमद्विभाजकाची रेखा काढणे हा अगला टप्पा असतो. हे रेखा काढणे रेखेवर P बिंदू शोधण्यास मदत करते जेणेकरून PQ + PR = 8.5 सेंमी असेल. इतर विकल्प अयोग्य आहेत कारण QR चा खंड आधीच आखला गेला आहे, PQ चा खंड सीधा आखला जात नाही आणि R वर कोन या टप्प्यात वापरला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Segment QR is already drawn in the first step",
+        "Segment PQ is not drawn directly in this step",
+        "The angle at R is not used at this stage"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct step is to draw the perpendicular bisector of CD, which helps locate point P such that PQ + PR = 8.5 cm. The other options are incorrect because they either repeat earlier steps or refer to elements not yet involved in the construction.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 35,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 36,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 37,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 38,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "4. Constructions of Triangles",
+            "11.3"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:04:32.334Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, if the base is 6.3 cm, one of the adjacent angles is 75°, and the sum of the other two sides is 9 cm, which of the following steps is necessary to construct the triangle?",
+      "choices": [
+        "Draw a ray making an angle of 75° with the base and mark a point 9 cm away from the base",
+        "Draw a line segment of 9 cm and then construct the triangle",
+        "Draw a perpendicular bisector of the base",
+        "Draw a circle with a radius of 9 cm centered at one end of the base"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is 'Draw a ray making an angle of 75° with the base and mark a point 9 cm away from the base'. This is necessary because the given angle and the sum of the other two sides help define the triangle's shape and size. The other options are incorrect because constructing a line segment of 9 cm does not use the given angle, a perpendicular bisector is not required for this construction, and a circle is not used to determine the triangle's vertices.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि आधार 6.3 सेमी है, एक संलग्न कोण 75° है, और अन्य दो भुजाओं का योग 9 सेमी है, तो निम्नलिखित में से कौन सा चरण त्रिभुज के निर्माण के लिए आवश्यक है?",
+          "choices": [
+            "75° के कोण के साथ एक किरण खींचें और आधार से 9 सेमी दूर एक बिंदु चिह्नित करें",
+            "9 सेमी का एक रेखा खंड खींचें और फिर त्रिभुज का निर्माण करें",
+            "आधार के लंबवत द्विभाजक खींचें",
+            "आधार के एक सिरे पर केंद्रित 9 सेमी त्रिज्या का एक वृत्त खींचें"
+          ],
+          "solution": "सही विकल्प '75° के कोण के साथ एक किरण खींचें और आधार से 9 सेमी दूर एक बिंदु चिह्नित करें' है। यह आवश्यक है क्योंकि दिए गए कोण और अन्य दो भुजाओं के योग त्रिभुज के आकार और आकार को परिभाषित करते हैं। अन्य विकल्प गलत हैं क्योंकि 9 सेमी का एक रेखा खंड खींचना दिए गए कोण का उपयोग नहीं करता है, लंबवत द्विभाजक इस निर्माण के लिए आवश्यक नहीं है, और वृत्त त्रिभुज के शीर्षों को निर्धारित करने के लिए उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर आधार 6.3 सेमी असेल, तर जवळचा कोन 75° असेल आणि इतर दोन बाजूंची बेरीज 9 सेमी असेल, तर खालीलपैकी कोणता टप्पा त्रिकोण बनवण्यासाठी आवश्यक आहे?",
+          "choices": [
+            "75° कोन बनवणारा किरण काढा आणि आधारापासून 9 सेमी अंतरावर एक बिंदू चिन्हांकित करा",
+            "9 सेमी लांबीचा रेषाखंड काढा आणि नंतर त्रिकोण बनवा",
+            "आधाराच्या लंबसमद्विभाजक काढा",
+            "आधाराच्या एका छेदावर 9 सेमी त्रिज्येचा वर्तुळ काढा"
+          ],
+          "solution": "सही विकल्प '75° कोन बनवणारा किरण काढा आणि आधारापासून 9 सेमी अंतरावर एक बिंदू चिन्हांकित करा' आहे. हे आवश्यक आहे कारण दिलेला कोन आणि इतर दोन बाजूंची बेरीज त्रिकोणाच्या आकाराच्या आणि मापाच्या निर्धारणासाठी उपयुक्त आहे. इतर विकल्प अयोग्य आहेत कारण 9 सेमी लांबीचा रेषाखंड बनवणे दिलेल्या कोनाचा वापर करत नाही, लंबसमद्विभाजक या निर्माणासाठी आवश्यक नाही आणि वर्तुळ त्रिकोणाच्या शिरोबिंदू निर्धारित करण्यासाठी वापरले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original English question. The correct answer is in the same position (option 1), and the distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses an incorrect initial step that does not involve a ray and the given angle",
+        "Misunderstands the process and thinks that a line segment of 9 cm is the first step in the construction process",
+        "Incorrectly assumes that a perpendicular bisector is required at the beginning of the construction process, and mistakenly believes that a circle is used as the first step in the construction."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct step is to draw a ray at 75° from the base and mark a point 9 cm away, as this aligns with the construction method for a triangle given a base, an adjacent angle, and the sum of the other two sides. The other options represent common misconceptions about the construction process.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 35,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 36,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 37,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 38,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "4. Constructions of Triangles",
+            "11.3"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:04:32.334Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, if the perimeter is 11.3 cm, and the base angles are 70° and 60°, which of the following is a necessary step to construct the triangle?",
+      "choices": [
+        "Draw a line segment of 11.3 cm and then construct the triangle",
+        "Draw two rays making angles of 70° and 60° with the base and mark their intersection",
+        "Draw a circle with a radius of 11.3 cm",
+        "Draw a perpendicular bisector of the base"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is 'Draw two rays making angles of 70° and 60° with the base and mark their intersection'. This is because, in the construction, the two base angles are used to draw rays from the ends of the base, and their intersection gives the third vertex of the triangle. The other options are incorrect because the perimeter is not directly used as a line segment in the construction, a circle is not used, and a perpendicular bisector is not necessary at this stage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि परिमाप 11.3 सेमी है, और आधार कोण 70° और 60° हैं, तो निम्नलिखित में से कौन-सा त्रिभुज के निर्माण के लिए आवश्यक कदम है?",
+          "choices": [
+            "11.3 सेमी के रेखा खंड को खींचें और फिर त्रिभुज का निर्माण करें",
+            "आधार के साथ 70° और 60° के कोण बनाने वाली दो किरणें खींचें और उनके प्रतिच्छेदन को चिह्नित करें",
+            "11.3 सेमी त्रिज्या वाला एक वृत्त खींचें",
+            "आधार के लंबवत द्विभाजक को खींचें"
+          ],
+          "solution": "सही विकल्प 'आधार के साथ 70° और 60° के कोण बनाने वाली दो किरणें खींचें और उनके प्रतिच्छेदन को चिह्नित करें' है। इसका कारण यह है कि निर्माण में आधार के दोनों छोरों से कोण बनाने के लिए किरणें खींची जाती हैं, और उनके प्रतिच्छेदन त्रिभुज के तीसरे शीर्ष को दर्शाते हैं। अन्य विकल्प गलत हैं क्योंकि परिमाप का सीधे रूप से रेखा खंड के रूप में उपयोग नहीं किया जाता है, वृत्त का उपयोग नहीं किया जाता है, और इस चरण में लंबवत द्विभाजक की आवश्यकता नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geometric terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर परिमाण 11.3 सेमी असेल आणि त्याचे बेस कोन 70° आणि 60° असतील, तर खालीलपैकी कोणता एक आवश्यक टप्पा त्रिकोण बनवण्यासाठी असेल?",
+          "choices": [
+            "11.3 सेमी लांबीचा एक रेषाखंड काढा आणि नंतर त्रिकोण बनवा",
+            "बेससह 70° आणि 60° कोन बनवणारे दोन किरण काढा आणि त्यांच्या छेदनबिंदू निश्चित करा",
+            "11.3 सेमी त्रिज्येचा एक वर्तुळ काढा",
+            "बेसचा लंबसमद्विभाजक काढा"
+          ],
+          "solution": "योग्य पर्याय 'बेससह 70° आणि 60° कोन बनवणारे दोन किरण काढा आणि त्यांच्या छेदनबिंदू निश्चित करा' आहे. या रचनेत, दोन बेस कोनांचा उपयोग बेसच्या दोन छेदनबिंदूंपासून किरण काढण्यासाठी केला जातो आणि त्यांचा छेदनबिंदू त्रिकोणाचा तिसरा शिरोबिंदू देतो. इतर पर्याय अयोग्य आहेत कारण परिमाण रचनेत एका रेषाखंड म्हणून सीधा वापरले जात नाही, वर्तुळ वापरले जात नाही आणि या टप्प्यात लंबसमद्विभाजक आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses an incorrect step that does not involve the angles and their intersection",
+        null,
+        "Misunderstands the process and thinks that the perimeter is directly used as a line segment in the construction process",
+        "Incorrectly believes that a circle is used in the construction process, and mistakenly thinks that a perpendicular bisector of the base is necessary at this stage."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as constructing the triangle requires using the base angles to find the third vertex. The other options are incorrect due to misconceptions about the construction process.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 35,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 36,
+          "pageStart": 62,
+          "pageEnd": 64,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 37,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "4. Constructions of Triangles"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 38,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "4. Constructions of Triangles",
+            "11.3"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:04:32.334Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

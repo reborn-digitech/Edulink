@@ -1079,6 +1079,1136 @@
       "generatedAt": "2026-10-22T22:08:34.171Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which unit is used to measure small objects like an eraser or a rice grain?",
+      "choices": [
+        "Metre",
+        "Kilometre",
+        "Centimetre",
+        "Millimetre"
+      ],
+      "answerIndex": 2,
+      "solution": "Centimetre is the correct unit because it is suitable for measuring small objects like an eraser or a rice grain. Metre is too large for such small measurements, and kilometre is used for much longer distances. Millimetre is smaller than centimetre and is typically used for even tinier measurements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "छोटी वस्तुओं जैसे एक रबड़ या चावल के दाने को मापने के लिए कौन सी इकाई का उपयोग किया जाता है?",
+          "choices": [
+            "मीटर",
+            "किलोमीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर"
+          ],
+          "solution": "सेंटीमीटर सही इकाई है क्योंकि यह एक रबड़ या चावल के दाने जैसी छोटी वस्तुओं के मापने के लिए उपयुक्त है। मीटर ऐसे छोटे मापन के लिए बहुत बड़ा है, और किलोमीटर लंबी दूरियों के लिए उपयोग किया जाता है। मिलीमीटर सेंटीमीटर से छोटा होता है और अधिक छोटे मापन के लिए आमतौर पर उपयोग किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard Indian educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लहान वस्तू जसे की एरेसर किंवा धान्याचा दाणा घेऊन त्यांचे मोजमाप करण्यासाठी कोणता एकक वापरला जातो?",
+          "choices": [
+            "मीटर",
+            "किलोमीटर",
+            "सेंटीमीटर",
+            "मिलीमीटर"
+          ],
+          "solution": "सेंटीमीटर हे योग्य एकक आहे कारण ते एरेसर किंवा धान्याच्या दाण्यासारख्या लहान वस्तूंचे मोजमाप करण्यास उपयुक्त आहे. मीटर हे अशा लहान मोजमापासाठी खूप मोठे आहे, आणि किलोमीटर हे खूप लांब अंतरांसाठी वापरले जाते. मिलीमीटर हे सेंटीमीटर पेक्षा लहान आहे आणि खूप छोट्या मोजमापासाठी वापरले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses centimetre with metre",
+        "Confuses centimetre with kilometre",
+        null,
+        "Confuses small objects with extremely tiny measurements, thinking millimetres are used for everyday small items"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies centimetre as the appropriate unit for small objects, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Measuring Small Things"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the total length of a board if 10 stickers of 20 cm each are used to cover it completely?",
+      "choices": [
+        "200 cm",
+        "20 cm",
+        "10 cm",
+        "2 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The total length is calculated by multiplying the number of stickers by the length of each sticker. 10 stickers × 20 cm = 200 cm. The other options are incorrect because they do not account for the total length.",
+      "checkExpr": "10*20",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बोर्ड की कुल लंबाई क्या है यदि 20 सेमी के 10 स्टिकर उसे पूरी तरह से कवर करते हैं?",
+          "choices": [
+            "200 सेमी",
+            "20 सेमी",
+            "10 सेमी",
+            "2 सेमी"
+          ],
+          "solution": "कुल लंबाई की गणना स्टिकरों की संख्या को प्रत्येक स्टिकर की लंबाई से गुणा करके की जाती है। 10 स्टिकर × 20 सेमी = 200 सेमी। अन्य विकल्प गलत हैं क्योंकि वे कुल लंबाई के लिए गणना नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original question and solution, with appropriate Hindi terminology for 'stickers' and 'board'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बोर्डच्या एकूण लांबी किती असेल जर त्याला पूर्णपणे झाकण्यासाठी 20 सेंमी लांबीचे 10 स्टिकर वापरले गेले?",
+          "choices": [
+            "200 सेंमी",
+            "20 सेंमी",
+            "10 सेंमी",
+            "2 सेंमी"
+          ],
+          "solution": "एकूण लांबी वर्गीकरणाच्या संख्या आणि प्रत्येक स्टिकरच्या लांबीच्या गुणाकाराने गणित केली जाते. 10 स्टिकर × 20 सेंमी = 200 सेंमी. इतर विकल्प अयोग्य आहेत कारण ते एकूण लांबीचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the number of stickers with the total length",
+        "Fails to multiply the number of stickers by their length",
+        "Takes the length of one sticker as the total length without multiplying the number of stickers by the length of each sticker"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 200 cm, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a unit used to measure length?",
+      "choices": [
+        "Metre",
+        "Kilogram",
+        "Second",
+        "Celsius"
+      ],
+      "answerIndex": 0,
+      "solution": "Metre is a unit used to measure length, as it is the standard unit for distance in the metric system. Kilogram measures mass, second measures time, and celsius measures temperature, making them incorrect for measuring length.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक इकाई है जिसका उपयोग लंबाई मापने के लिए किया जाता है?",
+          "choices": [
+            "मीटर",
+            "किलोग्राम",
+            "सेकंड",
+            "सेल्सियस"
+          ],
+          "solution": "मीटर लंबाई मापने के लिए एक इकाई है, क्योंकि यह माप की मानक इकाई है। किलोग्राम द्रव्यमान को मापता है, सेकंड समय को मापता है और सेल्सियस तापमान को मापता है, इसलिए ये लंबाई मापने के लिए असही हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एकक लांबी तपासण्यासाठी वापरले जाते?",
+          "choices": [
+            "मीटर",
+            "किलोग्राम",
+            "सेकंद",
+            "सेल्सिअस"
+          ],
+          "solution": "मीटर हे लांबी तपासण्यासाठी वापरले जाणारे एकक आहे, कारण ते मेट्रिक प्रणालीमधील अंतराचे मानक एकक आहे. किलोग्राम वस्तुमान तपासतो, सेकंद वेळ तपासतो आणि सेल्सिअस तापमान तपासतो, ज्यामुळे ते लांबी तपासण्यासाठी अयोग्य ठरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for scientific units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mass with length",
+        "Confuses time with length",
+        "Confuses temperature with length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. The correct answer is 'Metre' as it is a unit of length, while the other options are units of mass, time, and temperature respectively.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Measuring Small Things"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a length measurement?",
+      "choices": [
+        "The height of a tree",
+        "The weight of a book",
+        "The temperature of water",
+        "The time taken to run"
+      ],
+      "answerIndex": 0,
+      "solution": "The height of a tree is a length measurement. The weight of a book is a mass measurement, the temperature of water is a temperature measurement, and the time taken to run is a time measurement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक लंबाई माप का उदाहरण है?",
+          "choices": [
+            "एक पेड़ की ऊंचाई",
+            "एक पुस्तक का भार",
+            "पानी का तापमान",
+            "दौड़ने में लिया गया समय"
+          ],
+          "solution": "एक पेड़ की ऊंचाई एक लंबाई माप है। एक पुस्तक का भार एक द्रव्यमान माप है, पानी का तापमान एक तापमान माप है, और दौड़ने में लिया गया समय एक समय माप है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते लांबी मोजण्याचे उदाहरण आहे?",
+          "choices": [
+            "एका वृक्षाची उंची",
+            "पुस्तकाची वजन",
+            "पाण्याची तापमान",
+            "धावण्यासाठी लागणारा वेळ"
+          ],
+          "solution": "वृक्षाची उंची लांबी मोजण्याचे उदाहरण आहे. पुस्तकाचे वजन द्रव्यमान मोजण्याचे उदाहरण आहे, पाण्याचे तापमान तापमान मोजण्याचे उदाहरण आहे आणि धावण्यासाठी लागणारा वेळ वेळ मोजण्याचे उदाहरण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mass with length",
+        "Confuses temperature with length",
+        "Confuses time with length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as height is a length measurement. The other options are correctly identified as mass, temperature, and time, which are different types of measurements. The reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Measuring Small Things"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the length of 6 m in centimeters?",
+      "choices": [
+        "60 cm",
+        "600 cm",
+        "6000 cm",
+        "6 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "Since 1 m = 100 cm, 6 m = 6 × 100 cm = 600 cm. The other options are incorrect because they do not convert meters to centimeters correctly.",
+      "checkExpr": "6*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "6 मीटर की लंबाई सेंटीमीटर में कितनी होती है?",
+          "choices": [
+            "60 सेंटीमीटर",
+            "600 सेंटीमीटर",
+            "6000 सेंटीमीटर",
+            "6 सेंटीमीटर"
+          ],
+          "solution": "चूंकि 1 मीटर = 100 सेंटीमीटर, इसलिए 6 मीटर = 6 × 100 सेंटीमीटर = 600 सेंटीमीटर। अन्य विकल्प गलत हैं क्योंकि वे मीटर को सेंटीमीटर में सही तरह से बदलते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for units of measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "6 मीटरची लांबी सेंटीमीटरमध्ये किती आहे?",
+          "choices": [
+            "60 सेंटीमीटर",
+            "600 सेंटीमीटर",
+            "6000 सेंटीमीटर",
+            "6 सेंटीमीटर"
+          ],
+          "solution": "कारण 1 मीटर = 100 सेंटीमीटर, 6 मीटर = 6 × 100 सेंटीमीटर = 600 सेंटीमीटर. इतर विकल्प चुकीचे आहेत कारण ते मीटर ते सेंटीमीटरमध्ये रूपांतरित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for units (मीटर, सेंटीमीटर) and correct mathematical phrasing. The structure and meaning match the English version perfectly.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses meters with centimeters",
+        null,
+        "Fails to multiply by the correct factor",
+        "Takes the value as is without conversion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The conversion from meters to centimeters is properly explained.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the length of 800 m in meters?",
+      "choices": [
+        "8 m",
+        "80 m",
+        "800 m",
+        "8000 m"
+      ],
+      "answerIndex": 2,
+      "solution": "The length is already in meters, so 800 m remains 800 m. The other options are incorrect because they change the unit or the value incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "800 मीटर की लंबाई मीटर में कितनी होती है?",
+          "choices": [
+            "8 मीटर",
+            "80 मीटर",
+            "800 मीटर",
+            "8000 मीटर"
+          ],
+          "solution": "लंबाई पहले से ही मीटर में है, इसलिए 800 मीटर 800 मीटर ही रहता है। अन्य विकल्प गलत हैं क्योंकि वे इकाई या मान को गलत तरीके से बदल देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi terms for units like 'मीटर' (meter).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "800 मीटर ची लांबी मीटर मध्ये किती आहे?",
+          "choices": [
+            "8 मीटर",
+            "80 मीटर",
+            "800 मीटर",
+            "8000 मीटर"
+          ],
+          "solution": "लांबी मीटर मध्ये आहे, म्हणून 800 मीटर च 800 मीटर राहते. इतर विकल्प अयोग्य आहेत कारण ते एकक किंवा मूल्य चुकीचे बदलतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses meters with centimeters",
+        "Takes the value as 80 m without considering the unit",
+        null,
+        "Takes the value as 8000 m without considering the unit"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is trivial, as it asks for the length of 800 m in meters, which is the same value. The correct answer is 800 m. The distractors represent common unit conversion errors.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If Ramu reads his height as 120 cm and Shamu reads it as 1 m 20 cm, who is correct?",
+      "choices": [
+        "Ramu is correct",
+        "Shamu is correct",
+        "Both are correct",
+        "None are correct"
+      ],
+      "answerIndex": 2,
+      "solution": "Both are correct because 1 m 20 cm is equal to 120 cm. The other options are incorrect because they fail to recognize that 1 m 20 cm is the same as 120 cm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर रामू अपनी ऊंचाई को 120 सेमी लिखता है और शामू इसे 1 मी 20 सेमी लिखता है, तो कौन सही है?",
+          "choices": [
+            "रामू सही है",
+            "शामू सही है",
+            "दोनों सही हैं",
+            "कोई भी सही नहीं है"
+          ],
+          "solution": "दोनों सही हैं क्योंकि 1 मी 20 सेमी 120 सेमी के बराबर है। अन्य विकल्प गलत हैं क्योंकि वे इस बात को नहीं समझ पाते कि 1 मी 20 सेमी 120 सेमी के बराबर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate use of standard Hindi terms for measurements.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रामूने त्याची उंची 120 सेमी असल्याचे वाचले आणि शामूने 1 मी 20 सेमी असल्याचे वाचले, तर कोण सही आहे?",
+          "choices": [
+            "रामू सही आहे",
+            "शामू सही आहे",
+            "दोन्ही सही आहेत",
+            "कोणीही सही नाही"
+          ],
+          "solution": "दोन्ही सही आहेत कारण 1 मी 20 सेमी हे 120 सेमी इतके आहे. इतर विकल्प चुकीचे आहेत कारण ते 1 मी 20 सेमी हे 120 सेमी इतके आहे हे ओळखत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that the units are different and cannot be converted",
+        "Believes that the second measurement is incorrect",
+        null,
+        "Fails to recognize that both measurements are equivalent"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and the key is valid. Both measurements are equivalent, so option 2 is the only defensible choice.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a board is 2 metres long and a sticker is 20 cm long, how many stickers are needed to cover the board completely?",
+      "choices": [
+        "10",
+        "20",
+        "5",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 2 metres is equal to 200 cm, and each sticker is 20 cm, dividing 200 by 20 gives 10. The other options result from incorrect calculations, such as forgetting to convert units or dividing incorrectly.",
+      "checkExpr": "200/20",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बोर्ड 2 मीटर लंबा है और एक स्टिकर 20 सेमी लंबा है, तो बोर्ड को पूरी तरह से कवर करने के लिए कितने स्टिकर की आवश्यकता होगी?",
+          "choices": [
+            "10",
+            "20",
+            "5",
+            "15"
+          ],
+          "solution": "क्योंकि 2 मीटर 200 सेमी के बराबर होता है, और प्रत्येक स्टिकर 20 सेमी लंबा होता है, 200 को 20 से विभाजित करने पर 10 प्राप्त होता है। अन्य विकल्प गलत गणना के कारण होते हैं, जैसे इकाई के रूपांतरण को भूल जाना या गलत विभाजन कर देना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बोर्ड 2 मीटर लांब असेल आणि एक स्टिकर 20 सेंमी लांब असेल, तर बोर्ड नेमके कव्हर करण्यासाठी किती स्टिकर लागतील?",
+          "choices": [
+            "10",
+            "20",
+            "5",
+            "15"
+          ],
+          "solution": "कारण 2 मीटर हे 200 सेंमी बरोबर आहे, आणि प्रत्येक स्टिकर 20 सेंमी आहे, 200 ला 20 ने भागल्यास 10 मिळते. इतर विकल्प अयोग्य गणना, जसे की एकके बदलण्याचा विसर किंवा भागाकार चुकीचा करणे यामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate use of Marathi terms for units (मीटर, सेंमी) and mathematical operations. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses meters with centimeters and multiplies 2 by 20 instead of converting meters to centimeters",
+        "Incorrectly multiplies 20 by 2 instead of dividing",
+        "Divides 200 by 40 instead of 20"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and the key is accurate. The correct answer is 10, and the author's reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A measuring tape is divided into 100 equal parts. What is the name of each part?",
+      "choices": [
+        "Millimetre",
+        "Centimetre",
+        "Decimetre",
+        "Kilometre"
+      ],
+      "answerIndex": 1,
+      "solution": "A centimetre is one-hundredth of a metre, which matches the description of the measuring tape being divided into 100 equal parts. A millimetre is one-thousandth of a metre, making it smaller than a centimetre. A decimetre is one-tenth of a metre, making it larger than a centimetre. A kilometre is a much larger unit, equal to 1,000 metres.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मापन टेप 100 बराबर भागों में विभाजित है। प्रत्येक भाग का नाम क्या है?",
+          "choices": [
+            "मिलीमीटर",
+            "सेंटीमीटर",
+            "डेसीमीटर",
+            "किलोमीटर"
+          ],
+          "solution": "एक सेंटीमीटर एक मीटर के एक सौवें हिस्से के बराबर होता है, जो मापन टेप के 100 बराबर भागों में विभाजित होने के वर्णन के साथ मेल खाता है। एक मिलीमीटर एक मीटर के एक हजारवें हिस्से के बराबर होता है, जो सेंटीमीटर के छोटा होता है। एक डेसीमीटर एक मीटर के एक दसवें हिस्से के बराबर होता है, जो सेंटीमीटर के बड़ा होता है। एक किलोमीटर एक बहुत बड़ा इकाई होता है, जो 1,000 मीटर के बराबर होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian metric terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक मापन तार 100 समान भागांमध्ये विभागलेली आहे. प्रत्येक भागाचे नाव काय आहे?",
+          "choices": [
+            "मिलीमीटर",
+            "सेंटीमीटर",
+            "डेसीमीटर",
+            "किलोमीटर"
+          ],
+          "solution": "एक सेंटीमीटर मीटरच्या एकतून शेंटापैकी एक आहे, जे मापन तार 100 समान भागांमध्ये विभागलेली आहे या वर्णनाशी जुळते. एक मिलीमीटर मीटरच्या एकतून हजारपैकी एक आहे, जे सेंटीमीटरपेक्षा लहान आहे. डेसीमीटर मीटरच्या एकतून दहापैकी एक आहे, जे सेंटीमीटरपेक्षा मोठा आहे. किलोमीटर हा एक खूप मोठा एकक आहे, जो 1,000 मीटर बरोबर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for metric units.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses smaller units with centimetre",
+        null,
+        "Confuses larger units with centimetre",
+        "Confuses even larger units with centimetre"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is based on the assumption that a measuring tape divided into 100 equal parts refers to a meter scale, with each part being a centimeter. This is a reasonable assumption in the context of standard metric units. The solution is sound and the key is correct.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Measuring Small Things"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is the correct conversion of 1 m 40 cm into centimeters?",
+      "choices": [
+        "140 cm",
+        "104 cm",
+        "14 cm",
+        "10040 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "1 m 40 cm = 100 cm + 40 cm = 140 cm. The other options are incorrect because they do not convert the mixed units correctly into centimeters.",
+      "checkExpr": "1*100+40",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा 1 मीटर 40 सेंटीमीटर का सही रूपांतरण है?",
+          "choices": [
+            "140 सेंटीमीटर",
+            "104 सेंटीमीटर",
+            "14 सेंटीमीटर",
+            "10040 सेंटीमीटर"
+          ],
+          "solution": "1 मीटर 40 सेंटीमीटर = 100 सेंटीमीटर + 40 सेंटीमीटर = 140 सेंटीमीटर। अन्य विकल्प गलत हैं क्योंकि वे मिश्रित इकाइयों को सेंटीमीटर में सही तरीके से रूपांतरित नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 1 मी 40 सेमी चे सेंटीमीटर मध्ये योग्य रूपांतर आहे?",
+          "choices": [
+            "140 सेमी",
+            "104 सेमी",
+            "14 सेमी",
+            "10040 सेमी"
+          ],
+          "solution": "1 मी 40 सेमी = 100 सेमी + 40 सेमी = 140 सेमी. इतर विकल्प चुकीचे आहेत कारण ते मिश्र एककांचे सेंटीमीटर मध्ये योग्य प्रकारे रूपांतर करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for units of measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the values without converting meters to centimeters",
+        "Confuses 1 m 40 cm with 104 cm",
+        "Takes the value as 14 cm without considering the units"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A measuring tape shows 0 cm at one end and 100 cm at the other end. What is the length of the tape?",
+      "choices": [
+        "100 cm",
+        "10 cm",
+        "1000 cm",
+        "1 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of the tape is the difference between the two ends, which is 100 cm. The other options are incorrect because they do not represent the correct length of the tape.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मापन टेप एक सिरे पर 0 सेमी और दूसरे सिरे पर 100 सेमी दिखाता है। टेप की लंबाई क्या है?",
+          "choices": [
+            "100 सेमी",
+            "10 सेमी",
+            "1000 सेमी",
+            "1 सेमी"
+          ],
+          "solution": "टेप की लंबाई दोनों सिरों के बीच का अंतर है, जो 100 सेमी है। अन्य विकल्प गलत हैं क्योंकि वे टेप की सही लंबाई का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": "0 सेमी से 100 सेमी तक की एक संख्या रेखा जिस पर बिंदु A और B अंकित हैं",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक मोजणी तार 0 सेमी एका टोकावर आणि 100 सेमी दुसऱ्या टोकावर दर्शवते. तारेची लांबी किती आहे?",
+          "choices": [
+            "100 सेमी",
+            "10 सेमी",
+            "1000 सेमी",
+            "1 सेमी"
+          ],
+          "solution": "तारेची लांबी दोन टोकांमधील फरक आहे, जो 100 सेमी आहे. इतर विकल्प चुकीचे आहेत कारण ते तारेच्या योग्य लांबीचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": "0 सेमी ते 100 सेमी पर्यंत एक संख्या रेषा आहे आणि बिंदू A आणि B लेबल केलेले आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for measurement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A number line from 0 cm to 100 cm with points labeled A and B",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "points": [
+            {
+              "value": 0,
+              "label": "A"
+            },
+            {
+              "value": 100,
+              "label": "B"
+            }
+          ],
+          "intervals": [
+            {
+              "from": 0,
+              "to": 100,
+              "closedFrom": true,
+              "closedTo": true
+            }
+          ],
+          "jumps": []
+        },
+        "labels": {
+          "A": {
+            "en": "0 cm"
+          },
+          "B": {
+            "en": "100 cm"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Takes the first value as the total length without considering the second",
+        "Fails to recognize the full length of the tape",
+        "Takes the smallest unit as the total length"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 100 cm, as the length of the tape is the difference between 0 cm and 100 cm. The distractors represent common misconceptions about measuring length.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Metre and Centimetres"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 4,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Fencing and Lacing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student measures the length of a classroom and finds that it is 500 cm. Another student measures the same classroom and finds it to be 5 m. What explains this difference?",
+      "choices": [
+        "They measured different things",
+        "They used different units",
+        "They used different tools",
+        "They measured at different times"
+      ],
+      "answerIndex": 1,
+      "solution": "The first student measured in centimetres, and the second in metres. Since 1 m = 100 cm, 500 cm is equal to 5 m. The difference is due to the units used, not the actual measurement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक कक्षा की लंबाई मापता है और पाता है कि यह 500 सेमी है। एक अन्य छात्र उसी कक्षा की माप करता है और पाता है कि यह 5 मीटर है। इस अंतर की व्याख्या क्या है?",
+          "choices": [
+            "उन्होंने अलग-अलग चीजें मापीं",
+            "उन्होंने अलग-अलग इकाइयाँ उपयोग कीं",
+            "उन्होंने अलग-अलग उपकरण उपयोग किए",
+            "उन्होंने अलग-अलग समय पर मापा"
+          ],
+          "solution": "पहले छात्र ने सेंटीमीटर में मापा, और दूसरे छात्र ने मीटर में मापा। चूंकि 1 मीटर = 100 सेंटीमीटर, 500 सेंटीमीटर 5 मीटर के बराबर है। अंतर वास्तविक माप के बजाय इकाइयों के कारण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard Indian educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने कक्षाची लांबी मोजली आणि ती 500 सेंमी आहे असे आढळले. दुसऱ्या विद्यार्थ्याने तीच कक्षा मोजली आणि ती 5 मी आहे असे आढळले. ही फरक कशामुळे झाला?",
+          "choices": [
+            "त्यांनी वेगवेगळी गोष्ट मोजली",
+            "त्यांनी वेगवेगळी एकके वापरली",
+            "त्यांनी वेगवेगळी उपकरणे वापरली",
+            "त्यांनी वेगवेगळ्या वेळी मोजले"
+          ],
+          "solution": "पहिल्या विद्यार्थ्याने सेंमी मध्ये मोजले आणि दुसऱ्या विद्यार्थ्याने मीटर मध्ये मोजले. 1 मी = 100 सेंमी असल्याने 500 सेंमी हे 5 मी बरोबर आहे. फरक खर्च मोजण्याच्या एककांमुळे झाला आहे, खर्च मोजलेल्या गोष्टीमुळे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as used in Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses different measurements with different units",
+        null,
+        "Confuses tools with units",
+        "Confuses time with units"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the difference is due to the use of different units (cm vs. m). The author's solution and reasoning are accurate and match the correct explanation.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Measuring Length"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm106.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Measuring Length",
+            "Measuring Small Things"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T17:11:15.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

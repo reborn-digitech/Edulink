@@ -1,0 +1,1433 @@
+{
+  "subject": "BIOLOGY",
+  "classLevel": 11,
+  "chapter": "Chapter 12 — Photosynthesis",
+  "name": "Photosynthesis",
+  "slug": "balbharati-biology-11-photosynthesis",
+  "summary": "Photosynthesis is the process by which green plants make their food using sunlight, water, and carbon dioxide.",
+  "position": 12,
+  "source": "generated against Balbharati Biology, Class 11, chapter 12 (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "प्रकाश संश्लेषण",
+      "summary": "प्रकाश संश्लेषण एक प्रक्रिया है जिसमें हरे पौधे सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड के उपयोग से अपना भोजन बनाते हैं।"
+    },
+    "mr": {
+      "name": "प्रकाशसंश्लेषण",
+      "summary": "प्रकाशसंश्लेषण हे प्रक्रिया आहे ज्यामध्ये हिरवे वनस्पती सूर्याच्या प्रकाश, पाणी आणि कार्बन डायऑक्साइडच्या उपयोगाने आपले खाद्य तयार करतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी जीवशास्त्र इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T23:24:20.798Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the first stable product of CO₂ fixation in C₄ plants?",
+      "choices": [
+        "Phosphoglyceric acid",
+        "Oxaloacetic acid",
+        "Phosphoenolpyruvic acid",
+        "Glyceraldehyde-3-phosphate"
+      ],
+      "answerIndex": 1,
+      "solution": "In C₄ plants, CO₂ is initially fixed into a 4-carbon compound, oxaloacetic acid, which is the first stable product. Phosphoglyceric acid is formed in C₃ plants during the Calvin cycle, not in C₄ plants. Phosphoenolpyruvic acid acts as the CO₂ acceptor, not the product of fixation. Glyceraldehyde-3-phosphate is an intermediate in the Calvin cycle, not the initial product of CO₂ fixation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "C₄ पौधों में CO₂ नियंत्रण के पहले स्थायी उत्पाद निम्न में से कौन-सा है?",
+          "choices": [
+            "फॉस्फोग्लाइसेरिक एसिड",
+            "ऑक्सैलोएसिटिक एसिड",
+            "फॉस्फोएनोलपाइरूविक एसिड",
+            "ग्लाइसेरल्डिहाइड-3-फॉस्फेट"
+          ],
+          "solution": "C₄ पौधों में CO₂ के पहले नियंत्रण में चार कार्बन युक्त यौगिक, ऑक्सैलोएसिटिक एसिड बनता है, जो पहला स्थायी उत्पाद है। फॉस्फोग्लाइसेरिक एसिड C₃ पौधों में कैल्विन चक्र के दौरान बनता है, C₄ पौधों में नहीं। फॉस्फोएनोलपाइरूविक एसिड CO₂ ग्राहक के रूप में कार्य करता है, न कि नियंत्रण का उत्पाद। ग्लाइसेरल्डिहाइड-3-फॉस्फेट कैल्विन चक्र में एक मध्यवर्ती होता है, न कि CO₂ नियंत्रण का प्रारंभिक उत्पाद।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता C₄ वनस्पतीत CO₂ जोडणीचा पहिला स्थिर उत्पादन आहे?",
+          "choices": [
+            "फॉस्फोग्लायरिक अॅसिड",
+            "ऑक्सॅलोएसिटिक अॅसिड",
+            "फॉस्फोएनोलपायरुविक अॅसिड",
+            "ग्लायकेराल्डिहाइड-3-फॉस्फेट"
+          ],
+          "solution": "C₄ वनस्पतींमध्ये CO₂ चे प्रथम जोडणे चार कार्बन अणू असलेल्या ऑक्सॅलोएसिटिक अॅसिडमध्ये होते, जे पहिला स्थिर उत्पादन आहे. फॉस्फोग्लायरिक अॅसिड C₃ वनस्पतींमध्ये कॅल्विन चक्रामध्ये तयार होतो, C₄ वनस्पतींमध्ये नाही. फॉस्फोएनोलपायरुविक अॅसिड CO₂ चा ग्राहक असतो, जो जोडणीचा उत्पादन नाही. ग्लायकेराल्डिहाइड-3-फॉस्फेट कॅल्विन चक्रामधील एक मध्यवर्ती असतो, जो CO₂ जोडणीचा प्रारंभिक उत्पादन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the first product with the CO₂ acceptor",
+        null,
+        "Student confuses the initial acceptor molecule with the first stable product of CO₂ fixation.",
+        "Confuses the CO₂ acceptor with the first product"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with the correct answer. The first stable product of CO₂ fixation in C₄ plants is indeed oxaloacetic acid, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 186,
+          "pageStart": 154,
+          "pageEnd": 155,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 187,
+          "pageStart": 155,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 188,
+          "pageStart": 156,
+          "pageEnd": 157,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which factor is mentioned as being essential for photosynthesis as it supplies the energy necessary for the process?",
+      "choices": [
+        "Carbon dioxide",
+        "Water",
+        "Light",
+        "Temperature"
+      ],
+      "answerIndex": 2,
+      "solution": "Light is the correct answer because it provides the energy required for photosynthesis to occur. Carbon dioxide and water are raw materials used in the process but do not supply energy. Temperature influences the rate of photosynthesis but does not act as an energy source.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा कारक फोटोसिंथेसिस के लिए आवश्यक माना जाता है क्योंकि यह प्रक्रिया के लिए आवश्यक ऊर्जा प्रदान करता है?",
+          "choices": [
+            "कार्बन डाइऑक्साइड",
+            "जल",
+            "प्रकाश",
+            "तापमान"
+          ],
+          "solution": "प्रकाश सही उत्तर है क्योंकि यह फोटोसिंथेसिस होने के लिए आवश्यक ऊर्जा प्रदान करता है। कार्बन डाइऑक्साइड और जल प्रक्रिया में उपयोग किए जाने वाले कच्चे माल हैं लेकिन ऊर्जा प्रदान नहीं करते। तापमान फोटोसिंथेसिस की दर को प्रभावित करता है लेकिन ऊर्जा स्रोत के रूप में कार्य नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फोटोसिंथेसिससाठी आवश्यक असलेला घटक कोणता आहे जो प्रक्रियेसाठी आवश्यक ऊर्जा पुरवतो?",
+          "choices": [
+            "कार्बन डायऑक्साइड",
+            "पाणी",
+            "प्रकाश",
+            "तापमान"
+          ],
+          "solution": "प्रकाश हा बरोबर उत्तर आहे कारण तो फोटोसिंथेसिस घडून येण्यासाठी आवश्यक ऊर्जा पुरवतो. कार्बन डायऑक्साइड आणि पाणी हे प्रक्रियेत वापरले जाणारे कच्चे माल आहेत परंतु ऊर्जा पुरवत नाहीत. तापमान फोटोसिंथेसिसच्या दरावर प्रभाव टाकते परंतु ऊर्जा स्रोत म्हणून कार्य करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses light with carbon dioxide as the main raw material",
+        "Confuses water with the energy source",
+        null,
+        "Does not recognize light as the energy source, thinking it is a byproduct or secondary factor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is light (option 2), as it is the energy source for photosynthesis. The author's reasoning aligns with standard biological knowledge, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 189,
+          "pageStart": 157,
+          "pageEnd": 158,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 190,
+          "pageStart": 158,
+          "pageEnd": 158,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 191,
+          "pageStart": 158,
+          "pageEnd": 158,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the process of photosynthesis?",
+      "choices": [
+        "Photosynthesis can be regarded as complete once the triose phosphate is converted to either sugars, amino acids or fats.",
+        "The first intermediate of photosynthesis in C3 plants is a 3-carbon sugar glycerate-3-phosphate.",
+        "The major limiting factor for photosynthesis is the amount of RUBISCO in the stroma.",
+        "Part of the carbohydrate made during photosynthesis is utilized to regenerate ribulose bisphosphate."
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that part of the carbohydrate made during photosynthesis is utilized to regenerate ribulose bisphosphate. This is because the Calvin cycle requires ribulose bisphosphate to fix CO2, and some of the carbohydrates produced are used to replenish it. The other options are incorrect because the statement about triose phosphate being the end of photosynthesis is too simplistic, the first intermediate in C3 plants is actually 3-phosphoglycerate, and RUBISCO is not the major limiting factor in all cases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा फोटोसिंथेसिस की प्रक्रिया के बारे में सही कथन है?",
+          "choices": [
+            "फोटोसिंथेसिस को पूरा माना जा सकता है जब ट्रायोज फॉस्फेट को या तो शर्करा, एमिनो एसिड या वसा में बदल दिया जाता है।",
+            "C3 पौधों में फोटोसिंथेसिस का पहला मध्यवर्ती एक 3-कार्बन शर्करा ग्लिसरेट-3-फॉस्फेट है।",
+            "फोटोसिंथेसिस के लिए मुख्य सीमाबद्ध कारक स्ट्रोमा में रुबिस्को की मात्रा है।",
+            "फोटोसिंथेसिस के दौरान बने कार्बोहाइड्रेट का एक हिस्सा राइबुलोज बाइसफॉस्फेट के पुनर्जीवन के लिए उपयोग किया जाता है।"
+          ],
+          "solution": "सही उत्तर यह है कि फोटोसिंथेसिस के दौरान बने कार्बोहाइड्रेट का एक हिस्सा राइबुलोज बाइसफॉस्फेट के पुनर्जीवन के लिए उपयोग किया जाता है। ऐसा इसलिए है क्योंकि कैल्विन चक्र में CO2 को जकड़ने के लिए राइबुलोज बाइसफॉस्फेट की आवश्यकता होती है, और उत्पादित कार्बोहाइड्रेट का कुछ हिस्सा इसकी पूर्ति के लिए उपयोग किया जाता है। अन्य विकल्प गलत हैं क्योंकि ट्रायोज फॉस्फेट के बारे में कथन फोटोसिंथेसिस के अंत के बारे में बहुत सरल है, C3 पौधों में पहला मध्यवर्ती वास्तव में 3-फॉस्फोग्लाइसेरेट है, और RUBISCO सभी मामलों में मुख्य सीमाबद्ध कारक नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता फोटोसिंथेसिसच्या प्रक्रियेबद्दल योग्य विधान आहे?",
+          "choices": [
+            "फोटोसिंथेसिस तीन फॉस्फेट असलेल्या अणूच्या रूपांतरानंतर पूर्ण मानली जाऊ शकते जे शर्करा, अमिनो अम्ल किंवा तेलांमध्ये रूपांतरित होतात.",
+            "C3 वनस्पतींमध्ये फोटोसिंथेसिसचा पहिला अंतर्गत उत्पादन 3-कार्बन शर्करा ग्लिसरेट-3-फॉस्फेट आहे.",
+            "फोटोसिंथेसिससाठी मुख्य सीमित कारक स्ट्रोमामधील RUBISCO ची प्रमाण आहे.",
+            "फोटोसिंथेसिसदरम्यान तयार झालेल्या कार्बोहायड्रेटचा एक भाग राइबुलोज बायसफॉस्फेटची पुनर्प्राप्तीसाठी वापरला जातो."
+          ],
+          "solution": "फोटोसिंथेसिसदरम्यान तयार झालेल्या कार्बोहायड्रेटचा एक भाग राइबुलोज बायसफॉस्फेटची पुनर्प्राप्तीसाठी वापरला जातो हे योग्य उत्तर आहे. कारण कॅल्विन चक्रामध्ये CO2 च्या स्थिरीकरणासाठी राइबुलोज बायसफॉस्फेट आवश्यक असतो आणि तयार झालेल्या कार्बोहायड्रेटचा एक भाग त्याची पुनर्प्राप्तीसाठी वापरला जातो. इतर विधाने अयोग्य आहेत कारण त्रिओस फॉस्फेट फोटोसिंथेसिसचा अंत असल्याचे विधान खूप सोपे आहे, C3 वनस्पतींमध्ये पहिला अंतर्गत उत्पादन खरोखर 3-फॉस्फोग्लायरेट आहे आणि RUBISCO सर्व अवस्थांमध्ये मुख्य सीमित कारक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and options are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the stages of photosynthesis",
+        "Incorrectly identifies the first intermediate",
+        "Misunderstands the role of RUBISCO as a limiting factor",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as part of the carbohydrate produced in photosynthesis is used to regenerate ribulose bisphosphate in the Calvin cycle. The other options reflect common misconceptions about the stages, intermediates, and limiting factors of photosynthesis.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 180,
+          "pageStart": 150,
+          "pageEnd": 150,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 181,
+          "pageStart": 150,
+          "pageEnd": 151,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 182,
+          "pageStart": 151,
+          "pageEnd": 151,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the role of ATP and NADPH in photosynthesis?",
+      "choices": [
+        "They provide the oxygen needed for the dark reaction",
+        "They supply energy and reducing power for the dark reaction",
+        "They help in the photolysis of water",
+        "They are the byproducts of the light reaction"
+      ],
+      "answerIndex": 1,
+      "solution": "ATP and NADPH, produced during the light reactions, are used in the dark reaction to provide energy and reducing power for the synthesis of glucose. The other options are incorrect because they misrepresent the function of these molecules or confuse them with byproducts or other processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा फोटोसिंथेसिस में ATP और NADPH के कार्य का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "वे अंधकार अभिक्रिया के लिए आवश्यक ऑक्सीजन प्रदान करते हैं",
+            "वे अंधकार अभिक्रिया के लिए ऊर्जा और अपचायक शक्ति प्रदान करते हैं",
+            "वे जल के प्रकाश विघटन में सहायता करते हैं",
+            "वे प्रकाश अभिक्रिया के अपशिष्ट उत्पाद हैं"
+          ],
+          "solution": "प्रकाश अभिक्रियाओं में उत्पादित ATP और NADPH, अंधकार अभिक्रिया में ग्लूकोज के संश्लेषण के लिए ऊर्जा और अपचायक शक्ति प्रदान करते हैं। अन्य विकल्प गलत हैं क्योंकि ये इन अणुओं के कार्य को गलत तरीके से प्रस्तुत करते हैं या इन्हें अपशिष्ट उत्पादों या अन्य प्रक्रियाओं के साथ भ्रमित करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते फोटोसिंथेसिसमध्ये एटीपी आणि एनएडीपीएचच्या भूमिकेचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "ते डार्क अभिक्रियेसाठी आवश्यक असलेल्या ऑक्सीजनचे पुरवठा करतात",
+            "ते डार्क अभिक्रियेसाठी ऊर्जा आणि घटक शक्ती पुरवतात",
+            "ते पाण्याच्या फोटोलिसिसमध्ये मदत करतात",
+            "ते प्रकाश अभिक्रियेचे उत्पादन आहेत"
+          ],
+          "solution": "प्रकाश अभिक्रियांमध्ये तयार झालेले एटीपी आणि एनएडीपीएच डार्क अभिक्रियेमध्ये ग्लूकोजच्या संश्लेषणासाठी ऊर्जा आणि घटक शक्ती पुरवतात. इतर विकल्प चुकीचे आहेत कारण ते या अणूंच्या कार्याचे गैरसमज करतात किंवा त्यांना उत्पादन किंवा इतर प्रक्रियांशी गैरसमजतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of ATP and NADPH with the role of oxygen",
+        null,
+        "Misunderstands the function of ATP and NADPH in the dark reaction",
+        "Believes ATP and NADPH are involved in water photolysis, which is part of the light reaction but not their role in the dark reaction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as ATP and NADPH provide energy and reducing power for the dark reaction. The other options reflect common misconceptions about the roles of these molecules.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 183,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 184,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 185,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is not a product of the light-dependent reactions of photosynthesis?",
+      "choices": [
+        "Oxygen",
+        "ATP",
+        "NADPH",
+        "Glucose"
+      ],
+      "answerIndex": 3,
+      "solution": "The light-dependent reactions produce oxygen, ATP, and NADPH. Glucose is a product of the Calvin cycle, which is part of the dark reactions. Hence, glucose is not a product of the light-dependent reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्रकाश-निर्भर प्रतिक्रियाओं का उत्पाद नहीं है?",
+          "choices": [
+            "ऑक्सीजन",
+            "एटीपी",
+            "एनएडीपीएच",
+            "ग्लूकोज"
+          ],
+          "solution": "प्रकाश-निर्भर प्रतिक्रियाएं ऑक्सीजन, एटीपी और एनएडीपीएच उत्पन्न करती हैं। ग्लूकोज कैल्विन चक्र का उत्पाद है, जो अंधेरा प्रतिक्रियाओं का हिस्सा है। इसलिए, ग्लूकोज प्रकाश-निर्भर प्रतिक्रियाओं का उत्पाद नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रकाशावर अवलंबून असलेल्या प्रतिक्रियांचे उत्पादन नाही?",
+          "choices": [
+            "ऑक्सीजन",
+            "ATP",
+            "NADPH",
+            "ग्लूकोज"
+          ],
+          "solution": "प्रकाशावर अवलंबून असलेल्या प्रतिक्रियांमधून ऑक्सीजन, ATP आणि NADPH तयार होतात. ग्लूकोज हा कॅल्विन चक्राचा उत्पादन आहे, जो अंधारातील प्रतिक्रियांचा भाग आहे. म्हणूनच, ग्लूकोज प्रकाशावर अवलंबून असलेल्या प्रतिक्रियांचे उत्पादन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses products of light and dark reactions",
+        "Confuses products of light and dark reactions",
+        "Confuses products of light and dark reactions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The light-dependent reactions produce oxygen, ATP, and NADPH, while glucose is produced in the Calvin cycle, which is part of the dark reactions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 192,
+          "pageStart": 159,
+          "pageEnd": 159,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 193,
+          "pageStart": 160,
+          "pageEnd": 160,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following best describes the role of chlorophyll in photosynthesis?",
+      "choices": [
+        "It absorbs water from the soil",
+        "It absorbs carbon dioxide from the air",
+        "It absorbs light energy and converts it into chemical energy",
+        "It produces oxygen as a by-product"
+      ],
+      "answerIndex": 2,
+      "solution": "Chlorophyll absorbs light energy and converts it into chemical energy. This is the primary role of chlorophyll in photosynthesis. The other options are incorrect because chlorophyll does not absorb water or carbon dioxide directly, and oxygen is produced as a by-product of the light-dependent reactions, not by chlorophyll itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा शब्द प्रकाशसंश्लेषण में क्लोरोफिल के कार्य का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "यह मिट्टी से पानी को अवशोषित करता है",
+            "यह हवा से कार्बन डाइऑक्साइड को अवशोषित करता है",
+            "यह प्रकाश ऊर्जा को अवशोषित करता है और इसे रासायनिक ऊर्जा में परिवर्तित कर देता है",
+            "यह अपशिष्ट के रूप में ऑक्सीजन उत्पन्न करता है"
+          ],
+          "solution": "क्लोरोफिल प्रकाश ऊर्जा को अवशोषित करता है और इसे रासायनिक ऊर्जा में परिवर्तित कर देता है। यह प्रकाशसंश्लेषण में क्लोरोफिल की प्राथमिक भूमिका है। अन्य विकल्प गलत हैं क्योंकि क्लोरोफिल सीधे पानी या कार्बन डाइऑक्साइड को अवशोषित नहीं करता है, और ऑक्सीजन प्रकाश-निर्भर प्रतिक्रियाओं के अपशिष्ट के रूप में उत्पन्न होती है, क्लोरोफिल से नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते श्वेतपान फोटोसंश्लेषणातील कार्याचे उत्तम वर्णन करते?",
+          "choices": [
+            "ते जमीनातून पाणी शोषते",
+            "ते हवेतून कार्बन डायऑक्साइड शोषते",
+            "ते प्रकाश ऊर्जा शोषते आणि ती रासायनिक ऊर्जेमध्ये बदलते",
+            "ते अपघटनाच्या उत्पादनाच्या रूपात ऑक्सीजन तयार करते"
+          ],
+          "solution": "श्वेतपान प्रकाश ऊर्जा शोषते आणि ती रासायनिक ऊर्जेमध्ये बदलते. हे फोटोसंश्लेषणात श्वेतपानाचे प्राथमिक कार्य आहे. इतर विकल्प अयोग्य आहेत कारण श्वेतपान सीधा पाणी किंवा कार्बन डायऑक्साइड शोषत नाही, आणि ऑक्सीजन लाइट-अवलंबी प्रतिक्रियांच्या उत्पादनाच्या रूपात तयार होते, श्वेतपानाद्वारे नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of roots in absorbing water",
+        "Confuses the role of stomata in absorbing carbon dioxide",
+        null,
+        "Misunderstands the function of chlorophyll in converting light energy to chemical energy, thinking it produces energy directly instead of capturing it and converting it into ATP and NADPH"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly 2, as chlorophyll's primary role is to absorb light energy and convert it into chemical energy. The other options represent common misconceptions about the roles of roots, stomata, and oxygen production.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 177,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 178,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 179,
+          "pageStart": 149,
+          "pageEnd": 150,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a key difference between chlorophyll a and chlorophyll b?",
+      "choices": [
+        "Chlorophyll a is red in color and chlorophyll b is green",
+        "Chlorophyll a has a methyl group and chlorophyll b has an aldehyde group",
+        "Chlorophyll a is found in all plants and chlorophyll b is found only in algae",
+        "Chlorophyll a absorbs only blue light and chlorophyll b absorbs only red light"
+      ],
+      "answerIndex": 1,
+      "solution": "Chlorophyll a has a methyl group and chlorophyll b has an aldehyde group. This is the key chemical difference between the two types of chlorophyll. The other options are incorrect because both chlorophyll a and b are green, they are found in all green plants, and both absorb a range of wavelengths, not just one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा क्लोरोफिल 'a' और क्लोरोफिल 'b' के बीच एक मुख्य अंतर है?",
+          "choices": [
+            "क्लोरोफिल 'a' लाल रंग का होता है और क्लोरोफिल 'b' हरा होता है",
+            "क्लोरोफिल 'a' मेथिल समूह रखता है और क्लोरोफिल 'b' एल्डिहाइड समूह रखता है",
+            "क्लोरोफिल 'a' सभी पौधों में पाया जाता है और क्लोरोफिल 'b' केवल शैवाल में पाया जाता है",
+            "क्लोरोफिल 'a' केवल नीला प्रकाश अवशोषित करता है और क्लोरोफिल 'b' केवल लाल प्रकाश अवशोषित करता है"
+          ],
+          "solution": "क्लोरोफिल 'a' मेथिल समूह रखता है और क्लोरोफिल 'b' एल्डिहाइड समूह रखता है। यह दोनों प्रकार के क्लोरोफिल के बीच मुख्य रासायनिक अंतर है। अन्य विकल्प गलत हैं क्योंकि क्लोरोफिल 'a' और 'b' दोनों हरे रंग के होते हैं, वे सभी हरे पौधों में पाए जाते हैं, और दोनों एक तरंग दैर्ध्य के बजाय एक श्रृंखला के तरंग दैर्ध्य अवशोषित करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for chlorophyll types and chemical groups.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता क्लोरोफिल ए आणि क्लोरोफिल बी दरम्यानचा मुख्य फरक आहे?",
+          "choices": [
+            "क्लोरोफिल ए लाल रंगाचे असते आणि क्लोरोफिल बी हिरवे असते",
+            "क्लोरोफिल ए मेथिल गट असतो आणि क्लोरोफिल बी अल्डिहाईड गट असतो",
+            "क्लोरोफिल ए सर्व वनस्पतींमध्ये आढळते आणि क्लोरोफिल बी केवळ शैवालांमध्ये आढळते",
+            "क्लोरोफिल ए केवळ नील प्रकाश शोषते आणि क्लोरोफिल बी केवळ लाल प्रकाश शोषते"
+          ],
+          "solution": "क्लोरोफिल ए मेथिल गट असतो आणि क्लोरोफिल बी अल्डिहाईड गट असतो. हा दोन प्रकारच्या क्लोरोफिलमधील मुख्य रासायनिक फरक आहे. इतर विकल्प चूक आहेत कारण क्लोरोफिल ए आणि बी दोन्ही हिरवे असतात, ते सर्व हिरव्या वनस्पतींमध्ये आढळतात आणि दोन्ही एकापेक्षा जास्त तरंगलांबी शोषतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the color of chlorophyll a and b",
+        null,
+        "Confusing the presence of chlorophyll b in certain plants with its absence in others",
+        "Confuses the absorption spectra of chlorophyll a and b with each other"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as chlorophyll a has a methyl group and chlorophyll b has an aldehyde group. The other options reflect common misconceptions about the color, distribution, and absorption properties of the two chlorophylls.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 177,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 178,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 179,
+          "pageStart": 149,
+          "pageEnd": 150,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant is exposed to a high concentration of carbon dioxide, how will it affect the rate of the dark reaction?",
+      "choices": [
+        "It will increase the rate of the dark reaction",
+        "It will decrease the rate of the dark reaction",
+        "It will have no effect on the dark reaction",
+        "It will stop the dark reaction completely"
+      ],
+      "answerIndex": 0,
+      "solution": "A high concentration of carbon dioxide will increase the rate of the dark reaction because more CO₂ is available for the Calvin cycle. The other options are incorrect as they suggest a negative or no effect, which does not align with the role of CO₂ in the dark reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधा कार्बन डाइऑक्साइड के उच्च सांद्रता के सामने आता है, तो यह अंधेरे अभिक्रिया की दर पर कैसा प्रभाव डालेगा?",
+          "choices": [
+            "अंधेरे अभिक्रिया की दर बढ़ जाएगी",
+            "अंधेरे अभिक्रिया की दर घट जाएगी",
+            "अंधेरे अभिक्रिया पर कोई प्रभाव नहीं पड़ेगा",
+            "अंधेरे अभिक्रिया को पूरी तरह रोक देगा"
+          ],
+          "solution": "उच्च सांद्रता में कार्बन डाइऑक्साइड अंधेरे अभिक्रिया की दर को बढ़ा देगा क्योंकि कैल्विन चक्र के लिए अधिक CO₂ उपलब्ध हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे नकारात्मक या कोई प्रभाव न होने का सुझाव देते हैं, जो अंधेरे अभिक्रिया में CO₂ के कार्य के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीला कार्बन डायऑक्साइडच्या उच्च गाढतेने उपसर्ग दिला गेला असल्यास, अंधकार प्रतिक्रियेच्या दरावर काय परिणाम होईल?",
+          "choices": [
+            "अंधकार प्रतिक्रियेच्या दराला वाढ होईल",
+            "अंधकार प्रतिक्रियेच्या दराला कमी होईल",
+            "अंधकार प्रतिक्रियेवर कोणताही परिणाम होणार नाही",
+            "अंधकार प्रतिक्रिया पूर्णपणे थांबविणार"
+          ],
+          "solution": "कार्बन डायऑक्साइडच्या उच्च गाढतेमुळे अंधकार प्रतिक्रियेच्या दराला वाढ होईल, कारण कॅल्विन चक्रासाठी जास्त CO₂ उपलब्ध असतो. इतर विकल्प अयोग्य आहेत कारण ते नकारात्मक किंवा शून्य परिणामाचा दावा करतात, जो अंधकार प्रतिक्रियेमध्ये CO₂ च्या भूमिकेशी संगत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that high CO₂ concentration inhibits the dark reaction",
+        "Assumes that CO₂ has no role in the dark reaction",
+        "Thinks that CO₂ can stop the dark reaction entirely"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that increased CO₂ availability enhances the Calvin cycle (dark reaction). The reasoning for the distractors reflects common misconceptions about CO₂'s role in photosynthesis.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 183,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 184,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 185,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In C4 plants, where does the Calvin cycle take place?",
+      "choices": [
+        "Mesophyll cells",
+        "Bundle sheath cells",
+        "Stroma of chloroplasts",
+        "Thylakoid membranes"
+      ],
+      "answerIndex": 1,
+      "solution": "In C4 plants, the Calvin cycle occurs in the bundle sheath cells. This is because the C4 pathway involves the initial fixation of CO2 in mesophyll cells, and the Calvin cycle is carried out in the bundle sheath cells to avoid photorespiration. Hence, bundle sheath cells are the site of the Calvin cycle in C4 plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "C4 पौधों में कैल्विन चक्र कहाँ होता है?",
+          "choices": [
+            "मेसोफिल कोशिकाएँ",
+            "बंडल शेथ कोशिकाएँ",
+            "क्लोरोप्लास्ट के स्ट्रोमा",
+            "थाइलेकॉइड झिल्लियाँ"
+          ],
+          "solution": "C4 पौधों में कैल्विन चक्र बंडल शेथ कोशिकाओं में होता है। इसका कारण यह है कि C4 पथ में CO2 के प्रारंभिक निर्माण मेसोफिल कोशिकाओं में होता है, और कैल्विन चक्र को फोटोश्वेतन को बचाने के लिए बंडल शेथ कोशिकाओं में किया जाता है। अतः C4 पौधों में कैल्विन चक्र के स्थान बंडल शेथ कोशिकाएँ हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "C4 पौद्यांमध्ये, कॅल्विन चक्र कुठे होतो?",
+          "choices": [
+            "मेसोफिल कोशिका",
+            "बंडल शीथ कोशिका",
+            "क्लोरोप्लास्टच्या स्ट्रोमा",
+            "थायलॅकॉइड मेम्ब्रेन"
+          ],
+          "solution": "C4 पौद्यांमध्ये, कॅल्विन चक्र बंडल शीथ कोशिकांमध्ये होतो. हे कारण आहे की C4 मार्गामध्ये CO2 चे प्रारंभिक निर्धारण मेसोफिल कोशिकांमध्ये होते, आणि कॅल्विन चक्र बंडल शीथ कोशिकांमध्ये घडते जेणेकरून प्रकाशश्वेतप्रतिक्रिया टाळता येईल. त्यामुळे C4 पौद्यांमध्ये कॅल्विन चक्राचे स्थान बंडल शीथ कोशिका आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the location of C4 pathway with Calvin cycle",
+        null,
+        "Thinks the Calvin cycle occurs in the same place as the C4 pathway",
+        "Confuses the location of the Calvin cycle with other parts of the chloroplast"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The Calvin cycle in C4 plants occurs in the bundle sheath cells, not the mesophyll cells, stroma, or thylakoid membranes. The reasoning aligns with standard biological knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 192,
+          "pageStart": 159,
+          "pageEnd": 159,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 193,
+          "pageStart": 160,
+          "pageEnd": 160,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant is placed in a container with a light source that only emits green light, what will be the most likely effect on its photosynthesis?",
+      "choices": [
+        "Photosynthesis will occur at a higher rate",
+        "Photosynthesis will occur at a lower rate",
+        "Photosynthesis will stop completely",
+        "Photosynthesis will occur at the same rate as with white light"
+      ],
+      "answerIndex": 1,
+      "solution": "Photosynthesis will occur at a lower rate because chlorophyll reflects green light and absorbs it poorly. This means that the plant will not be able to capture as much light energy as it would with white light, which contains a mix of all visible wavelengths. The other options are incorrect because green light is not efficient for photosynthesis, and the plant will not stop photosynthesis completely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे को एक कंटेनर में रखा जाता है जिसमें केवल हरा प्रकाश उत्सर्जित करने वाला स्रोत होता है, तो इसके प्रकाश संश्लेषण पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "प्रकाश संश्लेषण उच्च दर पर होगा",
+            "प्रकाश संश्लेषण कम दर पर होगा",
+            "प्रकाश संश्लेषण पूरी तरह बंद हो जाएगा",
+            "प्रकाश संश्लेषण श्वेत प्रकाश के समान दर पर होगा"
+          ],
+          "solution": "प्रकाश संश्लेषण कम दर पर होगा क्योंकि क्लोरोफिल हरा प्रकाश परावर्तित करता है और इसे खराब तरीके से अवशोषित करता है। इसका अर्थ है कि पौधा श्वेत प्रकाश की तुलना में इतना अधिक प्रकाश ऊर्जा अवशोषित नहीं कर पाएगा, जिसमें सभी दृश्य तरंगदैर्ध्य के मिश्रण होते हैं। अन्य विकल्प गलत हैं क्योंकि हरा प्रकाश प्रकाश संश्लेषण के लिए कुशल नहीं है, और पौधा पूरी तरह से प्रकाश संश्लेषण बंद नहीं कर देगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक वनस्पती एका तारा ज्याचा प्रकाश स्रोत केवळ हरित प्रकाश उत्सर्जित करतो या वस्तुमालिकेत ठेवली जाते, तर तिच्या प्रकाशसंश्लेषणावर सर्वात शक्य परिणाम काय असेल?",
+          "choices": [
+            "प्रकाशसंश्लेषण उच्च दराने होईल",
+            "प्रकाशसंश्लेषण खालच्या दराने होईल",
+            "प्रकाशसंश्लेषण पूर्णपणे थांबेल",
+            "प्रकाशसंश्लेषण हरित प्रकाशाने व्हावे लागेल"
+          ],
+          "solution": "प्रकाशसंश्लेषण खालच्या दराने होईल कारण क्लोरोफिल हरित प्रकाश फेकते आणि तो कमी असतो. याचा अर्थ असा की वनस्पती व्हिसिबल वेव्हलेंथच्या सर्व मिश्रणासह व्हावे लागेल तितके प्रकाश ऊर्जा ग्रहण करू शकणार नाही. इतर विकल्प अयोग्य आहेत कारण हरित प्रकाश प्रकाशसंश्लेषणासाठी अक्षम आहे आणि वनस्पती पूर्णपणे प्रकाशसंश्लेषण थांबवणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'प्रकाशसंश्लेषण' (photosynthesis) and 'क्लोरोफिल' (chlorophyll) are correctly used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes green light is as effective as other wavelengths for photosynthesis",
+        null,
+        "Believes the plant can still photosynthesize efficiently with green light alone",
+        "Misunderstands the absorption spectrum of chlorophyll, thinking it absorbs green light effectively"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Chlorophyll absorbs red and blue light most effectively, while reflecting green light, which is why green light is less effective for photosynthesis. The author's reasoning aligns with this, and the misconceptions listed for the wrong options are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 177,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 178,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 179,
+          "pageStart": 149,
+          "pageEnd": 150,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A scientist observed that a plant species showed a higher rate of CO₂ uptake at lower light intensities compared to another plant species. What could be a possible explanation for this observation?",
+      "choices": [
+        "The plant has a C4 photosynthetic pathway",
+        "The plant uses CAM pathway",
+        "The plant has more chlorophyll",
+        "The plant has a higher concentration of RuBP"
+      ],
+      "answerIndex": 0,
+      "solution": "A higher rate of CO₂ uptake at lower light intensities suggests the plant may use the C4 pathway, which is more efficient in low light and high CO₂ conditions. The other options do not directly explain the observed behavior.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वैज्ञानिक ने देखा कि एक पौधे की प्रजाति निम्न प्रकाश तीव्रता पर अन्य पौधे की प्रजाति की तुलना में अधिक CO₂ अवशोषण दर दर्शाती है। इस अवलोकन के लिए संभावित स्पष्टीकरण क्या हो सकता है?",
+          "choices": [
+            "पौधे में C4 प्रकाश संश्लेषण पथ होता है",
+            "पौधा CAM पथ का उपयोग करता है",
+            "पौधे में अधिक क्लोरोफिल होता है",
+            "पौधे में RuBP की उच्च सांद्रता होती है"
+          ],
+          "solution": "निम्न प्रकाश तीव्रता पर CO₂ के अधिक अवशोषण का संकेत है कि पौधा C4 पथ का उपयोग कर सकता है, जो कम प्रकाश और उच्च CO₂ स्थितियों में अधिक कुशल होता है। अन्य विकल्प अवलोकित व्यवहार को सीधे स्पष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वैज्ञानिकाने अवलोकन केले की एका वनस्पतीच्या प्रजातीने निम्न प्रकाश तीव्रतेवर कार्बन डायऑक्साइड अंशांकनाच्या उच्च दराचा अवलोकन केला आहे दुसऱ्या वनस्पती प्रजातीच्या तुलनेत. ह्या अवलोकनासाठी शक्य कारण काय असू शकते?",
+          "choices": [
+            "ह्या वनस्पतीला C4 प्रकाशसंश्लेषण मार्ग आहे",
+            "ह्या वनस्पतीला CAM मार्ग वापरते",
+            "ह्या वनस्पतीला जास्त क्लोरोफिल आहे",
+            "ह्या वनस्पतीला RuBP ची उच्च एकाग्रता आहे"
+          ],
+          "solution": "निम्न प्रकाश तीव्रतेवर कार्बन डायऑक्साइड अंशांकनाच्या उच्च दराचा अवलोकन केल्याचा अर्थ असा की वनस्पती C4 मार्ग वापरू शकते, जो निम्न प्रकाश आणि उच्च CO₂ अवस्थांमध्ये अधिक दक्ष आहे. इतर विकल्पांमध्ये अवलोकित वर्तनाचे सीधा स्पष्टीकरण नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes the plant uses the CAM pathway, which is adapted to arid conditions",
+        "Thinks the amount of chlorophyll directly affects CO₂ uptake",
+        "Believes the concentration of RuBP is the main factor in CO₂ uptake"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (C4 pathway), as C4 plants are more efficient in low light and can take up CO₂ more effectively under such conditions. The other options reflect common misconceptions about photosynthesis.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 183,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 184,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 185,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a plant shows Kranz anatomy, which of the following is most likely true about its photosynthetic pathway?",
+      "choices": [
+        "It uses the C₃ pathway and has high photorespiration",
+        "It uses the C₄ pathway and has low photorespiration",
+        "It uses the CAM pathway and is adapted to arid environments",
+        "It uses the C₃ pathway and is adapted to shaded areas"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants with Kranz anatomy are characterized by a specialized leaf structure that supports the C₄ photosynthetic pathway, which minimizes photorespiration by concentrating CO₂ in bundle sheath cells. This makes the option about the C₄ pathway and low photorespiration correct. C₃ plants lack Kranz anatomy and have higher photorespiration, while CAM plants, though adapted to arid environments, also do not exhibit Kranz anatomy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधा क्रैंज एनाटॉमी दर्शाता है, तो निम्नलिखित में से कौन-सा इसके प्रकाश-संश्लेषण के मार्ग के बारे में सबसे अधिक संभावित सत्य है?",
+          "choices": [
+            "इसके द्वारा C₃ मार्ग का उपयोग किया जाता है और उच्च प्रकाश-श्वसन होता है",
+            "इसके द्वारा C₄ मार्ग का उपयोग किया जाता है और कम प्रकाश-श्वसन होता है",
+            "इसके द्वारा CAM मार्ग का उपयोग किया जाता है और यह शुष्क वातावरण में अनुकूलित होता है",
+            "इसके द्वारा C₃ मार्ग का उपयोग किया जाता है और यह छायादार क्षेत्रों में अनुकूलित होता है"
+          ],
+          "solution": "क्रैंज एनाटॉमी वाले पौधे C₄ प्रकाश-संश्लेषण मार्ग के समर्थन के लिए एक विशेष पत्ती संरचना के लक्षण होते हैं, जो बंडल शीथ कोशिकाओं में CO₂ के केंद्रीकरण द्वारा प्रकाश-श्वसन को कम करता है। इसके कारण C₄ मार्ग और कम प्रकाश-श्वसन वाला विकल्प सही होता है। C₃ पौधों में क्रैंज एनाटॉमी नहीं होती है और उनमें अधिक प्रकाश-श्वसन होता है, जबकि CAM पौधे, चाहे वे शुष्क वातावरण में अनुकूलित होते हैं, लेकिन क्रैंज एनाटॉमी भी नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीने क्रॅन्झ अभिकल्प दाखवला असेल, तर खालीलपैकी कोणते सत्य असण्याची शक्यता सर्वात जास्त आहे?",
+          "choices": [
+            "ती C₃ पथ वापरते आणि उच्च प्रकाश श्वासोच्छ्वास असतो",
+            "ती C₄ पथ वापरते आणि कमी प्रकाश श्वासोच्छ्वास असतो",
+            "ती CAM पथ वापरते आणि शुष्क वातावरणात समायोजित असते",
+            "ती C₃ पथ वापरते आणि छायाच्छायात असते"
+          ],
+          "solution": "क्रॅन्झ अभिकल्प असलेल्या वनस्पतींची विशेष फलक संरचना असते जी C₄ प्रकाशसंश्लेषण पथ समर्थन करते, जो बंडल शीथ कोशिकांमध्ये CO₂ एकत्रित करून प्रकाश श्वासोच्छ्वास कमी करते. हे C₄ पथ आणि कमी प्रकाश श्वासोच्छ्वास असलेल्या पर्यायाला बरोबर ठरवते. C₃ वनस्पतींमध्ये क्रॅन्झ अभिकल्प असत नाही आणि त्यांचा प्रकाश श्वासोच्छ्वास जास्त असतो, तर CAM वनस्पतींमध्ये शुष्क वातावरणात समायोजित असते परंतु त्यांच्याकडे क्रॅन्झ अभिकल्प असत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses C₃ plants with C₄ plants",
+        null,
+        "Misunderstands the adaptation of CAM plants",
+        "Confuses the adaptation of C₃ plants with that of C₄ plants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that Kranz anatomy is characteristic of C₄ plants, which have low photorespiration. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 186,
+          "pageStart": 154,
+          "pageEnd": 155,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 187,
+          "pageStart": 155,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 188,
+          "pageStart": 156,
+          "pageEnd": 157,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following explains why the absorption spectrum and the action spectrum of chlorophyll overlap?",
+      "choices": [
+        "Chlorophyll is the only pigment involved in photosynthesis",
+        "The wavelengths of light absorbed by chlorophyll are the same as those that drive photosynthesis",
+        "Chlorophyll absorbs light and immediately produces glucose",
+        "The action spectrum is not related to the absorption spectrum"
+      ],
+      "answerIndex": 1,
+      "solution": "The absorption spectrum and the action spectrum of chlorophyll overlap because the wavelengths of light absorbed by chlorophyll are the same as those that drive photosynthesis. This means that the light absorbed by chlorophyll is effectively used in the photosynthetic process. The other options are incorrect because chlorophyll is not the only pigment involved, it does not produce glucose directly, and the action spectrum is directly related to the absorption spectrum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कारण बताता है कि क्यों क्लोरोफिल के अवशोषण स्पेक्ट्रम और क्रिया स्पेक्ट्रम ओवरलैप करते हैं?",
+          "choices": [
+            "क्लोरोफिल केवल प्रकाश संश्लेषण में भाग लेता है",
+            "क्लोरोफिल द्वारा अवशोषित प्रकाश के तरंग दैर्ध्य प्रकाश संश्लेषण को चालू करने वाले तरंग दैर्ध्य के समान होते हैं",
+            "क्लोरोफिल प्रकाश को अवशोषित करता है और तुरंत ग्लूकोज बनाता है",
+            "क्रिया स्पेक्ट्रम अवशोषण स्पेक्ट्रम से संबंधित नहीं होता"
+          ],
+          "solution": "क्लोरोफिल के अवशोषण स्पेक्ट्रम और क्रिया स्पेक्ट्रम ओवरलैप करते हैं क्योंकि क्लोरोफिल द्वारा अवशोषित प्रकाश के तरंग दैर्ध्य प्रकाश संश्लेषण को चालू करने वाले तरंग दैर्ध्य के समान होते हैं। इसका अर्थ है कि क्लोरोफिल द्वारा अवशोषित प्रकाश प्रकाश संश्लेषण प्रक्रिया में दक्षतापूर्वक उपयोग किया जाता है। अन्य विकल्प गलत हैं क्योंकि क्लोरोफिल केवल एक पीछा नहीं होता है, यह तुरंत ग्लूकोज नहीं बनाता है, और क्रिया स्पेक्ट्रम अवशोषण स्पेक्ट्रम से सीधे संबंधित होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते कारण विज्ञानाच्या शोषण आणि क्रियाशीलता वर्णनाच्या ओव्हरलॅप दर्शविते?",
+          "choices": [
+            "क्लोरोफिल फोटोसिंथेसिसमध्ये एकमात्र रंजक आहे",
+            "क्लोरोफिल द्वारे शोषित प्रकाशाच्या तरंगलांबी फोटोसिंथेसिस चालविणाऱ्या तरंगलांबी असतात",
+            "क्लोरोफिल प्रकाश शोषित करतो आणि ताबडतोब ग्लूकोज तयार करतो",
+            "क्रियाशीलता वर्णन शोषण वर्णनाशी संबंधित नाही"
+          ],
+          "solution": "क्लोरोफिलच्या शोषण आणि क्रियाशीलता वर्णनाचा ओव्हरलॅप कारण असतो की क्लोरोफिल द्वारे शोषित प्रकाशाच्या तरंगलांबी फोटोसिंथेसिस चालविणाऱ्या तरंगलांबी असतात. हे अर्थ असा की क्लोरोफिल द्वारे शोषित प्रकाश फोटोसिंथेसिस प्रक्रियेमध्ये उपयुक्त असतो. इतर विकल्प चुकीचे आहेत कारण क्लोरोफिल हा एकमात्र रंजक नाही, तो ताबडतोब ग्लूकोज तयार करत नाही आणि क्रियाशीलता वर्णन शोषण वर्णनाशी सीधा संबंधित असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes chlorophyll is the only pigment involved in photosynthesis",
+        null,
+        "Misunderstands the relationship between absorption and action spectra",
+        "Confuses the function of chlorophyll in the photosynthetic process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the absorption and action spectra overlap because the wavelengths absorbed by chlorophyll are the same as those used in photosynthesis. The other options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 177,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 178,
+          "pageStart": 148,
+          "pageEnd": 149,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 179,
+          "pageStart": 149,
+          "pageEnd": 150,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the Calvin cycle, what is the role of ATP and NADPH in the regeneration of RuBP?",
+      "choices": [
+        "They provide the energy and reducing power needed for the regeneration of RuBP",
+        "They act as catalysts in the regeneration of RuBP",
+        "They are the end products of the regeneration of RuBP",
+        "They are not involved in the regeneration of RuBP"
+      ],
+      "answerIndex": 0,
+      "solution": "ATP and NADPH provide the energy and reducing power required for the regeneration of RuBP, which is essential for the continuation of the Calvin cycle. The other options are incorrect as they misrepresent the role of these molecules in the cycle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कैल्विन चक्र में, ATP और NADPH के रूबीप के पुनर्जीवन में क्या भूमिका होती है?",
+          "choices": [
+            "वे रूबीप के पुनर्जीवन के लिए आवश्यक ऊर्जा और अपचायक शक्ति प्रदान करते हैं",
+            "वे रूबीप के पुनर्जीवन में उत्प्रेरक के रूप में कार्य करते हैं",
+            "वे रूबीप के पुनर्जीवन के अंत उत्पाद हैं",
+            "वे रूबीप के पुनर्जीवन में शामिल नहीं होते हैं"
+          ],
+          "solution": "ATP और NADPH रूबीप के पुनर्जीवन के लिए आवश्यक ऊर्जा और अपचायक शक्ति प्रदान करते हैं, जो कैल्विन चक्र के अविरत चलने के लिए आवश्यक है। अन्य विकल्प गलत हैं क्योंकि ये इन अणुओं के चक्र में भूमिका को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॅल्विन चक्रात, रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्मात एटीपी आणि एनएडीपीएच ची भूमिका काय आहे?",
+          "choices": [
+            "ते रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्मासाठी आवश्यक ऊर्जा आणि घटक शक्ती पुरवतात",
+            "ते रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्मात उत्प्रेरक म्हणून कार्य करतात",
+            "ते रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्माचे अंतिम उत्पादन आहेत",
+            "ते रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्मात संलग्न नाहीत"
+          ],
+          "solution": "एटीपी आणि एनएडीपीएच रिबुलोज बिस फॉस्फेट (RuBP) च्या पुनर्जन्मासाठी आवश्यक ऊर्जा आणि घटक शक्ती पुरवतात, जे कॅल्विन चक्राच्या चालू राहण्यासाठी आवश्यक आहे. इतर विकल्प चुकीचे आहेत कारण ते या अणूंच्या चक्रातील भूमिकेचे असत्य प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes ATP and NADPH act as catalysts, which they are not",
+        "Thinks ATP and NADPH are the end products of the regeneration process",
+        "Mistakenly assumes they are not involved in the regeneration of RuBP"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that ATP and NADPH provide energy and reducing power for RuBP regeneration. The distractors reflect common misconceptions about the role of these molecules in the Calvin cycle.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 183,
+          "pageStart": 151,
+          "pageEnd": 152,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 184,
+          "pageStart": 152,
+          "pageEnd": 153,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 185,
+          "pageStart": 153,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Photosynthesis"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why are C4 plants more efficient in tropical regions compared to C3 plants?",
+      "choices": [
+        "They require less ATP for glucose production",
+        "They have a higher rate of photorespiration",
+        "They can fix CO2 more efficiently at high temperatures",
+        "They have more chlorophyll in their leaves"
+      ],
+      "answerIndex": 2,
+      "solution": "C4 plants are more efficient in tropical regions because they can fix CO2 more efficiently at high temperatures. They minimize photorespiration by concentrating CO2 in the bundle sheath cells, where the Calvin cycle occurs. This adaptation makes them more productive in hot and dry environments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "C4 पौधे उष्णकटिबंधीय क्षेत्रों में C3 पौधों की तुलना में अधिक कुशल क्यों होते हैं?",
+          "choices": [
+            "उन्हें ग्लूकोज उत्पादन के लिए कम ATP की आवश्यकता होती है",
+            "उनकी फोटोरिस्पिरेशन की दर अधिक होती है",
+            "उन्हें उच्च तापमान पर CO2 के फिक्सेशन में अधिक कुशलता होती है",
+            "उनके पत्तों में अधिक क्लोरोफिल होता है"
+          ],
+          "solution": "C4 पौधे उष्णकटिबंधीय क्षेत्रों में अधिक कुशल होते हैं क्योंकि वे उच्च तापमान पर CO2 के फिक्सेशन में अधिक कुशल होते हैं। वे बंडल शीथ कोशिकाओं में CO2 के संकेंद्रण द्वारा फोटोरिस्पिरेशन को कम करते हैं, जहां कैल्विन चक्र होता है। इस अनुकूलन ने गर्म और सूखे वातावरण में उनके उत्पादकता को बढ़ा दिया है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "C4 पाले उष्णकटिबंधीय प्रदेशांमध्ये C3 पालांपेक्षा अधिक कार्यक्षम का आहेत?",
+          "choices": [
+            "त्यांना ग्लूकोज तयार करण्यासाठी कमी ATP लागतो",
+            "त्यांचा प्रकाशसंश्लेषणाचा दर जास्त असतो",
+            "ते उच्च तापमानावर कार्बन डायऑक्साइड जास्त व्यवस्थित करू शकतात",
+            "त्यांच्या पानांमध्ये अधिक क्लोरोफिल असतो"
+          ],
+          "solution": "C4 पाले उष्णकटिबंधीय प्रदेशांमध्ये अधिक कार्यक्षम असतात कारण ते उच्च तापमानावर कार्बन डायऑक्साइड जास्त व्यवस्थित करू शकतात. ते कॅल्विन चक्र घडवून आणणाऱ्या बंडल शीथ कोशिकांमध्ये CO2 चा एकत्रित करून प्रकाशसंश्लेषणाचा दर कमी करतात. ही अनुकूलने उष्ण आणि शुष्क वातावरणात त्यांच्या उत्पादकतेला वाढते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the energy cost of C3 and C4 pathways",
+        "Confuses the role of photorespiration in C3 plants",
+        null,
+        "Misinterprets the role of chlorophyll in photosynthesis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as C4 plants are more efficient in tropical regions due to their ability to fix CO2 more efficiently at high temperatures. The author's solution and reasoning are accurate and align with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 192,
+          "pageStart": 159,
+          "pageEnd": 159,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 193,
+          "pageStart": 160,
+          "pageEnd": 160,
+          "headingPath": [
+            "12. Photosynthesis",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:24:20.798Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

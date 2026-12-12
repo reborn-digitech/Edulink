@@ -1,0 +1,901 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 11 — Co-ordinate Geometry",
+  "name": "Co-ordinate Geometry",
+  "slug": "balbharati-maths-10-co-ordinate-geometry",
+  "summary": "This chapter teaches how to find the coordinates of a point dividing a line segment in a given ratio.",
+  "position": 11,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 11 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 5) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 11 — निर्देशांक ज्यामिति।",
+      "summary": "इस अध्याय में एक रेखा खंड के दिए गए अनुपात में एक बिंदु के निर्देशांक ज्ञात करना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 11 - निर्देशक ज्यामिती.",
+      "summary": "हा अध्याय रेखाखंडाच्या दिलेल्या गुणोत्तरात बिंदूचे निर्देशक शोधण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T18:34:22.155Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the ratio of the vertical change to the horizontal change between two points on a line?",
+      "choices": [
+        "Intercept",
+        "Gradient",
+        "Distance",
+        "Midpoint"
+      ],
+      "answerIndex": 1,
+      "solution": "The term used for the ratio of the vertical change to the horizontal change between two points on a line is gradient. A pupil with a misconception might confuse it with intercept, which is the point where the line crosses the axis. Distance refers to the length between two points, and midpoint refers to the point halfway between two points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रेखा पर दो बिंदुओं के बीच लंबवत परिवर्तन और क्षैतिज परिवर्तन के अनुपात के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "अंतःखंड",
+            "ढाल",
+            "दूरी",
+            "मध्य बिंदु"
+          ],
+          "solution": "एक रेखा पर दो बिंदुओं के बीच लंबवत परिवर्तन और क्षैतिज परिवर्तन के अनुपात के लिए ढाल शब्द प्रयोग किया जाता है। एक छात्र जिसका गलत धारणा हो सकती है, इसे अंतःखंड के साथ भ्रमित कर सकता है, जो रेखा द्वारा अक्ष को काटने वाला बिंदु होता है। दूरी दो बिंदुओं के बीच लंबाई को संदर्भित करती है, और मध्य बिंदु दो बिंदुओं के बीच आधे बिंदु को संदर्भित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेखेवरील दोन बिंदूंमधील उल्लंघन बदलाच्या आणि अक्षांतर बदलाच्या गुणोत्तराला काय म्हणतात?",
+          "choices": [
+            "छेद",
+            "ढाल",
+            "अंतर",
+            "मध्यबिंदू"
+          ],
+          "solution": "रेखेवरील दोन बिंदूंमधील उल्लंघन बदलाच्या आणि अक्षांतर बदलाच्या गुणोत्तराला ढाल म्हणतात. एका विद्यार्थ्याला चूक करून छेद असे विचारू शकतो, जो रेखेने अक्षाला छेद केल्याचा बिंदू आहे. अंतर दोन बिंदूंमधील लांबीला संबोधते आणि मध्यबिंदू दोन बिंदूंमधील मध्यातील बिंदू आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses gradient with intercept",
+        null,
+        "confuses gradient with distance",
+        "confuses gradient with midpoint"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution correctly identifies 'gradient' as the term for the ratio of vertical to horizontal change. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 59,
+          "pageStart": 130,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 60,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 61,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a line passes through the points (2, 3) and (4, 7), what is its slope?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of the line passing through the points (2, 3) and (4, 7) is calculated as (7 - 3)/(4 - 2) = 4/2 = 2. A student might subtract the coordinates in the wrong order, or add them instead of subtracting, or make a calculation error. The correct answer is 2, which is the result of the correct calculation.",
+      "checkExpr": "(7-3)/(4-2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेखा बिंदुओं (2, 3) और (4, 7) से गुजरती है, तो इसकी ढलान क्या है?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "बिंदुओं (2, 3) और (4, 7) से गुजरने वाली रेखा की ढलान की गणना (7 - 3)/(4 - 2) = 4/2 = 2 के रूप में की जाती है। एक छात्र निर्देशांकों के क्रम को गलत रख सकता है, या घटाने के बजाय जोड़ सकता है, या गणना में त्रुटि कर सकता है। सही उत्तर 2 है, जो सही गणना के परिणाम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक रेषा (2, 3) आणि (4, 7) या बिंदूंमार्गे जात असेल, तर तिचा ढाल काय असेल?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "बिंदू (2, 3) आणि (4, 7) मार्गे जाणारी रेषेचा ढाल (7 - 3)/(4 - 2) = 4/2 = 2 असे गणित केले जाते. एका विद्यार्थीने समन्वयांची चुकीची क्रमानुसार बेरीज केली असेल, किंवा बेरीज करून बरोबर वजाबाकी केली असेल, किंवा गणना चुकीची केली असेल. बरोबर उत्तर 2 असेल, जे बरोबर गणनेचे परिणाम असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts coordinates in the wrong order",
+        "adds the coordinates instead of subtracting",
+        "makes a calculation error"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, calculated as (7 - 3)/(4 - 2) = 4/2 = 2. The author's solution is correct and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 59,
+          "pageStart": 130,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 60,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 61,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Find the coordinates of the point that divides the line segment joining A(3, 5) and B(7, 9) in the ratio 2:3.",
+      "choices": [
+        "(5, 7)",
+        "(23/5, 33/5)",
+        "(4, 6)",
+        "(6, 8)"
+      ],
+      "answerIndex": 1,
+      "solution": "Using the section formula, the coordinates are (2×7 + 3×3)/(2 + 3), (2×9 + 3×5)/(2 + 3) = (23/5, 33/5). The other options are incorrect calculations or misinterpretations of the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "A(3, 5) और B(7, 9) को जोड़ने वाले रेखाखंड के बिंदु के निर्देशांक ज्ञात कीजिए जो 2:3 के अनुपात में विभाजित करता है।",
+          "choices": [
+            "(5, 7)",
+            "(23/5, 33/5)",
+            "(4, 6)",
+            "(6, 8)"
+          ],
+          "solution": "अनुपात सूत्र का प्रयोग करके, निर्देशांक (2×7 + 3×3)/(2 + 3), (2×9 + 3×5)/(2 + 3) = (23/5, 33/5) हैं। अन्य विकल्प सूत्र की गलत गणना या गलत व्याख्या हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as per Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A(3, 5) आणि B(7, 9) या बिंदूंना जोडणाऱ्या रेषाखंडाचे 2:3 अनुपातात विभागणारा बिंदूच्या निर्देशकांचा शोध घ्या.",
+          "choices": [
+            "(5, 7)",
+            "(23/5, 33/5)",
+            "(4, 6)",
+            "(6, 8)"
+          ],
+          "solution": "खंडन विधी वापरून, निर्देशक (2×7 + 3×3)/(2 + 3), (2×9 + 3×5)/(2 + 3) = (23/5, 33/5) असतात. इतर विकल्प चुकीच्या गणना किंवा विधीच्या चुकीच्या अर्थाने आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the midpoint formula",
+        null,
+        "adds the coordinates directly",
+        "uses incorrect values for the ratio"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the section formula. The other options represent common misconceptions such as using the midpoint formula, adding coordinates directly, or misapplying the ratio.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 53,
+          "pageStart": 116,
+          "pageEnd": 119,
+          "headingPath": [
+            "5. Co-ordinate Geometry"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 54,
+          "pageStart": 119,
+          "pageEnd": 121,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 55,
+          "pageStart": 121,
+          "pageEnd": 124,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the line joining points A(1, 2) and B(4, 5) is parallel to the line joining points C(2, 3) and D(5, 6), what is the slope of both lines?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of the line joining A(1, 2) and B(4, 5) is (5 - 2)/(4 - 1) = 3/3 = 1. Similarly, the slope of the line joining C(2, 3) and D(5, 6) is (6 - 3)/(5 - 2) = 3/3 = 1. Since the lines are parallel, their slopes are equal. A student might confuse the order of the points or make a calculation error. The correct answer is 1, which is the slope of both lines.",
+      "checkExpr": "(5-2)/(4-1)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि बिंदुओं A(1, 2) और B(4, 5) को जोड़ने वाली रेखा बिंदुओं C(2, 3) और D(5, 6) को जोड़ने वाली रेखा के समांतर है, तो दोनों रेखाओं की ढाल क्या है?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "A(1, 2) और B(4, 5) को जोड़ने वाली रेखा की ढाल (5 - 2)/(4 - 1) = 3/3 = 1 है। इसी प्रकार, C(2, 3) और D(5, 6) को जोड़ने वाली रेखा की ढाल (6 - 3)/(5 - 2) = 3/3 = 1 है। चूंकि रेखाएं समांतर हैं, इसलिए उनकी ढाल समान है। एक छात्र बिंदुओं के क्रम को गलत तरीके से ले सकता है या गणना में त्रुटि कर सकता है। सही उत्तर 1 है, जो दोनों रेखाओं की ढाल है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A(1, 2) आणि B(4, 5) या बिंदूंना जोडणारी रेषा C(2, 3) आणि D(5, 6) या बिंदूंना जोडणारी रेषेला समांतर असल्यास, दोन्ही रेषांचा ढाल किती असेल?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "A(1, 2) आणि B(4, 5) या बिंदूंना जोडणारी रेषेचा ढाल (5 - 2)/(4 - 1) = 3/3 = 1 आहे. समानरूपाने, C(2, 3) आणि D(5, 6) या बिंदूंना जोडणारी रेषेचा ढाल (6 - 3)/(5 - 2) = 3/3 = 1 आहे. रेषा समांतर असल्याने त्यांचा ढाल समान असतो. एका विद्यार्थीला बिंदूंच्या क्रमाची चूक किंवा गणना चूक होऊ शकते. योग्य उत्तर 1 आहे, जो दोन्ही रेषांचा ढाल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the order of the points",
+        "makes a calculation error",
+        "confuses the order of the points"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the slope of both lines as 1, and the reasoning is sound. The distractors are plausible misconceptions, such as confusing the order of points or making calculation errors.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 59,
+          "pageStart": 130,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 60,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 61,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a line passes through points A(-2, -5) and B(0, -2), what is its slope?",
+      "choices": [
+        "3/2",
+        "2/3",
+        "-3/2",
+        "-2/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of a line passing through two points (x1, y1) and (x2, y2) is (y2 - y1)/(x2 - x1). Here, x1 = -2, y1 = -5, x2 = 0, y2 = -2. Substituting, we get (-2 - (-5))/(0 - (-2)) = 3/2. The correct option is 3/2. The other options result from reversing the order of subtraction or misreading the coordinates.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेखा बिंदुओं A(-2, -5) और B(0, -2) से गुजरती है, तो इसकी ढलान क्या है?",
+          "choices": [
+            "3/2",
+            "2/3",
+            "-3/2",
+            "-2/3"
+          ],
+          "solution": "दो बिंदुओं (x1, y1) और (x2, y2) से गुजरने वाली रेखा की ढलान (y2 - y1)/(x2 - x1) होती है। यहां, x1 = -2, y1 = -5, x2 = 0, y2 = -2। प्रतिस्थापन करने पर, हमें (-2 - (-5))/(0 - (-2)) = 3/2 मिलता है। सही विकल्प 3/2 है। अन्य विकल्प घटाव के क्रम को उलट देने या निर्देशांक को गलती से पढ़ने के कारण प्राप्त होते हैं।",
+          "imageAlt": "ग्राफ में बिंदुओं A(-2, -5) और B(0, -2) से गुजरने वाली एक रेखा दिखाई गई है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक रेषा बिंदू A(-2, -5) आणि B(0, -2) मार्गे जात असेल, तर तिचा ढाल काय असेल?",
+          "choices": [
+            "3/2",
+            "2/3",
+            "-3/2",
+            "-2/3"
+          ],
+          "solution": "दोन बिंदू (x1, y1) आणि (x2, y2) मार्गे जाणारी रेषेचा ढाल (y2 - y1)/(x2 - x1) असतो. येथे, x1 = -2, y1 = -5, x2 = 0, y2 = -2. प्रतिस्थापित करून, आपल्याला (-2 - (-5))/(0 - (-2)) = 3/2 मिळते. योग्य पर्याय 3/2 आहे. इतर पर्याय वजाबाकीच्या क्रमाची उलट किंवा स्थानांकांचे चुकीचे वाचन करून मिळतात.",
+          "imageAlt": "ग्राफ ज्यामध्ये बिंदू A(-2, -5) आणि B(0, -2) मार्गे जाणारी रेषा दर्शवली आहे.",
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for slope and coordinates.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Graph showing a line passing through points A(-2, -5) and B(0, -2).",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": -5,
+            "max": 5,
+            "step": 1
+          },
+          "y": {
+            "min": -10,
+            "max": 10,
+            "step": 2
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                -2,
+                -5,
+                0,
+                -2
+              ],
+              "dashed": false,
+              "label": "lineAB"
+            }
+          ]
+        },
+        "labels": {
+          "lineAB": {
+            "en": "line AB",
+            "hi": "रेखा AB",
+            "mr": "रेषा AB"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "reverses the order of subtraction in the slope formula",
+        "confuses rise and run",
+        "uses the wrong coordinates for the calculation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The slope is calculated properly as (y2 - y1)/(x2 - x1) = 3/2. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 56,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 57,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 58,
+          "pageStart": 128,
+          "pageEnd": 130,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The points A(2, 5), B(4, 9), and C(6, 13) are collinear. What is the slope of the line joining A and B?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of the line joining A(2, 5) and B(4, 9) is (9 - 5)/(4 - 2) = 4/2 = 2. Since the points are collinear, the slope between A and B, B and C, and A and C will be the same. A student might subtract the coordinates in the wrong order or make a calculation error. The correct answer is 2, which is the slope of the line joining A and B.",
+      "checkExpr": "(9-5)/(4-2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "A(2, 5), B(4, 9) और C(6, 13) बिंदु संरेख हैं। A और B को जोड़ने वाली रेखा की ढलान क्या है?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "A(2, 5) और B(4, 9) को जोड़ने वाली रेखा की ढलान (9 - 5)/(4 - 2) = 4/2 = 2 है। चूंकि बिंदु संरेख हैं, A और B, B और C, और A और C के बीच ढलान एक ही होगी। एक छात्र निर्देशांक गलत क्रम में घटा सकता है या गणना त्रुटि कर सकता है। सही उत्तर 2 है, जो A और B को जोड़ने वाली रेखा की ढलान है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A(2, 5), B(4, 9) आणि C(6, 13) हे बिंदू सरळरेषेवर आहेत. A आणि B जोडणारी रेषेचा चढता काय आहे?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "A(2, 5) आणि B(4, 9) जोडणारी रेषेचा चढता (9 - 5)/(4 - 2) = 4/2 = 2 आहे. बिंदू सरळरेषेवर असल्याने A आणि B, B आणि C, आणि A आणि C दरम्यान चढता समान असेल. एका विद्यार्थी ने निर्देशक चुकीच्या क्रमात वजा केले असेल किंवा गणना चूक केली असेल. योग्य उत्तर 2 आहे, जे A आणि B जोडणारी रेषेचा चढता आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "subtracts coordinates in the wrong order",
+        "makes a calculation error",
+        "confuses the order of the points"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and the key is accurate. The slope between A(2, 5) and B(4, 9) is indeed 2, and the reasoning about common errors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 59,
+          "pageStart": 130,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 60,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 61,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The point T(-1, 6) divides the line segment joining P(-3, 10) and Q(6, -8). What is the ratio in which T divides PQ?",
+      "choices": [
+        "1: 2:3",
+        "2:1",
+        "3:1",
+        "1:3"
+      ],
+      "answerIndex": 1,
+      "solution": "The formula for internal division is ((mx2 + nx1)/(m + n), (my2 + ny1)/(m + n)). Let the ratio be m:n. Substituting x = -1, y = 6, x1 = -3, y1 = 10, x2 = 6, y2 = -8, we get -1 = (m*6 + n*(-3))/(m + n) and 6 = (m*(-8) + n*10)/(m + n). Solving these, we find m:n = 2:1. The other options result from incorrect substitution or solving the equations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदु T(-1, 6) बिंदु P(-3, 10) और Q(6, -8) को जोड़ने वाले रेखाखंड PQ को विभाजित करता है। T, PQ को किस अनुपात में विभाजित करता है?",
+          "choices": [
+            "2:3",
+            "2:1",
+            "3:1",
+            "1:3"
+          ],
+          "solution": "आंतरिक विभाजन का सूत्र ((mx2 + nx1)/(m + n), (my2 + ny1)/(m + n)) है। मान लीजिए अनुपात m:n है। x = -1, y = 6, x1 = -3, y1 = 10, x2 = 6, y2 = -8 रखने पर, हमें -1 = (m*6 + n*(-3))/(m + n) और 6 = (m*(-8) + n*10)/(m + n) प्राप्त होता है। इन समीकरणों को हल करने पर, हमें m:n = 2:1 प्राप्त होता है। अन्य विकल्प गलत प्रतिस्थापन या समीकरणों के हल के कारण प्राप्त होते हैं।",
+          "imageAlt": "PQ रेखाखंड पर बिंदु P(-3, 10), Q(6, -8) और T(-1, 6) दर्शाया गया है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू T(-1, 6) हा P(-3, 10) आणि Q(6, -8) यांच्यातील रेखाखंड PQ ला विभाजित करतो. T, PQ ला कोणत्या गुणोत्तरात विभाजित करतो?",
+          "choices": [
+            "2:3",
+            "2:1",
+            "3:1",
+            "1:3"
+          ],
+          "solution": "आंतरिक विभाजनाचा सूत्र ((mx2 + nx1)/(m + n), (my2 + ny1)/(m + n)). मानू जास्तीत जास्त गुणोत्तर m:n आहे. x = -1, y = 6, x1 = -3, y1 = 10, x2 = 6, y2 = -8 च्या जागी ठेवून, आम्ही -1 = (m*6 + n*(-3))/(m + n) आणि 6 = (m*(-8) + n*10)/(m + n) मिळतो. हे समीकरण सोडवल्यानंतर, आम्ही m:n = 2:1 मिळतो. इतर विकल्प चुकीच्या प्रतिस्थापन किंवा समीकरणांचे उपाय यामुळे मिळतात.",
+          "imageAlt": "आलेखात P(-3, 10), Q(6, -8) आणि T(-1, 6) हे बिंदू रेखाखंड PQ वर दाखवले आहेत.",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as per Marathi curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Graph showing points P(-3, 10), Q(6, -8), and T(-1, 6) on a line segment PQ.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": -5,
+            "max": 10,
+            "step": 1
+          },
+          "y": {
+            "min": -10,
+            "max": 10,
+            "step": 2
+          },
+          "grid": true,
+          "points": [
+            {
+              "x": -3,
+              "y": 10,
+              "label": "P"
+            },
+            {
+              "x": 6,
+              "y": -8,
+              "label": "Q"
+            },
+            {
+              "x": -1,
+              "y": 6,
+              "label": "T"
+            }
+          ],
+          "lines": [
+            {
+              "through": [
+                [
+                  -3,
+                  10
+                ],
+                [
+                  6,
+                  -8
+                ]
+              ],
+              "dashed": false,
+              "label": "PQ"
+            }
+          ]
+        },
+        "labels": {
+          "PQ": {
+            "en": "PQ",
+            "hi": "PQ",
+            "mr": "PQ"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Student confuses the order of the ratio, thinking it's the other way around.",
+        null,
+        "confuses the ratio of division",
+        "misinterprets the formula for internal division"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the section formula and arrives at the ratio 2:1. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 56,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 57,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 58,
+          "pageStart": 128,
+          "pageEnd": 130,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The points A(2, 3), B(4, 7) and C(6, 11) are given. Are these points collinear?",
+      "choices": [
+        "Yes",
+        "No",
+        "Cannot be determined",
+        "Only two points are collinear"
+      ],
+      "answerIndex": 0,
+      "solution": "The points A(2, 3), B(4, 7) and C(6, 11) are collinear because the slope between A and B is the same as the slope between B and C. A pupil with a misconception might think they are not collinear if they miscalculate the slope. The answer cannot be determined only if there is insufficient information, and the statement about only two points being collinear is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदु A(2, 3), B(4, 7) और C(6, 11) दिए गए हैं। क्या ये बिंदु सरेख हैं?",
+          "choices": [
+            "हां",
+            "नहीं",
+            "निर्धारित नहीं किया जा सकता",
+            "केवल दो बिंदु सरेख हैं"
+          ],
+          "solution": "बिंदु A(2, 3), B(4, 7) और C(6, 11) सरेख हैं क्योंकि A और B के बीच ढलान B और C के बीच ढलान के समान है। एक छात्र जिसका गलत धारणा हो सकती है, ढलान की गणना गलत करके यह सोच सकता है कि वे सरेख नहीं हैं। उत्तर निर्धारित नहीं किया जा सकता केवल तभी हो सकता है जब अपर्याप्त जानकारी हो, और केवल दो बिंदु सरेख हैं के कथन की गलत है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू A(2, 3), B(4, 7) आणि C(6, 11) दिले आहेत. काय हे बिंदू सरळरेषीय आहेत?",
+          "choices": [
+            "होय",
+            "नाही",
+            "अनिश्चित करता येत नाही",
+            "केवळ दोन बिंदू सरळरेषीय आहेत"
+          ],
+          "solution": "बिंदू A(2, 3), B(4, 7) आणि C(6, 11) सरळरेषीय आहेत कारण A आणि B दरम्यानचा ढाल B आणि C दरम्यानच्या ढालासारखा आहे. एखाद्या विद्यार्थ्याला ढाल चुकून काढल्यास तो ते सरळरेषीय नसल्याचा चूकीचा अंदाज घेऊ शकतो. उत्तर अनिश्चित करता येत नाही असे असेल केवळ जेव्हा माहिती अपुरी असेल आणि केवळ दोन बिंदू सरळरेषीय आहेत असा विधान चूकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks the points are not collinear due to calculation error",
+        "thinks the points cannot be determined due to insufficient information",
+        "thinks only two points are collinear"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The slopes between A and B, and B and C are both 2, confirming collinearity. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 59,
+          "pageStart": 130,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "m + n"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 60,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 61,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Co-ordinate Geometry",
+            "Problem set 5"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T18:34:22.155Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

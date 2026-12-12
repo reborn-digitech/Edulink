@@ -4661,6 +4661,982 @@
       "generatedAt": "2026-10-10T19:19:52.667Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a device that generates electric current due to chemical reactions?",
+      "choices": [
+        "Dry cell",
+        "Electric iron",
+        "Nichrome wire",
+        "Electromagnet"
+      ],
+      "answerIndex": 0,
+      "solution": "A dry cell generates electric current through chemical reactions occurring inside it. An electric iron uses electrical energy to produce heat, a nichrome wire resists electric current to generate heat, and an electromagnet uses electric current to create a magnetic field, none of which involve chemical reactions to generate current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा उपकरण है जो रासायनिक अभिक्रियाओं के कारण विद्युत धारा उत्पन्न करता है?",
+          "choices": [
+            "शुष्क सेल",
+            "विद्युत आयरन",
+            "निक्रोम तार",
+            "विद्युत चुम्बक"
+          ],
+          "solution": "एक शुष्क सेल अंदर घटित होने वाली रासायनिक अभिक्रियाओं के कारण विद्युत धारा उत्पन्न करता है। एक विद्युत आयरन विद्युत ऊर्जा का उपयोग ऊष्मा उत्पन्न करने के लिए करता है, निक्रोम तार विद्युत धारा का प्रतिरोध करके ऊष्मा उत्पन्न करता है, और एक विद्युत चुम्बक विद्युत धारा का उपयोग चुम्बकीय क्षेत्र बनाने के लिए करता है, जिसमें कोई रासायनिक अभिक्रिया विद्युत धारा उत्पन्न करने में शामिल नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उपकरण रासायनिक प्रतिक्रियांमुळे विद्युत प्रवाह उत्पन्न करते?",
+          "choices": [
+            "शुष्क सेल",
+            "विद्युत इस्त्री",
+            "निक्रोम तार",
+            "विद्युत चुंबक"
+          ],
+          "solution": "एक शुष्क सेल त्याच्या आत घडणाऱ्या रासायनिक प्रतिक्रियांमुळे विद्युत प्रवाह उत्पन्न करतो. विद्युत इस्त्री विद्युत ऊर्जा वापरून उष्णता उत्पन्न करते, निक्रोम तार विद्युत प्रवाह रोखून उष्णता उत्पन्न करते आणि विद्युत चुंबक विद्युत प्रवाह वापरून चुंबकीय क्षेत्र तयार करते, ज्यापैकी कोणताही रासायनिक प्रतिक्रियांमुळे प्रवाह उत्पन्न करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a dry cell with an electric iron",
+        "Confuses the function of an electric iron",
+        "Confuses nichrome wire with a current generator"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Dry cell), as it is a device that generates electric current through chemical reactions. The other options do not generate current through chemical reactions, and the author's explanations for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "When electric current flows through a conductor, what phenomenon is observed?",
+      "choices": [
+        "Magnetic effect of current",
+        "Heating effect of current",
+        "Chemical effect of current",
+        "Both magnetic and heating effects"
+      ],
+      "answerIndex": 3,
+      "solution": "When electric current flows through a conductor, it creates a magnetic field around the conductor and also generates heat due to resistance. These two effects, magnetic and heating, are inherent properties of electric current in conductors. Other options only describe one aspect and are therefore incomplete.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब विद्युत धारा एक चालक से गुजरती है, तो कौन सी घटना देखी जाती है?",
+          "choices": [
+            "धारा का चुंबकीय प्रभाव",
+            "धारा का ऊष्मीय प्रभाव",
+            "धारा का रासायनिक प्रभाव",
+            "चुंबकीय और ऊष्मीय दोनों प्रभाव"
+          ],
+          "solution": "जब विद्युत धारा एक चालक से गुजरती है, तो चालक के चारों ओर एक चुंबकीय क्षेत्र बनता है और प्रतिरोध के कारण ऊष्मा भी उत्पन्न होती है। इन दोनों प्रभावों, चुंबकीय और ऊष्मीय, को विद्युत धारा के चालक में अंतर्निहित गुण माना जाता है। अन्य विकल्प केवल एक पहलू का वर्णन करते हैं और इसलिए अपूर्ण हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत प्रवाह एका आवर्तकातून वाहत असताना कोणता घटना नोंदवली जाते?",
+          "choices": [
+            "प्रवाहाचा चुंबकीय परिणाम",
+            "प्रवाहाचा उष्मा परिणाम",
+            "प्रवाहाचा रासायनिक परिणाम",
+            "चुंबकीय आणि उष्मा परिणाम दोन्ही"
+          ],
+          "solution": "विद्युत प्रवाह एका आवर्तकातून वाहत असताना तो आवर्तकाच्या आजूबाजूला चुंबकीय क्षेत्र तयार करतो आणि प्रतिकारामुळे उष्मा तयार करतो. हे दोन्ही परिणाम, चुंबकीय आणि उष्मा, विद्युत प्रवाहाचे आंतरिक गुणधर्म आहेत. इतर विकल्प केवळ एक बाब वर्णन करतात आणि म्हणूनच अपूर्ण आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Only considers the magnetic effect",
+        "Only considers the heating effect",
+        "Ignores the combined effect of both phenomena",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as electric current indeed produces both magnetic and heating effects. The author's reasoning is accurate and aligns with the scientific understanding of current flow in conductors.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason an electromagnet can attract iron objects?",
+      "choices": [
+        "It has a permanent magnetic field",
+        "It is made of iron",
+        "It produces a magnetic field when current flows",
+        "It has no poles"
+      ],
+      "answerIndex": 2,
+      "solution": "An electromagnet produces a magnetic field when current flows through its coil, which allows it to attract iron objects. The option 'It has a permanent magnetic field' is incorrect because the magnetic field only exists when current is flowing. 'It is made of iron' is wrong because the coil material is usually copper. 'It has no poles' is incorrect because electromagnets do have poles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत चुंबक लोहे के वस्तुओं को आकर्षित कर सकता है, इसका मुख्य कारण क्या है?",
+          "choices": [
+            "इसके पास एक स्थायी चुंबकीय क्षेत्र होता है",
+            "इसे लोहे से बनाया गया है",
+            "धारा प्रवाहित होने पर यह चुंबकीय क्षेत्र उत्पन्न करता है",
+            "इसके पोल नहीं होते"
+          ],
+          "solution": "एक विद्युत चुंबक अपनी कॉइल में धारा प्रवाहित होने पर चुंबकीय क्षेत्र उत्पन्न करता है, जिसके कारण यह लोहे की वस्तुओं को आकर्षित कर सकता है। 'इसके पास एक स्थायी चुंबकीय क्षेत्र होता है' विकल्प गलत है क्योंकि चुंबकीय क्षेत्र केवल तभी मौजूद रहता है जब धारा प्रवाहित हो रही होती है। 'इसे लोहे से बनाया गया है' गलत है क्योंकि कॉइल के सामग्री आमतौर पर तांबा होता है। 'इसके पोल नहीं होते' गलत है क्योंकि विद्युत चुंबकों के पोल होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इलेक्ट्रोमॅग्नेट लोहाच्या वस्तूंना आकर्षित करू शकतो ह्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "त्याच्याकडे एक स्थायी चुंबकीय क्षेत्र असतो",
+            "तो लोहापासून बनलेला असतो",
+            "तेथे विद्युत प्रवाह वाहत असताना चुंबकीय क्षेत्र तयार होतो",
+            "त्याला ध्रुव नसतात"
+          ],
+          "solution": "इलेक्ट्रोमॅग्नेट त्याच्या कॉइलमधून विद्युत प्रवाह वाहत असताना चुंबकीय क्षेत्र तयार करतो, ज्यामुळे तो लोहाच्या वस्तूंना आकर्षित करू शकतो. 'त्याच्याकडे एक स्थायी चुंबकीय क्षेत्र असतो' हा विकल्प अयोग्य आहे कारण चुंबकीय क्षेत्र केवळ विद्युत प्रवाह वाहत असताना असतो. 'तो लोहापासून बनलेला असतो' हा विकल्प अयोग्य आहे कारण कॉइलचा वस्तुमान सामान्यतः तांबे असतो. 'त्याला ध्रुव नसतात' हा विकल्प अयोग्य आहे कारण इलेक्ट्रोमॅग्नेटला ध्रुव असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses electromagnet with permanent magnet",
+        "overlooks the role of current in creating a magnetic field",
+        null,
+        "fails to understand the nature of poles in electromagnets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as an electromagnet requires current to produce a magnetic field. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "An electromagnet is made by wrapping a coil of wire around an iron nail. When current is passed through the coil, the nail becomes magnetic. What happens to the magnetic strength of the electromagnet if the number of turns in the coil is doubled?",
+      "choices": [
+        "It becomes half",
+        "It becomes four times",
+        "It remains the same",
+        "It doubles"
+      ],
+      "answerIndex": 3,
+      "solution": "The magnetic strength of an electromagnet increases with the number of turns in the coil. Doubling the number of turns means the magnetic field becomes stronger. The correct answer is 'It doubles'. The option 'It becomes half' is incorrect because increasing turns should increase strength. 'It becomes four times' is an overestimation. 'It remains the same' contradicts the principle that more turns lead to stronger magnetism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत चुम्बक को एक लोहे के कील पर तार की कुंडली लपेटकर बनाया जाता है। जब कुंडली में धारा प्रवाहित की जाती है, तो कील चुम्बकीय हो जाता है। यदि कुंडली में घेरों की संख्या दुगुनी कर दी जाए, तो विद्युत चुम्बक की चुम्बकीय शक्ति पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह आधा हो जाता है",
+            "यह चार गुना हो जाता है",
+            "यह एक ही रहता है",
+            "यह दुगुना हो जाता है"
+          ],
+          "solution": "विद्युत चुम्बक की चुम्बकीय शक्ति कुंडली में घेरों की संख्या के साथ बढ़ती है। घेरों की संख्या को दुगुना करने से चुम्बकीय क्षेत्र मजबूत हो जाता है। सही उत्तर 'यह दुगुना हो जाता है' है। विकल्प 'यह आधा हो जाता है' गलत है क्योंकि घेरों की संख्या बढ़ाने से शक्ति बढ़नी चाहिए। 'यह चार गुना हो जाता है' एक अतिरंजित अनुमान है। 'यह एक ही रहता है' सिद्धांत के विरुद्ध है कि अधिक घेरे मजबूत चुम्बकत्व लाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक विद्युत चुंबक तांब्याच्या तारेच्या विलिंगाच्या माध्यमातून लोखंडी नाकाच्या आसपास बांधला जातो. जेव्हा विलिंगमधून विद्युत प्रवाह पास केला जातो तेव्हा नाक चुंबकीय होतो. विलिंगातील फेर्यांची संख्या दुप्पट केल्यास विद्युत चुंबकाच्या चुंबकीय शक्तीवर काय परिणाम होतो?",
+          "choices": [
+            "ते अर्धे होते",
+            "ते चार पट होते",
+            "ते बरोबर राहते",
+            "ते दुप्पट होते"
+          ],
+          "solution": "विद्युत चुंबकाची चुंबकीय शक्ती विलिंगातील फेर्यांच्या संख्येसह वाढते. फेर्यांची संख्या दुप्पट करणे चुंबकीय क्षेत्र अधिक शक्तिशाली करते. योग्य उत्तर 'ते दुप्पट होते' आहे. 'ते अर्धे होते' हा विकल्प चुकीचा आहे कारण फेर्यांची वाढ करणे शक्ती वाढवणार आहे. 'ते चार पट होते' हा अतिवाढ आहे. 'ते बरोबर राहते' हा विकल्प चुंबकीय शक्ती वाढते या नियमाला विरोध करतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer is in the same position (option 4), and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the effect of number of turns with a different factor",
+        "overestimates the relationship between turns and strength",
+        "fails to recognize the direct relationship between turns and magnetic strength",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The magnetic strength of an electromagnet is directly proportional to the number of turns in the coil, so doubling the turns doubles the strength.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a practical use of electromagnets?",
+      "choices": [
+        "To cut metal",
+        "To generate light",
+        "To lift heavy objects",
+        "To cool objects"
+      ],
+      "answerIndex": 2,
+      "solution": "Electromagnets are used in lifting heavy objects, such as in cranes and scrap yards. This is a direct application of their strong magnetic field. The option 'To cut metal' is incorrect because electromagnets are not used for cutting. 'To generate light' is wrong as this is not a function of electromagnets. 'To cool objects' is incorrect because electromagnets do not have cooling properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विद्युत-चुंबक का एक व्यावहारिक उपयोग है?",
+          "choices": [
+            "धातु काटना",
+            "प्रकाश उत्पन्न करना",
+            "भारी वस्तुएं उठाना",
+            "वस्तुओं को ठंडा करना"
+          ],
+          "solution": "विद्युत-चुंबकों का उपयोग भारी वस्तुओं को उठाने में किया जाता है, जैसे कि क्रेन और लौह-चूसक में। यह उनके मजबूत चुंबकीय क्षेत्र का सीधा अनुप्रयोग है। 'धातु काटना' गलत है क्योंकि विद्युत-चुंबक धातु काटने के लिए उपयोग नहीं किए जाते हैं। 'प्रकाश उत्पन्न करना' गलत है क्योंकि यह विद्युत-चुंबक का कार्य नहीं है। 'वस्तुओं को ठंडा करना' गलत है क्योंकि विद्युत-चुंबकों के पास ठंडा करने के गुण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विद्युतचुंबकांचे व्यावहारिक उपयोग आहे?",
+          "choices": [
+            "log कापणे",
+            "प्रकाश तयार करणे",
+            "भारी वस्तू उचलणे",
+            "वस्तू थंड करणे"
+          ],
+          "solution": "विद्युतचुंबकांचा भारी वस्तू उचलण्यासाठी वापर केला जातो, जसे की क्रेन आणि अपशिष्ट जागा. हे त्यांच्या शक्तिशाली चुंबकीय क्षेत्राच्या थोड्या अनुप्रयोगाचे उदाहरण आहे. 'log कापणे' हा विकल्प चुकीचा आहे कारण विद्युतचुंबकांचा कापण्यासाठी वापर केला जात नाही. 'प्रकाश तयार करणे' हा चुकीचा आहे कारण हे विद्युतचुंबकांचे कार्य नाही. 'वस्तू थंड करणे' हा विकल्प चुकीचा आहे कारण विद्युतचुंबकांना थंड करण्याच्या गुणधर्मांचा अभाव आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses electromagnet use with other devices",
+        "fails to recognize the purpose of electromagnets",
+        null,
+        "overlooks the practical applications of electromagnets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as electromagnets are indeed used to lift heavy objects. The reasoning in the solution is sound and matches the common misconceptions students might have about electromagnet applications.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In an experiment, a current-carrying coil is placed near a compass. The compass needle deflects, showing that the coil is acting like a magnet. What does this deflection indicate about the coil?",
+      "choices": [
+        "It is a permanent magnet",
+        "It is not carrying any current",
+        "It is carrying current and has a magnetic field",
+        "It is made of non-magnetic material"
+      ],
+      "answerIndex": 2,
+      "solution": "The deflection of the compass needle shows that the coil has a magnetic field, which is created when current flows through it. This indicates that the coil is carrying current and behaving like a magnet. The option 'It is a permanent magnet' is incorrect because the coil only becomes magnetic when current flows. 'It is not carrying any current' is wrong because the deflection would not occur. 'It is made of non-magnetic material' is incorrect as the coil's magnetic field is due to current, not the material.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक धारावाही कॉइल को एक सुई चुंबक के पास रखा जाता है। सुई चुंबक की सुई विक्षेपित हो जाती है, जो दर्शाता है कि कॉइल चुंबक के रूप में कार्य कर रहा है। इस विक्षेपण के बारे में कॉइल के बारे में क्या दर्शाता है?",
+          "choices": [
+            "यह एक स्थायी चुंबक है",
+            "यह कोई धारा नहीं ले रहा है",
+            "यह धारा ले रहा है और चुंबकीय क्षेत्र रखता है",
+            "यह अचुंबकीय सामग्री से बना है"
+          ],
+          "solution": "सुई चुंबक की सुई का विक्षेपण दर्शाता है कि कॉइल के पास चुंबकीय क्षेत्र है, जो जब धारा बहती है तब बनता है। यह दर्शाता है कि कॉइल धारा ले रहा है और चुंबक के रूप में व्यवहार कर रहा है। विकल्प 'यह एक स्थायी चुंबक है' गलत है क्योंकि कॉइल केवल जब धारा बहती है तब चुंबकीय होता है। 'यह कोई धारा नहीं ले रहा है' गलत है क्योंकि विक्षेपण नहीं होता। 'यह अचुंबकीय सामग्री से बना है' गलत है क्योंकि कॉइल का चुंबकीय क्षेत्र धारा के कारण होता है, न कि सामग्री के कारण।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका विद्युतप्रवाह वाहत असलेल्या कॉइलचा चुंबकाजवळ ठेवला जातो. चुंबकाची सुई वादळते, ज्यामुळे असे दिसते की कॉइल चुंबकासारखे कार्य करत आहे. ही वादळण विद्युतप्रवाह वाहत असलेल्या कॉइलबद्दल काय सूचित करते?",
+          "choices": [
+            "ते एक स्थायी चुंबक आहे",
+            "ते कोणताही विद्युतप्रवाह वाहत नाही",
+            "ते विद्युतप्रवाह वाहत आहे आणि चुंबकीय क्षेत्र असतो",
+            "ते अचुंबकीय द्रव्यापासून बनलेले आहे"
+          ],
+          "solution": "चुंबकाची सुईची वादळण असे दर्शवते की कॉइलला चुंबकीय क्षेत्र असतो, जो विद्युतप्रवाह वाहत असताना तयार होतो. हे दर्शवते की कॉइल विद्युतप्रवाह वाहत आहे आणि चुंबकासारखे कार्य करत आहे. 'ते एक स्थायी चुंबक आहे' हा विकल्प चुकीचा आहे कारण कॉइल विद्युतप्रवाह वाहत असतानाच चुंबकीय होतो. 'ते कोणताही विद्युतप्रवाह वाहत नाही' हा विकल्प चुकीचा आहे कारण विद्युतप्रवाह नसल्यास वादळण होणार नाही. 'ते अचुंबकीय द्रव्यापासून बनलेले आहे' हा विकल्प चुकीचा आहे कारण कॉइलचे चुंबकीय क्षेत्र द्रव्यामुळे नसून विद्युतप्रवाहामुळे तयार होते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses electromagnet with permanent magnet",
+        "fails to understand the relationship between current and magnetism",
+        null,
+        "ignores the role of current in creating a magnetic field"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the deflection indicates the presence of a magnetic field due to current flow, and the reasoning aligns with the scientific explanation.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a circuit, the heat generated in a wire depends on which of the following factors?",
+      "choices": [
+        "Only the length of the wire",
+        "Only the thickness of the wire",
+        "The material, thickness, length, and current",
+        "Only the voltage of the circuit"
+      ],
+      "answerIndex": 2,
+      "solution": "The heat generated in a wire depends on the material, thickness, length, and current. The material and thickness affect resistance, the length affects the resistance, and the current determines the amount of heat generated. The options that consider only one factor are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिपथ में, तार में उत्पन्न ऊष्मा निम्नलिखित में से किस कारक पर निर्भर करती है?",
+          "choices": [
+            "केवल तार की लंबाई",
+            "केवल तार की मोटाई",
+            "सामग्री, मोटाई, लंबाई और धारा",
+            "केवल परिपथ का वोल्टेज"
+          ],
+          "solution": "तार में उत्पन्न ऊष्मा सामग्री, मोटाई, लंबाई और धारा पर निर्भर करती है। सामग्री और मोटाई प्रतिरोध को प्रभावित करती है, लंबाई प्रतिरोध को प्रभावित करती है, और धारा उत्पन्न ऊष्मा की मात्रा निर्धारित करती है। केवल एक कारक को ध्यान में रखने वाले विकल्प गलत हैं।",
+          "imageAlt": "एक सरल परिपथ जिसमें दो नोड्स के बीच एक तार है, जिसे 'तार' के रूप में चिह्नित किया गया है और प्रतिरोध का मान दिखाया गया है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as per standard Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्किटमध्ये, तारामध्ये उत्पन्न होणारी उष्णता खालीलपैकी कोणत्या घटकावर अवलंबून असते?",
+          "choices": [
+            "केवळ ताराची लांबी",
+            "केवळ ताराची मोठेपणा",
+            "द्रव्य, मोठेपणा, लांबी आणि विद्युतप्रवाह",
+            "केवळ सर्किटचे वोल्टेज"
+          ],
+          "solution": "तारामध्ये उत्पन्न होणारी उष्णता द्रव्य, मोठेपणा, लांबी आणि विद्युतप्रवाह वर अवलंबून असते. द्रव्य आणि मोठेपणा रोधावर प्रभाव टाकतात, लांबी रोधावर प्रभाव टाकते आणि विद्युतप्रवाह उष्णतेच्या मात्रेवर प्रभाव टाकतो. केवळ एक घटक विचारात घेणारे विकल्प अयोग्य आहेत.",
+          "imageAlt": "एक सोपा सर्किट ज्यामध्ये दोन नोडमध्ये एक तार आहे, ज्याला 'तार' असे ओळखले गेले आहे आणि त्याचे प्रतिरोध मूल्य दर्शवले गेले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A simple circuit with a wire between two nodes, labeled 'wire' and showing resistance value.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 8,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "wire",
+              "from": "n1",
+              "to": "n2",
+              "label": "wire",
+              "value": {
+                "value": 10,
+                "unit": "ohm"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "wire": {
+            "en": "wire",
+            "hi": "तार",
+            "mr": "तार"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Pupils may think heat depends only on length, ignoring other factors like material and current",
+        "Students often believe that only one factor, like thickness, determines heat generation, ignoring other key factors like current and material.",
+        null,
+        "Student confuses voltage with current as the main factor in heat generation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as heat generated in a wire depends on material (resistivity), thickness (cross-sectional area), length (resistance), and current (I²R). The author's solution and reasoning are accurate, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.3 How Does a Battery Generate Electricity?",
+            "Activity 4.6: Let us construct"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What happens to the magnetic effect of a coil when the current is stopped?",
+      "choices": [
+        "It becomes stronger",
+        "It remains the same",
+        "It disappears",
+        "It reverses"
+      ],
+      "answerIndex": 2,
+      "solution": "When the current in a coil is stopped, the magnetic field it generates is no longer sustained, so the magnetic effect disappears. The magnetic effect does not become stronger because there is no current to maintain it. It does not remain the same or reverse because the absence of current removes the magnetic influence entirely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कूण में धारा रुक जाने पर चुंबकीय प्रभाव क्या होता है?",
+          "choices": [
+            "यह मजबूत हो जाता है",
+            "यह वैसा ही रहता है",
+            "यह लुप्त हो जाता है",
+            "यह उलट जाता है"
+          ],
+          "solution": "जब कूण में धारा रुक जाती है, तो यह उत्पन्न करने वाला चुंबकीय क्षेत्र और नहीं रहता, इसलिए चुंबकीय प्रभाव लुप्त हो जाता है। धारा के अभाव में इसके बल को बनाए रखने के लिए कोई धारा नहीं होती, इसलिए चुंबकीय प्रभाव मजबूत नहीं होता। धारा के अभाव में चुंबकीय प्रभाव वैसा ही नहीं रहता या उलट नहीं होता क्योंकि चुंबकीय प्रभाव पूरी तरह से नष्ट हो जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॉइलचा चुंबकीय प्रभाव काय होतो जेव्हा विद्युतप्रवाह थांबवला जातो?",
+          "choices": [
+            "तो अधिक शक्तिशाली होतो",
+            "तो त्याच राहतो",
+            "तो नष्ट होतो",
+            "तो उलटतो"
+          ],
+          "solution": "जेव्हा कॉइलमध्ये विद्युतप्रवाह थांबवला जातो तेव्हा त्यामुळे तयार होणारा चुंबकीय क्षेत्र स्थिर राहत नाही, म्हणून चुंबकीय प्रभाव नष्ट होतो. विद्युतप्रवाह नसल्यामुळे चुंबकीय प्रभाव अधिक शक्तिशाली होत नाही. विद्युतप्रवाह नसल्यामुळे तो त्याच राहत नाही किंवा उलटत नाही कारण चुंबकीय प्रभाव पूर्णपणे नाहीसा होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'चुंबकीय प्रभाव' (magnetic effect) and 'विद्युतप्रवाह' (current) are correctly used in Marathi science terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the magnetic effect becomes stronger when current is stopped",
+        "Believes the magnetic effect remains constant",
+        null,
+        "Thinks the magnetic effect reverses when current is stopped"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 2, as the magnetic effect of a coil depends on the flow of current, and when the current stops, the magnetic field disappears.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the main reason an electromagnet can attract iron clips?",
+      "choices": [
+        "It has a strong electric current",
+        "It has a high voltage",
+        "It has an iron core",
+        "It has a large number of turns"
+      ],
+      "answerIndex": 2,
+      "solution": "The main reason an electromagnet can attract iron clips is that it has an iron core, which becomes magnetized when electricity flows through the coil, enhancing its magnetic field. A strong electric current or high voltage can increase the strength of the magnetic field, but they do not directly enable the attraction of iron. A large number of turns in the coil can also increase the magnetic field strength, but without an iron core, the electromagnet would not be effective at attracting iron clips.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत चुंबक लोहे के क्लिप को क्यों आकर्षित कर सकता है?",
+          "choices": [
+            "इसमें मजबूत विद्युत धारा होती है",
+            "इसमें उच्च वोल्टेज होता है",
+            "इसमें लोहे का कोर होता है",
+            "इसमें बड़ी संख्या में घेरे होते हैं"
+          ],
+          "solution": "एक विद्युत चुंबक लोहे के क्लिप को आकर्षित कर सकता है क्योंकि इसमें लोहे का कोर होता है, जो विद्युत धारा के प्रवाह के कारण चुंबकीय हो जाता है, जिससे इसके चुंबकीय क्षेत्र में वृद्धि होती है। मजबूत विद्युत धारा या उच्च वोल्टेज चुंबकीय क्षेत्र की शक्ति बढ़ा सकते हैं, लेकिन वे सीधे लोहे के आकर्षण की अनुमति नहीं देते। कॉइल में बड़ी संख्या में घेरे भी चुंबकीय क्षेत्र की शक्ति बढ़ा सकते हैं, लेकिन बिना लोहे के कोर के, विद्युत चुंबक लोहे के क्लिप को आकर्षित नहीं कर सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains option (2) in the same position. All distractors are still incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इलेक्ट्रोमॅग्नेट लोहाच्या क्लिप्स आकर्षित करू शकतो याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "त्याच्याकडे एक जबरदस्त विद्युत प्रवाह आहे",
+            "त्याच्याकडे उच्च वोल्टेज आहे",
+            "त्याच्याकडे लोहाचा कोर आहे",
+            "त्याच्याकडे मोठ्या संख्येने वायर आहेत"
+          ],
+          "solution": "इलेक्ट्रोमॅग्नेट लोहाच्या क्लिप्स आकर्षित करू शकतो याचा मुख्य कारण त्याच्याकडे लोहाचा कोर असल्यामुळे आहे, जो विद्युत प्रवाह वाहत असताना चुंबकीय होतो, ज्यामुळे त्याचे चुंबकीय क्षेत्र वाढते. जबरदस्त विद्युत प्रवाह किंवा उच्च वोल्टेज चुंबकीय क्षेत्राची तीव्रता वाढवू शकते, परंतु ते लोहाच्या क्लिप्स आकर्षित करण्यासाठी थेट परिणामकारक नाहीत. कॉइलमध्ये मोठ्या संख्येने वायर असल्यामुळे चुंबकीय क्षेत्राची तीव्रता वाढू शकते, परंतु लोहाचा कोर नसल्यास इलेक्ट्रोमॅग्नेट लोहाच्या क्लिप्स आकर्षित करण्यासाठी असमर्थ असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the strength of the current is the main reason",
+        "Believes the voltage is the main factor",
+        null,
+        "Confuses the role of the number of turns in attracting clips"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (It has an iron core), as the presence of an iron core is what makes the electromagnet strong enough to attract iron clips. The other options are factors that influence the strength of the electromagnet but are not the main reason for attracting iron clips.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.3: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.1 Does an Electric Current Have a Magnetic",
+            "Activity 4.4: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu104.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: — Electricity: Magnetic and Heating Effects",
+            "4.2 Does a Current Carrying Wire Get Hot?",
+            "Activity 4.5: Let us observe"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:36:11.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

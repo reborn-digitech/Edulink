@@ -348,6 +348,378 @@
       "generatedAt": "2026-10-28T21:12:35.079Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a civil liberty?",
+      "choices": [
+        "Right to vote",
+        "Right to form a political party",
+        "Right to express one’s views freely",
+        "Right to receive a minimum wage"
+      ],
+      "answerIndex": 2,
+      "solution": "The right to express one’s views freely is a civil liberty because it protects an individual's ability to speak without government interference. The other options, such as the right to vote or receive a minimum wage, are considered political or economic rights rather than fundamental personal freedoms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक नागरिक स्वतंत्रता का उदाहरण है?",
+          "choices": [
+            "मतदान का अधिकार",
+            "एक राजनीतिक दल के गठन का अधिकार",
+            "अपने विचारों को स्वतंत्र रूप से व्यक्त करने का अधिकार",
+            "न्यूनतम मजदूरी प्राप्त करने का अधिकार"
+          ],
+          "solution": "अपने विचारों को स्वतंत्र रूप से व्यक्त करने का अधिकार एक नागरिक स्वतंत्रता है क्योंकि यह व्यक्ति के बिना सरकारी हस्तक्षेप के बोलने की क्षमता की रक्षा करता है। अन्य विकल्प, जैसे मतदान या न्यूनतम मजदूरी प्राप्त करने का अधिकार, राजनीतिक या आर्थिक अधिकार माने जाते हैं बजाय मूल व्यक्तिगत स्वतंत्रता के।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता नागरी स्वातंत्र्याचा उदाहरण आहे?",
+          "choices": [
+            "मतदानाचा अधिकार",
+            "राजकीय पक्ष तयार करण्याचा अधिकार",
+            "आपले विचार मुक्तपणे व्यक्त करण्याचा अधिकार",
+            "कमाल पगार मिळविण्याचा अधिकार"
+          ],
+          "solution": "आपले विचार मुक्तपणे व्यक्त करण्याचा अधिकार हे एक नागरी स्वातंत्र्य आहे कारण ते व्यक्तीच्या शासकीय हस्तक्षेपाशिवाय बोलण्याच्या क्षमतेचे संरक्षण करते. इतर विकल्प, जसे की मतदानाचा अधिकार किंवा कमाल पगार मिळविण्याचा अधिकार, राजकीय किंवा आर्थिक अधिकार मानले जातात आणि ते आधुनिक व्यक्तिगत स्वातंत्र्यांपेक्षा वेगळे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original English content with appropriate Marathi terminology for legal concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confusing political rights with civil liberties",
+        "Incorrectly assumes political rights are civil liberties",
+        null,
+        "Incorrectly assumes economic rights are civil liberties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Right to express one’s views freely' as a civil liberty, distinguishing it from political and economic rights. The reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.4"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.5"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:42:59.670Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best represents the meaning of 'universal respect for and observance of human rights'?",
+      "choices": [
+        "All countries must follow the same set of human rights",
+        "Every person should be treated with dignity and respect",
+        "Human rights should be recognized and protected globally",
+        "Human rights should be taught and promoted through education"
+      ],
+      "answerIndex": 2,
+      "solution": "The phrase 'universal respect for and observance of human rights' emphasizes that human rights should be acknowledged and safeguarded across all nations. This aligns with the idea that human rights are not limited to specific regions or groups. The other options, while related to human rights, focus on implementation methods or individual treatment rather than the global recognition and protection required by the phrase.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 'मानव अधिकारों के सार्वभौमिक सम्मान एवं अनुसरण' के अर्थ का सबसे अच्छा प्रतिनिधित्व करता है?",
+          "choices": [
+            "सभी देशों को एक ही मानव अधिकारों के सेट का अनुसरण करना चाहिए",
+            "प्रत्येक व्यक्ति के साथ गौरव एवं सम्मान के साथ व्यवहार किया जाना चाहिए",
+            "मानव अधिकारों को वैश्विक स्तर पर मान्यता दी जानी चाहिए एवं संरक्षित किया जाना चाहिए",
+            "मानव अधिकारों को शिक्षा के माध्यम से शिक्षित किया जाना चाहिए एवं बढ़ावा दिया जाना चाहिए"
+          ],
+          "solution": "शब्द 'मानव अधिकारों के सार्वभौमिक सम्मान एवं अनुसरण' के अर्थ को बल दिया जाता है कि मानव अधिकारों को सभी देशों में मान्यता दी जानी चाहिए एवं संरक्षित किया जाना चाहिए। यह विचार के साथ मेल खाता है कि मानव अधिकार केवल विशिष्ट क्षेत्रों या समूहों तक सीमित नहीं हैं। अन्य विकल्प, यद्यपि मानव अधिकारों से संबंधित हैं, लेकिन उनका ध्यान कार्यान्वयन के तरीकों या व्यक्तिगत व्यवहार पर है, जबकि वाक्यांश द्वारा आवश्यक वैश्विक मान्यता एवं संरक्षण के बारे में नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option 2, and the other options are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 'मानवी हक्कांच्या सार्वत्रिक आदराचे आणि अंमलात आणण्याचे' अर्थ सर्वात चांगले प्रतिनिधित्व करते?",
+          "choices": [
+            "सर्व देशांनी एकसारखे मानवी हक्क अनुसरावे",
+            "प्रत्येक व्यक्तीला लोकमान्यता आणि आदराने वागवले पाहिजे",
+            "मानवी हक्कांचा जागतिक पातळीवर ओळख आणि संरक्षण केला पाहिजे",
+            "मानवी हक्कांचे शिक्षण आणि प्रोत्साहन शिक्षणाद्वारे केले पाहिजे"
+          ],
+          "solution": "मानवी हक्कांच्या सार्वत्रिक आदराचे आणि अंमलात आणण्याचे शब्दांचा अर्थ असा आहे की मानवी हक्कांचा ओळख आणि संरक्षण सर्व देशांमध्ये केला पाहिजे. हे असे विचार जागतिक पातळीवर मानवी हक्कांचा ओळख आणि संरक्षण आवश्यक असल्याच्या विचाराशी जुळते. उरलेल्या विकल्पांमध्ये मानवी हक्कांच्या कार्यान्वित करण्याच्या पद्धती किंवा व्यक्तीच्या वागण्याच्या बाबींचा विचार केला गेला आहे, जे शब्दांच्या अर्थाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for human rights concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Suggests all countries follow the same set of rights, which is not explicitly stated",
+        "Focuses on individual treatment rather than global observance",
+        null,
+        "Mentions education as the method, not the goal of universal respect"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer (2) aligns with the idea of global recognition and protection of human rights. The other options, while related, focus on specific aspects (uniformity, individual treatment, education) rather than the global observance emphasized in the stem.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:42:59.670Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a group claims the right to protect their habitat and way of life, which of the following best describes the basis of their claim?",
+      "choices": [
+        "Universal rights",
+        "Economic rights",
+        "Cultural rights",
+        "Political rights"
+      ],
+      "answerIndex": 2,
+      "solution": "Cultural rights involve the protection of a group's traditions, beliefs, and way of life, which directly relates to the claim of protecting habitat and cultural practices. Economic rights focus on access to resources and wealth, which is not the main emphasis here. Political rights pertain to governance and participation in decision-making, and universal rights are broad and not specific to cultural identity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई समूह अपने आवास और जीवन शैली के संरक्षण के अधिकार की मांग करता है, तो निम्नलिखित में से कौन-सा उनकी मांग के आधार का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "सार्वभौम अधिकार",
+            "आर्थिक अधिकार",
+            "सांस्कृतिक अधिकार",
+            "राजनीतिक अधिकार"
+          ],
+          "solution": "सांस्कृतिक अधिकार एक समूह के परंपराओं, विश्वासों और जीवन शैली के संरक्षण के लिए होते हैं, जो आवास और सांस्कृतिक प्रथाओं के संरक्षण की मांग सीधे संबंधित हैं। आर्थिक अधिकार संसाधनों और सम्पत्ति के पहुंच पर केंद्रित होते हैं, जो यहां मुख्य रूप से उल्लेख नहीं है। राजनीतिक अधिकार शासन और निर्णय-लेने में भागीदारी से संबंधित होते हैं, और सार्वभौम अधिकार व्यापक होते हैं और सांस्कृतिक पहचान के लिए विशिष्ट नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for rights.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका गटाने आपल्या आवास आणि जीवनशैलीच्या संरक्षणाचा अधिकार दावा केला, तर खालीलपैकी कोणते त्यांच्या दाव्याच्या आधाराचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "सार्वत्रिक अधिकार",
+            "आर्थिक अधिकार",
+            "सांस्कृतिक अधिकार",
+            "राजकीय अधिकार"
+          ],
+          "solution": "सांस्कृतिक अधिकारांमध्ये एका गटाच्या परंपरा, विश्वास आणि जीवनशैलीच्या संरक्षणाचा समावेश होतो, जो आवास आणि सांस्कृतिक प्रथा संरक्षित करण्याच्या दाव्याशी सीधा संबंध ठेवतो. आर्थिक अधिकारांमध्ये संसाधनांच्या प्रवेश आणि संपत्तीच्या प्रवेशाचा समावेश होतो, जो येथे मुख्य जोर नाही. राजकीय अधिकार शासन आणि निर्णय घेण्यात सहभागाशी संबंधित असतात आणि सार्वत्रिक अधिकार मानवी ओळखीशी संबंधित नसलेल्या व्यापक अधिकारांचा समावेश होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for rights (अधिकार) and concepts. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to a broader category of rights, not specific to the claim",
+        "mentions an economic aspect, not cultural",
+        null,
+        "refers to rights related to governance, not culture"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The claim about protecting habitat and way of life aligns with cultural rights, as it relates to the preservation of traditions and identity. The other options are not directly relevant to the specific claim made.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:42:59.670Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the main idea behind the statement, 'human rights should be protected by the rule of law'?",
+      "choices": [
+        "The rule of law ensures that human rights are not violated",
+        "The rule of law allows the government to control citizens more effectively",
+        "The rule of law is a way for the government to limit human rights",
+        "The rule of law is essential for protecting human dignity"
+      ],
+      "answerIndex": 0,
+      "solution": "The statement emphasizes that the rule of law is necessary to ensure that human rights are protected and not violated. The other options reflect related ideas but do not capture the main point of the statement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "'मानव अधिकारों को कानून के शासन द्वारा सुरक्षित किया जाना चाहिए' के कथन का मुख्य विचार क्या है?",
+          "choices": [
+            "कानून के शासन मानव अधिकारों के उल्लंघन को रोकता है",
+            "कानून के शासन सरकार के नागरिकों के ऊपर अधिक प्रभाव डालने की अनुमति देता है",
+            "कानून के शासन सरकार के लिए मानव अधिकारों को सीमित करने का एक तरीका है",
+            "कानून के शासन मानव गौरव की रक्षा के लिए आवश्यक है"
+          ],
+          "solution": "कथन के मुख्य विचार के रूप में यह बल दिया गया है कि कानून के शासन के लिए आवश्यकता है ताकि मानव अधिकारों की रक्षा की जा सके और उल्लंघन न किया जा सके। अन्य विकल्प संबंधित विचारों का प्रतिनिधित्व करते हैं लेकिन कथन के मुख्य बिंदु को नहीं पकड़ते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुख्य विचार 'मानवाधिकांचे राज्यकायद्याने रक्षण केले पाहिजे' या विधानाचा मुख्य अर्थ काय आहे?",
+          "choices": [
+            "राज्यकायदा मानवाधिकांचे उल्लंघन होऊ नये याची खात्री करतो",
+            "राज्यकायदा सरकारला नागरिकांचे नियंत्रण अधिक प्रभावीपणे करण्यास परवानगी देतो",
+            "राज्यकायदा मानवाधिकांचे मर्यादित करण्याचा एक मार्ग आहे",
+            "राज्यकायदा मानवी अपमानाचे रक्षण करण्यासाठी आवश्यक आहे"
+          ],
+          "solution": "हे विधान मानवाधिकांचे रक्षण आणि उल्लंघन न करण्याच्या दृष्टीने राज्यकायद्याच्या आवश्यकतेवर भर देते. इतर विकल्प जवळच्या विचारांना दर्शवतात परंतु विधानाचा मुख्य बिंदू ग्रहण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for legal concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "believes that the rule of law is about government control rather than protection of rights",
+        "Believes the rule of law is used to restrict freedoms rather than protect them",
+        "Believes that human dignity is the main purpose of the rule of law, not the protection of rights"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the rule of law is indeed about protecting human rights. The other options reflect common misconceptions about the purpose of the rule of law.",
+      "sources": [
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "5.5"
+          ]
+        },
+        {
+          "document": "ncert/11/political-science/keps105.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Rights",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T17:42:59.670Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

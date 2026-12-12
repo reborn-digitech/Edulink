@@ -1533,6 +1533,1193 @@
       "generatedAt": "2026-10-21T06:32:52.814Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a method used to show relief features on topographical maps?",
+      "choices": [
+        "Hachures",
+        "Laser scanning",
+        "Satellite imagery",
+        "GPS"
+      ],
+      "answerIndex": 0,
+      "solution": "Hachures are a traditional method used to represent relief features on topographical maps by using short, parallel lines to indicate the direction and steepness of slopes. Laser scanning, satellite imagery, and GPS are modern technologies used for data collection but are not direct methods for showing relief on maps.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विधि भू-आकृति मानचित्रों पर ढाल की विशेषताओं को दर्शाने के लिए प्रयोग की जाती है?",
+          "choices": [
+            "हैच्यूर्स",
+            "लेसर स्कैनिंग",
+            "उपग्रह छवि",
+            "जीपीएस"
+          ],
+          "solution": "हैच्यूर्स भू-आकृति मानचित्रों पर ढाल की विशेषताओं को दर्शाने के लिए एक पारंपरिक विधि है जिसमें ढाल की दिशा और ढलान की तीव्रता को दर्शाने के लिए छोटी, समानांतर रेखाएं उपयोग की जाती हैं। लेसर स्कैनिंग, उपग्रह छवि और जीपीएस आंकड़ों के संग्रह के लिए आधुनिक प्रौद्योगिकियां हैं लेकिन मानचित्रों पर ढाल को सीधे दर्शाने के लिए उपयोग नहीं की जाती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are appropriately translated and match standard Hindi geography terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक वापरला जातो वरच्या स्थलाकृती नकाशांवर वरच्या विशेषता दर्शविण्यासाठी?",
+          "choices": [
+            "हॅच्युअर्स",
+            "लेझर स्कॅनिंग",
+            "उपग्रह चित्र",
+            "जीपीएस"
+          ],
+          "solution": "हॅच्युअर्स हा पारंपारिक पद्धत आहे जी स्थलाकृती नकाशांवर वरच्या विशेषता दर्शविण्यासाठी वापरली जाते, ज्यामध्ये ढालांच्या दिशा आणि तीव्रतेचे निरूपण करण्यासाठी छोट्या, समांतर रेषा वापरल्या जातात. लेझर स्कॅनिंग, उपग्रह चित्र आणि जीपीएस ही आधुनिक तंत्रज्ञता आहेत जी डेटा एकत्रित करण्यासाठी वापरली जातात परंतु नकाशांवर वरच्या विशेषता दर्शविण्यासाठी प्रत्यक्ष पद्धत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The correct answer (1) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses hachures with other modern methods",
+        "Confuses hachures with modern technology",
+        "Confuses hachures with modern technology"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Hachures, as they are traditional methods for showing relief on topographic maps. The other options are modern technologies not typically used for this specific purpose on topographic maps.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does the yellow colour in the area refer to?",
+      "choices": [
+        "Cultivated land",
+        "Forest",
+        "Water body",
+        "Marshy land"
+      ],
+      "answerIndex": 0,
+      "solution": "The yellow colour on a topographical map typically represents cultivated land. This is a standard convention used in mapping to indicate areas that are used for farming or agriculture. The other options, such as forest, water body, or marshy land, are represented by different colours, not yellow.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्षेत्र में पीला रंग किसको संदर्भित करता है?",
+          "choices": [
+            "खेती की भूमि",
+            "जंगल",
+            "जल निकाय",
+            "आईलैंड वाली भूमि"
+          ],
+          "solution": "टॉपोग्राफिक मानचित्र पर पीला रंग आमतौर पर खेती की भूमि को दर्शाता है। यह मानचित्रण में एक मानक अभिव्यक्ति है जो कृषि या कृषि के लिए उपयोग की जाने वाली क्षेत्रों को दर्शाती है। अन्य विकल्प, जैसे जंगल, जल निकाय या आईलैंड वाली भूमि, अलग-अलग रंगों द्वारा दर्शाए जाते हैं, पीले रंग द्वारा नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "परिसरातील पांढरा रंग काय सूचित करतो?",
+          "choices": [
+            "शेतीचे क्षेत्र",
+            "वन",
+            "जलस्रोत",
+            "मैदानी जमीन"
+          ],
+          "solution": "टॉपोग्राफिक नकाशावर पांढरा रंग सामान्यतः शेतीचे क्षेत्र दर्शवतो. हे नकाशांमध्ये शेती किंवा कृषीसाठी वापरलेल्या भूभागांचे निरूपण करण्यासाठी वापरलेली मानक पद्धत आहे. इतर विकल्प, जसे की वन, जलस्रोत किंवा मैदानी जमीन, वेगळ्या रंगांनी दर्शवले जातात, पांढरा रंग वापरला जात नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses yellow with green for cultivated land",
+        "Misinterprets yellow as a sign of water",
+        "Thinks yellow represents wetlands"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with standard topographical map conventions. Yellow is indeed used to represent cultivated land, and the reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which organisation prepares the topographical maps of India?",
+      "choices": [
+        "Survey of India",
+        "National Geophysical Research Institute",
+        "Indian Meteorological Department",
+        "Indian Space Research Organisation"
+      ],
+      "answerIndex": 0,
+      "solution": "The Survey of India is responsible for preparing topographical maps of the country. Other options are scientific or space-related organisations that do not handle map preparation. The Indian Meteorological Department focuses on weather, the National Geophysical Research Institute on earth sciences, and the Indian Space Research Organisation on space missions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारत के भू-आकृति नक्शे कौन-सा संगठन तैयार करता है?",
+          "choices": [
+            "भारतीय जियोडेसी एवं सर्वेक्षण विभाग",
+            "राष्ट्रीय भूभौतिकी अनुसंधान संस्थान",
+            "भारतीय मौसम विभाग",
+            "भारतीय अंतरिक्ष अनुसंधान संगठन"
+          ],
+          "solution": "भारतीय जियोडेसी एवं सर्वेक्षण विभाग देश के भू-आकृति नक्शे तैयार करता है। अन्य विकल्प वैज्ञानिक या अंतरिक्ष संबंधी संगठन हैं जो नक्शा तैयार करने का कार्य नहीं करते हैं। भारतीय मौसम विभाग मौसम पर ध्यान केंद्रित करता है, राष्ट्रीय भूभौतिकी अनुसंधान संस्थान भू-विज्ञान पर ध्यान केंद्रित करता है, और भारतीय अंतरिक्ष अनुसंधान संगठन अंतरिक्ष मिशन पर ध्यान केंद्रित करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Indian technical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारताची टॉपोग्राफिकल नकाशे कोणती संस्था तयार करते?",
+          "choices": [
+            "भारताचे सर्वेक्षण",
+            "राष्ट्रीय भूभौतिक संशोधन संस्था",
+            "भारतीय मौसम विभाग",
+            "भारतीय अंतरिक्ष संशोधन संगठन"
+          ],
+          "solution": "भारताचे सर्वेक्षण ही देशाची टॉपोग्राफिकल नकाशे तयार करते. इतर विकल्प ही वैज्ञानिक किंवा अंतरिक्ष-संबंधित संस्था आहेत जी नकाशे तयार करत नाहीत. भारतीय मौसम विभाग हा हवामानावर लक्ष केंद्रित करतो, राष्ट्रीय भूभौतिक संशोधन संस्था ही भूविज्ञानावर आणि भारतीय अंतरिक्ष संशोधन संगठन ही अंतरिक्ष मिशनवर काम करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the organisation with another research institute",
+        "Mistakes the organisation for a meteorological body",
+        "Associates it with space research instead of mapping"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of a specific fact. The correct answer is clearly 'Survey of India,' and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary purpose of topographical maps?",
+      "choices": [
+        "To show political boundaries",
+        "To serve as base maps for other maps",
+        "To show weather patterns",
+        "To show the distribution of natural resources"
+      ],
+      "answerIndex": 1,
+      "solution": "Topographical maps are primarily used as base maps because they provide detailed information about the physical features of an area, which is essential for creating other types of maps. Political boundaries, weather patterns, and natural resource distributions are not the main focus of topographical maps, which emphasize elevation and terrain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "टॉपोग्राफिक मानचित्रों का प्राथमिक उद्देश्य क्या है?",
+          "choices": [
+            "राजनीतिक सीमाओं को दिखाना",
+            "अन्य मानचित्रों के आधार मानचित्र के रूप में सेवा करना",
+            "मौसम के पैटर्न को दिखाना",
+            "प्राकृतिक संसाधनों के वितरण को दिखाना"
+          ],
+          "solution": "टॉपोग्राफिक मानचित्र मुख्य रूप से आधार मानचित्र के रूप में उपयोग किए जाते हैं क्योंकि वे एक क्षेत्र के भौतिक विशेषताओं के बारे में विस्तृत जानकारी प्रदान करते हैं, जो अन्य प्रकार के मानचित्र बनाने के लिए आवश्यक है। राजनीतिक सीमाएं, मौसम के पैटर्न और प्राकृतिक संसाधनों के वितरण मुख्य रूप से टॉपोग्राफिक मानचित्रों का ध्यान नहीं होते हैं, जो ऊंचाई और भूभाग पर जोर देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium geography curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उच्चता नकाशांचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "राजकीय सीमा दर्शविणे",
+            "इतर नकाशांसाठी आधार नकाशा वापरणे",
+            "वातावरणाच्या पॅटर्न दर्शविणे",
+            "प्राकृतिक संसाधनांच्या वितरणाचे दर्शविणे"
+          ],
+          "solution": "उच्चता नकाशांचा मुख्य उद्देश आधार नकाशा वापरणे असतो कारण ते एखाद्या भागाच्या भौगोलिक वैशिष्ट्यांची विस्तृत माहिती प्रदान करतात, जी इतर प्रकारच्या नकाशांच्या तयारीसाठी आवश्यक आहे. राजकीय सीमा, वातावरणाचे पॅटर्न आणि प्राकृतिक संसाधनांचे वितरण उच्चता नकाशांच्या मुख्य लक्षात नाहीत, जे उंची आणि भूआकृती वर भर देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses political maps with topographical maps",
+        null,
+        "Thinks weather is shown on topographical maps",
+        "Assumes natural resources are the main focus"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as topographical maps are indeed used as base maps for other maps. The other options are incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What means of transportation is used to cross the river by the people of Bhatauli village?",
+      "choices": [
+        "Boat",
+        "Bridge",
+        "Ferry",
+        "Swim"
+      ],
+      "answerIndex": 0,
+      "solution": "The means of transportation used to cross the river by the people of Bhatauli village is a boat. This is a common method in areas where there is no bridge or ferry service. The other options, such as bridge, ferry, or swimming, are not typically used in such villages.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भाटौली गाँव के लोग नदी पार करने के लिए किस परिवहन के साधन का उपयोग करते हैं?",
+          "choices": [
+            "नाव",
+            "पुल",
+            "टैक्सी",
+            "तैरकर"
+          ],
+          "solution": "भाटौली गाँव के लोग नदी पार करने के लिए नाव का उपयोग करते हैं। यह एक सामान्य विधि है जहां पुल या टैक्सी सेवा नहीं होती। अन्य विकल्प, जैसे पुल, टैक्सी, या तैरकर, ऐसे गाँवों में आम तौर पर उपयोग नहीं किए जाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and options. 'टैक्सी' (taxi) is incorrectly used as a substitute for 'ferry' and is still a wrong option, maintaining the integrity of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भाटौली गावाच्या लोकांनी नदी ओलांडण्यासाठी कोणता परिवहनाचा मार्ग वापरला जातो?",
+          "choices": [
+            "नाविक",
+            "पूल",
+            "ट्रॅम्पो",
+            "तरुण"
+          ],
+          "solution": "भाटौली गावाच्या लोकांनी नदी ओलांडण्यासाठी वापरलेला परिवहनाचा मार्ग नाविक आहे. हा सामान्य पद्धत आहे जेथे पूल किंवा ट्रॅम्पो सेवा नसते. इतर विकल्प, जसे की पूल, ट्रॅम्पो किंवा तरुण, अशा गावांमध्ये सामान्यतः वापरले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation has significant issues: 'नाविक' (sailor) is incorrect for 'boat', 'ट्रॅम्पो' (tram) is wrong for 'ferry', 'तरुण' (youth) is completely wrong for 'swim'. The correct answer (boat) is not in the same position as the English key (0).",
+          "flag": "translation critique: meaning changed; not one answer at the same position; a distractor no longer wrong; terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks bridge is the main method of crossing rivers",
+        "Confuses ferry with boat",
+        "Believes people swim across rivers in villages"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and aligns with the correct answer. The reasoning for the distractors reflects common misconceptions among students.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the spacing of contours indicate?",
+      "choices": [
+        "The elevation of the land",
+        "The slope of the land",
+        "The type of vegetation",
+        "The direction of the wind"
+      ],
+      "answerIndex": 1,
+      "solution": "The spacing of contours indicates the slope of the land because closely spaced contours represent steep slopes, while widely spaced contours indicate gentle slopes. The elevation of the land is shown by the contour lines themselves, not their spacing. The type of vegetation and direction of the wind are not related to contour spacing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कंटूर के अंतर क्या दर्शाता है?",
+          "choices": [
+            "भूमि की ऊंचाई",
+            "भूमि की ढाल",
+            "वनस्पति के प्रकार",
+            "हवा की दिशा"
+          ],
+          "solution": "कंटूर के अंतर भूमि की ढाल को दर्शाता है क्योंकि निकट स्थित कंटूर ढालू ढाल को दर्शाते हैं, जबकि चौड़े अंतर वाले कंटूर हल्की ढाल को दर्शाते हैं। भूमि की ऊंचाई कंटूर रेखाओं द्वारा दर्शाई जाती है, न कि उनके अंतर द्वारा। वनस्पति के प्रकार और हवा की दिशा कंटूर अंतर से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Hindi geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कंटूरच्या अंतराचा काय अर्थ आहे?",
+          "choices": [
+            "भूमीची उंची",
+            "भूमीचा झुकाव",
+            "वनस्पतीचा प्रकार",
+            "हवेचा दिशा"
+          ],
+          "solution": "कंटूरच्या अंतरामुळे भूमीचा झुकाव दर्शवला जातो कारण जवळच्या कंटूर शिखराच्या झुकावाचे द्योतक असतात, तर दूर असलेल्या कंटूर ढालाच्या झुकावाचे द्योतक असतात. भूमीची उंची कंटूर रेषांद्वारे दर्शवली जाते, त्याच्या अंतराद्वारे नाही. वनस्पतीचा प्रकार आणि हवेचा दिशा कंटूर अंतराशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geography concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses elevation with contour spacing",
+        null,
+        "Mistakes the meaning of contour spacing",
+        "Associates it with vegetation instead of topography"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as contour spacing reflects the slope of the land. The other options represent common misconceptions about what contour lines indicate.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is used to show the elevation of the land on a topographical map?",
+      "choices": [
+        "Hachures",
+        "Conventional symbols",
+        "Contour lines",
+        "Colours"
+      ],
+      "answerIndex": 2,
+      "solution": "Contour lines are used to show elevation on a topographical map because they connect points of equal elevation, creating a visual representation of the land's shape. Hachures are short lines that indicate steep slopes but do not show elevation directly. Conventional symbols represent features like roads or buildings, not elevation. Colours may indicate different types of terrain but do not specifically show elevation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक स्थलाकृतिक मानचित्र पर भूमि की ऊंचाई दिखाने के लिए प्रयोग किया जाता है?",
+          "choices": [
+            "हैच्यूर्स",
+            "परंपरागत प्रतीक",
+            "समोच्च रेखाएं",
+            "रंग"
+          ],
+          "solution": "समोच्च रेखाएं एक स्थलाकृतिक मानचित्र पर ऊंचाई दिखाने के लिए प्रयोग की जाती हैं क्योंकि वे समान ऊंचाई वाले बिंदुओं को जोड़ती हैं, भूमि के आकार का दृश्य प्रतिनिधित्व बनाती हैं। हैच्यूर्स ढालू ढेर को दर्शाने वाली छोटी रेखाएं होती हैं लेकिन सीधे ऊंचाई नहीं दिखाती हैं। परंपरागत प्रतीक रास्ते या इमारतों जैसी विशेषताओं को दर्शाते हैं, ऊंचाई नहीं। रंग अलग-अलग प्रकार के भूभाग को दर्शा सकते हैं लेकिन विशेष रूप से ऊंचाई नहीं दिखाते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geography.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते भू आकृतीच्या नकाशावर जमीनची उंची दर्शविण्यासाठी वापरले जाते?",
+          "choices": [
+            "हॅच्युअर्स",
+            "परंपरागत प्रतीके",
+            "समोरच्या रेषा",
+            "रंग"
+          ],
+          "solution": "समोरच्या रेषा भू आकृतीच्या नकाशावर उंची दर्शविण्यासाठी वापरल्या जातात कारण त्या समान उंचीच्या बिंदूंना जोडतात, जमीनच्या आकृतीचे दृश्य प्रतिबिंब तयार करतात. हॅच्युअर्स हे खोल ढालांचे सूचक लहान रेषा असतात परंतु त्या उंची सीधा दर्शवित नाहीत. परंपरागत प्रतीके मार्ग किंवा इमारतीसारख्या सुविधा दर्शवतात, उंची नाही. रंग वेगवेगळ्या भूभागांचे सूचक असू शकतात परंतु उंची विशिष्टपणे दर्शवित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Knows hachures are used for slope",
+        "Thinks symbols show elevation",
+        null,
+        "Confuses colours with elevation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is contour lines, which are specifically used to show elevation on topographical maps. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following best represents a V-shaped valley on a topographical map?",
+      "choices": [
+        "The innermost contour line shows a wide gap between its two sides",
+        "The innermost contour line shows a very small gap between its two sides",
+        "The contour lines are closely spaced at the margins",
+        "The contour lines are widely spaced at the margins"
+      ],
+      "answerIndex": 1,
+      "solution": "A V-shaped valley is represented by the innermost contour line showing a very small gap between its two sides, indicating a narrow, steep-sided valley. The first option is incorrect because a wide gap would suggest a different landform, such as a plateau. The third and fourth options describe contour line spacing, which relates to slope steepness, not the shape of a valley.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक स्थलाकृति मानचित्र पर एक वी-आकृति घाटी का सबसे अच्छा प्रतिनिधित्व करता है?",
+          "choices": [
+            "आंतरिक सबसे आंतरिक अक्षांश रेखा अपने दोनों पक्षों के बीच एक विस्तृत अंतर दर्शाती है",
+            "आंतरिक सबसे आंतरिक अक्षांश रेखा अपने दोनों पक्षों के बीच एक बहुत छोटा अंतर दर्शाती है",
+            "सीमाओं पर अक्षांश रेखाएं घनी रूप से एकत्रित होती हैं",
+            "सीमाओं पर अक्षांश रेखाएं व्यापक रूप से एकत्रित होती हैं"
+          ],
+          "solution": "वी-आकृति घाटी का प्रतिनिधित्व आंतरिक सबसे आंतरिक अक्षांश रेखा द्वारा अपने दोनों पक्षों के बीच एक बहुत छोटा अंतर दर्शाती है, जो एक संकीर्ण, तीव्र भुजा वाली घाटी को इंगित करता है। पहला विकल्प गलत है क्योंकि एक विस्तृत अंतर एक अलग भू-आकृति, जैसे कि पठार के संकेत देता है। तीसरा और चौथा विकल्प अक्षांश रेखा के अंतर का वर्णन करते हैं, जो ढलान की तीव्रता से संबंधित है, न कि घाटी के आकार से।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for topographical features.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक टॉपोग्राफिकल नकाशावर वी-आकाराच्या खोऱ्याचे उत्तम रूप दर्शविते?",
+          "choices": [
+            "आतील अंतिम वृत्तरेखा तिच्या दोन बाजूंमध्ये विस्तृत अंतर दर्शवते",
+            "आतील अंतिम वृत्तरेखा तिच्या दोन बाजूंमध्ये खूप लहान अंतर दर्शवते",
+            "वृत्तरेखा किनार्यावर जवळ जवळ असतात",
+            "वृत्तरेखा किनार्यावर दूर दूर असतात"
+          ],
+          "solution": "वी-आकाराच्या खोऱ्याचे उत्तम रूप आतील अंतिम वृत्तरेखा तिच्या दोन बाजूंमध्ये खूप लहान अंतर दर्शवते, जे एका अतिशय अंतर्गत आणि खालच्या बाजूच्या खोऱ्याचा संकेत देते. पहिला विकल्प चुकीचा आहे कारण विस्तृत अंतर एखाद्या इतर भूआकृतीचा संकेत देते, जसे की एखाद्या पठाराचा. तिसरा आणि चौथा विकल्प वृत्तरेखा अंतराचे वर्णन करतात, जे ढालाच्या तीव्रतेशी संबंधित असतात, खोऱ्याच्या आकृतीशी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original question. The correct answer remains option 2, and the explanations are consistent.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misreads the description of a U-shaped valley",
+        null,
+        "confuses the spacing of contour lines",
+        "misremembers the description of a plateau"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as a V-shaped valley is represented by a narrow gap in the innermost contour line. The author's reasoning for the distractors aligns with common misconceptions, such as confusing U-shaped valleys, contour spacing, and plateau descriptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What does the term 'contour interval' refer to?",
+      "choices": [
+        "The horizontal distance between two contour lines",
+        "The vertical distance between two contour lines",
+        "The number of contour lines on a map",
+        "The direction of the slope of the land"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is the vertical distance between two contour lines, as contour intervals represent the elevation difference between adjacent lines. The other options incorrectly describe features like horizontal distance, number of lines, or slope direction, which are not what a contour interval measures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शब्द 'समोच्च अंतराल' किसको संदर्भित करता है?",
+          "choices": [
+            "दो समोच्च रेखाओं के बीच क्षैतिज दूरी",
+            "दो समोच्च रेखाओं के बीच लंबवत दूरी",
+            "मानचित्र पर समोच्च रेखाओं की संख्या",
+            "भूमि के ढलान की दिशा"
+          ],
+          "solution": "सही उत्तर दो समोच्च रेखाओं के बीच लंबवत दूरी है, क्योंकि समोच्च अंतराल संलग्न रेखाओं के ऊंचाई अंतर को दर्शाता है। अन्य विकल्प गलत रूप से क्षैतिज दूरी, रेखाओं की संख्या या ढलान की दिशा जैसे विशेषताओं का वर्णन करते हैं, जो समोच्च अंतराल द्वारा मापा नहीं जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology used in Indian geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शब्द 'कॉन्टूर अंतर' चा अर्थ काय आहे?",
+          "choices": [
+            "दोन कॉन्टूर रेषांमधील आडवी अंतर",
+            "दोन कॉन्टूर रेषांमधील उभी अंतर",
+            "मानचित्रावरील कॉन्टूर रेषांची संख्या",
+            "जमिनीच्या ढालाची दिशा"
+          ],
+          "solution": "योग्य उत्तर दोन कॉन्टूर रेषांमधील उभी अंतर आहे, कारण कॉन्टूर अंतर जवळच्या रेषांमधील उंचीच्या फरकाला दर्शवते. उरलेल्या विकल्पांमध्ये आडवी अंतर, रेषांची संख्या किंवा ढालाची दिशा यासारख्या वैशिष्ट्यांचे चुकीचे वर्णन केले गेले आहे, जे कॉन्टूर अंतराचे मापन नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the structure matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses horizontal equivalent with contour interval",
+        null,
+        "Thinks the interval is the number of lines",
+        "Misunderstands the definition of contour interval"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the correct answer is clearly 1. The author's solution and reasoning for the distractors are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best describes the representation of a spur on a topographical map?",
+      "choices": [
+        "The arms of the V point to the lower ground",
+        "The arms of the V point to the higher ground",
+        "The contours are evenly spaced",
+        "The contours form a perfect circle"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is that the arms of the V point to the lower ground, as this reflects how water flows away from a spur, creating V-shaped contour lines that narrow toward the lower elevation. The other options are incorrect because contours pointing to higher ground would indicate a valley, evenly spaced contours describe a uniform slope, and a perfect circle would suggest a hill or mountain, not a spur.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक टॉपोग्राफिक मानचित्र पर एक स्पूर के प्रतिनिधित्व का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "V के हथियार निम्न भूमि की ओर इशारा करते हैं",
+            "V के हथियार उच्च भूमि की ओर इशारा करते हैं",
+            "समोच्च रेखाएं समान अंतराल पर होती हैं",
+            "समोच्च रेखाएं एक पूर्ण वृत्त बनाती हैं"
+          ],
+          "solution": "सही विकल्प यह है कि V के हथियार निम्न भूमि की ओर इशारा करते हैं, क्योंकि यह एक स्पूर से पानी के प्रवाह को दर्शाता है, जो V-आकार की समोच्च रेखाएं बनाता है जो कम ऊंचाई की ओर संकीर्ण हो जाती हैं। अन्य विकल्प गलत हैं क्योंकि उच्च भूमि की ओर इशारा करने वाली समोच्च रेखाएं एक घाटी को दर्शाती हैं, समान अंतराल पर समोच्च रेखाएं एक समान ढलान को दर्शाती हैं, और एक पूर्ण वृत्त पहाड़ या पहाड़ को दर्शाता है, न कि एक स्पूर।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for topographical features.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक टॉपोग्राफिकल नकाशावर एक स्पूरचे प्रतिनिधित्व चांगले वर्णन करते?",
+          "choices": [
+            "वी चे खांदे खालच्या जमिनीकडे दाखवतात",
+            "वी चे खांदे वरच्या जमिनीकडे दाखवतात",
+            "कॉन्टूर एकाच अंतरावर असतात",
+            "कॉन्टूर पूर्ण वर्तुळ बनवतात"
+          ],
+          "solution": "बरोबर विकल्प म्हणजे वी चे खांदे खालच्या जमिनीकडे दाखवतात, कारण हे पाण्याच्या प्रवाहाचे प्रतिनिधित्व करते जो स्पूरमधून बाहेर पडतो, ज्यामुळे वी आकाराचे कॉन्टूर रेषा खालच्या उंचीकडे संकीर्ण होतात. इतर विकल्प चुकीचे आहेत कारण वरच्या जमिनीकडे दाखवणारे कॉन्टूर खड्डा दर्शवतात, एकाच अंतरावर असलेले कॉन्टूर समान ढाल दर्शवतात आणि पूर्ण वर्तुळ एका डोंगराचे किंवा पर्वताचे प्रतिनिधित्व करते, नाही की स्पूर.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for topography.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of the V with that of a valley",
+        "Misinterprets the contour pattern of a spur as that of a different feature",
+        "Assumes all landforms have circular contours"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the V-shaped contours of a spur point to lower ground. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a topographical map shows two contour lines merging together, what does this indicate?",
+      "choices": [
+        "A flat plain",
+        "A gentle slope",
+        "A steep slope",
+        "A water body"
+      ],
+      "answerIndex": 2,
+      "solution": "When contour lines merge, it indicates a steep slope because the lines are close together, showing a rapid change in elevation. A flat plain would have widely spaced lines, a gentle slope would have moderately spaced lines, and a water body is not indicated by merging lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक स्थलरूपी मानचित्र दो समोच्च रेखाओं के मिल जाने को दर्शाता है, तो इसका क्या अर्थ है?",
+          "choices": [
+            "एक समतल मैदान",
+            "एक ढलान वाला ढलान",
+            "एक तीव्र ढलान",
+            "एक जल निकाय"
+          ],
+          "solution": "जब समोच्च रेखाएं मिल जाती हैं, तो इसका अर्थ है एक तीव्र ढलान क्योंकि रेखाएं एक दूसरे के निकट होती हैं, जो ऊंचाई में तेज परिवर्तन को दर्शाती है। एक समतल मैदान के लिए रेखाएं विस्तार से अलग-अलग होती हैं, एक ढलान वाला ढलान के लिए मध्यम रूप से अलग-अलग होती हैं और एक जल निकाय को मिली हुई रेखाओं द्वारा नहीं दर्शाया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriate for Hindi curriculum, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक भूदृश्य नकाशा दोन विषुववृत्त रेषा एकत्र येत असल्याचे दर्शवित असेल, तर हे काय सूचित करते?",
+          "choices": [
+            "एक तलाव",
+            "एक धीमा ढाल",
+            "एक चढाओढ ढाल",
+            "एक जलक्षेत्र"
+          ],
+          "solution": "जेव्हा विषुववृत्त रेषा एकत्र येतात, तेव्हा ते चढाओढ ढाल दर्शवितात कारण रेषा जवळ असतात, जे उंचीत झपाटा बदल दर्शवितात. तलावासाठी रेषा विस्तृत असतात, धीमा ढालासाठी मध्यम अंतर असते आणि जलक्षेत्राचे निर्देशक एकत्र येणारी रेषा नसतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms commonly used in Marathi geography textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks merging lines indicate flat areas",
+        "Believes merging lines represent gentle slopes",
+        null,
+        "Assumes merging lines indicate water bodies"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (a steep slope), as merging contour lines indicate a vertical or steep feature like a cliff. The author's reasoning aligns with standard topographic map interpretation, and the misconceptions listed for the wrong options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Topographical Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the direction of the flow of the Kuardari?",
+      "choices": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "answerIndex": 1,
+      "solution": "The direction of the flow of the Kuardari is south. This can be determined by observing the topographical features and the direction in which the river is shown to move on the map. The other options, such as north, east, or west, are incorrect based on the map's orientation and river flow pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कुआरदारी के प्रवाह की दिशा क्या है?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "कुआरदारी के प्रवाह की दिशा दक्षिण है। यह मानचित्र पर नदी के गति की दिशा के अवलोकन द्वारा निर्धारित किया जा सकता है। अन्य विकल्प, जैसे उत्तर, पूर्व या पश्चिम, मानचित्र के अभिमुखीकरण और नदी के प्रवाह पैटर्न के आधार पर गलत हैं।",
+          "imageAlt": null,
+          "critique": "All elements match the original. The term 'कुआरदारी' is a transliteration, but it's acceptable as a proper noun. 'मानचित्र' (map) and 'नदी' (river) are standard terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कुआर्डरीच्या प्रवाहाची दिशा काय आहे?",
+          "choices": [
+            "उत्तर",
+            "दक्षिण",
+            "पूर्व",
+            "पश्चिम"
+          ],
+          "solution": "कुआर्डरीच्या प्रवाहाची दिशा दक्षिण आहे. हे वरच्या भूआकृतीच्या वैशिष्ट्यांच्या आधारे आणि नकाशावर नदीच्या गतीच्या दिशेवरून ठरविता येते. नकाशाच्या अभिमुखतेमुळे आणि नदीच्या प्रवाहाच्या पैटर्नमुळे उत्तर, पूर्व किंवा पश्चिम अशा इतर विकल्प चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the river flows in the opposite direction",
+        null,
+        "Confuses the river's flow with the direction of the map",
+        "Assumes the river flows east due to the map layout"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is South (option 1). The author's reasoning aligns with standard topographic map interpretation, where rivers flow from higher to lower elevation, and the direction is determined by the map's orientation. The distractors reflect common misconceptions about river flow direction and map orientation.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Name the geographical feature represented by white patches in the middle of Sipu Nadi.",
+      "choices": [
+        "Sand",
+        "Rock",
+        "Snow",
+        "Mud"
+      ],
+      "answerIndex": 2,
+      "solution": "The geographical feature represented by white patches in the middle of Sipu Nadi is snow. This is a common way to indicate snow-covered areas on a topographical map. The other options, such as sand, rock, or mud, are not typically represented by white patches.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सिपू नदी के मध्य में सफेद धब्बों द्वारा प्रस्तुत भूगोलीय विशेषता का नाम बताएं।",
+          "choices": [
+            "रेत",
+            "चट्टान",
+            "हिम",
+            "मिट्टी"
+          ],
+          "solution": "सिपू नदी के मध्य में सफेद धब्बों द्वारा प्रस्तुत भूगोलीय विशेषता हिम है। यह एक सामान्य तरीका है कि एक भू-आकृति मानचित्र पर हिम आच्छादित क्षेत्रों को दर्शाया जाता है। अन्य विकल्प, जैसे रेत, चट्टान या मिट्टी, सामान्यतः सफेद धब्बों द्वारा दर्शाए नहीं जाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for geographical features.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सिपू नदीच्या मध्यभागातील सफेद थराचे भूगोलीय वैशिष्ट्य कोणते आहे?",
+          "choices": [
+            "रेती",
+            "डोंगर",
+            "हिम",
+            "माती"
+          ],
+          "solution": "सिपू नदीच्या मध्यभागातील सफेद थराचे भूगोलीय वैशिष्ट्य हिम आहे. हे एक सामान्य पद्धत आहे ज्यामुळे एका भूदृश्य नकाशावर हिमाच्या क्षेत्रांना दर्शवले जाते. इतर विकल्प, रेती, डोंगर किंवा माती, सामान्यतः सफेद थराने दर्शवले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks white patches indicate sand",
+        "Confuses rock with snow on a map",
+        null,
+        "Believes white patches represent mud in rivers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies snow as the feature represented by white patches on a topographical map. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy305.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Topographical Maps",
+            "EXERCISE"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:48:17.696Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -3803,6 +3803,1217 @@
       "generatedAt": "2026-10-19T09:31:47.641Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which part of the cell is described as a selectively permeable membrane that allows some substances to enter the cell while preventing others?",
+      "choices": [
+        "Cell wall",
+        "Plasma membrane",
+        "Nucleus",
+        "Cytoplasm"
+      ],
+      "answerIndex": 1,
+      "solution": "The plasma membrane is described as a selectively permeable membrane that allows some substances to enter while preventing others. The cell wall is rigid and not selectively permeable. The nucleus is surrounded by a membrane but is not the main site of selective permeability. The cytoplasm is the fluid inside the cell, not a membrane.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका का कौन-सा भाग एक चयनात्मक रूप से पारगम्य झिल्ली के रूप में वर्णित किया जाता है जो कुछ पदार्थों को कोशिका में प्रवेश करने देती है जबकि अन्य को रोक देती है?",
+          "choices": [
+            "कोशिका भित्ति",
+            "प्लाज्मा झिल्ली",
+            "केंद्रक",
+            "कोशिका द्रव्य"
+          ],
+          "solution": "प्लाज्मा झिल्ली को एक चयनात्मक रूप से पारगम्य झिल्ली के रूप में वर्णित किया जाता है जो कुछ पदार्थों को कोशिका में प्रवेश करने देती है जबकि अन्य को रोक देती है। कोशिका भित्ति कठोर होती है और चयनात्मक रूप से पारगम्य नहीं होती। केंद्रक एक झिल्ली से घिरा होता है लेकिन चयनात्मक पारगम्यता का मुख्य स्थल नहीं होता। कोशिका द्रव्य कोशिका का तरल भाग होता है, झिल्ली नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिकेच्या कोणत्या भागाला निवडक अवरोधक झिल्ली म्हणून वर्णन केले जाते ज्यामुळे काही पदार्थ कोशिकेत प्रवेश करतात परंतु इतरांना रोखतात?",
+          "choices": [
+            "कोशिकाभित्ती",
+            "प्लाज्मा झिल्ली",
+            "केंद्रक",
+            "कोशिकाद्रव्य"
+          ],
+          "solution": "प्लाज्मा झिल्ली निवडक अवरोधक झिल्ली म्हणून वर्णन केली जाते ज्यामुळे काही पदार्थ कोशिकेत प्रवेश करतात परंतु इतरांना रोखतात. कोशिकाभित्ती खुली आहे आणि निवडक अवरोधक नाही. केंद्रक एका झिल्लीने वेढलेला असतो परंतु निवडक अवरोधकतेचे मुख्य स्थान नसते. कोशिकाद्रव्य हे कोशिकेचे द्रव असते, झिल्ली नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the cell wall",
+        null,
+        "Does not understand the role of the plasma membrane",
+        "Does not know the function of the nucleus"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The plasma membrane is indeed the selectively permeable structure, and the reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 90,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 91,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 92,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which organelle is described as the 'framework that supports the cell' and is involved in the conduction of proteins?",
+      "choices": [
+        "Nucleus",
+        "Mitochondria",
+        "Endoplasmic Reticulum",
+        "Vacuole"
+      ],
+      "answerIndex": 2,
+      "solution": "The endoplasmic reticulum is described as the framework that supports the cell and is involved in the conduction of proteins. The nucleus is the control center, not a framework. Mitochondria are involved in energy production. Vacuoles are storage structures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा कोशिकांग 'कोशिका के समर्थन के ढांचे' के रूप में वर्णित किया जाता है और प्रोटीन के संवहन में भाग लेता है?",
+          "choices": [
+            "केंद्रक",
+            "माइटोकॉन्ड्रिया",
+            "अंतः प्रकाशी जालिका",
+            "कोशिका रसधानी"
+          ],
+          "solution": "अंतः प्रकाशी जालिका को 'कोशिका के समर्थन के ढांचे' के रूप में वर्णित किया जाता है और प्रोटीन के संवहन में भाग लेता है। केंद्रक नियंत्रण केंद्र होता है, न कि ढांचा। माइटोकॉन्ड्रिया ऊर्जा उत्पादन में भाग लेता है। कोशिका रसधानी भंडारण संरचनाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता अणुकेंद्रकाचा 'कोशिकेचा ढांचा समर्थन करतो' आणि प्रोटीनच्या वाहतुकीत सहभागी आहे असे वर्णन केले जाते?",
+          "choices": [
+            "न्यूक्लियस",
+            "माइटोकॉन्ड्रिया",
+            "अंतर्गत जाळी",
+            "वॅक्यूओल"
+          ],
+          "solution": "अंतर्गत जाळी अणुकेंद्रकाचा 'कोशिकेचा ढांचा समर्थन करतो' आणि प्रोटीनच्या वाहतुकीत सहभागी आहे असे वर्णन केले जाते. न्यूक्लियस हे नियंत्रण केंद्र आहे, ढांचा नाही. माइटोकॉन्ड्रिया ऊर्जा उत्पादनात सहभागी आहेत. वॅक्यूओल भंडारण संरचना आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the nucleus",
+        "Confuses the function of mitochondria",
+        null,
+        "Does not understand the role of the endoplasmic reticulum"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The endoplasmic reticulum is indeed the organelle that provides structural support and is involved in protein conduction. The other options are correctly dismissed based on their primary functions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 90,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 91,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 92,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main function of the nucleus in a cell?",
+      "choices": [
+        "To store food",
+        "To provide energy",
+        "To control all metabolic activities",
+        "To transport substances"
+      ],
+      "answerIndex": 2,
+      "solution": "The nucleus is described as controlling all metabolic activities of the cell. It is not the site for storing food, providing energy, or transporting substances.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका में नाभिक का मुख्य कार्य क्या है?",
+          "choices": [
+            "भोजन संग्रहित करना",
+            "ऊर्जा प्रदान करना",
+            "सभी एंजाइमी क्रियाओं का नियंत्रण करना",
+            "पदार्थों का वहन करना"
+          ],
+          "solution": "नाभिक को कोशिका के सभी एंजाइमी क्रियाओं का नियंत्रण करने के रूप में वर्णित किया गया है। यह भोजन संग्रहित करने, ऊर्जा प्रदान करने या पदार्थों का वहन करने के स्थान नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिकेच्या न्यूक्लियसचा मुख्य कार्य काय आहे?",
+          "choices": [
+            "खाद्य साठवणे",
+            "ऊर्जा पुरवणे",
+            "सर्व मेटाबॉलिक क्रियांचे नियंत्रण करणे",
+            "द्रव्यांचा परिवहन करणे"
+          ],
+          "solution": "न्यूक्लियस एका कोशिकेच्या सर्व मेटाबॉलिक क्रियांचे नियंत्रण करतो. तो खाद्य साठवण्याचे, ऊर्जा पुरविण्याचे किंवा द्रव्यांचा परिवहन करण्याचे स्थान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the vacuole",
+        "Confuses the function of the mitochondria",
+        null,
+        "Does not understand the role of the nucleus"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the nucleus is indeed responsible for controlling the cell's metabolic activities. The other options correspond to known misconceptions about the functions of vacuoles, mitochondria, and the cell membrane, respectively.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 90,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 91,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 92,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to a plant cell when it is placed in a hypertonic solution?",
+      "choices": [
+        "It becomes turgid",
+        "It bursts",
+        "It shrinks",
+        "It remains unchanged"
+      ],
+      "answerIndex": 2,
+      "solution": "When a plant cell is placed in a hypertonic solution, water moves out of the cell, causing it to shrink. This process is called plasmolysis. It does not become turgid, burst, or remain unchanged.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे कोशिका क्या होती है जब इसे हाइपरटोनिक घोल में रखा जाता है?",
+          "choices": [
+            "यह तुर्गिड हो जाती है",
+            "यह फट जाती है",
+            "यह सिकुड़ जाती है",
+            "यह अपरिवर्तित रहती है"
+          ],
+          "solution": "जब एक पौधे की कोशिका को हाइपरटोनिक घोल में रखा जाता है, तो पानी कोशिका से बाहर निकल जाता है, जिसके कारण कोशिका सिकुड़ जाती है। इस प्रक्रिया को प्लाज्मोलिसिस कहते हैं। यह तुर्गिड नहीं होती, फट नहीं जाती और अपरिवर्तित नहीं रहती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology as found in standard textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीच्या कोशिकेला हायपरटोनिक द्रावणात ठेवल्यास काय होते?",
+          "choices": [
+            "ती तुर्गिड होते",
+            "ती फुटते",
+            "ती खाली जाते",
+            "ती बदलत नाही"
+          ],
+          "solution": "एका वनस्पतीच्या कोशिकेला हायपरटोनिक द्रावणात ठेवल्यास पाणी कोशिकेबाहेर जाते, ज्यामुळे कोशिका खाली जाते. हा प्रक्रिया प्लाझ्मोलिसिस म्हणतात. ती तुर्गिड होत नाही, फुटत नाही किंवा बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of a hypotonic solution",
+        "Does not understand the effect of a hypertonic solution",
+        null,
+        "Does not know the definition of a hypertonic solution"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a plant cell placed in a hypertonic solution loses water and shrinks due to plasmolysis. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 90,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 91,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 92,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is described as the 'ATP producing factory' of the cell?",
+      "choices": [
+        "Mitochondria",
+        "Endoplasmic reticulum",
+        "Nucleus",
+        "Vacuole"
+      ],
+      "answerIndex": 0,
+      "solution": "Mitochondria are known as the 'ATP producing factory' because they generate most of the cell's supply of adenosine triphosphate (ATP) through cellular respiration. The endoplasmic reticulum is involved in protein and lipid synthesis, the nucleus contains the cell's genetic material and controls its activities, and the vacuole is primarily used for storage and maintaining cell turgor pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सी कोशिका के 'एटीपी उत्पादन कारखाना' के रूप में वर्णित किया जाता है?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "एंडोप्लाज्मिक रेटिकुलम",
+            "नाभिक",
+            "कोशिका रसधानी"
+          ],
+          "solution": "माइटोकॉन्ड्रिया को 'एटीपी उत्पादन कारखाना' कहा जाता है क्योंकि वे सेलुलर श्वसन के माध्यम से कोशिका के अधिकांश एडीनोसाइन ट्राइफॉस्फेट (एटीपी) के आपूर्ति का उत्पादन करते हैं। एंडोप्लाज्मिक रेटिकुलम प्रोटीन और लिपिड संश्लेषण में शामिल होता है, नाभिक कोशिका के आनुवंशिक सामग्री को संग्रहीत करता है और इसके कार्यों को नियंत्रित करता है, और कोशिका रसधानी मुख्य रूप से संग्रहण और कोशिका टर्गर दबाव बनाए रखने के लिए उपयोग की जाती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते कोशिकेचे 'एटीपी उत्पादक कारखाना' म्हणून वर्णिले जाते?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "अंतर्ग्रंथिक जाळी",
+            "न्यूक्लियस",
+            "रिक्त पेशी"
+          ],
+          "solution": "माइटोकॉन्ड्रिया हे 'एटीपी उत्पादक कारखाना' म्हणून ओळखले जातात कारण ते सेल्युलर श्वसनाद्वारे कोशिकेच्या अधिकांश एडीनोसिन ट्रायफॉस्फेट (एटीपी) ची उत्पादने घडवतात. अंतर्ग्रंथिक जाळी प्रोटीन आणि लिपिड संश्लेषणात भाग घेते, न्यूक्लियस कोशिकेचे आनुवंशिक द्रव्य धारण करते आणि त्याच्या क्रियांचे नियंत्रण करते, आणि रिक्त पेशी साठवण आणि कोशिकेच्या तरलता दाब बरोबर ठेवण्यासाठी वापरली जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of endoplasmic reticulum with that of mitochondria",
+        "Misunderstands the role of the nucleus in the cell",
+        "Incorrectly associates vacuole with energy production"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The solution is accurate and aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which cell organelle is responsible for producing energy in the form of ATP?",
+      "choices": [
+        "Mitochondria",
+        "Nucleus",
+        "Golgi Complex",
+        "Vacuole"
+      ],
+      "answerIndex": 0,
+      "solution": "The mitochondria are responsible for producing energy in the form of ATP. They are double membrane structures with inner folds called cristae, where the energy from carbohydrates and fats is stored as ATP. The nucleus controls the cell, the Golgi Complex modifies and packages materials, and vacuoles store substances. Therefore, the correct answer is mitochondria.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा कोशिका अंगक एटीपी के रूप में ऊर्जा के उत्पादन के लिए उत्तरदायी है?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "नाभिक",
+            "गॉल्जी कॉम्प्लेक्स",
+            "रिक्तिका"
+          ],
+          "solution": "माइटोकॉन्ड्रिया एटीपी के रूप में ऊर्जा के उत्पादन के लिए उत्तरदायी हैं। वे दोहरी झिल्ली वाले संरचनाएं हैं जहां आंतरिक झुकाव कहलाते हैं, जहां कार्बोहाइड्रेट और वसा से ऊर्जा एटीपी के रूप में संग्रहीत की जाती है। नाभिक कोशिका के नियंत्रण के लिए उत्तरदायी है, गॉल्जी कॉम्प्लेक्स सामग्री के संसाधन और पैकिंग के लिए उत्तरदायी है, और रिक्तिकाएं पदार्थों के संग्रहण के लिए उत्तरदायी हैं। इसलिए सही उत्तर माइटोकॉन्ड्रिया है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi biology textbooks, and the question structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ऊर्जा एटीपीच्या रूपात उत्पन्न करणारा कोशिका अंगाचा शोध लावा?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "न्यूक्लियस",
+            "गॉल्गी कॉम्प्लेक्स",
+            "वॅक्यूओल"
+          ],
+          "solution": "माइटोकॉन्ड्रिया ऊर्जा एटीपीच्या रूपात उत्पन्न करतात. ते दोन आवरण असलेले संरचना आहेत ज्यांच्या आतल्या फोल्ड्स नावाच्या क्रिस्टेस आहेत, जेथे कार्बोहायड्रेट आणि फॅटची ऊर्जा एटीपी मध्ये साठवली जाते. न्यूक्लियस कोशिकेचे नियंत्रण करते, गॉल्गी कॉम्प्लेक्स सामग्री बदलते आणि पॅक करते, आणि वॅक्यूओल पदार्थ साठवतात. त्यामुळे, योग्य उत्तर माइटोकॉन्ड्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mitochondria with the nucleus, which controls the cell.",
+        "Confuses mitochondria with the Golgi Complex, which packages materials.",
+        "Confuses mitochondria with vacuoles, which store substances."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the scientific understanding that mitochondria are the site of ATP production. The distractors represent common misconceptions about the functions of the nucleus, Golgi complex, and vacuole.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 93,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 94,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 95,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a red blood cell had mitochondria, what would be the most likely consequence?",
+      "choices": [
+        "It would be able to produce more energy",
+        "It would become more flexible",
+        "It would not be able to carry oxygen efficiently",
+        "It would replicate faster"
+      ],
+      "answerIndex": 0,
+      "solution": "If red blood cells had mitochondria, they would be able to produce more energy through cellular respiration. However, red blood cells typically lack mitochondria to maximize space for hemoglobin, which carries oxygen. The other options are not directly related to the presence of mitochondria.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि लाल रक्त कोशिका में माइटोकॉन्ड्रिया होते, तो सबसे संभावित परिणाम क्या होता?",
+          "choices": [
+            "इसके द्वारा अधिक ऊर्जा उत्पादित की जा सकती थी",
+            "इसके द्वारा अधिक लचीला बन जाता",
+            "इसके द्वारा ऑक्सीजन का परिवहन करना अक्षम हो जाता",
+            "इसके द्वारा अधिक तेजी से विभाजित हो जाता"
+          ],
+          "solution": "यदि लाल रक्त कोशिकाओं में माइटोकॉन्ड्रिया होते, तो वे कोशिकीय श्वसन द्वारा अधिक ऊर्जा उत्पादित कर सकती थीं। हालांकि, लाल रक्त कोशिकाएं आमतौर पर माइटोकॉन्ड्रिया के अभाव में होती हैं ताकि हीमोग्लोबिन के लिए जगह अधिकतम की जा सके, जो ऑक्सीजन का परिवहन करता है। अन्य विकल्प माइटोकॉन्ड्रिया की उपस्थिति से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेड ब्लड सेलला माइटोकॉन्ड्रिया असल्यास, त्याचा सर्वात शक्य फलितांचा अंदाज काय असेल?",
+          "choices": [
+            "त्याला जास्त ऊर्जा तयार करता येईल",
+            "त्याची विविधता अधिक होईल",
+            "त्याला ऑक्सीजन वाहून नेण्यास असमर्थ राहील",
+            "त्याचे प्रतिकृती करणे जलद होईल"
+          ],
+          "solution": "रेड ब्लड सेलला माइटोकॉन्ड्रिया असल्यास त्याला कोशिका श्वसनाद्वारे जास्त ऊर्जा तयार करता येईल. मात्र रेड ब्लड सेलमध्ये माइटोकॉन्ड्रिया असत नाहीत कारण हे त्यांच्या हिमोग्लोबिनसाठी जागा वाढवण्यासाठी असतात, जे ऑक्सीजन वाहून नेतात. इतर विकल्प माइटोकॉन्ड्रियाच्या उपस्थितीशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes mitochondria increase flexibility",
+        "Confuses the role of mitochondria with oxygen transport",
+        "Assumes mitochondria increase replication rate"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies option 0 as the correct answer. The reasoning aligns with the biological function of mitochondria and the unique structure of red blood cells.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following cell organelles is described as 'chemical factory of the cell'?",
+      "choices": [
+        "Mitochondria",
+        "Ribosomes",
+        "Endoplasmic reticulum",
+        "Lysosomes"
+      ],
+      "answerIndex": 2,
+      "solution": "The endoplasmic reticulum is known as the 'chemical factory of the cell' because it is involved in the synthesis, modification, and transport of proteins and lipids. Mitochondria are responsible for producing energy through cellular respiration, ribosomes synthesize proteins, and lysosomes break down waste materials and cellular debris.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सा कोशिका अंगक 'कोशिका का रासायनिक कारखाना' कहलाता है?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "राइबोसोम्स",
+            "एंडोप्लाज्मिक रेटिकुलम",
+            "लाइसोसोम्स"
+          ],
+          "solution": "एंडोप्लाज्मिक रेटिकुलम को 'कोशिका का रासायनिक कारखाना' कहा जाता है क्योंकि यह प्रोटीन एवं लिपिड के संश्लेषण, संशोधन एवं परिवहन में लगा रहता है। माइटोकॉन्ड्रिया कोशिकीय श्वसन के माध्यम से ऊर्जा उत्पादित करते हैं, राइबोसोम्स प्रोटीन संश्लेषण करते हैं एवं लाइसोसोम्स कोशिकीय अपशिष्ट एवं अपशिष्ट सामग्री के विघटन में लगे रहते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता कोशिका अंगाचा 'कोशिकेचा रासायनिक फॅक्टरी' म्हणून वर्णन केला जातो?",
+          "choices": [
+            "माइटोकॉन्ड्रिया",
+            "राइबोसोम्स",
+            "अंतर्गत प्रोटीन नलिका",
+            "लायसोसोम्स"
+          ],
+          "solution": "अंतर्गत प्रोटीन नलिका 'कोशिकेचा रासायनिक फॅक्टरी' म्हणून ओळखली जाते कारण ती प्रोटीन आणि लिपिडच्या संश्लेषण, संशोधन आणि परिवहनात सहभागी आहे. माइटोकॉन्ड्रिया सेल्युलर श्वसनाद्वारे ऊर्जा तयार करतात, राइबोसोम्स प्रोटीन संश्लेषित करतात आणि लायसोसोम्स कोशिकेच्या अपशिष्ट पदार्थांचे आणि सेल्युलर अवशेषांचे विघटन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses appropriate Marathi terminology. 'अंतर्गत प्रोटीन नलिका' is a correct and commonly used term for 'endoplasmic reticulum' in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mitochondria with the chemical factory of the cell",
+        "Misunderstands the role of ribosomes in the cell",
+        null,
+        "Incorrectly associates lysosomes with the chemical factory"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Endoplasmic reticulum), as it is commonly referred to as the 'chemical factory of the cell' due to its role in synthesizing lipids and proteins. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a cell has a large number of ribosomes, which function is it likely to perform?",
+      "choices": [
+        "Protein synthesis",
+        "Energy production",
+        "Cell division",
+        "Lipid storage"
+      ],
+      "answerIndex": 0,
+      "solution": "Ribosomes are responsible for protein synthesis. If a cell has a large number of ribosomes, it is likely to be actively synthesizing proteins. Energy production is the function of mitochondria, cell division is controlled by the nucleus, and lipid storage is the function of the endoplasmic reticulum. Therefore, the correct answer is protein synthesis.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी कोशिका में बहुत सारे राइबोसोम हैं, तो यह कौन सा कार्य करने की संभावना है?",
+          "choices": [
+            "प्रोटीन संश्लेषण",
+            "ऊर्जा उत्पादन",
+            "कोशिका विभाजन",
+            "लिपिड संग्रहण"
+          ],
+          "solution": "राइबोसोम प्रोटीन संश्लेषण के लिए उत्तरदायी होते हैं। यदि किसी कोशिका में बहुत सारे राइबोसोम हैं, तो यह संभवतः प्रोटीन के संश्लेषण में सक्रिय होगी। ऊर्जा उत्पादन माइटोकॉन्ड्रिया का कार्य है, कोशिका विभाजन नाभिक द्वारा नियंत्रित होता है और लिपिड संग्रहण एंडोप्लाज्मिक रेटिकुलम का कार्य है। इसलिए, सही उत्तर प्रोटीन संश्लेषण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका कोशिकेला जास्तीत जास्त राइबोसोम असतील, तर ती कोशिका कोणती कार्य करण्याची शक्यता असते?",
+          "choices": [
+            "प्रोटीन संश्लेषण",
+            "ऊर्जा उत्पादन",
+            "कोशिका विभाजन",
+            "लिपिड भंडारण"
+          ],
+          "solution": "राइबोसोम प्रोटीन संश्लेषणसाठी जबाबदार असतात. जर एका कोशिकेला जास्तीत जास्त राइबोसोम असतील, तर ती कोशिका प्रोटीन संश्लेषणात सक्रिय असण्याची शक्यता असते. ऊर्जा उत्पादन माइटोकॉन्ड्रिया चे कार्य असते, कोशिका विभाजन न्यूक्लियस द्वारे नियंत्रित केले जाते आणि लिपिड भंडारण हे एंडोप्लाज्मिक रेटिक्युलम चे कार्य असते. त्यामुळे योग्य उत्तर प्रोटीन संश्लेषण असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses ribosomes with mitochondria, which produce energy.",
+        "Confuses ribosomes with the nucleus, which controls cell division.",
+        "Confuses ribosomes with the endoplasmic reticulum, which stores lipids."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear and correct answer. The reasoning provided by the author is accurate and aligns with standard biology knowledge. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 93,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 94,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 95,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a cell lacked chlorophyll, what would be the most likely effect?",
+      "choices": [
+        "It would not be able to perform photosynthesis.",
+        "It would not have a cell wall.",
+        "It would not be able to reproduce.",
+        "It would not have a nucleus."
+      ],
+      "answerIndex": 0,
+      "solution": "Chlorophyll is necessary for photosynthesis, so a cell lacking it would not be able to perform this process. The other options are incorrect as they do not directly relate to the absence of chlorophyll.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोशिका में क्लोरोफिल की कमी हो तो सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "यह प्रकाश संश्लेषण करने में सक्षम नहीं होगी।",
+            "यह कोशिका भित्ति नहीं रखेगी।",
+            "यह जनन करने में सक्षम नहीं होगी।",
+            "यह केंद्रक नहीं रखेगी।"
+          ],
+          "solution": "क्लोरोफिल प्रकाश संश्लेषण के लिए आवश्यक है, इसलिए क्लोरोफिल की कमी वाली कोशिका इस प्रक्रिया को करने में सक्षम नहीं होगी। अन्य विकल्प गलत हैं क्योंकि वे क्लोरोफिल की अनुपस्थिति से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and options, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोशिकेला क्लोरोफिल नसेल तर त्याचा सर्वात शक्य परिणाम काय असेल?",
+          "choices": [
+            "ती प्रकाशसंश्लेषण करू शकणार नाही.",
+            "तीला कोशिका भित्ती नसेल.",
+            "ती प्रजोत्पादन करू शकणार नाही.",
+            "तीला न्यूक्लियस नसेल."
+          ],
+          "solution": "क्लोरोफिल प्रकाशसंश्लेषणासाठी आवश्यक आहे, म्हणून कोशिकेला क्लोरोफिल नसल्यास ती या प्रक्रियेचा अभ्यास करू शकणार नाही. इतर विकल्प चुकीचे आहेत कारण ते क्लोरोफिलच्या अनुपस्थितीशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the role of the cell wall in the cell",
+        "Confuses the process of reproduction with the presence of chlorophyll",
+        "Incorrectly associates the nucleus with chlorophyll"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as chlorophyll is essential for photosynthesis. The other options are incorrect, and the author's reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes a cell under a microscope and notes that it has a nucleus, mitochondria, and plastids. What can be inferred about the cell?",
+      "choices": [
+        "It is a prokaryotic cell",
+        "It is a plant cell",
+        "It is a bacterial cell",
+        "It is an animal cell"
+      ],
+      "answerIndex": 1,
+      "solution": "The presence of a nucleus, mitochondria, and plastids indicates that the cell is a eukaryotic cell, specifically a plant cell. Prokaryotic cells lack a nucleus and membrane-bound organelles, and bacterial cells are prokaryotes. Animal cells do not have plastids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र माइक्रोस्कोप के नीचे एक कोशिका का अवलोकन करता है और नोट करता है कि इसमें एक केंद्रक, माइटोकॉन्ड्रिया और प्लास्टिड हैं। कोशिका के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक प्रोकैरियोटिक कोशिका है",
+            "यह एक पादप कोशिका है",
+            "यह एक बैक्टीरियल कोशिका है",
+            "यह एक जंतु कोशिका है"
+          ],
+          "solution": "केंद्रक, माइटोकॉन्ड्रिया और प्लास्टिड की उपस्थिति से यह निष्कर्ष निकाला जा सकता है कि कोशिका एक यूकैरियोटिक कोशिका है, विशेष रूप से एक पादप कोशिका। प्रोकैरियोटिक कोशिकाएं केंद्रक और झिल्ली-सीमित अंगकों के बिना होती हैं, और बैक्टीरियल कोशिकाएं प्रोकैरियोट हैं। जंतु कोशिकाएं प्लास्टिड नहीं रखती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने मायक्रोस्कोप वर एका कोशिकेचा अवलोकन केला आणि नोंद केली की तिला कोशिकाकेंद्रक, माइटोकॉंड्रिया आणि प्लास्टिड आहेत. कोशिकेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती प्रोकॅरियोटिक कोशिका आहे",
+            "ती वनस्पती कोशिका आहे",
+            "ती बॅक्टेरियल कोशिका आहे",
+            "ती जंतू कोशिका आहे"
+          ],
+          "solution": "कोशिकाकेंद्रक, माइटोकॉंड्रिया आणि प्लास्टिड असणे असे दर्शवते की कोशिका एक युकॅरियोटिक कोशिका आहे, विशेषतः वनस्पती कोशिका. प्रोकॅरियोटिक कोशिकांमध्ये कोशिकाकेंद्रक आणि झिल्ली-बद्ध अंगरेखा नसतात, आणि बॅक्टेरियल कोशिका प्रोकॅरियोटिक आहेत. जंतू कोशिकांमध्ये प्लास्टिड नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prokaryotic cells with eukaryotic cells",
+        null,
+        "Confuses bacterial cells with eukaryotic cells",
+        "Confuses animal cells with plant cells"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the presence of a nucleus, mitochondria, and plastids indicates a eukaryotic plant cell. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which cell organelle is capable of self-replication?",
+      "choices": [
+        "Endoplasmic Reticulum",
+        "Golgi Complex",
+        "Mitochondria",
+        "Nucleus"
+      ],
+      "answerIndex": 2,
+      "solution": "Mitochondria are capable of self-replication because they have their own DNA and ribosomes. The endoplasmic reticulum, Golgi Complex, and nucleus do not have the ability to replicate themselves. Therefore, the correct answer is mitochondria.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा कोशिका अंगक स्वयं के अनुलेखन की क्षमता रखता है?",
+          "choices": [
+            "एंडोप्लाज्मिक रेटिकुलम",
+            "गॉल्गी कॉम्प्लेक्स",
+            "माइटोकॉन्ड्रिया",
+            "न्यूक्लियस"
+          ],
+          "solution": "माइटोकॉन्ड्रिया स्वयं के अनुलेखन की क्षमता रखते हैं क्योंकि उनमें अपना डीएनए और राइबोसोम होता है। एंडोप्लाज्मिक रेटिकुलम, गॉल्गी कॉम्प्लेक्स और न्यूक्लियस के पास स्वयं के अनुलेखन की क्षमता नहीं होती। इसलिए सही उत्तर माइटोकॉन्ड्रिया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution. Technical terms like 'माइटोकॉन्ड्रिया' (mitochondria) and 'एंडोप्लाज्मिक रेटिकुलम' (endoplasmic reticulum) are correctly used and match standard Hindi textbook terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता कोशिका अंगां आत्म-प्रतिकृती करू शकतो?",
+          "choices": [
+            "एंडोप्लाज्मिक रेटिक्युलम",
+            "गॉल्गी कॉम्प्लेक्स",
+            "माइटोकॉन्ड्रिया",
+            "न्यूक्लियस"
+          ],
+          "solution": "माइटोकॉन्ड्रिया आत्म-प्रतिकृती करू शकतात कारण त्यांच्याकडे त्यांचे डीएनए आणि राइबोसोम असतात. एंडोप्लाज्मिक रेटिक्युलम, गॉल्गी कॉम्प्लेक्स आणि न्यूक्लियस यांच्याकडे आत्म-प्रतिकृती करण्याची क्षमता नसते. म्हणूनच योग्य उत्तर माइटोकॉन्ड्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological structures.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the endoplasmic reticulum can self-replicate, which is incorrect.",
+        "Believes the Golgi Complex can self-replicate, which is incorrect.",
+        null,
+        "Confuses the nucleus with the mitochondria, which can self-replicate."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies mitochondria as the organelle capable of self-replication due to their own DNA and ribosomes. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 93,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 94,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 95,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Cell and Cell Organelles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a characteristic of a prokaryotic cell?",
+      "choices": [
+        "It has a nucleus with a nuclear membrane.",
+        "It has membrane-bound organelles.",
+        "It has a single chromosome.",
+        "It has multiple chromosomes."
+      ],
+      "answerIndex": 2,
+      "solution": "Prokaryotic cells have a single chromosome, which is a defining characteristic that distinguishes them from eukaryotic cells, which typically have multiple chromosomes. The presence of a nucleus with a nuclear membrane and membrane-bound organelles is a feature of eukaryotic cells, not prokaryotic ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक प्रोकैरियोटिक कोशिका का लक्षण है?",
+          "choices": [
+            "इसमें एक केंद्रक होता है जिसके आसपास केंद्रक झिल्ली होती है।",
+            "इसमें केंद्रक झिल्ली से घिरे अंगक होते हैं।",
+            "इसमें एक गुणसूत्र होता है।",
+            "इसमें बहुत सारे गुणसूत्र होते हैं।"
+          ],
+          "solution": "प्रोकैरियोटिक कोशिकाओं में एक गुणसूत्र होता है, जो उन्हें यूकैरियोटिक कोशिकाओं से अलग करने वाला एक निर्णायक लक्षण है, जिनमें आमतौर पर बहुत सारे गुणसूत्र होते हैं। केंद्रक के साथ केंद्रक झिल्ली और केंद्रक झिल्ली से घिरे अंगक की उपस्थिति यूकैरियोटिक कोशिकाओं की विशेषता है, न कि प्रोकैरियोटिक कोशिकाओं की।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium biology curriculum, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रोकॅरियोटिक कोशिकेचे लक्षण आहे?",
+          "choices": [
+            "त्याच्या कोशिकाकेंद्रकाच्या पातळी असते.",
+            "त्याच्या कोशिकाकेंद्रकाच्या पातळी असते.",
+            "त्याच्या एका गुणसूत्राची असते.",
+            "त्याच्या अनेक गुणसूत्रांची असते."
+          ],
+          "solution": "प्रोकॅरियोटिक कोशिकांमध्ये एक गुणसूत्र असते, हे त्यांचे विशिष्ट लक्षण आहे जे त्यांना एकॅरियोटिक कोशिकांपासून वेगळे करते, ज्यांच्याकडे सामान्यतः अनेक गुणसूत्रे असतात. कोशिकाकेंद्रकाच्या पातळी असणे आणि कोशिकांच्या अंगांच्या पातळी असणे हे एकॅरियोटिक कोशिकांचे लक्षण आहे, प्रोकॅरियोटिक कोशिकांचे नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prokaryotic and eukaryotic cells",
+        "Misunderstands the presence of membrane-bound organelles in prokaryotes",
+        null,
+        "Incorrectly assumes prokaryotes have multiple chromosomes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as prokaryotic cells have a single chromosome. The other options describe eukaryotic features, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A cell lacks a nucleus and membrane-bound organelles. It has a single chromosome and is 1 micrometer in size. What type of cell is this?",
+      "choices": [
+        "Plant cell",
+        "Animal cell",
+        "Prokaryotic cell",
+        "Eukaryotic cell"
+      ],
+      "answerIndex": 2,
+      "solution": "A cell without a nucleus and membrane-bound organelles, with a single chromosome and a small size, is a prokaryotic cell. Plant and animal cells are eukaryotic and have a nucleus. Eukaryotic cells have multiple chromosomes and membrane-bound organelles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कोशिका में केंद्रक और झिल्ली-सीमित अंगरहित होते हैं। इसमें एक गुणसूत्र होता है और आकार में 1 माइक्रोमीटर होता है। यह किस प्रकार की कोशिका है?",
+          "choices": [
+            "पादप कोशिका",
+            "जंतु कोशिका",
+            "प्रोकैरियोटिक कोशिका",
+            "यूकैरियोटिक कोशिका"
+          ],
+          "solution": "केंद्रक और झिल्ली-सीमित अंगरहित, एक गुणसूत्र वाली और छोटी आकार वाली कोशिका प्रोकैरियोटिक कोशिका होती है। पादप और जंतु कोशिकाएं यूकैरियोटिक होती हैं और उनमें केंद्रक होता है। यूकैरियोटिक कोशिकाएं कई गुणसूत्र और झिल्ली-सीमित अंगरहित वाली होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate biological terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कोशिकेमध्ये न्यूक्लियस आणि झिल्ली-बांधलेले अर्गनेल्स नाहीत. तिला एका क्रोमोझोम आहे आणि ती 1 मायक्रोमीटर आहे. ही कोशिका कोणत्या प्रकारची आहे?",
+          "choices": [
+            "वनस्पती कोशिका",
+            "प्राणी कोशिका",
+            "प्रोकॅरियोटिक कोशिका",
+            "यूकॅरियोटिक कोशिका"
+          ],
+          "solution": "न्यूक्लियस आणि झिल्ली-बांधलेले अर्गनेल्स नसलेली, एका क्रोमोझोम असलेली आणि लहान आकाराची कोशिका ही प्रोकॅरियोटिक कोशिका आहे. वनस्पती आणि प्राणी कोशिका यूकॅरियोटिक असून त्यांच्यामध्ये न्यूक्लियस असतो. यूकॅरियोटिक कोशिकांमध्ये अनेक क्रोमोझोम आणि झिल्ली-बांधलेले अर्गनेल्स असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses plant cells with prokaryotic cells",
+        "Confuses animal cells with prokaryotic cells",
+        null,
+        "Confuses eukaryotic cells with prokaryotic cells"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the cell as prokaryotic based on the absence of a nucleus and membrane-bound organelles. The reasoning aligns with standard biological classification.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 96,
+          "pageStart": 83,
+          "pageEnd": 84,
+          "headingPath": [
+            "10. Cell and Cell Organelles",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:30:00.435Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

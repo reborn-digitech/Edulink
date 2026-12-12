@@ -1,0 +1,504 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 9 — Decimal Fractions",
+  "name": "Decimal Fractions",
+  "slug": "balbharati-maths-5-decimal-fractions",
+  "summary": "The chapter explains decimal fractions and how to write and read them.",
+  "position": 9,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 9 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 9 - दशमलव भिन्न",
+      "summary": "अध्याय दशमलव भिन्न के बारे में बताता है और उन्हें लिखने और पढ़ने के तरीके बताता है।"
+    },
+    "mr": {
+      "name": "अध्याय 9 - दशांश भिन्न",
+      "summary": "अध्याय दशांश भिन्न आणि त्यांच्या लेखन आणि वाचनाच्या पद्धतींचा अभ्यास करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:55:44.550Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What does the decimal 0.03 represent?",
+      "choices": [
+        "Three units",
+        "Three tenths",
+        "Three hundredths",
+        "Three thousandths"
+      ],
+      "answerIndex": 2,
+      "solution": "The decimal 0.03 represents three hundredths because the second digit after the decimal point is in the hundredths place. The other options misinterpret the place value of the digits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दशमलव 0.03 क्या प्रस्तुत करता है?",
+          "choices": [
+            "तीन इकाई",
+            "तीन दसवें",
+            "तीन सौवें",
+            "तीन हजारवें"
+          ],
+          "solution": "दशमलव 0.03 तीन सौवें का प्रतिनिधित्व करता है क्योंकि दशमलव बिंदु के बाद दूसरा अंक सौवें के स्थान पर होता है। अन्य विकल्प अंकों के स्थान मान की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दशांश 0.03 काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "तीन एकक",
+            "तीन दशांश",
+            "तीन शेकडासांश",
+            "तीन हजारांश"
+          ],
+          "solution": "दशांश 0.03 शेकडासांश चे प्रतिनिधित्व करतो कारण दशांश बिंदूनंतर दुसरा अंक शेकडासांश जागेत असतो. इतर विकल्पांमध्ये अंकांच्या जागेचे चुकीचे अर्थ समजला जातो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question, with appropriate terminology used for decimal places. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the place value of the digits after the decimal point.",
+        "Confuses the tenths place with the hundredths place.",
+        null,
+        "Mistakes the hundredths place for the thousandths place."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that 0.03 represents three hundredths, as the second digit after the decimal is in the hundredths place. The author's reasoning for the distractors aligns with common misconceptions about decimal place value.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 44,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 45,
+          "pageStart": 63,
+          "pageEnd": 64,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 46,
+          "pageStart": 64,
+          "pageEnd": 66,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:55:44.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many rupees and paise is 34.75 rupees?",
+      "choices": [
+        "34 rupees and 5 paise",
+        "34 rupees and 7 paise",
+        "34 rupees and 75 paise",
+        "34 rupees and 50 paise"
+      ],
+      "answerIndex": 2,
+      "solution": "The decimal 34.75 rupees means 34 rupees and 75 paise because the digits after the decimal point represent paise. The other options misinterpret the decimal part.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "34.75 रुपये कितने रुपये और पैसे हैं?",
+          "choices": [
+            "34 रुपये और 5 पैसे",
+            "34 रुपये और 7 पैसे",
+            "34 रुपये और 75 पैसे",
+            "34 रुपये और 50 पैसे"
+          ],
+          "solution": "दशमलव 34.75 रुपये का अर्थ 34 रुपये और 75 पैसे है क्योंकि दशमलव बिंदु के बाद के अंक पैसे दर्शाते हैं। अन्य विकल्प दशमलव भाग की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate use of terms like 'रुपये' and 'पैसे' as used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "34.75 रुपये किती रुपये आणि पैसे आहेत?",
+          "choices": [
+            "34 रुपये आणि 5 पैसे",
+            "34 रुपये आणि 7 पैसे",
+            "34 रुपये आणि 75 पैसे",
+            "34 रुपये आणि 50 पैसे"
+          ],
+          "solution": "34.75 रुपये चा दशांश 34 रुपये आणि 75 पैसे असे अर्थ देतो कारण दशांश अंकांचा भाग पैसे दर्शवतो. इतर विकल्प दशांश भागाचे चुकीचे अर्थ देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi terms for currency.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misreads the decimal part as 5 paise instead of 75 paise.",
+        "Misreads the decimal part as 7 paise instead of 75 paise.",
+        null,
+        "Misreads the decimal part as 50 paise instead of 75 paise."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies that the decimal part of 34.75 represents 75 paise. The distractors reflect common misconceptions about decimal fractions in the context of currency.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 44,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 45,
+          "pageStart": 63,
+          "pageEnd": 64,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 46,
+          "pageStart": 64,
+          "pageEnd": 66,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:55:44.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the total length of 10.46 metres and 35.92 metres?",
+      "choices": [
+        "46.38",
+        "46.30",
+        "45.38",
+        "45.30"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 10.46 and 35.92 gives 46.38. 46.30 is incorrect because the tenths place should be 3, not 0. 45.38 is incorrect because the units place should be 6, not 5. 45.30 is incorrect because both the units and tenths places are wrong.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10.46 मीटर और 35.92 मीटर की कुल लंबाई क्या है?",
+          "choices": [
+            "46.38",
+            "46.30",
+            "45.38",
+            "45.30"
+          ],
+          "solution": "10.46 और 35.92 को जोड़ने पर 46.38 प्राप्त होता है। 46.30 गलत है क्योंकि दशांश स्थान में 3 होना चाहिए, न कि 0। 45.38 गलत है क्योंकि इकाई स्थान में 6 होना चाहिए, न कि 5। 45.30 गलत है क्योंकि दोनों इकाई और दशांश स्थान गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10.46 मीटर आणि 35.92 मीटर ची एकूण लांबी किती आहे?",
+          "choices": [
+            "46.38",
+            "46.30",
+            "45.38",
+            "45.30"
+          ],
+          "solution": "10.46 आणि 35.92 जोडल्यास 46.38 मिळते. 46.30 चूक आहे कारण दशांश स्थानात 3 असावे, नाहीतर 0. 45.38 चूक आहे कारण एकक स्थानात 6 असावे, नाहीतर 5. 45.30 चूक आहे कारण एकक आणि दशांश स्थान दोन्ही चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the tenths place without carrying over the extra unit",
+        "Adding the decimal parts separately and forgetting to carry over the extra unit from the tenths place.",
+        "Adding the numbers without properly aligning the decimal points, resulting in incorrect tenths and units place values."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 46.38, as 10.46 + 35.92 = 46.38. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 47,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 48,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 49,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:55:44.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the result of adding 7.09 and 54.93?",
+      "choices": [
+        "62.02",
+        "62.01",
+        "61.02",
+        "61.01"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 7.09 and 54.93 starts with the hundredths place: 9 + 3 = 12, so 2 is written and 1 is carried over. Then, 9 + 1 (carried) + 4 = 14, so 4 is written and 1 is carried over. Finally, 7 + 5 + 1 (carried) = 13, resulting in 62.02. 62.01 is wrong because the hundredths place is incorrect. 61.02 and 61.01 are wrong because they fail to correctly add the units place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "7.09 और 54.93 के जोड़ का परिणाम क्या है?",
+          "choices": [
+            "62.02",
+            "62.01",
+            "61.02",
+            "61.01"
+          ],
+          "solution": "7.09 और 54.93 को जोड़ना हजारवें स्थान से शुरू होता है: 9 + 3 = 12, इसलिए 2 लिखा जाता है और 1 ले जाया जाता है। फिर, 9 + 1 (ले जाया गया) + 4 = 14, इसलिए 4 लिखा जाता है और 1 ले जाया जाता है। अंत में, 7 + 5 + 1 (ले जाया गया) = 13, जिसके परिणामस्वरूप 62.02 प्राप्त होता है। 62.01 गलत है क्योंकि हजारवें स्थान गलत है। 61.02 और 61.01 गलत हैं क्योंकि इकाई स्थान को सही तरीके से जोड़ा नहीं गया है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical terminology and procedural explanation.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "7.09 आणि 54.93 ची बेरीज किती होईल?",
+          "choices": [
+            "62.02",
+            "62.01",
+            "61.02",
+            "61.01"
+          ],
+          "solution": "7.09 आणि 54.93 ची बेरीज करताना शेकडे स्थानापासून सुरुवात करावी. 9 + 3 = 12, म्हणून 2 लिहिले आणि 1 चालू ठेवले. नंतर, 9 + 1 (चालू) + 4 = 14, म्हणून 4 लिहिले आणि 1 चालू ठेवले. अखेरीस, 7 + 5 + 1 (चालू) = 13, जे 62.02 चे उत्तर देते. 62.01 चूक आहे कारण शेकडे स्थान चूक आहे. 61.02 आणि 61.01 चूक आहेत कारण एकक स्थान योग्यरित्या जोडले गेले नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for decimal places and arithmetic operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the tenths place incorrectly as 0 + 9 = 9 instead of 0 + 9 + 1 (carried over) = 10",
+        "incorrectly adds the tenths place without carrying over the 1",
+        "incorrectly adds the hundredths place without carrying over the 1 and miscalculates the units place as 61 instead of 62"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 62.02, and the author's solution is accurate. The reasoning for the distractors reflects common misconceptions in decimal addition, such as incorrect carry-over and miscalculating place values.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 47,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 48,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 49,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:55:44.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 1.48 m is Vrinda's height and it increases to 1.53 m, how much did her height increase in centimetres?",
+      "choices": [
+        "5 cm",
+        "6 cm",
+        "7 cm",
+        "8 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "Subtracting 1.48 m from 1.53 m gives 0.05 m, which is equivalent to 5 cm. 6 cm is incorrect because it assumes a larger difference than actually exists. 7 cm and 8 cm are also incorrect as they overestimate the actual increase in height.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1.48 मी व्रिंदा की ऊंचाई है और यह बढ़कर 1.53 मी हो जाती है, तो उसकी ऊंचाई सेंटीमीटर में कितनी बढ़ गई?",
+          "choices": [
+            "5 सेंटीमीटर",
+            "6 सेंटीमीटर",
+            "7 सेंटीमीटर",
+            "8 सेंटीमीटर"
+          ],
+          "solution": "1.48 मी को 1.53 मी में घटाने पर 0.05 मी प्राप्त होता है, जो 5 सेंटीमीटर के बराबर है। 6 सेंटीमीटर गलत है क्योंकि यह वास्तव में मौजूद अंतर से बड़ा मान लेता है। 7 सेंटीमीटर और 8 सेंटीमीटर भी गलत हैं क्योंकि वे ऊंचाई में वास्तविक वृद्धि के अनुमान से अधिक हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1.48 मी वृंदा ची उंची असून ती 1.53 मी वर पोहोचली, तर तिच्या उंचीत किती सेंमी वाढ झाली?",
+          "choices": [
+            "5 सेंमी",
+            "6 सेंमी",
+            "7 सेंमी",
+            "8 सेंमी"
+          ],
+          "solution": "1.48 मी ची 1.53 मी मधून वजाबाकी करणे वाटते 0.05 मी, जे 5 सेंमी च्या बरोबरीत येते. 6 सेंमी चूक आहे कारण ते वास्तविक अंतरापेक्षा मोठे अंतर मानते. 7 सेंमी आणि 8 सेंमी देखील चूक आहेत कारण ते वास्तविक उंचीत वाढीच्या अंदाजापेक्षा जास्त अंदाज घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for measurements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the difference between 1.53 and 1.48 as 0.06 instead of 0.05",
+        "Confuses the difference between 1.53 and 1.48 as 0.07 instead of 0.05",
+        "Confuses the difference between 1.53 and 1.48 as 0.08 instead of 0.05"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The calculation is correct: 1.53 - 1.48 = 0.05 m = 5 cm. The author's reasoning for the distractors is valid and reflects common decimal subtraction errors.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 47,
+          "pageStart": 66,
+          "pageEnd": 67,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 48,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 49,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:55:44.550Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

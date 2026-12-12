@@ -4069,6 +4069,835 @@
       "generatedAt": "2026-10-10T19:52:44.466Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to pressure when the area over which a force is applied increases?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "Pressure is defined as force divided by area. When the area increases, the same force is spread out over a larger surface, resulting in a decrease in pressure. The other options do not align with the relationship between force, area, and pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब बल के लागू होने के क्षेत्र में वृद्धि होती है तो दाब पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह एक ही रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "दाब बल के क्षेत्र से विभाजित होता है। जब क्षेत्र बढ़ता है, तो एक ही बल एक बड़े सतह पर फैल जाता है, जिसके परिणामस्वरूप दाब में कमी आती है। अन्य विकल्प बल, क्षेत्र और दाब के संबंध के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बल लावल्याच्या क्षेत्रावर दाब काय होतो?",
+          "choices": [
+            "तो वाढतो",
+            "तो कमी होतो",
+            "तो एकसारखा रहातो",
+            "तो शून्य होतो"
+          ],
+          "solution": "दाब बलाच्या क्षेत्रावर भागाकार असतो. जेव्हा क्षेत्र वाढते, तेव्हा एकसारखा बल जास्त वर्चस्वावर विभागला जातो, ज्यामुळे दाब कमी होतो. इतर विकल्प बल, क्षेत्र आणि दाब यांच्या संबंधाशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the relationship between force and pressure",
+        null,
+        "Confuses pressure with force, thinking that changing area does not affect pressure",
+        "Incorrectly assumes pressure is independent of area', "
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for pressure (P = F/A) and matches the author's key. The reasoning is sound and aligns with the scientific understanding of pressure.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 26,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 27,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 28,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 29,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to the buoyant force when the density of the liquid increases?",
+      "choices": [
+        "It decreases",
+        "It increases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The buoyant force increases when the density of the liquid increases. This is because the buoyant force depends on the density of the liquid. If the density is lower, the buoyant force is less. If the density is the same, the buoyant force is the same. The buoyant force never becomes zero unless the object is not submerged.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब द्रव का घनत्व बढ़ता है तो उत्प्लावक बल क्या होता है?",
+          "choices": [
+            "यह कम हो जाता है",
+            "यह बढ़ जाता है",
+            "यह समान रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब द्रव का घनत्व बढ़ता है तो उत्प्लावक बल बढ़ जाता है। यह इसलिए है क्योंकि उत्प्लावक बल द्रव के घनत्व पर निर्भर करता है। यदि घनत्व कम है तो उत्प्लावक बल कम होता है। यदि घनत्व समान है तो उत्प्लावक बल समान रहता है। उत्प्लावक बल कभी शून्य नहीं होता है जब तक वस्तु डूबी नहीं होती।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्रवाची घनता वाढत असताना उत्प्लावक बलाचा काय फरक पडतो?",
+          "choices": [
+            "तो कमी होतो",
+            "तो वाढतो",
+            "तो तेच रहातो",
+            "तो शून्य होतो"
+          ],
+          "solution": "जेव्हा द्रवाची घनता वाढते तेव्हा उत्प्लावक बल वाढते. हे उत्प्लावक बल द्रवाच्या घनतेवर अवलंबून असते. जर घनता कमी असेल तर उत्प्लावक बल कमी असते. जर घनता एकसारखी असेल तर उत्प्लावक बल एकसारखे रहाते. उत्प्लावक बल शून्य होत नाही जेव्हा वस्तू डुबलेली नसते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks buoyant force decreases with density",
+        null,
+        "Thinks buoyant force remains the same",
+        "Thinks buoyant force is independent of density"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that buoyant force increases with the density of the liquid, aligning with the correct answer. The reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 30,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 31,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 32,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two forces of 5 N and 3 N are applied in the same direction on an object, what is the net force acting on the object?",
+      "choices": [
+        "2 N",
+        "8 N",
+        "15 N",
+        "5 N"
+      ],
+      "answerIndex": 1,
+      "solution": "When forces act in the same direction, their magnitudes are added together to find the net force. Adding 5 N and 3 N results in 8 N. Subtracting the forces would give 2 N, which is incorrect. Multiplying them gives 15 N, which is not applicable here. The correct answer is 8 N.",
+      "checkExpr": "5+3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वस्तु पर दो बल 5 न्यूटन और 3 न्यूटन एक ही दिशा में लगाए जाते हैं, तो वस्तु पर कार्य करने वाला शुद्ध बल क्या है?",
+          "choices": [
+            "2 न्यूटन",
+            "8 न्यूटन",
+            "15 न्यूटन",
+            "5 न्यूटन"
+          ],
+          "solution": "जब बल एक ही दिशा में कार्य करते हैं, तो उनके परिमाणों को जोड़कर शुद्ध बल ज्ञात किया जाता है। 5 न्यूटन और 3 न्यूटन को जोड़ने पर 8 न्यूटन प्राप्त होता है। बलों को घटाने से 2 न्यूटन प्राप्त होता है, जो गलत है। उनका गुणन 15 न्यूटन देता है, जो यहां लागू नहीं होता। सही उत्तर 8 न्यूटन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वस्तूवर 5 न्यूटन आणि 3 न्यूटन दोन बलांचा एकाच दिशेने अवलंब केला जातो, तर वस्तूवर क्रियाशील एकूण बल किती असेल?",
+          "choices": [
+            "2 न्यूटन",
+            "8 न्यूटन",
+            "15 न्यूटन",
+            "5 न्यूटन"
+          ],
+          "solution": "जेव्हा बल एकाच दिशेने कार्य करतात तेव्हा त्यांच्या परिमाणांची बेरीज करून एकूण बल शोधले जाते. 5 न्यूटन आणि 3 न्यूटन जोडल्यास 8 न्यूटन मिळते. बलांची वजाबाकी करून 2 न्यूटन मिळतो, जे अयोग्य आहे. त्यांच्या गुणाकाराने 15 न्यूटन मिळतो, जे येथे अनुलक्षून नाही. योग्य उत्तर 8 न्यूटन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Subtracts the forces instead of adding",
+        null,
+        "Multiplies the forces",
+        "Chooses the larger force without adding"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 8 N. The solution is logically sound and matches the reasoning provided. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 23,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 24,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 25,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In an experiment, two bottles with magnets are placed in water and observed to move towards each other without direct contact. What does this indicate?",
+      "choices": [
+        "There is friction between the bottles",
+        "There is a contact force between the bottles",
+        "There is a non-contact force between the magnets",
+        "The bottles are filled with air"
+      ],
+      "answerIndex": 2,
+      "solution": "The magnets in the bottles move toward each other without touching, which shows a non-contact force is acting between them. Friction and contact forces require direct physical interaction, which is not happening here. The presence of air in the bottles is irrelevant to the observed motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, दो बोतलों में चुंबक रखकर उन्हें पानी में रखा जाता है और देखा जाता है कि वे बिना सीधे संपर्क के एक दूसरे की ओर गति करते हैं। इसका क्या अर्थ है?",
+          "choices": [
+            "बोतलों के बीच घर्षण है",
+            "बोतलों के बीच संपर्क बल है",
+            "चुंबकों के बीच असंपर्क बल है",
+            "बोतलों में हवा भरी हुई है"
+          ],
+          "solution": "बोतलों में चुंबक एक दूसरे की ओर बिना छूए गति करते हैं, जो इस बात का संकेत देता है कि उनके बीच असंपर्क बल कार्य कर रहा है। घर्षण और संपर्क बल के लिए सीधा भौतिक संपर्क आवश्यक होता है, जो यहां नहीं हो रहा है। बोतलों में हवा होना दृश्य गति के लिए असंबंधित है।",
+          "imageAlt": "पानी में रखे दो बार चुंबक जिनके विपरीत ध्रुव एक दूसरे की ओर हैं।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, दोन बोतल्या ज्यांमध्ये चुंबक असतात, पाण्यात ठेवल्या जातात आणि त्यांच्यामध्ये दूरस्थ संपर्क न ठेवता एकमेकांकडे जाणार असल्याचे निरीक्षित होते. हे काय सूचित करते?",
+          "choices": [
+            "बोतलांमध्ये घर्षण आहे",
+            "बोतलांमध्ये संपर्क बल आहे",
+            "चुंबकांमध्ये असंपर्क बल आहे",
+            "बोतलांमध्ये हवा भरलेली आहे"
+          ],
+          "solution": "बोतलांमधील चुंबक एकमेकांकडे छेद न ठेवता जातात, जे त्यांमध्ये असंपर्क बल कार्य करत असल्याचे दर्शवते. घर्षण आणि संपर्क बलांच्या आवश्यकता दृढ संपर्काची असते, जे येथे घडत नाही. बोतलांमध्ये हवा असणे निरीक्षित गतीशी संबंधित नाही.",
+          "imageAlt": "दोन बार चुंबक पाण्यात ठेवले गेले आहेत आणि त्यांचे विरुद्ध ध्रुव एकमेकांकडे असल्याचे दिसते.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two bar magnets placed in water with their opposite poles facing each other.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 20,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ]
+            },
+            {
+              "part": "barMagnet",
+              "x": 80,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "south",
+                "north"
+              ]
+            }
+          ]
+        },
+        "labels": {
+          "north": {
+            "en": "North pole",
+            "hi": "उत्तरी ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South pole",
+            "hi": "दक्षिणी ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Misunderstands the role of friction",
+        "Incorrectly identifies the force as contact",
+        null,
+        "Focuses on the bottle's content instead of the force"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the magnets exert a non-contact force on each other, and the reasoning aligns with the scientific understanding of magnetic forces. The distractors represent common misconceptions about forces and the experiment's setup.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 23,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 24,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 25,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the experiment described, why does a sharp knife cut vegetables easily?",
+      "choices": [
+        "Because it applies less force",
+        "Because it increases the area of contact",
+        "Because it decreases the pressure",
+        "Because it increases the pressure"
+      ],
+      "answerIndex": 3,
+      "solution": "A sharp knife cuts vegetables easily because it increases the pressure by reducing the area of contact. Pressure is force divided by area, so a smaller area results in higher pressure, making it easier to cut. The other options are incorrect because a sharp knife does not apply less force, nor does it increase the area or decrease the pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "विवरण में वर्णित प्रयोग में, एक तीखा चाकू सब्जियां क्यों आसानी से काटता है?",
+          "choices": [
+            "क्योंकि यह कम बल लगाता है",
+            "क्योंकि यह संपर्क क्षेत्र में वृद्धि करता है",
+            "क्योंकि यह दबाव कम करता है",
+            "क्योंकि यह दबाव बढ़ाता है"
+          ],
+          "solution": "एक तीखा चाकू सब्जियां आसानी से काटता है क्योंकि यह संपर्क क्षेत्र कम करके दबाव बढ़ाता है। दबाव बल के क्षेत्र से विभाजित होता है, इसलिए छोटा क्षेत्र उच्च दबाव के कारण होता है, जो काटने में सुविधा प्रदान करता है। अन्य विकल्प गलत हैं क्योंकि एक तीखा चाकू कम बल नहीं लगाता है, न ही यह क्षेत्र में वृद्धि करता है या दबाव कम करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रयोगात वर्णन केलेल्या बाबींमुळे, एक तीव्र काटा भाज्या आपल्याला सहज कापतो कारण काय?",
+          "choices": [
+            "कारण तो कमी बल लावतो",
+            "कारण तो संपर्शाची क्षेत्रफळ वाढवतो",
+            "कारण तो दाब कमी करतो",
+            "कारण तो दाब वाढवतो"
+          ],
+          "solution": "एक तीव्र काटा भाज्या सहज कापतो कारण तो संपर्शाचे क्षेत्रफळ कमी करून दाब वाढवतो. दाब हा बलाचे क्षेत्रफळाने भाग असतो, म्हणून कमी क्षेत्रफळामुळे जास्त दाब असतो, ज्यामुळे कापणे सोपे होते. इतर विकल्प चुकीचे आहेत कारण तीव्र काटा कमी बल लावत नाही, नाही तर संपर्शाचे क्षेत्रफळ वाढवत नाही किंवा दाब कमी करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi technical terms like 'दाब' (pressure) and 'क्षेत्रफळ' (area) used consistently.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between force and pressure",
+        "Confuses the effect of area on pressure",
+        "Incorrectly assumes pressure decreases with a sharp knife",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as a sharp knife reduces the area of contact, thereby increasing pressure. The author's reasoning is sound and matches the scientific principle. All distractors reflect common misconceptions about the relationship between area, force, and pressure.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 26,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 27,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 28,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 29,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A car of mass 1000 kg is moving at a speed of 10 m/s. What is the force required to stop it in 5 seconds?",
+      "choices": [
+        "200 N",
+        "2000 N",
+        "500 N",
+        "5000 N"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is '2000 N' because the force required to stop an object is calculated using the formula F = ma, where a = (v - u)/t. Here, u = 10 m/s, v = 0, t = 5 s, so a = -2 m/s². Then, F = 1000 kg * 2 m/s² = 2000 N. The other options are incorrect because they do not match the calculated value.",
+      "checkExpr": "(1000*(10/5))",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1000 किग्रा द्रव्यमान की एक कार 10 मी/से की गति से चल रही है। 5 सेकंड में इसे रोकने के लिए कितना बल आवश्यक है?",
+          "choices": [
+            "200 न्यूटन",
+            "2000 न्यूटन",
+            "500 न्यूटन",
+            "5000 न्यूटन"
+          ],
+          "solution": "सही उत्तर '2000 न्यूटन' है क्योंकि किसी वस्तु को रोकने के लिए आवश्यक बल की गणना सूत्र F = ma के द्वारा की जाती है, जहाँ a = (v - u)/t। यहाँ, u = 10 मी/से, v = 0, t = 5 से, अतः a = -2 मी/से²। फिर, F = 1000 किग्रा * 2 मी/से² = 2000 न्यूटन। अन्य विकल्प गलत हैं क्योंकि वे गणना के मान के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1000 किग्रा वजनाची एक गाडी 10 मी/से वेगाने चालत आहे. 5 सेकंदात ती थांबवण्यासाठी लागणारा बल किती असेल?",
+          "choices": [
+            "200 न्यूटन",
+            "2000 न्यूटन",
+            "500 न्यूटन",
+            "5000 न्यूटन"
+          ],
+          "solution": "सही उत्तर '2000 न्यूटन' आहे कारण एखाद्या वस्तूला थांबवण्यासाठी लागणारा बल F = ma च्या सूत्राने गणित केला जातो, जेथे a = (v - u)/t. इथे, u = 10 मी/से, v = 0, t = 5 से, म्हणून a = -2 मी/से². नंतर, F = 1000 किग्रा * 2 मी/से² = 2000 न्यूटन. इतर उत्तरे चुकीची आहेत कारण ते गणित केलेल्या मूल्याशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Finds only the acceleration without multiplying by mass",
+        null,
+        "Calculates force as mass divided by time instead of using acceleration from velocity change",
+        "Confuses mass with acceleration, multiplying mass by time instead of velocity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows the physics principles. The force is calculated using F = ma, with acceleration derived from the change in velocity over time. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 23,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 24,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 25,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does a camel not sink into the sand even though it is heavy?",
+      "choices": [
+        "Because the camel has a small area of contact",
+        "Because the camel's weight is distributed over a large area",
+        "Because the sand is very hard",
+        "Because the camel is lighter than it appears"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because the camel's weight is distributed over a large area. This reduces the pressure on the sand, allowing the camel to walk without sinking. The other options are incorrect because a small area of contact would increase pressure, the sand's hardness is not the main factor, and the camel's actual weight is not less than it appears.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ऊंट भारी होने के बावजूद रेत में डूबता क्यों नहीं है?",
+          "choices": [
+            "क्योंकि ऊंट के संपर्क का क्षेत्र छोटा होता है",
+            "क्योंकि ऊंट के भार का वितरण बड़े क्षेत्र पर होता है",
+            "क्योंकि रेत बहुत कठोर होती है",
+            "क्योंकि ऊंट अपने दिखावे के मुकाबले हल्का होता है"
+          ],
+          "solution": "सही उत्तर यह है कि ऊंट के भार का वितरण बड़े क्षेत्र पर होता है। इससे रेत पर दाब कम हो जाता है, जिससे ऊंट डूबे बिना चल सकता है। अन्य विकल्प गलत हैं क्योंकि छोटे संपर्क क्षेत्र से दाब बढ़ जाता है, रेत की कठोरता मुख्य कारण नहीं है, और ऊंट का वास्तविक भार अपने दिखावे से कम नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॅमेल भारी असल्याने तरी रेतीत बुडत नाही का?",
+          "choices": [
+            "कारण कॅमेलचा संपर्क क्षेत्र लहान असतो",
+            "कारण कॅमेलचा वजन मोठ्या क्षेत्रावर वितरित होतो",
+            "कारण रेत खूप खोल असतो",
+            "कारण कॅमेल दिसतो त्यापेक्षा हलका असतो"
+          ],
+          "solution": "योग्य उत्तर हे असे आहे की कॅमेलचा वजन मोठ्या क्षेत्रावर वितरित होतो. रेतीवरील दाब कमी होतो, ज्यामुळे कॅमेल बुडत नाही. इतर विकल्प चुकीचे आहेत कारण लहान संपर्क क्षेत्र दाब वाढवेल, रेतीची कठीणता मुख्य कारण नाही आणि कॅमेलचा वास्तविक वजन दिसतो त्यापेक्षा कमी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific concept. The terms used are appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of area on pressure",
+        null,
+        "students often confuse the properties of sand and think it is solid rather than granular",
+        "Confuses weight with apparent weight or density"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the broad feet of a camel increase the area of contact, reducing pressure. The author's reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 26,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 27,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 28,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 29,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "3. Force and Pressure"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do heavy vehicles have a large number of wheels?",
+      "choices": [
+        "To reduce pressure",
+        "To increase friction",
+        "To reduce speed",
+        "To increase weight"
+      ],
+      "answerIndex": 0,
+      "solution": "Heavy vehicles have a large number of wheels to increase the area of contact with the ground, which reduces the pressure exerted on the surface. The other options do not explain the reason based on the physics of pressure and area.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारी वाहनों में बहुत सारे पहिए क्यों होते हैं?",
+          "choices": [
+            "दाब कम करने के लिए",
+            "घर्षण बढ़ाने के लिए",
+            "गति कम करने के लिए",
+            "भार बढ़ाने के लिए"
+          ],
+          "solution": "भारी वाहनों में बहुत सारे पहिए होते हैं ताकि जमीन के साथ संपर्क क्षेत्र बढ़ जाए, जो सतह पर लगे दाब को कम कर देता है। अन्य विकल्प दाब और क्षेत्र के भौतिकी पर आधारित कारण के बजाय व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारी वाहनांच्या चाकांची संख्या जास्त का असते?",
+          "choices": [
+            "दाब कमी करण्यासाठी",
+            "घर्षण वाढवण्यासाठी",
+            "गती कमी करण्यासाठी",
+            "वजन वाढवण्यासाठी"
+          ],
+          "solution": "भारी वाहनांच्या चाकांची संख्या जास्त असते कारण ते जमिनीसोबत संपर्काच्या क्षेत्राचा विस्तार वाढवतात, जेणेकरून त्यांनी जमिनीवर लावलेला दाब कमी होतो. इतर विकल्प दाब आणि क्षेत्राच्या भौतिकीवर आधारित कारणाचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses pressure with other concepts",
+        "Incorrectly relates friction to wheel count",
+        "Confuses weight with pressure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as increasing the number of wheels increases the contact area, thereby reducing pressure. The author's solution and reasoning are sound and align with physics principles.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 33,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "3. Force and Pressure",
+            "7.85 x 10 kg/m3",
+            "10 kg/m"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 34,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. Force and Pressure",
+            "0.02"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 35,
+          "pageStart": 32,
+          "pageEnd": 32,
+          "headingPath": [
+            "3. Force and Pressure",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:34:35.853Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

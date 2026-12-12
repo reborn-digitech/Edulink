@@ -1,0 +1,602 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 7 — Coordinate Geometry",
+  "name": "Coordinate Geometry",
+  "slug": "maths-10-coordinate-geometry",
+  "summary": "This chapter explains how to find the distance between two points using coordinates.",
+  "position": 7,
+  "source": "generated against NCERT Mathematics, Class 10, chapter 7 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 7 - निर्देशांक ज्यामिति",
+      "summary": "इस अध्याय में निर्देशांक के उपयोग से दो बिंदुओं के बीच की दूरी ज्ञात करना सीखते हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 7 - निर्देशांक ज्यामिती",
+      "summary": "हे अध्याय निर्देशकांच्या वापराने दो बिंदूंमधील अंतर काढण्याचे शिकवतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Mathematics",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-10T20:04:54.143Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for the distance of a point from the y-axis?",
+      "choices": [
+        "Abscissa",
+        "Ordinate",
+        "Coordinate",
+        "Axis"
+      ],
+      "answerIndex": 0,
+      "solution": "The term for the distance of a point from the y-axis is the abscissa, which is the x-coordinate in a coordinate system. The ordinate refers to the distance from the x-axis, coordinate is a general term for a point's position, and axis is a line, not a measurement. The correct answer is 'Abscissa'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "y-अक्ष से एक बिंदु की दूरी के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "भुज",
+            "कोटि",
+            "निर्देशांक",
+            "अक्ष"
+          ],
+          "solution": "y-अक्ष से एक बिंदु की दूरी के लिए भुज शब्द प्रयोग किया जाता है, जो निर्देशांक प्रणाली में x-निर्देशांक होता है। कोटि x-अक्ष से दूरी को दर्शाती है, निर्देशांक एक बिंदु की स्थिति के लिए एक सामान्य शब्द है और अक्ष एक रेखा है, न कि एक माप। सही उत्तर 'भुज' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated, and the correct answer remains in the same position. The technical terms used are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बिंदूची y-अक्षापासून अंतराचा शब्द काय आहे?",
+          "choices": [
+            "काटकोन",
+            "क्रमांक",
+            "निर्देशक",
+            "अक्ष"
+          ],
+          "solution": "एका बिंदूची y-अक्षापासून अंतराचा शब्द काटकोन आहे, जो निर्देशक पद्धतीत x-निर्देशक असतो. क्रमांक हा x-अक्षापासून अंतराचा शब्द आहे. निर्देशक हा बिंदूच्या स्थितीचा सामान्य शब्द आहे आणि अक्ष हा रेषा आहे, नाही की मापन. बरोबर उत्तर 'काटकोन' आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and uses standard mathematical terminology. 'काटकोन' (abscissa) and 'क्रमांक' (ordinate) are correctly used as per Marathi textbooks. The solution clearly explains the correct answer and why the others are wrong.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses abscissa with ordinate",
+        "Confuses abscissa with coordinate",
+        "Confuses abscissa with axis"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'abscissa' as the distance from the y-axis. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the distance between the points (4, 0) and (6, 0)?",
+      "choices": [
+        "2 units",
+        "4 units",
+        "6 units",
+        "8 units"
+      ],
+      "answerIndex": 0,
+      "solution": "The distance between two points on the x-axis can be found by subtracting their x-coordinates. For the points (4, 0) and (6, 0), the distance is 6 - 4 = 2 units. '4 units' is incorrect because it adds the coordinates instead of subtracting them. '6 units' and '8 units' are also incorrect as they do not result from the proper calculation.",
+      "checkExpr": "6-4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदुओं (4, 0) और (6, 0) के बीच दूरी क्या है?",
+          "choices": [
+            "2 इकाई",
+            "4 इकाई",
+            "6 इकाई",
+            "8 इकाई"
+          ],
+          "solution": "x-अक्ष पर स्थित दो बिंदुओं के बीच की दूरी उनके x-निर्देशांकों के अंतर द्वारा ज्ञात की जा सकती है। बिंदुओं (4, 0) और (6, 0) के बीच की दूरी 6 - 4 = 2 इकाई है। '4 इकाई' गलत है क्योंकि इसमें निर्देशांकों को जोड़ दिया गया है। '6 इकाई' और '8 इकाई' भी गलत हैं क्योंकि इनकी गणना सही तरीके से नहीं की गई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू (4, 0) आणि (6, 0) यांच्यातील अंतर किती आहे?",
+          "choices": [
+            "2 एकक",
+            "4 एकक",
+            "6 एकक",
+            "8 एकक"
+          ],
+          "solution": "x-अक्षावरील दोन बिंदूंमधील अंतर त्यांच्या x-निर्देशकांच्या वजाबाकीने शोधता येते. बिंदू (4, 0) आणि (6, 0) यांच्यातील अंतर 6 - 4 = 2 एकक आहे. '4 एकक' चूक आहे कारण ते निर्देशकांच्या बेरजेने शोधले गेले आहे. '6 एकक' आणि '8 एकक' देखील चूक आहेत कारण ते योग्य गणनेने मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the x-coordinates instead of subtracting",
+        "Incorrectly calculates the difference",
+        "Incorrectly calculates the difference"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 2 units, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Find the coordinates of the point which divides the line segment joining the points (2, 5) and (8, 11) in the ratio 1:2 internally.",
+      "choices": [
+        "(4, 7)",
+        "(5, 8)",
+        "(6, 9)",
+        "(3, 6)"
+      ],
+      "answerIndex": 0,
+      "solution": "The section formula states that the coordinates of a point dividing a line segment in the ratio m:n are given by ((mx2 + nx1)/(m+n), (my2 + ny1)/(m+n)). Here, the ratio is 1:2, so m=1 and n=2. Substituting (x1,y1)=(2,5) and (x2,y2)=(8,11), we get x=(1*8 + 2*2)/(1+2)= (8+4)/3=12/3=4 and y=(1*11 + 2*5)/(1+2)= (11+10)/3=21/3=7. Therefore, the point is (4, 7).",
+      "checkExpr": "(1*8 + 2*2)/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदु के निर्देशांक ज्ञात कीजिए जो बिंदुओं (2, 5) और (8, 11) को जोड़ने वाले रेखाखंड को अंतः अनुपात 1:2 में विभाजित करता है।",
+          "choices": [
+            "(4, 7)",
+            "(5, 8)",
+            "(6, 9)",
+            "(3, 6)"
+          ],
+          "solution": "खंड सूत्र कहता है कि एक बिंदु के निर्देशांक जो रेखाखंड को अनुपात m:n में विभाजित करता है, ((mx2 + nx1)/(m+n), (my2 + ny1)/(m+n)) द्वारा दिया जाता है। यहाँ अनुपात 1:2 है, अतः m=1 और n=2। (x1,y1)=(2,5) और (x2,y2)=(8,11) के मान रखने पर, हम पाते हैं कि x=(1*8 + 2*2)/(1+2)= (8+4)/3=12/3=4 और y=(1*11 + 2*5)/(1+2)= (11+10)/3=21/3=7। अतः बिंदु (4, 7) है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषाखंडाच्या बिंदू (2, 5) आणि (8, 11) ला 1:2 अनुपातात आतून विभाजित करणारा बिंदूच्या निर्देशकांचे निर्णय करा.",
+          "choices": [
+            "(4, 7)",
+            "(5, 8)",
+            "(6, 9)",
+            "(3, 6)"
+          ],
+          "solution": "खंडन सूत्र म्हणजे अशा बिंदूच्या निर्देशकांचे निर्णय करण्यासाठी जो रेषाखंड अनुपात m:n मध्ये विभाजित करतो ते ((mx2 + nx1)/(m+n), (my2 + ny1)/(m+n)) असे दिले जाते. इथे अनुपात 1:2 आहे, म्हणून m=1 आणि n=2. (x1,y1)=(2,5) आणि (x2,y2)=(8,11) च्या जागी ठेवल्यास, आम्हाला x=(1*8 + 2*2)/(1+2)= (8+4)/3=12/3=4 आणि y=(1*11 + 2*5)/(1+2)= (11+10)/3=21/3=7 मिळते. त्यामुळे बिंदू (4, 7) आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately conveys the mathematical content with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the ratio m:n as n:m",
+        "Adds the x and y coordinates separately",
+        "Multiplies the coordinates instead of using the section formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the section formula and arrives at the correct answer (4, 7). The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Find the coordinates of the point which divides the line segment joining (–1, 7) and (4, –3) in the ratio 2 : 3.",
+      "choices": [
+        "(1, 3)",
+        "(2, 1)",
+        "(1, 1)",
+        "(2, 3)"
+      ],
+      "answerIndex": 0,
+      "solution": "The section formula is used to find the coordinates of a point dividing a line segment in a given ratio. For a ratio of 2:3, the x-coordinate is (2*4 + 3*(-1))/(2+3) = (8 - 3)/5 = 1, and the y-coordinate is (2*(-3) + 3*7)/(2+3) = (-6 + 21)/5 = 3. So the coordinates are (1, 3). The other options are incorrect due to miscalculations in the section formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेखा खंड के बिंदु के निर्देशांक ज्ञात कीजिए जो (–1, 7) और (4, –3) को जोड़ने वाले रेखा खंड को 2 : 3 के अनुपात में विभाजित करता है।",
+          "choices": [
+            "(1, 3)",
+            "(2, 1)",
+            "(1, 1)",
+            "(2, 3)"
+          ],
+          "solution": "अनुपात सूत्र का उपयोग एक रेखा खंड के बिंदु के निर्देशांक ज्ञात करने के लिए किया जाता है जो एक दिए गए अनुपात में विभाजित होता है। 2:3 के अनुपात के लिए, x-निर्देशांक (2*4 + 3*(-1))/(2+3) = (8 - 3)/5 = 1 है, और y-निर्देशांक (2*(-3) + 3*7)/(2+3) = (-6 + 21)/5 = 3 है। इसलिए निर्देशांक (1, 3) हैं। अन्य विकल्प अनुपात सूत्र में गणना त्रुटि के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषाखंड (–1, 7) आणि (4, –3) च्या जोडीने बनलेला रेषाखंड गुणोत्तर 2 : 3 मध्ये विभागणारा बिंदूच्या निर्देशकांचा शोध घ्या.",
+          "choices": [
+            "(1, 3)",
+            "(2, 1)",
+            "(1, 1)",
+            "(2, 3)"
+          ],
+          "solution": "खंडन सूत्र रेषाखंडाच्या दिलेल्या गुणोत्तरात विभागणारा बिंदूच्या निर्देशकांचा शोध घेण्यासाठी वापरला जातो. 2:3 च्या गुणोत्तरासाठी, x-निर्देशक (2*4 + 3*(-1))/(2+3) = (8 - 3)/5 = 1, आणि y-निर्देशक (2*(-3) + 3*7)/(2+3) = (-6 + 21)/5 = 3. म्हणून निर्देशक (1, 3) आहेत. इतर पर्याय खंडन सूत्राच्या गणनातील चूकांमुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the ratio in the formula",
+        "Adds the coordinates instead of calculating them",
+        "Fails to apply the section formula correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the section formula and arrives at the correct answer (1, 3). The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry",
+            "ANOTE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a parallelogram, the diagonals bisect each other. If the vertices of a parallelogram are A(6, 1), B(8, 2), C(9, 4), and D(p, 3), what is the value of p?",
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answerIndex": 0,
+      "solution": "The diagonals of a parallelogram bisect each other. Therefore, the midpoint of AC should be the same as the midpoint of BD. Calculating the midpoint of AC gives ((6 + 9)/2, (1 + 4)/2) = (15/2, 5/2). The midpoint of BD is ((8 + p)/2, (2 + 3)/2) = ((8 + p)/2, 5/2). Equating the x-coordinates gives (8 + p)/2 = 15/2, so p = 7. The option 8 corresponds to a calculation error in the x-coordinate of the midpoint. The options 9 and 10 are incorrect values based on misunderstanding the midpoint formula.",
+      "checkExpr": "15/2*2 - 8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समांतर चतुर्भुज में विकर्ण एक दूसरे को द्विभाजित करते हैं। यदि एक समांतर चतुर्भुज के शीर्ष A(6, 1), B(8, 2), C(9, 4), और D(p, 3) हैं, तो p का मान क्या है?",
+          "choices": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "solution": "एक समांतर चतुर्भुज में विकर्ण एक दूसरे को द्विभाजित करते हैं। अतः AC के मध्य बिंदु को BD के मध्य बिंदु के बराबर होना चाहिए। AC के मध्य बिंदु की गणना करने पर ((6 + 9)/2, (1 + 4)/2) = (15/2, 5/2) प्राप्त होता है। BD के मध्य बिंदु की गणना ((8 + p)/2, (2 + 3)/2) = ((8 + p)/2, 5/2) होती है। x-निर्देशांक की तुलना करने पर (8 + p)/2 = 15/2, अतः p = 7। विकल्प 8 x-निर्देशांक के मध्य बिंदु की गणना में गलती के लिए है। विकल्प 9 और 10 मध्य बिंदु के सूत्र के गलत विवेचना के कारण गलत मान हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समांतर चौकोनात विकर्ण एकमेकांचे अर्धे करतात. जर समांतर चौकोनाचे शिरोबिंदू A(6, 1), B(8, 2), C(9, 4) आणि D(p, 3) असतील, तर p ची किंमत काय असेल?",
+          "choices": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "solution": "समांतर चौकोनाचे विकर्ण एकमेकांचे अर्धे करतात. म्हणून AC चे मध्यबिंदू BD च्या मध्यबिंदूसारखा असावा. AC चे मध्यबिंदू काढल्यास ((6 + 9)/2, (1 + 4)/2) = (15/2, 5/2). BD चे मध्यबिंदू ((8 + p)/2, (2 + 3)/2) = ((8 + p)/2, 5/2). x-निर्देशकांची तुलना करून (8 + p)/2 = 15/2, म्हणून p = 7. विकल्प 8 हा x-निर्देशकाच्या मध्यबिंदूतील गणना चूकीचा असतो. विकल्प 9 आणि 10 हे मध्यबिंदूच्या सूत्राच्या चुकीच्या समजूतीवर आधारित असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes the x-coordinate of the midpoint is 8",
+        "Confuses the midpoint formula with adding coordinates directly instead of averaging them",
+        "Assumes the x-coordinate of point D is same as point C's x-coordinate, which is incorrect based on the midpoint formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the midpoint formula and identifies the correct value of p as 7. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry",
+            "ANOTE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The point P(5, 2) divides the line segment joining A(8, 5) and B(4, y) in the ratio 2:1. What is the value of y?",
+      "choices": [
+        "–1",
+        "0",
+        "1",
+        "2"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the section formula for the ratio 2:1, the y-coordinate of P is (2*y + 1*5)/(2+1) = 2. Solving this gives y = –1. The other options are incorrect due to errors in applying the section formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदु P(5, 2), A(8, 5) और B(4, y) के बीच के रेखा खंड को 2:1 के अनुपात में विभाजित करता है। y का मान क्या है?",
+          "choices": [
+            "-1",
+            "0",
+            "1",
+            "2"
+          ],
+          "solution": "2:1 के अनुपात के लिए अनुपात सूत्र का उपयोग करके, P के y-निर्देशांक (2*y + 1*5)/(2+1) = 2 है। इसका हल y = -1 देता है। अन्य विकल्प अनुपात सूत्र के गलत उपयोग के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as per Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू P(5, 2) हा A(8, 5) आणि B(4, y) यांच्या जोडणाऱ्या रेखाखंडाला 2:1 च्या गुणोत्तरात विभागतो. y ची किंमत काय आहे?",
+          "choices": [
+            "–1",
+            "0",
+            "1",
+            "2"
+          ],
+          "solution": "गुणोत्तराच्या सूत्राचा वापर करून 2:1 च्या गुणोत्तरात P च्या y-निर्देशकाची किंमत (2*y + 1*5)/(2+1) = 2 आहे. हे सोडविल्यास y = –1 मिळते. इतर विकल्प गुणोत्तराच्या सूत्राच्या चुकीच्या अनुप्रयोगामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the ratio in the formula",
+        "Fails to set up the equation correctly",
+        "Adds the coordinates instead of calculating them"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the section formula, and the correct answer is indeed -1. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh107.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Coordinate Geometry",
+            "ANOTE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:04:54.143Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

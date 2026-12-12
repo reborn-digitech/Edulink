@@ -1936,6 +1936,582 @@
       "generatedAt": "2026-10-19T09:25:54.023Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of preparing a disaster management plan in a school?",
+      "choices": [
+        "To increase the number of students in the school",
+        "To make the school building more attractive",
+        "To ensure safety and proper response during disasters",
+        "To ensure that the school is not used for any other purpose during disasters"
+      ],
+      "answerIndex": 2,
+      "solution": "The main purpose of preparing a disaster management plan in a school is to ensure safety and proper response during disasters. The other options are unrelated to the actual purpose of such a plan.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्कूल में आपदा प्रबंधन योजना तैयार करने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "स्कूल में छात्रों की संख्या बढ़ाना",
+            "स्कूल के भवन को अधिक आकर्षक बनाना",
+            "आपदाओं के दौरान सुरक्षा और उचित प्रतिक्रिया सुनिश्चित करना",
+            "यह सुनिश्चित करना कि आपदाओं के दौरान स्कूल किसी अन्य उद्देश्य के लिए उपयोग नहीं किया जाए"
+          ],
+          "solution": "स्कूल में आपदा प्रबंधन योजना तैयार करने का मुख्य उद्देश्य आपदाओं के दौरान सुरक्षा और उचित प्रतिक्रिया सुनिश्चित करना है। अन्य विकल्प ऐसी योजना के वास्तविक उद्देश्य से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for disaster management.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेत अपघात व्यवस्थापन योजना तयार करण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "शाळेत विद्यार्थ्यांची संख्या वाढवणे",
+            "शाळेचे इमारत अधिक सुंदर बनवणे",
+            "अपघातांदरम्यान सुरक्षा आणि योग्य प्रतिक्रिया खात्री करणे",
+            "शाळेचा अपघातांदरम्यान इतर कोणत्याही हेतूसाठी वापर होऊ नये याची खात्री करणे"
+          ],
+          "solution": "शाळेत अपघात व्यवस्थापन योजना तयार करण्याचा मुख्य उद्देश अपघातांदरम्यान सुरक्षा आणि योग्य प्रतिक्रिया खात्री करणे आहे. इतर विकल्प अशा योजनेच्या खर्या उद्देशाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for disaster management.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of the plan with increasing student numbers",
+        "Thinks the plan is for aesthetic purposes",
+        null,
+        "A student might think the plan's purpose is to prevent others from using the school during emergencies"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly supported by the question's context. The author's reasoning for the distractors reflects common misconceptions students might have about the purpose of disaster management plans.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why is it important to switch off the gas regulator when not in use?",
+      "choices": [
+        "To save money on the gas bill",
+        "To prevent gas leakage and potential fire hazards",
+        "To prevent the gas from becoming too hot",
+        "To make the house smell better"
+      ],
+      "answerIndex": 1,
+      "solution": "It is important to switch off the gas regulator when not in use to prevent gas leakage and potential fire hazards. The other options are not the main reasons for this safety measure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बर्तन के उपयोग के समय गैस रेगुलेटर क्यों बंद कर देना चाहिए?",
+          "choices": [
+            "गैस बिल पर पैसा बचाने के लिए",
+            "गैस रिसाव और संभावित आग खतरों को रोकने के लिए",
+            "गैस के गर्म होने से रोकने के लिए",
+            "घर में अच्छी गंध फैलाने के लिए"
+          ],
+          "solution": "गैस रेगुलेटर को उपयोग के समय बंद कर देना आवश्यक है ताकि गैस रिसाव और संभावित आग खतरों को रोका जा सके। अन्य विकल्प इस सुरक्षा उपाय के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गॅस रेग्युलेटर वापरले नाही असताना बंद करणे का महत्वाचे आहे?",
+          "choices": [
+            "गॅस बिलावर बचत करण्यासाठी",
+            "गॅस लीक होऊ नये आणि अग्निशमन धोका टाळण्यासाठी",
+            "गॅस खूप उबदार होऊ नये यासाठी",
+            "घराला चांगला वास देण्यासाठी"
+          ],
+          "solution": "गॅस रेग्युलेटर वापरले नाही असताना बंद करणे गॅस लीक होऊ नये आणि अग्निशमन धोका टाळण्यासाठी महत्वाचे आहे. इतर विकल्प हा सुरक्षा उपायाचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the main reason is to save money",
+        null,
+        "Believes gas can overheat if left on, not understanding that heat is not the main risk",
+        "Thinks the main reason is to extend the life of the regulator"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as switching off the gas regulator prevents leaks and fire hazards. The other options represent common misconceptions about gas safety.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a precaution to take during an earthquake?",
+      "choices": [
+        "Switch off the gas regulator when not in use",
+        "Shout loudly to alert others",
+        "Call the fire brigade",
+        "Take shelter under a bed or table"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Take shelter under a bed or table' because it is a safety measure during an earthquake. The other options are not specific to earthquakes; switching off gas is a general safety practice, shouting is for fires, and calling the fire brigade is for fires, not earthquakes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भूकंप के दौरान लेने वाला सावधानी उपाय है?",
+          "choices": [
+            "उपयोग न करते समय गैस रेगुलेटर बंद कर दें",
+            "अन्य लोगों को चेतावनी देने के लिए लाउडस्पीकर से चिल्लाएं",
+            "अग्निशमन बल को कॉल करें",
+            "बिस्तर या मेज के नीचे छिप जाएं"
+          ],
+          "solution": "सही उत्तर 'बिस्तर या मेज के नीचे छिप जाएं' है क्योंकि यह भूकंप के दौरान एक सुरक्षा उपाय है। अन्य विकल्प भूकंप के लिए विशिष्ट नहीं हैं; गैस बंद करना एक सामान्य सुरक्षा अभ्यास है, चिल्लाना अग्निशमन के लिए है, और अग्निशमन बल को कॉल करना अग्निशमन के लिए है, भूकंप के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते भूकंपादरम्यान घ्यावयाचे सावधगिरीचे उपाय आहे?",
+          "choices": [
+            "वापरले नसताना गॅस रेग्युलेटर बंद करा",
+            "इतरांना सूचित करण्यासाठी जोरात ओरडा",
+            "अग्निशमन दलाला फोन करा",
+            "बेड किंवा मेज खाली लपून बसा"
+          ],
+          "solution": "सही उत्तर 'बेड किंवा मेज खाली लपून बसा' आहे कारण भूकंपादरम्यान हे सुरक्षा उपाय आहे. इतर विकल्प भूकंपाशी संबंधित नाहीत; गॅस बंद करणे सामान्य सुरक्षा प्रथा आहे, ओरडणे अग्निशमनासाठी आहे आणि अग्निशमन दलाला फोन करणे अग्निशमनासाठी आहे, भूकंपासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for disaster preparedness.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses general safety with earthquake-specific measures",
+        "Associates shouting with fire emergencies",
+        "Links fire brigade to earthquakes incorrectly",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Take shelter under a bed or table' as it is a well-established earthquake safety measure. The author's reasoning correctly identifies the other options as not specific to earthquakes, and the misconceptions described are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a step to take during a fire?",
+      "choices": [
+        "Call the fire brigade",
+        "Take shelter under a bed",
+        "Shout loudly to alert others",
+        "Prepare a disaster management chart"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Call the fire brigade' because it is the most immediate and effective action to take during a fire to get professional help. Taking shelter under a bed is unsafe as it can trap a person in a dangerous area. Shouting loudly may alert others but is not the most critical step. Preparing a disaster management chart is a long-term planning activity, not an immediate response.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा आग लगने के दौरान उठाने वाला एक कदम है?",
+          "choices": [
+            "अग्निशमन बल को कॉल करें",
+            "एक बिस्तर के नीचे छिप जाएं",
+            "अन्य लोगों को चेतावनी देने के लिए लाउडली चिल्लाएं",
+            "आपदा प्रबंधन चार्ट तैयार करें"
+          ],
+          "solution": "सही उत्तर 'अग्निशमन बल को कॉल करें' है क्योंकि आग के दौरान विशेषज्ञ सहायता प्राप्त करने के लिए यह सबसे तत्काल और प्रभावी कदम है। एक बिस्तर के नीचे छिप जाना खतरनाक क्षेत्र में एक व्यक्ति को फंसा सकता है। लाउडली चिल्लाना अन्य लोगों को चेतावनी दे सकता है लेकिन यह सबसे महत्वपूर्ण कदम नहीं है। आपदा प्रबंधन चार्ट तैयार करना एक लंबे समय के योजना गतिविधि है, जो तत्काल प्रतिक्रिया नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology as found in standard textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी अग्निशमनादरम्यान घ्यावयाचा एक टप्पा कोणता आहे?",
+          "choices": [
+            "अग्निशमन दलाला फोन करा",
+            "बेडखाली आश्रय घ्या",
+            "इतरांना सूचित करण्यासाठी जोरात ओरडा",
+            "आपत्कालीन व्यवस्थापन चार्ट तयार करा"
+          ],
+          "solution": "बरोबर उत्तर 'अग्निशमन दलाला फोन करा' आहे कारण अग्निशमनादरम्यान तात्काळ आणि व्यावहारिक कृत्य व्यावसायिक मदत मिळवणे आहे. बेडखाली आश्रय घेणे असुरक्षित आहे कारण ते एखाद्याला धोकादायक भागात फसवू शकते. जोरात ओरडणे इतरांना सूचित करू शकते परंतु ते सर्वात महत्वाचे टप्पा नाही. आपत्कालीन व्यवस्थापन चार्ट तयार करणे लांब मार्गदर्शक अभ्यास आहे, तात्काळ प्रतिसाद नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses fire safety with earthquake safety",
+        "Associates shouting with fire emergencies",
+        "Mistakenly links chart preparation to fire response"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Call the fire brigade' as it is the most direct and specific action during a fire. The other options are either general safety measures or not appropriate for a fire emergency.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should you do if you notice a landslide in your area?",
+      "choices": [
+        "Ignore it and continue with your daily activities",
+        "Try to stop the landslide with your bare hands",
+        "Call the fire brigade and inform the authorities",
+        "Take photos and post them on social media"
+      ],
+      "answerIndex": 2,
+      "solution": "If you notice a landslide in your area, you should call the fire brigade and inform the authorities. This is the correct and responsible action to take in such a situation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आपके क्षेत्र में भूस्खलन देखने पर आप क्या करना चाहिए?",
+          "choices": [
+            "इसे अनदेखा कर दें और अपने दैनिक कार्यों में जारी रहें",
+            "अपने खाली हाथों से भूस्खलन को रोकने की कोशिश करें",
+            "अग्निशमन बल और प्राधिकरणों को सूचित करें",
+            "फोटो लें और उन्हें सामाजिक मीडिया पर पोस्ट करें"
+          ],
+          "solution": "यदि आपके क्षेत्र में भूस्खलन देखते हैं, तो आपको अग्निशमन बल और प्राधिकरणों को सूचित करना चाहिए। ऐसी स्थिति में यह सही और जिम्मेदार कार्रवाई है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आपल्या भागात एक भूस्खलन नोंदवल्यास आपण काय करावे?",
+          "choices": [
+            "त्याला अनादर करा आणि आपल्या दैनिक क्रियाकलापांना चालू ठेवा",
+            "आपल्या खालच्या हातांनी भूस्खलन थांबवण्याचा प्रयत्न करा",
+            "अग्निशमन दलाला आणि प्राधिकरणांना संपर्क करा",
+            "छायाचित्रे घ्या आणि त्या सोशल मीडियावर पोस्ट करा"
+          ],
+          "solution": "जर आपल्या भागात एक भूस्खलन नोंदवल्यास आपण अग्निशमन दलाला आणि प्राधिकरणांना संपर्क करावे. हा अशा परिस्थितीत घेण्यात येणारा योग्य आणि जबाबदार कार्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for official bodies like 'अग्निशमन दल' (fire brigade) and 'प्राधिकरण' (authorities).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the correct action is to ignore the situation",
+        "Thinks the correct action is to physically stop the landslide, which is dangerous",
+        null,
+        "Thinks the correct action is to document the event on social media instead of taking real action"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as calling the fire brigade and informing authorities is the appropriate response to a landslide. The other options reflect common misconceptions or unsafe behaviors.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a landslide occurs, which of the following is most likely to happen?",
+      "choices": [
+        "Rivers may change their paths",
+        "The school will conduct a mock drill",
+        "The government will launch a new program",
+        "The school management committee will meet"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Rivers may change their paths' because landslides can alter the landscape, leading to changes in river flow and direction. The other options describe human responses or actions that might occur after a landslide, not direct natural consequences of the event itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि भूस्खलन होता है, तो निम्नलिखित में से कौन सा सबसे अधिक संभावित हो सकता है?",
+          "choices": [
+            "नदियाँ अपने मार्ग बदल सकती हैं",
+            "स्कूल एक मॉक ड्रिल कराएगा",
+            "सरकार एक नई प्रोग्राम शुरू करेगी",
+            "स्कूल प्रबंधन समिति बैठक करेगी"
+          ],
+          "solution": "सही उत्तर 'नदियाँ अपने मार्ग बदल सकती हैं' है क्योंकि भूस्खलन भू-आकृति को बदल सकता है, जिसके परिणामस्वरूप नदी के प्रवाह और दिशा में परिवर्तन हो सकता है। अन्य विकल्प मानवीय प्रतिक्रियाएं या कार्य के वर्णन करते हैं जो भूस्खलन के बाद हो सकती हैं, लेकिन घटना के प्रत्यक्ष प्राकृतिक परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक भूस्खलन होत असेल, तर खालीलपैकी कोणते घडण्याची शक्यता सर्वात जास्त असेल?",
+          "choices": [
+            "नद्या आपल्या मार्गांचे बदल करू शकतात",
+            "शाळा एक विशेष अभ्यास कार्यक्रम घेईल",
+            "सरकार एक नवीन कार्यक्रम सुरू करेल",
+            "शाळा प्रबंधन समिती बैठक घेईल"
+          ],
+          "solution": "बरोबर उत्तर 'नद्या आपल्या मार्गांचे बदल करू शकतात' आहे कारण भूस्खलन भूपटाच्या बदलामुळे नदीच्या प्रवाहाच्या दिशेत बदल होऊ शकतो. इतर विकल्प मानवी प्रतिक्रिया किंवा कृतींचे वर्णन करतात जी भूस्खलनानंतर घडू शकतात, परंतु घटनेच्या प्रत्यक्ष प्राकृतिक परिणामांचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses effects with actions taken after a disaster",
+        "Associates mock drills with landslide occurrence",
+        "Links government programs to landslide causes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as landslides can indeed cause rivers to change their paths. The other options are actions that may follow a landslide, not direct effects of it. The author's reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 87,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 88,
+          "pageStart": 75,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 89,
+          "pageStart": 76,
+          "pageEnd": 76,
+          "headingPath": [
+            "9. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:25:41.685Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

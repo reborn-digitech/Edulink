@@ -300,6 +300,766 @@
       "generatedAt": "2026-10-23T01:14:46.601Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the main reason Nitu was given a glucose drip?",
+      "choices": [
+        "To give her energy",
+        "To clean her stomach",
+        "To make her vomit",
+        "To help her sleep"
+      ],
+      "answerIndex": 0,
+      "solution": "Glucose is a source of energy for the body, and when someone is too weak to eat or drink, a glucose drip provides necessary energy directly into the bloodstream. The other options—cleaning the stomach, making someone vomit, or helping them sleep—are unrelated to the function of glucose. Therefore, the main reason for the glucose drip was to give her energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "नितू को ग्लूकोज ड्रिप क्यों दिया गया था?",
+          "choices": [
+            "उसे ऊर्जा देने के लिए",
+            "उसका पेट साफ करने के लिए",
+            "उसे उल्टी कराने के लिए",
+            "उसे सोने में मदद करने के लिए"
+          ],
+          "solution": "ग्लूकोज शरीर के लिए ऊर्जा का स्रोत होता है, और जब कोई व्यक्ति खाने या पीने में बहुत कमजोर हो जाता है, तो ग्लूकोज ड्रिप रक्त में सीधे आवश्यक ऊर्जा प्रदान करता है। अन्य विकल्पों- पेट को साफ करना, किसी को उल्टी कराना या उसे सोने में मदद करना- ग्लूकोज के कार्य से संबंधित नहीं हैं। इसलिए, ग्लूकोज ड्रिप का मुख्य कारण उसे ऊर्जा देना रहा।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "नितूला ग्लुकोज ड्रिप का देण्यात आला?",
+          "choices": [
+            "तिला ऊर्जा देण्यासाठी",
+            "तिच्या आतड्याची शुद्धता करण्यासाठी",
+            "तिला उलटी करण्यासाठी",
+            "तिला झोप घालण्यासाठी"
+          ],
+          "solution": "ग्लुकोज शरीराला ऊर्जेचा स्रोत आहे, आणि जेव्हा कोणी खाण्यासाठी किंवा पिण्यासाठी खूप कमजोर असतो तेव्हा ग्लुकोज ड्रिप रक्तात थेट आवश्यक ऊर्जा पुरवतो. इतर विकल्प - आतड्याची शुद्धता करणे, उलटी करणे किंवा झोप घालणे - ग्लुकोजच्या कार्याशी संबंधित नाहीत. म्हणूनच ग्लुकोज ड्रिप देण्याचा मुख्य कारण तिला ऊर्जा देणे होता.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate medical terminology commonly found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the purpose of a glucose drip with cleaning the stomach",
+        "Thinks the glucose drip causes vomiting",
+        "Believes the glucose drip helps in sleeping"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the glucose drip is clearly intended to provide energy. The other options reflect common misconceptions about medical treatments.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why did Dr. Beaumont do experiments on Martin’s stomach?",
+      "choices": [
+        "To find out how food is digested",
+        "To treat Martin’s wound",
+        "To study the human heart",
+        "To learn about the human brain"
+      ],
+      "answerIndex": 0,
+      "solution": "Dr. Beaumont conducted experiments on Martin’s stomach to investigate the process of food digestion. This was because he wanted to understand how the stomach breaks down food, making the correct answer 'To find out how food is digested.' The other options, such as treating a wound or studying the heart or brain, are unrelated to the actual purpose of the experiments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डॉ. बीमंट ने मार्टिन के पेट पर प्रयोग क्यों किए?",
+          "choices": [
+            "खाद्य पदार्थ के पाचन का पता लगाने के लिए",
+            "मार्टिन के घाव का उपचार करने के लिए",
+            "मानव हृदय का अध्ययन करने के लिए",
+            "मानव मस्तिष्क के बारे में जानने के लिए"
+          ],
+          "solution": "डॉ. बीमंट ने मार्टिन के पेट पर प्रयोग किए क्योंकि वह खाद्य पदार्थ के पाचन की प्रक्रिया का अध्ययन करना चाहते थे। इसके कारण वह यह समझना चाहते थे कि पेट खाद्य पदार्थ को कैसे तोड़ता है, इसलिए सही उत्तर 'खाद्य पदार्थ के पाचन का पता लगाने के लिए' है। अन्य विकल्प, जैसे घाव का उपचार करना या हृदय या मस्तिष्क का अध्ययन करना, प्रयोग के वास्तविक उद्देश्य से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डॉ. बीमॉन्टने मार्टिनच्या आतड्यावर प्रयोग का केले?",
+          "choices": [
+            "खाद्याचे पाचन कसे होते ते शोधण्यासाठी",
+            "मार्टिनच्या जखमेचे उपचार करण्यासाठी",
+            "मानवी हृदयाचा अभ्यास करण्यासाठी",
+            "मानवी मेंदूबद्दल शिकण्यासाठी"
+          ],
+          "solution": "डॉ. बीमॉन्टने मार्टिनच्या आतड्यावर प्रयोग करून खाद्याच्या पाचनाच्या प्रक्रियेचा अभ्यास केला. हे कारण त्याने जाणून घेण्याचा इच्छा होती की आतड्याने खाद्याचे पाचन कसे करते, ज्यमुळे योग्य उत्तर 'खाद्याचे पाचन कसे होते ते शोधण्यासाठी' असल्याचे दिसते. इतर विकल्प, जसे की जखमेचे उपचार करणे किंवा हृदय किंवा मेंदूचा अभ्यास करणे, या प्रयोगाच्या वास्तविक उद्देशाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the experiment was about treating the wound",
+        "Confuses the stomach with the heart",
+        "Mistakenly believes the experiments were about the brain"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The author's reasoning aligns with the correct interpretation of the passage.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you were to play the game with a friend, what would you do to make it harder for them to guess the food?",
+      "choices": [
+        "Cover their nose",
+        "Let them smell the food",
+        "Tell them the name",
+        "Give them a spoonful"
+      ],
+      "answerIndex": 0,
+      "solution": "Covering the nose would make it harder to guess the food because smell plays a key role in identifying tastes. Letting someone smell the food, telling them the name, or giving them a spoonful would all provide clues that make guessing easier.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर आप किसी दोस्त के साथ खेल रहे हों, तो उनके खाने के भोजन को अनुमान लगाना कठिन करने के लिए आप क्या करेंगे?",
+          "choices": [
+            "उनकी नाक ढक दें",
+            "उन्हें खाने की गंध महसूस करने दें",
+            "उन्हें नाम बता दें",
+            "उन्हें एक चम्मच खाना दें"
+          ],
+          "solution": "नाक ढक देना भोजन के अनुमान लगाना कठिन बना देगा क्योंकि गंध के बिना स्वाद की पहचान करना कठिन होता है। खाने की गंध महसूस करने देना, नाम बताना या एक चम्मच खाना देना सभी अनुमान लगाने में सुविधा प्रदान करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect in the Hindi context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्ही एका मित्रासोबत खेळ करत असाल, तर त्यांना खाद्यपदार्थ ओळखण्यास अवघड करण्यासाठी तुम्ही काय कराल?",
+          "choices": [
+            "त्यांचे नाक बंद करा",
+            "त्यांना खाद्यपदार्थ घासण्याची परवानगी द्या",
+            "त्यांना नाव सांगा",
+            "त्यांना एक चमचा द्या"
+          ],
+          "solution": "नाक बंद करणे खाद्यपदार्थ ओळखण्यास अवघड करेल कारण घास ओळखण्याच्या भावना खूप महत्वाची आहे. खाद्यपदार्थ घासण्याची परवानगी देणे, नाव सांगणे किंवा चमचा देणे यामुळे ओळखणे सोपे होईल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks smelling is a way to make guessing easier, not harder",
+        "would give away the food",
+        "is the normal way to play"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Cover their nose), as it aligns with the passage's explanation that covering the nose makes guessing harder. The other options are correctly identified as making it easier to guess.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to food after it is swallowed?",
+      "choices": [
+        "It goes to the stomach",
+        "It goes to the brain",
+        "It goes to the lungs",
+        "It goes to the eyes"
+      ],
+      "answerIndex": 0,
+      "solution": "After being swallowed, food travels through the esophagus to the stomach, where it is further broken down. The brain, lungs, and eyes are not part of the digestive system and do not process food. Therefore, the correct answer is that it goes to the stomach.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "खाना निगल लेने के बाद क्या होता है?",
+          "choices": [
+            "यह पेट में जाता है",
+            "यह मस्तिष्क में जाता है",
+            "यह फेफड़ों में जाता है",
+            "यह आंखों में जाता है"
+          ],
+          "solution": "निगले जाने के बाद खाना एसोफेगस के माध्यम से पेट में जाता है, जहां यह आगे टूट जाता है। मस्तिष्क, फेफड़े और आंखें पाचन तंत्र के हिस्से नहीं हैं और खाना को संसाधित नहीं करते। इसलिए सही उत्तर यह है कि यह पेट में जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for anatomical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पाणी घेतल्यानंतर काय होते?",
+          "choices": [
+            "ते तोंडात जाते",
+            "ते मेंदूत जाते",
+            "ते फुफ्फुसात जाते",
+            "ते डोळ्यात जाते"
+          ],
+          "solution": "खाद्य पाणी घेतल्यानंतर ते अन्ननालातून तोंडात जाते, जेथे ते अधिक तुकडे होते. मेंदू, फुफ्फुस आणि डोळे पाचक प्रणालीचा भाग नाहीत आणि खाद्याचे पाचन करत नाहीत. म्हणून, खाद्य पाणी घेतल्यानंतर ते तोंडात जाते हे बरोबर उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation of the question has a different correct answer (option 1) than the English original (option 0). The solution also incorrectly states that food goes to the mouth after being swallowed, which is not accurate. The other options are correctly translated and still wrong.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes the brain controls digestion",
+        "refers to an organ not involved in digestion",
+        "refers to an organ not involved in digestion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as food travels to the stomach after being swallowed. The other options are clearly not involved in digestion, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a person has vomiting and loose motions, why is a sugar and salt solution given?",
+      "choices": [
+        "To make them feel better immediately",
+        "To replace lost fluids and minerals",
+        "To make them sleepy",
+        "To increase their appetite"
+      ],
+      "answerIndex": 1,
+      "solution": "A sugar and salt solution is given to replace fluids and minerals lost due to vomiting and loose motions, which helps prevent dehydration. The other options do not address the physiological need for rehydration and electrolyte balance. There is no scientific basis for the solution making someone feel better immediately, sleepy, or increasing appetite.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक व्यक्ति को उल्टी और दस्त होते हैं, तो उसे शर्बत और नमक का घोल क्यों दिया जाता है?",
+          "choices": [
+            "उन्हें तुरंत अच्छा महसूस हो जाए",
+            "हानि हुए द्रव और खनिज की पूर्ति करने के लिए",
+            "उन्हें नींद आ जाए",
+            "उनकी भूख बढ़ाने के लिए"
+          ],
+          "solution": "शर्बत और नमक के घोल को उल्टी और दस्त के कारण हानि हुए द्रव और खनिज की पूर्ति के लिए दिया जाता है, जो डीहाइड्रेशन को रोकता है। अन्य विकल्प शारीरिक आवश्यकता के लिए जल-संतुलन और इलेक्ट्रोलाइट संतुलन के लिए उचित नहीं हैं। घोल के कारण किसी को तुरंत अच्छा महसूस होने, नींद आने या भूख बढ़ने के वैज्ञानिक आधार नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला वाढीव उलट्या आणि अपघात असतील तर त्यांना शर्करा आणि लवणाचे द्रावण का दिले जाते?",
+          "choices": [
+            "त्यांना आत्ताच चांगले वाटू देण्यासाठी",
+            "हरवलेले द्रव आणि खनिज पुन्हा भरून देण्यासाठी",
+            "त्यांना झोपवून देण्यासाठी",
+            "त्यांच्या आहार इच्छेला वाढवण्यासाठी"
+          ],
+          "solution": "शर्करा आणि लवणाचे द्रावण उलट्या आणि अपघातामुळे हरवलेले द्रव आणि खनिज पुन्हा भरून देण्यासाठी दिले जाते, जे निर्जलीकरण टाळण्यास मदत करते. इतर विकल्प द्रव आणि इलेक्ट्रोलाइट संतुलनाच्या शारीरिक आवश्यकतेला जुमानत नाहीत. द्रावणामुळे व्यक्ती आत्ताच चांगले वाटणे, झोपणे किंवा आहार इच्छा वाढवण्याचे वैज्ञानिक मूळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the solution makes them feel better immediately",
+        null,
+        "Believes the solution makes them sleepy",
+        "Assumes the solution increases appetite"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the sugar and salt solution is used to replace lost fluids and minerals during vomiting and diarrhea. The other options represent common misconceptions about the purpose of the solution.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What happens to the taste of food when you chew it many times?",
+      "choices": [
+        "It changes",
+        "It stays the same",
+        "It becomes weaker",
+        "It becomes stronger"
+      ],
+      "answerIndex": 0,
+      "solution": "When food is chewed many times, the enzymes in saliva begin to break down the food, which can alter its taste. This process can make the food taste sweeter or change in flavor, which is why the taste changes. The other options do not align with how the chemical breakdown of food affects taste perception.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "खाना बार-बार कुचलने पर इसके स्वाद पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बदल जाता है",
+            "यह एक ही रहता है",
+            "यह कमजोर हो जाता है",
+            "यह मजबूत हो जाता है"
+          ],
+          "solution": "जब खाना बार-बार कुचला जाता है, तो लार में एंजाइम खाने के टुकड़ों के टूटने शुरू कर देते हैं, जो इसके स्वाद को बदल सकते हैं। इस प्रक्रिया के कारण खाना मीठा या स्वाद में बदल सकता है, जिसके कारण स्वाद बदल जाता है। अन्य विकल्प खाने के रासायनिक टूटने के कारण स्वाद की धारणा पर कैसे प्रभाव डालते हैं, इसके अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पदार्थाचा स्वाद जेव्हा तुम्ही तो जास्त वेळ चावता तेव्हा काय होतो?",
+          "choices": [
+            "तो बदलतो",
+            "तो एकसारखा रहातो",
+            "तो कमी होतो",
+            "तो जास्त होतो"
+          ],
+          "solution": "खाद्य पदार्थ जास्त वेळ चावल्यास, लाळेतील एन्झाइम्स खाद्याचे विघटन सुरू करतात, जे त्याचा स्वाद बदलू शकते. हा प्रक्रिया खाद्याचा स्वाद खारट बनवू शकते किंवा त्याचा स्वाद बदलू शकते, ज्यामुळे स्वाद बदलतो. इतर विकल्प खाद्याच्या रासायनिक विघटनामुळे स्वाद ग्रहणावर होणाऱ्या प्रभावाशी संगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not consider the effect of chewing",
+        "student thinks repeated chewing reduces taste intensity",
+        "students think taste intensifies with more chewing due to increased saliva production"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the passage implies the taste changes with repeated chewing, supporting option 0. The reasons for the other options align with common misconceptions about taste perception during chewing.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Why might someone tell you to hold your nose before taking medicine?",
+      "choices": [
+        "To avoid tasting it",
+        "To make it taste better",
+        "To make it smell better",
+        "To make it easier to swallow"
+      ],
+      "answerIndex": 0,
+      "solution": "Holding your nose before taking medicine can help avoid tasting it because the sense of taste is closely linked to the sense of smell. When you hold your nose, you block the odor molecules from reaching the olfactory receptors, which reduces the overall flavor perception. The other options are incorrect because they do not accurately reflect how the senses of taste and smell interact.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्योंकि किसी व्यक्ति ने दवा लेने से पहले अपनी नाक पकड़ने के लिए कहा सकता है?",
+          "choices": [
+            "इसका स्वाद बचाने के लिए",
+            "इसका स्वाद बेहतर बनाने के लिए",
+            "इसकी गंध बेहतर बनाने के लिए",
+            "इसे निगलने में सुविधा बनाने के लिए"
+          ],
+          "solution": "दवा लेने से पहले नाक पकड़ने से इसका स्वाद बचाने में मदद मिल सकती है क्योंकि स्वाद की भांति गंध की भांति अंग भी घनिष्ठ रूप से जुड़े हुए हैं। जब आप अपनी नाक पकड़ते हैं, तो आप गंध के अणुओं को गंध ग्राहकों तक पहुंचने से रोक देते हैं, जो स्वाद की कुल अनुभूति को कम कर देता है। अन्य विकल्प गलत हैं क्योंकि वे स्वाद और गंध की भांति अंगों के परस्पर क्रियाओं को सही ढंग से नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology for senses of taste and smell.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "औषध घेण्यापूर्वी तुम्हाला नाक धरण्यास सांगितले जाऊ शकते कारण काय?",
+          "choices": [
+            "त्याचा छाप टाळण्यासाठी",
+            "त्याचा छाप चांगला वाटावा म्हणून",
+            "त्याचा वास चांगला वाटावा म्हणून",
+            "त्याचा निरोध करण्यासाठी"
+          ],
+          "solution": "औषध घेण्यापूर्वी नाक धरणे त्याचा छाप टाळण्यास मदत करू शकते कारण छाप आणि वास हे एकमेकांशी जवळ जुळलेले आहेत. जेव्हा तुम्ही नाक धरता तेव्हा तुम्ही वासाच्या अणूंना घेण्यापासून रोखता, जे छापाच्या ज्ञानाला कमी करते. इतर विकल्प चुकीचे आहेत कारण ते छाप आणि वासाच्या ज्ञानाच्या परस्पर संबंधांचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for taste and smell.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "assumes holding the nose improves taste",
+        "assumes holding the nose improves smell",
+        "assumes holding the nose improves swallowing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as holding the nose before taking medicine can reduce the ability to taste it, which aligns with the reasoning in the author's solution. The other options reflect common misconceptions about the effects of holding the nose.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Based on the table of digestion times, which food item takes the least time to digest in the stomach?",
+      "choices": [
+        "Raw egg",
+        "Boiled milk",
+        "Half boiled egg",
+        "Unboiled milk"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the table, boiled milk takes 2 hours to digest in the stomach, which is the shortest time listed. The other options take longer, so the correct answer is boiled milk. The table shows the time taken for digestion in the stomach, which is the key detail to focus on.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "टेबल के आधार पर, पाचन के समय के आधार पर, पेट में सबसे कम समय में पचने वाला भोजन कौन सा है?",
+          "choices": [
+            "कच्चा अंडा",
+            "उबला दूध",
+            "आधा उबला अंडा",
+            "अउबला दूध"
+          ],
+          "solution": "टेबल के अनुसार, उबला दूध पेट में 2 घंटे में पचता है, जो सूची में सबसे कम समय है। अन्य विकल्प अधिक समय लेते हैं, इसलिए सही उत्तर उबला दूध है। टेबल में पाचन के लिए लिया गया समय दिखाया गया है, जो ध्यान केंद्रित करने के लिए महत्वपूर्ण विवरण है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पचन काळाच्या टेबल वरून, आतड्यात चांगल्या प्रकारे पचणारा खाद्य पदार्थ कोणता आहे?",
+          "choices": [
+            "अंडे",
+            "उकडलेले दूध",
+            "अंडे उकडलेले",
+            "अंडे नसलेले दूध"
+          ],
+          "solution": "टेबल नुसार, उकडलेले दूध आतड्यात 2 तास पचते, जे नोंदवलेल्या सर्वात लहान काळ आहे. इतर पर्याय लांब काळ पचतात, म्हणून उकडलेले दूध हा योग्य उत्तर आहे. टेबलमध्ये आतड्यात पचन काळ दर्शविला गेला आहे, जो मुख्य विवरण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for digestion and food items.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses raw egg because it is raw",
+        null,
+        "Selects half boiled egg due to its texture",
+        "Picks unboiled milk for its liquid form"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The reasoning is sound, as boiled milk is indeed the fastest to digest according to the table.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap103.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: From Tasting to Digesting"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:45:12.374Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

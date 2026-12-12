@@ -2566,6 +2566,1387 @@
       "generatedAt": "2026-10-22T19:08:35.030Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a basic salt?",
+      "choices": [
+        "Sodium chloride",
+        "Sodium hydroxide",
+        "Calcium hydroxide",
+        "Sodium hydrogen carbonate"
+      ],
+      "answerIndex": 3,
+      "solution": "Sodium hydrogen carbonate is a basic salt because it is alkaline and can neutralise excess acid in the stomach. Sodium chloride is a neutral salt, sodium hydroxide is a strong base, and calcium hydroxide is a strong base, not a salt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक क्षारीय लवण है?",
+          "choices": [
+            "सोडियम क्लोराइड",
+            "सोडियम हाइड्रॉक्साइड",
+            "कैल्शियम हाइड्रॉक्साइड",
+            "सोडियम हाइड्रोजन कार्बोनेट"
+          ],
+          "solution": "सोडियम हाइड्रोजन कार्बोनेट एक क्षारीय लवण है क्योंकि यह क्षारीय होता है और पेट में अतिरिक्त अम्ल को उदासीन कर सकता है। सोडियम क्लोराइड एक उदासीन लवण है, सोडियम हाइड्रॉक्साइड एक मजबूत क्षार है और कैल्शियम हाइड्रॉक्साइड एक मजबूत क्षार है, लवण नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for chemistry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक आधानी लवण आहे?",
+          "choices": [
+            "सोडियम क्लोराइड",
+            "सोडियम हायड्रॉक्साइड",
+            "कॅल्शियम हायड्रॉक्साइड",
+            "सोडियम हायड्रोजन कार्बोनेट"
+          ],
+          "solution": "सोडियम हायड्रोजन कार्बोनेट एक आधानी लवण आहे कारण ते क्षारीय आहे आणि आतड्यात अतिरिक्त अम्ल निरोगी करू शकते. सोडियम क्लोराइड एक उदासीन लवण आहे, सोडियम हायड्रॉक्साइड एक तीव्र क्षार आहे आणि कॅल्शियम हायड्रॉक्साइड एक तीव्र क्षार आहे, लवण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for chemical compounds.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a base with a salt",
+        "Confuses a base with a salt",
+        "Confuses a base with a salt",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is sodium hydrogen carbonate (option 3), which is a basic salt. The other options are either strong bases (sodium hydroxide, calcium hydroxide) or a neutral salt (sodium chloride). The author's reasoning is sound, and the misconceptions described are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 16,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.4 MORE ABOUT SAL2.4 MORE ABOUT SALTS2.4 MORE ABOUT SALTS",
+            "2.4.3 Chemicals from Common Salt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 17,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.4 MORE ABOUT SAL2.4 MORE ABOUT SALTS2.4 MORE ABOUT SALTS",
+            "2.4.4 Are the Crystals of Salts really Dry?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 18,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.4 MORE ABOUT SAL2.4 MORE ABOUT SALTS2.4 MORE ABOUT SALTS",
+            "What you have learnt"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the pH of a neutral solution?",
+      "choices": [
+        "0",
+        "7",
+        "14",
+        "1"
+      ],
+      "answerIndex": 1,
+      "solution": "The pH of a neutral solution is 7 because this is the midpoint of the pH scale, where the concentration of hydrogen ions equals the concentration of hydroxide ions. Values below 7 indicate acidity, and values above 7 indicate basicity. Therefore, 7 is the correct answer, while 0, 14, and 1 represent highly acidic or basic solutions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उदासीन घोल का pH क्या होता है?",
+          "choices": [
+            "0",
+            "7",
+            "14",
+            "1"
+          ],
+          "solution": "एक उदासीन घोल का pH 7 होता है क्योंकि यह pH पैमाने के मध्य बिंदु होता है, जहां हाइड्रोजन आयनों की सांद्रता हाइड्रॉक्साइड आयनों की सांद्रता के बराबर होती है। 7 से कम मान अम्लीयता को दर्शाते हैं, और 7 से अधिक मान क्षारीयता को दर्शाते हैं। इसलिए, 7 सही उत्तर है, जबकि 0, 14 और 1 बहुत अम्लीय या क्षारीय घोलों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms like 'pH', 'hydrogen ions', 'hydroxide ions', 'acidic', and 'basic' are correctly translated using standard Hindi scientific vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका उदासीन द्रावणाचा pH किती असतो?",
+          "choices": [
+            "0",
+            "7",
+            "14",
+            "1"
+          ],
+          "solution": "उदासीन द्रावणाचा pH 7 असतो कारण हा pH मापक्रमाच्या मध्यावर असतो, जेथे हायड्रोजन आयनांची एकाग्रता हायड्रॉक्साइड आयनांच्या एकाग्रतेसारखी असते. 7 खालील मूल्ये अम्लीयता दर्शवतात आणि 7 वरच्या मूल्यांनी क्षारीयता दर्शवली जाते. म्हणूनच 7 हा योग्य उत्तर असतो, तर 0, 14 आणि 1 हे उच्च अम्लीय किंवा क्षारीय द्रावणांचे निरूपण करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the pH of an acidic solution with a neutral one",
+        null,
+        "Confuses pH of base with pH of neutral solution",
+        "A student might confuse pH with the number of hydrogen ions, thinking it's the same as the concentration of H+ ions."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 7, which is the standard pH of a neutral solution. The author's reasoning for the distractors aligns with common misconceptions about pH values.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?",
+            "Know? Do You"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.3 HOW STRONG ARE ACID OR BASE SOLUTIONS?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.3 HOW STRONG ARE ACID OR BASE SOLUTIONS?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 11,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.3 HOW STRONG ARE ACID OR BASE SOLUTIONS?",
+            "2.3.1 Impor2.3.1 Importance of pH in Ever2.3.1 Importance of pH in Evertance of pH in Everyday Lifetance of pH in Everyday Life"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a natural indicator that changes colour in acidic and basic solutions?",
+      "choices": [
+        "Phenolphthalein",
+        "Methyl orange",
+        "Turmeric",
+        "Litmus"
+      ],
+      "answerIndex": 3,
+      "solution": "Litmus is a natural indicator extracted from lichen and is commonly used to determine if a solution is acidic or basic. Phenolphthalein and methyl orange are synthetic indicators, while turmeric is an example of an olfactory indicator. The correct answer is litmus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक प्राकृतिक संकेतक है जो अम्लीय एवं क्षारीय विलयन में रंग बदल देता है?",
+          "choices": [
+            "फीनॉल्फथेलीन",
+            "मेथिल ऑरेंज",
+            "हल्दी",
+            "लिटमस"
+          ],
+          "solution": "लिटमस एक प्राकृतिक संकेतक है जो लाइकेन से निकाला जाता है और यह निर्धारित करने के लिए उपयोग किया जाता है कि क्या विलयन अम्लीय या क्षारीय है। फीनॉल्फथेलीन और मेथिल ऑरेंज संश्लेषित संकेतक हैं, जबकि हल्दी एक गंध संकेतक का उदाहरण है। सही उत्तर लिटमस है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक अल्कली आणि अम्लीय द्रावणांमध्ये रंग बदलणारा प्राकृतिक संकेतक आहे?",
+          "choices": [
+            "फिनॉल्थॅलिन",
+            "मेथिल ऑरेंज",
+            "हिरडा",
+            "लिटमस"
+          ],
+          "solution": "लिटमस हा लाइकेनमधून खासगी केलेला प्राकृतिक संकेतक आहे आणि एका द्रावणाच्या अम्लीय किंवा अल्कली असण्याचे निर्धार करण्यासाठी सामान्यतः वापरला जातो. फिनॉल्थॅलिन आणि मेथिल ऑरेंज हे संश्लेषित संकेतक आहेत, तर हिरडा हा गंधीय संकेतकाचा एक उदाहरण आहे. योग्य उत्तर लिटमस आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses synthetic indicators with natural ones",
+        "Confuses synthetic indicators with natural ones",
+        "Confuses olfactory indicators with colour-changing indicators",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies litmus as the natural indicator. The reasoning about synthetic vs. olfactory indicators is accurate and matches common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.3 How do Metal Carbonates and Metal",
+            "Hydrogencarbonates React with Acids?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of bases?",
+      "choices": [
+        "Taste sour",
+        "Turn red litmus blue",
+        "React with metals to produce hydrogen gas",
+        "Turn phenolphthalein pink"
+      ],
+      "answerIndex": 1,
+      "solution": "Bases turn red litmus blue, which is a characteristic property. Sour taste and reaction with metals to produce hydrogen gas are properties of acids. Phenolphthalein turns pink in basic solutions, which is another indicator property.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा क्षार का गुण है?",
+          "choices": [
+            "तीखा स्वाद होता है",
+            "लाल लिटमस को नीला कर देता है",
+            "धातुओं के साथ हाइड्रोजन गैस उत्पन्न करने के लिए अभिक्रिया करता है",
+            "फीनॉल्थैलीन को गुलाबी कर देता है"
+          ],
+          "solution": "क्षार लाल लिटमस को नीला कर देते हैं, जो एक विशेषता है। तीखा स्वाद और धातुओं के साथ हाइड्रोजन गैस उत्पन्न करने के लिए अभिक्रिया करना अम्लों के गुण हैं। फीनॉल्थैलीन क्षारीय विलयन में गुलाबी हो जाता है, जो एक अन्य सूचक का गुण है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अम्लांचे गुणधर्म आहे?",
+          "choices": [
+            "ती खरबदमास असतात",
+            "ते लाल लिटमसला निळे करतात",
+            "धातूंसह प्रतिक्रिया करून हायड्रोजन वायू तयार करतात",
+            "फिनॉल्थॅलिनला गुलाबी करतात"
+          ],
+          "solution": "अम्ल लाल लिटमसला निळे करतात, हे एक वैशिष्ट्य गुणधर्म आहे. खरबदमास असणे आणि धातूंसह प्रतिक्रिया करून हायड्रोजन वायू तयार करणे हे अम्लांचे गुणधर्म आहेत. फिनॉल्थॅलिन अम्लीय द्रावणात गुलाबी होते, हे एक इंडिकेटर गुणधर्म आहे.",
+          "imageAlt": null,
+          "critique": "The question and options are reversed in meaning (asking about acids instead of bases). The key is also incorrect. The solution incorrectly states that acids turn red litmus blue, which is false.",
+          "flag": "translation critique: meaning changed; not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of acids with bases",
+        null,
+        "Confuses properties of acids with bases",
+        "Confuses properties of acids with bases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as bases turn red litmus blue. The other options are properties of acids (sour taste, reaction with metals) or correct for bases (phenolphthalein), but the author's reasoning for option 3 is misleading. The solution is sound, but the reasoning for option 3 is not fully accurate.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.3 How do Metal Carbonates and Metal",
+            "Hydrogencarbonates React with Acids?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a neutralisation reaction?",
+      "choices": [
+        "Reaction of copper oxide with dilute hydrochloric acid",
+        "Reaction of magnesium with dilute hydrochloric acid",
+        "Reaction of sodium chloride with silver nitrate",
+        "Reaction of sodium hydroxide with dilute hydrochloric acid"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is the reaction of sodium hydroxide with dilute hydrochloric acid because it is a classic example of a neutralisation reaction where an acid and a base react to form a salt and water. The reaction of copper oxide with dilute hydrochloric acid is a reaction between a base and an acid, but it is not a neutralisation reaction as it involves a metal oxide. The reaction of magnesium with dilute hydrochloric acid is a reaction between a metal and an acid, which produces hydrogen gas and a salt. The reaction of sodium chloride with silver nitrate is a precipitation reaction, not a neutralisation reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी उदासीनीकरण अभिक्रिया है?",
+          "choices": [
+            "तनु हाइड्रोक्लोरिक अम्ल के साथ कॉपर ऑक्साइड की अभिक्रिया",
+            "तनु हाइड्रोक्लोरिक अम्ल के साथ मैग्नीशियम की अभिक्रिया",
+            "सोडियम क्लोराइड के साथ एगर नाइट्रेट की अभिक्रिया",
+            "तनु हाइड्रोक्लोरिक अम्ल के साथ सोडियम हाइड्रॉक्साइड की अभिक्रिया"
+          ],
+          "solution": "सही उत्तर सोडियम हाइड्रॉक्साइड की तनु हाइड्रोक्लोरिक अम्ल के साथ अभिक्रिया है क्योंकि यह एक उदासीनीकरण अभिक्रिया का पारंपरिक उदाहरण है जहां अम्ल एवं क्षार एक दूसरे से अभिक्रिया करके लवण एवं जल बनाते हैं। कॉपर ऑक्साइड की तनु हाइड्रोक्लोरिक अम्ल के साथ अभिक्रिया एक क्षार एवं अम्ल के बीच अभिक्रिया है, लेकिन यह उदासीनीकरण अभिक्रिया नहीं है क्योंकि यह धातु ऑक्साइड के साथ अभिक्रिया है। मैग्नीशियम की तनु हाइड्रोक्लोरिक अम्ल के साथ अभिक्रिया एक धातु एवं अम्ल के बीच अभिक्रिया है, जो हाइड्रोजन गैस एवं लवण बनाती है। सोडियम क्लोराइड की एगर नाइट्रेट के साथ अभिक्रिया एक अवक्षेपण अभिक्रिया है, उदासीनीकरण अभिक्रिया नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as per Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उदासीनीकरण अभिक्रिया आहे?",
+          "choices": [
+            "ताम्र ऑक्साइडची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया",
+            "मॅग्नेशियमची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया",
+            "सोडियम क्लोराइडची अॅगर नाइट्रेटशी अभिक्रिया",
+            "सोडियम हायड्रॉक्साइडची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया"
+          ],
+          "solution": "सोडियम हायड्रॉक्साइडची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया ही उदासीनीकरण अभिक्रियेचे एक शास्त्रीय उदाहरण आहे जेथे अॅसिड आणि क्षार एकमेकांशी अभिक्रिया करून लवण आणि पाणी तयार करतात. ताम्र ऑक्साइडची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया ही अॅसिड आणि क्षार यांच्यातील अभिक्रिया असली तरी ती उदासीनीकरण अभिक्रिया नाही कारण ती धातू ऑक्साइडशी अभिक्रिया करते. मॅग्नेशियमची दुर्बल हायड्रोक्लोरिक अॅसिडशी अभिक्रिया ही धातू आणि अॅसिड यांच्यातील अभिक्रिया असून हायड्रोजन वायू आणि लवण तयार करते. सोडियम क्लोराइडची अॅगर नाइट्रेटशी अभिक्रिया ही उदासीनीकरण अभिक्रिया नसून अवक्षेपण अभिक्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a metal oxide reaction with a neutralisation reaction",
+        "Confuses a metal-acid reaction with a neutralisation reaction",
+        "Confuses a precipitation reaction with a neutralisation reaction",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the neutralisation reaction as the one between an acid and a base, producing a salt and water. The author's reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.4 How do Acids and Bases React with each other?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.5 Reaction of Metallic Oxides with Acids"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.6 Reaction of a Non-metallic Oxide with Base"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic of acids?",
+      "choices": [
+        "They turn red litmus paper blue",
+        "They have a bitter taste",
+        "They produce hydroxide ions in water",
+        "They produce hydrogen ions in water"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that acids produce hydrogen ions in water. This is because acids generate H⁺ ions when dissolved in water, which are responsible for their acidic properties. The statement about turning red litmus paper blue is incorrect because acids turn blue litmus paper red. The statement about a bitter taste is incorrect because bases have a bitter taste. The statement about producing hydroxide ions is incorrect because bases produce hydroxide ions, not acids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अम्लों का गुण है?",
+          "choices": [
+            "वे लाल लिटमस के कागज को नीला कर देते हैं",
+            "वे एक कड़वा स्वाद रखते हैं",
+            "वे पानी में हाइड्रॉक्साइड आयन उत्पन्न करते हैं",
+            "वे पानी में हाइड्रोजन आयन उत्पन्न करते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि अम्ल पानी में हाइड्रोजन आयन उत्पन्न करते हैं। यह इसलिए है क्योंकि अम्ल पानी में घुलकर H⁺ आयन उत्पन्न करते हैं, जो उनके अम्लीय गुणों के लिए उत्तरदायी होते हैं। लाल लिटमस के कागज को नीला करने का कथन गलत है क्योंकि अम्ल नीले लिटमस के कागज को लाल कर देते हैं। कड़वा स्वाद का कथन गलत है क्योंकि क्षार एक कड़वा स्वाद रखते हैं। हाइड्रॉक्साइड आयन उत्पन्न करने का कथन गलत है क्योंकि क्षार हाइड्रॉक्साइड आयन उत्पन्न करते हैं, अम्ल नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अम्लांचे वैशिष्ट्य आहे?",
+          "choices": [
+            "ते लाल लिटमस कागद नील करतात",
+            "त्यांचा तीखट स्वाद असतो",
+            "ते पाण्यात हायड्रॉक्साइड आयॉन तयार करतात",
+            "ते पाण्यात हायड्रोजन आयॉन तयार करतात"
+          ],
+          "solution": "अम्ल पाण्यात हायड्रोजन आयॉन तयार करतात. हे कारण अम्ल पाण्यात विरघळल्यावर H⁺ आयॉन तयार करतात, जे अम्लीय गुणधर्मांसाठी जबाबदार आहेत. लाल लिटमस कागद नील करतात असे विधान अयोग्य आहे कारण अम्ल नील लिटमस कागद लाल करतात. तीखट स्वाद असतो असे विधान अयोग्य आहे कारण बेस चा तीखट स्वाद असतो. हायड्रॉक्साइड आयॉन तयार करतात असे विधान अयोग्य आहे कारण बेस हायड्रॉक्साइड आयॉन तयार करतात, अम्ल नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of acids with that of bases on litmus paper",
+        "Misunderstands the taste of acids",
+        "Confuses the ions produced by acids with those produced by bases",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as acids produce hydrogen ions in water. The other options are incorrect due to common misconceptions about acid properties.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.4 How do Acids and Bases React with each other?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.5 Reaction of Metallic Oxides with Acids"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.6 Reaction of a Non-metallic Oxide with Base"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following reactions correctly represents the reaction between an acid and a metal?",
+      "choices": [
+        "Acid + Metal → Salt + Oxygen gas",
+        "Acid + Metal → Salt + Hydrogen gas",
+        "Acid + Metal → Salt + Carbon dioxide",
+        "Acid + Metal → Salt + Water"
+      ],
+      "answerIndex": 1,
+      "solution": "Acids react with metals to form a salt and hydrogen gas. This is a fundamental chemical property of acids. The other options do not represent the correct products of such a reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी अभिक्रिया अम्ल और धातु के बीच अभिक्रिया को सही ढंग से दर्शाती है?",
+          "choices": [
+            "अम्ल + धातु → लवण + ऑक्सीजन गैस",
+            "अम्ल + धातु → लवण + हाइड्रोजन गैस",
+            "अम्ल + धातु → लवण + कार्बन डाइऑक्साइड",
+            "अम्ल + धातु → लवण + जल"
+          ],
+          "solution": "अम्ल धातुओं के साथ लवण और हाइड्रोजन गैस बनाते हैं। यह अम्ल के एक मूलभूत रासायनिक गुण है। अन्य विकल्प ऐसी अभिक्रिया के सही उत्पादों का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता रासायनिक अभिक्रिया अम्ल आणि धातूच्या प्रतिक्रियेचे योग्य रूपाने प्रतिनिधित्व करते?",
+          "choices": [
+            "अम्ल + धातू → लवण + ऑक्सीजन वायू",
+            "अम्ल + धातू → लवण + हायड्रोजन वायू",
+            "अम्ल + धातू → लवण + कार्बन डायऑक्साइड",
+            "अम्ल + धातू → लवण + पाणी"
+          ],
+          "solution": "अम्ल धातूंसह लवण आणि हायड्रोजन वायू तयार करतात. हे अम्लांच्या मूलभूत रासायनिक गुणधर्मांपैकी एक आहे. इतर विकल्प अशा प्रतिक्रियेचे योग्य उत्पादन प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly associates acid-metal reactions with oxygen gas",
+        null,
+        "Confuses the reaction products with other acid reactions",
+        "Confuses the reaction of acid with carbonate with the reaction of acid with metal"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as acids reacting with metals produce salt and hydrogen gas. The other options reflect common misconceptions about acid reactions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.3 How do Metal Carbonates and Metal",
+            "Hydrogencarbonates React with Acids?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens when a base is dissolved in water?",
+      "choices": [
+        "It produces hydrogen ions",
+        "It produces hydroxide ions",
+        "It produces chloride ions",
+        "It produces nitrate ions"
+      ],
+      "answerIndex": 1,
+      "solution": "When a base is dissolved in water, it produces hydroxide ions. This is because bases generate hydroxide (OH⁻) ions in water. The statement that it produces hydrogen ions is incorrect because hydrogen ions are produced by acids. The statements about chloride and nitrate ions are incorrect because they are anions from specific acids, not general properties of bases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब एक क्षार को पानी में घोला जाता है तो क्या होता है?",
+          "choices": [
+            "यह हाइड्रोजन आयन उत्पन्न करता है",
+            "यह हाइड्रॉक्साइड आयन उत्पन्न करता है",
+            "यह क्लोराइड आयन उत्पन्न करता है",
+            "यह नाइट्रेट आयन उत्पन्न करता है"
+          ],
+          "solution": "जब क्षार को पानी में घोला जाता है, तो यह हाइड्रॉक्साइड आयन उत्पन्न करता है। यह इसलिए है क्योंकि क्षार पानी में हाइड्रॉक्साइड (OH⁻) आयन उत्पन्न करते हैं। यह कथन गलत है कि यह हाइड्रोजन आयन उत्पन्न करता है क्योंकि हाइड्रोजन आयन अम्ल द्वारा उत्पन्न किए जाते हैं। क्लोराइड और नाइट्रेट आयन के बारे में कथन गलत हैं क्योंकि ये विशिष्ट अम्लों के ऋणायन हैं, न कि क्षार के सामान्य गुण।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा एखादा अल्कली पाण्यात विरघळतो तेव्हा काय होते?",
+          "choices": [
+            "तो हायड्रोजन आयॉन तयार करतो",
+            "तो हायड्रॉक्साइड आयॉन तयार करतो",
+            "तो क्लोराइड आयॉन तयार करतो",
+            "तो नाइट्रेट आयॉन तयार करतो"
+          ],
+          "solution": "जेव्हा अल्कली पाण्यात विरघळते तेव्हा ती हायड्रॉक्साइड आयॉन तयार करते. हे कारण अल्कली पाण्यात हायड्रॉक्साइड (OH⁻) आयॉन तयार करतात. हायड्रोजन आयॉन तयार करते असा विधान अयोग्य आहे कारण हायड्रोजन आयॉन अम्लांमुळे तयार होतात. क्लोराइड आणि नाइट्रेट आयॉन बद्दलचे विधान अयोग्य आहेत कारण ते विशिष्ट अम्लांचे ऋणावेशी आहेत, अल्कलीचे सामान्य गुणधर्म नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the ion produced by acids with that produced by bases",
+        null,
+        "Misunderstands the general property of bases",
+        "Misinterprets specific anions as general products of bases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about acids and bases.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.4 How do Acids and Bases React with each other?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.5 Reaction of Metallic Oxides with Acids"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.6 Reaction of a Non-metallic Oxide with Base"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In which of the following cases would the pH of the solution be the highest?",
+      "choices": [
+        "Sulphuric acid dissolved in water",
+        "Acetic acid dissolved in water",
+        "Magnesium hydroxide dissolved in water",
+        "Sodium hydroxide dissolved in water"
+      ],
+      "answerIndex": 3,
+      "solution": "Sodium hydroxide is a strong base and will dissociate completely in water, producing a high concentration of hydroxide ions, which leads to the highest pH. Magnesium hydroxide is a weak base, while sulphuric and acetic acids are acids and will lower the pH.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में किस स्थिति में विलयन का pH सबसे अधिक होगा?",
+          "choices": [
+            "सल्फ्यूरिक अम्ल पानी में घुला हुआ",
+            "एसिटिक अम्ल पानी में घुला हुआ",
+            "मैग्नीशियम हाइड्रॉक्साइड पानी में घुला हुआ",
+            "सोडियम हाइड्रॉक्साइड पानी में घुला हुआ"
+          ],
+          "solution": "सोडियम हाइड्रॉक्साइड एक मजबूत क्षार है और पानी में पूरी तरह से वियोजित हो जाएगा, जिससे हाइड्रॉक्साइड आयनों की उच्च सांद्रता उत्पन्न होगी, जिसके कारण pH सबसे अधिक होगा। मैग्नीशियम हाइड्रॉक्साइड एक कमजोर क्षार है, जबकि सल्फ्यूरिक एवं एसिटिक अम्ल अम्ल हैं और pH कम कर देंगे।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या बाबीत द्रावणाचा pH सर्वात जास्त असेल?",
+          "choices": [
+            "पाण्यात विरघळलेले सल्फ्यूरिक अॅसिड",
+            "पाण्यात विरघळलेले एसिटिक अॅसिड",
+            "पाण्यात विरघळलेले मॅग्नेशियम हायड्रॉक्साइड",
+            "पाण्यात विरघळलेले सोडियम हायड्रॉक्साइड"
+          ],
+          "solution": "सोडियम हायड्रॉक्साइड एक शक्तिशाली क्षार असून पाण्यात पूर्णपणे विघटित होईल, ज्यामुळे हायड्रॉक्साइड आयनांची उच्च एकाग्रता तयार होईल, जी pH च्या सर्वात जास्त मूल्याकडे नेईल. मॅग्नेशियम हायड्रॉक्साइड एक दुर्बल क्षार आहे, तर सल्फ्यूरिक आणि एसिटिक अॅसिड अॅसिड असून pH कमी करतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses strong acids with strong bases",
+        "Confuses weak bases with strong bases",
+        "Confuses weak bases with strong bases",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies sodium hydroxide as a strong base with the highest pH. The distractors are all incorrect, and the author's reasons for the wrong options align with common misconceptions about acid and base strength.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.3 How do Metal Carbonates and Metal",
+            "Hydrogencarbonates React with Acids?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of a base that is not an alkali?",
+      "choices": [
+        "Sodium hydroxide",
+        "Potassium hydroxide",
+        "Calcium hydroxide",
+        "Magnesium hydroxide"
+      ],
+      "answerIndex": 3,
+      "solution": "Magnesium hydroxide is an example of a base that is not an alkali. This is because not all bases dissolve in water, and alkalis are defined as bases that are soluble in water. Sodium hydroxide, potassium hydroxide, and calcium hydroxide are all soluble in water and hence are alkalis. Magnesium hydroxide, on the other hand, is not very soluble in water and is therefore not an alkali.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक क्षार का उदाहरण है जो कि क्षार नहीं है?",
+          "choices": [
+            "सोडियम हाइड्रॉक्साइड",
+            "पोटैशियम हाइड्रॉक्साइड",
+            "कैल्शियम हाइड्रॉक्साइड",
+            "मैग्नीशियम हाइड्रॉक्साइड"
+          ],
+          "solution": "मैग्नीशियम हाइड्रॉक्साइड एक क्षार का उदाहरण है जो कि क्षार नहीं है। इसका कारण यह है कि सभी क्षार पानी में घुलनशील नहीं होते हैं, और क्षार की परिभाषा एक क्षार है जो पानी में घुलनशील होता है। सोडियम हाइड्रॉक्साइड, पोटैशियम हाइड्रॉक्साइड और कैल्शियम हाइड्रॉक्साइड सभी पानी में घुलनशील हैं और इसलिए क्षार हैं। मैग्नीशियम हाइड्रॉक्साइड के विपरीत, यह पानी में बहुत कम घुलनशील है और इसलिए क्षार नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अल्कॅली नसलेल्या बेसचे उदाहरण आहे?",
+          "choices": [
+            "सोडियम हायड्रॉक्साइड",
+            "पोटॅशियम हायड्रॉक्साइड",
+            "कॅल्शियम हायड्रॉक्साइड",
+            "मॅग्नेशियम हायड्रॉक्साइड"
+          ],
+          "solution": "मॅग्नेशियम हायड्रॉक्साइड हा अल्कॅली नसलेल्या बेसचे उदाहरण आहे. हे कारण असे आहे की सर्व बेस पाण्यात विरघळत नाहीत, आणि अल्कॅली म्हणजे पाण्यात विरघळणारे बेस आहेत. सोडियम हायड्रॉक्साइड, पोटॅशियम हायड्रॉक्साइड आणि कॅल्शियम हायड्रॉक्साइड हे सर्व पाण्यात विरघळतात आणि त्यामुळे अल्कॅली आहेत. मॅग्नेशियम हायड्रॉक्साइड तर पाण्यात खूपच कमी विरघळतो आणि त्यामुळे अल्कॅली नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses all bases with alkalis",
+        "Fails to distinguish between solubility in water",
+        "Misinterprets the definition of an alkali",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that magnesium hydroxide is a base but not an alkali due to its low solubility in water. The other options are all soluble hydroxides and thus are alkalis.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.4 How do Acids and Bases React with each other?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.5 Reaction of Metallic Oxides with Acids"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.6 Reaction of a Non-metallic Oxide with Base"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If 10 mL of a solution of NaOH is neutralised by 8 mL of HCl, and then 20 mL of NaOH is taken, how much HCl is required?",
+      "choices": [
+        "4 mL",
+        "8 mL",
+        "12 mL",
+        "16 mL"
+      ],
+      "answerIndex": 3,
+      "solution": "The reaction between NaOH and HCl is 1:1. Since 10 mL of NaOH requires 8 mL of HCl, 20 mL of NaOH would require double the amount of HCl, which is 16 mL. The other options assume incorrect ratios or fail to account for the doubling.",
+      "checkExpr": "8*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 मिली नाट्रिक अम्ल के विलयन का उदासीनीकरण 8 मिली हाइड्रोक्लोरिक अम्ल द्वारा किया जाता है, तो 20 मिली नाट्रिक अम्ल लेने पर कितने हाइड्रोक्लोरिक अम्ल की आवश्यकता होगी?",
+          "choices": [
+            "4 मिली",
+            "8 मिली",
+            "12 मिली",
+            "16 मिली"
+          ],
+          "solution": "नाट्रिक अम्ल एवं हाइड्रोक्लोरिक अम्ल की अभिक्रिया 1:1 के अनुपात में होती है। चूंकि 10 मिली नाट्रिक अम्ल के लिए 8 मिली हाइड्रोक्लोरिक अम्ल की आवश्यकता होती है, इसलिए 20 मिली नाट्रिक अम्ल के लिए हाइड्रोक्लोरिक अम्ल की मात्रा दुगुनी होगी, जो 16 मिली होगी। अन्य विकल्प गलत अनुपात मानते हैं या दुगुना करना भूल जाते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 मिली नायट्रोजन हायड्रॉक्साइड द्रावणाला 8 मिली हायड्रोक्लोरिक अॅसिडने उदासीन केले जाते, आणि नंतर 20 मिली नायट्रोजन हायड्रॉक्साइड घेतले जाते, तर किती हायड्रोक्लोरिक अॅसिड आवश्यक असेल?",
+          "choices": [
+            "4 मिली",
+            "8 मिली",
+            "12 मिली",
+            "16 मिली"
+          ],
+          "solution": "नायट्रोजन हायड्रॉक्साइड आणि हायड्रोक्लोरिक अॅसिड च्या प्रतिक्रियेत 1:1 अनुपात असतो. 10 मिली नायट्रोजन हायड्रॉक्साइडला 8 मिली हायड्रोक्लोरिक अॅसिड आवश्यक असते, म्हणून 20 मिली नायट्रोजन हायड्रॉक्साइडला दुप्पट हायड्रोक्लोरिक अॅसिड आवश्यक असेल, जो 16 मिली आहे. इतर विकल्प अयोग्य अनुपातांवर आधारित आहेत किंवा दुप्पट वाढ लक्षात घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for chemical substances.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the same volume of HCl as NaOH",
+        "Assumes no change in volume",
+        "Assumes a linear increase but miscalculates",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the 1:1 molar ratio between NaOH and HCl, and correctly doubles the volume of HCl needed when the volume of NaOH is doubled. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 19,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.4 MORE ABOUT SAL2.4 MORE ABOUT SALTS2.4 MORE ABOUT SALTS",
+            "What you have learnt"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.4 MORE ABOUT SAL2.4 MORE ABOUT SALTS2.4 MORE ABOUT SALTS",
+            "Group Activity"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student adds a drop of phenolphthalein to a solution of sodium hydroxide. The solution turns pink. What happens if dilute hydrochloric acid is added drop by drop?",
+      "choices": [
+        "The solution turns blue",
+        "The solution turns colourless",
+        "The solution turns red",
+        "The solution turns yellow"
+      ],
+      "answerIndex": 1,
+      "solution": "The solution turns colourless. This is because phenolphthalein is a pH indicator that turns pink in basic solutions and colourless in acidic or neutral solutions. When dilute hydrochloric acid is added to the sodium hydroxide solution, it neutralises the base, reducing the pH of the solution below the range where phenolphthalein remains pink. The solution becomes colourless as it reaches a neutral or acidic pH.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक सोडियम हाइड्रॉक्साइड के घोल में फीनॉल्फथेलिन की एक बूंद मिलाता है। घोल गुलाबी हो जाता है। यदि तनु हाइड्रोक्लोरिक एसिड की बूंद-बूंद मिलाई जाए तो क्या होता है?",
+          "choices": [
+            "घोल नीला हो जाता है",
+            "घोल बिना रंग का हो जाता है",
+            "घोल लाल हो जाता है",
+            "घोल पीला हो जाता है"
+          ],
+          "solution": "घोल बिना रंग का हो जाता है। यह इसलिए है क्योंकि फीनॉल्फथेलिन एक pH संकेतक है जो क्षारीय घोल में गुलाबी रंग देता है और अम्लीय या उदासीन घोल में बिना रंग का हो जाता है। जब तनु हाइड्रोक्लोरिक एसिड को सोडियम हाइड्रॉक्साइड घोल में मिलाया जाता है, तो यह क्षार को उदासीन कर देता है, जिससे घोल के pH मान में कमी आती है। जब घोल उदासीन या अम्लीय pH तक पहुंच जाता है, तो यह बिना रंग का हो जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and option structure. All distractors remain incorrect, and the correct answer is in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीनीने सोडियम हायड्रॉक्साईडच्या द्रावणात फिनॉल्फथॅलीनचा एक थेंब घातला. द्रावण गुलाबी रंगाचे होते. जर द्रावणात थेंब काढून द्रावण लवलवश हायड्रोक्लोरिक अॅसिड घालला जात असेल तर काय होईल?",
+          "choices": [
+            "द्रावण नील रंगाचे होते",
+            "द्रावण रंगहीन होते",
+            "द्रावण लाल रंगाचे होते",
+            "द्रावण पांढरा रंगाचे होते"
+          ],
+          "solution": "द्रावण रंगहीन होते. हे त्यामुळे झाले कारण फिनॉल्फथॅलीन हा pH संकेतक आधारी द्रावणात गुलाबी रंगाचे आणि अम्लीय किंवा उदासीन द्रावणात रंगहीन असतो. जेव्हा द्रावणात लवलवश हायड्रोक्लोरिक अॅसिड घालला जातो तेव्हा तो आधाराचे निष्क्रिय करतो आणि द्रावणाचा pH फिनॉल्फथॅलीनच्या गुलाबी रंगाच्या परिसरापेक्षा कमी होतो. द्रावण उदासीन किंवा अम्लीय pH ला पोहोचते आणि रंगहीन होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student confuses phenolphthalein's color change with another indicator, thinking it turns blue in acidic conditions",
+        null,
+        "Misunderstands the pH range of phenolphthalein",
+        "Assumes the solution remains basic after neutralisation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Phenolphthalein is pink in basic solutions and colourless in acidic or neutral solutions. Adding HCl to NaOH neutralizes the base, causing the solution to become neutral or acidic, which results in the colourless state.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.4 How do Acids and Bases React with each other?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.5 Reaction of Metallic Oxides with Acids"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.6 Reaction of a Non-metallic Oxide with Base"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.2.1 What Happens to an Acid or a Base in a Water Solution?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following salts is a mild, non-corrosive base?",
+      "choices": [
+        "Calcium hydroxide",
+        "Sodium chloride",
+        "Sodium hydroxide",
+        "Sodium bicarbonate"
+      ],
+      "answerIndex": 3,
+      "solution": "Sodium bicarbonate is a mild, non-corrosive base and is commonly used in antacids. Calcium hydroxide and sodium hydroxide are strong bases and can be corrosive, while sodium chloride is a neutral salt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा लवण एक हल्का, असंक्षारक क्षार है?",
+          "choices": [
+            "कैल्शियम हाइड्रॉक्साइड",
+            "सोडियम क्लोराइड",
+            "सोडियम हाइड्रॉक्साइड",
+            "सोडियम बाइकार्बोनेट"
+          ],
+          "solution": "सोडियम बाइकार्बोनेट एक हल्का, असंक्षारक क्षार है जिसका आमतौर पर एंटासिड में उपयोग किया जाता है। कैल्शियम हाइड्रॉक्साइड और सोडियम हाइड्रॉक्साइड मजबूत क्षार हैं और अपघर्षक हो सकते हैं, जबकि सोडियम क्लोराइड एक उदासीन लवण है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the question structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता लवण अल्प, नॉन-कॉरोसिव्ह बेस आहे?",
+          "choices": [
+            "कॅल्शियम हायड्रॉक्साइड",
+            "सोडियम क्लोराइड",
+            "सोडियम हायड्रॉक्साइड",
+            "सोडियम बाईकार्बोनेट"
+          ],
+          "solution": "सोडियम बाईकार्बोनेट अल्प, नॉन-कॉरोसिव्ह बेस आहे आणि ते अँटॅसिडमध्ये सामान्यतः वापरले जाते. कॅल्शियम हायड्रॉक्साइड आणि सोडियम हायड्रॉक्साइड मजबूत बेस आहेत आणि ते कॉरोसिव्ह असू शकतात, तर सोडियम क्लोराइड एक उदासीन लवण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for chemical compounds.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses strong bases with mild bases",
+        "Confuses neutral salts with basic salts",
+        "Confuses strong bases with mild bases",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is sodium bicarbonate (option 3), which is a mild, non-corrosive base. The author's reasoning is sound, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "ncert/10/science/jesc102.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Acids, Bases and Salts",
+            "2.1.3 How do Metal Carbonates and Metal",
+            "Hydrogencarbonates React with Acids?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-11T01:50:39.600Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

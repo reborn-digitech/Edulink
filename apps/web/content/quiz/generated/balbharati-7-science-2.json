@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:20:14.393Z",
+  "generatedAt": "2026-11-07T13:51:25.692Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2508,6 +2508,961 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T15:49:49.434Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which part of the plant grows above the soil?",
+      "choices": [
+        "Radicle",
+        "Plumule",
+        "Root hair",
+        "Root cap"
+      ],
+      "answerIndex": 1,
+      "solution": "The plumule is the part of the plant that grows above the soil, while the radicle grows downward into the soil. Root hairs are tiny structures that help absorb water and nutrients, and the root cap protects the growing tip of the root. Therefore, the correct answer is plumule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे का कौन-सा हिस्सा मिट्टी के ऊपर बढ़ता है?",
+          "choices": [
+            "रेडिकल",
+            "प्लूम्यूल",
+            "जड़ के बाल",
+            "जड़ की चोटी"
+          ],
+          "solution": "प्लूम्यूल पौधे का वह हिस्सा है जो मिट्टी के ऊपर बढ़ता है, जबकि रेडिकल मिट्टी में नीचे बढ़ता है। जड़ के बाल पानी और पोषक तत्व अवशोषित करने में सहायता करते हैं, और जड़ की चोटी जड़ के बढ़ते सिरे की रक्षा करती है। इसलिए, सही उत्तर प्लूम्यूल है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीचा कोणता भाग मातीच्या वर वाढतो?",
+          "choices": [
+            "रेडिकल",
+            "प्लूम्युल",
+            "मूळ रोम",
+            "मूळ शिर"
+          ],
+          "solution": "प्लूम्युल हा वनस्पतीचा भाग आहे जो मातीच्या वर वाढतो, तर रेडिकल मातीत खाली वाढतो. मूळ रोम पाणी आणि पोषक द्रव्ये शोषण्यास मदत करतात आणि मूळ शिर मूळाच्या वाढत्या टिपला रक्षण करते. म्हणूनच योग्य उत्तर प्लूम्युल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi botanical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the part that grows towards the soil with the one that grows above",
+        null,
+        "Misunderstands the protective structure as the growing part",
+        "Misidentifies root hairs as the growing part"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The plumule is the part of the plant that grows above the soil, while the radicle grows downward, root hairs are extensions of root cells, and the root cap is a protective structure. The author's reasoning aligns with standard botanical knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the hair-like structures near the root tip?",
+      "choices": [
+        "Root cap",
+        "Primary root",
+        "Root hair",
+        "Secondary root"
+      ],
+      "answerIndex": 2,
+      "solution": "Root hairs are the hair-like structures near the root tip that increase the surface area for water and nutrient absorption. The root cap protects the tip, the primary root is the main root that grows downward, and the secondary root develops from the primary root. Therefore, the correct answer is root hair.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मूल टिप के पास के बाल के लिए शब्द क्या है?",
+          "choices": [
+            "मूल आवरण",
+            "प्राथमिक मूल",
+            "मूल बाल",
+            "द्वितीयक मूल"
+          ],
+          "solution": "मूल बाल मूल टिप के पास के बाल के लिए शब्द है जो जल और पोषक तत्व अवशोषण के लिए सतह क्षेत्र बढ़ाते हैं। मूल आवरण टिप की रक्षा करता है, प्राथमिक मूल नीचे बढ़ने वाला मुख्य मूल है और द्वितीयक मूल प्राथमिक मूल से विकसित होता है। इसलिए सही उत्तर मूल बाल है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूळ टिपेच्या जवळच्या रेशमी संरचना म्हणून कोणत्या शब्दाने ओळखले जाते?",
+          "choices": [
+            "मूळ कॅप",
+            "प्राथमिक मूळ",
+            "मूळ रेशम",
+            "द्वितीय मूळ"
+          ],
+          "solution": "मूळ रेशम ह्या मूळ टिपेच्या जवळच्या रेशमी संरचना असून त्यामुळे पाणी आणि पोषक घटकांच्या अवशोषणासाठी सतही क्षेत्र वाढते. मूळ कॅप टिपेची रक्षण करते, प्राथमिक मूळ हे मुख्य मूळ असते जे खालच्या दिशेने वाढते आणि द्वितीय मूळ प्राथमिक मूळापासून विकसित होते. म्हणून, योग्य उत्तर मूळ रेशम आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the protective structure with the hair-like part",
+        "Misinterprets the main root as the hair-like part",
+        null,
+        "Misunderstands the secondary root as the hair-like part"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'root hair,' and the distractors are plausible misconceptions based on the functions of other root structures.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which part of the plant helps in the absorption of water and minerals from the soil?",
+      "choices": [
+        "Root",
+        "Stem",
+        "Leaf",
+        "Flower"
+      ],
+      "answerIndex": 0,
+      "solution": "Roots are responsible for absorbing water and minerals from the soil, which is essential for the plant's survival. Stems transport these substances to other parts of the plant, leaves carry out photosynthesis, and flowers are involved in reproduction. Therefore, the correct answer is Root.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे का कौन सा भाग मिट्टी से पानी और खनिज के अवशोषण में सहायता करता है?",
+          "choices": [
+            "जड़",
+            "तना",
+            "पत्ती",
+            "फूल"
+          ],
+          "solution": "जड़ें मिट्टी से पानी और खनिज के अवशोषण के लिए उत्तरदायी होती हैं, जो पौधे के जीवित रहने के लिए आवश्यक है। तना इन पदार्थों के अन्य भागों तक परिवहन करता है, पत्तियां प्रकाश संश्लेषण करती हैं और फूल प्रजनन में शामिल होते हैं। इसलिए सही उत्तर जड़ है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीचा कोणता भाग जमीनमधून पाणी आणि खनिज शोषून घेण्यास मदत करतो?",
+          "choices": [
+            "मूळ",
+            "कांड",
+            "पान",
+            "पुष्प"
+          ],
+          "solution": "मूळ जमीनमधून पाणी आणि खनिज शोषून घेण्यास जबाबदार असतात, जे वनस्पतीच्या जीवनासाठी आवश्यक आहे. कांड या द्रव्यांचे वनस्पतीच्या इतर भागांमध्ये परिवहन करते, पाने फोटोसिंथेसिस करतात आणि पुष्प प्रजननात भाग घेतात. म्हणूनच, योग्य उत्तर मूळ आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of the root with that of the stem",
+        "Confuses the function of the root with that of the leaf",
+        "Confuses the function of the root with that of the flower"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions for the distractors. The solution aligns with scientific knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the structure that protects the root tip from injuries?",
+      "choices": [
+        "Root hair",
+        "Root cap",
+        "Primary root",
+        "Secondary root"
+      ],
+      "answerIndex": 1,
+      "solution": "The root cap is a structure that covers and protects the root tip, preventing damage as the root grows through the soil. Root hairs are involved in water and nutrient absorption, not protection. Primary and secondary roots are types of roots, not structures that protect the tip.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मूल टिप के चोट से बचाने वाली संरचना का नाम क्या है?",
+          "choices": [
+            "मूल बाल",
+            "मूल आवरण",
+            "प्राथमिक मूल",
+            "द्वितीयक मूल"
+          ],
+          "solution": "मूल आवरण मूल टिप को ढंकता है और जब मूल मिट्टी में बढ़ता है तो चोट से बचाता है। मूल बाल जल और पोषक तत्व अवशोषित करते हैं, न कि सुरक्षा। प्राथमिक और द्वितीयक मूल मूल के प्रकार हैं, न कि टिप के लिए सुरक्षा करने वाली संरचनाएं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूळ टिपला दुखापतीपासून बचाव करणारा घटकाचे नाव काय आहे?",
+          "choices": [
+            "मूळ रोम",
+            "मूळ कॅप",
+            "प्राथमिक मूळ",
+            "द्वितीयक मूळ"
+          ],
+          "solution": "मूळ कॅप हा मूळ टिपला झाकणारा घटक आहे, जो मूळ जमीनीतून वाढताना नुकसान होऊ नये म्हणून रक्षण करतो. मूळ रोम मूळ जमिनीतून पाणी आणि पोषक घटक शोषणात सहायता करतात, निरोगी राखण्याच्या कामात नाहीत. प्राथमिक आणि द्वितीयक मूळ मूळाचे प्रकार आहेत, टिपला बचाव करणारे घटक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the root hair, which is involved in absorption",
+        null,
+        "Refers to the primary root, which is the main root",
+        "Refers to the secondary root, which is a branch of the primary root"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and tests a direct recall fact from the chapter. The correct answer is clearly 1 (root cap), and the distractors are plausible but incorrect based on the function described.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant has a tap root, what can be inferred about its classification?",
+      "choices": [
+        "It is a monocot plant",
+        "It is a dicot plant",
+        "It is an aquatic plant",
+        "It is a parasitic plant"
+      ],
+      "answerIndex": 1,
+      "solution": "A tap root is characteristic of dicot plants, which have two seed leaves and a primary root that grows downward. Monocots typically have fibrous root systems instead. Aquatic and parasitic plants do not have a direct correlation with tap roots based on their classification.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे में टैप रूट होता है, तो इसके वर्गीकरण के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक एकबीजपत्री पौधा है",
+            "यह एक द्विबीजपत्री पौधा है",
+            "यह एक जलीय पौधा है",
+            "यह एक परजीवी पौधा है"
+          ],
+          "solution": "टैप रूट द्विबीजपत्री पौधों की विशेषता होती है, जिनमें दो बीजपत्र होते हैं और एक प्राथमिक जड़ नीचे की ओर बढ़ती है। एकबीजपत्री पौधों के पास आमतौर पर जालीदार जड़ प्रणाली होती है। जलीय और परजीवी पौधों के वर्गीकरण के साथ टैप रूट का कोई सीधा संबंध नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला टॅप रूट असेल, तर त्याच्या वर्गीकरणाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती एक मोनोकॉट वनस्पती आहे",
+            "ती एक डायकॉट वनस्पती आहे",
+            "ती एक जलीय वनस्पती आहे",
+            "ती एक परजीवी वनस्पती आहे"
+          ],
+          "solution": "टॅप रूट ही डायकॉट वनस्पतींची वैशिष्ट्य आहे, ज्यांच्याकडे दोन बीजपत्रे असतात आणि एक प्राथमिक मूळ खाली वाढते. मोनोकॉटमध्ये सामान्यतः फाइब्रस रूट प्रणाली असते. जलीय आणि परजीवी वनस्पतींच्या वर्गीकरणाशी टॅप रूटचा सीधा संबंध नसतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses monocots with tap roots",
+        null,
+        "Refers to an unrelated classification of plants",
+        "Refers to an unrelated classification of plants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (It is a dicot plant), as tap roots are characteristic of dicots. The author's reasoning is sound and matches the scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observes a flower and notes that the petals are free and the sepals are united. What can be said about the flower?",
+      "choices": [
+        "It is a complete flower",
+        "It is an incomplete flower",
+        "It is a perfect flower",
+        "It is an imperfect flower"
+      ],
+      "answerIndex": 0,
+      "solution": "A complete flower has all four essential parts: sepals, petals, stamens, and carpels. The observation that the petals are free and the sepals are united indicates that all parts are present, fulfilling the criteria for a complete flower. An incomplete flower lacks one or more of these parts, while perfect and imperfect flowers refer to the presence or absence of reproductive structures, not the overall completeness of the flower.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक फूल का अवलोकन करता है और नोट करता है कि पंखुड़ियां अलग-अलग हैं और पंखुड़ी एक साथ जुड़ी हुई हैं। फूल के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह एक पूर्ण फूल है",
+            "यह एक अपूर्ण फूल है",
+            "यह एक परिपूर्ण फूल है",
+            "यह एक अपरिपूर्ण फूल है"
+          ],
+          "solution": "एक पूर्ण फूल में चार आवश्यक भाग होते हैं: पंखुड़ी, पंखुड़ियां, पुंकेसर और जायांग। पंखुड़ियों के अलग-अलग और पंखुड़ी के एक साथ जुड़े होने का अवलोकन यह दर्शाता है कि सभी भाग उपस्थित हैं, जो पूर्ण फूल की शर्तों को पूरा करते हैं। अपूर्ण फूल में इनमें से एक या अधिक भाग कम होते हैं, जबकि परिपूर्ण और अपरिपूर्ण फूल जनन संरचनाओं की उपस्थिति या अनुपस्थिति को दर्शाते हैं, फूल की समग्र पूर्णता को नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard botanical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका फुलाचा अवलोकन केला आणि नोंद केली की पंखुड्या विलग आहेत आणि पानांचे फुल एकत्रित आहेत. तर फुलाबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "ते एक पूर्ण फुल आहे",
+            "ते अपूर्ण फुल आहे",
+            "ते एक परिपूर्ण फुल आहे",
+            "ते अपरिपूर्ण फुल आहे"
+          ],
+          "solution": "एक पूर्ण फुलामध्ये चार आवश्यक भाग असतात: पानांचे फुल, पंखुड्या, पुंकेसर आणि कार्पेल. पंखुड्यांचे विलग आणि पानांचे फुलांचे एकत्रित असण्याचा अवलोकन असे दर्शवते की सर्व भाग उपलब्ध आहेत, जे पूर्ण फुलाच्या मापदंडांचे पूर्ण करतात. अपूर्ण फुलामध्ये या भागांपैकी एक किंवा अधिक अनुपस्थित असतात, तर परिपूर्ण आणि अपरिपूर्ण फुलांचा अर्थ जनन संरचनांच्या उपस्थिती किंवा अनुपस्थितीवर अवलंबून असतो, फुलाच्या समग्र पूर्णतेवर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the terms 'complete' and 'incomplete' flower",
+        "Does not understand the criteria for a complete flower",
+        "Thinks that united sepals make a flower incomplete"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0. The description of the flower includes free petals (part of the corolla) and united sepals (part of the calyx), which are both present. A complete flower has all four parts: calyx, corolla, androecium, and gynoecium. The question does not mention the presence or absence of the androecium or gynoecium, but the author's solution assumes they are present. The reasoning is sound based on the given information.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 21,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 22,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 23,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which part of the flower contains the ovules?",
+      "choices": [
+        "Stigma",
+        "Style",
+        "Ovary",
+        "Petal"
+      ],
+      "answerIndex": 2,
+      "solution": "The ovary is the part of the flower that contains the ovules, which are the structures that develop into seeds after fertilization. The stigma, style, and petal do not serve this function. The stigma receives pollen, the style connects the stigma to the ovary, and the petal attracts pollinators.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फूल का कौन-सा भाग अंडाणु रखता है?",
+          "choices": [
+            "स्टिग्मा",
+            "स्टाइल",
+            "अंडाशय",
+            "पंखुड़ी"
+          ],
+          "solution": "अंडाशय वह भाग है जो अंडाणु रखता है, जो निषेचन के बाद बीज में विकसित होते हैं। स्टिग्मा, स्टाइल और पंखुड़ी इस कार्य के लिए उपयोग नहीं किए जाते हैं। स्टिग्मा पराग को ग्रहण करता है, स्टाइल स्टिग्मा को अंडाशय से जोड़ता है, और पंखुड़ी परागणकों को आकर्षित करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. Technical terms like 'स्टिग्मा', 'स्टाइल', 'अंडाशय', and 'पंखुड़ी' are standard botanical terms used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुष्पाचा कोणता भाग अंडाशय धरतो?",
+          "choices": [
+            "अंडाकर",
+            "अंडास्थल",
+            "अंडाशय",
+            "पुष्पपत्र"
+          ],
+          "solution": "अंडाशय हा पुष्पाचा भाग आहे जो अंडाशय धरतो, जे बीजांमध्ये विकसित होतात. अंडाकर, अंडास्थल आणि पुष्पपत्र ही विधी निर्माण करत नाहीत. अंडाकर पराग घेतो, अंडास्थल अंडाकर आणि अंडाशय जोडतो आणि पुष्पपत्र परागकोशांना आकर्षित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the stigma with the part that contains ovules",
+        "Mixes up the function of the style with the ovary",
+        null,
+        "Does not understand the structure of the flower"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the ovary as the part containing the ovules, and the reasoning aligns with standard botanical knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 21,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 22,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 23,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the function of the receptacle in a flower?",
+      "choices": [
+        "To store seeds",
+        "To produce pollen",
+        "To support the flower parts",
+        "To absorb water and minerals"
+      ],
+      "answerIndex": 2,
+      "solution": "The receptacle is the part of the flower that supports the petals, sepals, and other floral structures. The other options are incorrect because seeds are stored in the ovary, pollen is produced in the anther, and water and minerals are absorbed by the roots, not the receptacle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पुष्प में अंडाशय का कार्य क्या होता है?",
+          "choices": [
+            "बीज भंडारित करना",
+            "पराग का उत्पादन करना",
+            "पुष्प के भागों का समर्थन करना",
+            "जल एवं खनिज अवशोषित करना"
+          ],
+          "solution": "अंडाशय पुष्प का वह भाग होता है जो पंखुड़ियों, पुष्पपत्र एवं अन्य पुष्पीय संरचनाओं का समर्थन करता है। अन्य विकल्प गलत हैं क्योंकि बीज अंडाशय में भंडारित होते हैं, पराग एंथर में उत्पन्न होता है, एवं जल एवं खनिज जड़ें अवशोषित करती हैं, अंडाशय नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains in the same position, and the distractors are still incorrect. Technical terms like 'अंडाशय' (ovary), 'पराग' (pollen), 'जड़ें' (roots) are standard in Hindi biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुष्पाच्या रेसेपॅकलला कार्य काय आहे?",
+          "choices": [
+            "बीज जमा करणे",
+            "पराग उत्पादित करणे",
+            "पुष्पाचे भाग टिकवून ठेवणे",
+            "पाणी आणि खनिज शोषून घेणे"
+          ],
+          "solution": "रेसेपॅकल हे पुष्पाचे भाग टिकवून ठेवणारे पुष्पाचे भाग आहे. इतर विकल्प चूक आहेत कारण बीज अंडाशयात जमा केले जातात, पराग अंडाशयात उत्पादित होतो आणि पाणी आणि खनिज मूळ द्वारे शोषले जातात, रेसेपॅकल द्वारे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the ovary with the receptacle",
+        "Mistakes the anther for the part that supports flower parts",
+        null,
+        "Does not understand the role of the receptacle in the flower structure"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the receptacle's function as supporting flower parts, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 21,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 22,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 23,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes a plant with leaves that close at night. Which of the following best explains this phenomenon?",
+      "choices": [
+        "It is a response to light",
+        "It is a response to touch",
+        "It is a response to temperature",
+        "It is a response to gravity"
+      ],
+      "answerIndex": 0,
+      "solution": "The leaves closing at night is a response to the absence of light, which is a form of phototropism. Light is a key factor in regulating plant movements, and the other options—touch, temperature, and gravity—do not directly explain the closing of leaves in darkness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक पौधे के पत्ते देखता है जो रात में बंद हो जाते हैं। निम्नलिखित में से कौन-सा इस घटना की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "यह प्रकाश के प्रति एक प्रतिक्रिया है",
+            "यह स्पर्श के प्रति एक प्रतिक्रिया है",
+            "यह तापमान के प्रति एक प्रतिक्रिया है",
+            "यह गुरुत्व के प्रति एक प्रतिक्रिया है"
+          ],
+          "solution": "रात में पत्तों का बंद होना प्रकाश के अभाव के कारण एक प्रतिक्रिया है, जो प्रकाशगति के एक रूप है। प्रकाश पौधों की गतियों के नियमन में मुख्य कारक है, और अन्य विकल्प—स्पर्श, तापमान, और गुरुत्व—अंधेरे में पत्तों के बंद होने की व्याख्या सीधे नहीं कर सकते।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option (1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका वनस्पतीचे पाने निरीक्षण केले जी रात्रीत बंद होतात. खालीलपैकी कोणते सर्वात चांगले या घटनेचे स्पष्टीकरण देते?",
+          "choices": [
+            "हे प्रकाशाच्या प्रतिक्रियेमध्ये आहे",
+            "हे स्पर्शाच्या प्रतिक्रियेमध्ये आहे",
+            "हे तापमानाच्या प्रतिक्रियेमध्ये आहे",
+            "हे गुरुत्वाकर्षणाच्या प्रतिक्रियेमध्ये आहे"
+          ],
+          "solution": "रात्रीत पाने बंद होणे ही प्रकाशाच्या अनुपस्थितीच्या प्रतिक्रियेमध्ये आहे, जे प्रकाशगतीच्या एक प्रकार आहे. प्रकाश ही वनस्पतीच्या गतींच्या नियमनाचा मुख्य कारण आहे, आणि इतर विकल्प - स्पर्श, तापमान आणि गुरुत्वाकर्षण - अंधारात पाने बंद होण्याचे स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the response with thigmotropism",
+        "Does not understand the nature of the stimulus",
+        "Thinks the movement is caused by temperature changes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the phenomenon described is a response to the absence of light, which is a form of phototropism. The author's reasoning is sound, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 21,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 22,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 23,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do some plants store their waste products in cellular vacuoles?",
+      "choices": [
+        "To use them for photosynthesis",
+        "To prevent them from harming the plant",
+        "To transport them to other parts of the plant",
+        "To store them for future use"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants store waste products in cellular vacuoles to prevent them from causing damage to the cell. This protects the plant's internal structures from harmful substances. The other options do not align with how vacuoles function in plant cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कुछ पौधों में अपशिष्ट उत्पादों को कोशिकीय वैक्यूओल में क्यों संग्रहीत किया जाता है?",
+          "choices": [
+            "उनका प्रकाशसंश्लेषण के लिए उपयोग करने के लिए",
+            "उन्हें पौधे के लिए हानिकारक न होने देने के लिए",
+            "उन्हें पौधे के अन्य हिस्सों में परिवहन करने के लिए",
+            "भविष्य के लिए उन्हें संग्रहीत करने के लिए"
+          ],
+          "solution": "पौधे अपशिष्ट उत्पादों को कोशिकीय वैक्यूओल में संग्रहीत करते हैं ताकि वे कोशिका को नुकसान न पहुंचाएं। यह पौधे के आंतरिक संरचनाओं को हानिकारक पदार्थों से सुरक्षित रखता है। अन्य विकल्प पौधे कोशिकाओं में वैक्यूओल के कार्य के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काही वनस्पतींनी त्यांचे अपशिष्ट उत्पादने कोशिकांच्या वैक्यूओलमध्ये कशासाठी जमा केले जातात?",
+          "choices": [
+            "त्यांचा प्रकाशसंश्लेषणासाठी वापर करण्यासाठी",
+            "त्यांना वनस्पतीला नुकसान करू देण्यासाठी",
+            "त्यांना वनस्पतीच्या इतर भागात परिवहन करण्यासाठी",
+            "त्यांचा भविष्यासाठी जमा करण्यासाठी"
+          ],
+          "solution": "वनस्पती अपशिष्ट उत्पादने कोशिकांच्या वैक्यूओलमध्ये जमा करतात कारण ते कोशिकेला नुकसान करू शकतात. हे वनस्पतीच्या आंतरिक संरचनांना हानी पोहोचवू शकणार्या घटकांपासून रक्षण करते. इतर विकल्प वनस्पती कोशिकांमध्ये वैक्यूओलच्या कार्याशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of vacuoles in plant cells",
+        null,
+        "Thinks vacuoles are for transport of waste",
+        "Confuses storage of waste with storage for future use"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as vacuoles store waste to prevent harm. The reasoning in the author's solution is sound and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 21,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 22,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 23,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "2. Plants : Structure and Function",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T13:51:25.692Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

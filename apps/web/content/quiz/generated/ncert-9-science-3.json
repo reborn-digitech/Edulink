@@ -3774,6 +3774,957 @@
       "generatedAt": "2026-10-19T15:49:29.293Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What property of meristematic cells allows them to divide repeatedly?",
+      "choices": [
+        "They have thick walls for protection.",
+        "They contain large vacuoles that store nutrients.",
+        "They have thin walls, dense cytoplasm and large prominent nucleus.",
+        "They are surrounded by a rigid cell wall that prevents differentiation."
+      ],
+      "answerIndex": 2,
+      "solution": "Meristematic cells have thin walls, dense cytoplasm, and large prominent nuclei, which allow them to divide repeatedly. Thick walls and large vacuoles are characteristics of mature, differentiated cells, not meristematic ones. Functionally differentiated cells are not capable of repeated division.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेरिस्टेमेटिक कोशिकाओं के कौन से गुण उनके बार-बार विभाजन की अनुमति देते हैं?",
+          "choices": [
+            "उनकी मोटी भित्ति सुरक्षा के लिए होती है।",
+            "उनमें बड़े रिक्तिकाएँ होती हैं जो पोषक तत्व संग्रहित करती हैं।",
+            "उनकी पतली भित्ति, घन जीवद्रव्य और बड़ा उल्लेखनीय नाभिक होता है।",
+            "उन्हें एक कठोर कोशिका भित्ति द्वारा घिरा होता है जो विभेदन को रोकता है।"
+          ],
+          "solution": "मेरिस्टेमेटिक कोशिकाओं में पतली भित्ति, घन जीवद्रव्य और बड़ा उल्लेखनीय नाभिक होता है, जो उनके बार-बार विभाजन की अनुमति देता है। मोटी भित्ति और बड़ी रिक्तिकाएँ परिपक्व, विभेदित कोशिकाओं की विशेषताएँ होती हैं, न कि मेरिस्टेमेटिक कोशिकाओं की। कार्यात्मक रूप से विभेदित कोशिकाएँ बार-बार विभाजन के लिए सक्षम नहीं होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. The correct answer remains option (3), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेरिस्टेमॅटिक कोशिकांची कोणती गुणधर्म त्यांना निरंतर विभाजित होण्यास परवानगी देतो?",
+          "choices": [
+            "त्यांच्याकडे रक्षणासाठी मोठ्या भिंती आहेत.",
+            "त्यांमध्ये पोषक द्रव्यांची भरलेली मोठी वैक्यूओल असतात.",
+            "त्यांच्याकडे पातळ भिंती, घन कोशिकाद्रव्य आणि मोठा उल्लेखनीय न्यूक्लियस असतो.",
+            "त्यांना विभेदित होण्याला अडवणारी कठिण कोशिकाभिंतीने वेढले जाते."
+          ],
+          "solution": "मेरिस्टेमॅटिक कोशिकांमध्ये पातळ भिंती, घन कोशिकाद्रव्य आणि मोठा उल्लेखनीय न्यूक्लियस असतो, जे त्यांना निरंतर विभाजित होण्यास परवानगी देतो. मोठ्या भिंती आणि मोठ्या वैक्यूओल यांची वैशिष्ट्ये परिपक्व, विभेदित कोशिकांची असतात, मेरिस्टेमॅटिक कोशिकांची नसतात. कार्यात्मकरित्या विभेदित कोशिका निरंतर विभाजित होऊ शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses characteristics of mature cells with meristematic cells.",
+        "Misunderstands the role of vacuoles in cell function.",
+        null,
+        "Students often confuse the role of cell walls in plant cells with their ability to divide and differentiate."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as meristematic cells are undifferentiated and have thin walls, dense cytoplasm, and large nuclei, which support their ability to divide. The other options reflect common misconceptions about cell structure and function.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 22,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 23,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why are epithelial tissues that line an animal’s internal organs usually only one or a few cells thick?",
+      "choices": [
+        "To store food efficiently.",
+        "To allow rapid cell division.",
+        "To allow quick exchange of materials across them.",
+        "To reduce friction."
+      ],
+      "answerIndex": 2,
+      "solution": "Thin epithelial tissues allow for quick exchange of materials, such as gases and nutrients, across the surface. The other options describe functions not related to this structural feature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक जीव के आंतरिक अंगों को घेरने वाले एपिथेलियल ऊतक क्यों आमतौर पर केवल एक या कुछ कोशिकाओं की मोटाई वाले होते हैं?",
+          "choices": [
+            "भोजन को दक्षता से संग्रहित करने के लिए।",
+            "तेजी से कोशिका विभाजन की अनुमति देने के लिए।",
+            "उनके आसपास सामग्री के तेजी से आदान-प्रदान की अनुमति देने के लिए।",
+            "घर्षण को कम करने के लिए।"
+          ],
+          "solution": "पतले एपिथेलियल ऊतक एक सतह के आसपास गैसों और पोषक तत्वों जैसी सामग्री के तेजी से आदान-प्रदान की अनुमति देते हैं। अन्य विकल्प इस संरचनात्मक विशेषता से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या प्राण्याच्या आंतरिक अवयवांच्या आवरणामध्ये असणारी उपकला तंतू का फक्त एक किंवा थोड्या मोठ्या पातळीत असतात?",
+          "choices": [
+            "खाद्याची व्यापक भंडारणासाठी.",
+            "महासंख्यात विभाजनासाठी.",
+            "त्यांच्या वरच्या पृष्ठभागावर द्रव्यांच्या विनिमयासाठी जलद व्हावे.",
+            "घर्षण कमी करण्यासाठी."
+          ],
+          "solution": "पातळ उपकला तंतू द्रव्यांच्या विनिमयासाठी जलद व्हावे, जसे की ऑक्सीजन आणि पोषक द्रव्ये. इतर विकल्प या संरचनात्मक वैशिष्ट्याशी संबंधित नसलेल्या कार्यांचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakes storage for exchange function",
+        "A pupil might think that thin tissues are for easier cell division rather than material exchange.",
+        null,
+        "confuses friction reduction with material exchange"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as thin epithelial tissues facilitate rapid exchange of materials. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 22,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 23,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a straight-leg jump, how does the position of the ankle, knee, and hip differ from a normal jump?",
+      "choices": [
+        "They are more bent.",
+        "They are less bent.",
+        "They are in the same position.",
+        "They are rotated differently."
+      ],
+      "answerIndex": 1,
+      "solution": "In a straight-leg jump, the knees and ankles are kept stiff, so they are less bent compared to a normal jump where they are bent naturally. The other options do not match the description of the jump types.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सीधे पैर वाली छलांग में, ऊंगली, घुटना और कम्बल की स्थिति सामान्य छलांग से कैसे अलग होती है?",
+          "choices": [
+            "वे अधिक मुड़े हुए होते हैं।",
+            "वे कम मुड़े हुए होते हैं।",
+            "वे एक ही स्थिति में होते हैं।",
+            "वे अलग तरह से घूमे हुए होते हैं।"
+          ],
+          "solution": "सीधे पैर वाली छलांग में, घुटने और ऊंगली को सीधा रखा जाता है, इसलिए वे सामान्य छलांग की तुलना में कम मुड़े हुए होते हैं जहां वे स्वाभाविक रूप से मुड़े हुए होते हैं। अन्य विकल्प छलांग प्रकारों के विवरण के अनुरूप नहीं होते।",
+          "imageAlt": "दो लटकते हुए छलांग दर्शाते हैं जो सीधे पैर वाली छलांग और सामान्य छलांग की स्थिति दर्शाते हैं",
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology for body parts and movement terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सीध्या पायाच्या उछाटात, खांदा, जांघ आणि हिपची अवस्था सामान्य उछाटापेक्षा कशी वेगळी असते?",
+          "choices": [
+            "ते जास्त वाकलेले असतात.",
+            "ते कमी वाकलेले असतात.",
+            "ते एकसारख्या अवस्थेत असतात.",
+            "ते वेगळ्या प्रकारे फिरलेले असतात."
+          ],
+          "solution": "सीध्या पायाच्या उछाटात, जांघ आणि खांदा सीधे ठेवले जातात, म्हणून ते सामान्य उछाटात जास्त वाकलेल्यापेक्षा कमी वाकलेले असतात. इतर विकल्प उछाटांच्या प्रकारांच्या वर्णनाशी जुळत नाहीत.",
+          "imageAlt": "दोन पेंडुलम ज्यात सीध्या पायाच्या उछाट आणि सामान्य उछाटाच्या स्थिती दाखवल्या आहेत",
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi terminology for anatomical terms (खांदा, जांघ, हिप, उछाट).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two pendulums showing straight-leg jump and normal jump positions",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "pendulum",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "meanPosition"
+              ]
+            },
+            {
+              "part": "pendulum",
+              "x": 50,
+              "y": 50,
+              "size": 20,
+              "labels": [
+                "meanPosition"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                30
+              ],
+              "to": [
+                40,
+                50
+              ],
+              "label": "straight_leg_jump",
+              "curved": false
+            },
+            {
+              "from": [
+                60,
+                30
+              ],
+              "to": [
+                60,
+                50
+              ],
+              "label": "normal_jump",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {
+          "meanPosition": {
+            "en": "mean position",
+            "hi": "माध्यमिक स्थिति",
+            "mr": "मध्यवर्ती स्थिती"
+          },
+          "straight_leg_jump": {
+            "en": "straight-leg jump",
+            "hi": "सीधे पैर वाली छलांग",
+            "mr": "सीध्या पायाचा उछाट"
+          },
+          "normal_jump": {
+            "en": "normal jump",
+            "hi": "सामान्य छलांग",
+            "mr": "सामान्य उछाट"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses movement with bending",
+        null,
+        "Student thinks that all jumps use the same body position regardless of technique.",
+        "ignores the difference in joint positions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is logically sound. The correct answer is 1, as a straight-leg jump involves less bending of the joints compared to a normal jump.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 22,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 23,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the existing tissue in a young mango sapling's stem was replaced by sclerenchyma, what would be the impact on the flexibility of the stem?",
+      "choices": [
+        "The stem would become more flexible",
+        "The stem would become less flexible",
+        "The stem would not be affected",
+        "The stem would grow taller"
+      ],
+      "answerIndex": 1,
+      "solution": "Sclerenchyma is a supportive tissue that provides rigidity and strength, not flexibility. If the flexible tissue in the young mango sapling was replaced by sclerenchyma, the stem would become less flexible and more rigid. The original tissue, likely collenchyma, allows for flexibility. Replacing it with sclerenchyma would make the stem stiffer and less able to bend. The stem's height is not directly related to this change.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक युवा आम के बीजाणु के तने में विद्यमान ऊतक को स्क्लेरेनकाइमा द्वारा प्रतिस्थापित कर दिया जाए, तो तने की लचीलापन पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "तना अधिक लचीला हो जाएगा",
+            "तना कम लचीला हो जाएगा",
+            "तना प्रभावित नहीं होगा",
+            "तना अधिक लंबा हो जाएगा"
+          ],
+          "solution": "स्क्लेरेनकाइमा एक समर्थक ऊतक है जो कठोरता और ताकत प्रदान करता है, लचीलापन नहीं। यदि युवा आम के बीजाणु में लचीले ऊतक को स्क्लेरेनकाइमा द्वारा प्रतिस्थापित कर दिया जाए, तो तना कम लचीला और अधिक कठोर हो जाएगा। मूल ऊतक, संभवतः कोलेनकाइमा, लचीलापन की अनुमति देता है। इसे स्क्लेरेनकाइमा से बदल देने से तना अधिक कठोर हो जाएगा और मुड़ने में कम सक्षम हो जाएगा। तने की लंबाई इस परिवर्तन से सीधे संबंधित नहीं है।",
+          "imageAlt": "पौधे के कोशिका संरचना का चित्र जिसमें कोलेनकाइमा और स्क्लेरेनकाइमा ऊतक के रूप में लचीला और कठोर ऊतक चिह्नित किए गए हैं",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तरुण आंबा पालवाच्या तंतूमधील असलेल्या उपास्थितिक ऊतीचा स्क्लेरेन्कायमा ने बदलल्यास, तंतूच्या लचकटपणावर काय परिणाम होईल?",
+          "choices": [
+            "तंतू अधिक लचकट होईल",
+            "तंतू कमी लचकट होईल",
+            "तंतू बदललेला राहील",
+            "तंतू उंच होईल"
+          ],
+          "solution": "स्क्लेरेन्कायमा ही एक समर्थक ऊती आहे जी खुंटी आणि शक्ती प्रदान करते, लचकटपणा नाही. जर तरुण आंबा पालवामधील लचकट ऊतीचा स्क्लेरेन्कायमाने बदल केला गेला असेल तर तंतू कमी लचकट आणि अधिक खुंटी बनेल. मूळ ऊती, जी कदाचित कॉलेन्कायमा असेल, लचकटपणा देते. तिचा स्क्लेरेन्कायमाने बदल केल्यास तंतू अधिक खुंटी आणि मोडता येणार नाही. तंतूची उंची ह्या बदलाशी सीधा संबंध नाही.",
+          "imageAlt": "वनस्पतीच्या कोशिका संरचनेचा आकृती ज्यामध्ये कॉलेन्कायमा आणि स्क्लेरेन्कायमा ऊती लचकट आणि खुंटी असे निर्देशित केलेल्या आहेत",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram showing plant cell structure with collenchyma and sclerenchyma tissues labeled as flexible and rigid, respectively",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "plantCell",
+              "x": 50,
+              "y": 30,
+              "size": 40,
+              "labels": [
+                "cellWall",
+                "membrane",
+                "nucleus",
+                "vacuole",
+                "chloroplast",
+                "cytoplasm"
+              ],
+              "text": {
+                "cellWall": "collenchyma",
+                "membrane": "sclerenchyma"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                10
+              ],
+              "label": "collenchyma"
+            },
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                50
+              ],
+              "label": "sclerenchyma"
+            }
+          ]
+        },
+        "labels": {
+          "collenchyma": {
+            "en": "flexible tissue",
+            "hi": "लचीला ऊतक",
+            "mr": "लचकट ऊती"
+          },
+          "sclerenchyma": {
+            "en": "rigid tissue",
+            "hi": "कठोर ऊतक",
+            "mr": "खुंटी ऊती"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Assumes sclerenchyma increases flexibility",
+        null,
+        "Thinks flexibility is related to stem height",
+        "Misunderstands the role of sclerenchyma in plant structure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that sclerenchyma provides rigidity, not flexibility, and that replacing collenchyma with sclerenchyma would reduce flexibility. The reasoning aligns with plant biology principles.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 24,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 25,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 26,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a person has a total body weight of 60 kg, and the average bone mass is 12% of body weight, what is the estimated weight of the bones?",
+      "choices": [
+        "6.6 kg",
+        "7.2 kg",
+        "8.4 kg",
+        "9.6 kg"
+      ],
+      "answerIndex": 1,
+      "solution": "To estimate the weight of the bones, calculate 12% of 60 kg by multiplying 60 by 0.12, which equals 7.2 kg. The other options result from incorrect calculations or wrong percentages. 7.2 kg is the correct value based on the given percentage and total weight.",
+      "checkExpr": "60*0.12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति का कुल शारीरिक भार 60 किग्रा है, और औसत अस्थि द्रव्यमान शारीरिक भार का 12% है, तो अस्थियों के भार का अनुमान क्या है?",
+          "choices": [
+            "6.6 किग्रा",
+            "7.2 किग्रा",
+            "8.4 किग्रा",
+            "9.6 किग्रा"
+          ],
+          "solution": "अस्थियों के भार का अनुमान लगाने के लिए, 60 किग्रा के 12% की गणना करें, जिसे 60 को 0.12 से गुणा करके किया जाता है, जो 7.2 किग्रा के बराबर होता है। अन्य विकल्प गलत गणना या गलत प्रतिशत के कारण होते हैं। 7.2 किग्रा दिए गए प्रतिशत और कुल भार के आधार पर सही मान है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for medical/biological context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीचे एकूण शारीरिक वजन 60 किलोग्रॅम असेल आणि ओस्टियोपोरोसिसची सरासरी अस्थि द्रव्यमान 12% असेल, तर अस्थि वजनाचे अंदाज किती असेल?",
+          "choices": [
+            "6.6 किलोग्रॅम",
+            "7.2 किलोग्रॅम",
+            "8.4 किलोग्रॅम",
+            "9.6 किलोग्रॅम"
+          ],
+          "solution": "अस्थि वजन अंदाजित करण्यासाठी, 60 किलोग्रॅमच्या 12% काढा, जे 60 ला 0.12 ने गुणून 7.2 किलोग्रॅम मिळते. इतर विकल्प चुकीच्या गणना किंवा चुकीच्या टक्केवारीमुळे मिळतात. दिलेल्या टक्केवारी आणि एकूण वजनावर आधारित 7.2 किलोग्रॅम योग्य मूल्य आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student incorrectly adds 12% of 60 kg as 12 + 60 = 72, then divides by 10 but forgets to move the decimal properly",
+        null,
+        "Confuses 12% with 14% of body weight",
+        "Miscalculates 12% as 16% (12% of 60 is 7.2, but 16% is 9.6)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The calculation is straightforward: 12% of 60 kg is 7.2 kg. The author's key and solution are correct. The distractors reflect plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.4 The Musculoskeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 16,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.4 The Musculoskeletal System",
+            "3.4.1 The musculoskeletal system in action"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 17,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.1 Ball and socket joint"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 18,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.3 Pivot joint"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 19,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.4 Fixed joints"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 20,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the shoulder joint allow a wide range of movements while the elbow joint allows movement in only one direction?",
+      "choices": [
+        "Because the shoulder has a hinge joint and the elbow has a pivot joint",
+        "Because the shoulder has a ball and socket joint and the elbow has a hinge joint",
+        "Because the shoulder is made of cartilage and the elbow is made of bone",
+        "Because the elbow has more muscles than the shoulder"
+      ],
+      "answerIndex": 1,
+      "solution": "The shoulder joint is a ball and socket joint, which allows movement in multiple directions due to the shape of the bones, while the elbow is a hinge joint, which restricts movement to one direction. The other options are incorrect because they misrepresent the structure and function of joints. Cartilage and bone are components of joints but do not determine the range of motion, and muscle count does not define the type of movement a joint allows.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्योंकि कंधे का संधि विस्तृत गति की अनुमति देता है जबकि घुटने का संधि केवल एक दिशा में गति की अनुमति देता है?",
+          "choices": [
+            "क्योंकि कंधा हिंग संधि है और घुटना पिवट संधि है",
+            "क्योंकि कंधा बॉल एंड सॉकेट संधि है और घुटना हिंग संधि है",
+            "क्योंकि कंधा कार्टिलेज से बना है और घुटना हड्डी से बना है",
+            "क्योंकि घुटना में कंधे की तुलना में अधिक मांसपेशियां होती हैं"
+          ],
+          "solution": "कंधे का संधि बॉल एंड सॉकेट संधि होता है, जो हड्डी के आकार के कारण बहुत सारी दिशाओं में गति की अनुमति देता है, जबकि घुटना हिंग संधि होता है, जो गति को एक दिशा में सीमित करता है। अन्य विकल्प गलत हैं क्योंकि वे संधि की संरचना और कार्य को गलत तरीके से प्रस्तुत करते हैं। कार्टिलेज और हड्डी संधि के घटक हैं लेकिन गति की सीमा निर्धारित नहीं करते हैं, और मांसपेशियों की संख्या एक संधि द्वारा अनुमत गति के प्रकार को निर्धारित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate anatomical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "का खांदा जॉइंट विस्तृत गतींची परिमिती देते तर उंची जॉइंट फक्त एका दिशेने गती देते?",
+          "choices": [
+            "कारण खांदा हिंग जॉइंट असून उंची पिवट जॉइंट आहे",
+            "कारण खांदा बॉल आणि सॉकेट जॉइंट असून उंची हिंग जॉइंट आहे",
+            "कारण खांदा कॉर्टिलेज बनलेला असून उंची अस्थि बनलेली असते",
+            "कारण उंचीला खांद्यापेक्षा जास्त मांसपेशी असतात"
+          ],
+          "solution": "खांदा जॉइंट हा बॉल आणि सॉकेट जॉइंट असतो, जो हड्ड्यांच्या आकृतीमुळे बहुतेक दिशांमध्ये गती देतो, तर उंची हिंग जॉइंट असते, जो एका दिशेने गती बरोबर ठेवतो. इतर विकल्प खोटे आहेत कारण ते जॉइंटच्या संरचना आणि कार्याच्या चुकीच्या प्रतिनिधित्वाचे वर्णन करतात. कॉर्टिलेज आणि हड्डी जॉइंटचे घटक असतात परंतु गतीची परिमिती ठरवत नाहीत, आणि मांसपेशींची संख्या जॉइंटच्या प्रकाराचे वर्णन करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate anatomical terminology commonly found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the types of joints in the shoulder and elbow",
+        null,
+        "Confuses the composition of joints",
+        "Misunderstands the role of muscles in joint movement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the shoulder is a ball and socket joint allowing multi-directional movement, while the elbow is a hinge joint allowing movement in one direction. The other options reflect common misconceptions about joint types, composition, and muscle function.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 15,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.4 The Musculoskeletal System"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 16,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.4 The Musculoskeletal System",
+            "3.4.1 The musculoskeletal system in action"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 17,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.1 Ball and socket joint"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 18,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.3 Pivot joint"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 19,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.5 Types of Joints",
+            "3.5.4 Fixed joints"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 20,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is living parenchyma not suitable for providing the strength required in coconut husk fibres?",
+      "choices": [
+        "Because it is too soft",
+        "Because it is not living",
+        "Because it is not fibrous",
+        "Because it is not present in coconut husks"
+      ],
+      "answerIndex": 0,
+      "solution": "Living parenchyma cells are thin-walled and flexible, which makes them unsuitable for providing structural strength. The strength in coconut husk fibres comes from sclerenchyma cells, which are thick-walled and rigid. Sclerenchyma is the tissue that provides the required strength, not living parenchyma.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोकोनट हस्क के रेशों में आवश्यक ताकत प्रदान करने के लिए जीवित पैरेन्काइमा क्यों उपयुक्त नहीं है?",
+          "choices": [
+            "क्योंकि यह बहुत नरम है",
+            "क्योंकि यह जीवित नहीं है",
+            "क्योंकि यह रेशेदार नहीं है",
+            "क्योंकि यह कोकोनट हस्क में उपस्थित नहीं है"
+          ],
+          "solution": "जीवित पैरेन्काइमा कोशिकाएं पतली दीवार वाली और लचीली होती हैं, जिसके कारण इनके द्वारा संरचनात्मक ताकत प्रदान करना अनुचित होता है। कोकोनट हस्क के रेशों में ताकत स्क्लेरेन्काइमा कोशिकाओं से आती है, जो मोटी दीवार वाली और कठोर होती हैं। स्क्लेरेन्काइमा ही आवश्यक ताकत प्रदान करता है, जीवित पैरेन्काइमा नहीं।",
+          "imageAlt": "पौधे की कोशिकाओं का चित्र जिसमें पैरेन्काइमा और स्क्लेरेन्काइमा के लेबल हैं, जिन पर प्रत्येक प्रकार की कोशिका की ओर तीर दिखाए गए हैं।",
+          "critique": "Translation is accurate, maintains original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जीवित पॅरेन्काइमाचा तांबूल फायबरमध्ये आवश्यक बल देण्यासाठी उपयुक्त नसण्याचे कारण काय आहे?",
+          "choices": [
+            "कारण ते खूप नरम आहे",
+            "कारण ते जीवित नाही",
+            "कारण ते फायबरस नाही",
+            "कारण ते तांबूल फायबरमध्ये नाहीत"
+          ],
+          "solution": "जीवित पॅरेन्काइमाच्या कोशिका थरकट आणि लचका असतात, ज्यामुळे त्यांना संरचनात्मक बल देण्यासाठी अयोग्य बनवतात. तांबूल फायबरमधील बल स्क्लेरेन्काइमाच्या कोशिकांमधून येते, ज्यांच्या कोशिकाभिती जास्त जाड आणि कठीण असतात. स्क्लेरेन्काइम हे आवश्यक बल प्रदान करणारे ऊतक असते, जीवित पॅरेन्काइम नाही.",
+          "imageAlt": "वन कोशिकांचा आरेख ज्यात पॅरेन्काइम आणि स्क्लेरेन्काइम च्या लेबल आहेत, आणि प्रत्येक प्रकारच्या कोशिकांकडे बुडवलेल्या तीरांनी दाखवले गेले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram showing plant cells with labels for parenchyma and sclerenchyma, with arrows pointing to each type of cell.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "plantCell",
+              "x": 50,
+              "y": 30,
+              "size": 40,
+              "labels": [
+                "cellWall",
+                "membrane",
+                "nucleus",
+                "vacuole",
+                "cytoplasm"
+              ],
+              "text": {
+                "cellWall": "parenchyma",
+                "vacuole": "sclerenchyma"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                10
+              ],
+              "label": "parenchyma"
+            },
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                50
+              ],
+              "label": "sclerenchyma"
+            }
+          ]
+        },
+        "labels": {
+          "parenchyma": {
+            "en": "living cells",
+            "hi": "जीवित कोशिकाएं",
+            "mr": "जीवित कोशिका"
+          },
+          "sclerenchyma": {
+            "en": "rigid cells",
+            "hi": "कठोर कोशिकाएं",
+            "mr": "कठोर कोशिका"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Thinks parenchyma is not living",
+        "Confuses fibrous structure with parenchyma",
+        "Misunderstands the presence of parenchyma in coconut husks"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies that the soft, thin-walled nature of living parenchyma makes it unsuitable for structural strength. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 24,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 25,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc103.pdf",
+          "ordinal": 26,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Tissues in Action",
+            "3.6 Skeletal System",
+            "Revise, Reflect, Refine",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:56:10.477Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

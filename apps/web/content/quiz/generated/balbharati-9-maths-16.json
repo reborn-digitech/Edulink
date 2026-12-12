@@ -1,0 +1,314 @@
+{
+  "subject": "MATHS",
+  "classLevel": 9,
+  "chapter": "Chapter 16 — Surface Area and Volume",
+  "name": "Surface Area and Volume",
+  "slug": "balbharati-maths-9-surface-area-and-volume",
+  "summary": "This chapter explains how to calculate the surface area and volume of 3D shapes like cubes, cuboids, and cylinders.",
+  "position": 16,
+  "source": "generated against Balbharati Mathematics, Class 9, chapter 16 (\"९ वी गणित भाग-२ इंग्रजी\", chapter 9) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 16 - पृष्ठीय क्षेत्रफल आणि आयतन",
+      "summary": "या अध्यायात घन, घनाच्या आणि बेलून यासारख्या 3D आकृतींच्या पृष्ठीय क्षेत्रफल आणि आयतनाची गणना करण्याची विधी समजावून सांगितली आहे।"
+    },
+    "mr": {
+      "name": "अध्याय 16 - पृष्ठ क्षेत्रफळ आणि आयतन",
+      "summary": "हा अध्याय 3D आकृती जसे घन, घनाच्या आणि बेलून यांच्या पृष्ठ क्षेत्रफळ आणि आयतनाची गणना करण्याची विधी समजावून सांगतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "९ वी गणित भाग-२ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-08T05:43:58.233Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the formula for the volume of a cone?",
+      "choices": [
+        "prl",
+        "pr(r + h)",
+        "pr(r + l)",
+        "1/3 pr²h"
+      ],
+      "answerIndex": 3,
+      "solution": "The volume of a cone is given by the formula 1/3 pr²h. The option 'prl' is the curved surface area, 'pr(r + h)' is not a standard formula, and 'pr(r + l)' is incorrect. The correct formula is 1/3 pr²h, which accounts for the base area and the height.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शंकु के आयतन का सूत्र क्या है?",
+          "choices": [
+            "prl",
+            "pr(r + h)",
+            "pr(r + l)",
+            "1/3 pr²h"
+          ],
+          "solution": "शंकु का आयतन 1/3 pr²h सूत्र द्वारा दिया जाता है। विकल्प 'prl' वक्र पृष्ठीय क्षेत्रफल है, 'pr(r + h)' एक मानक सूत्र नहीं है और 'pr(r + l)' गलत है। सही सूत्र 1/3 pr²h है जो आधार क्षेत्रफल और ऊंचाई को ध्यान में रखता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi textbook usage (e.g. 'आयतन' for volume, 'वक्र पृष्ठीय क्षेत्रफल' for curved surface area).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शंकूच्या आयतनाचा सूत्र काय आहे?",
+          "choices": [
+            "prl",
+            "pr(r + h)",
+            "pr(r + l)",
+            "1/3 pr²h"
+          ],
+          "solution": "शंकूचा आयतन 1/3 pr²h सूत्राने दिला जातो. 'prl' वक्रपृष्ठाचे क्षेत्रफळ आहे, 'pr(r + h)' हा मानक सूत्र नाही आणि 'pr(r + l)' चूकीचा आहे. योग्य सूत्र 1/3 pr²h आहे, जो तळाच्या क्षेत्रफळाच्या आणि उंचीच्या आधारे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses curved surface area with volume",
+        "uses incorrect formula",
+        "uses an incorrect combination of terms",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the volume of a cone is indeed 1/3 πr²h. The other options are either surface area formulas or incorrect combinations of terms.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 73,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 74,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 75,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:43:58.233Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A sphere has a volume of 38808 cu.cm. What is its surface area?",
+      "choices": [
+        "616 sq.cm",
+        "1232 sq.cm",
+        "2464 sq.cm",
+        "3432 sq.cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The volume of a sphere is (4/3)πr³. Solving for r, we get r = 21 cm. The surface area of a sphere is 4πr². Substituting r = 21 cm, we get 4 × π × 441 = 1764π. Using π = 22/7, 1764 × 22/7 = 2464. This is the correct answer. The other options are incorrect due to errors in calculation or formula application.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गोला का आयतन 38808 घन सेमी है। इसका पृष्ठीय क्षेत्रफल क्या है?",
+          "choices": [
+            "616 वर्ग सेमी",
+            "1232 वर्ग सेमी",
+            "2464 वर्ग सेमी",
+            "3432 वर्ग सेमी"
+          ],
+          "solution": "गोले का आयतन (4/3)πr³ होता है। r के लिए हल करने पर हमें r = 21 सेमी प्राप्त होता है। गोले का पृष्ठीय क्षेत्रफल 4πr² होता है। r = 21 सेमी के मान को रखने पर हमें 4 × π × 441 = 1764π प्राप्त होता है। π = 22/7 रखने पर, 1764 × 22/7 = 2464। यह सही उत्तर है। अन्य विकल्प गणना या सूत्र के अपनाने में त्रुटि के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गोलाचे आयतन 38808 घन सेमी आहे. त्याचे पृष्ठभाग क्षेत्रफळ किती आहे?",
+          "choices": [
+            "616 चौ. सेमी",
+            "1232 चौ. सेमी",
+            "2464 चौ. सेमी",
+            "3432 चौ. सेमी"
+          ],
+          "solution": "गोलाचे आयतन (4/3)πr³ आहे. r शोधून, आपल्याला r = 21 सेमी मिळते. गोलाचे पृष्ठभाग क्षेत्रफळ 4πr² आहे. r = 21 सेमी ठेवून, आपल्याला 4 × π × 441 = 1764π मिळते. π = 22/7 घेऊन, 1764 × 22/7 = 2464. हे योग्य उत्तर आहे. इतर उत्तरे गणना किंवा सूत्र अपूर्णतेमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for volume with that of surface area",
+        "Fails to calculate the radius correctly",
+        null,
+        "Confuses the formula for volume with surface area and uses incorrect constants"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the radius from the volume and then uses it to find the surface area. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 76,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 77,
+          "pageStart": 131,
+          "pageEnd": 133,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 78,
+          "pageStart": 133,
+          "pageEnd": 133,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:43:58.233Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Two identical cones are joined at their bases to form a new solid. If the volume of each cone is 300 cm³, what is the volume of the new solid?",
+      "choices": [
+        "300 cm³",
+        "600 cm³",
+        "900 cm³",
+        "1200 cm³"
+      ],
+      "answerIndex": 1,
+      "solution": "When two identical cones are joined at their bases, the new solid is formed by combining the volumes of the two cones. Therefore, the volume of the new solid is 300 cm³ + 300 cm³ = 600 cm³. The option '300 cm³' is the volume of one cone, '900 cm³' is incorrect, and '1200 cm³' is too large.",
+      "checkExpr": "300 + 300",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो सर्वांगसम शंकुओं के आधारों पर जोड़कर एक नया ठोस बनाया जाता है। यदि प्रत्येक शंकु का आयतन 300 घन सेमी है, तो नए ठोस का आयतन क्या होगा?",
+          "choices": [
+            "300 घन सेमी",
+            "600 घन सेमी",
+            "900 घन सेमी",
+            "1200 घन सेमी"
+          ],
+          "solution": "जब दो सर्वांगसम शंकुओं के आधारों पर जोड़ा जाता है, तो नया ठोस दोनों शंकुओं के आयतनों के संयोजन से बनता है। अतः नए ठोस का आयतन 300 घन सेमी + 300 घन सेमी = 600 घन सेमी होगा। विकल्प '300 घन सेमी' एक शंकु का आयतन है, '900 घन सेमी' गलत है, और '1200 घन सेमी' बहुत बड़ा है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन एकसारखे शंकू त्यांच्या बेसवर जोडले गेले आहेत आणि एक नवीन घन तयार होत आहे. जर प्रत्येक शंकूचा आयतन 300 सेमी³ असेल, तर नवीन घनाचा आयतन किती असेल?",
+          "choices": [
+            "300 सेमी³",
+            "600 सेमी³",
+            "900 सेमी³",
+            "1200 सेमी³"
+          ],
+          "solution": "जेव्हा दोन एकसारखे शंकू त्यांच्या बेसवर जोडले जातात, तेव्हा नवीन घन दोन शंकूंच्या आयतनांच्या जोडाकरिता तयार होतो. म्हणून, नवीन घनाचा आयतन 300 सेमी³ + 300 सेमी³ = 600 सेमी³ आहे. पर्याय '300 सेमी³' हा एका शंकूचा आयतन आहे, '900 सेमी³' चूकीचा आहे आणि '1200 सेमी³' खूप मोठा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the volume of one cone with the total",
+        null,
+        "multiplies the volume by 3",
+        "adds an extra cone by mistake"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Joining two identical cones at their bases results in a solid with double the volume of one cone, which is 600 cm³. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 73,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 74,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000609.pdf",
+          "ordinal": 75,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "9. Surface Area and Volume"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T05:43:58.233Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

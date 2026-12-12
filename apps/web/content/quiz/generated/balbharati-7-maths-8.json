@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T22:01:36.751Z",
+  "generatedAt": "2026-11-07T09:56:39.462Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -742,6 +742,180 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T11:48:21.553Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the product of (23xyz) and (15xyz)?",
+      "choices": [
+        "345x^2y^2z^2",
+        "345xyz^2",
+        "145x^2y^2z",
+        "170x^2y^2z^2"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 345x^2y^2z^2. This is obtained by multiplying the coefficients (23 * 15 = 345) and adding the exponents of the variables (x^1 * x^1 = x^2, y^1 * y^1 = y^2, z^1 * z^1 = z^2). The other options are incorrect because they either have the wrong coefficient or the wrong exponents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "23xyz और 15xyz का गुणन क्या है?",
+          "choices": [
+            "345x^2y^2z^2",
+            "345xyz^2",
+            "145x^2y^2z",
+            "170x^2y^2z^2"
+          ],
+          "solution": "सही उत्तर 345x^2y^2z^2 है। यह गुणांकों (23 * 15 = 345) को गुणा करके और चर के घातांकों को जोड़कर प्राप्त किया जाता है (x^1 * x^1 = x^2, y^1 * y^1 = y^2, z^1 * z^1 = z^2)। अन्य विकल्प गलत हैं क्योंकि उनमें गलत गुणांक या गलत घातांक होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "23xyz आणि 15xyz चा गुणाकार किती आहे?",
+          "choices": [
+            "345x^2y^2z^2",
+            "345xyz^2",
+            "145x^2y^2z",
+            "170x^2y^2z^2"
+          ],
+          "solution": "बरोबर उत्तर 345x^2y^2z^2 आहे. हे 23 * 15 = 345 असे गुणाकार केलेल्या गुणकांमधून आणि चलांच्या घातांच्या बेरजेमुळे मिळते (x^1 * x^1 = x^2, y^1 * y^1 = y^2, z^1 * z^1 = z^2). इतर उत्तरे चुकीची आहेत कारण त्यांमध्ये चुकीचा गुणक किंवा चुकीचा घात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for algebraic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student forgets to square each variable when multiplying like terms",
+        "Mistakenly adds the coefficients instead of multiplying them and forgets to square one of the variables",
+        "Mistakenly adds 23 and 15 instead of multiplying them"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The product of 23xyz and 15xyz is indeed 345x²y²z², as the coefficients are multiplied and the exponents of like variables are added.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 43,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "8. Algebraic Expressions and Operations on them"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 44,
+          "pageStart": 71,
+          "pageEnd": 72,
+          "headingPath": [
+            "8. Algebraic Expressions and Operations on them",
+            "qqq"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:56:39.462Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If there are 200 trees in total and the number of jambhul trees is 60 more than the number of ashoka trees, how many jambhul trees are there?",
+      "choices": [
+        "130",
+        "120",
+        "110",
+        "100"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 130. This is obtained by setting up the equations: J = A + 60 and J + A = 200. Solving these equations gives J = 130. The other options are incorrect because they do not satisfy the given conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कुल मिलाकर 200 पेड़ हैं और जंभूल पेड़ों की संख्या आशोक पेड़ों की संख्या से 60 अधिक है, तो जंभूल पेड़ कितने हैं?",
+          "choices": [
+            "130",
+            "120",
+            "110",
+            "100"
+          ],
+          "solution": "सही उत्तर 130 है। इसे समीकरण बनाकर प्राप्त किया गया है: J = A + 60 और J + A = 200। इन समीकरणों को हल करने पर J = 130 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए शर्तों को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position, and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकूण 200 झाडे असल्यास आणि जंभूळ झाडांची संख्या अशोक झाडांपेक्षा 60 ने जास्त असल्यास, जंभूळ झाडांची संख्या किती आहे?",
+          "choices": [
+            "130",
+            "120",
+            "110",
+            "100"
+          ],
+          "solution": "बरोबर उत्तर 130 आहे. हे समीकरणांच्या वापराने मिळते: J = A + 60 आणि J + A = 200. या समीकरणांचे समाधान करून J = 130 मिळते. इतर उत्तरे चुकीची आहेत कारण ते दिलेल्या अटींचे पालन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assuming the difference of 60 is split equally between the two types of trees",
+        "Assuming the difference of 60 is split equally between the two types of trees",
+        "Assuming the difference of 60 is subtracted directly from the total instead of setting up the correct equation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically leads to the answer 130. The reasoning for the distractors is valid and reflects common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 43,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "8. Algebraic Expressions and Operations on them"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 44,
+          "pageStart": 71,
+          "pageEnd": 72,
+          "headingPath": [
+            "8. Algebraic Expressions and Operations on them",
+            "qqq"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:56:39.462Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

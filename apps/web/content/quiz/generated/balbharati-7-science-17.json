@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:42:25.850Z",
+  "generatedAt": "2026-11-07T15:46:16.543Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1493,6 +1493,772 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T18:17:39.340Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the phenomenon when the moon comes between the sun and the earth, casting a shadow on the earth?",
+      "choices": [
+        "Solar eclipse",
+        "Lunar eclipse",
+        "Scattering of light",
+        "Refraction of light"
+      ],
+      "answerIndex": 0,
+      "solution": "When the moon is positioned between the sun and the earth, it blocks the sunlight, creating a solar eclipse. A lunar eclipse occurs when the earth blocks sunlight from reaching the moon. Scattering and refraction of light are optical phenomena but do not describe the alignment of the sun, moon, and earth in this way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब चंद्रमा सूर्य और पृथ्वी के बीच आ जाता है, तो पृथ्वी पर छाया डालता है, इस घटना का नाम क्या है?",
+          "choices": [
+            "सूर्य ग्रहण",
+            "चंद्र ग्रहण",
+            "प्रकाश का प्रकीर्णन",
+            "प्रकाश का अपवर्तन"
+          ],
+          "solution": "जब चंद्रमा सूर्य और पृथ्वी के बीच में होता है, तो यह सूर्य के प्रकाश को रोक देता है और सूर्य ग्रहण बनाता है। चंद्र ग्रहण तब होता है जब पृथ्वी सूर्य के प्रकाश को चंद्रमा तक नहीं पहुंचने देती है। प्रकाश का प्रकीर्णन और अपवर्तन ऑप्टिकल घटनाएं हैं लेकिन इनमें सूर्य, चंद्रमा और पृथ्वी के संरेखण का वर्णन नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original intent. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्य आणि पृथ्वीमध्ये चंद्र येऊन पृथ्वीवर छाया टाकतो, अशा घटनेचे नाव काय आहे?",
+          "choices": [
+            "सूर्यग्रहण",
+            "चंद्रग्रहण",
+            "प्रकाशाचे प्रसरण",
+            "प्रकाशाचे अपवर्तन"
+          ],
+          "solution": "जेव्हा चंद्र सूर्य आणि पृथ्वीमध्ये असतो तेव्हा तो सूर्याच्या प्रकाशाला अडवतो आणि सूर्यग्रहण तयार होतो. चंद्रग्रहण तेव्हा होतो जेव्हा पृथ्वी सूर्याच्या प्रकाशाला चंद्रवर पोहोचू देत नाही. प्रकाशाचे प्रसरण आणि अपवर्तन ही ऑप्टिकल घटना असतात परंतु त्या सूर्य, चंद्र आणि पृथ्वीच्या अशा अस्तित्वाचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses solar eclipse with lunar eclipse",
+        "Confuses solar eclipse with lunar eclipse",
+        "Mistakenly thinks it is a general light phenomenon like scattering of light, which is not the case here"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 0 (Solar eclipse). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What causes the blue tinge seen when observing light scattered at a 90-degree angle in the experiment with milk and water?",
+      "choices": [
+        "Reflection of light",
+        "Scattering of light",
+        "Refraction of light",
+        "Dispersion of light"
+      ],
+      "answerIndex": 1,
+      "solution": "The blue tinge is caused by the scattering of light. In the experiment, when light passes through turbid water containing milk particles, the light is scattered in all directions. Shorter wavelengths like blue are scattered more effectively, which is why a blue tinge is observed at a 90-degree angle. Reflection would mean the light bounces off the surface, refraction involves bending of light, and dispersion is the splitting of light into different colors, none of which explain the blue tinge directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दूध और पानी के प्रयोग में 90 डिग्री के कोण पर प्रकाश के प्रकीर्णन के अवलोकन में देखा जाने वाला नीला छाया किसके कारण होता है?",
+          "choices": [
+            "प्रकाश का परावर्तन",
+            "प्रकाश का प्रकीर्णन",
+            "प्रकाश का अपवर्तन",
+            "प्रकाश का विक्षेपण"
+          ],
+          "solution": "नीला छाया प्रकाश के प्रकीर्णन के कारण होता है। प्रयोग में, जब प्रकाश दूध के कणों वाले अस्पष्ट पानी से गुजरता है, तो प्रकाश सभी दिशाओं में प्रकीर्णित हो जाता है। छोटी तरंगदैर्घ्य जैसे नीला अधिक प्रभावी रूप से प्रकीर्णित होता है, जिसके कारण 90 डिग्री के कोण पर नीला छाया देखा जाता है। परावर्तन का अर्थ है प्रकाश का सतह से टकराकर लौट जाना, अपवर्तन में प्रकाश के मुड़ जाने के साथ-साथ विक्षेपण प्रकाश के विभिन्न रंगों में विभाजित होने के रूप में होता है, जो कि नीला छाया की व्याख्या सीधे नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाण्याच्या दुधासह असलेल्या प्रयोगात 90 अंश कोनावर पाहिल्या जाणार्‍या पांढर्‍या रंगाच्या झळकीचे कारण काय आहे?",
+          "choices": [
+            "प्रकाशाचे परावर्तन",
+            "प्रकाशाचे 散乱",
+            "प्रकाशाचे अपवर्तन",
+            "प्रकाशाचे विच्छेदन"
+          ],
+          "solution": "पांढर्‍या रंगाची झळक प्रकाशाच्या 散乱मुळे होते. प्रयोगात, जेव्हा प्रकाश दुधाच्या कणांसह असलेल्या गारद पाण्यामधून जातो, तेव्हा प्रकाश सर्व दिशांमध्ये बिखरतो. लहान तरंगलांबी असलेले निळे रंग अधिक अस्पष्टपणे बिखरतात, ज्यामुळे 90 अंश कोनावर एक पांढरी झळक दिसते. परावर्तन हा प्रकाशाचा सतहीवर परत जाणे असतो, अपवर्तन हा प्रकाशाचा वाकलेला असतो आणि विच्छेदन हा प्रकाशाचा विविध रंगांमध्ये विभागलेला असतो, जे कोणतेही पांढरी झळकीचे स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The term '散乱' (scattering) is not properly translated in Marathi. It should be 'बिखरण' (scattering) instead of the transliterated '散乱'. This affects the technical accuracy of the question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of reflection with scattering.",
+        null,
+        "Misunderstands the phenomenon of scattering as a type of reflection.",
+        "Mixes up refraction with the scattering of light in turbid media."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies scattering as the cause of the blue tinge, and the reasoning aligns with the physics of light scattering in turbid media. The distractors are based on common misconceptions about reflection, refraction, and dispersion.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 124,
+          "pageStart": 123,
+          "pageEnd": 123,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 125,
+          "pageStart": 124,
+          "pageEnd": 124,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 126,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which type of eclipse occurs on a full moon night?",
+      "choices": [
+        "Solar eclipse",
+        "Lunar eclipse",
+        "Total eclipse",
+        "Partial eclipse"
+      ],
+      "answerIndex": 1,
+      "solution": "A lunar eclipse occurs when the Earth is positioned between the Sun and the Moon, which can only happen during a full moon. A solar eclipse happens during a new moon, not a full moon. Total and partial eclipses are types of solar or lunar eclipses, not specific phases of the moon.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार का ग्रहण भूमध्य रात्रि में होता है?",
+          "choices": [
+            "सूर्य ग्रहण",
+            "चंद्र ग्रहण",
+            "पूर्ण ग्रहण",
+            "आंशिक ग्रहण"
+          ],
+          "solution": "चंद्र ग्रहण तब होता है जब पृथ्वी सूर्य और चंद्रमा के बीच स्थित होती है, जो केवल भूमध्य रात्रि में हो सकता है। सूर्य ग्रहण नए चंद्रमा के समय होता है, भूमध्य रात्रि में नहीं। पूर्ण और आंशिक ग्रहण सूर्य या चंद्र ग्रहण के प्रकार हैं, न कि चंद्रमा के विशिष्ट चरण।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारचे ग्रहण फुल चंद्र रात्री घडते?",
+          "choices": [
+            "सूर्यग्रहण",
+            "चंद्रग्रहण",
+            "पूर्ण ग्रहण",
+            "अर्धवट ग्रहण"
+          ],
+          "solution": "चंद्रग्रहण होत असताना भूमी तारा आणि चंद्र दरम्यान ठेवली जाते, जे फक्त फुल चंद्र वेळी घडू शकते. सूर्यग्रहण फुल चंद्र वेळी घडत नाही तर नवीन चंद्र वेळी घडते. पूर्ण आणि अर्धवट ग्रहण सूर्यग्रहण किंवा चंद्रग्रहण च्या प्रकार आहेत, फक्त चंद्र च्या विशिष्ट चरण नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content with appropriate terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the timing of solar and lunar eclipses",
+        null,
+        "Incorrectly assumes all eclipses happen on full moon nights",
+        "Mistakenly thinks all eclipses are total"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about eclipses.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "During a lunar eclipse, the shadow of which celestial body falls on the moon?",
+      "choices": [
+        "Sun",
+        "Earth",
+        "Moon",
+        "Star"
+      ],
+      "answerIndex": 1,
+      "solution": "During a lunar eclipse, the Earth blocks sunlight from reaching the moon, causing the Earth's shadow to fall on the moon. The Sun cannot cast a shadow on the moon during this event because it is the source of light. The moon does not cast a shadow on itself, and stars are too far away to have any effect on the moon's illumination.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चंद्र ग्रहण के दौरान, चंद्रमा पर किस आकाशीय पिंड की छाया पड़ती है?",
+          "choices": [
+            "सूर्य",
+            "पृथ्वी",
+            "चंद्रमा",
+            "तारा"
+          ],
+          "solution": "एक चंद्र ग्रहण के दौरान, पृथ्वी सूर्य के प्रकाश को चंद्रमा तक पहुंचने से रोकती है, जिसके कारण पृथ्वी की छाया चंद्रमा पर पड़ती है। इस घटना के दौरान सूर्य चंद्रमा पर छाया नहीं डाल सकता क्योंकि यह प्रकाश का स्रोत है। चंद्रमा अपने आप पर छाया नहीं डाल सकता है, और तारे बहुत दूर होते हैं जिसके कारण चंद्रमा के उज्ज्वलता पर कोई प्रभाव नहीं पड़ता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology as found in standard textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका चंद्र ग्रहणादरम्यान, कोणत्या खगोलीय वस्तूचा छाया चंद्रावर पडतो?",
+          "choices": [
+            "सूर्य",
+            "भूमी",
+            "चंद्र",
+            "तारा"
+          ],
+          "solution": "एका चंद्र ग्रहणादरम्यान, भूमी सूर्याच्या प्रकाशाला चंद्रावर पोहोचू देत नाही, ज्यामुळे भूमीचा छाया चंद्रावर पडतो. ह्या घटनेदरम्यान सूर्य ज्या खगोलीय वस्तूचा छाया चंद्रावर पडू शकत नाही कारण तो प्रकाशाचा स्रोत आहे. चंद्र आपल्यावर छाया टाकू शकत नाही आणि तारा खूप दूर असल्यामुळे चंद्राच्या प्रकाशावर कोणताही परिणाम करू शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the roles of the sun and earth in eclipses",
+        null,
+        "Confuses the cause of a lunar eclipse with the moon's own shadow instead of the Earth's",
+        "Mistakenly thinks the moon's shadow falls on itself"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the correct answer is clearly 1 (Earth). The distractors reflect common misconceptions about eclipses.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen to the sky if there was no atmosphere on Earth?",
+      "choices": [
+        "The sky would appear black during the day",
+        "The sky would appear red during the day",
+        "The sky would appear blue during the day",
+        "The sky would appear white during the day"
+      ],
+      "answerIndex": 0,
+      "solution": "If there was no atmosphere on Earth, the sky would appear black during the day. This is because the scattering of sunlight by atmospheric particles is what makes the sky appear blue. Without the atmosphere, there would be no particles to scatter the light, and the sky would look dark, similar to what is observed from space. The other options do not correctly describe the effect of a planet without an atmosphere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी पर कोई वायुमंडल न होने पर आकाश पर क्या होगा?",
+          "choices": [
+            "दिन के समय आकाश काला दिखाई देगा",
+            "दिन के समय आकाश लाल दिखाई देगा",
+            "दिन के समय आकाश नीला दिखाई देगा",
+            "दिन के समय आकाश सफेद दिखाई देगा"
+          ],
+          "solution": "यदि पृथ्वी पर कोई वायुमंडल न हो, तो दिन के समय आकाश काला दिखाई देगा। इसका कारण वायुमंडलीय कणों द्वारा सूर्य के प्रकाश के प्रकीर्णन है जो आकाश को नीला बनाता है। वायुमंडल के बिना, प्रकाश के प्रकीर्णन के लिए कोई कण नहीं होगा, और आकाश अंतरिक्ष से देखे जाने वाले अंधेरे के समान दिखाई देगा। अन्य विकल्प एक ऐसे ग्रह के प्रभाव का सही वर्णन नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीवर वातावरण नसल्यास आकाशावर काय परिणाम होईल?",
+          "choices": [
+            "दिवसात आकाश काळा दिसेल",
+            "दिवसात आकाश लाल दिसेल",
+            "दिवसात आकाश निळा दिसेल",
+            "दिवसात आकाश पांढरा दिसेल"
+          ],
+          "solution": "जर भूमीवर वातावरण नसेल तर दिवसात आकाश काळा दिसेल. हे त्यामुळे होते कारण सूर्याच्या प्रकाशाचे वातावरणातील कणांमुळे प्रकीर्णन होते ज्यामुळे आकाश निळा दिसतो. वातावरण नसल्यास कण नसतील आणि आकाश अंतराळातून पाहिल्याप्रमाणे गडद दिसेल. इतर विकल्प वातावरण नसलेल्या ग्रहाच्या परिणामाचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific concepts, and uses appropriate Marathi terminology for atmospheric science.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that the atmosphere is necessary to make the sky appear black, not realizing that without it, the sky would be dark.",
+        "Thinks that the atmosphere is responsible for the red color of the sky, not understanding the role of scattering.",
+        "Assumes that the sky would naturally appear blue without atmospheric scattering."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies option 0 as the correct answer. The reasoning aligns with the scientific principle that the blue color of the sky is due to Rayleigh scattering, which requires atmospheric particles. Without an atmosphere, the sky would appear black during the day, as seen from space.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 124,
+          "pageStart": 123,
+          "pageEnd": 123,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 125,
+          "pageStart": 124,
+          "pageEnd": 124,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 126,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why is it dangerous to watch a solar eclipse with the naked eye?",
+      "choices": [
+        "Because it causes blindness",
+        "Because it causes headaches",
+        "Because it causes eye damage",
+        "Because it causes skin burns"
+      ],
+      "answerIndex": 2,
+      "solution": "The sun emits intense radiation that can harm the eyes, even during an eclipse, leading to permanent eye damage. Watching the sun directly, even briefly, can burn the retina, which is why it is dangerous. Headaches and skin burns are not directly caused by viewing a solar eclipse, and while blindness can result from eye damage, the most accurate and scientifically correct answer is that it causes eye damage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सूर्य ग्रहण के साथ नंगी आंखों से देखना क्यों खतरनाक है?",
+          "choices": [
+            "क्योंकि यह अंधापन का कारण बनता है",
+            "क्योंकि यह सिरदर्द का कारण बनता है",
+            "क्योंकि यह आंख के नुकसान का कारण बनता है",
+            "क्योंकि यह त्वचा के झुलसने का कारण बनता है"
+          ],
+          "solution": "सूर्य अत्यधिक विकिरण उत्सर्जित करता है जो आंखों को चोट पहुंचा सकता है, एक ग्रहण के दौरान भी, जिसके कारण स्थायी आंख के नुकसान हो सकता है। सूर्य को बिना किसी साधन के देखना, भले ही थोड़ी देर के लिए हो, रेटिना को जला सकता है, जिसके कारण यह खतरनाक है। सिरदर्द और त्वचा के झुलसने का सीधा कारण सूर्य ग्रहण नहीं है, और यद्यपि अंधापन आंख के नुकसान से हो सकता है, सबसे सटीक और वैज्ञानिक रूप से सही उत्तर यह है कि यह आंख के नुकसान का कारण बनता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सौर ग्रहणाचे नग्न डोळ्यांनी पाहणे का धोकादायक आहे?",
+          "choices": [
+            "कारण ते अंधत्व निर्माण करते",
+            "कारण ते डोकेदुखी निर्माण करते",
+            "कारण ते डोळ्यांचे नुकसान करते",
+            "कारण ते त्वचेचे जळते निर्माण करते"
+          ],
+          "solution": "सूर्य जास्तीत जास्त विकिरण उत्सर्जित करतो जे डोळ्यांना नुकसान पोहोचू शकतो, ग्रहणादरम्यान देखील. एका लहान काळासाठी सूर्याच्या दिशेने बघणे रेटिनाला जळते शकते, ज्यामुळे ते धोकादायक आहे. डोकेदुखी आणि त्वचेचे जळते सौर ग्रहण पाहण्यामुळे थेट निर्माण होत नाहीत, आणि अंधत्व डोळ्यांच्या नुकसानामुळे होऊ शकते, परंतु डोळ्यांचे नुकसान हे अधिक शास्त्रीय आणि शुद्ध उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Generalises the risk without understanding the reason",
+        "Confuses eye damage with other effects",
+        null,
+        "Mistakenly thinks the danger is skin-related"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 because the question is about the danger of watching a solar eclipse, which is known to cause eye damage due to exposure to harmful UV rays. The other options are incorrect: 'blindness' is too vague, 'headaches' are not a direct effect, and 'skin burns' are not the primary concern during an eclipse.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the reason for the different colours seen in the sky at sunrise and sunset?",
+      "choices": [
+        "Scattering of light",
+        "Refraction of light",
+        "Reflection of light",
+        "Diffraction of light"
+      ],
+      "answerIndex": 0,
+      "solution": "The different colors seen in the sky at sunrise and sunset are caused by the scattering of light, as shorter wavelengths like blue and violet are scattered out of the direct path of sunlight, leaving longer wavelengths like red and orange visible. Refraction involves bending of light, reflection is bouncing of light, and diffraction is bending around obstacles, none of which explain the color variation in the sky during these times.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सूर्योदय और सूर्यास्त के समय आकाश में दिखाई देने वाले विभिन्न रंगों का क्या कारण है?",
+          "choices": [
+            "प्रकाश का प्रकीर्णन",
+            "प्रकाश का अपवर्तन",
+            "प्रकाश का परावर्तन",
+            "प्रकाश का विवर्तन"
+          ],
+          "solution": "सूर्योदय और सूर्यास्त के समय आकाश में दिखाई देने वाले विभिन्न रंग वास्तव में प्रकाश के प्रकीर्णन के कारण होते हैं, क्योंकि छोटे तरंगदैर्घ्य जैसे नीला और बैंगनी प्रकाश धूम्रपान के मार्ग से बाहर फैल जाते हैं, जबकि लंबे तरंगदैर्घ्य जैसे लाल और नारंगी प्रकाश दृश्यमान रहते हैं। अपवर्तन में प्रकाश के मुड़ने की प्रक्रिया होती है, परावर्तन में प्रकाश के टकराने की प्रक्रिया होती है, और विवर्तन में प्रकाश के बाधाओं के चारों ओर मुड़ने की प्रक्रिया होती है, जिनमें से कोई भी इन समयों पर आकाश में रंग के अंतर की व्याख्या नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi science terminology, and the logic of the solution aligns with the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्यास्त आणि सूर्योदयाच्या वेळी आकाशात दिसणारे विविध रंग का असतात?",
+          "choices": [
+            "प्रकाशाचे अपसरण",
+            "प्रकाशाचे अपवर्तन",
+            "प्रकाशाचे परावर्तन",
+            "प्रकाशाचे विवर्तन"
+          ],
+          "solution": "सूर्यास्त आणि सूर्योदयाच्या वेळी आकाशात दिसणारे विविध रंग प्रकाशाच्या अपसरणामुळे होतात, कारण लहान तरंगलांबी असलेले निळे आणि पांढरे रंग सूर्याच्या प्रकाशाच्या थेट मार्गाबाहेर अपसरित होतात, जेणेकरून लांब तरंगलांबी असलेले लाल आणि नारिंगी रंग दिसू शकतात. अपवर्तन हा प्रकाशाच्या वाकलेल्या दिशेचा अभ्यास आहे, परावर्तन हा प्रकाशाच्या परावर्तनाचा अभ्यास आहे आणि विवर्तन हा अडथळ्यांमार्गे प्रकाशाच्या वाकलेल्या दिशेचा अभ्यास आहे, ज्यांमध्ये कोणताही रंग बदल व्याख्यान करू शकत नाही या काळात आकाशात रंग बदलत असताना.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses scattering with other light phenomena",
+        "Mistakenly attributes the effect to refraction",
+        "Misunderstands the cause of colour variation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Scattering of light), as the phenomenon of different colors in the sky at sunrise and sunset is due to Rayleigh scattering. The other options are not related to this phenomenon and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the reason for the zero shadow day, when the sun is exactly overhead and shadows disappear?",
+      "choices": [
+        "The sun is directly overhead",
+        "The earth is not rotating",
+        "The atmosphere is completely clear",
+        "The light is not scattered"
+      ],
+      "answerIndex": 0,
+      "solution": "The zero shadow day occurs when the sun is directly overhead, causing shadows to disappear because the sun's rays fall perpendicular to the Earth's surface. The other options are incorrect because the Earth's rotation and atmospheric conditions do not affect the direct overhead position of the sun, and light scattering is unrelated to the absence of shadows in this specific case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शून्य छाया दिवस के कारण क्या है, जब सूर्य ठीक ऊपर होता है और छायाएं लापता हो जाती हैं?",
+          "choices": [
+            "सूर्य ठीक ऊपर होता है",
+            "पृथ्वी घूम नहीं रही होती है",
+            "वातावरण पूरी तरह साफ होता है",
+            "प्रकाश बिखर नहीं रहा होता है"
+          ],
+          "solution": "शून्य छाया दिवस तब होता है जब सूर्य ठीक ऊपर होता है, जिसके कारण छायाएं लापता हो जाती हैं क्योंकि सूर्य की किरणें पृथ्वी की सतह पर लंबवत गिरती हैं। अन्य विकल्प गलत हैं क्योंकि पृथ्वी के घूमने और वातावरणीय स्थितियों के कारण सूर्य की ठीक ऊपर होने की स्थिति प्रभावित नहीं होती है, और प्रकाश के बिखराव का इस विशिष्ट मामले में छायाओं के अभाव से कोई संबंध नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शून्य छाया दिवसाचे कारण काय आहे, जेव्हा सूर्य ठिक वरून असतो आणि छाया नष्ट होते?",
+          "choices": [
+            "सूर्य ठिक वरून असतो",
+            "भूमी फिरत नाही",
+            "वातावरण पूर्णपणे स्पष्ट असते",
+            "प्रकाश फैलावत नाही"
+          ],
+          "solution": "शून्य छाया दिवस तेव्हा होतो जेव्हा सूर्य ठिक वरून असतो, ज्यामुळे छाया नष्ट होते कारण सूर्याचे किरण भूमीच्या पृष्ठभागावर लंबरूपाने पडतात. इतर विकल्प चुकीचे आहेत कारण भूमीच्या फिरण्यामुळे सूर्याच्या ठिक वरून असण्याच्या स्थितीवर परिणाम होत नाही, आणि प्रकाशाचे फैलाव या विशिष्ट परिस्थितीत छायांच्या अनुपस्थितीशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the role of the earth's rotation",
+        "Confuses the phenomenon with atmospheric clarity",
+        "Fails to connect the disappearance of shadows with the sun's position"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the sun being directly overhead is the direct cause of zero shadow day. The other options represent common misconceptions about the role of Earth's rotation, atmospheric clarity, and light scattering.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 127,
+          "pageStart": 125,
+          "pageEnd": 126,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 128,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 129,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "17. Effects of Light",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:46:16.543Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

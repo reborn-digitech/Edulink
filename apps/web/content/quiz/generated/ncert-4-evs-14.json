@@ -726,6 +726,123 @@
       "generatedAt": "2026-10-22T23:22:13.919Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the implement used by Basva's father to dig and loosen the soil?",
+      "choices": [
+        "Khunti",
+        "Kurige",
+        "Illige",
+        "Bullocks"
+      ],
+      "answerIndex": 0,
+      "solution": "Khunti is the implement used to dig and loosen the soil, as it is specifically designed for this purpose. Kurige is used for sowing seeds, Illige is used to cut leaves, and bullocks are animals used for pulling tools, not for digging.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बस्वा के पिता द्वारा मिट्टी को खोदने और ढीला करने के लिए प्रयुक्त उपकरण का नाम क्या है?",
+          "choices": [
+            "खुंटी",
+            "कुरिगे",
+            "इल्लिगे",
+            "बूलॉक्स"
+          ],
+          "solution": "खुंटी मिट्टी को खोदने और ढीला करने के लिए प्रयुक्त उपकरण है, क्योंकि इसका विशेष रूप से इस उद्देश्य के लिए डिज़ाइन किया गया है। कुरिगे बीज बोने के लिए प्रयुक्त किया जाता है, इल्लिगे पत्तियों को काटने के लिए प्रयुक्त किया जाता है, और बूलॉक्स उपकरणों को खींचने के लिए जानवर हैं, न कि खोदने के लिए।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate regional terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बस्वाच्या वडिलांनी जमीन खोदण्यासाठी आणि जमीन ओलांडण्यासाठी कोणत्या उपकरणाचा वापर केला?",
+          "choices": [
+            "खुंटी",
+            "कुरिगे",
+            "इलिगे",
+            "गायी"
+          ],
+          "solution": "खुंटी हे जमीन खोदण्यासाठी आणि जमीन ओलांडण्यासाठी वापरले जाणारे उपकरण आहे, कारण त्याची विशेषतः या उद्देशासाठी डिझाइन केले गेले आहे. कुरिगे बी बुसलण्यासाठी वापरले जाते, इलिगे पाने कापण्यासाठी वापरले जाते आणि गायी उपकरणे ओढण्यासाठी वापरल्या जातात, जमीन खोदण्यासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Khunti with Kurige, which is used for sowing seeds.",
+        "Confuses Khunti with Illige, which is used to cut leaves.",
+        "Confuses Khunti with Bullocks, which are animals used for pulling the Kurige."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the implement as 'Khunti' based on the passage. The reasoning for the distractors is valid and reflects common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 14"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap114.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 14",
+            "Sowing the Seeds"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap114.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 14",
+            "The Sprouts Appear"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap114.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14",
+            "Growing Plants"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap114.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 14",
+            "The Onion Crop"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:37:27.457Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

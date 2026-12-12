@@ -2216,6 +2216,639 @@
       "generatedAt": "2026-10-19T08:22:53.628Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of organisms in Kingdom Monera?",
+      "choices": [
+        "They are multicellular organisms",
+        "They have a distinct nucleus",
+        "They are eukaryotic",
+        "They can be autotrophic or heterotrophic"
+      ],
+      "answerIndex": 3,
+      "solution": "Organisms in Kingdom Monera can be autotrophic or heterotrophic because they have diverse methods of obtaining energy. They are not multicellular, as they are typically single-celled. They do not have a distinct nucleus, as they are prokaryotic. They are not eukaryotic, since eukaryotic cells have a nucleus, which Monera lack.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीवों के जीवाणु जगत की विशेषता है?",
+          "choices": [
+            "वे बहुकोशिक जीव होते हैं",
+            "उनमें एक स्पष्ट केंद्रक होता है",
+            "वे यूकैरियोटिक होते हैं",
+            "वे स्वपोषी या परपोषी हो सकते हैं"
+          ],
+          "solution": "जीवाणु जगत के जीव स्वपोषी या परपोषी हो सकते हैं क्योंकि वे ऊर्जा प्राप्त करने की विविध विधियां रखते हैं। वे बहुकोशिक नहीं होते, क्योंकि वे आमतौर पर एककोशिक होते हैं। उनमें एक स्पष्ट केंद्रक नहीं होता, क्योंकि वे प्रोकैरियोटिक होते हैं। वे यूकैरियोटिक नहीं होते, क्योंकि यूकैरियोटिक कोशिकाओं में केंद्रक होता है, जो जीवाणु जगत में अनुपस्थित होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक राज्य मोनेरा च्या जीवांचे लक्षण आहे?",
+          "choices": [
+            "ते बहुकोशिक जीव आहेत",
+            "त्यांचे विशिष्ट न्यूक्लियस असते",
+            "ते युकॅरियॉटिक आहेत",
+            "ते स्वपोषक किंवा परपोषक असू शकतात"
+          ],
+          "solution": "राज्य मोनेरा च्या जीवांमध्ये स्वपोषक किंवा परपोषक असू शकतात कारण ते ऊर्जा मिळविण्याच्या विविध पद्धती असतात. ते बहुकोशिक नसतात, कारण ते एककोशिक असतात. त्यांचे विशिष्ट न्यूक्लियस नसते, कारण ते प्रोकॅरियॉटिक असतात. ते युकॅरियॉटिक नसतात, कारण युकॅरियॉटिक कोशिकांमध्ये न्यूक्लियस असतो, जे मोनेरा मध्ये असत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses unicellular with multicellular",
+        "Confuses prokaryotic with eukaryotic",
+        "Confuses prokaryotic with eukaryotic",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as Kingdom Monera includes prokaryotic organisms that can be autotrophic or heterotrophic. The other options are incorrect because Monera are unicellular and lack a distinct nucleus, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a heterotrophic organism in Kingdom Protista?",
+      "choices": [
+        "Euglena",
+        "Volvox",
+        "Amoeba",
+        "Chlamydomonas"
+      ],
+      "answerIndex": 2,
+      "solution": "Amoeba is a heterotrophic organism because it consumes other organisms for energy. Unlike Euglena, Volvox, and Chlamydomonas, which can produce their own food through photosynthesis, Amoeba must ingest food to survive. This makes Amoeba the correct example of a heterotrophic organism in Kingdom Protista.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन जीवाणु जगत में एक परपोषी जीव का उदाहरण है?",
+          "choices": [
+            "यूग्लीना",
+            "वॉल्वॉक्स",
+            "अमीबा",
+            "क्लैमाइडोमोनास"
+          ],
+          "solution": "अमीबा एक परपोषी जीव है क्योंकि यह ऊर्जा के लिए अन्य जीवों को खाता है। यूग्लीना, वॉल्वॉक्स और क्लैमाइडोमोनास के विपरीत, जो प्रकाश संश्लेषण द्वारा अपना भोजन बना सकते हैं, अमीबा को जीवित रहने के लिए भोजन ग्रहण करना आवश्यक है। इस कारण अमीबा जीवाणु जगत में एक परपोषी जीव का सही उदाहरण है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीवाणू जगतातील परपोषक जीवाचे उदाहरण आहे?",
+          "choices": [
+            "यूग्लीना",
+            "वॉल्वॉक्स",
+            "अमीबा",
+            "क्लॅमाइडोमोनास"
+          ],
+          "solution": "अमीबा हा परपोषक जीव आहे कारण तो ऊर्जेसाठी इतर जीवांचा खातो. यूग्लीना, वॉल्वॉक्स आणि क्लॅमाइडोमोनास यांच्यापेक्षा अमीबाला जीवन टिकवून ठेवण्यासाठी खाद्य पदार्थ खाणे आवश्यक आहे. यामुळे जीवाणू जगतातील परपोषक जीवाचे उदाहरण म्हणून अमीबा हा योग्य उदाहरण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses an autotroph",
+        "Chooses an autotroph",
+        null,
+        "Misidentifies a heterotroph as an autotroph"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Amoeba (option 2), which is a heterotroph. The other options are all autotrophs, and the author's reasoning aligns with biological facts.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a microorganism can only survive inside the cells of a host, which category does it belong to?",
+      "choices": [
+        "Algae",
+        "Bacteria",
+        "Fungi",
+        "Viruses"
+      ],
+      "answerIndex": 3,
+      "solution": "Viruses can only replicate inside the cells of a host organism, which is why they are classified as obligate intracellular parasites. Algae, bacteria, and fungi are capable of surviving and reproducing independently outside of host cells. This makes viruses the only option that fits the description of requiring a host cell for survival.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सूक्ष्मजीव केवल किसी प्राणी की कोशिकाओं के भीतर ही जीवित रह सकता है, तो यह किस श्रेणी में आता है?",
+          "choices": [
+            "शैवाल",
+            "जीवाणु",
+            "कवक",
+            "विषाणु"
+          ],
+          "solution": "विषाणु केवल प्राणी की कोशिकाओं के भीतर ही प्रतिकृति बना सकते हैं, इसलिए उन्हें अनिवार्य अंतःकोशिकीय परजीवी के रूप में वर्गीकृत किया जाता है। शैवाल, जीवाणु और कवक प्राणी की कोशिकाओं के बाहर स्वतंत्र रूप से जीवित रह सकते हैं और प्रतिकृति बना सकते हैं। इसके कारण विषाणु ही एकमात्र विकल्प है जो प्राणी की कोशिका के लिए आवश्यकता के अनुरूप है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका मायक्रोऑर्गनिझमच्या जीवनासाठी केवळ एखाद्या हॉस्टच्या कोशिकांमध्ये जगणे आवश्यक असेल, तर तो कोणत्या श्रेणीत येतो?",
+          "choices": [
+            "शैवाल",
+            "जीवाणू",
+            "कवक",
+            "व्हायरस"
+          ],
+          "solution": "व्हायरस फक्त हॉस्ट जीवाणूच्या कोशिकांमध्ये प्रतिकृती करू शकतात, ज्यामुळे त्यांना अंतर्कोशिकीय अविच्छिन्न परजीवी म्हणून वर्गीकृत केले जाते. शैवाल, जीवाणू आणि कवक हे जीवन आणि प्रतिकृती करण्यासाठी हॉस्ट कोशिकांच्या बाहेर स्वतंत्रपणे जगू शकतात. हे व्हायरस हे एकमेव विकल्प आहे जो जीवनासाठी हॉस्ट कोशिकेची आवश्यकता असलेल्या वर्णनास अनुरूप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses algae with viruses",
+        "mistakes bacteria for viruses",
+        "mistakes fungi for viruses",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear and accurate solution. The correct answer is viruses, as they are the only microorganisms that require a host cell to survive. The distractors reflect common misconceptions about the characteristics of algae, bacteria, and fungi.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher observes a microorganism that is unicellular, has a cell wall, and is heterotrophic. It is not photosynthetic and does not have a well-defined nucleus. Which kingdom does this organism most likely belong to?",
+      "choices": [
+        "Protista",
+        "Fungi",
+        "Monera",
+        "Plantae"
+      ],
+      "answerIndex": 2,
+      "solution": "The organism is unicellular, lacks a well-defined nucleus, and is heterotrophic, which are characteristics of Kingdom Monera. Protista have a defined nucleus, fungi have cell walls made of chitin, and plants are autotrophic, which do not match the observed traits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता एक एककोशिकीय सूक्ष्मजीव का अवलोकन करता है जिसमें कोशिका भित्ति होती है और यह परपोषी होता है। यह प्रकाशसंश्लेषी नहीं होता है और एक अच्छी तरह से परिभाषित केंद्रक नहीं होता है। इस जीव किस जगत में सबसे अधिक संभावना है कि आता है?",
+          "choices": [
+            "प्रोटिस्टा",
+            "फंजाई",
+            "मोनेरा",
+            "पौधा"
+          ],
+          "solution": "जीव एककोशिकीय है, अच्छी तरह से परिभाषित केंद्रक के बिना है और परपोषी है, जो जगत मोनेरा के लक्षण हैं। प्रोटिस्टा में एक परिभाषित केंद्रक होता है, फंजाई में काइटिन से बनी कोशिका भित्ति होती है, और पौधे स्वपोषी होते हैं, जो अवलोकित लक्षणों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शोधकाराने एका अणुजीवाचा अवलोकन केला जो एककोशिकीय आहे, कोशिका भित्ती असते आणि हेटेरोट्रॉफिक आहे. तो प्रकाशसंश्लेषण करत नाही आणि चांगल्या निश्चित केलेल्या न्यूक्लियस असत नाही. हा जीव जादा शक्यतेने कोणत्या जगतात समाविष्ट असेल?",
+          "choices": [
+            "प्रोटिस्टा",
+            "फंगी",
+            "मॉनेरा",
+            "प्लांटी"
+          ],
+          "solution": "हा जीव एककोशिकीय आहे, चांगल्या निश्चित केलेल्या न्यूक्लियस असत नाही आणि हेटेरोट्रॉफिक आहे, जे जगत मॉनेराच्या वैशिष्ट्यांचे वर्णन करते. प्रोटिस्टामध्ये निश्चित केलेला न्यूक्लियस असतो, फंगीमध्ये काइटिन बनलेल्या कोशिका भित्ती असतात आणि वनस्पती ऑटोट्रॉफिक असतात, जे अवलोकित वैशिष्ट्यांच्या तुलनेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses protista with monera",
+        "Confuses fungi with monera",
+        null,
+        "Confuses plants with monera"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies Monera as the kingdom for unicellular, heterotrophic organisms without a well-defined nucleus. The reasoning aligns with standard biological classification.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a study, three microbes were tested for their nutritional requirements. One grew only on complete media, another only on minimal media, and the third on both. Which of the following could be the correct classification?",
+      "choices": [
+        "Autotroph, Heterotroph, Saprophyte",
+        "Photoautotroph, Chemoautotroph, Heterotroph",
+        "Chemoheterotroph, Autotroph, Heterotroph",
+        "Chemoautotroph, Chemoheterotroph, Heterotroph"
+      ],
+      "answerIndex": 1,
+      "solution": "A microbe that grows only on complete media is a heterotroph, one that grows only on minimal media is an autotroph, and one that grows on both is a saprophyte. The other options do not match this pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अध्ययन में तीन जीवाणुओं के पोषक आवश्यकताओं का परीक्षण किया गया। एक केवल पूर्ण माध्यम पर बढ़ा, दूसरा केवल न्यूनतम माध्यम पर बढ़ा, और तीसरा दोनों पर बढ़ा। निम्नलिखित में से कौन सा सही वर्गीकरण हो सकता है?",
+          "choices": [
+            "स्वपोषी, परपोषी, मृतजीवी",
+            "प्रकाशस्वपोषी, रासायनिक स्वपोषी, परपोषी",
+            "रासायनिक परपोषी, स्वपोषी, परपोषी",
+            "रासायनिक स्वपोषी, रासायनिक परपोषी, परपोषी"
+          ],
+          "solution": "एक जीवाणु जो केवल पूर्ण माध्यम पर बढ़ता है, परपोषी होता है, जो केवल न्यूनतम माध्यम पर बढ़ता है, स्वपोषी होता है, और जो दोनों पर बढ़ता है, मृतजीवी होता है। अन्य विकल्प इस पैटर्न के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभ्यासात, तीन जीवाणूंच्या पोषक आवश्यकतांचा अभ्यास केला गेला. एकाने केवळ पूर्ण माध्यमावर वाढले, दुसऱ्याने केवळ कमीतकमी माध्यमावर वाढले, आणि तिसऱ्याने दोन्हीवर वाढले. खालीलपैकी कोणती शक्य वर्गीकरण असू शकते?",
+          "choices": [
+            "स्वपोषक, परपोषक, मृतजीवी",
+            "प्रकाशस्वपोषक, रासायनिक स्वपोषक, परपोषक",
+            "रासायनिक परपोषक, स्वपोषक, परपोषक",
+            "रासायनिक स्वपोषक, रासायनिक परपोषक, परपोषक"
+          ],
+          "solution": "केवळ पूर्ण माध्यमावर वाढणारा जीवाणू परपोषक असतो, केवळ कमीतकमी माध्यमावर वाढणारा जीवाणू स्वपोषक असतो, आणि दोन्हीवर वाढणारा जीवाणू मृतजीवी असतो. इतर विकल्प या पॅटर्नशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, technical terms are correctly used in Marathi, and the structure matches the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses autotrophs with heterotrophs",
+        null,
+        "Incorrectly assigns the role of saprophyte to a heterotroph",
+        "Misclassifies chemoautotrophs as heterotrophs"
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The key is 1, and the reasoning matches the classification of microbes based on their nutritional requirements. The author's explanation aligns with standard microbiological concepts.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a microorganism is found to have a cell wall made of chitin and absorbs food from decaying matter, which kingdom does it belong to?",
+      "choices": [
+        "Protista",
+        "Fungi",
+        "Bacteria",
+        "Algae"
+      ],
+      "answerIndex": 1,
+      "solution": "Fungi have cell walls made of chitin and are saprotrophic. Protista includes a variety of organisms, Bacteria lack a true nucleus, and Algae are autotrophs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सूक्ष्मजीव को काइटिन से बने कोशिका भित्ति और अपना भोजन अपघटित पदार्थों से अवशोषित करने की क्षमता हो, तो यह किस जगत के अंतर्गत आता है?",
+          "choices": [
+            "प्रोटिस्टा",
+            "कवक",
+            "जीवाणु",
+            "शैवाल"
+          ],
+          "solution": "कवकों की कोशिका भित्ति काइटिन से बनी होती है और वे सैप्रोट्रॉफिक होते हैं। प्रोटिस्टा में विविध जीव होते हैं, जीवाणुओं में वास्तविक केंद्रक नहीं होता है और शैवाल स्वपोषी होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard biological terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मायक्रोऑर्गनिझममध्ये काइटिन बनलेला सेलवॉल असेल आणि तो अपघटित पदार्थांमधून खाद्य शोषून घेईल, तर तो कोणत्या जिंगमध्ये वर्गीकृत केला जाईल?",
+          "choices": [
+            "प्रोटिस्टा",
+            "फंगी",
+            "बॅक्टेरिया",
+            "अल्गी"
+          ],
+          "solution": "फंगीमध्ये काइटिन बनलेला सेलवॉल असतो आणि ते सॅप्रोट्रॉफिक असतात. प्रोटिस्टामध्ये विविध प्रकारचे सजीव असतात, बॅक्टेरियामध्ये खरा न्यूक्लियस असत नाही आणि अल्गी ऑटोट्रॉफिक असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fungi with protists",
+        null,
+        "Incorrectly assumes bacteria have chitin cell walls",
+        "Misidentifies algae as saprotrophs"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear and correct answer (Fungi) based on the defining characteristics of chitin cell walls and saprotrophy. The distractors reflect common misconceptions about the classification of microorganisms.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains why viruses are not classified as living organisms?",
+      "choices": [
+        "They cannot reproduce on their own",
+        "They have no cell structure",
+        "They do not have genetic material",
+        "They cause diseases"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that they cannot reproduce on their own because viruses lack the cellular machinery needed for independent reproduction. While they do contain genetic material and some structural components, they cannot carry out life processes like replication without a host cell. The other options are incorrect because viruses do have genetic material and some form of structure, and while they can cause diseases, this is not the defining characteristic that excludes them from being classified as living organisms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विवरण वायरस के जीवित जीवों के रूप में वर्गीकरण न करने के कारण के बारे में सबसे अच्छा स्पष्टीकरण प्रदान करता है?",
+          "choices": [
+            "वे अपने आप अपने आप बराबर नहीं हो सकते",
+            "वे कोशिका संरचना नहीं रखते",
+            "वे आनुवंशिक सामग्री नहीं रखते",
+            "वे बीमारियां पैदा करते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे अपने आप बराबर नहीं हो सकते क्योंकि वायरस के पास स्वतंत्र प्रतिकृति के लिए आवश्यक कोशिकीय मशीनरी नहीं होती। यद्यपि वे आनुवंशिक सामग्री और कुछ संरचनात्मक घटकों के साथ होते हैं, लेकिन वे मुक्त रूप से जीवन प्रक्रियाओं जैसे प्रतिकृति करने में सक्षम नहीं होते। अन्य विकल्प गलत हैं क्योंकि वायरस के पास आनुवंशिक सामग्री और कुछ रूप में संरचना होती है, और यद्यपि वे बीमारियां पैदा कर सकते हैं, यह उन्हें जीवित जीवों के रूप में वर्गीकृत न करने की परिभाषा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते व्हायरसला जीवनशील संस्था म्हणून वर्गीकृत करत नाही याचे सर्वात चांगले स्पष्टीकरण दर्शवते?",
+          "choices": [
+            "ते स्वतःच जनन करू शकत नाहीत",
+            "त्यांची कोशिका संरचना नाही",
+            "त्यांचा आनुवंशिक सामग्री नाही",
+            "ते रोग पसरवतात"
+          ],
+          "solution": "योग्य उत्तर हे आहे की ते स्वतःच जनन करू शकत नाहीत कारण व्हायरसला स्वतंत्र जननासाठी आवश्यक कोशिका यंत्रणा नाही. त्यांच्याकडे आनुवंशिक सामग्री आणि काही संरचनात्मक घटक असतात, परंतु ते एका होस्ट कोशिकेशिवाय जीवन प्रक्रिया जसे की प्रतिकृती करू शकत नाहीत. इतर विकल्प अयोग्य आहेत कारण व्हायरसला आनुवंशिक सामग्री आणि काही प्रकारची संरचना असते, आणि ते रोग पसरवू शकतात, परंतु हे त्यांना जीवनशील संस्था म्हणून वर्गीकृत करण्यासाठी निर्णायक लक्षण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students often confuse viruses with other non-living entities and think that lack of cell structure is the main reason they are not classified as living.",
+        "confuses viruses with prokaryotes",
+        "incorrectly states they lack genetic material"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as viruses cannot reproduce independently. The author's solution is accurate, and the reasons for the wrong options reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Living World and Classification of Microbes",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:21:26.579Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

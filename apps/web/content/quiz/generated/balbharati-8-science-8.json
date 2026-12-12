@@ -1546,6 +1546,291 @@
       "generatedAt": "2026-10-19T09:16:33.181Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main effect of acid rain on historical monuments?",
+      "choices": [
+        "It causes them to become more colorful",
+        "It causes erosion of buildings and monuments",
+        "It increases the lifespan of monuments",
+        "It makes the monuments more durable"
+      ],
+      "answerIndex": 1,
+      "solution": "Acid rain causes erosion of buildings, busts, historical monuments, bridges, metal idols, and wire fences. The other options contradict the known effects of acid rain on structures and materials.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अम्लीय वर्षा के ऐतिहासिक स्मारकों पर मुख्य प्रभाव क्या है?",
+          "choices": [
+            "इससे वे अधिक रंगीन हो जाते हैं",
+            "इससे इमारतों और स्मारकों का अपरदन होता है",
+            "इससे स्मारकों के जीवनकाल में वृद्धि होती है",
+            "इससे स्मारक अधिक टिकाऊ बन जाते हैं"
+          ],
+          "solution": "अम्लीय वर्षा इमारतों, मूर्तियों, ऐतिहासिक स्मारकों, पुलों, धातु के देवी-देवताओं और तार के बाड़ों के अपरदन का कारण बनती है। अन्य विकल्प संरचनाओं और सामग्रियों पर अम्लीय वर्षा के ज्ञात प्रभावों के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match Indian curriculum usage, and the structure mirrors the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आम्ल वर्षाचा ऐतिहासिक स्मारकांवर मुख्य परिणाम काय आहे?",
+          "choices": [
+            "ते त्यांना अधिक रंगीत बनवते",
+            "ते इमारती आणि स्मारकांचा अपघटन करते",
+            "ते स्मारकांचा जीवनावधी वाढवते",
+            "ते स्मारकांना अधिक टिकाऊ बनवते"
+          ],
+          "solution": "आम्ल वर्षामुळे इमारती, मूर्ती, ऐतिहासिक स्मारक, पुल, धातूच्या देवदूतां आणि तारांच्या जाळ्यांचा अपघटन होतो. इतर विकल्प इमारती आणि सामग्रीवर आम्ल वर्षाच्या ज्ञात परिणामांशी विरोधाभास आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, technical terms, and structure. All options are correctly translated and maintain their original intent. The correct answer (option 2) is in the same position as in the English version. The distractors remain incorrect in Marathi, and the terminology used is appropriate for a Marathi-medium textbook.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks acid rain improves the appearance of monuments",
+        null,
+        "Believes acid rain has a protective effect on structures",
+        "Fails to understand that acid rain damages rather than strengthens historical structures."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as acid rain is known to cause erosion of buildings and monuments. The other options represent common misconceptions about the effects of acid rain.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 78,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 79,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 80,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:18:31.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A city has high levels of acid rain. Which of the following is most likely to happen?",
+      "choices": [
+        "Increased biodiversity in water bodies",
+        "Damage to historical monuments and buildings",
+        "Improved agricultural yield",
+        "Increased oxygen content in the atmosphere"
+      ],
+      "answerIndex": 1,
+      "solution": "Acid rain causes damage to historical monuments and buildings by eroding materials like stone, metal, and paint. The other options do not align with the known effects of acid rain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक शहर में अम्लीय वर्षा के उच्च स्तर हैं। निम्नलिखित में से क्या सबसे अधिक संभावना है?",
+          "choices": [
+            "जल निकायों में जैव विविधता में वृद्धि",
+            "ऐतिहासिक स्मारकों और भवनों के नुकसान",
+            "कृषि उत्पादन में सुधार",
+            "वायुमंडल में ऑक्सीजन की मात्रा में वृद्धि"
+          ],
+          "solution": "अम्लीय वर्षा ईंट, धातु और पेंट जैसे सामग्री को खराब करके ऐतिहासिक स्मारकों और भवनों को नुकसान पहुंचाती है। अन्य विकल्प अम्लीय वर्षा के ज्ञात प्रभावों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शहरात उच्च पातळीचे अम्लीय पाऊस आहे. खालीलपैकी कोणते घडणार आहे?",
+          "choices": [
+            "जलीय वस्तुंमध्ये विविधता वाढेल",
+            "इतिहासाच्या स्मारकांचे आणि इमारतींचे नुकसान होईल",
+            "शेतीची उत्पादकता सुधारेल",
+            "वातावरणात ऑक्सीजनची पातळी वाढेल"
+          ],
+          "solution": "अम्लीय पाऊस शिल्प, धातू आणि रंग अशा सामग्रींना खाजगी करून इतिहासाच्या स्मारकांचे आणि इमारतींचे नुकसान करतो. इतर विकल्प अम्लीय पाऊसच्या ओळखलेल्या परिणामांशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks acid rain promotes biodiversity",
+        null,
+        "Believes acid rain improves agriculture",
+        "Fails to recognize that acid rain reduces oxygen content and harms structures."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as acid rain is well-known for damaging historical monuments and buildings. The author's reasoning aligns with scientific understanding, and the misconceptions listed for the other options are plausible student errors.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 78,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 79,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 80,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:18:31.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is water considered a 'molecule of life'?",
+      "choices": [
+        "Because it is the only liquid on Earth",
+        "Because it is essential for all living organisms",
+        "Because it is colorless and odorless",
+        "Because it is found in all types of soil"
+      ],
+      "answerIndex": 1,
+      "solution": "Water is essential for all living organisms, making it a 'molecule of life'. The other options are not valid reasons for this statement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल को 'जीवन का अणु' क्यों माना जाता है?",
+          "choices": [
+            "क्योंकि यह पृथ्वी पर एकमात्र तरल है",
+            "क्योंकि यह सभी जीवित जीवों के लिए आवश्यक है",
+            "क्योंकि यह बिना रंग और गंध वाला है",
+            "क्योंकि यह सभी प्रकार की मिट्टी में पाया जाता है"
+          ],
+          "solution": "जल सभी जीवित जीवों के लिए आवश्यक है, इसलिए इसे 'जीवन का अणु' कहा जाता है। अन्य विकल्प इस कथन के लिए वैध कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जल एक 'जीवनाचे अणू' म्हणून का गणले जाते?",
+          "choices": [
+            "कारण ते पृथ्वीवरील एकमेव द्रव आहे",
+            "कारण ते सर्व जीवनाच्या संस्थांसाठी आवश्यक आहे",
+            "कारण ते रंगहीन आणि बिनगंध आहे",
+            "कारण ते सर्व प्रकारच्या मातीत आढळते"
+          ],
+          "solution": "जल सर्व जीवनाच्या संस्थांसाठी आवश्यक असल्यामुळे ते 'जीवनाचे अणू' म्हणून गणले जाते. इतर विकल्प ह्या विधानासाठी वैध कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks water is the only liquid on Earth",
+        null,
+        "Believes water's properties define it as the molecule of life",
+        "Fails to understand that water's importance to life is what makes it a 'molecule of life'."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as water is essential for all living organisms. The other options reflect common misconceptions about water's properties or its uniqueness.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 78,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 79,
+          "pageStart": 68,
+          "pageEnd": 69,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 80,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "8. Pollution"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:18:31.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

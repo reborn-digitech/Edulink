@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:15:48.460Z",
+  "generatedAt": "2026-11-07T18:58:29.117Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -307,6 +307,101 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:22:00.844Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the expansion of (2a + 3b)^2?",
+      "choices": [
+        "4a^2 + 12ab + 9b^2",
+        "4a^2 + 6ab + 9b^2",
+        "4a^2 + 9ab + 9b^2",
+        "4a^2 + 12ab + 6b^2"
+      ],
+      "answerIndex": 0,
+      "solution": "The expansion of (2a + 3b)^2 is (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2. The other options either have the wrong coefficients or the wrong middle term.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "(2a + 3b)^2 का विस्तार क्या है?",
+          "choices": [
+            "4a^2 + 12ab + 9b^2",
+            "4a^2 + 6ab + 9b^2",
+            "4a^2 + 9ab + 9b^2",
+            "4a^2 + 12ab + 6b^2"
+          ],
+          "solution": "(2a + 3b)^2 का विस्तार (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2 है। अन्य विकल्प या गलत गुणांक या गलत मध्य पद रखते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2a + 3b)^2 चा विस्तार किती आहे?",
+          "choices": [
+            "4a^2 + 12ab + 9b^2",
+            "4a^2 + 6ab + 9b^2",
+            "4a^2 + 9ab + 9b^2",
+            "4a^2 + 12ab + 6b^2"
+          ],
+          "solution": "(2a + 3b)^2 चा विस्तार (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2 आहे. इतर विकल्पांमध्ये चूकीचे गुणक किंवा मध्यम पद आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student forgets to double the middle term when squaring a binomial",
+        "Confuses the middle term coefficient with the product of the constants instead of twice their product",
+        "Confuses the middle term coefficient with the constant term in the expansion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct expansion is (2a)^2 + 2(2a)(3b) + (3b)^2 = 4a^2 + 12ab + 9b^2. The author's solution is correct and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 21,
+          "pageStart": 33,
+          "pageEnd": 35,
+          "headingPath": [
+            "5. Expansion formulae"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 22,
+          "pageStart": 35,
+          "pageEnd": 38,
+          "headingPath": [
+            "5. Expansion formulae"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 38,
+          "headingPath": [
+            "5. Expansion formulae"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:58:29.117Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

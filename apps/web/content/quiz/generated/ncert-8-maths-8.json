@@ -1524,6 +1524,772 @@
       "generatedAt": "2026-11-02T09:16:46.516Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the percentage of sugar in DEF if its sugar content is 66% of the total weight?",
+      "choices": [
+        "66%",
+        "33%",
+        "22%",
+        "11%"
+      ],
+      "answerIndex": 0,
+      "solution": "The sugar content of DEF is given as 66% of the total weight, so the percentage of sugar is 66%. The other options are lower percentages that do not match the provided value. None of the other options represent the direct relationship between the sugar content and the total weight.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "DEF में चीनी का प्रतिशत क्या है यदि इसकी चीनी सामग्री कुल भार का 66% है?",
+          "choices": [
+            "66%",
+            "33%",
+            "22%",
+            "11%"
+          ],
+          "solution": "DEF की चीनी सामग्री को कुल भार के 66% के रूप में दिया गया है, अतः चीनी का प्रतिशत 66% है। अन्य विकल्प कम प्रतिशत हैं जो दिए गए मान के मेल नहीं खाते। अन्य कोई विकल्प चीनी सामग्री और कुल भार के बीच सीधे संबंध का प्रतिनिधित्व नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for percentage and weight.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "DEF मध्ये चाखूचा टक्का किती आहे जर त्याचा चाखूचा वजन 66% एकूण वजनाचा असेल?",
+          "choices": [
+            "66%",
+            "33%",
+            "22%",
+            "11%"
+          ],
+          "solution": "DEF चा चाखूचा वजन एकूण वजनाच्या 66% असल्याचे दिले आहे, म्हणून चाखूचा टक्का 66% आहे. इतर विकल्प हे खालचे टक्के आहेत जे दिलेल्या मूल्याशी जुळत नाहीत. इतर कोणताही विकल्प चाखूचा वजन आणि एकूण वजन यांच्यातील सीधा संबंध दर्शवत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for 'sugar' and 'percentage'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil may confuse the percentage with half of it",
+        "The pupil may think it is a third",
+        "The pupil may think it is a sixth of the total weight, which is incorrect based on the given data"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and directly states that the sugar content is 66% of the total weight. The correct answer is clearly 66%, and the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the percentage of food chemicals in Zacni if the sugar content is 66% and the milk content is 20%?",
+      "choices": [
+        "14%",
+        "20%",
+        "24%",
+        "30%"
+      ],
+      "answerIndex": 0,
+      "solution": "The total percentage of all ingredients in a product must equal 100%. If sugar is 66% and milk is 20%, then the remaining percentage for food chemicals is 100% - 66% - 20% = 14%. The other options do not result from this calculation and are therefore incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैकनी में खाद्य रसायनों का प्रतिशत क्या है यदि चीनी की मात्रा 66% है और दूध की मात्रा 20% है?",
+          "choices": [
+            "14%",
+            "20%",
+            "24%",
+            "30%"
+          ],
+          "solution": "किसी उत्पाद में सभी अवयवों का कुल प्रतिशत 100% होना चाहिए। यदि चीनी 66% है और दूध 20% है, तो खाद्य रसायनों के लिए शेष प्रतिशत 100% - 66% - 20% = 14% है। अन्य विकल्प इस गणना से प्राप्त नहीं होते हैं और इसलिए गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जॅक्नी मध्ये अन्न रसायनांचा शेकडा किती आहे, जर चाखर अंश 66% आहे आणि दूध अंश 20% आहे?",
+          "choices": [
+            "14%",
+            "20%",
+            "24%",
+            "30%"
+          ],
+          "solution": "एखाद्या उत्पादनाच्या सर्व घटकांचा शेकडा एकूण 100% असतो. जर चाखर 66% असेल आणि दूध 20% असेल, तर अन्न रसायनांचा उर्वरित शेकडा 100% - 66% - 20% = 14% असेल. इतर विकल्पांमधून ही गणना मिळत नाही आणि त्यामुळे ते चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'अन्न रसायनां' for 'food chemicals'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil may incorrectly subtract only one value",
+        "The pupil may confuse the milk percentage with the food chemical percentage",
+        "The pupil may think the remaining percentage is 30% without performing the subtraction correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and requires simple subtraction. The correct answer is 14%, and the author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the formula to calculate profit percentage based on the cost price?",
+      "choices": [
+        "(Profit × 100)/Cost Price",
+        "(Profit × 100)/Selling Price",
+        "(Cost Price × 100)/Profit",
+        "(Selling Price × 100)/Profit"
+      ],
+      "answerIndex": 0,
+      "solution": "The formula to calculate profit percentage based on the cost price is (Profit × 100)/Cost Price. The other options incorrectly use the selling price or reverse the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लाभ प्रतिशत की गणना के लिए लागत मूल्य पर सूत्र क्या है?",
+          "choices": [
+            "(लाभ × 100)/लागत मूल्य",
+            "(लाभ × 100)/बिक्री मूल्य",
+            "(लागत मूल्य × 100)/लाभ",
+            "(बिक्री मूल्य × 100)/लाभ"
+          ],
+          "solution": "लागत मूल्य पर लाभ प्रतिशत की गणना के लिए सूत्र (लाभ × 100)/लागत मूल्य है। अन्य विकल्प गलत रूप से बिक्री मूल्य का उपयोग करते हैं या सूत्र को उलट देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and standard Hindi terms for business mathematics are used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खरेदीच्या किंमतीवर नफा टक्का काढण्याचे सूत्र काय आहे?",
+          "choices": [
+            "(नफा × 100)/खरेदीची किंमत",
+            "(नफा × 100)/विक्रीची किंमत",
+            "(खरेदीची किंमत × 100)/नफा",
+            "(विक्रीची किंमत × 100)/नफा"
+          ],
+          "solution": "खरेदीच्या किंमतीवर नफा टक्का काढण्याचे सूत्र (नफा × 100)/खरेदीची किंमत आहे. इतर विकल्प चूकीने विक्रीची किंमत वापरतात किंवा सूत्र उलट करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the formula with selling price",
+        "confuses the formula with selling price",
+        "reverses the formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for profit percentage based on cost price is (Profit × 100)/Cost Price. The other options either use the wrong denominator or reverse the formula, which are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 13,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 14,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 15,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the percentage gain if you deposit ₹100 and get back ₹300?",
+      "choices": [
+        "100%",
+        "200%",
+        "300%",
+        "400%"
+      ],
+      "answerIndex": 1,
+      "solution": "The percentage gain is calculated by (300 - 100) / 100 × 100 = 200%. The other options incorrectly calculate the gain by either taking the final amount as the percentage, or not subtracting the initial deposit.",
+      "checkExpr": "(300-100)/100*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "₹100 जमा करने पर ₹300 वापस मिलने पर प्रतिशत लाभ क्या होगा?",
+          "choices": [
+            "100%",
+            "200%",
+            "300%",
+            "400%"
+          ],
+          "solution": "प्रतिशत लाभ की गणना (300 - 100) / 100 × 100 = 200% द्वारा की जाती है। अन्य विकल्प गलती से अंतिम राशि के रूप में प्रतिशत की गणना करते हैं, या प्रारंभिक जमा राशि को घटाना भूल जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate financial terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "₹100 गुंतवल्यास तुम्हाला ₹300 मिळत असेल तर शेकडा नफा किती असेल?",
+          "choices": [
+            "100%",
+            "200%",
+            "300%",
+            "400%"
+          ],
+          "solution": "(300 - 100) / 100 × 100 = 200% हा शेकडा नफा गणित केला जातो. इतर विकल्प अयोग्यरित्या अंतिम रक्कम शेकडा मानून किंवा प्रारंभिक गुंतवणूक वजा करण्याचा चूक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the final amount directly as the percentage",
+        null,
+        "Takes the final amount as the percentage",
+        "Takes the total amount including initial deposit as the percentage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 200% as the gain is (300 - 100)/100 × 100 = 200%. The other options reflect common misconceptions, such as taking the final amount directly as the percentage.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 20,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 21,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Eesha scored 42 marks out of 50 in English and 70 marks out of 80 in Science. What is the percentage of marks she scored in English?",
+      "choices": [
+        "80%",
+        "82%",
+        "84%",
+        "85%"
+      ],
+      "answerIndex": 2,
+      "solution": "Eesha scored 42 marks out of 50. To find the percentage, we calculate (42/50) × 100, which is 84%. The option '84%' is correct. '80%' would be if she scored 40 marks out of 50. '82%' would be if she scored 41 marks out of 50. '86%' would be if she scored 43 marks out of 50.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ईशा अंग्रेजी में 50 में से 42 अंक प्राप्त करती है और विज्ञान में 80 में से 70 अंक प्राप्त करती है। ईशा द्वारा अंग्रेजी में प्राप्त अंकों का प्रतिशत क्या है?",
+          "choices": [
+            "80%",
+            "82%",
+            "84%",
+            "85%"
+          ],
+          "solution": "ईशा ने 50 में से 42 अंक प्राप्त किए। प्रतिशत ज्ञात करने के लिए, हम (42/50) × 100 की गणना करते हैं, जो 84% है। विकल्प '84%' सही है। '80%' तभी होता जब वह 50 में से 40 अंक प्राप्त करती। '82%' तभी होता जब वह 50 में से 41 अंक प्राप्त करती। '86%' तभी होता जब वह 50 में से 43 अंक प्राप्त करती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option 2, and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ईशाने इंग्रजीमध्ये 50 पैकी 42 गुण मिळवले आणि विज्ञानामध्ये 80 पैकी 70 गुण मिळवले. तिने इंग्रजीमध्ये किती टक्के गुण मिळवले?",
+          "choices": [
+            "80%",
+            "82%",
+            "84%",
+            "85%"
+          ],
+          "solution": "ईशाने 50 पैकी 42 गुण मिळवले. टक्केवारी शोधण्यासाठी, आम्ही (42/50) × 100 गणना करतो, जे 84% आहे. '84%' विकल्प बरोबर आहे. '80%' असतो जर तिने 50 पैकी 40 गुण मिळवले असते. '82%' असतो जर तिने 50 पैकी 41 गुण मिळवले असते. '86%' असतो जर तिने 50 पैकी 43 गुण मिळवले असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution correctly identifies option 3 as the answer, and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses 42/50 with 40/50",
+        "confuses 42/50 with 41/50",
+        null,
+        "Miscalculates 42/50 as 85% by incorrectly multiplying 42 by 2 instead of dividing by 50 and multiplying by 100"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 84% as (42/50) × 100 = 84. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a cake worth ₹200 has a 30% + 20% discount, what is the final price after both discounts?",
+      "choices": [
+        "₹112",
+        "₹120",
+        "₹140",
+        "₹160"
+      ],
+      "answerIndex": 0,
+      "solution": "After a 30% discount, the price becomes ₹140. Then a 20% discount on ₹140 reduces it by ₹28, resulting in ₹112. The other options do not correctly apply the compounding effect of the two discounts.",
+      "checkExpr": "200*(1-0.3)*(1-0.2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि ₹200 के एक केक पर 30% + 20% छूट हो, तो दोनों छूट के बाद अंतिम कीमत क्या है?",
+          "choices": [
+            "₹112",
+            "₹120",
+            "₹140",
+            "₹160"
+          ],
+          "solution": "30% छूट के बाद कीमत ₹140 हो जाती है। फिर ₹140 पर 20% छूट ₹28 कम कर देती है, जिससे ₹112 बचता है। अन्य विकल्प दोनों छूट के संयोजन प्रभाव को सही से लागू नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for discounts and pricing.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "₹200 च्या एका केकवर 30% + 20% छूट असल्यास, दोन्ही छूटांनंतर अंतिम किंमत किती असेल?",
+          "choices": [
+            "₹112",
+            "₹120",
+            "₹140",
+            "₹160"
+          ],
+          "solution": "30% छूट नंतर किंमत ₹140 असते. नंतर ₹140 वर 20% छूट ₹28 ने कमी होते, ज्यामुळे ₹112 असते. इतर विकल्प दोन छूटांच्या एकत्रित परिणामाचा चुकीचा अवलंब करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for discounts and calculations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the discounts directly without compounding",
+        "Takes the first discount only",
+        "Takes the second discount only"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the compounding discounts: 30% off ₹200 is ₹140, then 20% off ₹140 is ₹112. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 20,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 21,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A fraction is given as 40%. What is this fraction in its simplest form?",
+      "choices": [
+        "2/5",
+        "4/10",
+        "20/50",
+        "40/100"
+      ],
+      "answerIndex": 0,
+      "solution": "The fraction 40% means 40 per 100, which is 40/100. Simplifying this by dividing both numerator and denominator by 20 gives 2/5. The other options are equivalent to 40% but not in their simplest form.",
+      "checkExpr": "40/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "40% के रूप में एक भिन्न दी गई है। इसका सरलतम रूप क्या है?",
+          "choices": [
+            "2/5",
+            "4/10",
+            "20/50",
+            "40/100"
+          ],
+          "solution": "भिन्न 40% का अर्थ 100 में से 40 होता है, जो 40/100 होता है। इसे अंश और हर को 20 से विभाजित करके सरल किया जाता है जिससे 2/5 प्राप्त होता है। अन्य विकल्प 40% के बराबर हैं लेकिन इनका सरलतम रूप नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "40% असा एक अपूर्णांक दिला आहे. तो सरळ रूपात काय असेल?",
+          "choices": [
+            "2/5",
+            "4/10",
+            "20/50",
+            "40/100"
+          ],
+          "solution": "40% अर्थात 100 च्या 40 भाग, म्हणजेच 40/100. याचे अंश आणि हर दोन्ही भागात 20 ने भागल्यास 2/5 मिळते. इतर विकल्प 40% च्या बरोबरीत असले तरी त्यांचे सरळ रूप नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses simplification with equivalent fractions",
+        "does not simplify the fraction",
+        "does not simplify the fraction correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly converts 40% to 40/100 and simplifies it to 2/5. The author's reasoning for the distractors is valid, as they represent common misconceptions about simplifying fractions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 23,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is 2/5 as a percentage?",
+      "choices": [
+        "25%",
+        "40%",
+        "50%",
+        "60%"
+      ],
+      "answerIndex": 1,
+      "solution": "To convert a fraction to a percentage, multiply by 100. So, 2/5 = (2/5) × 100 = 40%. The other options are incorrect conversions of the fraction.",
+      "checkExpr": "(2/5)*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2/5 प्रतिशत के रूप में क्या है?",
+          "choices": [
+            "25%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "एक भिन्न को प्रतिशत में बदलने के लिए, 100 से गुणा करें। इसलिए, 2/5 = (2/5) × 100 = 40%। अन्य विकल्प भिन्न के गलत रूपांतर हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2/5 टक्के म्हणजे किती?",
+          "choices": [
+            "25%",
+            "40%",
+            "50%",
+            "60%"
+          ],
+          "solution": "एक अपूर्णांक टक्केवारीत बदलण्यासाठी, 100 ने गुणा. म्हणून, 2/5 = (2/5) × 100 = 40%. इतर विकल्प अपूर्णांकाच्या चुकीच्या रूपांतरांचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the fraction 2/5 with 1/4, thinking 2/5 is 25%",
+        null,
+        "Confuses 2/5 with 1/2, thinking that 2/5 is equivalent to 50%",
+        "Confuses the fraction 2/5 with 3/5, thinking that 2/5 is 60% instead of 40%"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 40%, and the solution is sound. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp201.pdf",
+          "ordinal": 23,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 1: Fractions in Disguise",
+            "1.3 Using Percentages",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:15:09.350Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T17:53:48.999Z",
+  "generatedAt": "2026-11-07T06:20:14.770Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2871,6 +2871,829 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T20:11:07.309Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a method to test for the presence of starch in food?",
+      "choices": [
+        "Adding iodine solution to the food sample",
+        "Adding sodium hydroxide to the food sample",
+        "Adding copper sulphate to the food sample",
+        "Pressing the food on a piece of paper"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding iodine solution to the food sample is the correct method because iodine reacts with starch to produce a blue-black color. Sodium hydroxide and copper sulphate are used in tests for proteins and fats, respectively. Pressing the food on paper is used to detect fats, not starch.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विधि भोजन में स्टार्च की उपस्थिति की जांच करने के लिए है?",
+          "choices": [
+            "भोजन के नमूने में आयोडीन विलयन डालना",
+            "भोजन के नमूने में सोडियम हाइड्रॉक्साइड डालना",
+            "भोजन के नमूने में कॉपर सल्फेट डालना",
+            "भोजन को एक कागज के टुकड़े पर दबाना"
+          ],
+          "solution": "भोजन के नमूने में आयोडीन विलयन डालना सही विधि है क्योंकि आयोडीन स्टार्च के साथ अभिक्रिया करके नीला-काला रंग बनाता है। सोडियम हाइड्रॉक्साइड और कॉपर सल्फेट क्रमशः प्रोटीन और वसा की जांच के लिए उपयोग किए जाते हैं। भोजन को कागज पर दबाना वसा की जांच के लिए उपयोग किया जाता है, स्टार्च के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पद्धतीने खाद्यात स्टार्च असल्याचे परीक्षण करता येते?",
+          "choices": [
+            "खाद्य नमुन्यात आयोडीन द्रावण घालणे",
+            "खाद्य नमुन्यात सोडियम हायड्रॉक्साइड घालणे",
+            "खाद्य नमुन्यात कॉपर सल्फेट घालणे",
+            "खाद्य एका कागदाच्या तुकड्यावर दाबणे"
+          ],
+          "solution": "खाद्य नमुन्यात आयोडीन द्रावण घालणे ही योग्य पद्धती आहे कारण आयोडीन स्टार्चशी अभिक्रिया करून नील-काळा रंग तयार करते. सोडियम हायड्रॉक्साइड आणि कॉपर सल्फेट अनुक्रमे प्रोटीन आणि तेलाच्या चाचणीसाठी वापरले जातात. खाद्य एका कागदाच्या तुकड्यावर दाबणे ही तेलाच्या चाचणीसाठी वापरली जाते, स्टार्चसाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confusing the iodine test for starch with the biuret test for proteins",
+        "Confuses the test for proteins with the test for starch",
+        "confuses starch test with fat test"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as iodine solution is the standard reagent used to test for starch. The other options correspond to tests for proteins (sodium hydroxide and copper sulfate in the biuret test) and fats (pressing on paper). The author's reasoning aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 85,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 86,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 87,
+          "pageStart": 99,
+          "pageEnd": 99,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens if there is less water in the body?",
+      "choices": [
+        "Body temperature increases",
+        "Body temperature decreases",
+        "Body becomes more energetic",
+        "Body functions are not affected"
+      ],
+      "answerIndex": 0,
+      "solution": "Water helps regulate the temperature of the body. If there is less water in the body, the body's ability to regulate temperature is affected, leading to an increase in body temperature. The correct answer is that body temperature increases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शरीर में कम पानी होने पर क्या होता है?",
+          "choices": [
+            "शरीर का तापमान बढ़ जाता है",
+            "शरीर का तापमान घट जाता है",
+            "शरीर अधिक ऊर्जावान हो जाता है",
+            "शरीर के कार्य प्रभावित नहीं होते"
+          ],
+          "solution": "पानी शरीर के तापमान के नियमन में सहायता करता है। यदि शरीर में कम पानी होता है तो शरीर के तापमान के नियमन की क्षमता प्रभावित हो जाती है, जिसके परिणामस्वरूप शरीर का तापमान बढ़ जाता है। सही उत्तर यह है कि शरीर का तापमान बढ़ जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शरीरात ओलांच असेल तर काय होते?",
+          "choices": [
+            "शरीराचे तापमान वाढते",
+            "शरीराचे तापमान कमी होते",
+            "शरीर अधिक ऊर्जावान होते",
+            "शरीराचे कार्य बदलत नाही"
+          ],
+          "solution": "पाणी शरीराचे तापमान नियंत्रित करते. शरीरात ओलांच असेल तर तापमान नियंत्रित करण्याची शरीराची क्षमता प्रभावित होते, जे शरीराचे तापमान वाढवते. योग्य उत्तर शरीराचे तापमान वाढते आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes that less water would lower body temperature",
+        "Incorrectly assumes that less water would increase energy levels",
+        "Incorrectly assumes that water has no effect on body functions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is logically sound and aligns with the correct answer. The reasoning that water helps regulate body temperature and that dehydration leads to increased body temperature is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 82,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 83,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 84,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main source of energy in our diet?",
+      "choices": [
+        "Proteins",
+        "Fats",
+        "Carbohydrates",
+        "Vitamins"
+      ],
+      "answerIndex": 2,
+      "solution": "Carbohydrates are the body's main source of energy because they are broken down into glucose, which cells use for fuel. Proteins are mainly used for growth and repair, while fats are stored for long-term energy. Vitamins do not provide energy but are essential for various bodily functions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हमारे आहार में ऊर्जा का मुख्य स्रोत क्या है?",
+          "choices": [
+            "प्रोटीन",
+            "वसा",
+            "कार्बोहाइड्रेट",
+            "विटामिन"
+          ],
+          "solution": "कार्बोहाइड्रेट शरीर का मुख्य ऊर्जा स्रोत होते हैं क्योंकि वे ग्लूकोज में तोड़ जाते हैं, जिसका उपयोग कोशिकाएं ईंधन के रूप में करती हैं। प्रोटीन मुख्य रूप से वृद्धि एवं मरम्मत के लिए उपयोग किए जाते हैं, जबकि वसा लंबे समय तक ऊर्जा के लिए भंडारित की जाती है। विटामिन ऊर्जा प्रदान नहीं करते हैं लेकिन शरीर के विभिन्न कार्यों के लिए आवश्यक होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आमच्या आहारातील ऊर्जेचा मुख्य स्रोत कोणता आहे?",
+          "choices": [
+            "प्रोटीन",
+            "तेल",
+            "कार्बोहायड्रेट",
+            "व्हिटॅमिन"
+          ],
+          "solution": "कार्बोहायड्रेट शरीराचा मुख्य ऊर्जा स्रोत आहेत कारण ते ग्लूकोजमध्ये विघटित होतात, जे कोशिकांना ईंधन म्हणून वापरले जाते. प्रोटीन मुख्यतः वाढ आणि दुरुस्तीसाठी वापरले जातात, तर तेल लांब मुदतीसाठी ऊर्जा साठवली जाते. व्हिटॅमिन ऊर्जा पुरवत नाहीत परंतु शरीराच्या विविध कार्यांसाठी आवश्यक आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "a nutrient that helps in growth and repair",
+        "provides energy but not the main source",
+        null,
+        "helps in body functions but does not provide energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies carbohydrates as the main source of energy, and the reasons for the other options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 88,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 89,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a method to test for fats in food?",
+      "choices": [
+        "Adding iodine to the sample",
+        "Observing a blue colour change",
+        "Looking for oily stains on paper",
+        "Checking for a dark purple colour"
+      ],
+      "answerIndex": 2,
+      "solution": "Looking for oily stains on paper is a method to test for fats because fats leave visible stains on absorbent materials. Adding iodine tests for starch, observing a blue color change is part of the iodine test for starch, and checking for a dark purple color is used to detect proteins.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी वसा के खाद्य पदार्थ में परीक्षण के लिए एक विधि है?",
+          "choices": [
+            "नमूने में आयोडीन मिलाना",
+            "नीले रंग में परिवर्तन का अवलोकन",
+            "कागज पर तेल वाले धब्बे की खोज करना",
+            "गहरे बैंगनी रंग की जांच करना"
+          ],
+          "solution": "कागज पर तेल वाले धब्बे की खोज करना वसा के परीक्षण के लिए एक विधि है क्योंकि वसा अवशोषक सामग्री पर दृश्य धब्बे छोड़ देता है। आयोडीन मिलाना स्टार्च के परीक्षण के लिए होता है, नीले रंग में परिवर्तन का अवलोकन स्टार्च के आयोडीन परीक्षण के हिस्सा है, और गहरे बैंगनी रंग की जांच प्रोटीन के लिए की जाती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता खाद्य पदार्थात तूप चाचणी करण्याचा पद्धत आहे?",
+          "choices": [
+            "नमुन्यात आयोडीन घालणे",
+            "नील रंगाच्या बदलाचे अवलोकन करणे",
+            "कागदावर तेलाच्या धुलीचे निरीक्षण करणे",
+            "गार बैग रंगाच्या शोधाचे तपासणे"
+          ],
+          "solution": "कागदावर तेलाच्या धुलीचे निरीक्षण करणे हा तूप चाचणी करण्याचा पद्धत आहे कारण तूप शोषक सामग्रीवर दृश्य धुली ठेवते. आयोडीन घालणे स्टार्च चाचणी करते, नील रंगाच्या बदलाचे अवलोकन करणे हा आयोडीन चाचणीचा भाग आहे आणि गार बैग रंगाच्या शोधाचे तपासणे प्रोटीन शोधण्यासाठी वापरले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Relates to starch testing",
+        "Relates to protein testing",
+        null,
+        "Relates to vitamin C testing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as oily stains on paper are a standard method to detect fats. The other options correspond to different tests (iodine for starch, blue color for proteins, and dark purple for vitamin C), which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 85,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 86,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 87,
+          "pageStart": 99,
+          "pageEnd": 99,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a remedy for night blindness?",
+      "choices": [
+        "Sitting in morning sunlight",
+        "Use of iodized salt",
+        "Include citrus fruits in diet",
+        "Include carrot, papaya in diet"
+      ],
+      "answerIndex": 3,
+      "solution": "Night blindness is caused by a deficiency of vitamin A, and including foods like carrots and papayas, which are rich in vitamin A, helps treat it. Sitting in sunlight helps with vitamin D deficiency, iodized salt addresses iodine deficiency, and citrus fruits provide vitamin C, which is unrelated to night blindness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रात की अंधापन का उपाय है?",
+          "choices": [
+            "सुबह के सूर्य के प्रकाश में बैठना",
+            "आयोडीन युक्त नमक का उपयोग करना",
+            "आहार में सिट्रस फल शामिल करना",
+            "आहार में गाजर, पपीता शामिल करना"
+          ],
+          "solution": "रात की अंधापन विटामिन ए की कमी के कारण होती है, और गाजर और पपीता जैसे विटामिन ए से भरपूर खाद्य पदार्थों को शामिल करना इसके उपचार में मदद करता है। सूर्य के प्रकाश में बैठना विटामिन डी की कमी के लिए सहायक होता है, आयोडीन युक्त नमक आयोडीन की कमी को दूर करता है, और सिट्रस फल विटामिन सी प्रदान करते हैं, जो रात की अंधापन से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रात्रीच्या अंधत्वाचे उपाय आहे?",
+          "choices": [
+            "सकाळी उजेडात बसणे",
+            "आयोडीनयुक्त लवंगाचा वापर करणे",
+            "आहारात नारंगी फळे समाविष्ट करणे",
+            "आहारात गाजर, पपई समाविष्ट करणे"
+          ],
+          "solution": "रात्रीच्या अंधत्वाचे कारण व्हिटॅमिन ए च्या अभावामुळे होते, आणि गाजर आणि पपई यांसारख्या व्हिटॅमिन ए ने भरलेल्या खाद्यपदार्थांचा समावेश करणे त्याचे उपचार करते. सकाळी उजेडात बसणे व्हिटॅमिन डी च्या अभावामुळे मदत करते, आयोडीनयुक्त लवंग आयोडीन अभावामुळे तर नारंगी फळे व्हिटॅमिन सी पुरवतात, जे रात्रीच्या अंधत्वाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for vitamins and medical conditions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "remedy for vitamin D deficiency",
+        "remedy for iodine deficiency",
+        "remedy for vitamin C deficiency",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies vitamin A deficiency as the cause of night blindness and correctly links carrot and papaya to vitamin A. The reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 88,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 89,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why is iodized salt recommended for people living in mountainous regions?",
+      "choices": [
+        "To improve the taste of food",
+        "To prevent goitre",
+        "To increase energy levels",
+        "To improve immunity"
+      ],
+      "answerIndex": 1,
+      "solution": "Iodized salt is recommended because it provides iodine, which is essential for proper thyroid function. A lack of iodine can lead to an enlarged thyroid gland, known as goitre. The other options do not directly relate to the role of iodine in the body.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पर्वतीय क्षेत्रों में रहने वाले लोगों के लिए आयोडीन युक्त नमक क्यों सिफारिश किया जाता है?",
+          "choices": [
+            "खाने के स्वाद में सुधार करने के लिए",
+            "गॉइटर को रोकने के लिए",
+            "ऊर्जा स्तर में वृद्धि करने के लिए",
+            "प्रतिरोधक क्षमता में सुधार करने के लिए"
+          ],
+          "solution": "आयोडीन युक्त नमक की सिफारिश की जाती है क्योंकि यह आयोडीन प्रदान करता है, जो थायरॉइड ग्रंथि के सही कार्य के लिए आवश्यक है। आयोडीन की कमी से थायरॉइड ग्रंथि का बढ़ा हुआ आकार, जिसे गॉइटर कहा जाता है, हो सकता है। अन्य विकल्प आयोडीन के शरीर में भूमिका से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पर्वतीय क्षेत्रात रहाणाऱ्या लोकांसाठी आयोडीनयुक्त लवण शिफारस केले जाते कारण?",
+          "choices": [
+            "खाद्याचा स्वाद सुधारण्यासाठी",
+            "गॉइटर रोखण्यासाठी",
+            "ऊर्जा पातळी वाढवण्यासाठी",
+            "प्रतिकारशक्ती सुधारण्यासाठी"
+          ],
+          "solution": "आयोडीनयुक्त लवण शिफारस केले जाते कारण ते आयोडीन प्रदान करते, जो योनीक ग्रंथीच्या योग्य कार्यासाठी आवश्यक आहे. आयोडीनच्या कमतरतेमुळे योनीक ग्रंथी वाढलेली असते, ज्याला गॉइटर म्हणतात. इतर विकल्प आयोडीनच्या शरीरातील भूमिकेशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that iodized salt improves taste",
+        null,
+        "Incorrectly assumes that iodized salt increases energy levels",
+        "Incorrectly assumes that iodized salt improves immunity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear and correct answer (option 1). The distractors are plausible misconceptions that students might hold, and the author's reasoning aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 82,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 83,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 84,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Meena eats noodles, biscuits, and bread but avoids leafy vegetables, fruits, and milk. She is suffering from stomach ache and constipation. What is the most likely cause of her problems?",
+      "choices": [
+        "Overeating oily food",
+        "Deficiency of fibre",
+        "Excess of dietary fibre",
+        "Deficiency of proteins"
+      ],
+      "answerIndex": 1,
+      "solution": "Leafy vegetables, fruits, and milk are rich in fibre, which helps in digestion and prevents constipation. A diet low in fibre can lead to stomach ache and constipation. Oily food, excess carbohydrates, and protein deficiency are not directly linked to these issues.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मीना नूडल्स, बिस्किट और ब्रेड खाती है लेकिन पत्तेदार सब्जियां, फल और दूध को बचाती है। उसे पेट दर्द और आंत के समस्या है। उसकी समस्या के सबसे संभावित कारण क्या है?",
+          "choices": [
+            "ओइली भोजन का अत्यधिक सेवन",
+            "फाइबर की कमी",
+            "अत्यधिक आहारी फाइबर",
+            "प्रोटीन की कमी"
+          ],
+          "solution": "पत्तेदार सब्जियां, फल और दूध फाइबर में समृद्ध होते हैं, जो पाचन में सहायता करते हैं और आंत के समस्या को रोकते हैं। फाइबर की कमी वाले आहार से पेट दर्द और आंत के समस्या हो सकते हैं। ओइली भोजन, अत्यधिक कार्बोहाइड्रेट और प्रोटीन की कमी इन समस्याओं से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for nutritional concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मीना नूडल्स, बिस्किट आणि रोटी खाते, पण पालक भाज्या, फळे आणि दूध टाळते. ती अल्सर आणि बाजूच्या विकाराने ग्रस्त आहे. तिच्या समस्यांचे सर्वात शक्य कारण काय आहे?",
+          "choices": [
+            "तेलयुक्त खाद्याची अतिवर्तन",
+            "फायबरची अपुरता",
+            "डायटरी फायबरची अतिरिक्त मात्रा",
+            "प्रोटीनची अपुरता"
+          ],
+          "solution": "पालक भाज्या, फळे आणि दूध फायबरमध्ये भरपूर असतात, जे पचनशक्तीला मदत करतात आणि बाजूच्या विकाराच्या टाळतात. फायबरमध्ये कमी असलेल्या आहारामुळे अल्सर आणि बाजूच्या विकार होऊ शकतात. तेलयुक्त खाद्य, अतिरिक्त कार्बोहायड्रेट आणि प्रोटीनची अपुरता ह्या समस्यांशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of oily food on digestion.",
+        null,
+        "Confuses deficiency with excess of fibre",
+        "Confuses the role of carbohydrates in causing digestive issues."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the lack of fibre from leafy vegetables, fruits, and milk is the most likely cause of Meena's issues. The reasoning aligns with the scientific understanding of dietary fibre's role in digestion.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 88,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 89,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following best explains the importance of including fibres in the diet?",
+      "choices": [
+        "They provide energy to the body",
+        "They help in the growth of the body",
+        "They help maintain the health of the digestive system",
+        "They help in the absorption of minerals"
+      ],
+      "answerIndex": 2,
+      "solution": "Fibres are not digested by the body but add bulk to stool, helping it pass through the digestive system more easily and promoting regular bowel movements. This supports the health of the digestive system. Other options are incorrect because fibres do not provide energy like carbohydrates do, they do not directly contribute to body growth, and they do not aid in the absorption of minerals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा आहार में फाइबर के शामिल करने के महत्व की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "वे शरीर को ऊर्जा प्रदान करते हैं",
+            "वे शरीर के विकास में सहायता करते हैं",
+            "वे पाचन तंत्र के स्वास्थ्य को बनाए रखने में सहायता करते हैं",
+            "वे खनिजों के अवशोषण में सहायता करते हैं"
+          ],
+          "solution": "फाइबर शरीर द्वारा पचाया नहीं जाता है लेकिन मल में बॉल्स जैसा बनाता है, जो इसे पाचन तंत्र से आसानी से बाहर निकालने में सहायता करता है और नियमित मलत्याग को बढ़ावा देता है। यह पाचन तंत्र के स्वास्थ्य को समर्थन करता है। अन्य विकल्प गलत हैं क्योंकि फाइबर कार्बोहाइड्रेट की तरह ऊर्जा प्रदान नहीं करते, वे शरीर के विकास में सीधे योगदान नहीं देते, और वे खनिजों के अवशोषण में सहायता नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते खाद्य पद्धतीत फायबरच्या महत्त्वाचे सर्वात चांगले स्पष्टीकरण देते?",
+          "choices": [
+            "ते शरीराला ऊर्जा पुरवतात",
+            "ते शरीराच्या वाढीला मदत करतात",
+            "ते पाचन प्रणालीच्या आरोग्याच्या देखभालीला मदत करतात",
+            "ते खनिजांच्या अवशोषणाला मदत करतात"
+          ],
+          "solution": "फायबर शरीराद्वारे चाचणी घेतले जात नाही परंतु खाद्याच्या विसर्जनाच्या वेळी त्याच्या खोकल्याच्या वाढीला मदत करते आणि नियमित बॉल मूव्हमेंट्स वाढवते. हे पाचन प्रणालीच्या आरोग्याच्या देखभालीला मदत करते. इतर विकल्प चुकीचे आहेत कारण फायबर कार्बोहायड्रेटप्रमाणे ऊर्जा पुरवत नाहीत, ते शरीराच्या वाढीला सीधा योगदान देत नाहीत आणि खनिजांच्या अवशोषणाला मदत करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fibres with a source of energy",
+        "Confuses fibres with a role in growth",
+        null,
+        "Confuses fibres with a role in mineral absorption"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as fiber supports digestive health. The other options reflect common misconceptions about fiber's role.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 82,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 83,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 84,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the importance of including millets in our diet?",
+      "choices": [
+        "They are rich in all nutrients",
+        "They are good for weight loss",
+        "They are high in calories",
+        "They are high in sugar"
+      ],
+      "answerIndex": 0,
+      "solution": "Millets are rich in all nutrients, making them beneficial for overall health. The other options, such as being good for weight loss, high in calories, or high in sugar, are not accurate or are not the primary reason for including them in the diet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हमारे आहार में जौ के शामिल होने का महत्व क्या है?",
+          "choices": [
+            "वे सभी पोषक तत्वों में समृद्ध हैं",
+            "वे वजन घटाने के लिए अच्छे हैं",
+            "वे कैलोरी में उच्च हैं",
+            "वे शर्करा में उच्च हैं"
+          ],
+          "solution": "जौ सभी पोषक तत्वों में समृद्ध होते हैं, जो स्वास्थ्य के लिए लाभदायक होते हैं। अन्य विकल्प, जैसे वजन घटाने के लिए अच्छे, कैलोरी में उच्च या शर्करा में उच्च, सही नहीं हैं या आहार में उनके शामिल होने के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for nutritional concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आमच्या आहारात शेंगदाणे समाविष्ट करण्याचे महत्व काय आहे?",
+          "choices": [
+            "ते सर्व पोषक तत्वांनी समृद्ध आहेत",
+            "ते वजन कमी करण्यास उपयुक्त आहेत",
+            "ते उच्च कॅलरीमध्ये आहेत",
+            "ते उच्च शर्करा आहेत"
+          ],
+          "solution": "शेंगदाणे सर्व पोषक तत्वांनी समृद्ध असल्याने ते सामान्य आरोग्यास उपयुक्त आहेत. वजन कमी करण्यास उपयुक्त, उच्च कॅलरी किंवा उच्च शर्करा असणे या विकल्पांमध्ये अचूक नाहीत किंवा त्यांच्या आहारात समाविष्ट करण्याचे प्राथमिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for nutritional concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may confuse nutritional benefits with weight management effects",
+        "Thinking that millets are high in calories and therefore not good for health",
+        "Believes millets are high in sugar due to confusion with refined grains"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as millets are indeed rich in nutrients. The other options represent common misconceptions about millets, which align with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 88,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 89,
+          "pageStart": 101,
+          "pageEnd": 101,
+          "headingPath": [
+            "9. From Diet to Health",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:20:14.770Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

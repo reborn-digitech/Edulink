@@ -390,6 +390,474 @@
       "generatedAt": "2026-10-23T01:24:03.332Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the meaning of 'sar' in the word 'Ghadsisar'?",
+      "choices": [
+        "Lake",
+        "River",
+        "Well",
+        "Pond"
+      ],
+      "answerIndex": 0,
+      "solution": "The term 'sar' refers to a body of water formed by the accumulation of rainwater, which is characteristic of a lake. Other options like river, well, and pond do not fit this specific definition. Therefore, the correct answer is Lake.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गद्सिसर शब्द में 'सर' का अर्थ क्या है?",
+          "choices": [
+            "झील",
+            "नदी",
+            "कुएं",
+            "तालाब"
+          ],
+          "solution": "शब्द 'सर' वर्षा के पानी के एकत्र होने से बने जल के एक निर्माण को संदर्भित करता है जो झील की विशिष्ट परिभाषा के अनुरूप है। अन्य विकल्प जैसे नदी, कुएं और तालाब इस विशिष्ट परिभाषा के अनुरूप नहीं हैं। इसलिए सही उत्तर झील है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terms for geographical features.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गहदसर या शब्दातील 'सर' चा अर्थ काय आहे?",
+          "choices": [
+            "तलाव",
+            "नदी",
+            "काठी",
+            "कुंड"
+          ],
+          "solution": "शब्द 'सर' हा पाण्याच्या एका जमा झालेल्या वस्तूचा संदर्भ दर्शवतो, जो वार्षिक पाऊस झाल्यामुळे तयार होतो, जो तलावाच्या वैशिष्ट्यांचा अनुसरण करतो. इतर विकल्प जसे की नदी, काठी आणि कुंड, या विशिष्ट व्याख्येसाठी अनुरूप नाहीत. त्यामुळे, योग्य उत्तर तलाव आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 1) and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 'sar' with a river because of the water feature",
+        "Confuses 'sar' with a well because of the water storage",
+        "Confuses 'sar' with a pond because of the small water body"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the author's key. The reasoning for the distractors reflects common misconceptions about the term 'sar' in the context of water bodies.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:58:49.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why did the people of Jaisalmer take care to keep Ghadsisar clean?",
+      "choices": [
+        "Because it was a popular tourist spot",
+        "Because it was a source of water for everyone",
+        "Because it was used for religious ceremonies",
+        "Because it was a place for entertainment"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because it was a source of water for everyone, as maintaining cleanliness would be essential for a shared water supply. The other options, such as being a tourist spot, religious site, or entertainment place, are not supported by the need for collective care and cleanliness.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जैसलमेर के लोग घाड़सिसर को साफ रखने का ध्यान क्यों रखते थे?",
+          "choices": [
+            "क्योंकि यह एक लोकप्रिय पर्यटक स्थल था",
+            "क्योंकि यह सभी के लिए जल का स्रोत था",
+            "क्योंकि इसका धार्मिक समारोहों के लिए उपयोग किया जाता था",
+            "क्योंकि यह मनोरंजन के लिए एक स्थान था"
+          ],
+          "solution": "सही उत्तर यह है कि यह सभी के लिए जल का स्रोत था, क्योंकि साझा जल आपूर्ति के लिए साफ रखना आवश्यक होता है। अन्य विकल्प, जैसे कि पर्यटक स्थल, धार्मिक स्थल या मनोरंजन के स्थान होना, सामूहिक देखभाल और साफ-सफाई की आवश्यकता के लिए समर्थन नहीं देते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and options. All terms are appropriately translated using standard Hindi terminology. The correct answer remains option (2), and the distractors are still incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जैसलमेरच्या लोकांनी घाडसिसर शुद्ध ठेवण्याची काळजी का घेतली?",
+          "choices": [
+            "कारण ते लोकप्रिय पर्यटन स्थळ होते",
+            "कारण ते सर्वांसाठी पाणी स्रोत होते",
+            "कारण ते धार्मिक उत्सवांसाठी वापरले जात होते",
+            "कारण ते मनोरंजनाचे ठिकाण होते"
+          ],
+          "solution": "योग्य उत्तर हे आहे की ते सर्वांसाठी पाणी स्रोत होते, कारण सामायिक पाणी पुरवठा राखण्यासाठी शुद्धता आवश्यक असते. इतर विकल्प, जसे की पर्यटन स्थळ, धार्मिक स्थळ किंवा मनोरंजनाचे ठिकाण, सामायिक काळजी आणि शुद्धतेच्या आवश्यकतेने समर्थित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the lake was important for tourism",
+        null,
+        "Assumes the lake was used for religious purposes",
+        "Thinks the lake was used for entertainment"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is supported by the passage, and the reasoning for the other options reflects plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:58:49.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen to rainwater if there were no lakes or stepwells in an area?",
+      "choices": [
+        "It would be stored in underground tanks",
+        "It would flow away and be wasted",
+        "It would be used for irrigation",
+        "It would be used for drinking"
+      ],
+      "answerIndex": 1,
+      "solution": "Without lakes or stepwells, rainwater would not have a place to collect and would instead flow over the surface, leading to it being wasted. This is because natural or constructed water storage systems help retain rainwater, and without them, the water cannot be effectively used or stored. The other options suggest that the water would be utilized, but without storage structures, there is no mechanism to direct it for irrigation or drinking.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्षेत्र में झीलों या तालाबों के न होने पर बरसात के पानी का क्या होगा?",
+          "choices": [
+            "इसे भूमिगत टैंकों में भंडारित किया जाएगा",
+            "इसे बहा दिया जाएगा और बर्बाद कर दिया जाएगा",
+            "इसका उपयोग सिंचाई के लिए किया जाएगा",
+            "इसका उपयोग पीने के लिए किया जाएगा"
+          ],
+          "solution": "झीलों या तालाबों के बिना, बरसात के पानी के एकत्रित होने के लिए कोई स्थान नहीं होगा और इसके बजाय इसका बहाव हो जाएगा, जिससे यह बर्बाद हो जाएगा। इसका कारण यह है कि प्राकृतिक या निर्मित जल संग्रहण प्रणालियाँ बरसात के पानी को रोकती हैं, और इनके बिना, पानी के प्रभावी रूप से उपयोग या संग्रहण के लिए कोई तंत्र नहीं होता। अन्य विकल्प यह सुझाव देते हैं कि पानी का उपयोग किया जाएगा, लेकिन संग्रहण संरचनाओं के बिना, इसके सिंचाई या पीने के लिए निर्देशित करने का कोई तंत्र नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका भागात तलाव किंवा स्टेपवेल्स नसल्यास पाऊसाच्या पाण्याचा काय फटका लागेल?",
+          "choices": [
+            "ते खालच्या टाकीत भरले जाईल",
+            "ते वाहून जाईल आणि बरबाद होईल",
+            "ते सिंचनासाठी वापरले जाईल",
+            "ते पिण्यासाठी वापरले जाईल"
+          ],
+          "solution": "तलाव किंवा स्टेपवेल्स नसल्यास पाऊसाचे पाणी एकत्रित करण्यासाठी कोणतेही जागा नसेल आणि ते सतत पृष्ठभागावरून वाहून जाईल, ज्यामुळे ते बरबाद होईल. हे त्यामुळे आहे कारण प्राकृतिक किंवा निर्मित जल संचयन प्रणाली पाऊसाचे पाणी रखून ठेवतात, आणि त्याशिवाय, पाणी व्यवस्थितपणे वापरले जाण्यासाठी किंवा संचयित करण्यासाठी कोणताही यंत्रणा नसते. इतर विकल्पांमध्ये असे सूचित केले आहे की पाणी वापरले जाईल, परंतु संचयन सुविधांशिवाय, ते सिंचन किंवा पिण्यासाठी दिशाभूल करण्यासाठी कोणताही यंत्रणा नसते.",
+          "imageAlt": null,
+          "critique": "The translation accurately conveys the original meaning with appropriate Marathi terminology for water storage systems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks rainwater is always stored in underground tanks",
+        null,
+        "Believes rainwater is always used for irrigation",
+        "Assumes rainwater is always used for drinking"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies option 1 as the answer based on the passage. The reasoning for the other options reflects common misconceptions about rainwater usage.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:58:49.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a family fills water from a tanker for half an hour and uses it all day, what might be a consequence of this practice?",
+      "choices": [
+        "Water may get dirty",
+        "Water may become too hot",
+        "Water may be wasted",
+        "Water may be too cold"
+      ],
+      "answerIndex": 0,
+      "solution": "Water may get dirty because leaving it in a container for a long time can allow dust, dirt, and contaminants to enter. The other options are not scientifically supported as direct consequences of this practice.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई परिवार एक टैंकर से आधे घंटे तक पानी भरता है और उसे पूरे दिन उपयोग करता है, तो इस व्यवहार का क्या परिणाम हो सकता है?",
+          "choices": [
+            "पानी गंदा हो सकता है",
+            "पानी बहुत गर्म हो सकता है",
+            "पानी बर्बाद हो सकता है",
+            "पानी बहुत ठंडा हो सकता है"
+          ],
+          "solution": "पानी गंदा हो सकता है क्योंकि लंबे समय तक किसी कंटेनर में छोड़ देने से धूल, गंदगी और अशुद्धियां प्रवेश कर सकती हैं। अन्य विकल्प इस व्यवहार के सीधे परिणाम के रूप में वैज्ञानिक रूप से समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कुटुंबाने टॅंकरमधून अर्धा तास पाणी भरून ते संपूर्ण दिवस वापरले, तर ह्या प्रथेचा परिणाम काय असू शकतो?",
+          "choices": [
+            "पाणी गाळले जाऊ शकते",
+            "पाणी खूप गरम होऊ शकते",
+            "पाणी बरबर केले जाऊ शकते",
+            "पाणी खूप थंड होऊ शकते"
+          ],
+          "solution": "पाणी गाळले जाऊ शकते, कारण लांब काळ एका वासरात ठेवल्यामुळे धूल, गाळ आणि दूषित पदार्थ पाण्यात शिरू शकतात. इतर पर्याय या प्रथेचे वैज्ञानिकरित्या समर्थित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes a temperature-related issue",
+        "Misunderstands the concept of water wastage",
+        "Imagines an unrelated effect"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage implies that water can become dirty when stored for long periods. The other options are not supported by the passage, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts",
+            "This is how we get water"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts",
+            "This is how we get water"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:58:49.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason the wells in Punita's area have dried up?",
+      "choices": [
+        "The soil has become too dry",
+        "The lakes that collected rainwater are no longer there",
+        "The water is being used for industrial purposes",
+        "The water is being polluted"
+      ],
+      "answerIndex": 1,
+      "solution": "The lakes that collected rainwater are no longer there because this directly affects the natural recharge of groundwater, leading to the drying up of wells. The other options, such as dry soil, industrial use, or pollution, do not address the specific issue of water source loss that is essential for well sustainability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पुनीता के क्षेत्र में नलकूप क्यों सूख गए?",
+          "choices": [
+            "मिट्टी बहुत शुष्क हो गई है",
+            "वर्षा के पानी को एकत्र करने वाले झीलें अब नहीं हैं",
+            "औद्योगिक उद्देश्यों के लिए पानी का उपयोग किया जा रहा है",
+            "पानी प्रदूषित हो रहा है"
+          ],
+          "solution": "वर्षा के पानी को एकत्र करने वाले झीलें अब नहीं हैं क्योंकि यह सीधे भूजल के पुनर्भरण पर प्रभाव डालता है, जिसके कारण नलकूप सूख जाते हैं। अन्य विकल्प, जैसे शुष्क मिट्टी, औद्योगिक उपयोग या प्रदूषण, नलकूप के स्थायित्व के लिए आवश्यक जल स्रोत के नुकसान के विशिष्ट मुद्दे को नहीं संबोधित करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुनीताच्या भागातील वाळवंट का बारीक झाले आहेत?",
+          "choices": [
+            "माती खूप शुष्क झाली आहे",
+            "वर्षावाच्या पाण्याला गोळा करणारी तलाव आता नाहीत",
+            "पाणी औद्योगिक उद्देशांसाठी वापरले जात आहे",
+            "पाणी दूषित केले जात आहे"
+          ],
+          "solution": "वर्षावाच्या पाण्याला गोळा करणारी तलाव आता नाहीत, कारण हे पाणी जमिनीच्या ओलांडणाच्या प्रक्रियेवर सीधा प्रभाव टाकते, ज्यामुळे वाळवंट बारीक झाले जातात. इतर विकल्प, खोल माती, औद्योगिक वापर किंवा दूषण, वाळवंटांच्या स्थिरतेसाठी आवश्यक पाण्याच्या स्रोताच्या अभावाचा विशिष्ट समस्या नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the soil is the main cause of the drying wells",
+        null,
+        "Believes the water is used for industries",
+        "Assumes the water is being polluted"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the passage explicitly states that the lakes that collected rainwater are no longer there, which is the main reason given for the wells drying up. The other options are not supported by the passage and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap106.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Every Drop Counts"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:58:49.671Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

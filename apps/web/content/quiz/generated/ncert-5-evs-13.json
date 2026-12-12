@@ -1264,6 +1264,694 @@
       "generatedAt": "2026-10-23T01:51:31.062Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the tent used by the Changpas?",
+      "choices": [
+        "Rebo",
+        "Tent",
+        "Shelter",
+        "House"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Rebo, as it is the specific type of tent used by the Changpas. The other options—Tent, Shelter, and House—are general terms and do not refer to the particular kind of dwelling used by this group.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चंगपास द्वारा उपयोग किए जाने वाले तंबू का नाम क्या है?",
+          "choices": [
+            "रेबो",
+            "तंबू",
+            "आश्रय",
+            "घर"
+          ],
+          "solution": "सही उत्तर रेबो है, क्योंकि यह चंगपास द्वारा उपयोग किए जाने वाले विशिष्ट प्रकार के तंबू का नाम है। अन्य विकल्प—तंबू, आश्रय और घर—सामान्य शब्द हैं और इनमें से कोई भी इस समूह द्वारा उपयोग किए जाने वाले विशिष्ट आवास के बारे में नहीं बताते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical term 'रेबो' is used appropriately.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चंगपांनी वापरलेल्या झोपडीचे नाव काय आहे?",
+          "choices": [
+            "रेबो",
+            "झोपडी",
+            "आश्रय",
+            "घर"
+          ],
+          "solution": "योग्य उत्तर रेबो आहे, कारण ही चंगपांनी वापरलेल्या विशिष्ट झोपडीची नावे आहे. इतर निवडा - झोपडी, आश्रय आणि घर - सामान्य शब्द आहेत आणि ह्या गटाने वापरलेल्या विशिष्ट रहाण्याच्या ठिकाणाचे नाव नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the general term 'tent' with the specific name",
+        "Refers to a general shelter",
+        "Refers to a house, which is different from a tent"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 ('Rebo'), as the passage explicitly states that the Changpas use a tent called 'Rebo'. The other options are general terms and not specific to the Changpas, making them incorrect.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why do the Changpas dig a hole in the ground before putting up their tent?",
+      "choices": [
+        "To keep the tent cool",
+        "To make the tent more stable",
+        "To store food",
+        "To keep animals away"
+      ],
+      "answerIndex": 1,
+      "solution": "Digging a hole helps anchor the tent in the ground, making it more stable against strong winds. The other options, such as keeping it cool or storing food, are not related to the purpose of digging a hole for a tent. Keeping animals away is also not a direct result of digging a hole in the ground.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चैंगपास अपने तंबू को लगाने से पहले जमीन में छेद क्यों डालते हैं?",
+          "choices": [
+            "तंबू को ठंडा रखने के लिए",
+            "तंबू को अधिक स्थिर बनाने के लिए",
+            "खाद्य पदार्थ भंडारित करने के लिए",
+            "जानवरों को दूर रखने के लिए"
+          ],
+          "solution": "छेद डालने से तंबू को जमीन में बांधने में मदद मिलती है, जिससे तेज हवाओं के खिलाफ यह अधिक स्थिर हो जाता है। अन्य विकल्प, जैसे ठंडा रखना या खाद्य पदार्थ भंडारित करना, तंबू के लिए छेद डालने के उद्देश्य से संबंधित नहीं हैं। जानवरों को दूर रखना भी जमीन में छेद डालने का सीधा परिणाम नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चॅंगपास त्यांच्या झोपडी उभारण्यापूर्वी जमीनीत छिद्र का खोदतात?",
+          "choices": [
+            "झोपडी थंड ठेवण्यासाठी",
+            "झोपडी अधिक स्थिर करण्यासाठी",
+            "खाद्य पदार्थ ठेवण्यासाठी",
+            "प्राणी दूर ठेवण्यासाठी"
+          ],
+          "solution": "जमीनीत छिद्र खोदणे झोपडीला जमीनीत बांधते, जेणेकरून ती जोरदार वाऱ्यांच्या विरुद्ध स्थिर राहते. उरलेल्या विकल्पांमध्ये, झोपडी थंड ठेवणे किंवा खाद्य पदार्थ ठेवणे हे झोपडीसाठी छिद्र खोदण्याच्या उद्देशाशी संबंधित नाहीत. प्राणी दूर ठेवणे देखील जमीनीत छिद्र खोदण्याच्या सीधा परिणाम नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of digging the hole",
+        null,
+        "Incorrectly assumes the hole is for food storage",
+        "Incorrectly assumes it is for keeping animals away"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage states the hole is dug to make the tent more stable. The other options are plausible but not supported by the text, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why do some houses in Jammu and Kashmir have sloping roofs?",
+      "choices": [
+        "To collect rainwater",
+        "To keep the house cool",
+        "To prevent snow accumulation",
+        "To make the house look attractive"
+      ],
+      "answerIndex": 2,
+      "solution": "Sloping roofs in Jammu and Kashmir are designed to prevent snow from building up, as the slanted surface allows snow to slide off easily. Collecting rainwater is not the primary function of such roofs, and keeping the house cool or making it look attractive are not the main scientific reasons for this design.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जम्मू और कश्मीर में कुछ घरों में झुके हुए छत क्यों होते हैं?",
+          "choices": [
+            "बारिश के पानी को एकत्र करने के लिए",
+            "घर को ठंडा रखने के लिए",
+            "हिम जमाव को रोकने के लिए",
+            "घर को आकर्षक दिखाने के लिए"
+          ],
+          "solution": "जम्मू और कश्मीर में झुके हुए छतों का डिज़ाइन हिम जमाव को रोकने के लिए किया जाता है, क्योंकि झुके हुए सतह से हिम आसानी से फिसल जाता है। बारिश के पानी को एकत्र करना ऐसी छतों का प्राथमिक कार्य नहीं है, और घर को ठंडा रखना या इसे आकर्षक बनाना इस डिज़ाइन के मुख्य वैज्ञानिक कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जम्मू आणि कश्मीरमधील काही घरांमध्ये खुर्ची आकाराचे छप्पर का असतात?",
+          "choices": [
+            "वर्षावाचे पाणी एकत्रित करण्यासाठी",
+            "घर थंड ठेवण्यासाठी",
+            "हिमाच्छादन टाळण्यासाठी",
+            "घराला सुंदर दिसायला"
+          ],
+          "solution": "जम्मू आणि कश्मीरमधील खुर्ची आकाराचे छप्पर हिमाच्छादन टाळण्यासाठी डिझाइन केले जातात, कारण झुकलेल्या सतहीवर हिम लवकर खाली पडतो. वर्षावाचे पाणी एकत्रित करणे अशा छप्परांचे प्रमुख कार्य नाही, आणि घर थंड ठेवणे किंवा त्याला सुंदर दिसायला हे अशा डिझाइनचे मुख्य वैज्ञानिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for technical terms like 'हिमाच्छादन' (snow accumulation) and 'छप्पर' (roof).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks sloping roofs are for collecting rainwater",
+        "Thinks sloping roofs are for cooling",
+        null,
+        "Thinks sloping roofs are for appearance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as sloping roofs in Jammu and Kashmir are designed to prevent snow accumulation. The reasoning provided by the author is accurate and aligns with the question's context.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a Changpa's tent is as big as a room in a flat in Mumbai, what does this suggest about the tent?",
+      "choices": [
+        "It is small",
+        "It is very large",
+        "It is uncomfortable",
+        "It is not useful"
+      ],
+      "answerIndex": 1,
+      "solution": "Comparing the tent to a room in a flat in Mumbai implies it is spacious and large in size. The correct option, 'It is very large,' aligns with this comparison. The other options do not logically follow from the size description.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर चांगपा के तंबू के मुंबई में एक फ्लैट में कमरे के बराबर है, तो इसका क्या अर्थ है तंबू के बारे में?",
+          "choices": [
+            "यह छोटा है",
+            "यह बहुत बड़ा है",
+            "यह असुविधाजनक है",
+            "यह उपयोगी नहीं है"
+          ],
+          "solution": "तंबू की तुलना मुंबई में एक फ्लैट में कमरे से करने से यह संकेत मिलता है कि यह बड़ा और बराबर है। सही विकल्प, 'यह बहुत बड़ा है,' इस तुलना के साथ मेल खाता है। अन्य विकल्प आकार के वर्णन से तार्किक रूप से नहीं निकलते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चंगपाच्या तांब्याचा मुंबईतील फ्लॅटमधील खोलीशी तुलना केली तर तांब्याबद्दल काय सूचित होते?",
+          "choices": [
+            "तो लहान आहे",
+            "तो खूप मोठा आहे",
+            "तो असोस्पर आहे",
+            "तो उपयोगी नाही"
+          ],
+          "solution": "तांब्याची मुंबईतील फ्लॅटमधील खोलीशी तुलना करणे त्याच्या विस्तृत आणि मोठ्या आकाराची खात्री करते. योग्य विकल्प, 'तो खूप मोठा आहे,' हा या तुलनेशी जुळतो. इतर विकल्प आकाराच्या वर्णनापासून तार्किक रीतीने येत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the comparison",
+        null,
+        "Incorrectly assumes the tent is small",
+        "Makes a judgment without evidence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the comparison to a room in a flat in Mumbai clearly implies the tent is large. The other options are either incorrect or based on unsupported assumptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a family lives in a place where it rains a lot, which of the following would they most likely use in their house?",
+      "choices": [
+        "A courtyard for drying things",
+        "A flat roof",
+        "A sloping roof",
+        "A basement"
+      ],
+      "answerIndex": 2,
+      "solution": "A sloping roof is designed to allow rainwater to run off easily, preventing water accumulation and potential damage. A courtyard for drying things is more common in dry climates, not rainy ones. A flat roof can lead to water pooling, which is not ideal in heavy rain. A basement is not typically used in areas with heavy rainfall due to the risk of flooding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई परिवार ऐसे स्थान पर रहता है जहां बारिश होती है, तो निम्नलिखित में से किसका उनके घर में सबसे अधिक उपयोग होगा?",
+          "choices": [
+            "सूखने के लिए एक बरामदा",
+            "एक समतल छत",
+            "एक ढलान वाली छत",
+            "एक बेसमेंट"
+          ],
+          "solution": "ढलान वाली छत बारिश के पानी को आसानी से बहाने के लिए डिज़ाइन की गई है, जिससे पानी के जमा होने और संभावित नुकसान की रोकथाम होती है। सूखने के लिए एक बरामदा अधिकतर शुष्क जलवायु में पाया जाता है, न कि बारिश वाले क्षेत्रों में। एक समतल छत पानी के जमा होने के कारण भारी बारिश में उपयुक्त नहीं होती है। भारी बारिश वाले क्षेत्रों में बेसमेंट का उपयोग आमतौर पर बाढ़ के जोखिम के कारण नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक कुटुंब अतिशय पाऊस पडणाऱ्या ठिकाणी राहत असेल, तर खालीलपैकी काय त्यांच्या घरात जास्तीत जास्त वापरतील?",
+          "choices": [
+            "वस्तू शुष्क करण्यासाठी एक उभा खोला",
+            "समतल छत",
+            "ढालाचा छत",
+            "बेसमेंट"
+          ],
+          "solution": "ढालाचा छत पाणी विसर्जित करण्यासाठी डिझाइन केला गेला आहे, जेणेकरून पाणी जमा होऊ नये आणि नुकसान होऊ नये. वस्तू शुष्क करण्यासाठी एक उभा खोला शुष्क जलवायूमध्ये सामान्य आहे, नकारात्मक जलवायूमध्ये नाही. समतल छत पाणी जमा होऊ शकतो, जे जास्त पाऊस असलेल्या ठिकाणी अयोग्य आहे. जास्त पाऊस असलेल्या ठिकाणी बेसमेंट वापरले जात नाही कारण त्यामुळे बाढीचा धोका असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for architectural features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks courtyards are used in rainy areas",
+        "Thinks flat roofs are suitable for rain",
+        null,
+        "Thinks basements are used in rainy areas"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (sloping roof), as it is the only option that logically prevents water accumulation in rainy areas. The author's reasoning aligns with the correct solution and identifies common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a house has a sloping roof, what is the most likely reason?",
+      "choices": [
+        "To make it look beautiful",
+        "To store more things",
+        "To allow rainwater to run off",
+        "To keep the house cool in winter"
+      ],
+      "answerIndex": 2,
+      "solution": "A sloping roof is designed to allow rainwater to run off, which prevents water from accumulating on the roof. The other options are not the primary purpose of a sloping roof.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक घर में झुका हुआ छत है, तो सबसे संभावित कारण क्या है?",
+          "choices": [
+            "इसे सुंदर दिखाने के लिए",
+            "अधिक चीजें रखने के लिए",
+            "बरसात के पानी को बहाने के लिए",
+            "गर्मी में घर को ठंडा रखने के लिए"
+          ],
+          "solution": "एक झुका हुआ छत बरसात के पानी को बहाने के लिए डिज़ाइन किया जाता है, जो छत पर पानी के जमा होने से रोकता है। अन्य विकल्प झुके हुए छत का मुख्य उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका घराला ढलावलेला छप्पर असेल, तर त्याचे सर्वात शक्य कारण काय असेल?",
+          "choices": [
+            "त्याला सुंदर दिसायला",
+            "अधिक वस्तू ठेवण्यासाठी",
+            "वर्षावाच्या पाण्याला फिरविण्यासाठी",
+            "हिवाळ्यात घर थंड ठेवण्यासाठी"
+          ],
+          "solution": "ढलावलेला छप्पर वर्षावाच्या पाण्याला फिरविण्यासाठी डिझाइन केला जातो, जेणेकरून पाणी छप्परवर जमा होऊ नये. इतर विकल्प ढलावलेल्या छप्परच्या प्राथमिक उद्देशाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the purpose is aesthetic",
+        "thinks the purpose is storage",
+        null,
+        "thinks the purpose is for winter"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as a sloping roof is primarily designed to allow rainwater to run off. The other options represent common misconceptions about the purpose of a sloping roof.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the reason that pashmina wool is so warm?",
+      "choices": [
+        "It is collected from goats in high altitudes",
+        "It is made from a special material",
+        "It is very thick",
+        "It is very expensive"
+      ],
+      "answerIndex": 0,
+      "solution": "Pashmina wool is warm because it comes from goats that live in cold, high-altitude environments, which causes their wool to have insulating properties. The other options do not explain why the wool is warm; being made from a special material or being thick is not inherently warm, and being expensive has no direct relation to temperature regulation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पशमीना ऊन इतना गर्म क्यों होता है?",
+          "choices": [
+            "इसे ऊंचाई पर रहने वाले बकरियों से एकत्र किया जाता है",
+            "इसे एक विशेष सामग्री से बनाया जाता है",
+            "यह बहुत मोटा होता है",
+            "यह बहुत महंगा होता है"
+          ],
+          "solution": "पशमीना ऊन गर्म होता है क्योंकि यह ठंडे और ऊंचाई वाले वातावरण में रहने वाले बकरियों से आता है, जिसके कारण इसके ऊन में ऊष्मारोधी गुण होते हैं। अन्य विकल्प ऊन के गर्म होने की व्याख्या नहीं करते; एक विशेष सामग्री से बना होना या मोटा होना आवश्यक रूप से गर्म नहीं होता है, और महंगा होना तापमान नियंत्रण से कोई सीधा संबंध नहीं रखता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाश्मिना रेशम का तापदायक कारण आहे?",
+          "choices": [
+            "तो उंच अंतरावर गायींपासून एकत्रित केला जातो",
+            "तो एक विशेष सामग्रीपासून बनलेला असतो",
+            "तो खूप जास्त मोठा असतो",
+            "तो खूप खर्चिक असतो"
+          ],
+          "solution": "पाश्मिना रेशम तापदायक असतो कारण तो ठिकाणावर राहणाऱ्या गायींपासून येतो जेथे हिमालयाच्या उंच अंतरावर तापमान कमी असते, ज्यामुळे त्यांच्या रेशमाच्या गुणधर्मांमध्ये उष्णता रोधक गुण असतात. इतर विकल्प रेशमाच्या तापदायकतेचे कारण स्पष्ट करत नाहीत; विशेष सामग्रीपासून बनलेला असणे किंवा जास्त मोठा असणे आवश्यकतेनुसार तापदायक नसते, आणि खर्चिक असणे तापमान नियंत्रणाशी सीधा संबंध नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the source of the wool with a general statement",
+        "Assumes the warmth is due to a special material not mentioned",
+        "Misunderstands the description of the wool's fineness"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the passage explicitly links the warmth of pashmina wool to its origin from high-altitude goats. The other options are either not mentioned or represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a reason for the differences in houses in Jammu and Kashmir?",
+      "choices": [
+        "The type of food people eat",
+        "The climate and needs of the people",
+        "The distance from the city",
+        "The number of people in the family"
+      ],
+      "answerIndex": 1,
+      "solution": "The climate and needs of the people directly influence how houses are built, as different environments require different structures for comfort and functionality. The type of food, distance from the city, and family size do not directly affect the design or construction of houses.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जम्मू एवं कश्मीर में घरों में अंतर का कारण है?",
+          "choices": [
+            "लोगों द्वारा खाई जाने वाली खाद्य वस्तुओं का प्रकार",
+            "जलवायु एवं लोगों की आवश्यकताएं",
+            "शहर से दूरी",
+            "परिवार में लोगों की संख्या"
+          ],
+          "solution": "जलवायु एवं लोगों की आवश्यकताएं घरों के निर्माण पर सीधे प्रभाव डालती हैं क्योंकि अलग-अलग पर्यावरण में आराम एवं कार्यक्षमता के लिए अलग-अलग संरचनाएं आवश्यक होती हैं। खाद्य वस्तुओं का प्रकार, शहर से दूरी एवं परिवार के लोगों की संख्या घरों के डिज़ाइन या निर्माण पर सीधे प्रभाव नहीं डालते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जम्मू आणि कश्मीरमधील घरांमधील फरकाचे कारण आहे?",
+          "choices": [
+            "लोकांच्या खाद्यपदार्थाचा प्रकार",
+            "तापमान आणि लोकांच्या आवश्यकता",
+            "शहरापासूनची अंतर",
+            "कुटुंबातील लोकांची संख्या"
+          ],
+          "solution": "तापमान आणि लोकांच्या आवश्यकता घरांच्या बांधकामावर सीधा परिणाम करतात, कारण विविध परिस्थितींमध्ये आराम आणि कार्यक्षमतेसाठी वेगवेगळी रचना आवश्यक असतात. खाद्यपदार्थाचा प्रकार, शहरापासूनचे अंतर आणि कुटुंबातील लोकांची संख्या घरांच्या डिझाईन किंवा बांधकामावर सीधा परिणाम करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook language.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses food with house design",
+        null,
+        "Thinks distance affects house type",
+        "Thinks family size affects house type"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the climate and people's needs directly influence house design. The other options represent common misconceptions about what affects housing types.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap113.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 13: A Shelter so High!"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T03:31:48.026Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

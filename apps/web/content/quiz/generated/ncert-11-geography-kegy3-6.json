@@ -2372,6 +2372,282 @@
       "generatedAt": "2026-10-21T06:39:55.255Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a pattern in image interpretation?",
+      "choices": [
+        "A single tree in a forest",
+        "A group of houses arranged in a grid",
+        "A shadow of a building",
+        "A river with bends"
+      ],
+      "answerIndex": 1,
+      "solution": "A group of houses arranged in a grid represents a pattern because it shows a repeated, organized arrangement. A single tree, a shadow, and a river with bends do not exhibit the same kind of structured repetition that defines a pattern in image interpretation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चित्र व्याख्या में एक पैटर्न का उदाहरण है?",
+          "choices": [
+            "एक वृक्ष जो एक वन में होता है",
+            "एक ग्रिड में व्यवस्थित घरों का समूह",
+            "एक इमारत की छाया",
+            "मुड़े हुए साथ एक नदी"
+          ],
+          "solution": "ग्रिड में व्यवस्थित घरों का समूह एक पैटर्न का प्रतिनिधित्व करता है क्योंकि यह एक दोहराए गए, संगठित व्यवस्था को दर्शाता है। एक अकेला वृक्ष, एक छाया और मुड़े हुए साथ एक नदी चित्र व्याख्या में पैटर्न की एक ही तरह की संरचित दोहराव को दर्शाते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the original English question, with technical terms like 'पैटर्न' (pattern) and 'ग्रिड' (grid) used appropriately.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते चित्र विश्लेषणातील पॅटर्नचे उदाहरण आहे?",
+          "choices": [
+            "जंगलातील एक झाड",
+            "ग्रिडमध्ये व्यवस्थित केलेले घरांचे समूह",
+            "एका इमारतीचा छाया",
+            "मुंगीत वळण असलेला नदी"
+          ],
+          "solution": "ग्रिडमध्ये व्यवस्थित केलेले घरांचे समूह एक पॅटर्न दर्शवते कारण ते एका दुरुस्त आणि व्यवस्थित व्यवस्थेचे प्रतिनिधित्व करते. एक झाड, छाया आणि मुंगीत वळण असलेला नदी चित्र विश्लेषणातील पॅटर्नच्या संज्ञेचा तत्सम विचार दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets a single object as a pattern",
+        null,
+        "Misinterprets a single object as a pattern",
+        "Misinterprets a single object as a pattern"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a grid of houses represents a pattern. The other options are single objects or features, not patterns. The author's reasoning aligns with the definition of a pattern as a repeated or organized arrangement.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 12,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 13,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:59:33.122Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a feature of remote sensing satellites?",
+      "choices": [
+        "They are placed in a geostationary orbit",
+        "They are used for telecommunication",
+        "They have a resolution of 1 km x 1 km",
+        "They are used for Earth resource applications"
+      ],
+      "answerIndex": 3,
+      "solution": "Remote sensing satellites are used for Earth resource applications and operate in a sun-synchronous orbit. They have a finer resolution than geostationary satellites. They are not used for telecommunication. Therefore, the correct answer is they are used for Earth resource applications.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी दूरसंवेदी उपग्रहों की विशेषता है?",
+          "choices": [
+            "उन्हें भूस्थैतिक कक्षा में रखा जाता है",
+            "उनका उपयोग संचार के लिए किया जाता है",
+            "उनका विभेदन 1 किमी × 1 किमी होता है",
+            "उनका उपयोग भूमि संसाधन अनुप्रयोगों के लिए किया जाता है"
+          ],
+          "solution": "दूरसंवेदी उपग्रह भूमि संसाधन अनुप्रयोगों के लिए उपयोग किए जाते हैं और सूर्य-समान कक्षा में कार्य करते हैं। उनका विभेदन भूस्थैतिक उपग्रहों की तुलना में अधिक सूक्ष्म होता है। उनका उपयोग संचार के लिए नहीं किया जाता है। इसलिए सही उत्तर यह है कि उनका उपयोग भूमि संसाधन अनुप्रयोगों के लिए किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दूरसंस्क्रियण उपग्रहांचे वैशिष्ट्य आहे?",
+          "choices": [
+            "ते भूस्थैतिक कक्षेत ठेवले जातात",
+            "त्यांचा वापर दूरसंचारासाठी केला जातो",
+            "त्यांची भेदकता 1 किमी x 1 किमी आहे",
+            "त्यांचा वापर भूमी संसाधन अनुप्रयोगांसाठी केला जातो"
+          ],
+          "solution": "दूरसंस्क्रियण उपग्रह भूमी संसाधन अनुप्रयोगांसाठी वापरले जातात आणि सूर्याशी समकालीन कक्षेत कार्य करतात. त्यांची भेदकता भूस्थैतिक उपग्रहांपेक्षा अधिक चांगली असते. त्यांचा दूरसंचारासाठी वापर केला जात नाही. म्हणून, योग्य उत्तर त्यांचा वापर भूमी संसाधन अनुप्रयोगांसाठी केला जातो आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for satellite technology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses remote sensing with geostationary satellites",
+        "Confuses remote sensing with telecommunication",
+        "Misunderstands the resolution of remote sensing satellites",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as remote sensing satellites are indeed used for Earth resource applications. The other options are incorrect because remote sensing satellites typically operate in sun-synchronous orbits, not geostationary, are not used for telecommunication, and have higher resolution than 1 km x 1 km.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:59:33.122Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main purpose of the scanning mechanism in satellite sensors?",
+      "choices": [
+        "To increase the satellite's speed",
+        "To capture images bit-by-bit",
+        "To reduce the satellite's altitude",
+        "To convert data into photographs"
+      ],
+      "answerIndex": 1,
+      "solution": "The scanning mechanism in satellite sensors is used to capture images bit-by-bit, as the sensors collect data in a sequential manner. This process allows for the creation of detailed digital images. The other options are incorrect as they do not explain the primary function of the scanning mechanism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सैटेलाइट सेंसर में स्कैनिंग मैकेनिज्म का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "सैटेलाइट की गति बढ़ाना",
+            "चित्र बिट-बाय-बिट पकड़ना",
+            "सैटेलाइट की ऊंचाई कम करना",
+            "डेटा को फोटोग्राफ में बदलना"
+          ],
+          "solution": "सैटेलाइट सेंसर में स्कैनिंग मैकेनिज्म का उपयोग चित्र बिट-बाय-बिट पकड़ने के लिए किया जाता है, क्योंकि सेंसर डेटा को अनुक्रमिक रूप से एकत्र करते हैं। इस प्रक्रिया के माध्यम से विस्तृत डिजिटल चित्र बनाए जा सकते हैं। अन्य विकल्प गलत हैं क्योंकि वे स्कैनिंग मैकेनिज्म के मुख्य कार्य की व्याख्या नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सॅटेलाईट सेन्सरमधील स्कॅनिंग मॅकेनिझमचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "सॅटेलाईटची वेग वाढवणे",
+            "चित्रे बिट-बाय-बिट टिपून घेणे",
+            "सॅटेलाईटची उंची कमी करणे",
+            "माहिती फोटोग्राफमध्ये बदलणे"
+          ],
+          "solution": "सॅटेलाईट सेन्सरमधील स्कॅनिंग मॅकेनिझम चित्रे बिट-बाय-बिट टिपून घेण्यासाठी वापरले जाते, कारण सेन्सर डेटा अनुक्रमिक पद्धतीने एकत्रित करतात. हा प्रक्रियेमुळे विस्तृत डिजिटल चित्रे तयार होतात. इतर विकल्प चुकीचे आहेत कारण ते स्कॅनिंग मॅकेनिझमच्या प्राथमिक कार्याचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terminology commonly found in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the function of scanning",
+        null,
+        "Misinterprets the role of scanning",
+        "Misinterprets the function of the scanning mechanism"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the scanning mechanism in satellite sensors is indeed used to capture images bit-by-bit. The other options are incorrect and represent common misconceptions about the function of the scanning mechanism.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy306.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Introduction To Remote Sensing"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:59:33.122Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

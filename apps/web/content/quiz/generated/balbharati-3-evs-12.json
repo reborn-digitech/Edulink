@@ -1,0 +1,554 @@
+{
+  "subject": "EVS",
+  "classLevel": 3,
+  "chapter": "Chapter 12 — Our District",
+  "name": "Our District",
+  "slug": "balbharati-evs-3-our-district",
+  "summary": "This chapter introduces students to the concept of a district and its various features.",
+  "position": 12,
+  "source": "generated against Balbharati Environmental Studies, Class 3, chapter 12 (\"३ री जि. रायगड आ.स.ज. भा-१ इंग्रजी\", chapter 12) (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "हमारा जिला।",
+      "summary": "इस अध्याय में छात्रों को जिला और उसके विभिन्न विशेषताओं की अवधारणा पर परिचय दिया गया है।"
+    },
+    "mr": {
+      "name": "आमचा जिल्हा",
+      "summary": "हा अध्याय विद्यार्थ्यांना जिल्हा आणि त्याच्या विविध वैशिष्ट्यांची अवधारणा परिचय देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री जि. रायगड आ.स.ज. भा-१ इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T10:24:43.917Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a sanctuary in Raigad district?",
+      "choices": [
+        "Shrivardhan",
+        "Dighi",
+        "Karnala",
+        "Tadoba"
+      ],
+      "answerIndex": 2,
+      "solution": "Karnala is a sanctuary located in Raigad district. Shrivardhan and Dighi are not recognized as sanctuaries. Tadoba is a different sanctuary located in a different district.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रायगढ़ जिले में एक अभयारण्य है?",
+          "choices": [
+            "श्रीवर्धन",
+            "दिघी",
+            "कर्णला",
+            "ताड़ोबा"
+          ],
+          "solution": "कर्णला रायगढ़ जिले में स्थित एक अभयारण्य है। श्रीवर्धन और दिघी को अभयारण्य के रूप में मान्यता नहीं दी गई है। ताड़ोबा एक अलग अभयारण्य है जो एक अलग जिले में स्थित है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original content with appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रायगड जिल्ह्यातील अभयारण्य आहे?",
+          "choices": [
+            "श्रीवर्धन",
+            "दिघी",
+            "कर्णला",
+            "ताडोबा"
+          ],
+          "solution": "कर्णला रायगड जिल्ह्यात असलेले अभयारण्य आहे. श्रीवर्धन आणि दिघी अभयारण्य म्हणून मान्यता पावलेली नाहीत. ताडोबा एक वेगळे अभयारण्य आहे जे वेगळ्या जिल्ह्यात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'sanctuary' (अभयारण्य) as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses another place with a sanctuary",
+        "Mistakenly assumes Dighi is a sanctuary",
+        null,
+        "Does not recognize Karnala as the correct answer"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Karnala), as the passage explicitly mentions it as a sanctuary in Raigad district. The other options are either not sanctuaries or not located in Raigad.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 61,
+          "pageStart": 151,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 62,
+          "pageStart": 154,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main crop in Raigad district?",
+      "choices": [
+        "Rice",
+        "Wheat",
+        "Dal",
+        "Jowar"
+      ],
+      "answerIndex": 0,
+      "solution": "Rice is the main crop in Raigad district because it is the most widely cultivated and consumed crop in the region. Wheat, dal, and jowar are not as prevalent or significant in the agricultural output of Raigad compared to rice.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रायगड जिले में मुख्य फसल क्या है?",
+          "choices": [
+            "चावल",
+            "गेहूँ",
+            "दाल",
+            "ज्वार"
+          ],
+          "solution": "रायगड जिले में चावल मुख्य फसल है क्योंकि यह क्षेत्र में सबसे अधिक उगाई जाने वाली और खाई जाने वाली फसल है। गेहूँ, दाल और ज्वार रायगड के कृषि उत्पादन में चावल के मुकाबले कम प्रचलित या महत्वपूर्ण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All terms used are standard in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रायगड जिल्ह्यातील प्रमुख शेतीची पिके कोणती आहेत?",
+          "choices": [
+            "भात",
+            "गहू",
+            "दाल",
+            "ज्वारी"
+          ],
+          "solution": "रायगड जिल्ह्यात भात ही प्रमुख शेतीची पिके आहे कारण ही विस्तृतपणे लावली जाणारी आणि खाल्ली जाणारी पिके आहे. गहू, दाल आणि ज्वारी रायगड जिल्ह्यातील कृषी उत्पादनामध्ये भातापेक्षा कमी प्रमाणात आणि महत्वाची नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate regional terminology and correct answer placement.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses rice with wheat",
+        "Confuses rice with dal",
+        "Confuses rice with jowar"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Rice), as stated in the author's solution. The other options are clearly incorrect, and the reasons provided for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 61,
+          "pageStart": 151,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 62,
+          "pageStart": 154,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many talukas are there in Raigad district?",
+      "choices": [
+        "Fourteen",
+        "Fifteen",
+        "Sixteen",
+        "Twelve"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is fifteen because it is the accurate number of talukas in Raigad district. Fourteen, sixteen, and twelve are incorrect as they do not reflect the actual administrative division of the district.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रायगढ़ जिले में कितने तालुका हैं?",
+          "choices": [
+            "चौदह",
+            "पंद्रह",
+            "सोलह",
+            "बारह"
+          ],
+          "solution": "सही उत्तर पंद्रह है क्योंकि यह रायगढ़ जिले में तालुका की सही संख्या है। चौदह, सोलह और बारह गलत हैं क्योंकि वे जिले के वास्तविक प्रशासनिक विभाजन को दर्शाते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with correct numerical terms and administrative terminology. The solution matches the original, and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रायगड जिल्ह्यात किती तालुके आहेत?",
+          "choices": [
+            "चौदा",
+            "पंधरा",
+            "सोळा",
+            "बारा"
+          ],
+          "solution": "बरोबर उत्तर पंधरा आहे कारण रायगड जिल्ह्यात तालुकांची खरी संख्या असते. चौदा, सोळा आणि बारा अयोग्य आहेत कारण ते जिल्ह्याच्या वास्तविक विभागाचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and options, with appropriate use of Marathi terms for administrative divisions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the number fourteen instead of fifteen",
+        null,
+        "Chooses the number sixteen instead of fifteen",
+        "Chooses the number twelve instead of fifteen"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Fifteen), as stated in the passage. The other options are incorrect and represent plausible but wrong numbers, which match common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 61,
+          "pageStart": 151,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 62,
+          "pageStart": 154,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a famous fort in Raigad district?",
+      "choices": [
+        "Mahad",
+        "Tala",
+        "Karnala",
+        "Sudhagad"
+      ],
+      "answerIndex": 3,
+      "solution": "Sudhagad is a well-known fort located in the Raigad district. Mahad and Tala are administrative divisions, not forts, and Karnala is a hill range, not a fort. Sudhagad stands out as a historically significant fort in the region.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रायगढ़ जिले का प्रसिद्ध किला है?",
+          "choices": [
+            "महाड",
+            "तला",
+            "कर्णला",
+            "सुधगड"
+          ],
+          "solution": "सुधगड रायगढ़ जिले में स्थित एक प्रसिद्ध किला है। महाड और तला प्रशासनिक विभाग हैं, किला नहीं हैं और कर्णला एक पहाड़ी श्रृंखला है, किला नहीं है। सुधगड क्षेत्र के ऐतिहासिक रूप से महत्वपूर्ण किला है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for administrative divisions and geographical features.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी रायगड जिल्ह्यातील एक प्रसिद्ध किल्ला कोणता आहे?",
+          "choices": [
+            "महाड",
+            "ताला",
+            "कर्णला",
+            "सुधागड"
+          ],
+          "solution": "सुधागड हा रायगड जिल्ह्यात असलेला एक लोकप्रिय किल्ला आहे. महाड आणि ताला विभाग आहेत, किल्ला नाहीत आणि कर्णला हा एक पर्वत आहे, किल्ला नाही. सुधागड हा प्राचीन काळातील महत्त्वाचा किल्ला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for administrative divisions and geographical features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses taluka with fort",
+        "Confuses taluka with fort",
+        "Confuses hill range with fort",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Sudhagad, as it is a fort in Raigad district. The other options are either talukas (Mahad, Tala) or a hill range (Karnala), not forts. The author's reasoning aligns with the correct understanding of the terms.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 58,
+          "pageStart": 141,
+          "pageEnd": 145,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 59,
+          "pageStart": 145,
+          "pageEnd": 149,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 60,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What can be inferred about the use of maps in studying the district?",
+      "choices": [
+        "Maps help in identifying the main crops",
+        "Maps help in understanding the direction of places",
+        "Maps help in identifying the main occupations",
+        "Maps help in identifying the festivals"
+      ],
+      "answerIndex": 1,
+      "solution": "Maps help in understanding the direction of places because they provide a visual representation of spatial relationships. This allows users to grasp how different locations are positioned relative to each other. The other options, such as identifying crops, occupations, or festivals, are not inherently conveyed by the basic function of maps.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जिले के अध्ययन में मानचित्रों के उपयोग के बारे में क्या अनुमान लगाया जा सकता है?",
+          "choices": [
+            "मानचित्र मुख्य फसलों की पहचान में सहायता करते हैं",
+            "मानचित्र स्थानों की दिशा के बुझाने में सहायता करते हैं",
+            "मानचित्र मुख्य व्यवसायों की पहचान में सहायता करते हैं",
+            "मानचित्र त्योहारों की पहचान में सहायता करते हैं"
+          ],
+          "solution": "मानचित्र स्थानों की दिशा के बुझाने में सहायता करते हैं क्योंकि वे अंतरिक्ष संबंधों के एक दृश्य प्रतिनिधित्व प्रदान करते हैं। इससे उपयोक्ता अन्य स्थानों के बीच कैसे स्थित हैं, इसका अंदाजा लगा सकते हैं। अन्य विकल्प, जैसे फसलों, व्यवसायों या त्योहारों की पहचान, मानचित्रों के मूल कार्य से स्वतः संचारित नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जिल्हाच्या अभ्यासात नकाशाचा वापर करून काय अंदाज करता येईल?",
+          "choices": [
+            "नकाशांमुळे मुख्य पिकांची ओळख होते",
+            "नकाशांमुळे ठिकाणांच्या दिशेचे बोध होते",
+            "नकाशांमुळे मुख्य व्यवसायांची ओळख होते",
+            "नकाशांमुळे उत्सवांची ओळख होते"
+          ],
+          "solution": "नकाशांमुळे ठिकाणांच्या दिशेचे बोध होते कारण ते अंतराच्या दृष्टीने दृश्य प्रतिमा प्रदान करतात. यामुळे वापरकर्त्यांना विविध ठिकाणांच्या स्थितीचे बोध होते. इतर विकल्प, जसे की पिके, व्यवसाय किंवा उत्सव ओळखणे, नकाशांच्या मूलभूत कार्याने स्वतःच व्यक्त केले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on crops instead of direction",
+        null,
+        "Focuses on occupations instead of direction",
+        "Does not focus on direction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage supports that maps help in understanding the direction of places. The other options are not directly supported and represent plausible but incorrect inferences.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 61,
+          "pageStart": 151,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 62,
+          "pageStart": 154,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a festival or celebration of Raigad district?",
+      "choices": [
+        "Diwali",
+        "Holi",
+        "Eid",
+        "Durga Puja"
+      ],
+      "answerIndex": 3,
+      "solution": "Durga Puja is a traditional festival celebrated in Raigad district, reflecting the cultural practices of the region. Diwali, Holi, and Eid are widely celebrated across India but are not specifically associated with Raigad. The other options are not unique to Raigad and are observed in many other areas as well.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा रायगढ़ जिले का एक त्योहार या उत्सव है?",
+          "choices": [
+            "दीवाली",
+            "होली",
+            "ईद",
+            "दुर्गा पूजा"
+          ],
+          "solution": "दुर्गा पूजा रायगढ़ जिले में एक पारंपरिक त्योहार है, जो क्षेत्र के सांस्कृतिक अभ्यास को प्रतिबिंबित करता है। दीवाली, होली और ईद भारत भर में व्यापक रूप से मनाए जाते हैं लेकिन रायगढ़ के साथ विशेष रूप से जुड़े नहीं हैं। अन्य विकल्प रायगढ़ के लिए विशिष्ट नहीं हैं और कई अन्य क्षेत्रों में भी उत्साह के साथ मनाए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता रायगड जिल्ह्याचा उत्सव किंवा साजरा आहे?",
+          "choices": [
+            "दिवाळी",
+            "होळी",
+            "ईद",
+            "दुर्गा पूजा"
+          ],
+          "solution": "दुर्गा पूजा हा रायगड जिल्ह्यात पारंपरिक उत्सव आहे, जो प्रादेशिक सांस्कृतिक प्रथा प्रतिबिंबित करतो. दिवाळी, होळी आणि ईद भारतात व्यापकपणे साजरा केला जातो परंतु ते रायगडशी विशिष्टपणे संबंधित नाहीत. इतर विकल्प रायगडशी विशिष्ट नाहीत आणि अनेक इतर भागांमध्ये आढळू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for festivals. The correct answer remains in the same position (option 3).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses Diwali, a general festival not specific to Raigad",
+        "Chooses Holi, a general festival not specific to Raigad",
+        "Chooses Eid, a general festival not specific to Raigad",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Durga Puja, as it is a traditional festival of Raigad district. The other options are general festivals not specific to Raigad, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 61,
+          "pageStart": 151,
+          "pageEnd": 154,
+          "headingPath": [
+            "12. Our District"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303030551.pdf",
+          "ordinal": 62,
+          "pageStart": 154,
+          "pageEnd": 156,
+          "headingPath": [
+            "12. Our District"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T10:24:43.917Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

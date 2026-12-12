@@ -1,0 +1,314 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 2 — Number Work",
+  "name": "Number Work",
+  "slug": "balbharati-maths-5-number-work",
+  "summary": "This chapter teaches how to read, write, and understand numbers up to 10,000.",
+  "position": 2,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 2 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 2 - संख्या कार्य।",
+      "summary": "इस अध्याय में 10,000 तक की संख्याओं को पढ़ना, लिखना और समझना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 2 - संख्या कार्य.",
+      "summary": "हा अध्याय 10,000 पर्यंत संख्या वाचणे, लिहिणे आणि समजण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:05:31.708Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the place value of the digit 5 in the number 59,30,478?",
+      "choices": [
+        "five lakhs",
+        "fifty lakhs",
+        "five crore",
+        "fifty crore"
+      ],
+      "answerIndex": 1,
+      "solution": "The digit 5 is in the ten lakhs place. The place value of the digit in the ten lakhs place is 50,00,000, which is fifty lakhs. The other options are incorrect because they either represent a different place value or use incorrect terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्या 59,30,478 में अंक 5 का स्थानीय मान क्या है?",
+          "choices": [
+            "पांच लाख",
+            "पचास लाख",
+            "पांच करोड़",
+            "पचास करोड़"
+          ],
+          "solution": "अंक 5 दस लाख के स्थान पर है। दस लाख के स्थान पर अंक का स्थानीय मान 50,00,000 होता है, जो पचास लाख है। अन्य विकल्प गलत हैं क्योंकि वे या तो अलग-अलग स्थानीय मान दर्शाते हैं या गलत शब्दों का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate use of numerical terms like 'लाख' and 'करोड़' as used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 59,30,478 मध्ये अंक 5 ची स्थानिक किंमत काय आहे?",
+          "choices": [
+            "पाच लाख",
+            "पन्नास लाख",
+            "पाच कोटी",
+            "पन्नास कोटी"
+          ],
+          "solution": "अंक 5 दहा लाखांच्या स्थानावर आहे. दहा लाखांच्या स्थानावरील अंकाची स्थानिक किंमत 50,00,000 आहे, जी पन्नास लाख आहे. इतर विकल्प चुकीच्या स्थानिक किंमतींनी किंवा चुकीच्या शब्दांनी दर्शविल्या जातात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question with appropriate numerical terminology used in Indian educational contexts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the place value of 5 as five lakhs instead of fifty lakhs.",
+        null,
+        "Thinks the place value is fifty lakhs but writes it as a higher unit.",
+        "Confuses the place value of 5 as five crore, which is a higher unit than needed for this number."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The digit 5 is in the ten lakhs place, so its place value is fifty lakhs (50,00,000). The other options incorrectly represent higher or lower place values.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 13,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:05:31.708Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number has 2 in the ten thousands place, 3 in the thousands place, 5 in the hundreds place, 7 in the tens place, and 0 in the units place, what is the number?",
+      "choices": [
+        "23570",
+        "23507",
+        "23057",
+        "20357"
+      ],
+      "answerIndex": 0,
+      "solution": "The number with 2 in the ten thousands place, 3 in the thousands place, 5 in the hundreds place, 7 in the tens place, and 0 in the units place is 23570. The other options are incorrect because they place the digits in the wrong positions. 23507 has the 0 in the tens place instead of the units, 23057 has the 0 in the hundreds place instead of the units, and 20357 has the 0 in the thousands place instead of the units.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या में दस हजार के स्थान पर 2, हजार के स्थान पर 3, सैकड़ा के स्थान पर 5, दहाई के स्थान पर 7 और इकाई के स्थान पर 0 हो, तो संख्या क्या है?",
+          "choices": [
+            "23570",
+            "23507",
+            "23057",
+            "20357"
+          ],
+          "solution": "दस हजार के स्थान पर 2, हजार के स्थान पर 3, सैकड़ा के स्थान पर 5, दहाई के स्थान पर 7 और इकाई के स्थान पर 0 वाली संख्या 23570 है। अन्य विकल्प गलत हैं क्योंकि वे अंकों को गलत स्थान पर रखते हैं। 23507 में 0 दहाई के स्थान पर है जबकि इकाई के स्थान पर होना चाहिए, 23057 में 0 सैकड़ा के स्थान पर है जबकि इकाई के स्थान पर होना चाहिए, और 20357 में 0 हजार के स्थान पर है जबकि इकाई के स्थान पर होना चाहिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for place values.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका संख्येच्या दशलक्षक अंकामध्ये 2, हजार अंकामध्ये 3, शेकडा अंकामध्ये 5, दहाच्या अंकामध्ये 7 आणि एकक अंकामध्ये 0 असेल, तर ती संख्या कोणती आहे?",
+          "choices": [
+            "23570",
+            "23507",
+            "23057",
+            "20357"
+          ],
+          "solution": "दशलक्षक अंकामध्ये 2, हजार अंकामध्ये 3, शेकडा अंकामध्ये 5, दहाच्या अंकामध्ये 7 आणि एकक अंकामध्ये 0 असलेली संख्या 23570 आहे. इतर विकल्प चुकीच्या जागी अंक ठेवल्यामुळे चुकीचे आहेत. 23507 मध्ये 0 दहाच्या अंकामध्ये आहे, जे एकक अंकामध्ये असावे. 23057 मध्ये 0 शेकडा अंकामध्ये आहे, जे एकक अंकामध्ये असावे. 20357 मध्ये 0 हजार अंकामध्ये आहे, जे एकक अंकामध्ये असावे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi numerical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "places the 0 in the tens place instead of the units",
+        "places the 0 in the hundreds place instead of the units",
+        "places the 0 in the thousands place instead of the units"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 23570, as it correctly places the digits in the ten thousands, thousands, hundreds, tens, and units places. The other options incorrectly place the 0 in different positions, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:05:31.708Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a number ends with the digit 0, which of the following must be true about its prime factorization?",
+      "choices": [
+        "It must have 2 as a factor",
+        "It must have 5 as a factor",
+        "It must have both 2 and 5 as factors",
+        "It must have 10 as a factor"
+      ],
+      "answerIndex": 2,
+      "solution": "If a number ends with the digit 0, its prime factorization must include both 2 and 5. This is because 10 is the product of 2 and 5, and any number ending with 0 is a multiple of 10. The option 'It must have 2 as a factor' is incorrect because it does not account for the need for 5. The option 'It must have 5 as a factor' is incorrect because it does not account for the need for 2. The option 'It must have 10 as a factor' is incorrect because 10 is not a prime factor but a composite number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या अंक 0 पर समाप्त होती है, तो इसके अभाज्य गुणनखंडन के बारे में निम्नलिखित में से क्या आवश्यक रूप से सत्य होना चाहिए?",
+          "choices": [
+            "इसके गुणनखंड में 2 होना चाहिए",
+            "इसके गुणनखंड में 5 होना चाहिए",
+            "इसके गुणनखंड में 2 और 5 दोनों होने चाहिए",
+            "इसके गुणनखंड में 10 होना चाहिए"
+          ],
+          "solution": "यदि कोई संख्या अंक 0 पर समाप्त होती है, तो इसके अभाज्य गुणनखंडन में 2 और 5 दोनों को शामिल करना आवश्यक है। इसका कारण यह है कि 10, 2 और 5 का गुणनफल है और कोई भी संख्या जो 0 पर समाप्त होती है, 10 का गुणज होती है। विकल्प 'इसके गुणनखंड में 2 होना चाहिए' गलत है क्योंकि यह 5 की आवश्यकता को ध्यान में नहीं रखता है। विकल्प 'इसके गुणनखंड में 5 होना चाहिए' गलत है क्योंकि यह 2 की आवश्यकता को ध्यान में नहीं रखता है। विकल्प 'इसके गुणनखंड में 10 होना चाहिए' गलत है क्योंकि 10 एक अभाज्य गुणनखंड नहीं है बल्कि एक भाज्य संख्या है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या अंक 0 ने संपत असेल, तर तिच्या अभाज्य अपविच्छेदाबद्दल खालीलपैकी काय खात्रीने सत्य असेल?",
+          "choices": [
+            "त्याचा 2 हा अपविच्छेद असावा",
+            "त्याचा 5 हा अपविच्छेद असावा",
+            "त्याचा 2 आणि 5 दोन्ही अपविच्छेद असावेत",
+            "त्याचा 10 हा अपविच्छेद असावा"
+          ],
+          "solution": "जर एक संख्या अंक 0 ने संपत असेल, तर तिच्या अभाज्य अपविच्छेदामध्ये 2 आणि 5 दोन्ही अपविच्छेद असावेत. हे कारण असे आहे की 10 हा 2 आणि 5 चा गुणाकार आहे आणि कोणतीही संख्या जी 0 ने संपत असेल ती 10 ची बहुकल्पिक असते. 'त्याचा 2 हा अपविच्छेद असावा' हा विकल्प चुकीचा आहे कारण तो 5 च्या आवश्यकतेचा विचार करत नाही. 'त्याचा 5 हा अपविच्छेद असावा' हा विकल्प चुकीचा आहे कारण तो 2 च्या आवश्यकतेचा विचार करत नाही. 'त्याचा 10 हा अपविच्छेद असावा' हा विकल्प चुकीचा आहे कारण 10 हा अभाज्य अपविच्छेद नसून एक बहुपदी संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "missing 5",
+        "missing 2",
+        null,
+        "incorrect factor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A number ending in 0 is divisible by 10, which requires both 2 and 5 as prime factors. Options 0 and 1 are incorrect because they omit one of the necessary factors. Option 3 is incorrect because 10 is not a prime factor, but a composite number.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "2. Number Work"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:05:31.708Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

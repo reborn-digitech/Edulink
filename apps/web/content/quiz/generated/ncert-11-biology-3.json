@@ -2712,6 +2712,918 @@
       "generatedAt": "2026-10-23T07:16:34.860Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of algae?",
+      "choices": [
+        "They are always multicellular",
+        "They are heterotrophic",
+        "They are chlorophyll-bearing and autotrophic",
+        "They live exclusively in marine environments"
+      ],
+      "answerIndex": 2,
+      "solution": "Algae are chlorophyll-bearing and autotrophic, meaning they can produce their own food through photosynthesis. This distinguishes them from heterotrophic organisms, which must consume other organisms for energy. While some algae are multicellular and many live in marine environments, not all are, and some are unicellular or found in moist terrestrial areas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा शैवाल की विशेषता है?",
+          "choices": [
+            "वे हमेशा बहुकोशिक होते हैं",
+            "वे परपोषी होते हैं",
+            "वे क्लोरोफिल धारण करते हैं और स्वपोषी होते हैं",
+            "वे केवल समुद्री वातावरण में रहते हैं"
+          ],
+          "solution": "शैवाल क्लोरोफिल धारण करते हैं और स्वपोषी होते हैं, जिसका अर्थ है कि वे प्रकाश संश्लेषण के माध्यम से अपना भोजन बना सकते हैं। यह उन्हें परपोषी जीवों से अलग करता है, जो ऊर्जा के लिए अन्य जीवों का उपभोग करते हैं। कुछ शैवाल बहुकोशिक होते हैं और बहुत सारे समुद्री वातावरण में पाए जाते हैं, लेकिन सभी नहीं होते हैं, और कुछ एककोशिक होते हैं या नम भूमि क्षेत्रों में पाए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शैवालांचे लक्षण आहे?",
+          "choices": [
+            "ते नेहमी बहुकोशिकीय असतात",
+            "ते परपोषक असतात",
+            "ते क्लोरोफिल धारक आणि स्वपोषक असतात",
+            "ते निर्विवादपणे समुद्री वातावरणात राहतात"
+          ],
+          "solution": "शैवाल क्लोरोफिल धारक आणि स्वपोषक असतात, जे त्यांना प्रकाशसंश्लेषणाद्वारे स्वतःचे खाद्य तयार करण्याची क्षमता देते. हे त्यांना परपोषक जीवांपासून वेगळे करते, ज्यांना ऊर्जेसाठी इतर जीवांचे खाणे आवश्यक असते. खालीलपैकी काही शैवाल बहुकोशिकीय असतात आणि बहुतेक समुद्री वातावरणात राहतात, परंतु सर्व शैवाल असे नसतात, आणि काही एककोशिकीय असतात किंवा निर्जल भूमितीत असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses algae with other organisms",
+        "Misunderstands the definition of autotrophy",
+        null,
+        "Incorrectly assumes all algae are multicellular"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as algae are indeed chlorophyll-bearing and autotrophic. The other options are incorrect: some algae are unicellular, they are not heterotrophic, and they are not limited to marine environments.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic feature of gymnosperms?",
+      "choices": [
+        "They have flowers",
+        "They have fruits",
+        "They produce seeds that are not covered",
+        "They have a poorly developed vascular system"
+      ],
+      "answerIndex": 2,
+      "solution": "Gymnosperms are known for producing seeds that are not enclosed in an ovary, which means the seeds are 'naked.' This is a key distinguishing feature of gymnosperms. Flowers and fruits are characteristics of angiosperms, not gymnosperms. While gymnosperms do have vascular systems, this is not unique to them and is also seen in angiosperms. Therefore, the correct answer is 'They produce seeds that are not covered.' The other options are either incorrect or apply to other plant groups.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी गामोस्पर्म की विशेषता है?",
+          "choices": [
+            "उनके पुष्प होते हैं",
+            "उनके फल होते हैं",
+            "वे बीज उत्पन्न करते हैं जिनके आवरण नहीं होते",
+            "उनका वाहक तंत्र खराब विकसित होता है"
+          ],
+          "solution": "गामोस्पर्म बीजों के उत्पादन के लिए जाने जाते हैं जो एक अंडाशय में बंद नहीं होते, जिसका अर्थ है कि बीज 'नग्न' होते हैं। यह गामोस्पर्म की मुख्य अंतर विशेषता है। पुष्प और फल एंजियोस्पर्म की विशेषताएं हैं, गामोस्पर्म के लिए नहीं। यद्यपि गामोस्पर्म में वाहक तंत्र होता है, यह उनके लिए विशिष्ट नहीं है और एंजियोस्पर्म में भी देखा जाता है। इसलिए सही उत्तर 'वे बीज उत्पन्न करते हैं जिनके आवरण नहीं होते' है। अन्य विकल्प गलत हैं या अन्य पौधा समूहों के लिए लागू होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते गायम्नोस्पर्मचे वैशिष्ट्य लक्षण आहे?",
+          "choices": [
+            "त्यांना पुष्प असतात",
+            "त्यांना फळे असतात",
+            "ते बीज तयार करतात जे आवरणाने झाकलेले नाहीत",
+            "त्यांना अपुर्ण रक्तवाहिनी प्रणाली असते"
+          ],
+          "solution": "गायम्नोस्पर्म बीज तयार करतात जे अंडाशयाने झाकलेले नाहीत, जे बीज 'नग्न' असतात. हे गायम्नोस्पर्मचे मुख्य विशिष्ट लक्षण आहे. पुष्प आणि फळे अंगिओस्पर्मची वैशिष्ट्ये आहेत, गायम्नोस्पर्मसाठी नाहीत. गायम्नोस्पर्मला रक्तवाहिनी प्रणाली असते, हे त्यांचे विशिष्ट नाही आणि अंगिओस्पर्ममध्येही दिसते. म्हणूनच योग्य उत्तर 'ते बीज तयार करतात जे आवरणाने झाकलेले नाहीत' आहे. इतर विकल्प चुकीचे आहेत किंवा इतर वनस्पतींच्या गटांचे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses gymnosperms with angiosperms, which have flowers and fruits.",
+        "Confuses gymnosperms with angiosperms, which have fruits.",
+        null,
+        "Confuses gymnosperms with non-vascular plants like mosses"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that gymnosperms produce naked seeds, and the reasoning for the distractors aligns with common misconceptions about gymnosperms versus angiosperms and non-vascular plants.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 13,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the plant body of bryophytes?",
+      "choices": [
+        "It has true roots, stems, and leaves",
+        "It is differentiated into root-like, stem-like, and leaf-like structures",
+        "It is completely undifferentiated",
+        "It is always erect and attached to the substratum"
+      ],
+      "answerIndex": 1,
+      "solution": "Bryophytes have structures that resemble roots, stems, and leaves but are not true ones, so they are considered root-like, stem-like, and leaf-like. They are not completely undifferentiated because they have these distinct structures. They are not always erect, as they can also be prostrate. True roots, stems, and leaves are absent in bryophytes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ब्रायोफाइट के पौधे के शरीर के बारे में सही कथन है?",
+          "choices": [
+            "इसमें सच्चे जड़ें, तने और पत्तियाँ होती हैं",
+            "इसे जड़-जैसे, तना-जैसे और पत्ती-जैसे संरचनाओं में विभेदित किया गया है",
+            "इसे पूरी तरह अविभेदित होता है",
+            "इसे हमेशा खड़ा रखा जाता है और आधार पर बंधा रहता है"
+          ],
+          "solution": "ब्रायोफाइट में जड़ों, तनों और पत्तियों के समान संरचनाएँ होती हैं लेकिन वे सच्चे नहीं होते हैं, इसलिए उन्हें जड़-जैसे, तना-जैसे और पत्ती-जैसे माना जाता है। वे पूरी तरह अविभेदित नहीं होते हैं क्योंकि उनमें इन अलग-अलग संरचनाएँ होती हैं। वे हमेशा खड़े नहीं होते हैं, क्योंकि वे बराबर भी हो सकते हैं। ब्रायोफाइट में सच्ची जड़ें, तने और पत्तियाँ अनुपस्थित होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ब्रायोफाईटच्या वनस्पतीच्या शरीराबद्दल खालीलपैकी कोणता एक बरोबर विधान आहे?",
+          "choices": [
+            "त्याचे खरे मूळे, तंतू आणि पाने आहेत",
+            "त्याचे मूळ-सारखे, तंतू-सारखे आणि पान-सारखे संरचना आहेत",
+            "त्याचे पूर्णपणे अपार्श्विक आहे",
+            "त्याचे नेहमी ऊर्ध्व असते आणि आधारावर जुळलेले असते"
+          ],
+          "solution": "ब्रायोफाईटमध्ये मूळे, तंतू आणि पाने यांच्या सारख्या संरचना असतात परंतु त्या खर्या मूळां, तंतू आणि पानां नाहीत, त्यामुळे त्यांना मूळ-सारखे, तंतू-सारखे आणि पान-सारखे म्हणतात. त्यांचे पूर्णपणे अपार्श्विक नसते कारण त्यांना या विशिष्ट संरचना असतात. त्यांचे नेहमी ऊर्ध्व असत नाहीत, कारण ते पातळ असू शकतात. ब्रायोफाईटमध्ये खरी मूळे, तंतू आणि पाने असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes bryophytes have true roots, stems, and leaves",
+        null,
+        "Misinterprets the level of differentiation in bryophytes",
+        "Assumes the plant body is completely undifferentiated"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as bryophytes have root-like, stem-like, and leaf-like structures but not true roots, stems, or leaves. The other options reflect common misconceptions about bryophyte structure.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student is observing a sample of algae in a laboratory, which of the following would they most likely see?",
+      "choices": [
+        "A plant with roots, stems, and leaves",
+        "A single cell with a nucleus",
+        "A structure with distinct vascular tissues",
+        "A complex organism with a seed"
+      ],
+      "answerIndex": 1,
+      "solution": "Algae are typically simple organisms that can be unicellular or form colonies. A single cell with a nucleus is a characteristic feature of many algae. Other options describe more complex structures like roots, vascular tissues, or seeds, which are not found in algae.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र प्रयोगशाला में शैवाल के नमूने का अवलोकन कर रहा है, तो निम्नलिखित में से क्या वे अधिक संभावना से देखेंगे?",
+          "choices": [
+            "जड़े, तने और पत्तियों वाला एक पौधा",
+            "एक कोशिका जिसमें केंद्रक होता है",
+            "एक संरचना जिसमें विशिष्ट जातरंध्र ऊतक होते हैं",
+            "एक जटिल जीव जिसमें बीज होता है"
+          ],
+          "solution": "शैवाल आमतौर पर सरल जीव होते हैं जो एककोशिकीय हो सकते हैं या समूह बना सकते हैं। एक कोशिका जिसमें केंद्रक होता है, बहुत से शैवालों की विशेषता होती है। अन्य विकल्प जड़े, जातरंध्र ऊतक या बीज वाली अधिक जटिल संरचनाओं का वर्णन करते हैं, जो शैवाल में पाए नहीं जाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने शाळेत एका शैवालाच्या नमुन्याचा अवलोकन केला, तर खालीलपैकी काय त्यांना अपेक्षित असेल?",
+          "choices": [
+            "मूळे, तंतू आणि पाने असलेले वनस्पती",
+            "एका सेलमध्ये असलेले केंद्रक",
+            "विशिष्ट वाहक तंतू असलेली संरचना",
+            "बीज असलेले जटिल जीव"
+          ],
+          "solution": "शैवाल सामान्यतः सोपे जीव असतात जे एककोशिकीय असू शकतात किंवा थर बनवू शकतात. एका सेलमध्ये असलेले केंद्रक हे बहुतेक शैवालांचे वैशिष्ट्य असते. इतर विकल्पांमध्ये मूळे, वाहक तंतू किंवा बीज असलेल्या जटिल संरचना यांचा समावेश असतो, जे शैवालांमध्ये नसतात.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses algae with plants",
+        null,
+        "Misunderstands the structure of algae",
+        "Confuses algae with seed-bearing plants"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Algae are typically unicellular or colonial, and lack the complex structures found in plants. Option 1 correctly identifies a single cell with a nucleus, which aligns with the basic structure of many algae.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which of the following groups would you expect to find plants that produce both large and small spores?",
+      "choices": [
+        "Bryophytes",
+        "Gymnosperms",
+        "Pteridophytes",
+        "Angiosperms"
+      ],
+      "answerIndex": 2,
+      "solution": "Pteridophytes like Selaginella and Salvinia are heterosporous, meaning they produce two kinds of spores: macrospores and microspores. Bryophytes are typically homosporous, gymnosperms and angiosperms produce seeds, not spores.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित समूहों में किसमें ऐसे पौधे पाए जा सकते हैं जो बड़े और छोटे बीजाणु दोनों उत्पन्न करते हैं?",
+          "choices": [
+            "ब्रायोफाइट्स",
+            "जिम्नोस्पर्म्स",
+            "प्टेरिडोफाइट्स",
+            "एंजियोस्पर्म्स"
+          ],
+          "solution": "प्टेरिडोफाइट्स जैसे सेलैगिनेला और सैल्विनिया अल्पबीजाणुदी (हेटरोस्परस) होते हैं, जिनका अर्थ है कि वे दो प्रकार के बीजाणु उत्पन्न करते हैं: मैक्रोस्पोर और माइक्रोस्पोर। ब्रायोफाइट्स आमतौर पर समबीजाणुदी होते हैं, जिम्नोस्पर्म्स और एंजियोस्पर्म्स बीज उत्पन्न करते हैं, न कि बीजाणु।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील समूहांमध्ये कोणत्या वनस्पतींची आपण मोठ्या आणि लहान बीजांचा उत्पादन करत असल्याची अपेक्षा करू शकता?",
+          "choices": [
+            "ब्रायोफाईट्स",
+            "जिम्नोस्पर्म्स",
+            "प्टेरिडोफाईट्स",
+            "एंजियोस्पर्म्स"
+          ],
+          "solution": "प्टेरिडोफाईट्स जसे की सेलॅगिनेला आणि सॅल्विनिया हे हेटेरोस्परस असतात, जे दोन प्रकारचे बीज तयार करतात: मॅक्रोस्पोर आणि माइक्रोस्पोर. ब्रायोफाईट्स सामान्यतः होमोस्परस असतात, जिम्नोस्पर्म्स आणि एंजियोस्पर्म्स बीज तयार करतात, बीजांचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Bryophytes are generally homosporous, producing only one type of spore",
+        "Gymnosperms and angiosperms produce seeds, not spores",
+        null,
+        "Confuses the spore production mechanism of pteridophytes with that of other plant groups."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies pteridophytes as heterosporous, producing both large and small spores. The reasoning for the other options is also accurate, as bryophytes are homosporous, and gymnosperms and angiosperms produce seeds, not spores.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best describes the main difference between brown algae and red algae?",
+      "choices": [
+        "They differ in the type of pigments they contain",
+        "They differ in the type of food they store",
+        "They differ in the type of cell wall they have",
+        "They differ in the type of habitat they occupy"
+      ],
+      "answerIndex": 0,
+      "solution": "Brown algae and red algae differ in the type of pigments they contain, as brown algae have fucoxanthin and red algae have r-phycoerythrin. The other options are incorrect because both types of algae store similar types of food and have comparable cell wall structures, and they often live in similar aquatic environments.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा शीर्षक भूरे शैवाल और लाल शैवाल के बीच मुख्य अंतर का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "उनके पास विभिन्न प्रकार के रंगद्रव्य होते हैं",
+            "उनके पास विभिन्न प्रकार का भोजन भंडार होता है",
+            "उनके पास विभिन्न प्रकार की कोशिका भित्ति होती है",
+            "उनके पास विभिन्न प्रकार का आवास होता है"
+          ],
+          "solution": "भूरे शैवाल और लाल शैवाल रंगद्रव्यों के प्रकार में भिन्न होते हैं, क्योंकि भूरे शैवाल में फुकोसैंथिन होता है और लाल शैवाल में रे-फाइकोएरिथ्रिन होता है। अन्य विकल्प गलत हैं क्योंकि दोनों प्रकार के शैवाल लगभग समान प्रकार का भोजन भंडारित करते हैं और कोशिका भित्ति की संरचना भी समान होती है, और वे अक्सर समान जलीय वातावरण में रहते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते श्वेत शैवाल आणि लाल शैवालमधील मुख्य फरकाचे उत्तम वर्णन करते?",
+          "choices": [
+            "त्यांच्यात असलेल्या रंगद्रव्यांच्या प्रकारात फरक असतो",
+            "त्यांच्यात असलेल्या खाद्याच्या प्रकारात फरक असतो",
+            "त्यांच्यात असलेल्या कोशिका भिंतीच्या प्रकारात फरक असतो",
+            "त्यांच्यात असलेल्या वास्तव्याच्या प्रकारात फरक असतो"
+          ],
+          "solution": "श्वेत शैवाल आणि लाल शैवाल रंगद्रव्यांच्या प्रकारात फरक असतो, कारण श्वेत शैवालांमध्ये फ्यूकोक्सॅथिन असतो आणि लाल शैवालांमध्ये आर-फायकोएरिथ्रिन असतो. इतर विकल्प अयोग्य आहेत कारण दोन्ही प्रकारच्या शैवालांमध्ये समान प्रकारचे खाद्य भंडारले जातात आणि कोशिका भिंतीची रचना एकसारखी असते, आणि ते एकसारख्या जलीय वातावरणात राहतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses storage of food with pigment differences",
+        "Students may confuse cell wall composition with other structural differences, thinking it's a key distinguishing feature.",
+        "Students may confuse the primary habitat of algae with their classification"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the main difference between brown and red algae is their pigments. The solution is sound and aligns with the correct answer. The distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a gymnosperm, after the pollen grain is released, what is the next step in the process of fertilization?",
+      "choices": [
+        "The pollen grain develops into an embryo",
+        "The pollen tube carries the male gametes to the archegonia",
+        "The ovule develops into a seed",
+        "The female gametophyte is released"
+      ],
+      "answerIndex": 1,
+      "solution": "The pollen tube carries the male gametes to the archegonia because, after the pollen grain lands on the ovule, it germinates and forms a pollen tube that delivers the sperm cells to the female reproductive structures. The other options are incorrect because the embryo develops after fertilization, the ovule becomes a seed only after fertilization, and the female gametophyte remains within the ovule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गायम्नोस्पर्म में, पराग कण निकल जाने के बाद, निषेचन की प्रक्रिया में अगला चरण क्या है?",
+          "choices": [
+            "पराग कण भ्रूण में विकसित हो जाता है",
+            "पराग नलिका पुरुष युग्मकों को एक्टोजोनिया तक ले जाती है",
+            "अंडाशय बीज में विकसित हो जाता है",
+            "मादा युग्मकोद्भिद निकल जाता है"
+          ],
+          "solution": "पराग नलिका पुरुष युग्मकों को एक्टोजोनिया तक ले जाती है क्योंकि, पराग कण अंडाशय पर गिर जाने के बाद, यह अंडाशय में अंकुरित हो जाता है और पराग नलिका बनाता है जो शुक्राणुओं को मादा जनन संरचनाओं तक ले जाता है। अन्य विकल्प गलत हैं क्योंकि भ्रूण निषेचन के बाद विकसित होता है, अंडाशय केवल निषेचन के बाद बीज में बदल जाता है और मादा युग्मकोद्भिद अंडाशय में ही रहता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate botanical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गामोस्परममध्ये, पोलेन दाणा सोडल्यानंतर, निर्माणाच्या प्रक्रियेत अगोदरचा टप्पा काय असतो?",
+          "choices": [
+            "पोलेन दाणा अंकुरात रूपांतरित होतो",
+            "पोलेन नळी पुरुष गॅमेट्स एर्केगॉनियामध्ये वाहते",
+            "ओव्ह्यूल बीजात रूपांतरित होतो",
+            "मादी गॅमेटोफाईट सोडला जातो"
+          ],
+          "solution": "पोलेन नळी पुरुष गॅमेट्स एर्केगॉनियामध्ये वाहते कारण, पोलेन दाणा ओव्ह्यूलवर पोहोचल्यानंतर तो अंकुरतो आणि पोलेन नळी तयार करतो जी पुरुष लैंगिक सेल्स नारी लैंगिक संरचनांमध्ये वाहते. इतर विकल्प अयोग्य आहेत कारण अंकुर निर्माणानंतर होतो, ओव्ह्यूल बीजात रूपांतरित होतो केवळ निर्माणानंतर आणि मादी गॅमेटोफाईट ओव्ह्यूलमध्ये राहतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium biology curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the development of the pollen grain with that of the embryo.",
+        null,
+        "Believes that the ovule develops into a seed immediately after the pollen grain is released.",
+        "Misunderstands the role of the female gametophyte, thinking it is released from the ovule."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the biological process of gymnosperm fertilization. Option 1 is the only defensible answer.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 13,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following groups do the members have a cellulosic cell wall covered by a gelatinous coating of algin?",
+      "choices": [
+        "Green algae",
+        "Red algae",
+        "Brown algae",
+        "Bryophytes"
+      ],
+      "answerIndex": 2,
+      "solution": "Brown algae have a cellulosic cell wall that is typically covered by a gelatinous layer made of algin, which is a type of polysaccharide. Green algae also have a cellulosic wall, but they do not have this specific algin coating. Red algae have a different type of cell wall composed of substances like pectin and sulfated polysaccharides, not algin. Bryophytes, which are land plants, have cell walls made of cellulose but lack the algin coating found in brown algae.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस समूह में सदस्यों के कोशिका भित्ति में सेलुलोज की होती है जो अल्गिन के एक जेलीनस आवरण द्वारा ढकी होती है?",
+          "choices": [
+            "हरे शैवाल",
+            "लाल शैवाल",
+            "भूरे शैवाल",
+            "ब्रायोफाइट्स"
+          ],
+          "solution": "भूरे शैवाल के कोशिका भित्ति में सेलुलोज होती है, जो आमतौर पर एक पॉलीसैकराइड के प्रकार के अल्गिन द्वारा एक जेलीनस आवरण द्वारा ढकी होती है। हरे शैवाल के कोशिका भित्ति में भी सेलुलोज होता है, लेकिन वे इस विशिष्ट अल्गिन आवरण के साथ नहीं होते हैं। लाल शैवाल के कोशिका भित्ति अलग प्रकार के पदार्थों जैसे पेक्टिन और सल्फेटेड पॉलीसैकराइड से बनी होती है, अल्गिन नहीं। ब्रायोफाइट्स, जो भूमि पौधे हैं, कोशिका भित्ति सेलुलोज से बनी होती है लेकिन भूरे शैवाल में पाए जाने वाले अल्गिन आवरण के बिना होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील कोणत्या गटात सदस्यांच्या कोशिकाभित्तीमध्ये सेल्युलोज असतो आणि त्यावर अल्गिन या जेलीसारख्या पदार्थाचा आवरण असतो?",
+          "choices": [
+            "हिरवे शैवाल",
+            "लाल शैवाल",
+            "भूरे शैवाल",
+            "ब्रायोफाईट्स"
+          ],
+          "solution": "भूरे शैवालांच्या कोशिकाभित्तीमध्ये सेल्युलोज असतो आणि त्यावर अल्गिन नावाच्या पॉलीसॅकराइडचा जेलीसारखा आवरण असतो. हिरवे शैवालांच्या कोशिकाभित्तीमध्ये सेल्युलोज असतो, परंतु त्यांच्याकडे अल्गिन आवरण नसतो. लाल शैवालांच्या कोशिकाभित्तीमध्ये पेक्टिन आणि सल्फेटेड पॉलीसॅकराइड या पदार्थांचा वेगळा प्रकार असतो, जो अल्गिन नाही. ब्रायोफाईट्स, जे जमिनीवरील वनस्पती आहेत, त्यांच्या कोशिकाभित्तीमध्ये सेल्युलोज असतो परंतु भूरे शैवालांमध्ये असलेल्या अल्गिन आवरणाचा त्यांच्याकडे अभाव असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the meaning and structure of the original question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses green algae with brown algae",
+        "Mixes up red algae with brown algae",
+        null,
+        "Misattributes the feature to bryophytes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies brown algae as the group with a cellulosic cell wall covered by a gelatinous coating of algin, as stated in the passage. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student is trying to understand the classification of plants based on the evolution of their reproductive structures. Which of the following best explains the evolutionary significance of the transition from isogamy to oogamy in algae?",
+      "choices": [
+        "It increases genetic diversity by allowing for more complex fertilisation processes",
+        "It ensures that the gametes are always identical in size",
+        "It reduces the need for water in the fertilisation process",
+        "It allows for the development of more complex body structures"
+      ],
+      "answerIndex": 0,
+      "solution": "The transition from isogamy to oogamy in algae increases genetic diversity by enabling more complex fertilization processes, as the fusion of a large, non-motile egg with a small, motile sperm introduces greater variability. The option stating that gametes are always identical in size is incorrect because oogamy specifically involves gametes of different sizes. The claim that it reduces the need for water is false, as fertilization in algae still typically requires a moist environment. The idea that it allows for more complex body structures is unrelated to the reproductive process itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र पौधों के विकास के आधार पर वर्गीकरण को समझने की कोशिश कर रहा है। निम्नलिखित में से कौन-सा शैवाल में आइसोगैमी से ओगैमी के संक्रमण के विकासवादी महत्व को सबसे अच्छा स्पष्ट करता है?",
+          "choices": [
+            "इससे जीनेटिक विविधता बढ़ जाती है क्योंकि अधिक जटिल निषेचन प्रक्रियाएं संभव हो जाती हैं",
+            "इससे यह सुनिश्चित हो जाता है कि गैमीट्स हमेशा आकार में समान होते हैं",
+            "इससे निषेचन प्रक्रिया में पानी की आवश्यकता कम हो जाती है",
+            "इससे अधिक जटिल शारीरिक संरचनाओं के विकास की संभावना हो जाती है"
+          ],
+          "solution": "शैवाल में आइसोगैमी से ओगैमी के संक्रमण जीनेटिक विविधता बढ़ाता है क्योंकि बड़े, गतिहीन अंडे और छोटे, गतिशील शुक्राणु के संलयन के कारण अधिक विविधता होती है। गैमीट्स हमेशा समान आकार के होते हैं इसका कथन गलत है क्योंकि ओगैमी में विभिन्न आकार के गैमीट्स शामिल होते हैं। यह कथन कि इससे पानी की आवश्यकता कम हो जाती है, गलत है क्योंकि शैवाल में निषेचन के लिए आमतौर पर नम वातावरण की आवश्यकता होती है। अधिक जटिल शारीरिक संरचनाओं के विकास की धारणा जनन प्रक्रिया के सीधे संबंध में नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने वनस्पतींच्या विकासाच्या पुरवणी रचनांवर आधारित वर्गीकरणाचे अध्ययन करीत असताना, अल्गामध्ये आइसोगॅमीपासून ओगॅमीकडे जाण्याचा विकासात्मक अर्थ कोणता आहे?",
+          "choices": [
+            "ते अधिक जटिल निषेचन प्रक्रियांमुळे आनुवंशिक विविधता वाढवते",
+            "ते गॅमीट्स नेहमी एकसारख्या मापात असतात",
+            "ते निषेचन प्रक्रियेसाठी पाण्याची आवश्यकता कमी करते",
+            "ते अधिक जटिल शारीरिक रचनांच्या विकासास परवानगी देते"
+          ],
+          "solution": "अल्गामध्ये आइसोगॅमीपासून ओगॅमीच्या विकासामुळे आनुवंशिक विविधता वाढते, कारण एका मोठ्या, गतिशील नसलेल्या अंड्याच्या आणि लहान, गतिशील स्पर्मच्या संयोजनामुळे अधिक विविधता येते. गॅमीट्स नेहमी एकसारख्या मापात असतात असे विधान चूक आहे, कारण ओगॅमीमध्ये गॅमीट्स वेगवेगळ्या मापात असतात. पाण्याची आवश्यकता कमी करते असे विधान खोटे आहे, कारण अल्गामध्ये निषेचन नेहमी आर्द्र वातावरणात होते. अधिक जटिल शारीरिक रचनांच्या विकासास परवानगी देते असे विधान उत्पादन प्रक्रियेशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. All options and the solution align with the original English version in meaning and intent.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misconception that oogamy involves identical gametes, confusing it with isogamy",
+        "Confuses oogamy with more advanced reproductive strategies like those in land plants",
+        "A student might incorrectly believe that reproductive changes directly lead to more complex body structures, rather than understanding that oogamy is primarily about reproductive efficiency and specialization."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as oogamy increases genetic diversity through more complex fertilization. The other options reflect common misconceptions about gamete size, water dependency, and body structure, which are addressed in the author's explanations.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo103.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T01:34:51.383Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

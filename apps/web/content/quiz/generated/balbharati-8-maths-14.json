@@ -1151,6 +1151,540 @@
       "generatedAt": "2026-11-01T01:06:52.387Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the formula to calculate the amount after compound interest for one year?",
+      "choices": [
+        "A = P * R",
+        "A = P + I",
+        "A = P * (100 + R)/100",
+        "A = P * R / 100"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct formula for calculating the amount after compound interest for one year is A = P * (100 + R)/100. This is because the amount is the sum of the principal and the interest, where the interest is calculated as P * R/100. The other options are incorrect because they either omit the principal or use incorrect relationships between the variables.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्ष के बाद चक्रवृद्धि ब्याज के बाद राशि की गणना करने का सूत्र क्या है?",
+          "choices": [
+            "A = P * R",
+            "A = P + I",
+            "A = P * (100 + R)/100",
+            "A = P * R / 100"
+          ],
+          "solution": "एक वर्ष के बाद चक्रवृद्धि ब्याज के बाद राशि की गणना करने का सही सूत्र A = P * (100 + R)/100 है। ऐसा इसलिए है क्योंकि राशि मूलधन और ब्याज के योग के बराबर होती है, जहां ब्याज की गणना P * R/100 के रूप में की जाती है। अन्य विकल्प गलत हैं क्योंकि वे या तो मूलधन को छोड़ देते हैं या चर के बीच सही संबंध का उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वर्षानंतर चक्रवर्ती व्याजाने मिळणारा एकूण रक्कम काढण्यासाठी सूत्र काय आहे?",
+          "choices": [
+            "A = P * R",
+            "A = P + I",
+            "A = P * (100 + R)/100",
+            "A = P * R / 100"
+          ],
+          "solution": "एक वर्षानंतर चक्रवर्ती व्याजाने मिळणारा एकूण रक्कम काढण्यासाठी योग्य सूत्र A = P * (100 + R)/100 आहे. हे कारण एकूण रक्कम मूळ रक्कम आणि व्याजाच्या बेरजेचे असते, जेथे व्याज P * R/100 असते. इतर विकल्प चुकीचे आहेत कारण ते मूळ रक्कम वगळतात किंवा चलकांमधील असे संबंध वापरतात जे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for financial concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for interest with the formula for amount",
+        "Incorrectly assumes that amount is simply the sum of principal and interest without using the correct formula",
+        null,
+        "Confuses simple interest formula with compound interest formula for one year"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct formula for compound interest for one year is A = P * (100 + R)/100, which is equivalent to A = P(1 + R/100). The solution correctly explains that this is the sum of principal and interest, and the other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 61,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 62,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 63,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a principal amount of ₹10,000 is invested for 2 years at 10% p.a. compounded annually, what is the amount after 2 years?",
+      "choices": [
+        "₹11,000",
+        "₹12,000",
+        "₹12,100",
+        "₹13,000"
+      ],
+      "answerIndex": 2,
+      "solution": "The amount after 2 years can be calculated using the formula A = P * (1 + R/100)^N. Here, P = 10,000, R = 10, N = 2. So A = 10,000 * (1.1)^2 = 12,100. The other options are incorrect because they do not apply the compound interest formula correctly.",
+      "checkExpr": "10000*(1+10/100)^2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि ₹10,000 की मूल राशि 10% प्रति वर्ष की दर से वार्षिक रूप से चक्रवृद्धि ब्याज पर निवेश की जाए, तो 2 वर्ष बाद राशि क्या होगी?",
+          "choices": [
+            "₹11,000",
+            "₹12,000",
+            "₹12,100",
+            "₹13,000"
+          ],
+          "solution": "2 वर्ष बाद राशि की गणना सूत्र A = P * (1 + R/100)^N के द्वारा की जा सकती है। यहां, P = 10,000, R = 10, N = 2। अतः A = 10,000 * (1.1)^2 = 12,100। अन्य विकल्प गलत हैं क्योंकि वे चक्रवृद्धि ब्याज के सूत्र का सही ढंग से उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate financial terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "₹10,000 मूळ रक्कम 10% वार्षिक दराने वार्षिकरित्या चक्रवृद्धी व्याजाने गुंतवली गेली असती तर 2 वर्षानंतर रक्कम किती होईल?",
+          "choices": [
+            "₹11,000",
+            "₹12,000",
+            "₹12,100",
+            "₹13,000"
+          ],
+          "solution": "2 वर्षानंतरची रक्कम A = P * (1 + R/100)^N या सूत्राने गणली जाऊ शकते. इथे, P = 10,000, R = 10, N = 2. म्हणून A = 10,000 * (1.1)^2 = 12,100. इतर विकल्प चक्रवृद्धी व्याजाचे सूत्र चुकीचे वापरल्यामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates simple interest instead of compound interest",
+        "Adds 10% of the principal twice, resulting in 12,000",
+        null,
+        "Adds 10% of the principal three times, resulting in 13,000"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ₹12,100, as calculated by applying the compound interest formula. The distractors represent common errors such as using simple interest, adding interest once instead of compounding, and overcounting the interest periods.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 61,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 62,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 63,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the amount after 2 years is ₹ 10890 and the rate is 10% p.c.p.a., what is the principal?",
+      "choices": [
+        "₹ 9000",
+        "₹ 9900",
+        "₹ 9090",
+        "₹ 10500"
+      ],
+      "answerIndex": 0,
+      "solution": "The principal is ₹ 9000. The other options do not match the correct calculation using the compound interest formula.",
+      "checkExpr": "10890/(1.10)^2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2 वर्ष के बाद राशि ₹ 10890 है और दर 10% प्रति वर्ष है, मूलधन क्या है?",
+          "choices": [
+            "₹ 9000",
+            "₹ 9900",
+            "₹ 9090",
+            "₹ 10500"
+          ],
+          "solution": "मूलधन ₹ 9000 है। अन्य विकल्प सही गणना यौगिक ब्याज के सूत्र का उपयोग करके मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms like 'मूलधन' (principal) and 'यौगिक ब्याज' (compound interest) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन वर्षांनंतर रक्कम ₹ 10890 असेल आणि दर 10% वार्षिक असेल तर मूळ रक्कम किती?",
+          "choices": [
+            "₹ 9000",
+            "₹ 9900",
+            "₹ 9090",
+            "₹ 10500"
+          ],
+          "solution": "मूळ रक्कम ₹ 9000 आहे. इतर विकल्प संयुक्त व्याजाच्या सूत्राने योग्य गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates simple interest instead of compound interest",
+        "Student calculates simple interest instead of compound interest",
+        "Miscalculating the principal by using simple interest formula instead of compound interest"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is ₹ 9000. The solution uses the compound interest formula correctly. The other options are explained by common misconceptions such as using simple interest instead of compound interest.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 64,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the compound interest on ₹ 1000 for 2 years at 10% p.c.p.a. compounded annually?",
+      "choices": [
+        "₹ 200",
+        "₹ 210",
+        "₹ 220",
+        "₹ 230"
+      ],
+      "answerIndex": 1,
+      "solution": "Using the formula for compound interest, the interest is ₹ 210. Other options are incorrect because they do not correctly calculate the compounding effect over two years.",
+      "checkExpr": "1000*(1+10/100)^2-1000",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "₹ 1000 के लिए 10% प्रति वर्ष की दर से वार्षिक रूप से चक्रवृद्धि ब्याज क्या होगा?",
+          "choices": [
+            "₹ 200",
+            "₹ 210",
+            "₹ 220",
+            "₹ 230"
+          ],
+          "solution": "चक्रवृद्धि ब्याज के सूत्र का उपयोग करके ब्याज ₹ 210 है। अन्य विकल्प गलत हैं क्योंकि वे दो वर्षों में चक्रवृद्धि प्रभाव की सही गणना नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "₹ 1000 चे 10% वार्षिक दराने वार्षिक चक्रवृद्धीने 2 वर्षांची चक्रवृद्धी किती असेल?",
+          "choices": [
+            "₹ 200",
+            "₹ 210",
+            "₹ 220",
+            "₹ 230"
+          ],
+          "solution": "चक्रवृद्धीच्या सूत्राचा वापर करून, व्याज ₹ 210 असते. इतर विकल्प चुकीचे असतात कारण ते दोन वर्षांतील चक्रवृद्धीचा परिणाम योग्यरित्या गणना करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terminology for compound interest.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates only the first year's interest",
+        null,
+        "Fails to account for the compounding effect in the second year",
+        "Incorrectly adds the interest for two years without compounding"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is ₹ 210, calculated as 1000*(1.1)^2 - 1000 = 210. The other options reflect common misconceptions about compound interest.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 64,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the compound interest on a sum for 2 years at 5% p.a. is ₹102.50, what is the principal?",
+      "choices": [
+        "₹1000",
+        "₹1050",
+        "₹1100",
+        "₹1150"
+      ],
+      "answerIndex": 0,
+      "solution": "The compound interest for 2 years at 5% is given as ₹102.50. The formula for compound interest is CI = P * (1 + R/100)^N - P. Substituting the values, 102.50 = P * (1.05)^2 - P. Solving this gives P = 1000. The other options do not satisfy the equation when tested.",
+      "checkExpr": "(102.50)/( (1+5/100)^2 - 1 )",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 2 वर्ष के लिए 5% प्रति वर्ष के दर से एक राशि पर चक्रवृद्धि ब्याज ₹102.50 है, तो मूलधन क्या है?",
+          "choices": [
+            "₹1000",
+            "₹1050",
+            "₹1100",
+            "₹1150"
+          ],
+          "solution": "2 वर्ष के लिए 5% के दर से चक्रवृद्धि ब्याज ₹102.50 दिया गया है। चक्रवृद्धि ब्याज का सूत्र CI = P * (1 + R/100)^N - P है। मान रखने पर, 102.50 = P * (1.05)^2 - P। इस समीकरण को हल करने पर P = 1000 प्राप्त होता है। अन्य विकल्प जांचने पर समीकरण को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन वर्षांसाठी 5% वार्षिक दराने चक्रवृद्धी रक्कम ₹102.50 असल्यास, मूळ रक्कम किती असेल?",
+          "choices": [
+            "₹1000",
+            "₹1050",
+            "₹1100",
+            "₹1150"
+          ],
+          "solution": "दोन वर्षांसाठी 5% दराने चक्रवृद्धी ₹102.50 दिली आहे. चक्रवृद्धीचे सूत्र CI = P * (1 + R/100)^N - P आहे. मूल्यांची ठिकाणी ठेवल्यास, 102.50 = P * (1.05)^2 - P. याचे समाधान करून P = 1000 मिळते. इतर विकल्प जेव्हा तपासले जातात तेव्हा समीकरणाला अनुरूप नसतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terminology for financial concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes that the interest is simple interest instead of compound interest",
+        "Uses a rate that is not properly adjusted for the time period",
+        "Incorrectly calculates the amount after two years"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the compound interest formula and solves for the principal. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 61,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 62,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 63,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the amount after 2 years is ₹6655 and the rate is 10% p.c.p.a., what is the compound interest?",
+      "choices": [
+        "₹1155",
+        "₹1655",
+        "₹1555",
+        "₹1255"
+      ],
+      "answerIndex": 0,
+      "solution": "The amount is ₹6655 and the principal is ₹5500 (calculated from the previous question). The compound interest is the difference between the amount and the principal, which is 6655 - 5500 = 1155. Other options are incorrect calculations of the interest.",
+      "checkExpr": "6655 - 5500",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2 वर्ष के बाद राशि ₹6655 है और दर 10% प्रति वर्ष है, तो चक्रवृद्धि ब्याज क्या है?",
+          "choices": [
+            "₹1155",
+            "₹1655",
+            "₹1555",
+            "₹1255"
+          ],
+          "solution": "राशि ₹6655 है और मूलधन ₹5500 है (पिछले प्रश्न से गणना की गई है)। चक्रवृद्धि ब्याज राशि और मूलधन के अंतर के बराबर है, जो 6655 - 5500 = 1155 है। अन्य विकल्प ब्याज की गलत गणना है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi financial terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन वर्षांनंतर रक्कम ₹6655 आहे आणि दर 10% वार्षिक आहे, तर चक्रवर्धन व्याज किती असेल?",
+          "choices": [
+            "₹1155",
+            "₹1655",
+            "₹1555",
+            "₹1255"
+          ],
+          "solution": "रक्कम ₹6655 आहे आणि मूळ रक्कम ₹5500 (मागील प्रश्नावरून गणली गेली आहे). चक्रवर्धन व्याज ही रक्कम आणि मूळ रक्कमच्या फरकाच्या बरोबर आहे, जी 6655 - 5500 = 1155 आहे. इतर विकल्प व्याजाच्या चुकीच्या गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for financial concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Miscalculates compound interest as simple interest for 2 years",
+        "Miscalculates compound interest as simple interest for two years",
+        "Fails to subtract the principal from the amount"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The principal is calculated as ₹5500 (implied from the previous question), and the compound interest is correctly calculated as 6655 - 5500 = 1155. The other options are plausible errors, such as calculating simple interest or failing to subtract the principal.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 61,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 62,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 63,
+          "pageStart": 100,
+          "pageEnd": 102,
+          "headingPath": [
+            "14. Compound interest"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:55:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

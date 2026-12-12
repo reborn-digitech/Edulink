@@ -1,0 +1,848 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 14 — Patterns",
+  "name": "Patterns",
+  "slug": "balbharati-maths-4-patterns",
+  "summary": "The chapter teaches how to identify and create patterns using numbers and shapes.",
+  "position": 14,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 14 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 14 - पैटर्न",
+      "summary": "अध्याय में संख्याओं और आकृतियों के पैटर्न की पहचान और रचना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 14 - पॅटर्न",
+      "summary": "ही अध्याय संख्या आणि आकृती वापरून पॅटर्न ओळखण्याची आणि तयार करण्याची शिकवते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T16:35:24.753Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a growing pattern?",
+      "choices": [
+        "A tree growing taller each year",
+        "A clock ticking every second",
+        "A book resting on a table",
+        "A ball rolling on the ground"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'A tree growing taller each year' because a growing pattern involves a change or increase over time. The other options do not show a pattern that grows or changes in a predictable way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन बढ़ते पैटर्न का उदाहरण है?",
+          "choices": [
+            "एक पेड़ जो प्रत्येक वर्ष ऊंचा होता जाता है",
+            "एक घड़ी जो प्रति सेकंड टिकती है",
+            "एक किताब जो एक मेज पर रहती है",
+            "एक गेंद जो जमीन पर लुढ़कती है"
+          ],
+          "solution": "सही उत्तर 'एक पेड़ जो प्रत्येक वर्ष ऊंचा होता जाता है' है क्योंकि बढ़ते पैटर्न में समय के साथ परिवर्तन या वृद्धि होती है। अन्य विकल्पों में एक पैटर्न जो बढ़ता या बदलता है, एक अनुमानित तरीके से दिखाई नहीं देता।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वाढत्या पॅटर्नचे उदाहरण आहे?",
+          "choices": [
+            "एका वृक्षाची वर्षानुवर्षे वाढत जाणे",
+            "एका घड्यालाचे प्रत्येक सेकंदाला टिकटिक करणे",
+            "एका पुस्तकाचे टेबलवर विश्रांती घेणे",
+            "एका गोल्फ चौकटीवर फिरणे"
+          ],
+          "solution": "बरोबर उत्तर 'एका वृक्षाची वर्षानुवर्षे वाढत जाणे' आहे कारण वाढत्या पॅटर्नमध्ये काळानुसार बदल किंवा वाढ होते. इतर विकल्पांमध्ये एका निश्चित पद्धतीने वाढत नसलेला पॅटर्न दिसत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a pattern with a simple action",
+        "Does not recognize the concept of growth in a pattern",
+        "Does not understand the idea of a pattern at all"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a growing pattern involves a change or increase over time. The other options do not show a pattern that grows or changes in a predictable way. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 66,
+          "pageStart": 122,
+          "pageEnd": 127,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 67,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 68,
+          "pageStart": 131,
+          "pageEnd": 134,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many matches will the countries in Pool A play to reach the semi-finals if each country plays every other country once?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "answerIndex": 1,
+      "solution": "In Pool A, there are 4 countries: India, China, Japan, and Kazakhstan. Each country plays every other country once. The number of matches is calculated as 4 × 3 / 2 = 6. The option '6' is correct. The option '4' is incorrect as it doesn't consider all pairings. The option '8' is wrong because it counts each match twice. The option '12' is incorrect as it assumes each country plays 3 matches against every other country.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पूल A में देश अंतिम चार में पहुंचने के लिए कितने मैच खेलेंगे अगर प्रत्येक देश अन्य प्रत्येक देश के साथ एक बार खेलता है?",
+          "choices": [
+            "4",
+            "6",
+            "8",
+            "12"
+          ],
+          "solution": "पूल A में 4 देश हैं: भारत, चीन, जापान और कजाकिस्तान। प्रत्येक देश अन्य प्रत्येक देश के साथ एक बार खेलता है। मैचों की संख्या की गणना 4 × 3 / 2 = 6 के रूप में की जाती है। विकल्प '6' सही है। विकल्प '4' गलत है क्योंकि यह सभी जोड़े को ध्यान में नहीं रखता। विकल्प '8' गलत है क्योंकि यह प्रत्येक मैच की गणना दो बार करता है। विकल्प '12' गलत है क्योंकि यह मान लेता है कि प्रत्येक देश अन्य प्रत्येक देश के साथ 3 मैच खेलता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पूल ए च्या देशांनी सेमीफायनलमध्ये पोहोचण्यासाठी किती मॅच खेळायला हव्या? जर प्रत्येक देश इतर सर्व देशांशी एकदा खेळत असेल तर?",
+          "choices": [
+            "4",
+            "6",
+            "8",
+            "12"
+          ],
+          "solution": "पूल ए मध्ये 4 देश आहेत: भारत, चीन, जपान आणि कझाकस्तान. प्रत्येक देश इतर सर्व देशांशी एकदा खेळतो. मॅचची संख्या 4 × 3 / 2 = 6 असे गणित केले जाते. निवड '6' बरोबर आहे. निवड '4' चुकीची आहे कारण ती सर्व जोड्या विचारात घेत नाही. निवड '8' चुकीची आहे कारण ती प्रत्येक मॅच दुप्पट करते. निवड '12' चुकीची आहे कारण ती असे मानते की प्रत्येक देश इतर सर्व देशांशी 3 मॅच खेळतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for sports and mathematics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "only counts the number of countries",
+        null,
+        "overestimates the number of matches",
+        "assumes each country plays 3 matches against every other country"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the number of matches in a round-robin tournament with 4 teams, using the combination formula C(4,2) = 6. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 69,
+          "pageStart": 134,
+          "pageEnd": 137,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 70,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How many two-digit numbers can be formed using the digits 4, 2, 9, 6 only once?",
+      "choices": [
+        "6",
+        "12",
+        "24",
+        "48"
+      ],
+      "answerIndex": 1,
+      "solution": "To form two-digit numbers using 4 digits without repetition, the first digit has 4 choices and the second digit has 3 choices, so 4 × 3 = 12. The correct answer is 12. Choosing 6 is based on counting only the possible combinations. Choosing 24 or 48 is incorrect because it assumes more digits or repetition.",
+      "checkExpr": "4*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "4, 2, 9, 6 अंकों का उपयोग करके कितने दो-अंकीय संख्याएं बनाई जा सकती हैं?",
+          "choices": [
+            "6",
+            "12",
+            "24",
+            "48"
+          ],
+          "solution": "4 अंकों का उपयोग करके बिना पुनरावृत्ति के दो-अंकीय संख्याएं बनाने के लिए, पहला अंक 4 विकल्प होता है और दूसरा अंक 3 विकल्प होता है, इसलिए 4 × 3 = 12। सही उत्तर 12 है। 6 चुनना संभावित संयोजनों की गिनती पर आधारित है। 24 या 48 चुनना गलत है क्योंकि यह अधिक अंकों या पुनरावृत्ति की कल्पना करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 4, 2, 9, 6 च्या वापराने द्विअंकी संख्या किती तयार करता येतील?",
+          "choices": [
+            "6",
+            "12",
+            "24",
+            "48"
+          ],
+          "solution": "4 अंकांच्या वापराने द्विअंकी संख्या तयार करताना पहिल्या अंकासाठी 4 विकल्प असतात आणि दुसऱ्या अंकासाठी 3 विकल्प असतात, म्हणून 4 × 3 = 12. बरोबर उत्तर 12 आहे. 6 निवडणे हे केवळ संयोजनांची गणना करण्यावर आधारित आहे. 24 किंवा 48 निवडणे चुकीचे आहे कारण ते अधिक अंकांच्या किंवा पुनरावृत्तीच्या अस्सलावर आधारित आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in a Marathi-medium math context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts only the combinations instead of permutations.",
+        null,
+        "Assumes repetition of digits is allowed.",
+        "Chooses a higher number based on incorrect reasoning."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates permutations of 4 digits taken 2 at a time (4 × 3 = 12). The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 69,
+          "pageStart": 134,
+          "pageEnd": 137,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 70,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a number pattern?",
+      "choices": [
+        "A group of randomly placed shapes",
+        "A sequence of numbers that follows a rule",
+        "A single shape with no repetition",
+        "A picture of a flower"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'A sequence of numbers that follows a rule' because number patterns involve a set of numbers that follow a specific rule or progression. The other options describe random or static elements, not a pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक संख्या पैटर्न का उदाहरण है?",
+          "choices": [
+            "एक यादृच्छिक रूप से रखे गए आकृतियों का समूह",
+            "एक नियम का अनुसरण करने वाली संख्याओं का अनुक्रम",
+            "कोई भी पुनरावृत्ति बिना एक आकृति",
+            "एक फूल की तस्वीर"
+          ],
+          "solution": "सही उत्तर 'एक नियम का अनुसरण करने वाली संख्याओं का अनुक्रम' है क्योंकि संख्या पैटर्न में एक विशिष्ट नियम या प्रगति का अनुसरण करने वाले संख्याओं के समूह शामिल होते हैं। अन्य विकल्प यादृच्छिक या स्थिर तत्वों का वर्णन करते हैं, जो कि एक पैटर्न नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक संख्या पॅटर्नचे उदाहरण आहे?",
+          "choices": [
+            "यादीत अयोग्यपणे ठेवलेल्या आकृत्यांचा एक समूह",
+            "एक नियम अनुसरण करणारी संख्यांची अनुक्रम",
+            "कोणत्याही पुनरावृत्तीशिवाय एक आकृती",
+            "एका फुलाचे चित्र"
+          ],
+          "solution": "बरोबर उत्तर 'एक नियम अनुसरण करणारी संख्यांची अनुक्रम' आहे कारण संख्या पॅटर्नमध्ये एक विशिष्ट नियम किंवा प्रगती अनुसरण करणारी संख्यांचा समूह असतो. इतर विकल्प अयोग्य किंवा स्थिर घटकांचे वर्णन करतात, पॅटर्न नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and technical terminology. The correct answer remains in the same position, and the distractors are still incorrect. The terms used are consistent with standard Marathi-medium educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a random arrangement with a pattern",
+        null,
+        "Confuses a pattern with a single, non-repeating object",
+        "Confuses a shape with a pattern"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly 'A sequence of numbers that follows a rule' as it defines a number pattern. The other options describe random or static elements, which do not constitute a pattern. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 66,
+          "pageStart": 122,
+          "pageEnd": 127,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 67,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 68,
+          "pageStart": 131,
+          "pageEnd": 134,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a teacher wants to tag desks in a row with stickers A, B, and C in different sequences, how many different ways can this be done?",
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "answerIndex": 1,
+      "solution": "The teacher can arrange the three stickers A, B, and C in different orders. The number of permutations of 3 distinct items is 3! = 6. The option '6' is correct. The option '3' is incorrect as it only considers one arrangement. The option '9' is wrong as it includes repetitions. The option '12' is incorrect because it assumes more than three stickers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अध्यापक एक पंक्ति में मेजों को अलग-अलग क्रम में स्टिकर A, B और C लगाना चाहता है, तो इसे कितने अलग-अलग तरीकों से किया जा सकता है?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "अध्यापक तीन स्टिकर A, B और C को अलग-अलग क्रम में व्यवस्थित कर सकता है। 3 अलग-अलग वस्तुओं के क्रमचय की संख्या 3! = 6 है। विकल्प '6' सही है। विकल्प '3' गलत है क्योंकि यह केवल एक व्यवस्था को मानता है। विकल्प '9' गलत है क्योंकि यह पुनरावृत्ति को शामिल करता है। विकल्प '12' गलत है क्योंकि यह तीन से अधिक स्टिकर के अस्तित्व को मानता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शिक्षकाला एका ओळीत डेस्कवर टिकेट्स A, B आणि C वेगवेगळ्या क्रमाने लावायच्या आहेत, तर याचे किती वेगवेगळे प्रकार असू शकतात?",
+          "choices": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "solution": "शिक्षकाने तीन टिकेट्स A, B आणि C ला वेगवेगळ्या क्रमाने ठेवू शकतो. 3 वेगळ्या वस्तूंच्या व्यवस्थित क्रमाची संख्या 3! = 6 आहे. विकल्प '6' बरोबर आहे. विकल्प '3' चूक आहे कारण तो फक्त एक व्यवस्थित क्रम घेतो. विकल्प '9' चूक आहे कारण तो पुनरावृत्तींचा समावेश करतो. विकल्प '12' चूक आहे कारण तो तीनपेक्षा जास्त टिकेट्सचा अंदाज घेतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for permutations and combinations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "only considers one specific sequence",
+        null,
+        "includes repeated arrangements",
+        "assumes more than three stickers are used"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question asks for the number of different ways to arrange three distinct stickers (A, B, and C). The correct answer is 3! = 6, which matches the author's key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 69,
+          "pageStart": 134,
+          "pageEnd": 137,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 70,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is an example of a shape pattern?",
+      "choices": [
+        "A list of numbers increasing by 2",
+        "A sequence of shapes repeated in a specific order",
+        "A sequence of shapes that change in size but not in shape",
+        "A group of random shapes"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'A sequence of shapes repeated in a specific order' because shape patterns involve a set of shapes that repeat following a specific rule or order. The other options describe random or non-repeating elements, not a pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन आकृति पैटर्न का उदाहरण है?",
+          "choices": [
+            "2 द्वारा बढ़ते संख्या की सूची",
+            "एक विशिष्ट क्रम में दोहराए जाने वाले आकृति का अनुक्रम",
+            "आकृति में बदलाव के साथ आकृति के अनुक्रम",
+            "यादृच्छिक आकृतियों का समूह"
+          ],
+          "solution": "सही उत्तर 'एक विशिष्ट क्रम में दोहराए जाने वाले आकृति का अनुक्रम' है क्योंकि आकृति पैटर्न में एक विशिष्ट नियम या क्रम के अनुसार दोहराए जाने वाले आकृति के सेट शामिल होते हैं। अन्य विकल्प यादृच्छिक या अनुक्रमित तत्वों का वर्णन करते हैं, जो कि एक पैटर्न नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, structure, and technical terms of the original English question. All options are correctly translated and maintain their original intent. The correct answer is in the same position (option 2), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते आकृती पॅटर्नचे उदाहरण आहे?",
+          "choices": [
+            "2 ने वाढत जाणारे संख्या यादी",
+            "एका विशिष्ट क्रमाने पुनरावृत्त केलेल्या आकृतींचा अनुक्रम",
+            "आकृतींचा अनुक्रम ज्यात आकृती बदलत नाहीत परंतु आकार बदलतो",
+            "यादृच्छिक आकृतींचा गट"
+          ],
+          "solution": "बरोबर उत्तर 'एका विशिष्ट क्रमाने पुनरावृत्त केलेल्या आकृतींचा अनुक्रम' आहे कारण आकृती पॅटर्नमध्ये विशिष्ट नियमानुसार पुनरावृत्त होणार्या आकृतींचा समावेश असतो. इतर विकल्पांमध्ये यादृच्छिक किंवा नियमानुसार पुनरावृत्त न होणारे घटक असतात, जे पॅटर्न नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'shape pattern' and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a number pattern with a shape pattern",
+        null,
+        "A pupil might think that a pattern must involve change in size, not just repetition",
+        "Confuses a shape with a pattern"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is clearly 'A sequence of shapes repeated in a specific order,' as it aligns with the definition of a shape pattern. The other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 66,
+          "pageStart": 122,
+          "pageEnd": 127,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 67,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 68,
+          "pageStart": 131,
+          "pageEnd": 134,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a pattern starts with an even number and increases by 2 each time, what kind of numbers will the pattern contain?",
+      "choices": [
+        "Odd numbers only",
+        "Even numbers only",
+        "Both odd and even numbers",
+        "Neither odd nor even numbers"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Even numbers only' because starting with an even number and adding 2 each time will result in only even numbers. The other options are incorrect because the pattern will not include odd numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पैटर्न एक सम संख्या से शुरू होता है और प्रत्येक बार 2 से बढ़ता है, तो पैटर्न में किस प्रकार की संख्याएं होंगी?",
+          "choices": [
+            "केवल विषम संख्याएं",
+            "केवल सम संख्याएं",
+            "दोनों विषम और सम संख्याएं",
+            "न तो विषम और न ही सम संख्याएं"
+          ],
+          "solution": "सही उत्तर 'केवल सम संख्याएं' है क्योंकि एक सम संख्या से शुरू होकर प्रत्येक बार 2 जोड़ने से केवल सम संख्याएं प्राप्त होती हैं। अन्य विकल्प गलत हैं क्योंकि पैटर्न में विषम संख्याएं शामिल नहीं होंगी।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक क्रम एक सम संख्येने सुरू होतो आणि प्रत्येक वेळी 2 ने वाढतो, तर त्या क्रमात कोणत्या प्रकारच्या संख्या असतील?",
+          "choices": [
+            "मात्र सम संख्या",
+            "मात्र विषम संख्या",
+            "सम आणि विषम दोन्ही संख्या",
+            "कोणत्याही प्रकारच्या संख्या नाही"
+          ],
+          "solution": "बरोबर उत्तर 'मात्र सम संख्या' आहे कारण सम संख्येने सुरू होऊन प्रत्येक वेळी 2 ने वाढल्यास फक्त सम संख्या मिळतात. इतर विकल्प चुकीचे आहेत कारण क्रमात विषम संख्या समाविष्ट होणार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the pattern will have odd numbers",
+        null,
+        "Confuses the pattern with a random sequence",
+        "Does not understand the effect of adding 2 to even numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Starting with an even number and adding 2 each time will always produce even numbers. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 66,
+          "pageStart": 122,
+          "pageEnd": 127,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 67,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 68,
+          "pageStart": 131,
+          "pageEnd": 134,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a pattern follows the sequence of 2, 4, 6, 8, ..., what is the 10th term in the pattern?",
+      "choices": [
+        "10",
+        "20",
+        "18",
+        "14"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 20 because the pattern increases by 2 each time. The sequence is 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. The 10th term is 20. The other options are incorrect calculations or miscalculations.",
+      "checkExpr": "2*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पैटर्न 2, 4, 6, 8, ... के अनुक्रम का अनुसरण करता है, तो पैटर्न में 10वां पद क्या है?",
+          "choices": [
+            "10",
+            "20",
+            "18",
+            "14"
+          ],
+          "solution": "सही उत्तर 20 है क्योंकि पैटर्न प्रत्येक बार 2 बढ़ता है। अनुक्रम 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 है। 10वां पद 20 है। अन्य विकल्प गलत गणना या गणना भूल हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक क्रम अनुक्रम 2, 4, 6, 8, ... चा अनुसरण करत असेल तर क्रमांकाचा 10 वा पद काय असेल?",
+          "choices": [
+            "10",
+            "20",
+            "18",
+            "14"
+          ],
+          "solution": "बरोबर उत्तर 20 आहे कारण क्रम 2 ने वाढत असतो. अनुक्रम 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 आहे. 10 वा पद 20 आहे. इतर विकल्प चुकीच्या गणना किंवा चूकीच्या गणना आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks the 10th term is the same as the term number because they confuse position with value",
+        null,
+        "Confuses the term number with the value of the term in an arithmetic sequence",
+        "Student counts the terms starting from 0 instead of 1, thinking the first term is term 0"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The pattern is an arithmetic sequence with a common difference of 2, and the 10th term is indeed 20. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 66,
+          "pageStart": 122,
+          "pageEnd": 127,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 67,
+          "pageStart": 127,
+          "pageEnd": 130,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 68,
+          "pageStart": 131,
+          "pageEnd": 134,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "How many different combinations of notes can be created using the four notes of music, Sa, Re, Ga, Ma, only once?",
+      "choices": [
+        "4",
+        "12",
+        "24",
+        "6"
+      ],
+      "answerIndex": 2,
+      "solution": "The number of permutations of 4 distinct notes is 4! = 24. The correct answer is 24. Choosing 4 is based on counting the number of notes, not the permutations. Choosing 12 or 6 is incorrect due to miscalculations.",
+      "checkExpr": "4*3*2*1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सात, रे, गा, मा नोट्स के चार नोट्स के उपयोग से कितने विभिन्न संयोजन बनाए जा सकते हैं, केवल एक बार?",
+          "choices": [
+            "4",
+            "12",
+            "24",
+            "6"
+          ],
+          "solution": "4 अलग-अलग नोट्स के क्रमचय की संख्या 4! = 24 है। सही उत्तर 24 है। 4 का चयन नोट्स की संख्या की गणना करके किया जाता है, न कि क्रमचय की। 12 या 6 का चयन गणना में गलती के कारण गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate musical terms (सात, रे, गा, मा) that are standard in Hindi music education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सा, रे, गा, मा या संगीताच्या चार नोटा वापरून फक्त एकदा वापरल्या जाऊ शकणारी वेगवेगळ्या नोटा कम्बिनेशन किती असतील?",
+          "choices": [
+            "4",
+            "12",
+            "24",
+            "6"
+          ],
+          "solution": "4 वेगवेगळ्या नोटांच्या व्यवस्थित क्रमाची संख्या 4! = 24 आहे. योग्य उत्तर 24 आहे. 4 निवडणे हे नोटांची संख्या गणण्यावर आधारित आहे, व्यवस्थित क्रमाची नाही. 12 किंवा 6 निवडणे गणनाच्या चूकीमुळे अयोग्य आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts the number of notes instead of permutations.",
+        "Assumes only 3 notes are used.",
+        null,
+        "Chooses a lower number based on incorrect reasoning."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question asks for the number of different combinations of notes using four distinct notes, each only once. This is a permutation problem, and the correct answer is 4! = 24. The author's key and solution are correct.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 69,
+          "pageStart": 134,
+          "pageEnd": 137,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 70,
+          "pageStart": 137,
+          "pageEnd": 138,
+          "headingPath": [
+            "14. Patterns"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:35:24.753Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

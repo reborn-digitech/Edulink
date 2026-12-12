@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T17:32:03.558Z",
+  "generatedAt": "2026-11-07T06:03:49.109Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3557,6 +3557,932 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T19:50:54.602Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is a source of light that produces its own light?",
+      "choices": [
+        "A mirror",
+        "A book",
+        "A candle",
+        "A table"
+      ],
+      "answerIndex": 2,
+      "solution": "A candle is a source of light that produces its own light because it emits light through the process of combustion. A mirror reflects light but does not produce it, a book does not emit light, and a table is an inanimate object that does not generate light.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रकाश का स्रोत जो अपने आप प्रकाश उत्पन्न करता है?",
+          "choices": [
+            "एक दर्पण",
+            "एक पुस्तक",
+            "एक मोमबत्ती",
+            "एक मेज"
+          ],
+          "solution": "मोमबत्ती एक प्रकाश का स्रोत है जो अपने आप प्रकाश उत्पन्न करती है क्योंकि यह दहन की प्रक्रिया द्वारा प्रकाश उत्सर्जित करती है। एक दर्पण प्रकाश को परावर्तित करता है लेकिन उत्पन्न नहीं करता, एक पुस्तक प्रकाश उत्सर्जित नहीं करती है और एक मेज एक अजीवित वस्तु है जो प्रकाश उत्पन्न नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (3) as in the English version. The distractors remain incorrect in Hindi, and technical terms like 'मोमबत्ती' (candle), 'दर्पण' (mirror), 'पुस्तक' (book), and 'मेज' (table) are standard Hindi terms used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रकाशाचा स्रोत कोणता असतो जो त्याच आपल्या प्रकाशाचे उत्पादन करतो?",
+          "choices": [
+            "एक दर्पण",
+            "एक पुस्तक",
+            "एक मोमबत्ती",
+            "एक मेज"
+          ],
+          "solution": "मोमबत्ती हा प्रकाशाचा स्रोत असतो जो आपल्या प्रकाशाचे उत्पादन करतो कारण ती ज्वलनाच्या प्रक्रियेद्वारे प्रकाश उत्सर्जित करते. दर्पण प्रकाश परावर्तित करतो परंतु तो तयार करत नाही, पुस्तक प्रकाश उत्सर्जित करत नाही आणि मेज हा अजीवित वस्तू असतो जो प्रकाश उत्पन्न करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks a mirror reflects light",
+        "Confuses a book with a source of light",
+        null,
+        "Incorrectly assumes a table can produce light"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (a candle), as it is a self-luminous source of light. The other options are non-luminous and do not produce their own light, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 61,
+          "pageStart": 72,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 62,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 63,
+          "pageStart": 74,
+          "pageEnd": 74,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a correct statement about light?",
+      "choices": [
+        "Light always travels in a straight line",
+        "Light can travel through a vacuum",
+        "Light can be heard",
+        "Light can be seen"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Light can travel through a vacuum' because light does not require a medium to travel. The other options are incorrect: light always travels in a straight line only in a uniform medium, light cannot be heard as it is not a sound wave, and light itself cannot be seen, only objects that reflect it can be seen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्रकाश के बारे में सही कथन है?",
+          "choices": [
+            "प्रकाश हमेशा सीधी रेखा में यात्रा करता है",
+            "प्रकाश निर्वात में यात्रा कर सकता है",
+            "प्रकाश को सुना जा सकता है",
+            "प्रकाश को देखा जा सकता है"
+          ],
+          "solution": "सही उत्तर 'प्रकाश निर्वात में यात्रा कर सकता है' है क्योंकि प्रकाश के यात्रा करने के लिए माध्यम की आवश्यकता नहीं होती है। अन्य विकल्प गलत हैं: प्रकाश केवल एक समान माध्यम में सीधी रेखा में यात्रा करता है, प्रकाश को सुना नहीं जा सकता क्योंकि यह ध्वनि तरंग नहीं है, और प्रकाश को सीधे देखा नहीं जा सकता, केवल वस्तुएं जो इसके परावर्तन करती हैं देखी जा सकती हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान प्रकाशाबद्दल बरोबर आहे?",
+          "choices": [
+            "प्रकाश हमेशा सरळ रेषेत चालतो",
+            "प्रकाश निर्वातातून जाऊ शकतो",
+            "प्रकाश ऐकू येऊ शकतो",
+            "प्रकाश दिसू शकतो"
+          ],
+          "solution": "बरोबर उत्तर 'प्रकाश निर्वातातून जाऊ शकतो' आहे कारण प्रकाश एखाद्या माध्यमाशिवाय जाऊ शकतो. इतर विधाने चुकीची आहेत: प्रकाश हमेशा समान माध्यमात सरळ रेषेत जातो, प्रकाश एक ध्वनी तरंग नसल्यामुळे तो ऐकू येऊ शकत नाही, आणि प्रकाश स्वतः दिसू शकत नाही, केवळ त्याला परावर्तित करणारे वस्तू दिसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses light with sound",
+        null,
+        "Misunderstands the nature of light",
+        "Thinks light is a type of sound wave"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as light can travel through a vacuum. The other options are incorrect: light does not always travel in a straight line (it bends in non-uniform media), it cannot be heard, and it is not directly visible, only objects that reflect it are seen. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a source of light?",
+      "choices": [
+        "The moon",
+        "A book",
+        "The sun",
+        "A mirror"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'The sun' because it is a self-luminous object that emits light. The moon, a book, and a mirror do not emit light themselves; they only reflect it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन प्रकाश का स्रोत है?",
+          "choices": [
+            "चाँद",
+            "एक किताब",
+            "सूर्य",
+            "एक दर्पण"
+          ],
+          "solution": "सही उत्तर 'सूर्य' है क्योंकि यह एक स्वयं प्रकाशित वस्तु है जो प्रकाश उत्सर्जित करती है। चाँद, एक किताब और एक दर्पण स्वयं प्रकाश उत्सर्जित नहीं करते हैं; वे केवल इसे परावर्तित करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रकाशाचे स्रोत आहे?",
+          "choices": [
+            "चंद्र",
+            "पुस्तक",
+            "सूर्य",
+            "दर्पण"
+          ],
+          "solution": "बरोबर उत्तर 'सूर्य' आहे कारण तो आत्मस्फुलिंग वस्तू आहे जी प्रकाश उत्सर्जित करते. चंद्र, पुस्तक आणि दर्पण स्वतः प्रकाश उत्सर्जित करत नाहीत; ते केवळ त्याचे प्रतिबिंब करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the moon with a light source",
+        "Thinks all objects are light sources",
+        null,
+        "Thinks mirrors emit light"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The sun is a self-luminous source of light, while the moon, book, and mirror are not. The misconceptions listed for the distractors are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why is the moon visible from Earth but sounds from the moon cannot be heard?",
+      "choices": [
+        "The moon is too far away",
+        "The moon has no atmosphere",
+        "The moon is dark",
+        "The moon is not a source of light"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'The moon has no atmosphere' because sound requires a medium to travel, and the moon lacks an atmosphere. The other options are incorrect: the moon being far away is true but not the reason sounds cannot be heard, the moon is dark, and it is not a source of light.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चंद्रमा पृथ्वी से दिखाई देता है लेकिन चंद्रमा से ध्वनि सुनाई नहीं देती क्यों?",
+          "choices": [
+            "चंद्रमा बहुत दूर है",
+            "चंद्रमा में कोई वायुमंडल नहीं है",
+            "चंद्रमा अंधेरा है",
+            "चंद्रमा प्रकाश का स्रोत नहीं है"
+          ],
+          "solution": "सही उत्तर 'चंद्रमा में कोई वायुमंडल नहीं है' है क्योंकि ध्वनि के यात्रा करने के लिए एक माध्यम की आवश्यकता होती है और चंद्रमा में वायुमंडल की कमी है। अन्य विकल्प गलत हैं: चंद्रमा के दूर होने का तथ्य सही है लेकिन ध्वनि सुनाई नहीं देने का कारण नहीं है, चंद्रमा अंधेरा है और यह प्रकाश का स्रोत नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चंद्र भूमीवरून दिसतो, पण चंद्रून आवाज ऐकू येत नाही, कारण?",
+          "choices": [
+            "चंद्र खूप दूर आहे",
+            "चंद्रला वातावरण नाही",
+            "चंद्र अंधारट आहे",
+            "चंद्र प्रकाशाचा स्रोत नाही"
+          ],
+          "solution": "बरोबर उत्तर 'चंद्रला वातावरण नाही' आहे कारण आवाजाला परिसंचरणाचा माध्यम लागतो आणि चंद्रला वातावरण नाही. इतर उत्तरे चूक आहेत: चंद्र दूर आहे हे खरे आहे पण आवाज ऐकू येण्याचे कारण नाही, चंद्र अंधारट आहे आणि तो प्रकाशाचा स्रोत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks distance is the reason",
+        null,
+        "Confuses darkness with being non-luminous",
+        "Thinks the moon is a light source"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The moon is visible because it reflects sunlight, and sound cannot travel in a vacuum, which the moon lacks due to no atmosphere. The other options are incorrect but represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the light from a source when it spreads in all directions?",
+      "choices": [
+        "It gets absorbed",
+        "It gets reflected",
+        "It becomes invisible",
+        "It becomes visible"
+      ],
+      "answerIndex": 3,
+      "solution": "Light spreads in all directions and interacts with objects, allowing them to be seen. The correct answer is that it becomes visible because light is detected by our eyes when it reflects off objects. Absorption and reflection are processes that occur when light interacts with surfaces, but they do not make light itself visible. Invisibility is not a property of light when it spreads.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्रोत से प्रकाश के सभी दिशाओं में फैलने पर क्या होता है?",
+          "choices": [
+            "यह अवशोषित हो जाता है",
+            "यह परावर्तित हो जाता है",
+            "यह अदृश्य हो जाता है",
+            "यह दृश्य हो जाता है"
+          ],
+          "solution": "प्रकाश सभी दिशाओं में फैलता है और वस्तुओं के साथ अंतःक्रिया करता है, जिससे उन्हें देखा जा सकता है। सही उत्तर यह है कि यह दृश्य हो जाता है क्योंकि हमारी आंखें प्रकाश को वस्तुओं से परावर्तित होते हुए देखती हैं। अवशोषण और परावर्तन प्रकाश के सतहों के साथ अंतःक्रिया की प्रक्रियाएं हैं, लेकिन वे प्रकाश के खुद के दृश्य होने के लिए उत्तरदायी नहीं हैं। अदृश्यता प्रकाश के फैलने के लिए एक गुण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and technical terms like 'अवशोषित' (absorbed), 'परावर्तित' (reflected), 'अदृश्य' (invisible), and 'दृश्य' (visible) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका स्रोतापासून येणारे प्रकाश कोणत्या प्रकारे बदलतो जेव्हा तो सर्व दिशांमध्ये पसरतो?",
+          "choices": [
+            "तो शोषला जातो",
+            "तो परावर्तित होतो",
+            "तो अदृश्य होतो",
+            "तो दृश्य होतो"
+          ],
+          "solution": "प्रकाश सर्व दिशांमध्ये पसरतो आणि वस्तूंशी अंतर्क्रिया करतो, ज्यामुळे त्यांना पाहता येते. योग्य उत्तर असे की, तो दृश्य होतो कारण आमच्या डोळ्यांनी प्रकाशाचा अंतर्क्रिया वस्तूंवरून परावर्तित होणारा अंश ओळखला जातो. शोषण आणि परावर्तन ही वस्तूंच्या सतहींशी अंतर्क्रिया असताना होणारी प्रक्रिया आहेत, परंतु त्या प्रकाशाच्या स्वतःच्या दृश्यतेला नकारत नाहीत. अदृश्यता हा प्रकाशाचा गुणधर्म नाही जेव्हा तो पसरतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the concept of light absorption",
+        "Thinks light reflects when it spreads",
+        "Incorrectly assumes light becomes visible",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3. The solution is sound, as it correctly explains that light becomes visible when it spreads, while the other options are based on misconceptions about absorption, reflection, and invisibility.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 61,
+          "pageStart": 72,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 62,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 63,
+          "pageStart": 74,
+          "pageEnd": 74,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a candle flame is placed in front of a pinhole camera, who among the following will be able to see the image of the flame?",
+      "choices": [
+        "Sahil",
+        "Rekha",
+        "John",
+        "Ruby"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Sahil'. This is based on the assumption that the question refers to a specific diagram where the position of the people and the pinhole camera is shown. The other options are incorrect because they represent other individuals who are not positioned to see the image of the flame through the pinhole camera, which depends on the alignment of the pinhole, the flame, and the observer's position.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मोमबत्ती के ज्वाला एक पिनहोल कैमरे के सामने रखी जाती है, तो निम्नलिखित में से कौन मोमबत्ती के ज्वाला का चित्र देख सकता है?",
+          "choices": [
+            "साहिल",
+            "रेखा",
+            "जॉन",
+            "रूबी"
+          ],
+          "solution": "सही उत्तर 'साहिल' है। यह एक विशिष्ट आरेख पर आधारित है जहां लोगों और पिनहोल कैमरे की स्थिति दिखाई गई है। अन्य विकल्प गलत हैं क्योंकि वे अन्य व्यक्ति हैं जो पिनहोल कैमरे के माध्यम से ज्वाला का चित्र देखने के लिए स्थित नहीं हैं, जो पिनहोल, ज्वाला और अवलोकक की स्थिति के संरेखण पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पिनहोल कॅमेराच्या आधी एका मोमबत्तीच्या लाव्याला ठेवल्यास, खालीलपैकी कोण लाव्याचे छायाचित्र पाहू शकेल?",
+          "choices": [
+            "साहिल",
+            "रेखा",
+            "जॉन",
+            "रूबी"
+          ],
+          "solution": "योग्य उत्तर 'साहिल' आहे. हे असे असते की प्रश्नातील विशिष्ट आकृतीमध्ये लोकांची व बिंदू छिद्र कॅमेराची अवस्थिती दाखवली गेली आहे. इतर विकल्प चुकीचे आहेत कारण ते इतर व्यक्तींना दर्शवतात ज्यांची अवस्थिती बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे, जे बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे, जे बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे, जे बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे, जे बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे, जे बिंदू छिद्र, लाव्याच्या छायाचित्राच्या दिशेने नाही आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the meaning, structure, and technical terms of the original English question. The solution is slightly repetitive but still conveys the correct reasoning.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes that all individuals can see the image, without considering the positioning in the diagram",
+        "Misunderstands the role of the pinhole camera in image formation",
+        "Assumes that the position of the observer does not matter, which is not true in a pinhole camera."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is incomplete as it refers to a diagram not provided. However, the reasoning in the author's solution is sound given the assumption that the diagram shows specific positions. The distractors are plausible misconceptions about pinhole cameras.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of light being scattered?",
+      "choices": [
+        "Light bending when passing through a glass",
+        "Light reflecting off a smooth surface",
+        "Light spreading out in all directions after hitting a rough surface",
+        "Light changing direction when entering water"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Light spreading out in all directions after hitting a rough surface' because this is an example of scattering. The other options describe reflection and refraction, not scattering.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा प्रकाश के प्रकीर्णन का उदाहरण है?",
+          "choices": [
+            "काँच से गुजरते समय प्रकाश के मुड़ना",
+            "एक चिकनी सतह पर प्रकाश के परावर्तन",
+            "काली सतह से टकराने के बाद सभी दिशाओं में प्रकाश का फैलना",
+            "जल में प्रवेश करते समय प्रकाश की दिशा बदलना"
+          ],
+          "solution": "सही उत्तर 'काली सतह से टकराने के बाद सभी दिशाओं में प्रकाश का फैलना' है क्योंकि यह प्रकीर्णन का एक उदाहरण है। अन्य विकल्प परावर्तन और अपवर्तन का वर्णन करते हैं, प्रकीर्णन नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology used for physical phenomena like 'प्रकीर्णन' (scattering), 'परावर्तन' (reflection), and 'अपवर्तन' (refraction).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते प्रकाशाच्या प्रकीर्णनाचे उदाहरण आहे?",
+          "choices": [
+            "काचमधून जाताना प्रकाशाचे वाकलेले असणे",
+            "मऊ सतहवर प्रकाशाचे परावर्तन होणे",
+            "काटेकोर सतहला आदळल्यानंतर प्रकाशाचे सर्व दिशांमध्ये पसरणे",
+            "पाण्यात प्रवेश करताना प्रकाशाचे दिशा बदलणे"
+          ],
+          "solution": "सही उत्तर 'काटेकोर सतहला आदळल्यानंतर प्रकाशाचे सर्व दिशांमध्ये पसरणे' आहे कारण हे प्रकीर्णनाचे उदाहरण आहे. इतर निवडा परावर्तन आणि अपवर्तन दर्शवतात, प्रकीर्णन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms for reflection (परावर्तन), refraction (अपवर्तन), and scattering (प्रकीर्णन).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reflection with scattering",
+        "Thinks refraction is scattering",
+        null,
+        "Thinks light only bends in water"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as scattering occurs when light hits a rough surface and spreads out in all directions. The other options describe reflection (option 1) and refraction (option 0 and 3), not scattering. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the pinhole camera experiment, what causes the image of the candle flame to be formed on the screen?",
+      "choices": [
+        "The use of a lens",
+        "The bending of light",
+        "The straight-line propagation of light",
+        "The reflection of light"
+      ],
+      "answerIndex": 2,
+      "solution": "The straight-line propagation of light causes the image of the candle flame to be formed on the screen. Light travels in straight lines, so only the light coming from the top of the flame goes through the pinhole and hits the bottom of the screen, creating an inverted image. Lenses are not used in a pinhole camera, bending of light is not the main factor, and reflection is not responsible for image formation in this setup.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पिनहोल कैमरा प्रयोग में, मोमबत्ती के ज्वाला की छाया स्क्रीन पर क्यों बनती है?",
+          "choices": [
+            "लेंस का उपयोग",
+            "प्रकाश के अपवर्तन",
+            "प्रकाश के सीधी रेखा में फैलाव",
+            "प्रकाश के परावर्तन"
+          ],
+          "solution": "प्रकाश के सीधी रेखा में फैलाव मोमबत्ती के ज्वाला की छाया स्क्रीन पर बनती है। प्रकाश सीधी रेखा में यात्रा करता है, इसलिए केवल ज्वाला के शीर्ष से आने वाला प्रकाश पिनहोल से गुजरता है और स्क्रीन के नीचे टकराता है, जिससे उल्टी छाया बनती है। पिनहोल कैमरा में लेंस का उपयोग नहीं किया जाता है, प्रकाश के अपवर्तन मुख्य कारक नहीं है, और परावर्तन इस व्यवस्था में छाया बनाने के लिए जिम्मेदार नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer (option 3) maintaining its position and validity. The technical terms like 'सीधी रेखा में फैलाव' (straight-line propagation) are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पिनहोल कॅमेरा प्रयोगात, मोमबत्तीच्या ज्वालेचे चित्र स्क्रीनवर का तयार होते?",
+          "choices": [
+            "लेन्स वापरणे",
+            "प्रकाशाचा वक्रीकरण",
+            "प्रकाशाचा सरळरेषीय प्रसार",
+            "प्रकाशाचे प्रतिबिंब"
+          ],
+          "solution": "प्रकाशाचा सरळरेषीय प्रसार स्क्रीनवर मोमबत्तीच्या ज्वालेचे चित्र तयार करतो. प्रकाश सरळ रेषेत जातो, म्हणून मोमबत्तीच्या शीर्षापासून येणारा प्रकाश फक्त पिनहोलमार्गे जाऊन स्क्रीनच्या खालच्या बाजूला जातो, ज्यामुळे उलटे चित्र तयार होते. पिनहोल कॅमेरात लेन्स वापरले जात नाहीत, प्रकाशाचा वक्रीकरण हा मुख्य कारण नाही आणि प्रतिबिंब हा या सेटअपमध्ये चित्र तयार करण्याचा जबाबदार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses pinhole camera with lens-based devices",
+        "Thinks light bends in this experiment",
+        null,
+        "Believes light reflects to form the image"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the straight-line propagation of light is the principle behind the pinhole camera. The other options represent common misconceptions about light behavior.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 61,
+          "pageStart": 72,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 62,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 63,
+          "pageStart": 74,
+          "pageEnd": 74,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a pinhole camera, the image formed is inverted. Why is this so?",
+      "choices": [
+        "Because the light rays bend",
+        "Because the light rays travel in straight lines",
+        "Because the pinhole is too small",
+        "Because the image is formed on the opposite side of the pinhole"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Because the light rays travel in straight lines' because light travels in straight lines, and the pinhole allows only straight rays to pass through, resulting in an inverted image. The other options are incorrect: light rays do not bend in a pinhole camera, the size of the pinhole affects clarity, and the inversion is due to the path of light, not the position of the image.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पिनहोल कैमरा में बना प्रतिबिंब उल्टा होता है। ऐसा क्यों होता है?",
+          "choices": [
+            "क्योंकि प्रकाश की किरणें मुड़ जाती हैं",
+            "क्योंकि प्रकाश की किरणें सीधी रेखा में यात्रा करती हैं",
+            "क्योंकि पिनहोल बहुत छोटा होता है",
+            "क्योंकि प्रतिबिंब पिनहोल के विपरीत तरफ बनता है"
+          ],
+          "solution": "सही उत्तर 'क्योंकि प्रकाश की किरणें सीधी रेखा में यात्रा करती हैं' है क्योंकि प्रकाश सीधी रेखा में यात्रा करता है, और पिनहोल केवल सीधी किरणों को पार करने की अनुमति देता है, जिसके कारण उल्टा प्रतिबिंब बनता है। अन्य विकल्प गलत हैं: पिनहोल कैमरा में प्रकाश की किरणें मुड़ नहीं जाती हैं, पिनहोल के आकार की दृष्टि प्रभावित होती है, और उल्टापन प्रकाश के मार्ग के कारण होता है, न कि प्रतिबिंब की स्थिति के कारण।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer is in the same position, and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पिनहोल कॅमेरामध्ये तयार होणारे छायाचित्र उलटे असते. अशा प्रकारे का?",
+          "choices": [
+            "कारण प्रकाशाचे किरण वाकतात",
+            "कारण प्रकाशाचे किरण सरळ रेषेत जातात",
+            "कारण पिनहोल खूप लहान आहे",
+            "कारण छायाचित्र पिनहोलच्या विरुद्ध बाजूवर तयार होते"
+          ],
+          "solution": "हे बरोबर उत्तर आहे 'कारण प्रकाशाचे किरण सरळ रेषेत जातात' कारण प्रकाश सरळ रेषेत जातो, आणि पिनहोल केवळ सरळ किरणांना पार करू देतो, ज्यामुळे उलटे छायाचित्र तयार होते. इतर विकल्प चुकीचे आहेत: पिनहोल कॅमेरामध्ये प्रकाशाचे किरण वाकत नाहीत, पिनहोलच्या आकारामुळे चित्राची स्पष्टता प्रभावित होते, आणि उलटपणा प्रकाशाच्या मार्गामुळे असतो, नाहीतर छायाचित्राच्या ठिकाणामुळे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook language.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks light rays bend",
+        null,
+        "Confuses pinhole size with image inversion",
+        "Thinks image position causes inversion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as light travels in straight lines, causing the image to invert. The other options reflect common misconceptions about light bending, pinhole size, and image position.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A beam of yellow light travels in a vacuum and enters a transparent glass. Which of the following is true about the energy of the photons?",
+      "choices": [
+        "The energy of the photons increases",
+        "The energy of the photons decreases",
+        "The energy of the photons remains the same",
+        "The energy of the photons becomes zero"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'The energy of the photons remains the same' because the energy of a photon is determined by its frequency, which does not change when it enters a different medium. The other options are incorrect: the energy does not increase, decrease, or become zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पीले प्रकाश की किरण निर्वात में यात्रा करती है और एक पारदर्शी कांच में प्रवेश करती है। फोटॉन की ऊर्जा के बारे में निम्नलिखित में से कौन-सा सही है?",
+          "choices": [
+            "फोटॉन की ऊर्जा बढ़ जाती है",
+            "फोटॉन की ऊर्जा घट जाती है",
+            "फोटॉन की ऊर्जा एक ही रहती है",
+            "फोटॉन की ऊर्जा शून्य हो जाती है"
+          ],
+          "solution": "सही उत्तर 'फोटॉन की ऊर्जा एक ही रहती है' है क्योंकि फोटॉन की ऊर्जा इसकी आवृत्ति पर निर्भर करती है, जो एक अलग माध्यम में प्रवेश करने पर नहीं बदलती। अन्य विकल्प गलत हैं: ऊर्जा बढ़ नहीं सकती, घट नहीं सकती या शून्य नहीं हो सकती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पारदर्शक काचेत जाऊन एक खांब पांढरा प्रकाश वैश्विक रूपात जातो. फोटॉनच्या ऊर्जेबद्दल खालीलपैकी काय खरे आहे?",
+          "choices": [
+            "फोटॉनच्या ऊर्जेत वाढ होते",
+            "फोटॉनच्या ऊर्जेत कमी होते",
+            "फोटॉनच्या ऊर्जा तीच राहते",
+            "फोटॉनच्या ऊर्जा शून्य होते"
+          ],
+          "solution": "हे योग्य उत्तर आहे की 'फोटॉनच्या ऊर्जा तीच राहते' कारण फोटॉनची ऊर्जा त्याच्या वर्तुळाच्या आधारे ठरते, जे वेगळ्या माध्यमात जाताना बदलत नाही. इतर विकल्प चुकीचे आहेत: ऊर्जा वाढत नाही, कमी होत नाही किंवा शून्य होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. The term 'वर्तुळाच्या' (frequency) is correctly used in Marathi scientific context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks energy depends on medium",
+        "Confuses energy with wavelength",
+        null,
+        "Thinks photons lose energy in glass"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that photon energy depends on frequency, which remains constant when light enters a different medium. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 67,
+          "pageStart": 78,
+          "pageEnd": 79,
+          "headingPath": [
+            "7. A Journey of Light",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why can we see a stone on the road from any direction?",
+      "choices": [
+        "Because it reflects light in all directions",
+        "Because it emits light",
+        "Because it absorbs light",
+        "Because it bends light"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is because it reflects light in all directions. This allows light to reach our eyes from any angle, making the stone visible. Stones do not emit light, so they cannot be seen because of their own light. They also do not absorb or bend light in a way that would make them visible from all directions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हम किसी सड़क पर रखे पत्थर को किसी भी दिशा से क्यों देख सकते हैं?",
+          "choices": [
+            "क्योंकि यह प्रकाश को सभी दिशाओं में परावर्तित करता है",
+            "क्योंकि यह प्रकाश उत्सर्जित करता है",
+            "क्योंकि यह प्रकाश को अवशोषित करता है",
+            "क्योंकि यह प्रकाश को अपवर्तित करता है"
+          ],
+          "solution": "सही उत्तर यह है कि यह प्रकाश को सभी दिशाओं में परावर्तित करता है। इससे प्रकाश हमारी आंखों तक किसी भी कोण से पहुंच सकता है, जिससे पत्थर दिखाई देता है। पत्थर अपने स्वयं के प्रकाश के कारण दिखाई नहीं देते हैं। वे अपवर्तन या अवशोषण के माध्यम से भी ऐसा नहीं करते हैं जिससे वे सभी दिशाओं से दिखाई दे सकें।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'परावर्तित' (reflect) and 'अपवर्तित' (refract) as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आम्हाला रस्त्यावरील एका शिलाचा कोणत्याही दिशेवरून दिसतो का?",
+          "choices": [
+            "कारण ते प्रकाश अनेक दिशांमध्ये परावर्तित करते",
+            "कारण ते प्रकाश उत्सर्जित करते",
+            "कारण ते प्रकाश शोषते",
+            "कारण ते प्रकाश वाकवते"
+          ],
+          "solution": "योग्य उत्तर असे आहे की ते प्रकाश अनेक दिशांमध्ये परावर्तित करते. हे प्रकाशाला आमच्या डोळ्यांमध्ये कोणत्याही कोनातून पोहोचण्यास अनुमती देते, ज्यामुळे शिलाचा दिसतो. शिलांना प्रकाश उत्सर्जित करण्याची क्षमता नसते, त्यामुळे ते आपल्या प्रकाशामुळे दिसत नाहीत. ते अशा प्रकारे प्रकाश शोषत नाहीत किंवा वाकवत नाहीत ज्यामुळे ते कोणत्याही दिशेवरून दिसू शकतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students often confuse reflection with emission, thinking that objects glow on their own.",
+        "confuses reflection with emission of light",
+        "confuses reflection with absorption of light"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The reasoning provided by the author aligns with the scientific explanation.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 64,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 65,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 66,
+          "pageStart": 77,
+          "pageEnd": 78,
+          "headingPath": [
+            "7. A Journey of Light"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:03:49.109Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

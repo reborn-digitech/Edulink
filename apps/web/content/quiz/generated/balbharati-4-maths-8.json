@@ -1,0 +1,391 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 8 — Multiplication",
+  "name": "Multiplication",
+  "slug": "balbharati-maths-4-multiplication",
+  "summary": "This chapter teaches how to multiply numbers using different methods and examples.",
+  "position": 8,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 8 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 8 - गुणा",
+      "summary": "इस अध्याय में संख्याओं को विभिन्न विधियों और उदाहरणों के साथ गुणा करना सिखाया जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 8 - गुणाकार",
+      "summary": "हा अध्याय संख्यांचे विविध पद्धती आणि उदाहरणांच्या माध्यमातून गुणाकार करण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T15:47:13.799Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the product of 8 × 7?",
+      "choices": [
+        "56",
+        "64",
+        "48",
+        "72"
+      ],
+      "answerIndex": 0,
+      "solution": "The product of 8 × 7 is 56, which is a basic multiplication fact. The other options are incorrect because they represent products of different multiplication problems, such as 8 × 8 = 64, 6 × 8 = 48, and 8 × 9 = 72.",
+      "checkExpr": "8*7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "8 × 7 का गुणनफल क्या है?",
+          "choices": [
+            "56",
+            "64",
+            "48",
+            "72"
+          ],
+          "solution": "8 × 7 का गुणनफल 56 है, जो एक मूलभूत गुणन तथ्य है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग गुणन समस्याओं के गुणनफल का प्रतिनिधित्व करते हैं, जैसे 8 × 8 = 64, 6 × 8 = 48 और 8 × 9 = 72।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "8 × 7 चा गुणाकार किती आहे?",
+          "choices": [
+            "56",
+            "64",
+            "48",
+            "72"
+          ],
+          "solution": "8 × 7 चा गुणाकार 56 आहे, जो एक बेसिक गुणाकार तथ्य आहे. इतर विकल्प चुकीचे आहेत कारण ते वेगवेगळ्या गुणाकार समस्यांचे गुणाकार दर्शवतात, उदाहरणार्थ 8 × 8 = 64, 6 × 8 = 48 आणि 8 × 9 = 72.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses 8 × 7 with 8 × 8",
+        "confuses 8 × 7 with 6 × 8",
+        "confuses 8 × 7 with 8 × 9"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward recall of a multiplication fact. The correct answer is 56, and the distractors are plausible common errors.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 42,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 43,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 44,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T15:47:13.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If 105 boxes of mangoes are kept in each tempo, how many boxes are kept in 6 tempos in all?",
+      "choices": [
+        "630",
+        "600",
+        "525",
+        "700"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the total number of boxes in 6 tempos, multiply 105 by 6, which equals 630. The other options are incorrect because they do not result from the correct multiplication of 105 by 6.",
+      "checkExpr": "105*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्रत्येक टेम्पो में 105 बॉक्स आम रखे जाते हैं, तो 6 टेम्पो में कुल कितने बॉक्स रखे जाते हैं?",
+          "choices": [
+            "630",
+            "600",
+            "525",
+            "700"
+          ],
+          "solution": "6 टेम्पो में बॉक्सों की कुल संख्या ज्ञात करने के लिए 105 को 6 से गुणा करें, जो 630 के बराबर है। अन्य विकल्प गलत हैं क्योंकि वे 105 के 6 से सही गुणन के परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "105 बॉक्स मांगो रोज एका टेम्पोमध्ये ठेवले जातात, तर 6 टेम्पोमध्ये एकूण किती बॉक्स ठेवले जातात?",
+          "choices": [
+            "630",
+            "600",
+            "525",
+            "700"
+          ],
+          "solution": "6 टेम्पोमध्ये एकूण बॉक्सची संख्या शोधण्यासाठी 105 ला 6 ने गुणाला, जे 630 च्या बरोबर येते. इतर विकल्प चुकीचे आहेत कारण ते 105 ला 6 ने बरोबर गुणाकार करून मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies 100 by 6 and adds 5 incorrectly",
+        "multiplies 100 by 6 and adds 50 incorrectly",
+        "multiplies 105 by 7 instead of 6"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct calculation is 105 × 6 = 630. The other options represent plausible errors, such as miscalculating the multiplication or using the wrong multiplier.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 42,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 43,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 44,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T15:47:13.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the weight of 1 sack of sugar is 53 kg, what is the weight of 46 such sacks?",
+      "choices": [
+        "2438 kg",
+        "2300 kg",
+        "2338 kg",
+        "2500 kg"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the total weight, multiply the weight of one sack by the number of sacks: 53 × 46 = 2438. The other options are incorrect because they result from different calculations or errors in multiplication.",
+      "checkExpr": "53*46",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 1 बैग चीनी का भार 53 किग्रा है, तो 46 ऐसे बैगों का भार क्या है?",
+          "choices": [
+            "2438 किग्रा",
+            "2300 किग्रा",
+            "2338 किग्रा",
+            "2500 किग्रा"
+          ],
+          "solution": "कुल भार ज्ञात करने के लिए, एक बैग के भार को बैगों की संख्या से गुणा करें: 53 × 46 = 2438। अन्य विकल्प गलत गणना या गुणा में त्रुटि के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1 साखळी ची वजन 53 किलोग्राम आहे, तर 46 अशा साखळ्यांचे वजन किती असेल?",
+          "choices": [
+            "2438 किलोग्राम",
+            "2300 किलोग्राम",
+            "2338 किलोग्राम",
+            "2500 किलोग्राम"
+          ],
+          "solution": "एका साखळीचे वजन 53 किलोग्राम असल्यास 46 साखळ्यांचे एकूण वजन शोधण्यासाठी 53 × 46 = 2438 गुणाकार करावा. इतर विकल्प चुकीचे आहेत कारण ते वेगवेगळ्या गणना किंवा गुणाकाराच्या चूकीमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies 50 by 46 and adds 30 incorrectly",
+        "multiplies 53 by 40 and adds 30 incorrectly",
+        "multiplies 50 by 50 and adds 300 incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct calculation is 53 × 46 = 2438. The distractors represent common errors in multiplication, such as incorrect breakdowns or addition errors.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 42,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 43,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 44,
+          "pageStart": 84,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T15:47:13.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the digits in a diagonal section of the multiplication grid add up to 15, how should the digit be handled?",
+      "choices": [
+        "Carry over 1 to the next diagonal section",
+        "Carry over 5 to the next diagonal section",
+        "Add 15 to the next diagonal section",
+        "Ignore the extra 5"
+      ],
+      "answerIndex": 0,
+      "solution": "If the digits in a diagonal section add up to 15, the correct action is to carry over 1 to the next diagonal section because 15 is greater than 10, and only the tens place is carried over. Carrying over 5 or adding 15 does not follow standard arithmetic rules for handling sums in diagonal sections. Ignoring the extra 5 would result in an incorrect total.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि गुणन जाल के विकर्णीय भाग में अंकों का योग 15 हो, तो अंक कैसे निपटाया जाना चाहिए?",
+          "choices": [
+            "अगले विकर्णीय भाग में 1 ले जाएं",
+            "अगले विकर्णीय भाग में 5 ले जाएं",
+            "अगले विकर्णीय भाग में 15 जोड़ें",
+            "अतिरिक्त 5 को अनदेखा करें"
+          ],
+          "solution": "यदि विकर्णीय भाग में अंकों का योग 15 हो, तो सही कार्रवाई अगले विकर्णीय भाग में 1 ले जाना है क्योंकि 15 दस के बराबर या अधिक है, और केवल दहाई के स्थान को ले जाया जाता है। 5 को ले जाना या 15 को जोड़ना सामान्य अंकगणितीय नियमों के अनुसार विकर्णीय भाग में योग के साथ नहीं होता है। अतिरिक्त 5 को अनदेखा करना असही कुल परिणाम के कारण होगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with no ambiguity or distortion.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर गुणाकार जादीच्या एका विकर्ण भागातील अंकांची बेरीज 15 असेल, तर अंक कसा व्यवहार करावा?",
+          "choices": [
+            "पुढील विकर्ण भागात 1 चा परिवहन करा",
+            "पुढील विकर्ण भागात 5 चा परिवहन करा",
+            "पुढील विकर्ण भागात 15 जोडा",
+            "उपलब्ध 5 चा अनादर करा"
+          ],
+          "solution": "जर एका विकर्ण भागातील अंकांची बेरीज 15 असेल, तर योग्य कृती पुढील विकर्ण भागात 1 चा परिवहन करणे आहे कारण 15 हा 10 पेक्षा मोठा आहे आणि केवळ दशकाचा अंक परिवहन केला जातो. 5 चा परिवहन किंवा 15 जोडणे मानक अंकगणितीय नियमांचे अनुसरण करत नाही. उपलब्ध 5 चा अनादर केल्यास असंपूर्ण एकूण येईल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "misunderstands the carrying rule",
+        "carries over the wrong digit",
+        "does not understand the concept of carrying"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as carrying over 1 from 15 follows the standard carrying rule. The other options reflect common misconceptions about how carrying works in multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 45,
+          "pageStart": 86,
+          "pageEnd": 86,
+          "headingPath": [
+            "8. Multiplication"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T15:47:13.799Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

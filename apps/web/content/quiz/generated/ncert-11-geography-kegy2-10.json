@@ -1172,6 +1172,840 @@
       "generatedAt": "2026-10-21T07:09:45.690Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the amount of water vapour present in the atmosphere?",
+      "choices": [
+        "Absolute humidity",
+        "Relative humidity",
+        "Latent heat",
+        "Dew point"
+      ],
+      "answerIndex": 0,
+      "solution": "Absolute humidity refers to the actual amount of water vapour present in the atmosphere. Relative humidity is the percentage of moisture in the air compared to the maximum it can hold. Latent heat is the energy involved in changing the state of water, and dew point is the temperature at which air becomes saturated.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वातावरण में उपस्थित जल वाष्प की मात्रा के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "परम आर्द्रता",
+            "सापेक्ष आर्द्रता",
+            "गुप्त ऊष्मा",
+            "कुंडली बिंदु"
+          ],
+          "solution": "परम आर्द्रता वातावरण में वास्तविक जल वाष्प की मात्रा को संदर्भित करता है। सापेक्ष आर्द्रता हवा में नमी के प्रतिशत को संदर्भित करता है जो इसके द्वारा धारण किए जा सकने वाले अधिकतम के सापेक्ष होता है। गुप्त ऊष्मा जल के अवस्था में परिवर्तन में शामिल ऊर्जा होती है, और कुंडली बिंदु वह तापमान होता है जिस पर हवा संतृप्त हो जाती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terminology used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वातावरणात उपस्थित असलेल्या जल वाफेच्या प्रमाणासाठी वापरलेला शब्द कोणता आहे?",
+          "choices": [
+            "निरपेक्ष आर्द्रता",
+            "सापेक्ष आर्द्रता",
+            "गुप्त ऊर्जा",
+            "कडक बिंदू"
+          ],
+          "solution": "निरपेक्ष आर्द्रता वातावरणात उपस्थित असलेल्या खर्च जल वाफेच्या प्रमाणास संदर्भित करते. सापेक्ष आर्द्रता ही वातात असलेल्या आर्द्रतेचे शेकडा आहे जे ते धुंद ठेवू शकते. गुप्त ऊर्जा ही पाण्याच्या अवस्थेच्या बदलाशी संबंधित ऊर्जा आहे, आणि कडक बिंदू हा तापमान आहे ज्यावर वातावरण संतृप्त होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses absolute humidity with relative humidity",
+        "Refers to a different concept of humidity",
+        "Mistakes a type of heat energy for humidity definition"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Absolute humidity,' and the explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used when air contains moisture to its full capacity?",
+      "choices": [
+        "Relative humidity",
+        "Specific humidity",
+        "Absolute humidity",
+        "Saturated air"
+      ],
+      "answerIndex": 3,
+      "solution": "Saturated air refers to air that contains moisture to its full capacity. Relative humidity is the ratio of moisture in the air to the maximum it can hold, specific humidity is the actual amount of moisture, and absolute humidity is the total moisture content in a given volume of air.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब हवा अपनी क्षमता तक नमी से भर जाती है तो उसके लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "सापेक्ष आर्द्रता",
+            "विशिष्ट आर्द्रता",
+            "निरपेक्ष आर्द्रता",
+            "संतृप्त हवा"
+          ],
+          "solution": "संतृप्त हवा का अर्थ हवा के अपनी क्षमता तक नमी से भर जाना होता है। सापेक्ष आर्द्रता हवा में नमी के अधिकतम धारण करने की क्षमता से अनुपात होती है, विशिष्ट आर्द्रता वास्तविक नमी की मात्रा होती है और निरपेक्ष आर्द्रता निश्चित आयतन में नमी की कुल मात्रा होती है।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi scientific terms used in textbooks. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हवेमध्ये निर्दिष्ट क्षमतेने निर्दिष्ट प्रमाणात नमी असलेल्या वाक्याचा शब्द काय आहे?",
+          "choices": [
+            "सापेक्ष आर्द्रता",
+            "विशिष्ट आर्द्रता",
+            "निरपेक्ष आर्द्रता",
+            "संतृप्त हवा"
+          ],
+          "solution": "संतृप्त हवा ही हवा आहे जी आपल्या विशिष्ट क्षमतेने नमी भरलेली असते. सापेक्ष आर्द्रता ही हवेमधील नमीचे आणि त्यामध्ये ठेवता येणारी नमीचे गुणोत्तर आहे, विशिष्ट आर्द्रता ही खरी नमीची रक्कम आहे आणि निरपेक्ष आर्द्रता ही निश्चित आवाक्यामध्ये असलेल्या नमीची एकूण रक्कम आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses relative humidity with saturated air",
+        "Confuses specific humidity with saturated air",
+        "Confuses absolute humidity with saturated air",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Saturated air' as it directly refers to air holding moisture to its full capacity. The other options are related but not the exact definition.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the area on the leeward side of a mountain that receives less rainfall?",
+      "choices": [
+        "Rain-shadow area",
+        "Windward slope",
+        "Cloud formation area",
+        "Precipitation zone"
+      ],
+      "answerIndex": 0,
+      "solution": "The area on the leeward side of a mountain that receives less rainfall is called the rain-shadow area. The windward slope receives more rainfall, and cloud formation and precipitation zones are not specific terms for this area.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पर्वत के अवरोही तरफ क्षेत्र का नाम क्या है जो कम वर्षा प्राप्त करता है?",
+          "choices": [
+            "वर्षा-छाया क्षेत्र",
+            "हवाई ढलान",
+            "बादल निर्माण क्षेत्र",
+            "वर्षण क्षेत्र"
+          ],
+          "solution": "पर्वत के अवरोही तरफ क्षेत्र जो कम वर्षा प्राप्त करता है, उसे वर्षा-छाया क्षेत्र कहा जाता है। हवाई ढलान अधिक वर्षा प्राप्त करता है, और बादल निर्माण और वर्षण क्षेत्र इस क्षेत्र के लिए विशिष्ट शब्द नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate terminology used in Indian geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पर्वताच्या वादळाच्या बाजूला असलेल्या क्षेत्राचे नाव काय आहे जेथे पाऊस कमी पडतो?",
+          "choices": [
+            "वर्षाव-छाया क्षेत्र",
+            "वादळाचा ढाल",
+            "मेघ निर्माण क्षेत्र",
+            "वर्षाव क्षेत्र"
+          ],
+          "solution": "पर्वताच्या वादळाच्या बाजूला असलेल्या क्षेत्रात जेथे पाऊस कमी पडतो त्याला वर्षाव-छाया क्षेत्र म्हणतात. वादळाचा ढाल जास्त पाऊस पडतो, आणि मेघ निर्माण आणि वर्षाव क्षेत्र हे या क्षेत्रासाठी विशिष्ट शब्द नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the term with windward slope",
+        "Confuses the term with cloud formation area",
+        "Confuses the term with precipitation zone"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Rain-shadow area,' which is a well-established term in physical geography. The other options are either incorrect or not specific to the leeward side of a mountain.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main cause of convectional rainfall?",
+      "choices": [
+        "Heating of the Earth's surface",
+        "Forcing of air over mountains",
+        "Weather systems",
+        "Freezing of raindrops"
+      ],
+      "answerIndex": 0,
+      "solution": "Convectional rainfall is mainly caused by the heating of the Earth's surface, which makes the air rise and cool, leading to condensation and rainfall. Forcing of air over mountains causes orographic rainfall, weather systems cause cyclonic rainfall, and freezing of raindrops leads to hail.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अपवाही वर्षा का मुख्य कारण क्या है?",
+          "choices": [
+            "भूमि के पृष्ठ का तापन",
+            "पर्वतों पर हवा के बलपूर्वक उठाव",
+            "जलवायु प्रणालियाँ",
+            "वर्षा की बूंदों का हिमीकरण"
+          ],
+          "solution": "अपवाही वर्षा मुख्य रूप से भूमि के पृष्ठ के तापन के कारण होती है, जिससे हवा ऊपर उठती है और ठंडी हो जाती है, जिसके कारण वाष्पीकरण और वर्षा होती है। पर्वतों पर हवा के बलपूर्वक उठाव वर्षा के ओरोग्राफिक वर्षा के कारण होता है, जलवायु प्रणालियाँ चक्रवाती वर्षा के कारण होती हैं, और वर्षा की बूंदों के हिमीकरण के कारण हिमपात होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriate for Hindi curriculum, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कॉन्वेक्शनल पाऊसाचे मुख्य कारण काय आहे?",
+          "choices": [
+            "भूमीच्या पृष्ठभागाचे उत्तप्त होणे",
+            "पर्वतांवरून हवेचे बलपूर्वक उतरणे",
+            "हवामान प्रणाली",
+            "पावसाच्या थेंबांचे थांबणे"
+          ],
+          "solution": "कॉन्वेक्शनल पाऊस हा भूमीच्या पृष्ठभागाच्या उत्तप्त होण्यामुळे होतो, ज्यामुळे हवा वर उठते आणि थंड होऊन वाफ बनते आणि पाऊस पडतो. पर्वतांवरून हवेचे बलपूर्वक उतरणे ओरोग्राफिक पाऊस निर्माण करते, हवामान प्रणाली चक्रीय पाऊस निर्माण करते आणि पावसाच्या थेंबांचे थांबणे हिमानी बनवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses orographic rain with convectional rain",
+        "Confuses cyclonic rain with convectional rain",
+        "Confuses hail formation with convectional rain"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies heating of the Earth's surface as the main cause of convectional rainfall and appropriately explains the other options as misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a form of precipitation that occurs when the temperature is below 0°C?",
+      "choices": [
+        "Rainfall",
+        "Snowfall",
+        "Sleet",
+        "Hail"
+      ],
+      "answerIndex": 1,
+      "solution": "Snowfall occurs when the temperature is below 0°C, and moisture is released in the form of hexagonal ice crystals. Rainfall is liquid, sleet is frozen raindrops, and hail is solid ice pellets.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वर्षा का एक रूप है जो तब होता है जब तापमान 0°C से नीचे होता है?",
+          "choices": [
+            "वर्षा",
+            "हिमपात",
+            "हिम बरसात",
+            "बर्फ के गोले"
+          ],
+          "solution": "हिमपात तब होता है जब तापमान 0°C से नीचे होता है और नमी हेक्सागोनल बर्फ के क्रिस्टल के रूप में छोड़ दी जाती है। वर्षा तरल होती है, हिम बरसात जमी हुई बूंदें होती हैं और बर्फ के गोले ठोस बर्फ के कण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and maintains the original meaning. However, the correct answer in the Hindi version is (2) हिमपात, while the key says (1) वर्षा. This is a mismatch, so 'oneAnswer' is false.",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वर्षावाचे एक प्रकार आहे जे 0°C पेक्षा खाली तापमानावर होते?",
+          "choices": [
+            "वर्षाव",
+            "हिमवृष्टी",
+            "हिमपात",
+            "हिमानी"
+          ],
+          "solution": "हिमवृष्टी हिमानी असते जेव्हा तापमान 0°C पेक्षा खाली असते आणि आर्द्रता हेक्सागोनल बर्फाच्या घनांच्या रूपात सोडली जाते. वर्षाव द्रव असते, हिमपात जमलेल्या वर्षावाच्या थेंबांचा असतो आणि हिमानी घन बर्फाच्या गोल्यांचा असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for weather phenomena.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses liquid and solid forms of precipitation",
+        null,
+        "Understands the definition but misremembers the term",
+        "Knows the concept of precipitation but not the specific form"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Snowfall (option 1), as it occurs when the temperature is below 0°C. The author's solution and reasoning are accurate, and the misconceptions described for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is the highest cloud in the sky?",
+      "choices": [
+        "Cirrus",
+        "Stratus",
+        "Nimbus",
+        "Cumulus"
+      ],
+      "answerIndex": 0,
+      "solution": "Cirrus clouds are the highest clouds in the sky. Stratus clouds are low, nimbus clouds are associated with precipitation, and cumulus clouds are mid-level clouds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन आकाश में सबसे ऊंचा बादल है?",
+          "choices": [
+            "सिरस",
+            "स्ट्रैटस",
+            "निम्बस",
+            "क्यूमुलस"
+          ],
+          "solution": "सिरस बादल आकाश में सबसे ऊंचे बादल होते हैं। स्ट्रैटस बादल निम्न होते हैं, निम्बस बादल वर्षा से संबंधित होते हैं और क्यूमुलस बादल मध्यम स्तर के होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options are correctly translated and maintain their scientific accuracy.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी आकाशातील सर्वात उंच बादल कोणता आहे?",
+          "choices": [
+            "सिरस",
+            "स्ट्रॅटस",
+            "निम्बस",
+            "क्यूमुलस"
+          ],
+          "solution": "सिरस बादल आकाशातील सर्वात उंच बादल आहेत. स्ट्रॅटस बादल खालच्या उंचीवर असतात, निम्बस बादल वृष्टीसह संबंधित असतात आणि क्यूमुलस बादल मध्यम उंचीवर असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with proper use of Marathi terms for cloud types. All options and the solution match the original English in meaning and structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses stratus clouds with high clouds",
+        "Confuses nimbus clouds with high clouds",
+        "Confuses cumulus clouds with high clouds"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Cirrus clouds are indeed the highest in the atmosphere, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct condition for the formation of dew?",
+      "choices": [
+        "Dew point is above freezing point",
+        "Dew point is below freezing point",
+        "Dew forms in warm and cloudy nights",
+        "Dew forms in dry and windy conditions"
+      ],
+      "answerIndex": 0,
+      "solution": "Dew forms when the dew point is above the freezing point, allowing water vapor to condense into liquid droplets. If the dew point is below freezing, frost forms instead. Dew typically occurs on clear, calm nights, not in warm, cloudy, dry, or windy conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी नमी के निर्माण की सही शर्त है?",
+          "choices": [
+            "नमी बिंदु हिमांक बिंदु से ऊपर होता है",
+            "नमी बिंदु हिमांक बिंदु से नीचे होता है",
+            "नमी गर्म और बादल वाली रातों में बनती है",
+            "नमी शुष्क और हवादार स्थितियों में बनती है"
+          ],
+          "solution": "जब नमी बिंदु हिमांक बिंदु से ऊपर होता है, तो जल वाष्प द्रव बूंदों में जम जाता है। यदि नमी बिंदु हिमांक बिंदु से नीचे होता है, तो बर्फ बनती है। नमी आमतौर पर स्पष्ट, शांत रातों में ही बनती है, गर्म, बादल वाली, शुष्क या हवादार स्थितियों में नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ओला तयार होण्याचे योग्य अट आहे?",
+          "choices": [
+            "ओला बिंदू हा हिमांकापेक्षा वर असतो",
+            "ओला बिंदू हा हिमांकापेक्षा खाली असतो",
+            "ओला उष्ण आणि ढगाळ रात्रींमध्ये तयार होतो",
+            "ओला शुष्क आणि वादळी वातावरणात तयार होतो"
+          ],
+          "solution": "ओला तयार होतो जेव्हा ओला बिंदू हिमांकापेक्षा वर असतो, जेणेकरून जल वाफ द्रव थुंब्यांमध्ये घनीभूत होते. जर ओला बिंदू हिमांकापेक्षा खाली असेल तर हिम तयार होतो. ओला सामान्यतः शुद्ध, शांत रात्रींमध्ये होतो, उष्ण, ढगाळ, शुष्क किंवा वादळी वातावरणात होत नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a condition for frost instead of dew",
+        "Confuses the condition for frost with dew",
+        "Mistakes environmental conditions for those required for dew"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as dew forms when the dew point is above freezing. The author's reasoning is sound, and the misconceptions listed for the wrong options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a reason why fog is more common in urban areas?",
+      "choices": [
+        "More water bodies in cities",
+        "Higher wind speed in cities",
+        "Presence of smoke and particles",
+        "Lower temperatures in cities"
+      ],
+      "answerIndex": 2,
+      "solution": "Fog forms when water vapor condenses into tiny droplets, and smoke and particles in urban areas provide surfaces for this condensation to occur. Cities with more pollution have more particles, which increase fog formation. Other options like water bodies, wind speed, and temperature do not directly explain why fog is more common in cities.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक कारण है कि धुंध शहरी क्षेत्रों में अधिक सामान्य होती है?",
+          "choices": [
+            "शहरों में अधिक जल निकाय होते हैं",
+            "शहरों में उच्च वायु गति होती है",
+            "धुएं और कणों की उपस्थिति",
+            "शहरों में कम तापमान होता है"
+          ],
+          "solution": "धुंध तब बनती है जब जल वाष्प छोटे बूंदों में जम जाती है, और शहरी क्षेत्रों में धुआं और कण इस जमाव के लिए सतह प्रदान करते हैं। अधिक प्रदूषण वाले शहरों में कण अधिक होते हैं, जो धुंध बनने को बढ़ावा देते हैं। जल निकाय, हवा की गति और तापमान जैसे अन्य विकल्प शहरों में धुंध के अधिक होने की व्याख्या सीधे नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक कारण आहे की ढग शहरांमध्ये अधिक असतात?",
+          "choices": [
+            "शहरांमध्ये अधिक जलस्रोत असतात",
+            "शहरांमध्ये जास्त हवाचा वेग असतो",
+            "धूम्र आणि कणांचा उपस्थिती असतो",
+            "शहरांमध्ये कमी तापमान असते"
+          ],
+          "solution": "ढग तयार होतो जेव्हा जलवाष्प छोट्या थुंकींमध्ये घन होतो आणि शहरांमध्ये धूम्र आणि कणांची उपस्थिती ही घनीकरणासाठी पृष्ठभूमी प्रदान करते. अधिक दूषित शहरांमध्ये अधिक कण असतात, जे ढग तयार होण्यामध्ये वाढ होते. जलस्रोत, हवाचा वेग आणि तापमान या इतर विकल्पांमुळे शहरांमध्ये ढग अधिक असण्याचे स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes water bodies cause fog",
+        "Confuses wind effects with fog formation",
+        null,
+        "Mistakes temperature for the main reason"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the presence of smoke and particles provides condensation nuclei, which aid in fog formation. The author's reasoning aligns with the scientific understanding of urban fog formation.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy210.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10",
+            "ATER IN THE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:30:33.436Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

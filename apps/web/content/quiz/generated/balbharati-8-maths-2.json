@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:03:48.306Z",
+  "generatedAt": "2026-11-07T18:43:00.611Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1015,6 +1015,348 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:06:14.025Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What are the lines that do not intersect each other called?",
+      "choices": [
+        "Perpendicular lines",
+        "Parallel lines",
+        "Intersecting lines",
+        "Skew lines"
+      ],
+      "answerIndex": 1,
+      "solution": "Parallel lines are the lines that do not intersect each other, as they remain the same distance apart and never meet. Perpendicular lines intersect at a 90° angle, intersecting lines cross each other at any angle, and skew lines are not in the same plane, so they neither intersect nor are parallel.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी रेखाएं एक दूसरे को काटती नहीं हैं?",
+          "choices": [
+            "लम्ब रेखाएं",
+            "समांतर रेखाएं",
+            "काटती हुई रेखाएं",
+            "तिर्यक रेखाएं"
+          ],
+          "solution": "समांतर रेखाएं वे रेखाएं होती हैं जो एक दूसरे को नहीं काटती हैं, क्योंकि वे एक ही दूरी पर रहती हैं और कभी मिलती नहीं हैं। लम्ब रेखाएं 90° के कोण पर एक दूसरे को काटती हैं, काटती हुई रेखाएं किसी भी कोण पर एक दूसरे को काटती हैं और तिर्यक रेखाएं एक ही समतल में नहीं होती हैं, इसलिए वे एक दूसरे को न तो काटती हैं और न ही समांतर होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi mathematics education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकमेकांना छेद करत नसलेल्या रेषांना काय म्हणतात?",
+          "choices": [
+            "लंब रेषा",
+            "समांतर रेषा",
+            "छेदक रेषा",
+            "विषम रेषा"
+          ],
+          "solution": "समांतर रेषा ह्या एकमेकांना छेद करत नसलेल्या रेषांना म्हणतात, कारण त्या समान अंतरावर राहतात आणि कधीही मिळत नाहीत. लंब रेषा 90° कोनात छेदतात, छेदक रेषा कोणत्याही कोनात छेदतात आणि विषम रेषा एका समतलात नसतात, म्हणून त्या छेदत नाहीत आणि समांतर देखील नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses parallel lines with perpendicular lines",
+        null,
+        "Confuses parallel lines with lines that cross each other",
+        "Confuses parallel lines with intersecting lines and skew lines"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic definitions. The correct answer is 'Parallel lines,' and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "2. Parallel lines and transversals"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Parallel lines and transversals"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Parallel lines and transversals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:43:00.611Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a pair of corresponding angles when a transversal intersects two parallel lines?",
+      "choices": [
+        "∠c and ∠e",
+        "∠b and ∠h",
+        "∠a and ∠e",
+        "∠d and ∠g"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is ∠a and ∠e. Corresponding angles are the angles that are in the same relative position at each intersection where a straight line crosses two others. The other options are incorrect because they represent other types of angles such as alternate interior angles or vertically opposite angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक ऐसा युग्म है जो दो समांतर रेखाओं के एक तिर्यक रेखा द्वारा काटे जाने पर संगत कोण है?",
+          "choices": [
+            "∠c और ∠e",
+            "∠b और ∠h",
+            "∠a और ∠e",
+            "∠d और ∠g"
+          ],
+          "solution": "सही उत्तर ∠a और ∠e है। संगत कोण वे कोण होते हैं जो दो रेखाओं के एक सीधी रेखा द्वारा काटे जाने पर प्रत्येक प्रतिच्छेदन पर समान सापेक्ष स्थिति में होते हैं। अन्य विकल्प गलत हैं क्योंकि वे अन्य प्रकार के कोण जैसे वैकल्पिक आंतरिक कोण या लंबवत विपरीत कोण प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक विधिनिष्ठ खुंटी दोन समांतर रेषांच्या छेदन बिंदू वरील एक जोडी असते?",
+          "choices": [
+            "∠c आणि ∠e",
+            "∠b आणि ∠h",
+            "∠a आणि ∠e",
+            "∠d आणि ∠g"
+          ],
+          "solution": "सही उत्तर ∠a आणि ∠e आहे. विधिनिष्ठ कोन हे कोन आहेत जे दोन रेषांच्या छेदन बिंदू वर एकाच सापेक्ष स्थितीत असतात. इतर विकल्प चुकीचे आहेत कारण ते विलोम आंतरिक कोन किंवा व्हर्टिकल विरुद्ध कोन यांचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses alternate interior angles with corresponding angles",
+        "Confuses vertically opposite angles with corresponding angles",
+        null,
+        "Confuses alternate interior angles with corresponding angles"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ∠a and ∠e, which are corresponding angles. The author's reasoning is accurate and matches the standard definition of corresponding angles. The distractors are correctly identified as common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Parallel lines and transversals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:43:00.611Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the diagram, line l is parallel to line m. If ∠x is 105°, what is the measure of ∠y?",
+      "choices": [
+        "75°",
+        "105°",
+        "180°",
+        "110°"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 75°. When a transversal intersects two parallel lines, the consecutive interior angles are supplementary, meaning they add up to 180°. So, ∠x + ∠y = 180°, which gives ∠y = 180° - 105° = 75°. The other options are incorrect because they do not match the properties of supplementary angles.",
+      "checkExpr": "180-105",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आरेख में, रेखा l रेखा m के समांतर है। यदि ∠x 105° है, तो ∠y का माप क्या है?",
+          "choices": [
+            "75°",
+            "105°",
+            "180°",
+            "110°"
+          ],
+          "solution": "सही उत्तर 75° है। जब एक तिर्यक रेखा दो समांतर रेखाओं को काटती है, तो अनुक्रमिक आंतरिक कोण पूरक होते हैं, जिसका अर्थ है कि वे 180° के बराबर होते हैं। अतः, ∠x + ∠y = 180°, जिसके परिणामस्वरूप ∠y = 180° - 105° = 75°। अन्य विकल्प गलत हैं क्योंकि वे पूरक कोणों के गुणों के अनुरूप नहीं हैं।",
+          "imageAlt": "दो समांतर रेखाएं l और m, जिन्हें एक तिर्यक रेखा t काटती है, l और t के कटाव बिंदु पर ∠x चिह्नित है, और m और t के कटाव बिंदु पर ∠y चिह्नित है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, रेख l समांतर आहे रेख m ला. जर ∠x 105° असेल, तर ∠y चे माप किती असेल?",
+          "choices": [
+            "75°",
+            "105°",
+            "180°",
+            "110°"
+          ],
+          "solution": "बरोबर उत्तर 75° आहे. जेव्हा एक छेदिका दोन समांतर रेषांना छेदते तेव्हा अनुक्रमिक आंतरिक कोन अतिरिक्त असतात, म्हणजेच त्यांची बेरीज 180° असते. म्हणून, ∠x + ∠y = 180°, जे ∠y = 180° - 105° = 75° देते. इतर विकल्प अतिरिक्त कोनांच्या गुणधर्मांच्या तुलनेत चुकीचे आहेत.",
+          "imageAlt": "दोन समांतर रेषा l आणि m, ज्यांना छेदिका t ने छेदले आहे, l आणि t च्या छेदनबिंदूवर ∠x चिन्हांकित केले आहे आणि m आणि t च्या छेदनबिंदूवर ∠y चिन्हांकित केले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two parallel lines l and m intersected by a transversal t, with angle x marked at the intersection of l and t, and angle y marked at the intersection of m and t.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "l"
+            },
+            {
+              "id": "B",
+              "x": 9,
+              "y": 1,
+              "label": "m"
+            },
+            {
+              "id": "C",
+              "x": 2,
+              "y": 5,
+              "label": "t"
+            },
+            {
+              "id": "D",
+              "x": 8,
+              "y": 5,
+              "label": "t"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "l"
+            },
+            {
+              "from": "C",
+              "to": "D",
+              "label": "m"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "kind": "line",
+              "label": "t"
+            },
+            {
+              "from": "B",
+              "to": "D",
+              "kind": "line",
+              "label": "t"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "C",
+              "to": "B",
+              "measure": 105,
+              "label": "x"
+            },
+            {
+              "vertex": "B",
+              "from": "A",
+              "to": "D",
+              "label": "y"
+            }
+          ]
+        },
+        "labels": {
+          "l": {
+            "en": "line l"
+          },
+          "m": {
+            "en": "line m"
+          },
+          "t": {
+            "en": "transversal t"
+          },
+          "x": {
+            "en": "angle x"
+          },
+          "y": {
+            "en": "angle y"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses corresponding angles with vertical angles, thinking that ∠x and ∠y are equal because they are in similar positions.",
+        "Confuses corresponding angles with consecutive interior angles",
+        "Confuses the sum of angles on a straight line with supplementary angles (which is 180°)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that ∠x and ∠y are consecutive interior angles, which are supplementary. The reasoning is sound and matches the key.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Parallel lines and transversals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T18:43:00.611Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

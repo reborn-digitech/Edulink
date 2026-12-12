@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T04:48:04.319Z",
+  "generatedAt": "2026-11-07T15:57:43.721Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1842,6 +1842,908 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T18:58:22.745Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of ultrasonic sound?",
+      "choices": [
+        "A dog's bark",
+        "A bat's call",
+        "A human voice",
+        "A flute's sound"
+      ],
+      "answerIndex": 1,
+      "solution": "A bat's call is an example of ultrasonic sound because it has a frequency higher than what humans can hear. Dog's bark, human voice, and flute's sound all have frequencies within the range of human hearing and are not ultrasonic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन अपरिस्पर्शी ध्वनि का उदाहरण है?",
+          "choices": [
+            "एक कुत्ते की खुराक",
+            "एक चमगादड़ की आवाज",
+            "एक मनुष्य की आवाज",
+            "एक बांसुरी की आवाज"
+          ],
+          "solution": "चमगादड़ की आवाज अपरिस्पर्शी ध्वनि का उदाहरण है क्योंकि इसकी आवृत्ति मनुष्यों द्वारा सुनी जा सकने वाली आवृत्ति से अधिक होती है। कुत्ते की खुराक, मनुष्य की आवाज और बांसुरी की आवाज सभी मनुष्यों के श्रवण परास में होती हैं और अपरिस्पर्शी नहीं होतीं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अल्ट्रासॉनिक आवाजाचे उदाहरण आहे?",
+          "choices": [
+            "एका कुत्र्याचा आवाज",
+            "एका बॅटचा आवाज",
+            "माणसाचा आवाज",
+            "एका बांगडीचा आवाज"
+          ],
+          "solution": "बॅटचा आवाज हा अल्ट्रासॉनिक आवाजाचा उदाहरण आहे कारण त्याची आवृत्ती माणसांनी ऐकू शकत नाही. कुत्र्याचा आवाज, माणसाचा आवाज आणि बांगडीचा आवाज यांची आवृत्ती माणसांच्या ऐकण्याच्या श्रेणीमध्ये असते आणि ते अल्ट्रासॉनिक नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses ultrasonic with audible sounds",
+        null,
+        "mistakenly assumes that all animal sounds are ultrasonic",
+        "incorrectly assumes that all human-produced sounds are ultrasonic"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (a bat's call), as bats use ultrasonic sounds for navigation. The other options are within the human audible range, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a sound that human beings cannot hear?",
+      "choices": [
+        "A dog's bark",
+        "A bat's call",
+        "A flute's note",
+        "A violin's note"
+      ],
+      "answerIndex": 1,
+      "solution": "Bats produce sounds with frequencies higher than 20,000 Hz, which are beyond the range of human hearing. Human hearing typically ranges from 20 Hz to 20,000 Hz, so sounds above this limit are inaudible. Dogs can hear higher frequencies than humans, so their barks are audible, while flutes and violins produce sounds within the human hearing range.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऐसी ध्वनि है जिसे मनुष्य नहीं सुन सकते?",
+          "choices": [
+            "एक कुत्ते की लाउड आवाज",
+            "एक बैट की आवाज",
+            "एक बांसुरी की ध्वनि",
+            "एक वायलिन की ध्वनि"
+          ],
+          "solution": "बैट ऐसी ध्वनि उत्पन्न करते हैं जिनकी आवृत्ति 20,000 हर्ट्ज से अधिक होती है, जो मनुष्य के श्रवण सीमा से बाहर होती है। मनुष्य के श्रवण की सामान्य सीमा 20 हर्ट्ज से 20,000 हर्ट्ज तक होती है, इसलिए इस सीमा से ऊपर की ध्वनियां अश्रव्य होती हैं। कुत्ते मनुष्यों की तुलना में अधिक आवृत्ति की ध्वनि सुन सकते हैं, इसलिए उनकी लाउड आवाज सुनाई देती है, जबकि बांसुरी और वायलिन द्वारा उत्पन्न ध्वनि मनुष्य के श्रवण सीमा के भीतर होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक ध्वनी आहे जो मानवांना ऐकता येत नाही?",
+          "choices": [
+            "एका कुत्र्याचा आवाज",
+            "एका बॅटचा आवाज",
+            "एका बांगडीचा नोटा",
+            "एका व्हायोलिनचा नोटा"
+          ],
+          "solution": "बॅट उच्च आवृत्तीच्या आवाजांचे उत्पादन करतात, जे मानवी ऐकण्याच्या परिसरापेक्षा जास्त असतात. मानवी ऐकण्याचा सामान्य परिसर 20 हर्ट्ज ते 20,000 हर्ट्ज असतो, त्यामुळे या सीमेपेक्षा जास्त आवृत्तीचे आवाज ऐकता येत नाहीत. कुत्र्यांना मानवांपेक्षा उच्च आवृत्ती ऐकता येते, म्हणून त्यांच्या आवाजांचे ऐकणे शक्य असते, तर बांगडी आणि व्हायोलिन द्वारे उत्पादित आवाज आवाज मानवी ऐकण्याच्या परिसरात असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the inaudible sound of a bat with the audible sound of a dog",
+        null,
+        "chooses an instrument sound that is within the audible range",
+        "chooses an instrument sound that is within the audible range"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as bats produce ultrasonic sounds above the human hearing range. The reasoning for the distractors is valid, as they reflect common misconceptions about audible ranges of different sounds.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the length of a pendulum is increased, what happens to its time period of oscillation?",
+      "choices": [
+        "It decreases",
+        "It increases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "The time period of a pendulum is directly related to the square root of its length, so increasing the length causes the period to increase. The other options do not align with the physical relationship between pendulum length and oscillation time. A longer pendulum swings more slowly, which means the time for each oscillation becomes longer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक लोलक की लंबाई बढ़ा दी जाए, तो इसके दोलन के समय अवधि पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह कम हो जाता है",
+            "यह बढ़ जाता है",
+            "यह समान रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "लोलक का समय अवधि इसकी लंबाई के वर्गमूल के सीधे संबंधित होता है, इसलिए लंबाई बढ़ाने से अवधि बढ़ जाती है। अन्य विकल्प लोलक की लंबाई और दोलन के समय के भौतिक संबंध के साथ मेल नहीं खाते। लंबा लोलक धीरे-धीरे झूलता है, जिसके कारण प्रत्येक दोलन के लिए समय अधिक हो जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका दोलकाची लांबी वाढवली जाते, तर त्याच्या दोलनाच्या कालावधीवर काय परिणाम होतो?",
+          "choices": [
+            "तो कमी होतो",
+            "तो वाढतो",
+            "तो एकसारखा रहातो",
+            "तो शून्य होतो"
+          ],
+          "solution": "दोलकाचा कालावधी त्याच्या लांबीच्या वर्गमूळाशी थेट निर्भर करतो, म्हणून लांबी वाढवल्याने कालावधी वाढतो. इतर विकल्प दोलकाच्या लांबी आणि दोलनाच्या वेळेमधील भौतिक संबंधाशी सुसंगत नाहीत. लांब दोलक जास्त धीमपणे दोलन करतो, ज्यामुळे प्रत्येक दोलनासाठी वेळ वाढते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as would be found in a Marathi-medium textbook.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of length on time period",
+        null,
+        "Thinks the time period is unaffected by length",
+        "Thinks the pendulum stops moving when length increases"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the time period of a pendulum increases with its length. The author's solution is correct and aligns with the physics of pendulums.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 133,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 134,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 135,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a ruler is held with 25 cm off the table and plucked, will it produce sound?",
+      "choices": [
+        "Yes, it will produce sound",
+        "No, it will not produce sound",
+        "It depends on the material of the ruler",
+        "It depends on the person plucking it"
+      ],
+      "answerIndex": 0,
+      "solution": "Yes, it will produce sound because when the ruler is plucked, it vibrates, creating sound waves. The other options are incorrect because the production of sound depends on the physical properties of vibration, not the material or the person plucking it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पेंसिल को मेज से 25 सेमी बाहर रखकर छूने पर, क्या यह ध्वनि उत्पन्न करेगा?",
+          "choices": [
+            "हाँ, यह ध्वनि उत्पन्न करेगा",
+            "नहीं, यह ध्वनि उत्पन्न नहीं करेगा",
+            "यह पेंसिल के सामग्री पर निर्भर करता है",
+            "यह छूने वाले व्यक्ति पर निर्भर करता है"
+          ],
+          "solution": "हाँ, यह ध्वनि उत्पन्न करेगा क्योंकि जब पेंसिल को छूया जाता है, तो यह कंपन करती है, जो ध्वनि तरंगों का उत्पादन करती है। अन्य विकल्प गलत हैं क्योंकि ध्वनि के उत्पादन का आधार कंपन के भौतिक गुण हैं, न कि सामग्री या छूने वाले व्यक्ति पर।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रूलर टेबलवरून 25 सें.मी. बाहेर ठेवून त्याला टोकण्यासाठी घेतला जातो, तर तो आवाज तयार करेल का?",
+          "choices": [
+            "होय, तो आवाज तयार करेल",
+            "नाही, तो आवाज तयार करणार नाही",
+            "हे रूलरच्या सामग्रीवर अवलंबून असते",
+            "हे त्याला टोकणाऱ्या व्यक्तीवर अवलंबून असते"
+          ],
+          "solution": "होय, तो आवाज तयार करेल कारण जेव्हा रूलर टोकला जातो तेव्हा तो जागा करतो, ज्यामुळे आवाजाच्या तरंगांची निर्मिती होते. इतर विकल्प अयोग्य आहेत कारण आवाजाची निर्मिती जागेच्या भौतिक गुणधर्मांवर अवलंबून असते, नाहीतर सामग्री किंवा टोकणारी व्यक्तीवर.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'vibration' (जागा) and 'sound waves' (आवाजाच्या तरंगांची निर्मिती) are appropriately translated using standard Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks the length is too short to produce sound",
+        "thinks material affects sound production",
+        "thinks human factors affect sound production"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as any object that vibrates will produce sound. The author's reasoning aligns with this, and the misconceptions in the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 133,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 134,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 135,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a use of ultrasonic sound in medical imaging?",
+      "choices": [
+        "To clean delicate parts",
+        "To detect faults in metal",
+        "To observe internal organs",
+        "To kill insects"
+      ],
+      "answerIndex": 2,
+      "solution": "Ultrasonic sound is used to observe internal organs because it can produce detailed images of the body's internal structures. Cleaning delicate parts, detecting faults in metal, and killing insects are other applications of ultrasonic waves but not related to medical imaging. The ability to create images of soft tissues and organs makes this the correct use in a medical context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अल्ट्रासोनिक ध्वनि का चिकित्सा चित्रण में उपयोग है?",
+          "choices": [
+            "कमजोर भागों को साफ करना",
+            "धातु में दोष खोजना",
+            "आंतरिक अंग देखना",
+            "कीटों को मारना"
+          ],
+          "solution": "अल्ट्रासोनिक ध्वनि का उपयोग आंतरिक अंग देखने के लिए किया जाता है क्योंकि यह शरीर के आंतरिक संरचनाओं के विस्तृत चित्र बना सकता है। कमजोर भागों को साफ करना, धातु में दोष खोजना और कीटों को मारना अल्ट्रासोनिक तरंगों के अन्य उपयोग हैं लेकिन चिकित्सा चित्रण से संबंधित नहीं हैं। नरम ऊतकों और अंगों के चित्र बनाने की क्षमता इसे चिकित्सा संदर्भ में सही उपयोग बनाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते औषधीय छायाचित्रणात अल्ट्रासाऊंड ध्वनीचा वापर आहे?",
+          "choices": [
+            "पारखी भागांची निर्मिती करणे",
+            "log धातूमध्ये दोष ओळखणे",
+            "आंतरिक अवयव निरीक्षण करणे",
+            "कीटक मारणे"
+          ],
+          "solution": "अल्ट्रासाऊंड ध्वनी आंतरिक अवयव निरीक्षणासाठी वापरली जाते कारण ती शरीराच्या आंतरिक संरचनांचे विस्तृत छायाचित्र तयार करू शकते. पारखी भागांची निर्मिती, धातूमध्ये दोष ओळखणे आणि कीटक मारणे हे अल्ट्रासाऊंड तरंगांचे इतर उपयोग आहेत परंतु औषधीय छायाचित्रणाशी संबंधित नाहीत. नरम ऊती आणि अवयवांचे छायाचित्र तयार करण्याची क्षमता ही औषधीय संदर्भात योग्य वापर बनवते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2). All distractors are still incorrect in the translated context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses cleaning with imaging",
+        "mistakenly associates fault detection with imaging",
+        null,
+        "confuses pest control with medical use"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as ultrasonic sound is indeed used to observe internal organs in medical imaging. The other options are valid uses of ultrasonic sound but not in the context of medical imaging, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is true about the frequency of sound?",
+      "choices": [
+        "It determines the loudness",
+        "It determines the pitch",
+        "It determines the speed",
+        "It determines the distance"
+      ],
+      "answerIndex": 1,
+      "solution": "The frequency of sound determines the pitch, as higher frequencies correspond to higher pitches. Loudness is determined by the amplitude of the sound wave, not its frequency. The speed of sound depends on the medium it travels through, not its frequency. Distance is not directly related to the frequency of sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ध्वनि की आवृत्ति के बारे में सही है?",
+          "choices": [
+            "यह ध्वनि की तीव्रता निर्धारित करता है",
+            "यह ध्वनि की उच्चारण निर्धारित करता है",
+            "यह ध्वनि की गति निर्धारित करता है",
+            "यह ध्वनि की दूरी निर्धारित करता है"
+          ],
+          "solution": "ध्वनि की आवृत्ति उच्चारण निर्धारित करती है, क्योंकि उच्च आवृत्ति उच्च उच्चारण के साथ संबंधित होती है। ध्वनि की तीव्रता ध्वनि तरंग के आयाम द्वारा निर्धारित होती है, न कि इसकी आवृत्ति द्वारा। ध्वनि की गति माध्यम पर निर्भर करती है, न कि इसकी आवृत्ति द्वारा। दूरी ध्वनि की आवृत्ति से सीधे संबंधित नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ध्वनीच्या वारंवारतेबद्दल खरे आहे?",
+          "choices": [
+            "ती ध्वनीच्या लाटेच्या तीव्रतेने ठरते",
+            "ती ध्वनीच्या तीव्रतेने ठरते",
+            "ती ध्वनीच्या वेगाने ठरते",
+            "ती ध्वनीच्या अंतराने ठरते"
+          ],
+          "solution": "ध्वनीची वारंवारता तीव्रता ठरवते, कारण उच्च वारंवारता उच्च तीव्रतेशी संबंधित असते. ध्वनीची लाटेची तीव्रता ध्वनीच्या आवेगावर अवलंबून असते, नाहीतर त्याच्या वारंवारतेवर. ध्वनीचा वेग माध्यमावर अवलंबून असतो, नाहीतर त्याच्या वारंवारतेवर. अंतर ध्वनीच्या वारंवारतेशी सीधा संबंध नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning. Technical terms like 'वारंवारता' (frequency), 'तीव्रता' (intensity/loudness), 'वेग' (speed), and 'अंतर' (distance) are correctly used in Marathi scientific context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses loudness with frequency",
+        null,
+        "mistakenly assumes frequency affects speed",
+        "confuses distance with frequency"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as frequency determines pitch. The author's reasoning aligns with scientific understanding and identifies common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an experiment, a pendulum's length is fixed, but its amplitude is increased. What happens to the time period of oscillation?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It becomes zero",
+        "It remains the same"
+      ],
+      "answerIndex": 3,
+      "solution": "The time period of a pendulum is independent of its amplitude when the length is fixed. This is because the restoring force and the distance traveled are both proportional to the amplitude, resulting in no net change in the period. Options suggesting the period changes are incorrect as they do not account for this balance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक लोलक की लंबाई निश्चित रखी जाती है, लेकिन इसके आयाम को बढ़ा दिया जाता है। दोलन के समय अवधि पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बढ़ जाता है",
+            "यह कम हो जाता है",
+            "यह शून्य हो जाता है",
+            "यह समान रहता है"
+          ],
+          "solution": "जब लंबाई निश्चित होती है तो लोलक की समय अवधि इसके आयाम पर निर्भर नहीं करती है। इसका कारण यह है कि बल वापस ले जाने वाला बल और यात्रा की दूरी दोनों आयाम के समानुपाती होते हैं, जिसके परिणामस्वरूप अवधि में कोई निर्णायक परिवर्तन नहीं होता है। अवधि में बदलाव के बारे में विकल्प गलत हैं क्योंकि वे इस संतुलन को ध्यान में नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका लटकत जावाच्या लांबी बदलली जात नाही, परंतु त्याच्या आयामात वाढ केली जाते. दोलनाचा कालावधी काय होतो?",
+          "choices": [
+            "तो वाढतो",
+            "तो घटतो",
+            "तो शून्य होतो",
+            "तो त्याच राहतो"
+          ],
+          "solution": "लटकत जावाच्या कालावधीला त्याच्या आयामावर अवलंबून राहत नाही जेव्हा लांबी बदलली जात नाही. हे असे कारणामुळे आहे की फिरून आणणारा बल आणि प्रवास केलेला अंतर दोन्ही आयामाशी अनुपातात असतात, ज्यामुळे कालावधीत कोणताही निर्णायक बदल होत नाही. आयामावर अवलंबून राहणारा कालावधी असल्याचे विधान चूक आहे कारण ते या संतुलनाचा विचार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses amplitude with length",
+        "Thinks amplitude affects time period",
+        "Thinks the pendulum stops moving when amplitude increases",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the time period of a pendulum is independent of amplitude when length is fixed. The author's reasoning aligns with the physics of simple harmonic motion.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 133,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 134,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 135,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a sound is inaudible to humans, which of the following is most likely true?",
+      "choices": [
+        "It has a high amplitude",
+        "It has a low frequency",
+        "It has a high frequency",
+        "It has a low pitch"
+      ],
+      "answerIndex": 2,
+      "solution": "High frequency sounds, above 20,000 Hz, are inaudible to humans because the human ear cannot detect such rapid vibrations. Amplitude affects how loud a sound is, not whether it is heard, and pitch relates to frequency but does not determine audibility. Low frequency sounds and low pitch are generally audible to humans.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई ध्वनि मनुष्यों के लिए अश्रव्य है, तो निम्नलिखित में से कौन-सा अधिक संभावित सत्य है?",
+          "choices": [
+            "इसका उच्च आयाम है",
+            "इसकी निम्न आवृत्ति है",
+            "इसकी उच्च आवृत्ति है",
+            "इसकी निम्न तारत्व है"
+          ],
+          "solution": "मानव कान 20,000 हर्ट्ज से ऊपर की आवृत्ति वाली ध्वनि को अश्रव्य मानता है क्योंकि यह ऐसे तेज दोलनों को नहीं अनुभव कर सकता। आयाम ध्वनि की तीव्रता को प्रभावित करता है, न कि क्या इसे सुना जा सकता है, और तारत्व आवृत्ति से संबंधित है लेकिन श्रव्यता को निर्धारित नहीं करता। निम्न आवृत्ति ध्वनि और निम्न तारत्व आमतौर पर मनुष्यों के लिए श्रव्य होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate technical terms and maintains the correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक ध्वनी माणसांसाठी ऐकू न येणारी असेल, तर खालीलपैकी कोणते सर्वात जास्त खरे असेल?",
+          "choices": [
+            "त्याचे उच्च आयाम आहे",
+            "त्याचे खालचे आवृत्ती आहे",
+            "त्याचे उच्च आवृत्ती आहे",
+            "त्याचे खालचे ताल आहे"
+          ],
+          "solution": "मानव कानांने 20,000 हर्ट्झ पेक्षा उच्च आवृत्तीच्या ध्वनी ऐकू शकत नाहीत कारण मानव कानांना अशा वेगवान विस्ताराची ओळख होत नाही. आयाम ध्वनीच्या तीव्रतेवर प्रभाव टाकतो, तर ताल आवृत्तीशी संबंधित असतो परंतु ऐकता येणे निश्चित करत नाही. खालच्या आवृत्तीच्या ध्वनी आणि खालच्या तालाच्या ध्वनी मानवांसाठी सामान्यतः ऐकू येतात.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match Marathi curriculum, and the logic of the question and solution is preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses amplitude with audibility",
+        "assumes low frequency is inaudible",
+        null,
+        "confuses pitch with audibility"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that high frequency (ultrasonic) sounds are inaudible to humans. The reasoning aligns with the scientific understanding that audibility depends on frequency, not amplitude or pitch.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A sound with a frequency of 1000 Hz is produced. What is the most likely characteristic of this sound?",
+      "choices": [
+        "It is very loud",
+        "It is very soft",
+        "It has a high pitch",
+        "It has a low pitch"
+      ],
+      "answerIndex": 2,
+      "solution": "A sound with a frequency of 1000 Hz is likely to have a high pitch because pitch is directly related to the frequency of a sound wave. Higher frequencies correspond to higher pitches, while lower frequencies correspond to lower pitches. The loudness of a sound is determined by its amplitude, not its frequency, so the other options are not directly related to the given frequency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "1000 हर्ट्ज की आवृत्ति वाली ध्वनि उत्पन्न की जाती है। इस ध्वनि की सबसे संभावित विशेषता क्या होगी?",
+          "choices": [
+            "यह बहुत खुशबूदार है",
+            "यह बहुत हल्की है",
+            "इसकी ऊंचाई बहुत अधिक है",
+            "इसकी ऊंचाई बहुत कम है"
+          ],
+          "solution": "1000 हर्ट्ज की आवृत्ति वाली ध्वनि के लिए ऊंचाई बहुत अधिक होने की संभावना होती है क्योंकि ऊंचाई ध्वनि तरंग की आवृत्ति से सीधे संबंधित होती है। उच्च आवृत्ति उच्च ऊंचाई के अनुरूप होती है, जबकि कम आवृत्ति कम ऊंचाई के अनुरूप होती है। ध्वनि की लौकिकता इसके आयाम द्वारा निर्धारित होती है, न कि इसकी आवृत्ति द्वारा, इसलिए अन्य विकल्प दी गई आवृत्ति से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for 'pitch' and 'loudness'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "1000 हर्ट्झ वाल्या आवाजाचे उत्पादन केले जाते. या आवाजाची सर्वात शक्य वैशिष्ट्ये काय असेल?",
+          "choices": [
+            "तो खूप जोराचा असेल",
+            "तो खूप नरम असेल",
+            "त्याचा उच्च ताल असेल",
+            "त्याचा निम्न ताल असेल"
+          ],
+          "solution": "1000 हर्ट्झ वाल्या आवाजाचा उच्च ताल असेल, कारण ताल आवाजाच्या लहरीच्या वारंवारतेशी थेट संबंधित असतो. उच्च वारंवारता उच्च तालाशी आणि निम्न वारंवारता निम्न तालाशी जुळते. आवाजाच्या जोराचे निर्धारण त्याच्या आयामावर होते, नाहीतर वारंवारतेवर, म्हणून इतर विकल्प दिलेल्या वारंवारतेशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms for 'pitch' and 'frequency'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses frequency with loudness",
+        "confuses frequency with softness",
+        null,
+        "thinks 1000 Hz is low-pitched"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that frequency relates to pitch, not loudness, and that 1000 Hz is a high frequency, hence high pitch. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 133,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 134,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 135,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements is most likely to be true about the sound produced by a bat?",
+      "choices": [
+        "It is audible to humans",
+        "It has a low frequency",
+        "It is used for navigation",
+        "It is used for communication only"
+      ],
+      "answerIndex": 2,
+      "solution": "Bats produce sounds that are used for navigation, as these sounds help them detect objects and locate prey in the dark. These sounds are typically ultrasonic, meaning they have a higher frequency than humans can hear, so they are not audible to humans. While bats may also use sound for communication, the primary and most well-documented function is navigation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन बैट द्वारा उत्पन्न ध्वनि के बारे में सबसे अधिक संभावित सही है?",
+          "choices": [
+            "मनुष्यों के लिए यह श्रव्य होता है",
+            "इसकी आवृत्ति कम होती है",
+            "इसका उपयोग नेविगेशन के लिए किया जाता है",
+            "इसका उपयोग केवल संचार के लिए किया जाता है"
+          ],
+          "solution": "बैट ध्वनि उत्पन्न करते हैं जिनका उपयोग नेविगेशन के लिए किया जाता है, क्योंकि ये ध्वनियां अंधेरे में वस्तुओं की पहचान और शिकार की स्थिति निर्धारित करने में मदद करती हैं। ये ध्वनियां आमतौर पर अल्ट्रासोनिक होती हैं, जिनकी आवृत्ति मनुष्यों द्वारा सुने जाने वाली आवृत्ति से अधिक होती है, इसलिए ये मनुष्यों के लिए अश्रव्य होती हैं। बैट ध्वनि के संचार के लिए भी उपयोग कर सकते हैं, लेकिन मुख्य और सबसे अधिक दस्तावेजीकृत कार्य नेविगेशन है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान बाटच्या आवाजाबद्दल सर्वात जास्त खरे असण्याची शक्यता आहे?",
+          "choices": [
+            "मानवांना ऐकू येतो",
+            "त्याची खालची वास्तविकता असते",
+            "मार्गदर्शनासाठी वापरले जाते",
+            "केवळ संवादासाठी वापरले जाते"
+          ],
+          "solution": "बाट आवाज उत्पन्न करतात जे मार्गदर्शनासाठी वापरले जातात, कारण हे आवाज त्यांना अंधारात वस्तू आणि शिकार ओळखण्यास मदत करतात. हे आवाज सामान्यतः अल्ट्रासॉनिक असतात, म्हणजे मानवांना ऐकू येणार्या वरच्या वास्तविकतेपेक्षा जास्त वास्तविकता असते, म्हणून ते मानवांना ऐकू येत नाहीत. बाट आवाज संवादासाठी वापरू शकतात, परंतु प्राथमिक आणि सर्वात जास्त दस्तऐवजीकृत कार्य मार्गदर्शन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly assumes all bat sounds are audible",
+        "confuses low frequency with ultrasonic",
+        null,
+        "overlooks the primary purpose of the sound"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as bats use ultrasonic sounds for navigation, which is explicitly stated in the author's solution. The other options represent common misconceptions about bat sounds.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 136,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 137,
+          "pageStart": 135,
+          "pageEnd": 135,
+          "headingPath": [
+            "18. Sound : Production of Sound",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T15:57:43.721Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

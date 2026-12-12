@@ -1,0 +1,504 @@
+{
+  "subject": "MATHS",
+  "classLevel": 10,
+  "chapter": "Chapter 7 — Similarity",
+  "name": "Similarity",
+  "slug": "balbharati-maths-10-similarity",
+  "summary": "This chapter explains the concept of similarity in triangles and how to use it to solve geometric problems.",
+  "position": 7,
+  "source": "generated against Balbharati Mathematics, Class 10, chapter 7 (\"१० वी गणित भाग - २ इंग्रजी\", chapter 1) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 7 - समरूपता।",
+      "summary": "इस अध्याय में त्रिभुजों के समरूपता की अवधारणा और ज्यामितीय समस्याओं को हल करने के लिए इसका उपयोग कैसे किया जाता है, इसकी चर्चा की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 7 - समरूपता.",
+      "summary": "हा अध्याय त्रिकोणांच्या समरूपतेच्या अवधारणेबद्दल आणि ज्यामितीय समस्यांचे निराकरण करण्यासाठी त्याचा कसा वापर केला जातो याबद्दल समज देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "१० वी गणित भाग - २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-10T17:55:09.431Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "If two triangles are similar, what is the relationship between their corresponding angles?",
+      "choices": [
+        "They are equal",
+        "They are supplementary",
+        "They are complementary",
+        "They are in a specific ratio"
+      ],
+      "answerIndex": 0,
+      "solution": "Similar triangles have corresponding angles that are equal because similarity preserves angle measures. Supplementary angles add up to 180 degrees, which is not a property of similar triangles. Complementary angles add up to 90 degrees, which also does not apply. The angles are not in a specific ratio because ratios apply to side lengths, not angle measures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुज समरूप हैं, तो उनके संगत कोणों के बीच क्या संबंध होता है?",
+          "choices": [
+            "वे बराबर होते हैं",
+            "वे पूरक होते हैं",
+            "वे संपूरक होते हैं",
+            "वे एक विशिष्ट अनुपात में होते हैं"
+          ],
+          "solution": "समरूप त्रिभुजों के संगत कोण बराबर होते हैं क्योंकि समरूपता कोण माप को बरकरार रखती है। संपूरक कोणों के योग 180 डिग्री होता है, जो समरूप त्रिभुजों का गुण नहीं है। पूरक कोणों के योग 90 डिग्री होता है, जो भी समरूप त्रिभुजों के लिए लागू नहीं होता। कोण एक विशिष्ट अनुपात में नहीं होते क्योंकि अनुपात भुजाओं के लिए लागू होता है, कोण माप के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन त्रिकोण समरूप असतील, तर त्यांच्या संगत कोनांमध्ये काय संबंध असतो?",
+          "choices": [
+            "ते समान असतात",
+            "ते पूरक असतात",
+            "ते पूरक असतात",
+            "ते विशिष्ट अनुपातात असतात"
+          ],
+          "solution": "समरूप त्रिकोणांच्या संगत कोन समान असतात कारण समरूपता कोनांच्या मापांचे संरक्षण करते. पूरक कोनांचे बेरीज 180 अंश असते, जे समरूप त्रिकोणांचे गुणधर्म नाही. पूरक कोनांचे बेरीज 90 अंश असते, जे देखील लागू होत नाही. कोन विशिष्ट अनुपातात नसतात कारण अनुपात बाजूंच्या मापांच्या बरोबरीत लागू होतात, कोनांच्या मापांच्या बरोबरीत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses angle relationships in similar triangles",
+        "Incorrectly assumes angles are supplementary",
+        "Incorrectly assumes angles are complementary"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as corresponding angles in similar triangles are equal. The other options represent common misconceptions about angle relationships.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 11,
+          "pageStart": 28,
+          "pageEnd": 31,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 12,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 13,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:55:09.431Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the ratio of the areas of two triangles if their bases are in the ratio 3:4 and their heights are equal?",
+      "choices": [
+        "3:4",
+        "4:3",
+        "1:1",
+        "3:2"
+      ],
+      "answerIndex": 0,
+      "solution": "When the heights of two triangles are equal, the ratio of their areas is equal to the ratio of their bases. Since the bases are in the ratio 3:4, the areas are also in the ratio 3:4. The other options result from misapplying the rule or confusing the ratio of bases with the ratio of heights.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुजों के आधार 3:4 के अनुपात में हैं और उनकी ऊंचाइयां बराबर हैं, तो उनके क्षेत्रफलों का अनुपात क्या है?",
+          "choices": [
+            "3:4",
+            "4:3",
+            "1:1",
+            "3:2"
+          ],
+          "solution": "जब दो त्रिभुजों की ऊंचाइयां बराबर होती हैं, तो उनके क्षेत्रफलों का अनुपात उनके आधारों के अनुपात के बराबर होता है। चूंकि आधार 3:4 के अनुपात में हैं, तो क्षेत्रफल भी 3:4 के अनुपात में होते हैं। अन्य विकल्प नियम के गलत उपयोग या आधार के अनुपात और ऊंचाई के अनुपात के बीच भ्रम के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणांच्या क्षेत्रफळांच्या गुणोत्तराचे निर्धारण करा, जर त्यांच्या तळांचे गुणोत्तर 3:4 असून त्यांच्या उंची एकसारख्या असतील?",
+          "choices": [
+            "3:4",
+            "4:3",
+            "1:1",
+            "3:2"
+          ],
+          "solution": "जेव्हा दोन त्रिकोणांच्या उंची एकसारख्या असतात तेव्हा त्यांच्या क्षेत्रफळांचे गुणोत्तर त्यांच्या तळांच्या गुणोत्तरासारखे असते. तळांचे गुणोत्तर 3:4 असल्यामुळे क्षेत्रफळांचे गुणोत्तर देखील 3:4 असते. इतर विकल्प नियमाच्या चुकीच्या अॅप्लिकेशनमुळे किंवा तळांच्या गुणोत्तराच्या उंचीच्या गुणोत्तराशी चुकून बदलण्यामुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "reverses the ratio of the bases",
+        "assumes the areas are equal",
+        "confuses the ratio of bases with another ratio"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical principle that when heights are equal, the area ratio equals the base ratio. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:55:09.431Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If two triangles have equal heights, how are their areas related?",
+      "choices": [
+        "They are equal",
+        "They are in the ratio of their bases",
+        "They are in the ratio of their heights",
+        "They are in the ratio of their angles"
+      ],
+      "answerIndex": 1,
+      "solution": "If two triangles have equal heights, their areas are directly proportional to the lengths of their bases. This is because the area of a triangle is calculated as half the base multiplied by the height. Therefore, when the height is the same, the areas depend only on the bases. The other options are incorrect because the ratio of areas does not depend on the height or the angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुजों की ऊंचाइयां बराबर हों, तो उनके क्षेत्रफल कैसे संबंधित होते हैं?",
+          "choices": [
+            "वे बराबर होते हैं",
+            "वे उनके आधारों के अनुपात में होते हैं",
+            "वे उनकी ऊंचाइयों के अनुपात में होते हैं",
+            "वे उनके कोणों के अनुपात में होते हैं"
+          ],
+          "solution": "यदि दो त्रिभुजों की ऊंचाइयां बराबर हों, तो उनके क्षेत्रफल उनके आधारों की लंबाइयों के सीधे आनुपातिक होते हैं। यह त्रिभुज के क्षेत्रफल की गणना आधार के आधे गुने ऊंचाई से की जाती है। इसलिए, जब ऊंचाई समान होती है, तो क्षेत्रफल केवल आधार पर निर्भर करता है। अन्य विकल्प गलत हैं क्योंकि क्षेत्रफल के अनुपात के लिए ऊंचाई या कोणों का कोई प्रभाव नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate use of Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन त्रिकोणांची उंची समान असेल, तर त्यांच्या क्षेत्रफळांचा संबंध कसा असतो?",
+          "choices": [
+            "ते समान असतात",
+            "ते त्यांच्या बेरजांच्या गुणोत्तरात असतात",
+            "ते त्यांच्या उंचींच्या गुणोत्तरात असतात",
+            "ते त्यांच्या कोनांच्या गुणोत्तरात असतात"
+          ],
+          "solution": "जर दोन त्रिकोणांची उंची समान असेल, तर त्यांच्या क्षेत्रफळांचा त्यांच्या बेसच्या लांबींच्या गुणोत्तरात असतो. कारण त्रिकोणाचे क्षेत्रफळ अर्धा बेस गुणिले उंची असते. त्यामुळे जेव्हा उंची समान असते, तेव्हा क्षेत्रफळ बेसवर अवलंबून असते. इतर विकल्प चुकीचे असतात कारण क्षेत्रफळाचा गुणोत्तर उंची किंवा कोनावर अवलंबून नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks areas are always equal",
+        null,
+        "Confuses the property with heights",
+        "Thinks areas depend on angles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The area of a triangle is (base × height)/2, so if the heights are equal, the areas are proportional to the bases. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:55:09.431Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the base of a triangle is 10 units and its height is 6 units, what is the area of the triangle?",
+      "choices": [
+        "30 square units",
+        "40 square units",
+        "50 square units",
+        "60 square units"
+      ],
+      "answerIndex": 0,
+      "solution": "The area of a triangle is calculated using the formula: (base × height)/2. Here, base = 10 units and height = 6 units. So, the area is (10 × 6)/2 = 30 square units. The other options result from incorrect calculations like multiplying base and height directly, or adding them, or miscalculating the division.",
+      "checkExpr": "(10*6)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज का आधार 10 इकाई है और इसकी ऊँचाई 6 इकाई है, तो त्रिभुज का क्षेत्रफल क्या है?",
+          "choices": [
+            "30 वर्ग इकाई",
+            "40 वर्ग इकाई",
+            "50 वर्ग इकाई",
+            "60 वर्ग इकाई"
+          ],
+          "solution": "एक त्रिभुज का क्षेत्रफल सूत्र (आधार × ऊँचाई)/2 के द्वारा गणना की जाती है। यहाँ, आधार = 10 इकाई और ऊँचाई = 6 इकाई है। अतः, क्षेत्रफल है (10 × 6)/2 = 30 वर्ग इकाई। अन्य विकल्प गलत गणना जैसे आधार और ऊँचाई को सीधे गुणा करने, जोड़ने, या विभाजन की गलत गणना से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोणाच्या बेस 10 एकके आहेत आणि त्याची उंची 6 एकके आहेत, तर त्रिकोणाचे क्षेत्रफळ किती असेल?",
+          "choices": [
+            "30 चौरस एकके",
+            "40 चौरस एकके",
+            "50 चौरस एकके",
+            "60 चौरस एकके"
+          ],
+          "solution": "त्रिकोणाचे क्षेत्रफळ सूत्र: (बेस × उंची)/2 वापरून गणले जाते. इथे, बेस = 10 एकके आणि उंची = 6 एकके. म्हणून, क्षेत्रफळ हे (10 × 6)/2 = 30 चौरस एकके आहे. इतर विकल्प अयोग्य गणना जसे की बेस आणि उंची ला गुणून, किंवा जोडून, किंवा विभाजन चुकीच्या पद्धतीने केल्यामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "multiplies base and height directly",
+        "adds base and height",
+        "multiplies base and height and then adds 10 units to it"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The formula for the area of a triangle is applied properly, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:55:09.431Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In triangle ABC, DE is parallel to BC. If AD = 1.8 cm, DB = 5.4 cm, and EC = 7.2 cm, what is the length of AE?",
+      "choices": [
+        "2.4 cm",
+        "3.6 cm",
+        "4.8 cm",
+        "6.0 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the basic proportionality theorem, AE/EC = AD/DB. Substituting the given values, AE/7.2 = 1.8/5.4. Solving this gives AE = (1.8 * 7.2)/5.4 = 2.4 cm. The other options result from incorrect calculations or misapplication of the theorem.",
+      "checkExpr": "(1.8*7.2)/5.4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिभुज ABC में, DE, BC के समांतर है। यदि AD = 1.8 सेमी, DB = 5.4 सेमी, और EC = 7.2 सेमी, तो AE की लंबाई क्या है?",
+          "choices": [
+            "2.4 सेमी",
+            "3.6 सेमी",
+            "4.8 सेमी",
+            "6.0 सेमी"
+          ],
+          "solution": "मूलभूत आनुपातिकता प्रमेय का उपयोग करके, AE/EC = AD/DB। दिए गए मानों को प्रतिस्थापित करने पर, AE/7.2 = 1.8/5.4। इसका हल देता है AE = (1.8 × 7.2)/5.4 = 2.4 सेमी। अन्य विकल्प गलत गणना या प्रमेय के गलत उपयोग से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण ABC मध्ये, DE, BC ला समांतर आहे. जर AD = 1.8 सेंमी, DB = 5.4 सेंमी आणि EC = 7.2 सेंमी असेल, तर AE ची लांबी किती असेल?",
+          "choices": [
+            "2.4 सेंमी",
+            "3.6 सेंमी",
+            "4.8 सेंमी",
+            "6.0 सेंमी"
+          ],
+          "solution": "मूलभूत अनुपाताच्या थ्योरम वापरून, AE/EC = AD/DB. दिलेल्या मूल्यांची बदली करून, AE/7.2 = 1.8/5.4. हे सोडवल्यास AE = (1.8 * 7.2)/5.4 = 2.4 सेंमी. इतर विकल्प चुकीच्या गणना किंवा थ्योरम च्या चुकीच्या अनुप्रयोगामुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student incorrectly adds AD and EC instead of using the proportionality theorem.",
+        "multiplies 1.8 by 7.2 without dividing by 5.4",
+        "uses 5.4 instead of 1.8 in the calculation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the basic proportionality theorem (Thales' theorem), and the calculation is accurate. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 8,
+          "pageStart": 19,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 9,
+          "pageStart": 22,
+          "pageEnd": 26,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000609.pdf",
+          "ordinal": 10,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Similarity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T17:55:09.431Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

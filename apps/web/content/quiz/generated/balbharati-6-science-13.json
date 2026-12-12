@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T18:27:24.356Z",
+  "generatedAt": "2026-11-07T06:46:14.308Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2275,6 +2275,865 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T20:46:52.500Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason for the red colour of the soil in Karnataka, Odisha and Maharashtra?",
+      "choices": [
+        "Presence of iron minerals",
+        "Presence of carbon",
+        "Presence of nitrogen",
+        "Presence of oxygen"
+      ],
+      "answerIndex": 0,
+      "solution": "The red color of the soil is primarily due to the presence of iron minerals, which oxidize and form compounds like iron oxide that give the soil its reddish hue. Carbon, nitrogen, and oxygen do not produce the same intense red color when present in soil. These elements do not have the same chemical properties as iron that lead to the characteristic red coloration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कर्नाटक, ओडिशा और महाराष्ट्र में मिट्टी के लाल रंग का मुख्य कारण क्या है?",
+          "choices": [
+            "लौह खनिजों की उपस्थिति",
+            "कार्बन की उपस्थिति",
+            "नाइट्रोजन की उपस्थिति",
+            "ऑक्सीजन की उपस्थिति"
+          ],
+          "solution": "मिट्टी का लाल रंग मुख्य रूप से लौह खनिजों की उपस्थिति के कारण होता है, जो ऑक्सीकृत होकर लौह ऑक्साइड जैसे यौगिक बनाते हैं जो मिट्टी के लाल रंग को देते हैं। कार्बन, नाइट्रोजन और ऑक्सीजन मिट्टी में उपस्थित होने पर एक ही तीव्र लाल रंग नहीं देते। इन तत्वों के पास लौह के समान रासायनिक गुण नहीं होते जो विशिष्ट लाल रंग पैदा करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महाराष्ट्र, ओडिशा आणि कर्नाटकातील जमीनीचा लाल रंग याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "लोह खनिजांची उपस्थिती",
+            "कार्बनची उपस्थिती",
+            "नायट्रोजनची उपस्थिती",
+            "ऑक्सीजनची उपस्थिती"
+          ],
+          "solution": "जमीनीचा लाल रंग मुख्यतः लोह खनिजांच्या उपस्थितीमुळे होतो, जे ऑक्सिडाइज करून लोह ऑक्साइड अशा यौगिकांचा निर्माण करतात जे जमीनीला लाल रंग देतात. कार्बन, नायट्रोजन आणि ऑक्सीजन जमीनीत उपस्थित असल्यास ते एखादा अत्यंत लाल रंग उत्पन्न करत नाहीत. ही घटक लोहाच्या तुलनेत जमीनीला असा विशिष्ट लाल रंग देणारी रासायनिक गुणधर्म नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses iron with other elements",
+        "Ignores the role of iron in soil colour",
+        "Misunderstands the composition of soil"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the red color of soil in these regions is indeed due to iron minerals. The other options are incorrect and represent common misconceptions about soil composition.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 108,
+          "pageStart": 126,
+          "pageEnd": 126,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 109,
+          "pageStart": 127,
+          "pageEnd": 127,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 110,
+          "pageStart": 127,
+          "pageEnd": 128,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What should be done to conserve water?",
+      "choices": [
+        "Use it in small quantities",
+        "Store it properly and use it carefully",
+        "Throw it away",
+        "Collect it from the sea"
+      ],
+      "answerIndex": 1,
+      "solution": "Storing water properly and using it carefully helps ensure it is not wasted, which is essential for conservation. Using water in small quantities is also helpful but less comprehensive than proper storage and careful use. Throwing water away and collecting it from the sea are not effective or practical methods for conserving water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल के संरक्षण के लिए क्या किया जाना चाहिए?",
+          "choices": [
+            "इसका छोटी मात्रा में उपयोग करें",
+            "इसे सही तरीके से भंडारित करें और इसका सावधानीपूर्वक उपयोग करें",
+            "इसे फेंक दें",
+            "समुद्र से इसे एकत्र करें"
+          ],
+          "solution": "जल के सही तरीके से भंडारण और सावधानीपूर्वक उपयोग से इसके बर्बाद होने से बचा जा सकता है, जो संरक्षण के लिए आवश्यक है। छोटी मात्रा में जल का उपयोग भी सहायक होता है लेकिन इसके बजाय सही तरीके से भंडारण और सावधानीपूर्वक उपयोग के बराबर नहीं होता है। जल को फेंक देना और समुद्र से इसे एकत्र करना जल संरक्षण के लिए अकार्यकर और अव्यावहारिक तरीके हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पाणी बचत करण्यासाठी काय करावे लागेल?",
+          "choices": [
+            "त्याचा लहान प्रमाणात वापर करा",
+            "त्याची योग्य पध्दतीने विण करा आणि त्याचा सावधगिरीने वापर करा",
+            "त्याचा निर्माण करा",
+            "समुद्रापासून त्याचा एकत्रित करा"
+          ],
+          "solution": "पाणी योग्य पध्दतीने विण करणे आणि त्याचा सावधगिरीने वापर करणे हे त्याचा वाया जाण्यापासून बचाव करते, जे बचतीसाठी आवश्यक आहे. पाणी लहान प्रमाणात वापरणे देखील मदत करते, परंतु योग्य विण आणि सावधगिरीने वापरापेक्षा कमी समावेशक आहे. पाणी निर्माण करणे आणि समुद्रापासून पाणी एकत्रित करणे हे पाणी बचतीसाठी असाध्य आणि अव्यावहारिक पद्धती आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes conserving water means using it minimally without considering efficient use",
+        null,
+        "Misconception that wasting water is a way to conserve it",
+        "Believes seawater can be directly used for daily consumption without desalination"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as it aligns with the concept of responsible water use. The other options reflect common misconceptions about water conservation.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 111,
+          "pageStart": 128,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 112,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 113,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a natural resource that provides energy?",
+      "choices": [
+        "Solar energy",
+        "Plastic",
+        "Concrete",
+        "Steel"
+      ],
+      "answerIndex": 0,
+      "solution": "Solar energy is a natural resource that provides energy. It is obtained from the sun and is used to generate electricity. Plastic, concrete, and steel are man-made materials and not natural resources.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन ऊर्जा प्रदान करने वाला प्राकृतिक संसाधन है?",
+          "choices": [
+            "सौर ऊर्जा",
+            "प्लास्टिक",
+            "सीमेंट",
+            "इस्पात"
+          ],
+          "solution": "सौर ऊर्जा ऊर्जा प्रदान करने वाला प्राकृतिक संसाधन है। इसे सूर्य से प्राप्त किया जाता है और बिजली उत्पन्न करने के लिए उपयोग किया जाता है। प्लास्टिक, सीमेंट और इस्पात मानव द्वारा बनाए गए पदार्थ हैं और प्राकृतिक संसाधन नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ऊर्जा पुरवत असलेले प्राकृतिक संसाधन आहे?",
+          "choices": [
+            "सौर ऊर्जा",
+            "प्लास्टिक",
+            "सीमेंट",
+            "लोखंड"
+          ],
+          "solution": "सौर ऊर्जा हे प्राकृतिक संसाधन आहे जे ऊर्जा पुरवते. ते सूर्यापासून मिळते आणि विद्युत उत्पादनासाठी वापरले जाते. प्लास्टिक, सीमेंट आणि लोखंड हे मानव तयार केलेले सामग्री आहेत आणि प्राकृतिक संसाधन नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses man-made materials with natural resources",
+        "Confuses man-made materials with natural resources",
+        "Confuses man-made materials with natural resources"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. Solar energy is a natural resource that provides energy, while plastic, concrete, and steel are all man-made. The reasoning for the distractors is valid and reflects a common misconception.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 111,
+          "pageStart": 128,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 112,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 113,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason for the formation of hard water?",
+      "choices": [
+        "Presence of salts",
+        "Low temperature",
+        "High pressure",
+        "Absence of minerals"
+      ],
+      "answerIndex": 0,
+      "solution": "Hard water is formed due to the presence of salts in the water. These salts prevent soap from forming lather. Low temperature, high pressure, and absence of minerals do not cause hard water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कठोर जल के बनने का मुख्य कारण क्या है?",
+          "choices": [
+            "लवणों की उपस्थिति",
+            "निम्न तापमान",
+            "उच्च दबाव",
+            "खनिजों की अनुपस्थिति"
+          ],
+          "solution": "कठोर जल जल में लवणों की उपस्थिति के कारण बनता है। ये लवण साबुन के झाग बनाने को रोकते हैं। निम्न तापमान, उच्च दबाव और खनिजों की अनुपस्थिति कठोर जल के कारण नहीं होती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi textbook usage, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कठोर पाणी तयार होण्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "लवणांची उपस्थिती",
+            "कमी तापमान",
+            "उंच दाब",
+            "खनिजांची अनुपस्थिती"
+          ],
+          "solution": "कठोर पाणी लवणांच्या उपस्थितीमुळे तयार होते. ही लवणे साबणाला झाली जाण्यास अडथळा निर्माण करतात. कमी तापमान, उंच दाब आणि खनिजांची अनुपस्थिती कठोर पाणी तयार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Belief that cold water is more likely to be hard due to reduced solubility of minerals",
+        "Confuses physical conditions with chemical properties",
+        "Confuses physical conditions with chemical properties"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as hard water is indeed caused by the presence of dissolved salts like calcium and magnesium. The author's reasoning for the distractors is valid, with option 1 based on a misconception about solubility, and options 2 and 3 based on confusing physical and chemical properties.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 111,
+          "pageStart": 128,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 112,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 113,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct pairing?",
+      "choices": [
+        "Fossil fuel - Solar cooker",
+        "Solar energy - Non-renewable",
+        "Black soil - Useful for agriculture",
+        "Medicinal plants - Non-renewable"
+      ],
+      "answerIndex": 2,
+      "solution": "Black soil is useful for agriculture as it is rich in nutrients and retains water well. Fossil fuel is not related to solar cooker, solar energy is a sustainable resource, and medicinal plants are not sustainable resources.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सही जोड़ा है?",
+          "choices": [
+            "ज्वालामुखी ईंधन - सौर कुकर",
+            "सौर ऊर्जा - अक्षय नहीं",
+            "काली मिट्टी - कृषि के लिए उपयोगी",
+            "औषधीय पौधे - अक्षय नहीं"
+          ],
+          "solution": "काली मिट्टी कृषि के लिए उपयोगी है क्योंकि यह पोषक तत्वों में समृद्ध है और पानी को अच्छी तरह से रखती है। ज्वालामुखी ईंधन सौर कुकर से संबंधित नहीं है, सौर ऊर्जा एक स्थायी संसाधन है, और औषधीय पौधे स्थायी संसाधन नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता जोडा बरोबर आहे?",
+          "choices": [
+            "खाणाचे इंधन - सौर कुकर",
+            "सौर ऊर्जा - नवीकरणीय नाही",
+            "काळे माती - कृषीसाठी उपयुक्त",
+            "औषधी वनस्पती - नवीकरणीय नाही"
+          ],
+          "solution": "काळे माती कृषीसाठी उपयुक्त आहे कारण ती पोषक द्रव्यांमध्ये समृद्ध आहे आणि पाणी चांगले ठेवते. खाणाचे इंधन सौर कुकरशी संबंधित नाही, सौर ऊर्जा एक अविनाशी संसाधन आहे, आणि औषधी वनस्पती अविनाशी संसाधन नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the characteristics of fossil fuels and solar energy",
+        "Confuses the characteristics of solar energy and non-renewable resources",
+        null,
+        "Confuses medicinal plants with fossil fuels, thinking they take a long time to form"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Black soil - Useful for agriculture), as black soil is indeed rich in nutrients and suitable for agriculture. The other options contain common misconceptions about energy sources and natural resources.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 114,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 115,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 116,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "13. Gifts of Nature",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What type of resource is sunlight?",
+      "choices": [
+        "Renewable",
+        "Non-renewable",
+        "Sustainable",
+        "Both renewable and sustainable"
+      ],
+      "answerIndex": 3,
+      "solution": "Sunlight is a sustainable resource because it is available in large amounts and does not get exhausted. It is also renewable because it is continuously produced by the sun.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सूर्यप्रकाश किस प्रकार का संसाधन है?",
+          "choices": [
+            "नवीकरणीय",
+            "अनवीकरणीय",
+            "स्थायी",
+            "नवीकरणीय और स्थायी दोनों"
+          ],
+          "solution": "सूर्यप्रकाश एक स्थायी संसाधन है क्योंकि इसकी बहुत अधिक मात्रा उपलब्ध है और इसका अंत नहीं होता है। यह नवीकरणीय भी है क्योंकि सूर्य लगातार इसका उत्पादन करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्याचे प्रकाश कोणत्या प्रकारचा संसाधन आहे?",
+          "choices": [
+            "पुनर्भरतो",
+            "अपुनर्भरतो",
+            "स्थायी",
+            "पुनर्भरतो आणि स्थायी दोन्ही"
+          ],
+          "solution": "सूर्याचे प्रकाश स्थायी संसाधन आहे कारण ते मोठ्या प्रमाणात उपलब्ध आहे आणि ते खर्च होत नाही. ते पुनर्भरतो देखील आहे कारण सूर्य त्याचे सतत उत्पादन करत असतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for 'renewable', 'non-renewable', 'sustainable', and 'both renewable and sustainable'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses sustainable resources with renewable resources",
+        "Confuses sustainable resources with renewable resources",
+        "Confuses sustainable resources with renewable resources",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3 (Both renewable and sustainable). The author's solution is accurate, as sunlight is indeed both renewable (continuously replenished) and sustainable (available in large quantities without depletion). The reasons for the wrong options are valid, as they reflect a common misconception of treating 'sustainable' and 'renewable' as mutually exclusive.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 114,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 115,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 116,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "13. Gifts of Nature",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a region with water scarcity, which of the following is a suitable method to conserve water?",
+      "choices": [
+        "Rainwater harvesting",
+        "Using plastic bottles",
+        "Building more factories",
+        "Cutting down trees"
+      ],
+      "answerIndex": 0,
+      "solution": "Rainwater harvesting is a suitable method to conserve water in a region with water scarcity. It involves collecting and storing rainwater for later use. Using plastic bottles, building more factories, and cutting down trees do not help in water conservation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जल की कमी वाले क्षेत्र में, निम्नलिखित में से कौन-सी जल के संरक्षण के लिए उपयुक्त विधि है?",
+          "choices": [
+            "बरसात के पानी का एकत्रीकरण",
+            "प्लास्टिक के बोतल का उपयोग",
+            "अधिक फैक्टरी बनाना",
+            "पेड़ काटना"
+          ],
+          "solution": "जल की कमी वाले क्षेत्र में बरसात के पानी का एकत्रीकरण जल के संरक्षण के लिए उपयुक्त विधि है। इसमें बरसात के पानी को एकत्र करके बाद में उपयोग के लिए संग्रहीत किया जाता है। प्लास्टिक के बोतल का उपयोग, अधिक फैक्टरी बनाना और पेड़ काटना जल संरक्षण में मदद नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जल अभाव असलेल्या भागात, खालीलपैकी कोणता पद्धती जल वाचविण्यासाठी उपयुक्त आहे?",
+          "choices": [
+            "वर्षाव जल संचय",
+            "प्लास्टिक बॉटल वापरणे",
+            "अधिक फॅक्टरी बांधणे",
+            "वृक्ष कापणे"
+          ],
+          "solution": "जल अभाव असलेल्या भागात जल वाचविण्यासाठी वर्षाव जल संचय उपयुक्त पद्धती आहे. त्यामध्ये वर्षावाचे पाणी एकत्रित करून भविष्यासाठी जमा करतात. प्लास्टिक बॉटल वापरणे, अधिक फॅक्टरी बांधणे आणि वृक्ष कापणे जल वाचविण्यास मदत करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Understands the need for conservation but not the method",
+        "Confuses water usage with conservation",
+        "Confuses development with conservation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Rainwater harvesting) as it directly addresses water conservation. The other options are either harmful or unrelated to water conservation, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 111,
+          "pageStart": 128,
+          "pageEnd": 129,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 112,
+          "pageStart": 130,
+          "pageEnd": 130,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 113,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is the best way to protect and use natural resources efficiently?",
+      "choices": [
+        "Use more vehicles powered by fossil fuels",
+        "Use rainwater for gardening",
+        "Burn more coal to generate electricity",
+        "Use more plastic packaging"
+      ],
+      "answerIndex": 1,
+      "solution": "Using rainwater for gardening is an efficient way to use natural resources as it reduces the demand for freshwater. The other options involve wasteful or harmful practices that deplete natural resources.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्राकृतिक संसाधनों के संरक्षण और कुशल उपयोग के लिए सबसे अच्छा तरीका है?",
+          "choices": [
+            "ज्यादा जीवाश्म ईंधन से संचालित वाहनों का उपयोग करें",
+            "बारिश के पानी का बगीचे में उपयोग करें",
+            "बिजली उत्पादन के लिए अधिक कोयला जलाएं",
+            "अधिक प्लास्टिक के पैकिंग का उपयोग करें"
+          ],
+          "solution": "बारिश के पानी का बगीचे में उपयोग करना प्राकृतिक संसाधनों के कुशल उपयोग का एक अच्छा तरीका है क्योंकि यह ताजा पानी की मांग कम करता है। अन्य विकल्प ऐसे व्यर्थ या हानिकारक अभ्यास हैं जो प्राकृतिक संसाधनों के विनाश के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation matches English meaning, but the key is incorrect (should be 2, not 1).",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता प्राकृतिक संसाधनांच्या संरक्षणासाठी आणि प्रभावीपणे वापरासाठी सर्वोत्तम पद्धत आहे?",
+          "choices": [
+            "ज्वलन इंधनाने चालणारे वाहनांचा जास्त वापर करा",
+            "बागेसाठी पाऊस पाणी वापरा",
+            "विद्युत उत्पादनासाठी जास्त कोळसा जाळा",
+            "जास्त प्लास्टिक पॅकिंग वापरा"
+          ],
+          "solution": "बागेसाठी पाऊस पाणी वापरणे ही प्राकृतिक संसाधनांच्या प्रभावी वापराची पद्धत आहे कारण ती ताज्या पाण्याच्या मागणीला कमी करते. इतर विकल्पांमध्ये संसाधनांच्या वाया जाणार्या किंवा हानिकारक प्रथांचा समावेश आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that using more fossil fuels is efficient",
+        null,
+        "Confuses efficient resource use with wasteful practices",
+        "Incorrectly assumes that burning more coal is efficient"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as using rainwater for gardening conserves freshwater. The other options involve wasteful or harmful practices. The author's reasoning for the wrong options reflects common misconceptions about resource use.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 114,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 115,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 116,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "13. Gifts of Nature",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a non-renewable resource?",
+      "choices": [
+        "Wind",
+        "Solar energy",
+        "Petrol",
+        "Rainwater"
+      ],
+      "answerIndex": 2,
+      "solution": "Petrol is a non-renewable resource because it takes millions of years to form and cannot be easily replaced. Wind, solar energy, and rainwater are renewable or sustainable resources.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक अक्षय संसाधन नहीं है?",
+          "choices": [
+            "हवा",
+            "सौर ऊर्जा",
+            "पेट्रोल",
+            "वर्षा के पानी"
+          ],
+          "solution": "पेट्रोल एक अक्षय संसाधन नहीं है क्योंकि इसके बनने में लाखों साल लगते हैं और इसे आसानी से प्रतिस्थापित नहीं किया जा सकता है। हवा, सौर ऊर्जा और वर्षा के पानी अक्षय या स्थायी संसाधन हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used for renewable and non-renewable resources.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अकायम वनसंपत्ती आहे?",
+          "choices": [
+            "वायू",
+            "सौर ऊर्जा",
+            "पेट्रोल",
+            "वारा"
+          ],
+          "solution": "पेट्रोल ही अकायम वनसंपत्ती आहे कारण त्याचे तयार होण्यास लाखो वर्षे लागतात आणि त्याचे पुनर्प्राप्ती करणे अशक्य आहे. वायू, सौर ऊर्जा आणि वारा ही कायम वनसंपत्ती आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used for 'non-renewable resource' and 'renewable resource'. The correct answer remains in the same position (option 3) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses renewable resources with non-renewable resources",
+        "Confuses renewable resources with non-renewable resources",
+        null,
+        "Confuses renewable resources with non-renewable resources"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Petrol), as it is a non-renewable resource. The solution and reasoning provided by the author are accurate and align with scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 114,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 115,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "13. Gifts of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 116,
+          "pageStart": 134,
+          "pageEnd": 136,
+          "headingPath": [
+            "13. Gifts of Nature",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T06:46:14.308Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

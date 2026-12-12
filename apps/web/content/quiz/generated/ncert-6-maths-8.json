@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T15:47:07.089Z",
+  "generatedAt": "2026-11-07T04:49:35.913Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -7334,6 +7334,689 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T10:04:59.126Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the figure that has four right angles and opposite sides equal?",
+      "choices": [
+        "Square",
+        "Triangle",
+        "Rectangle",
+        "Circle"
+      ],
+      "answerIndex": 2,
+      "solution": "A rectangle is a four-sided figure with four right angles and opposite sides equal. A square also has four right angles, but all sides are equal, making it a special case of a rectangle. A triangle has three sides, and a circle has no sides. Hence, the correct answer is rectangle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चार समकोण और विपरीत भुजाएं बराबर वाले आकृति का नाम क्या है?",
+          "choices": [
+            "वर्ग",
+            "त्रिभुज",
+            "आयत",
+            "वृत्त"
+          ],
+          "solution": "आयत एक चार भुजाओं वाली आकृति है जिसमें चार समकोण और विपरीत भुजाएं बराबर होती हैं। एक वर्ग में भी चार समकोण होते हैं, लेकिन सभी भुजाएं बराबर होती हैं, जिसके कारण यह आयत का एक विशेष मामला है। एक त्रिभुज में तीन भुजाएं होती हैं और एक वृत्त में कोई भुजा नहीं होती। अतः सही उत्तर आयत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated, and the correct answer remains option (3) 'आयत' as in the English version. The distractors remain incorrect, and technical terms like 'आयत' (rectangle) and 'वर्ग' (square) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चार समकोन आणि विरुद्ध बाजू बरोबर असलेल्या आकृतीचे नाव काय आहे?",
+          "choices": [
+            "चौरस",
+            "त्रिकोण",
+            "आयत",
+            "वर्तुळ"
+          ],
+          "solution": "आयत ही चार बाजू असलेली आकृती आहे जी चार समकोन आणि विरुद्ध बाजू बरोबर असतात. चौरस देखील चार समकोन असतात, परंतु सर्व बाजू बरोबर असतात, ज्यामुळे तो आयताचा विशेष प्रकार बनतो. त्रिकोणाला तीन बाजू असतात आणि वर्तुळाला बाजू नसतात. म्हणून, योग्य उत्तर आयत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi geometry terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses square with rectangle",
+        "Thinks triangle has four sides",
+        null,
+        "Does not know the properties of a circle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution is accurate. The correct answer is 'Rectangle' as it has four right angles and opposite sides equal. The explanation for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 7,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.5 Exploring Diagonals of Rectangles and Squares"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:49:35.913Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the shortest distance between two points in a rectangle?",
+      "choices": [
+        "Diagonal",
+        "Side",
+        "Perimeter",
+        "Area"
+      ],
+      "answerIndex": 0,
+      "solution": "The shortest distance between two points in a rectangle is the straight line connecting them, which is the diagonal. The side is the length of a rectangle, the perimeter is the total distance around it, and the area is the space inside it. Hence, the correct answer is diagonal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयत में दो बिंदुओं के बीच सबसे छोटी दूरी क्या है?",
+          "choices": [
+            "विकर्ण",
+            "भुजा",
+            "परिमाप",
+            "क्षेत्रफल"
+          ],
+          "solution": "एक आयत में दो बिंदुओं के बीच सबसे छोटी दूरी उन्हें जोड़ने वाली सीधी रेखा होती है जो विकर्ण होता है। भुजा आयत की लंबाई होती है, परिमाप इसके चारों ओर की कुल दूरी होती है और क्षेत्रफल इसके भीतर के स्थान को कहते हैं। अतः सही उत्तर विकर्ण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका आयतात दोन बिंदूंमधील सर्वांत लहान अंतर काय आहे?",
+          "choices": [
+            "कर्ण",
+            "बाजू",
+            "परिमाण",
+            "क्षेत्रफळ"
+          ],
+          "solution": "एका आयतात दोन बिंदूंमधील सर्वांत लहान अंतर त्यांना जोडणारी सरळ रेषा असते, जी कर्ण असतो. बाजू आयताची लांबी असते, परिमाण त्याच्या चारही बाजूंचा एकूण अंतर असतो आणि क्षेत्रफळ त्याच्या आतील जागा असते. म्हणूनच, योग्य उत्तर कर्ण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks side is the shortest distance",
+        "Confuses perimeter with distance",
+        "Does not understand the concept of area"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The shortest distance between two points in a rectangle is indeed the diagonal. The explanation for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 7,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.4 An Exploration in Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.5 Exploring Diagonals of Rectangles and Squares"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:49:35.913Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a square is rotated, which of the following properties remains the same?",
+      "choices": [
+        "The length of the sides",
+        "The area of the square",
+        "The position of the corners",
+        "The shape of the square"
+      ],
+      "answerIndex": 0,
+      "solution": "Rotating a square does not alter the distance between its vertices, so the length of the sides remains unchanged. The area also remains the same because rotation does not affect the space enclosed by the shape. The position of the corners changes relative to a fixed point, and while the shape remains a square, the question asks for a specific property that stays the same, making the length of the sides the most accurate choice.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग घूमाया जाता है, तो निम्नलिखित में से कौन सा गुण समान रहता है?",
+          "choices": [
+            "भुजाओं की लंबाई",
+            "वर्ग के क्षेत्रफल",
+            "कोनों की स्थिति",
+            "वर्ग के आकृति"
+          ],
+          "solution": "वर्ग को घुमाने से इसके शीर्षों के बीच की दूरी नहीं बदलती, इसलिए भुजाओं की लंबाई अपरिवर्तित रहती है। क्षेत्रफल भी समान रहता है क्योंकि घुमाव आकृति द्वारा घिरे स्थान को प्रभावित नहीं करता। कोनों की स्थिति एक निश्चित बिंदु के सापेक्ष बदल जाती है, और जबकि आकृति एक वर्ग रहती है, प्रश्न एक विशिष्ट गुण के बारे में पूछता है जो समान रहता है, जिसके कारण भुजाओं की लंबाई सबसे सटीक विकल्प बन जाता है।",
+          "imageAlt": "एक वर्ग ABCD",
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and logical structure of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौरस फिरवला जाईल, तर खालीलपैकी कोणता गुण बदलत नाही?",
+          "choices": [
+            "बाजूंची लांबी",
+            "चौरसाचे क्षेत्रफळ",
+            "कोनांची जागा",
+            "चौरसाचा आकार"
+          ],
+          "solution": "चौरसाचे फिरवणे त्याच्या शीर्षकांमधील अंतर बदलत नाही, म्हणून बाजूंची लांबी अपरिवर्तित राहते. क्षेत्रफळ देखील अपरिवर्तित राहते कारण फिरवणे आकृतीने घेतलेल्या जागेवर प्रभाव टाकत नाही. कोनांची जागा फिक्स बिंदूच्या संदर्भात बदलते, आणि जरी आकृती चौरस राहते, तरी प्रश्नात बदलत न राहणारा विशिष्ट गुण विचारला गेला आहे, ज्यामुळे बाजूंची लांबी सर्वात योग्य निवड ठरते.",
+          "imageAlt": "चौरस ABCD",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A square ABCD",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 2
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 2
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "D",
+              "x": 2,
+              "y": 5
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            }
+          ]
+        },
+        "labels": {
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "C": {
+            "en": "C"
+          },
+          "D": {
+            "en": "D"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "the area is not directly mentioned as remaining the same, only the side lengths and angles are",
+        "the position of the corners changes after rotation, so this is incorrect",
+        "the shape of the square remains the same, but this is not the correct answer"
+      ],
+      "solverAnswers": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (length of the sides), as rotation preserves side lengths. The author's reasoning is sound, but the explanation for option 3 is misleading, as the shape of the square does remain the same, though it is not the best answer.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.1 Artwork"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.1 Artwork"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.2 Squares and Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.2 Squares and Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.3 Constructing Squares and Rectangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:49:35.913Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A rectangle has a length of 4 cm and a breadth of 2.5 cm. Can it be divided into two identical squares?",
+      "choices": [
+        "Yes, it can be divided",
+        "No, it cannot be divided",
+        "It depends on the diagonal",
+        "It depends on the angle"
+      ],
+      "answerIndex": 1,
+      "solution": "A rectangle with a length of 4 cm and a breadth of 2.5 cm cannot be divided into two identical squares because the area of the rectangle is 10 cm², and each square would need to have an area of 5 cm², which is not a perfect square. The other options are incorrect because the possibility of dividing the rectangle depends on its dimensions, not on the diagonal or angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आयत की लंबाई 4 सेमी और चौड़ाई 2.5 सेमी है। क्या इसे दो समान वर्गों में विभाजित किया जा सकता है?",
+          "choices": [
+            "हाँ, इसे विभाजित किया जा सकता है",
+            "नहीं, इसे विभाजित नहीं किया जा सकता है",
+            "यह विकर्ण पर निर्भर करता है",
+            "यह कोण पर निर्भर करता है"
+          ],
+          "solution": "4 सेमी लंबाई और 2.5 सेमी चौड़ाई वाला एक आयत दो समान वर्गों में विभाजित नहीं किया जा सकता है क्योंकि आयत का क्षेत्रफल 10 वर्ग सेमी है, और प्रत्येक वर्ग के लिए 5 वर्ग सेमी क्षेत्रफल की आवश्यकता होगी, जो एक पूर्ण वर्ग नहीं है। अन्य विकल्प गलत हैं क्योंकि आयत के विभाजन की संभावना इसके आयामों पर निर्भर करती है, विकर्ण या कोण पर नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका आयताची लांबी 4 सेमी आहे आणि रुंदी 2.5 सेमी आहे. त्याला दोन समान चौरसांमध्ये विभागता येईल का?",
+          "choices": [
+            "होय, तो विभागता येईल",
+            "नाही, तो विभागता येणार नाही",
+            "त्यावर विकर्ण अवलंबून असतो",
+            "त्यावर कोन अवलंबून असतो"
+          ],
+          "solution": "4 सेमी लांबी आणि 2.5 सेमी रुंदी असलेला आयत दोन समान चौरसांमध्ये विभागता येणार नाही कारण आयताचे क्षेत्रफळ 10 सेमी² आहे आणि प्रत्येक चौरसाचे क्षेत्रफळ 5 सेमी² असले पाहिजे, जे पूर्ण वर्ग नाही. इतर विकल्प चुकीचे आहेत कारण आयताच्या विभागणीची शक्यता त्याच्या आकारमानावर अवलंबून असते, विकर्ण किंवा कोनावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes it is possible without checking the dimensions",
+        null,
+        "Chooses an option based on incorrect assumptions",
+        "Chooses an option based on unrelated factors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is correctly answered with 'No, it cannot be divided.' The dimensions of the rectangle (4 cm by 2.5 cm) do not allow it to be divided into two identical squares, as the area of each square would need to be 5 cm², which is not a perfect square. The author's reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 13,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.6 points equidistant from Two Given points",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 14,
+          "pageStart": 32,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.6 points equidistant from Two Given points",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 15,
+          "pageStart": 34,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.6 points equidistant from Two Given points",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:49:35.913Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a square is rotated 90 degrees, what can be said about the angle between a side and the line joining the center of the square to a vertex?",
+      "choices": [
+        "It is 45 degrees",
+        "It is 30 degrees",
+        "It is 60 degrees",
+        "It is 180 degrees"
+      ],
+      "answerIndex": 0,
+      "solution": "When a square is rotated, its geometric properties remain unchanged. The line from the center to a vertex forms a 45-degree angle with a side because the diagonal of the square splits the 90-degree angle at each corner into two equal parts. A 30-degree or 60-degree angle does not match the symmetry of a square, and 180 degrees would imply a straight line, which is not the case here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग को 90 डिग्री घुमाया जाता है, तो वर्ग की एक भुजा और केंद्र से एक शीर्ष तक की रेखा के बीच कोण के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह 45 डिग्री है",
+            "यह 30 डिग्री है",
+            "यह 60 डिग्री है",
+            "यह 180 डिग्री है"
+          ],
+          "solution": "जब एक वर्ग को घुमाया जाता है, तो इसके ज्यामितीय गुण अपरिवर्तित रहते हैं। केंद्र से एक शीर्ष तक की रेखा भुजा के साथ 45 डिग्री का कोण बनाती है क्योंकि वर्ग के विकर्ण कोने पर 90 डिग्री के कोण को दो समान भागों में विभाजित करते हैं। 30 डिग्री या 60 डिग्री का कोण वर्ग के सममिति के अनुरूप नहीं है, और 180 डिग्री एक सीधी रेखा को इंगित करता है, जो यहां संभव नहीं है।",
+          "imageAlt": "एक वर्ग ABCD",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geometric terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौरस चार 90 अंशांनी फिरवला जातो, तर चौरसाच्या बाजू आणि केंद्रापासून शिरोबिंदूला जोडणाऱ्या रेषेमधील कोन काय असेल?",
+          "choices": [
+            "तो 45 अंश आहे",
+            "तो 30 अंश आहे",
+            "तो 60 अंश आहे",
+            "तो 180 अंश आहे"
+          ],
+          "solution": "जर चौरस फिरवला जात असेल तर त्याचे भौमितिक गुणधर्म अपरिवर्तित रहातात. केंद्रापासून शिरोबिंदूला जोडणारी रेषा बाजूशी 45 अंशाचा कोन बनवते कारण चौरसाची खालची रेषा प्रत्येक कोनातील 90 अंशाचा दोन समान भागांमध्ये विभाजित करते. 30 अंश किंवा 60 अंश चौरसाच्या सममितीशी जुमानत नाहीत, आणि 180 अंश एका सरळ रेषेचा असतो, जो येथे नाही.",
+          "imageAlt": "चौरस ABCD",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A square ABCD",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 10,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 2
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 2
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 5
+            },
+            {
+              "id": "D",
+              "x": 2,
+              "y": 5
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "from": "C",
+              "to": "D"
+            },
+            {
+              "from": "D",
+              "to": "A"
+            }
+          ]
+        },
+        "labels": {
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "C": {
+            "en": "C"
+          },
+          "D": {
+            "en": "D"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Student confuses the angle with a 30-60-90 triangle instead of recognizing the square's symmetry",
+        "this is the angle of the square's sides, not the angle between a side and the diagonal",
+        "this is incorrect because 60 degrees is not a property of a square"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (45 degrees). The solution correctly identifies that the diagonal of a square divides the 90-degree angle into two 45-degree angles. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.1 Artwork"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.1 Artwork"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 2,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.2 Squares and Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.2 Squares and Rectangles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp108.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Playing with Constructions",
+            "8.3 Constructing Squares and Rectangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:49:35.913Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

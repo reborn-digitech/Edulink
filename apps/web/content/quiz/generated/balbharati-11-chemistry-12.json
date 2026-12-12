@@ -1,0 +1,1452 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 12 — Chemical Equilibrium",
+  "name": "Chemical Equilibrium",
+  "slug": "balbharati-chemistry-11-chemical-equilibrium",
+  "summary": "Chemical equilibrium is the state where the concentrations of reactants and products remain constant over time.",
+  "position": 12,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 12 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "रासायनिक साम्य",
+      "summary": "रासायनिक साम्य वह स्थिति होती है जहां अभिकारकों और उत्पादों के सांद्रण समय के साथ अपरिवर्तित रहते हैं।"
+    },
+    "mr": {
+      "name": "रासायनिक साम्य",
+      "summary": "रासायनिक साम्य हे अशी स्थिती आहे जेथे अभिकारक आणि उत्पादांच्या एकाग्रता वेळेच्या साथी बदलत नाहीत."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T16:56:27.127Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the state in which the rates of forward and reverse reactions are equal?",
+      "choices": [
+        "Dynamic equilibrium",
+        "Static equilibrium",
+        "Reaction quotient",
+        "Equilibrium constant"
+      ],
+      "answerIndex": 0,
+      "solution": "Dynamic equilibrium is the term for when the rates of forward and reverse reactions are equal, meaning the system appears unchanged over time but reactions are still occurring. Static equilibrium is incorrect because it suggests no reactions are happening, which is not true. The reaction quotient is a ratio of concentrations at any time, not specifically at equilibrium. The equilibrium constant is a specific value of the reaction quotient at equilibrium, not the state itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर अग्र एवं प्रतिलोम अभिक्रियाओं की दरें समान होती हैं, तो उस स्थिति के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "गतिशील साम्य",
+            "स्थैतिक साम्य",
+            "अभिक्रिया भागफल",
+            "साम्य स्थिरांक"
+          ],
+          "solution": "गतिशील साम्य वह स्थिति है जिसमें अग्र एवं प्रतिलोम अभिक्रियाओं की दरें समान होती हैं, जिसके कारण प्रणाली समय के साथ अपरिवर्तित लगती है लेकिन अभिक्रियाएं अभी भी हो रही होती हैं। स्थैतिक साम्य गलत है क्योंकि इसका अर्थ है कि कोई अभिक्रियाएं नहीं हो रही हैं, जो सही नहीं है। अभिक्रिया भागफल किसी भी समय सांद्रता के अनुपात को दर्शाता है, विशेष रूप से साम्य पर नहीं। साम्य स्थिरांक साम्य पर अभिक्रिया भागफल के विशिष्ट मान को दर्शाता है, न कि स्थिति को खुद को।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अग्र आणि प्रतिक्रिया दर समान असलेल्या अवस्थेला कोणते नाव आहे?",
+          "choices": [
+            "गतिशील संकुलीकरण",
+            "स्थैतिक संकुलीकरण",
+            "प्रतिक्रिया अंक",
+            "संकुलीकरण स्थिरांक"
+          ],
+          "solution": "गतिशील संकुलीकरण हे अग्र आणि प्रतिक्रिया दर समान असलेल्या अवस्थेचे नाव आहे, ज्यामुळे प्रणाली वेळात बदलत नाही परंतु प्रतिक्रिया अजूनही होत आहेत. स्थैतिक संकुलीकरण अयोग्य आहे कारण ते असे सूचित करते की कोणत्याही प्रतिक्रिया होत नाहीत, जे खरे नाही. प्रतिक्रिया अंक हा कोणत्याही वेळी सांद्रतेचा गुणोत्तर आहे, जे विशेषतः संकुलीकरणाशी संबंधित नाही. संकुलीकरण स्थिरांक हा संकुलीकरणावरील प्रतिक्रिया अंकाचा विशिष्ट मूल्य आहे, संकुलीकरणाची अवस्था नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terminology consistent with Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses dynamic equilibrium with static equilibrium",
+        "Does not understand the difference between reaction quotient and equilibrium",
+        "Does not know the definition of equilibrium constant"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is dynamic equilibrium, and the explanations for the incorrect options align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 244,
+          "pageStart": 188,
+          "pageEnd": 189,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 245,
+          "pageStart": 189,
+          "pageEnd": 190,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 246,
+          "pageStart": 190,
+          "pageEnd": 191,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the unit of the equilibrium constant for a reaction where the number of moles of gaseous products is equal to the number of moles of gaseous reactants?",
+      "choices": [
+        "mol dm^-3",
+        "mol dm^-1",
+        "mol^2 dm^-6",
+        "no unit"
+      ],
+      "answerIndex": 3,
+      "solution": "The unit of the equilibrium constant depends on the difference in the number of moles of gaseous reactants and products. If the number of moles is equal, the unit of K is 'no unit'. The other options are incorrect because they assume a change in moles that is not present in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अभिक्रिया के लिए साम्य स्थिरांक की इकाई क्या है जहां गैसीय उत्पादों के मोलों की संख्या गैसीय अभिकारकों के मोलों के बराबर है?",
+          "choices": [
+            "मोल डीएम^-3",
+            "मोल डीएम^-1",
+            "मोल^2 डीएम^-6",
+            "कोई इकाई नहीं"
+          ],
+          "solution": "साम्य स्थिरांक की इकाई गैसीय अभिकारकों और उत्पादों के मोलों की संख्या में अंतर पर निर्भर करती है। यदि मोलों की संख्या बराबर है, तो K की इकाई 'कोई इकाई नहीं' होती है। अन्य विकल्प गलत हैं क्योंकि वे मान लेते हैं कि मोलों में परिवर्तन हुआ है जो इस मामले में नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिक्रियेसाठी साम्यावस्था स्थिरांकाची एकक कोणती असते जेव्हा गॅसीय उत्पादकांच्या मोलांची संख्या गॅसीय प्रतिक्रियकांच्या मोलांच्या संख्येसारखी असते?",
+          "choices": [
+            "मोल डीएम^-3",
+            "मोल डीएम^-1",
+            "मोल^2 डीएम^-6",
+            "कोणतेही एकक नाही"
+          ],
+          "solution": "साम्यावस्था स्थिरांकाचे एकक गॅसीय प्रतिक्रियक आणि उत्पादकांच्या मोलांच्या संख्येतील फरकावर अवलंबून असते. जेव्हा मोलांची संख्या सारखी असते, तेव्हा K चे एकक 'कोणतेही एकक नाही' असते. इतर विकल्प चुकीचे असतात कारण ते मोलांमध्ये बदल असण्याचा अंदाज घेतात जो या प्रकरणात नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes the reaction has a net change in moles",
+        "assumes the reaction has a net change in moles",
+        "assumes the reaction has a net change in moles that is not present here",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. When the number of moles of gaseous reactants equals the number of moles of gaseous products, the equilibrium constant has no unit.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 247,
+          "pageStart": 191,
+          "pageEnd": 192,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 248,
+          "pageStart": 192,
+          "pageEnd": 193,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 249,
+          "pageStart": 193,
+          "pageEnd": 194,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main characteristic of a reversible reaction?",
+      "choices": [
+        "It proceeds in one direction only",
+        "It can proceed in both directions",
+        "It always produces gases",
+        "It requires high temperature"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It can proceed in both directions' because reversible reactions are defined by their ability to go forward and backward under the same conditions. Reactions that proceed in only one direction are irreversible, while the production of gases or the need for high temperature are not defining characteristics of reversibility.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उत्क्रमणीय अभिक्रिया की मुख्य विशेषता क्या है?",
+          "choices": [
+            "यह केवल एक दिशा में बढ़ती है",
+            "यह दोनों दिशाओं में बढ़ सकती है",
+            "यह हमेशा गैस उत्पन्न करती है",
+            "इसके लिए उच्च तापमान की आवश्यकता होती है"
+          ],
+          "solution": "सही उत्तर 'यह दोनों दिशाओं में बढ़ सकती है' है क्योंकि उत्क्रमणीय अभिक्रियाएं अपनी क्षमता के कारण आगे और पीछे दोनों दिशाओं में बढ़ती हैं। केवल एक दिशा में बढ़ने वाली अभिक्रियाएं अनुत्क्रमणीय होती हैं, जबकि गैसों के उत्पादन या उच्च तापमान की आवश्यकता उत्क्रमणीयता की परिभाषात्मक विशेषताएं नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अनुवर्तनीय अभिक्रियेची मुख्य वैशिष्ट्ये काय आहे?",
+          "choices": [
+            "ती एका दिशेने चालते केवळ",
+            "ती दोन्ही दिशांमध्ये चालू शकते",
+            "ती सदैव वायू तयार करते",
+            "ती उच्च तापमानाची आवश्यकता असते"
+          ],
+          "solution": "बरोबर उत्तर 'ती दोन्ही दिशांमध्ये चालू शकते' आहे कारण अनुवर्तनीय अभिक्रिया त्यांच्या एकाच परिस्थितीत आगेकूच करण्याच्या क्षमतेने वर्णिली जातात. केवळ एका दिशेने चालणार्या अभिक्रिया अनुवर्तनीय असतात, जर वायू तयार करणे किंवा उच्च तापमानाची आवश्यकता असणे ही अनुवर्तनीयतेची वैशिष्ट्ये नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses reversible with irreversible",
+        null,
+        "misunderstands the definition",
+        "ignores the conditions for gas production"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as reversible reactions are defined by their ability to proceed in both forward and reverse directions. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 238,
+          "pageStart": 184,
+          "pageEnd": 184,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 239,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 240,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the significance of the double arrow in a chemical equation?",
+      "choices": [
+        "It indicates the reaction is irreversible",
+        "It shows the reaction is in equilibrium",
+        "It means the reaction needs heat",
+        "It shows the reaction is exothermic"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It shows the reaction is in equilibrium' because a double arrow in a chemical equation represents a reversible reaction where both the forward and reverse processes occur simultaneously. The other options are incorrect because an irreversible reaction is shown with a single arrow, and heat or exothermicity is indicated by other symbols or information, not the arrow itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रासायनिक समीकरण में डबल त стрेल का महत्व क्या है?",
+          "choices": [
+            "इसका अर्थ है कि अभिक्रिया अपरिवर्तनीय है",
+            "यह दर्शाता है कि अभिक्रिया साम्यावस्था में है",
+            "इसका अर्थ है कि अभिक्रिया के लिए ऊष्मा की आवश्यकता है",
+            "यह दर्शाता है कि अभिक्रिया ऊष्माक्षेपी है"
+          ],
+          "solution": "सही उत्तर 'यह दर्शाता है कि अभिक्रिया साम्यावस्था में है' है क्योंकि रासायनिक समीकरण में डबल तीर एक विलोमनीय अभिक्रिया को दर्शाता है जहाँ अग्र एवं प्रतिलोम प्रक्रियाएँ एक साथ होती हैं। अन्य विकल्प गलत हैं क्योंकि अपरिवर्तनीय अभिक्रिया को एकल तीर द्वारा दर्शाया जाता है, एवं ऊष्मा या ऊष्माक्षेपी होने का संकेत तीर के स्थान पर अन्य प्रतीकों या जानकारी द्वारा दिया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रासायनिक समीकरणात दुहेरी बाणाचा अर्थ काय आहे?",
+          "choices": [
+            "त्या अभिक्रिया अनुत्क्रमणीय आहे असे दर्शवतो",
+            "अभिक्रिया संतुलनात आहे असे दर्शवतो",
+            "अभिक्रिया उष्णता आवश्यक आहे असे दर्शवतो",
+            "अभिक्रिया उष्माक्षेपी आहे असे दर्शवतो"
+          ],
+          "solution": "बरोबर उत्तर 'अभिक्रिया संतुलनात आहे असे दर्शवतो' आहे कारण रासायनिक समीकरणात दुहेरी बाण एका अनुत्क्रमणीय अभिक्रियेचे प्रतिनिधित्व करतो जेथे अग्रगामी आणि परावर्ती दोन्ही प्रक्रिया एकाच वेळी घडतात. इतर विकल्प अयोग्य आहेत कारण अनुत्क्रमणीय अभिक्रिया एकल बाणाने दर्शवली जाते, आणि उष्णता किंवा उष्माक्षेपीता बाणाने नाही तर इतर प्रतीकांनी किंवा माहितीने दर्शवली जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses notation",
+        null,
+        "overlooks equilibrium",
+        "ignores reaction conditions"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the double arrow in a chemical equation denotes a reversible reaction, which is in equilibrium. The other options represent common misconceptions about chemical notation.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 238,
+          "pageStart": 184,
+          "pageEnd": 184,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 239,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 240,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the equilibrium constant K?",
+      "choices": [
+        "It depends on the initial concentrations of reactants",
+        "It is affected by changes in pressure",
+        "It depends on the temperature",
+        "It changes with the addition of catalyst"
+      ],
+      "answerIndex": 2,
+      "solution": "The equilibrium constant K is determined by the temperature because it reflects the ratio of product to reactant concentrations at a given temperature. Changes in initial concentrations, pressure, or the addition of a catalyst do not alter K, as they affect the reaction quotient, the position of equilibrium, or the rate of reaction, but not the constant itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा साम्य स्थिरांक K के बारे में सत्य है?",
+          "choices": [
+            "यह अभिकारकों की प्रारंभिक सांद्रता पर निर्भर करता है",
+            "यह दाब में परिवर्तन से प्रभावित होता है",
+            "यह तापमान पर निर्भर करता है",
+            "यह उत्प्रेरक के जोड़ने से बदल जाता है"
+          ],
+          "solution": "साम्य स्थिरांक K तापमान पर निर्भर करता है क्योंकि यह दिए गए तापमान पर उत्पाद एवं अभिकारकों के सांद्रण के अनुपात को दर्शाता है। प्रारंभिक सांद्रता, दाब या उत्प्रेरक के जोड़ने में परिवर्तन K को नहीं बदलते, क्योंकि वे अभिक्रिया अनुपात, साम्य की स्थिति या अभिक्रिया की दर को प्रभावित करते हैं, लेकिन स्थिरांक को नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सत्य आहे विषमता स्थिरांक K बद्दल?",
+          "choices": [
+            "ते प्रतिक्रियकांच्या प्रारंभिक गाढतेवर अवलंबून असते",
+            "त्याला दाबातील बदलांचा परिणाम होतो",
+            "ते तापमानावर अवलंबून असते",
+            "त्याला कॅटलिस्ट जोडल्याने बदल होतो"
+          ],
+          "solution": "विषमता स्थिरांक K तापमानावर अवलंबून असतो कारण तो दिलेल्या तापमानावर उत्पादक आणि प्रतिक्रियकांच्या गाढतेच्या गुणोत्तराचे प्रतिनिधित्व करतो. प्रारंभिक गाढता, दाब किंवा कॅटलिस्ट जोडल्याने बदल K ला बदलत नाहीत, कारण ते प्रतिक्रिया गुणोत्तर, संतुलनाच्या स्थिती किंवा प्रतिक्रिया दरावर परिणाम करतात, परंतु स्थिरांकावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes initial concentrations affect K",
+        "Thinks pressure changes K",
+        null,
+        "Does not understand the effect of catalysts on K"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that K depends on temperature and correctly explains why the other options are incorrect. All the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 244,
+          "pageStart": 188,
+          "pageEnd": 189,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 245,
+          "pageStart": 189,
+          "pageEnd": 190,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 246,
+          "pageStart": 190,
+          "pageEnd": 191,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "According to Le Chatelier's principle, what happens when the concentration of a reactant is increased in a system at equilibrium?",
+      "choices": [
+        "The system shifts to the left",
+        "The system shifts to the right",
+        "The equilibrium constant increases",
+        "The reaction stops"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'The system shifts to the right'. When the concentration of a reactant is increased, the system responds by shifting the equilibrium to consume the added reactant, favoring the forward reaction. The other options are incorrect because the system shifts to the right, not left, the equilibrium constant does not change, and the reaction does not stop.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ली चैटेलियर के स principio के अनुसार, साम्यावस्था में एक अभिकारक की सांद्रता बढ़ा दी जाए तो क्या होता है?",
+          "choices": [
+            "प्रणाली बाईं ओर विस्थापित हो जाती है",
+            "प्रणाली दाईं ओर विस्थापित हो जाती है",
+            "साम्य स्थिरांक बढ़ जाता है",
+            "अभिक्रिया रुक जाती है"
+          ],
+          "solution": "सही उत्तर 'प्रणाली दाईं ओर विस्थापित हो जाती है' है। जब अभिकारक की सांद्रता बढ़ाई जाती है, तो प्रणाली जोड़े गए अभिकारक को उपभोग करने के लिए साम्य को विस्थापित कर देती है, जो अग्र अभिक्रिया के अनुकूल होता है। अन्य विकल्प गलत हैं क्योंकि प्रणाली बाईं ओर नहीं बल्कि दाईं ओर विस्थापित होती है, साम्य स्थिरांक बदल नहीं जाता है, और अभिक्रिया रुक नहीं जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options and the solution are correctly translated and maintain their original intent and correctness.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ली कॅशेलिएरच्या तत्त्वानुसार, संतुलनात असलेल्या प्रणालीमध्ये एका प्रतिक्रियाकर्ताची घनता वाढवल्यास काय होते?",
+          "choices": [
+            "प्रणाली डाव्या बाजूला खेचली जाते",
+            "प्रणाली उजव्या बाजूला खेचली जाते",
+            "संतुलन स्थिरांक वाढतो",
+            "प्रतिक्रिया थांबते"
+          ],
+          "solution": "बरोबर उत्तर 'प्रणाली उजव्या बाजूला खेचली जाते' आहे. जेव्हा प्रतिक्रियाकर्ताची घनता वाढवली जाते तेव्हा प्रणाली वाढलेल्या प्रतिक्रियाकर्ताचा उपभोग करण्यासाठी संतुलन खेचते, ज्यामुळे पुढील प्रतिक्रिया अनुकूल होते. इतर विकल्प अयोग्य आहेत कारण प्रणाली डाव्या बाजूला खेचत नाही, संतुलन स्थिरांक बदलत नाही आणि प्रतिक्रिया थांबत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the system shifts to the left",
+        null,
+        "Thinks the equilibrium constant changes",
+        "Thinks the reaction stops"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with Le Chatelier's principle. The system shifts to the right to consume the added reactant, and the other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 253,
+          "pageStart": 196,
+          "pageEnd": 197,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 254,
+          "pageStart": 197,
+          "pageEnd": 198,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 255,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 256,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the concentration of reactants and products when a chemical reaction reaches equilibrium?",
+      "choices": [
+        "They both increase",
+        "They both decrease",
+        "They remain constant",
+        "They change unpredictably"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'They remain constant' because, at equilibrium, the rates of the forward and reverse reactions are equal, leading to no net change in concentrations. The other options are incorrect because equilibrium does not involve increasing, decreasing, or unpredictable changes in concentrations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रासायनिक अभिक्रिया साम्यावस्था तक पहुंच जाने पर अभिकारकों और उत्पादों की सांद्रता क्या होती है?",
+          "choices": [
+            "दोनों बढ़ जाते हैं",
+            "दोनों घट जाते हैं",
+            "वे अपरिवर्तित रहते हैं",
+            "वे अनियमित रूप से बदल जाते हैं"
+          ],
+          "solution": "सही उत्तर 'वे अपरिवर्तित रहते हैं' है क्योंकि साम्यावस्था पर अग्र और प्रतिकूल अभिक्रियाओं की दरें समान होती हैं, जिसके कारण सांद्रता में कोई शुद्ध परिवर्तन नहीं होता। अन्य विकल्प गलत हैं क्योंकि साम्यावस्था में सांद्रता में बढ़ोतरी, घटोतरी या अनियमित परिवर्तन नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard terminology from Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रासायनिक अभिक्रिया संतुलन पावल्यावर अभिकारकांची व उत्पादकांची गाढता काय होते?",
+          "choices": [
+            "दोन्ही वाढतात",
+            "दोन्ही कमी होतात",
+            "ते अचल रहतात",
+            "ते अनिश्चितपणे बदलतात"
+          ],
+          "solution": "सही उत्तर 'ते अचल रहतात' आहे कारण संतुलनावर, अग्र आणि प्रतिक्रियांच्या दर समान असतात, ज्यामुळे गाढतांमध्ये कोणताही शुद्ध बदल होत नाही. इतर विकल्प चुकीचे आहेत कारण संतुलन गाढतांमध्ये वाढ, कमी किंवा अनिश्चित बदलांचे नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that concentrations continue to change",
+        "Incorrectly assumes that concentrations decrease",
+        null,
+        "Confuses dynamic equilibrium with random or chaotic behavior"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as equilibrium is defined by constant concentrations. The author's reasoning aligns with standard chemistry principles and the misconceptions are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 241,
+          "pageStart": 186,
+          "pageEnd": 187,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 242,
+          "pageStart": 187,
+          "pageEnd": 187,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 243,
+          "pageStart": 188,
+          "pageEnd": 188,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "For the reaction N2(g) + 3H2(g) ⇌ 2NH3(g), what effect does an increase in pressure have on the equilibrium?",
+      "choices": [
+        "It shifts to the left",
+        "It shifts to the right",
+        "It has no effect",
+        "It increases the rate of reaction"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It shifts to the right'. An increase in pressure favors the side with fewer moles of gas. Since the forward reaction produces fewer moles of gas (2 moles of NH3 vs. 4 moles of N2 and H2), the equilibrium shifts to the right. The other options are incorrect because the system does not shift to the left, it does have an effect, and pressure does not directly increase the rate of reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया N2(g) + 3H2(g) ⇌ 2NH3(g) के लिए, दाब में वृद्धि का साम्य पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बाएं ओर विस्थापित हो जाता है",
+            "यह दाएं ओर विस्थापित हो जाता है",
+            "इसका कोई प्रभाव नहीं होता",
+            "यह अभिक्रिया की दर में वृद्धि करता है"
+          ],
+          "solution": "सही उत्तर 'यह दाएं ओर विस्थापित हो जाता है' है। दाब में वृद्धि गैस के कम मोल वाले पक्ष के अनुकूल होता है। चूंकि अग्र अभिक्रिया में कम मोल गैस उत्पन्न होता है (2 मोल NH3 के बजाय N2 और H2 के 4 मोल), इसलिए साम्य दाएं ओर विस्थापित हो जाता है। अन्य विकल्प गलत हैं क्योंकि प्रणाली बाएं ओर विस्थापित नहीं होती है, इसका प्रभाव होता है, और दाब सीधे अभिक्रिया की दर में वृद्धि नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिक्रिया N2(g) + 3H2(g) ⇌ 2NH3(g) मध्ये दाबात वाढ झाल्याने संतुलनावर काय परिणाम होतो?",
+          "choices": [
+            "ते डाव्या बाजूला स्थानांतरित होते",
+            "ते उजव्या बाजूला स्थानांतरित होते",
+            "त्याला कोणताही परिणाम होत नाही",
+            "ते प्रतिक्रियेच्या दरात वाढ करते"
+          ],
+          "solution": "बरोबर उत्तर 'ते उजव्या बाजूला स्थानांतरित होते' आहे. दाबात वाढ वायुच्या कमी अणुंच्या बाजूला अनुकूल असते. अग्र प्रतिक्रियेमुळे कमी अणुंचा उत्पादन होतो (2 अणू NH3 विरुद्ध 4 अणू N2 आणि H2), त्यामुळे संतुलन उजव्या बाजूला स्थानांतरित होते. इतर उत्तरे चुकीची आहेत कारण प्रणाली डाव्या बाजूला स्थानांतरित होत नाही, त्याला परिणाम होतो आणि दाब थेट प्रतिक्रियेच्या दरात वाढ करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the system shifts to the left",
+        null,
+        "Thinks the system is unaffected",
+        "Thinks pressure only affects rate"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Le Chatelier's principle, noting that increased pressure favors the side with fewer gas molecules. The reasoning aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 253,
+          "pageStart": 196,
+          "pageEnd": 197,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 254,
+          "pageStart": 197,
+          "pageEnd": 198,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 255,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 256,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a reaction, if the reaction quotient (Q) is less than the equilibrium constant (K), what will happen to the reaction?",
+      "choices": [
+        "It will proceed in the reverse direction",
+        "It will stop",
+        "It will proceed in the forward direction",
+        "It will reach equilibrium immediately"
+      ],
+      "answerIndex": 2,
+      "solution": "When Q < K, the reaction will proceed in the forward direction to form more products and reach equilibrium. The other options are incorrect because they do not align with the principles of chemical equilibrium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया में, यदि अभिक्रिया अनुपात (Q) साम्य स्थिरांक (K) से कम है, तो अभिक्रिया क्या होगी?",
+          "choices": [
+            "यह विपरीत दिशा में चलेगी",
+            "यह रुक जाएगी",
+            "यह अग्र दिशा में चलेगी",
+            "यह तुरंत साम्य तक पहुंच जाएगी"
+          ],
+          "solution": "जब Q < K होता है, तो अभिक्रिया अग्र दिशा में चलती है ताकि अधिक उत्पाद बन सकें और साम्य तक पहुंच सकें। अन्य विकल्प गलत हैं क्योंकि वे रासायनिक साम्य के सिद्धांतों के अनुरूप नहीं हैं।",
+          "imageAlt": "दो बार चुंबक जिनके उत्तर और दक्षिण ध्रुव अभिक्रिया को दर्शाने के लिए संरेखित हैं",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard terminology from Hindi-medium chemistry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिक्रियेत, जर प्रतिक्रिया अंक (Q) साम्य स्थिरांक (K) पेक्षा कमी असेल तर प्रतिक्रिया काय होईल?",
+          "choices": [
+            "ती विलंबित दिशेने चालेल",
+            "ती थांबेल",
+            "ती पुढे दिशेने चालेल",
+            "ती ताबडतोब साम्यात पोहोचेल"
+          ],
+          "solution": "जेव्हा Q < K, तेव्हा प्रतिक्रिया अधिक उत्पादक तयार करून साम्यात पोहोचण्यासाठी पुढे दिशेने चालेल. इतर विकल्प चुकीचे असतात कारण ते रासायनिक साम्याच्या तत्वांशी जुळत नाहीत.",
+          "imageAlt": "दोन बार चुंबक ज्यांचे उत्तर आणि दक्षिण ध्रुव एकमेकांच्या विरोधात असतात जेणेकरून प्रतिकर्षण दर्शवले जाईल.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemical equilibrium.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Two bar magnets with their north and south poles aligned to show repulsion",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 20,
+              "y": 30,
+              "size": 20
+            },
+            {
+              "part": "barMagnet",
+              "x": 80,
+              "y": 30,
+              "size": 20
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                20
+              ],
+              "label": "repulsion",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {
+          "north": {
+            "en": "North Pole",
+            "hi": "उत्तर ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South Pole",
+            "hi": "दक्षिण ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          },
+          "repulsion": {
+            "en": "Repulsion",
+            "hi": "अपकर्षण",
+            "mr": "प्रतिकर्षण"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses the condition for reverse reaction",
+        "misunderstands the concept of equilibrium",
+        null,
+        "incorrectly assumes the reaction is already at equilibrium"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is unrelated to the figure described, which appears to be about magnetic repulsion. The content of the question is about chemical equilibrium, and the correct answer (option 2) aligns with standard principles. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 247,
+          "pageStart": 191,
+          "pageEnd": 192,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 248,
+          "pageStart": 192,
+          "pageEnd": 193,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 249,
+          "pageStart": 193,
+          "pageEnd": 194,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the Haber process for ammonia synthesis, what is the effect of using a catalyst?",
+      "choices": [
+        "It increases the yield of ammonia",
+        "It decreases the yield of ammonia",
+        "It changes the equilibrium position",
+        "It does not affect the equilibrium position"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'It does not affect the equilibrium position'. A catalyst increases the rate at which equilibrium is reached but does not change the position of the equilibrium or the equilibrium constant. The other options are incorrect because the yield of ammonia is not increased or decreased by the catalyst, and the equilibrium position remains the same.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हैबर प्रक्रिया में अमोनिया संश्लेषण में एक उत्प्रेरक का प्रयोग करने पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह अमोनिया के उत्पादन को बढ़ाता है",
+            "यह अमोनिया के उत्पादन को कम करता है",
+            "यह साम्य स्थिति को बदल देता है",
+            "यह साम्य स्थिति पर कोई प्रभाव नहीं डालता"
+          ],
+          "solution": "सही उत्तर 'यह साम्य स्थिति पर कोई प्रभाव नहीं डालता' है। एक उत्प्रेरक साम्य तक पहुंचने की दर को बढ़ाता है लेकिन साम्य की स्थिति या साम्य स्थिरांक को नहीं बदलता। अन्य विकल्प गलत हैं क्योंकि उत्प्रेरक अमोनिया के उत्पादन को बढ़ाता या कम करता नहीं है और साम्य स्थिति समान रहती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate technical terms and maintains the correct answer and distractors.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हॅबर प्रक्रियेत अमोनिया संश्लेषणासाठी, एक उत्प्रेरक वापरण्याचा परिणाम काय असतो?",
+          "choices": [
+            "ते अमोनियाच्या उत्पादनाच्या प्रमाणाला वाढते",
+            "ते अमोनियाच्या उत्पादनाच्या प्रमाणाला कमी करते",
+            "ते साम्यावस्थेच्या स्थितीला बदलते",
+            "ते साम्यावस्थेच्या स्थितीला प्रभावित करत नाही"
+          ],
+          "solution": "बरोबर उत्तर 'ते साम्यावस्थेच्या स्थितीला प्रभावित करत नाही' आहे. उत्प्रेरक साम्यावस्थेपर्यंत पोहोचण्याच्या दराला वाढते परंतु साम्यावस्थेच्या स्थिती किंवा साम्यावस्था स्थिरांकाला बदलत नाही. इतर विकल्प अयोग्य आहेत कारण उत्प्रेरकामुळे अमोनियाच्या उत्पादनाच्या प्रमाणात कोणताही बदल होत नाही आणि साम्यावस्थेची स्थिती बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the catalyst increases yield",
+        "Believes the catalyst decreases yield",
+        "Thinks the catalyst changes equilibrium position",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A catalyst speeds up both forward and reverse reactions equally, so it does not change the equilibrium position or the yield of ammonia.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 253,
+          "pageStart": 196,
+          "pageEnd": 197,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 254,
+          "pageStart": 197,
+          "pageEnd": 198,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 255,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 256,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the temperature of a reversible reaction increases, what is the likely effect on the equilibrium?",
+      "choices": [
+        "It shifts to the left",
+        "It shifts to the right",
+        "It remains unchanged",
+        "It depends on the reaction"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'It depends on the reaction' because the effect of temperature on equilibrium depends on whether the reaction is exothermic or endothermic. If the reaction is endothermic, increasing temperature shifts the equilibrium to the right, while if it is exothermic, it shifts to the left. Without knowing the nature of the reaction, the direction cannot be determined.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विलोमी अभिक्रिया के तापमान में वृद्धि होने पर, साम्य के लिए संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "यह बाईं ओर विस्थापित हो जाता है",
+            "यह दाईं ओर विस्थापित हो जाता है",
+            "यह अपरिवर्तित रहता है",
+            "यह अभिक्रिया पर निर्भर करता है"
+          ],
+          "solution": "सही उत्तर 'यह अभिक्रिया पर निर्भर करता है' है क्योंकि तापमान का साम्य पर प्रभाव अभिक्रिया के ऊष्माक्षेपी या ऊष्माशोषी होने पर निर्भर करता है। यदि अभिक्रिया ऊष्माशोषी है, तो तापमान में वृद्धि साम्य को दाईं ओर विस्थापित कर देती है, जबकि यदि अभिक्रिया ऊष्माक्षेपी है, तो यह बाईं ओर विस्थापित कर देती है। अभिक्रिया की प्रकृति के बिना, दिशा निर्धारित नहीं की जा सकती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्युत्क्रमणीय अभिक्रियेच्या तापमानात वाढ झाल्यास, साम्यावस्थेवर अपेक्षित परिणाम काय असेल?",
+          "choices": [
+            "ते डाव्या बाजूला खेचले जाते",
+            "ते उजव्या बाजूला खेचले जाते",
+            "ते बदलत नाही",
+            "ते अभिक्रियेवर अवलंबून असते"
+          ],
+          "solution": "बरोबर उत्तर 'ते अभिक्रियेवर अवलंबून असते' आहे कारण साम्यावस्थेवर तापमानाचा परिणाम अभिक्रिया उष्माक्षेपी किंवा उष्माशोषी असल्यावर अवलंबून असतो. जर अभिक्रिया उष्माशोषी असेल तर तापमान वाढल्यास साम्यावस्था उजव्या बाजूला खेचली जाते, जर अभिक्रिया उष्माक्षेपी असेल तर डाव्या बाजूला खेचली जाते. अभिक्रियेच्या प्रकृतीबद्दल जाणून बुजून दिशा ठरवता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes a universal effect",
+        "overlooks reaction specifics",
+        "confuses temperature with pressure",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'It depends on the reaction' because the effect of temperature on equilibrium depends on whether the reaction is exothermic or endothermic. The author's reasoning is sound and matches the correct understanding.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 238,
+          "pageStart": 184,
+          "pageEnd": 184,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 239,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 240,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "For the reaction A(g) + B(g) ⇌ C(g), if the equilibrium constant K is 0.5 at a certain temperature, what does this indicate?",
+      "choices": [
+        "The reaction is at equilibrium",
+        "The reaction is spontaneous",
+        "The forward reaction is favored",
+        "The reverse reaction is favored"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'The reverse reaction is favored'. A value of K less than 1 indicates that the concentration of reactants is greater than that of products at equilibrium, meaning the reverse reaction is favored. The other options are incorrect because the reaction is at equilibrium, not necessarily spontaneous, and the forward reaction is not favored.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया A(g) + B(g) ⇌ C(g) के लिए, यदि साम्य स्थिरांक K के मान 0.5 है, तो इसका क्या अर्थ है?",
+          "choices": [
+            "अभिक्रिया साम्य में है",
+            "अभिक्रिया स्वतः होती है",
+            "अग्र अभिक्रिया प्रवण है",
+            "प्रतिक्रिया प्रवण है"
+          ],
+          "solution": "सही उत्तर 'प्रतिक्रिया प्रवण है' है। K के मान 1 से कम होने का अर्थ है कि साम्य पर अभिकारकों की सांद्रता उत्पादों की तुलना में अधिक है, जिसका अर्थ है कि प्रतिक्रिया प्रवण है। अन्य विकल्प गलत हैं क्योंकि अभिक्रिया साम्य में है, आवश्यक नहीं कि स्वतः होती है, और अग्र अभिक्रिया प्रवण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A(g) + B(g) ⇌ C(g) साठी, जर समीकरणांतर खालचा K 0.5 असेल तर ते काय सूचित करते?",
+          "choices": [
+            "प्रतिक्रिया समीकरणांतरात आहे",
+            "प्रतिक्रिया स्वायत्त आहे",
+            "पुढील प्रतिक्रिया अनुकूल आहे",
+            "मागील प्रतिक्रिया अनुकूल आहे"
+          ],
+          "solution": "बरोबर उत्तर 'मागील प्रतिक्रिया अनुकूल आहे' आहे. K चे मूल्य 1 पेक्षा कमी असल्यास समीकरणांतरात पार्श्वपदांची एकाग्रता उत्पादनांच्या एकाग्रतेपेक्षा जास्त असते, जे मागील प्रतिक्रिया अनुकूल आहे असे सूचित करते. इतर विकल्प अयोग्य आहेत कारण प्रतिक्रिया समीकरणांतरात आहे, ती आवश्यकतेनुसार स्वायत्त नाही आणि पुढील प्रतिक्रिया अनुकूल नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the reaction is at equilibrium",
+        "Believes the reaction is spontaneous",
+        "Thinks the forward reaction is favored",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A K value less than 1 indicates that the reverse reaction is favored because the concentration of reactants is higher than that of products at equilibrium. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 253,
+          "pageStart": 196,
+          "pageEnd": 197,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 254,
+          "pageStart": 197,
+          "pageEnd": 198,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 255,
+          "pageStart": 198,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 256,
+          "pageStart": 199,
+          "pageEnd": 199,
+          "headingPath": [
+            "12. Chemical Equilibrium",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the main difference between an irreversible and a reversible reaction?",
+      "choices": [
+        "Irreversible reactions can proceed in both directions",
+        "Reversible reactions occur only in open systems",
+        "Irreversible reactions go to completion",
+        "Reversible reactions require high pressure"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Irreversible reactions go to completion' because irreversible reactions proceed in one direction until all reactants are used up, while reversible reactions can proceed in both directions. Reversible reactions do not require high pressure, and they can occur in both open and closed systems. The other options incorrectly describe the behavior or conditions of these types of reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुत्क्रमणीय एवं प्रतिक्रमणीय अभिक्रिया के बीच मुख्य अंतर क्या है?",
+          "choices": [
+            "अनुत्क्रमणीय अभिक्रियाएँ दोनों दिशाओं में अग्रसर हो सकती हैं",
+            "प्रतिक्रमणीय अभिक्रियाएँ केवल खुले प्रणाली में होती हैं",
+            "अनुत्क्रमणीय अभिक्रियाएँ पूर्णता तक जाती हैं",
+            "प्रतिक्रमणीय अभिक्रियाएँ उच्च दाब के आवश्यकता होती है"
+          ],
+          "solution": "सही उत्तर 'अनुत्क्रमणीय अभिक्रियाएँ पूर्णता तक जाती हैं' है क्योंकि अनुत्क्रमणीय अभिक्रियाएँ एक दिशा में चलती हैं जब तक कि सभी अभिकारक नष्ट नहीं हो जाते। प्रतिक्रमणीय अभिक्रियाएँ दोनों दिशाओं में चल सकती हैं। प्रतिक्रमणीय अभिक्रियाएँ उच्च दाब की आवश्यकता नहीं होती है और वे खुली एवं बंद प्रणालियों दोनों में हो सकती हैं। अन्य विकल्प इन प्रकार की अभिक्रियाओं के व्यवहार या स्थितियों का गलत वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate technical terms used in a way that aligns with standard Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अविलोम्य आणि विलोम्य अभिक्रियेतील मुख्य फरक काय आहे?",
+          "choices": [
+            "अविलोम्य अभिक्रिया दोन्ही दिशांमध्ये प्रगती करू शकतात",
+            "विलोम्य अभिक्रिया मात्र उघड व्यवस्थेमध्ये घडतात",
+            "अविलोम्य अभिक्रिया पूर्णत्वापर्यंत जातात",
+            "विलोम्य अभिक्रियांना उच्च दाब आवश्यक असतो"
+          ],
+          "solution": "हे योग्य उत्तर आहे 'अविलोम्य अभिक्रिया पूर्णत्वापर्यंत जातात' कारण अविलोम्य अभिक्रिया एका दिशेने जातात आणि त्यांच्या अभिकर्मकांचा वापर झाल्यावर थांबतात, तर विलोम्य अभिक्रिया दोन्ही दिशांमध्ये जाऊ शकतात. विलोम्य अभिक्रियांना उच्च दाब आवश्यक नसतो आणि ते उघड आणि बंद व्यवस्थांमध्ये घडू शकतात. इतर विकल्प या प्रकारच्या अभिक्रियांच्या वर्तनाचे आणि अवस्थांचे चुकीचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands reversible",
+        "confuses system types",
+        null,
+        "overlooks reaction completion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as irreversible reactions go to completion, while reversible reactions can proceed in both directions. The other options represent common misconceptions about reaction directionality, system types, and reaction conditions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 238,
+          "pageStart": 184,
+          "pageEnd": 184,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 239,
+          "pageStart": 184,
+          "pageEnd": 185,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 240,
+          "pageStart": 185,
+          "pageEnd": 186,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "For a reaction at equilibrium, the rate constant of the reverse reaction is found to be greater than that of the forward reaction. What does this imply about the equilibrium constant K?",
+      "choices": [
+        "K is greater than 1",
+        "K is less than 1",
+        "K is equal to 1",
+        "K is undefined"
+      ],
+      "answerIndex": 1,
+      "solution": "The equilibrium constant K is defined as the ratio of the rate constants of the forward and reverse reactions. If the reverse rate constant is greater, then K = k_forward / k_reverse will be less than 1. The other options are incorrect because K greater than 1 would imply a forward rate constant greater than the reverse, K equal to 1 would imply equal rate constants, and K is always defined for a reaction at equilibrium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "साम्यावस्था पर अभिक्रिया के लिए, विपरीत अभिक्रिया के दर स्थिरांक को अग्र अभिक्रिया के दर स्थिरांक से अधिक पाया जाता है। इसका क्या अर्थ है साम्य स्थिरांक K के बारे में?",
+          "choices": [
+            "K 1 से अधिक है",
+            "K 1 से कम है",
+            "K 1 के बराबर है",
+            "K अपरिभाषित है"
+          ],
+          "solution": "साम्य स्थिरांक K की परिभाषा अग्र एवं विपरीत अभिक्रिया के दर स्थिरांकों के अनुपात के रूप में की गई है। यदि विपरीत दर स्थिरांक अधिक है, तो K = k_अग्र / k_विपरीत के मान के कम होंगे। अन्य विकल्प गलत हैं क्योंकि K 1 से अधिक होने पर अग्र दर स्थिरांक विपरीत से अधिक होता है, K 1 के बराबर होने पर दोनों दर स्थिरांक समान होते हैं एवं K हमेशा साम्यावस्था पर अभिक्रिया के लिए परिभाषित होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संतुलनावरील अभिक्रियेसाठी, व्यतिरिक्त अभिक्रियेचा दर स्थिरांक अग्रभागील अभिक्रियेच्या दर स्थिरांकापेक्षा जास्त आहे. हे संतुलन स्थिरांक K बद्दल काय सूचित करते?",
+          "choices": [
+            "K 1 पेक्षा जास्त आहे",
+            "K 1 पेक्षा कमी आहे",
+            "K 1 बरोबर आहे",
+            "K अनिर्धारित आहे"
+          ],
+          "solution": "संतुलन स्थिरांक K हा अग्रभागील आणि व्यतिरिक्त अभिक्रियांच्या दर स्थिरांकांच्या गुणोत्तराने व्यक्त केला जातो. जर व्यतिरिक्त दर स्थिरांक जास्त असेल तर K = k_forward / k_reverse हे 1 पेक्षा कमी असेल. इतर विकल्प चुकीचे आहेत कारण K 1 पेक्षा जास्त असेल तर अग्रभागील दर स्थिरांक व्यतिरिक्त दर स्थिरांकापेक्षा जास्त असेल, K 1 बरोबर असेल तर दोन्ही दर स्थिरांक समान असतील आणि K सदैव संतुलनावरील अभिक्रियेसाठी निश्चित असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks a larger reverse rate constant means K is greater than 1",
+        null,
+        "Believes K equals 1 when rate constants are equal",
+        "Does not understand the definition of K"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that K = k_forward / k_reverse, and if k_reverse > k_forward, then K < 1. The reasoning and misconceptions are valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 250,
+          "pageStart": 194,
+          "pageEnd": 195,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 251,
+          "pageStart": 195,
+          "pageEnd": 195,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 252,
+          "pageStart": 196,
+          "pageEnd": 196,
+          "headingPath": [
+            "12. Chemical Equilibrium"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T16:56:27.127Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

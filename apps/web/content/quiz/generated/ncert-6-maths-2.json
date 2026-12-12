@@ -4,24 +4,24 @@
   "chapter": "Chapter 2 — Lines and angles",
   "name": "Lines and angles",
   "slug": "maths-6-lines-and-angles",
-  "summary": "This chapter introduces basic geometric concepts like points, lines, line segments, rays, angles, and how to measure and draw them.",
+  "summary": "This chapter introduces basic geometric concepts like points, lines, angles, and their measurements.",
   "position": 2,
   "source": "generated against NCERT Mathematics, Class 6, chapter 2 (Reprint 2026-27)",
   "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
   "translations": {
     "hi": {
       "name": "अध्याय 2 - रेखाएँ और कोण",
-      "summary": "इस अध्याय में बिंदु, रेखा, रेखा खंड, किरण, कोण आदि आधारभूत ज्यामितीय अवधारणाओं का परिचय दिया गया है और उनके मापन और खींचने के तरीके भी सीखे जाते हैं।"
+      "summary": "इस अध्याय में बिंदु, रेखा, कोण और उनके मापन की मूल ज्यामितीय अवधारणाएँ पेश की गई हैं।"
     },
     "mr": {
       "name": "अध्याय 2 - रेखा आणि कोन",
-      "summary": "हा अध्याय बिंदू, रेखा, रेखाखंड, किरण, कोन आणि त्यांच्या मोजण्याच्या आणि आखण्याच्या पद्धती यांसारख्या आधारभूत ज्यामितीय संकल्पनांचे परिचय देतो."
+      "summary": "हा अध्याय बिंदू, रेखा, कोन आणि त्यांच्या मापनाच्या मूलभूत ज्यामितीय संकल्पना दर्शवतो."
     }
   },
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-10-29T09:42:52.694Z",
+  "generatedAt": "2026-11-07T03:57:15.934Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -9436,6 +9436,644 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T08:06:32.079Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for a location in geometry?",
+      "choices": [
+        "Line segment",
+        "Line",
+        "Ray",
+        "Point"
+      ],
+      "answerIndex": 3,
+      "solution": "A point determines a location in geometry. The other options are different geometric figures. A line segment is the shortest distance between two points, a line extends indefinitely, and a ray starts at a point and goes in one direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ज्यामिति में एक स्थिति के लिए क्या शब्द है?",
+          "choices": [
+            "रेखाखंड",
+            "रेखा",
+            "किरण",
+            "बिंदु"
+          ],
+          "solution": "एक बिंदु ज्यामिति में एक स्थिति को निर्धारित करता है। अन्य विकल्प विभिन्न ज्यामितीय आकृतियां हैं। एक रेखाखंड दो बिंदुओं के बीच सबसे छोटी दूरी है, एक रेखा अनंत तक फैली हुई है और एक किरण एक बिंदु से शुरू होकर एक दिशा में जाती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi geometric terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ज्योमितीमध्ये एका ठिकाणाच्या नावाचा शब्द काय आहे?",
+          "choices": [
+            "रेखाखंड",
+            "रेषा",
+            "किरण",
+            "बिंदू"
+          ],
+          "solution": "एक बिंदू ज्योमितीमध्ये एका ठिकाणाचे निर्धारण करतो. इतर विकल्पांमध्ये वेगळे भौमितिक आकृती आहेत. रेखाखंड दोन बिंदूंमधील सर्वात लहान अंतर असतो, रेषा अनंतपर्यंत विस्तारते आणि किरण एका बिंदूपासून सुरू होऊन एका दिशेने जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses line segment with a point",
+        "Confuses line with a point",
+        "Confuses ray with a point",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The key is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 20,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 21,
+          "pageStart": 43,
+          "pageEnd": 46,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 22,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the angle between two successive numbers on a clock is 30°, what is the angle between the hands of the clock at 4 o'clock?",
+      "choices": [
+        "60°",
+        "90°",
+        "120°",
+        "150°"
+      ],
+      "answerIndex": 2,
+      "solution": "At 4 o'clock, the hour hand is at 4 and the minute hand is at 12. The angle between each number is 30°, and there are four intervals between 12 and 4. So, 4 × 30° = 120°. The other options are incorrect because 60° is the angle at 2 o'clock, 90° is at 3 o'clock, and 150° is at 5 o'clock.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घड़ी पर दो क्रमिक संख्याओं के बीच कोण 30° है, तो 4 बजे घड़ी की सुईयों के बीच कोण कितना होगा?",
+          "choices": [
+            "60°",
+            "90°",
+            "120°",
+            "150°"
+          ],
+          "solution": "4 बजे, घंटा सुई 4 पर और मिनट सुई 12 पर होती है। प्रत्येक संख्या के बीच कोण 30° है, और 12 और 4 के बीच चार अंतराल हैं। अतः 4 × 30° = 120°। अन्य विकल्प गलत हैं क्योंकि 60° 2 बजे के कोण के बराबर है, 90° 3 बजे के कोण के बराबर है और 150° 5 बजे के कोण के बराबर है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for clock-related concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर घड्याळावरील दोन अनुक्रमिक संख्यांमधील कोन 30° असेल, तर 4 वाजताना घड्याळाच्या हातांमधील कोन किती असेल?",
+          "choices": [
+            "60°",
+            "90°",
+            "120°",
+            "150°"
+          ],
+          "solution": "4 वाजताना, तासाचा हात 4 वर असतो आणि मिनिटाचा हात 12 वर असतो. प्रत्येक संख्यामधील कोन 30° असून 12 आणि 4 दरम्यान चार अंतर असतात. म्हणून, 4 × 30° = 120°. इतर विकल्प चुकीचे आहेत कारण 60° 2 वाजताना असतो, 90° 3 वाजताना असतो आणि 150° 5 वाजताना असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 4 o'clock with 2 o'clock",
+        "Confuses 4 o'clock with 3 o'clock",
+        null,
+        "Confuses 4 o'clock with 5 o'clock"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. At 4 o'clock, the hour hand is at 4 and the minute hand is at 12, with 4 intervals of 30° between them, resulting in 120°.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 23,
+          "pageStart": 48,
+          "pageEnd": 50,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 24,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 25,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 26,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the measure of half of a half turn?",
+      "choices": [
+        "45°",
+        "90°",
+        "135°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "solution": "A half turn is 180°, and half of that is 90°, but the question asks for half of a half turn, which is half of 180°, or 90° divided by 2, which equals 45°. The other options are incorrect because 90° is a half turn, 135° is three-quarters of a half turn, and 180° is a full half turn.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अधिकतम आधा चक्कर का माप क्या है?",
+          "choices": [
+            "45°",
+            "90°",
+            "135°",
+            "180°"
+          ],
+          "solution": "एक आधा चक्कर 180° होता है, और उसका आधा 90° होता है, लेकिन प्रश्न आधा चक्कर के आधा के माप के बारे में पूछ रहा है, जो 180° के आधा होता है, या 90° के आधा होता है, जो 45° के बराबर होता है। अन्य विकल्प गलत हैं क्योंकि 90° एक आधा चक्कर है, 135° एक आधा चक्कर के तीन-चौथाई हैं, और 180° एक पूरा आधा चक्कर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution. All technical terms like 'चक्कर' (turn) and 'आधा' (half) are standard in Hindi math textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धा अर्धा फिरत च्या मापाची किंमत काय आहे?",
+          "choices": [
+            "45°",
+            "90°",
+            "135°",
+            "180°"
+          ],
+          "solution": "अर्धा फिरत 180° आहे, आणि त्याच्या अर्ध्याचे माप 90° आहे, परंतु प्रश्न अर्धा अर्धा फिरत च्या मापाची विचार करतो, जो 180° च्या अर्ध्याचा अर्थ आहे, किंवा 90° च्या अर्ध्याचा अर्थ आहे, जो 45° च्या बरोबर आहे. इतर विकल्प चुकीचे आहेत कारण 90° अर्धा फिरत आहे, 135° अर्धा फिरत च्या तीन-चौथ्या भागाचे माप आहे आणि 180° एक पूर्ण अर्धा फिरत आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks half of a half turn is the same as a half turn",
+        "Confuses half of a half turn with three-quarters of a half turn",
+        "Thinks half of a half turn is the same as a full turn"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A half turn is 180°, so half of that is 90°, and half of 90° is 45°. The author's reasoning is sound and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 13,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.9 Measuring Angles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 14,
+          "pageStart": 28,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.9 Measuring Angles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 15,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.9 Measuring Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "How many degrees are in a right angle?",
+      "choices": [
+        "90°",
+        "180°",
+        "360°",
+        "60°"
+      ],
+      "answerIndex": 0,
+      "solution": "A right angle is a fundamental geometric concept that measures exactly 90°. This is a standard definition in geometry, where a right angle is formed when two lines are perpendicular to each other. A straight angle measures 180°, a full circle measures 360°, and an acute angle is any angle less than 90°, such as 60°.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण में कितने डिग्री होते हैं?",
+          "choices": [
+            "90°",
+            "180°",
+            "360°",
+            "60°"
+          ],
+          "solution": "एक समकोण एक मूलभूत ज्यामितीय अवधारणा है जो ठीक 90° के बराबर होता है। यह ज्यामिति में एक मानक परिभाषा है, जहां एक समकोण तब बनता है जब दो रेखाएं एक दूसरे के लंबवत होती हैं। एक सीधा कोण 180° के बराबर होता है, एक पूर्ण वृत्त 360° के बराबर होता है, और एक न्यून कोण 90° से कम कोण होता है, जैसे 60°।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard geometric terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका उजव्या कोनामध्ये किती अंश असतात?",
+          "choices": [
+            "90°",
+            "180°",
+            "360°",
+            "60°"
+          ],
+          "solution": "उजवा कोन हा भूमितीचा मूलभूत संकल्पना आहे जो अचूक 90° च्या मापाने मापला जातो. हे भूमितीमध्ये मानक व्याख्या आहे, जेथे उजवा कोन तयार होतो जेव्हा दोन रेषा एकमेकांना लंब असतात. एका सरळ कोनाचे माप 180° असते, एका पूर्ण वर्तुळाचे माप 360° असते आणि एक तीव्र कोन हा 90° पेक्षा कमी असलेला कोन आहे, जसे की 60°.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi geometric terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses right angle with straight angle",
+        "Confuses right angle with full turn",
+        "Confuses right angle with an acute angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 90°, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.8 Special Types of Angles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.9 Measuring Angles"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 12,
+          "pageStart": 22,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.9 Measuring Angles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a diagram, two rays share a common starting point. What is the term used to describe the figure formed by these two rays?",
+      "choices": [
+        "Line",
+        "Point",
+        "Angle",
+        "Segment"
+      ],
+      "answerIndex": 2,
+      "solution": "The term used to describe the figure formed by two rays sharing a common starting point is an angle. An angle is formed when two rays originate from the same point, which is called the vertex. A line extends infinitely in both directions, a point has no size, and a segment is a part of a line with two distinct endpoints.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आरेख में, दो किरणें एक सामान्य शुरुआती बिंदु साझा करती हैं। इन दो किरणों द्वारा बने आकृति के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "रेखा",
+            "बिंदु",
+            "कोण",
+            "खंड"
+          ],
+          "solution": "दो किरणों द्वारा एक सामान्य शुरुआती बिंदु से बने आकृति के लिए उपयोग किया जाने वाला शब्द कोण है। कोण तब बनता है जब दो किरणें एक ही बिंदु से उत्पन्न होती हैं, जिसे शीर्ष कहा जाता है। एक रेखा दोनों दिशाओं में अनंत रूप से फैली हुई होती है, एक बिंदु का कोई आकार नहीं होता है और एक खंड रेखा का एक हिस्सा होता है जिसमें दो अलग-अलग अंत बिंदु होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi math terminology, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आरेखात, दोन किरण एक सामाईक प्रारंभ बिंदू शेअर करतात. या दोन किरणांद्वारे तयार होणाऱ्या आकृतीला वापरलेला शब्द काय आहे?",
+          "choices": [
+            "रेषा",
+            "बिंदू",
+            "कोन",
+            "खंड"
+          ],
+          "solution": "दोन किरण एक सामाईक प्रारंभ बिंदू शेअर करतात. या दोन किरणांद्वारे तयार होणाऱ्या आकृतीला कोन म्हणतात. कोन हा तयार होतो जेव्हा दोन किरण एका बिंदूपासून उत्पन्न होतात, ज्याला शिरोबिंदू म्हणतात. रेषा दोन्ही दिशांमध्ये अनंतपर्यंत विस्तारते, बिंदूला कोणताही आकार नाही आणि खंड हा रेषेचा एक भाग आहे ज्याला दोन विशिष्ट अंतबिंदू असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses an angle with a line, which is a set of points extending infinitely in both directions",
+        "Confuses an angle with a point, which is a location in space",
+        null,
+        "Confuses an angle with a segment, which is a finite part of a line"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 'Angle' as it is the term for two rays sharing a common endpoint. The distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.1 Point"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.2 Line Segment"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.3 Line"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.4 Ray"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.5 Angle"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "2.5 Angle"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a clock, the angle between the hour and minute hands at 4 o’clock is 120°. How many such angles will be formed in 12 hours?",
+      "choices": [
+        "12",
+        "24",
+        "36",
+        "48"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle between the hour and minute hands at 4 o'clock is 120°. In 12 hours, the hour hand and minute hand form this angle twice, once in the morning and once in the evening. Therefore, the total number of such angles formed in 12 hours is 24. The option '12' is incorrect because it counts only one instance. The option '36' and '48' are incorrect as they overestimate the number of times this specific angle occurs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घड़ी में 4 बजे घंटा और मिनट की सुई के बीच कोण 120° होता है। 12 घंटे में ऐसे कोणों की संख्या कितनी होगी?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "48"
+          ],
+          "solution": "घड़ी में 4 बजे घंटा और मिनट की सुई के बीच कोण 120° होता है। 12 घंटे में घंटा और मिनट की सुई इस कोण को दो बार बनाती है, एक सुबह और एक शाम। इसलिए 12 घंटे में ऐसे कोणों की कुल संख्या 24 होगी। विकल्प '12' गलत है क्योंकि यह केवल एक बार की गिनती करता है। विकल्प '36' और '48' गलत हैं क्योंकि ये इस विशिष्ट कोण के बनने की बार अतिरेक गिनती करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घड्याळात 4 वाजताना तासाच्या आणि मिनिटाच्या हातांमध्ये असलेला कोन 120° आहे. 12 तासांत अशा कोनांची संख्या किती असेल?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "48"
+          ],
+          "solution": "घड्याळात 4 वाजताना तासाच्या आणि मिनिटाच्या हातांमध्ये असलेला कोन 120° आहे. 12 तासांत, तासाच्या आणि मिनिटाच्या हातांमध्ये हा कोन दोनदा तयार होतो, एकदा सकाळी आणि एकदा सायंकाळी. म्हणून 12 तासांत अशा कोनांची एकूण संख्या 24 आहे. विकल्प '12' अयोग्य आहे कारण तो एक उदाहरण गणतो. '36' आणि '48' हे विकल्प अयोग्य आहेत कारण ते या विशिष्ट कोनाच्या वेळा अतिरेक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for clock angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "counts only one instance of the angle",
+        null,
+        "incorrectly multiplies the angle by 3",
+        "incorrectly multiplies the angle by 4"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The angle of 120° between the hour and minute hands occurs twice every 12 hours (once in the morning and once in the evening), so in 12 hours it occurs 24 times. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 23,
+          "pageStart": 48,
+          "pageEnd": 50,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 24,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 25,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp102.pdf",
+          "ordinal": 26,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 2: Lines and angLes",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T03:57:15.934Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

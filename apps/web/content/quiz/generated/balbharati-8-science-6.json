@@ -4157,6 +4157,766 @@
       "generatedAt": "2026-10-19T08:59:40.306Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of a mixture?",
+      "choices": [
+        "It has a fixed proportion of constituent elements",
+        "It is made up of only one type of atom",
+        "It has a variable proportion of constituent elements",
+        "It cannot be separated into its components by physical means"
+      ],
+      "answerIndex": 2,
+      "solution": "A mixture is made up of two or more substances that are not chemically combined. This means the proportion of its components can vary. The correct option states this clearly. The first option describes a compound. The second option describes an element. The fourth option is incorrect because mixtures can be separated by physical means.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक मिश्रण का गुण है?",
+          "choices": [
+            "इसके घटक तत्वों के निश्चित अनुपात होते हैं",
+            "यह केवल एक प्रकार के परमाणु से बना होता है",
+            "इसके घटक तत्वों के चर अनुपात होते हैं",
+            "इसे भौतिक विधियों द्वारा अपने घटकों में अलग नहीं किया जा सकता"
+          ],
+          "solution": "एक मिश्रण दो या अधिक ऐसे पदार्थों से बना होता है जो रासायनिक रूप से जुड़े नहीं होते। इसका अर्थ यह है कि इसके घटकों के अनुपात बदल सकते हैं। सही विकल्प इसे स्पष्ट रूप से बताता है। पहला विकल्प एक यौगिक का वर्णन करता है। दूसरा विकल्प एक तत्व का वर्णन करता है। चौथा विकल्प गलत है क्योंकि मिश्रण को भौतिक विधियों द्वारा अलग किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक मिश्रणाचे लक्षण आहे?",
+          "choices": [
+            "त्याचे घटक घटकांचे निश्चित प्रमाण असते",
+            "त्यामध्ये केवळ एक प्रकारचे परमाणू असतात",
+            "त्याचे घटक घटकांचे बदलते प्रमाण असते",
+            "त्याला भौमिक पद्धतीने त्याच्या घटकांमध्ये विभक्त करता येत नाही"
+          ],
+          "solution": "मिश्रण दोन किंवा अधिक द्रव्यांचे असते जे रासायनिकरित्या जोडलेले नसतात. ह्यामुळे त्याच्या घटकांचे प्रमाण बदलू शकते. योग्य विकल्प याचे स्पष्टपणे वर्णन करतो. पहिला विकल्प एका यौगिकाचे वर्णन करतो. दुसरा विकल्प एका घटकाचे वर्णन करतो. चौथा विकल्प अयोग्य आहे कारण मिश्रणाला भौमिक पद्धतीने विभक्त करता येते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a compound",
+        "Describes an element",
+        null,
+        "believes that mixtures cannot be physically separated due to confusion with compounds"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as mixtures have variable proportions of their components. The author's reasoning is accurate and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 59,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 60,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 61,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of a solution?",
+      "choices": [
+        "It is a heterogeneous mixture",
+        "It is a colloid",
+        "It is a suspension",
+        "It is a homogeneous mixture"
+      ],
+      "answerIndex": 3,
+      "solution": "A solution is a homogeneous mixture because its components are uniformly distributed throughout. A heterogeneous mixture, colloid, and suspension do not have this uniform distribution, making them different from a solution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक घोल का गुण है?",
+          "choices": [
+            "यह एक असमांगी मिश्रण है",
+            "यह एक कोलॉइड है",
+            "यह एक लस्सा है",
+            "यह एक समांगी मिश्रण है"
+          ],
+          "solution": "एक घोल एक समांगी मिश्रण है क्योंकि इसके घटक पूरे में एकसमान रूप से वितरित होते हैं। एक असमांगी मिश्रण, कोलॉइड और लस्सा इस एकसमान वितरण के बिना होते हैं, जिसके कारण वे घोल से अलग होते हैं।",
+          "imageAlt": null,
+          "critique": "All terms used are standard in Hindi science textbooks. 'लस्सा' is the correct term for 'suspension' in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक द्रावणाचे लक्षण आहे?",
+          "choices": [
+            "ते असमान प्रकारचे मिश्रण आहे",
+            "ते कोलॉइड आहे",
+            "ते राखीव मिश्रण आहे",
+            "ते समान प्रकारचे मिश्रण आहे"
+          ],
+          "solution": "एक द्रावण समान प्रकारचे मिश्रण आहे कारण त्याचे घटक एका तांत्रिक वितरणाने वितरित केले जातात. असमान प्रकारचे मिश्रण, कोलॉइड आणि राखीव मिश्रण यांच्याकडे हा समान वितरण नसतो, ज्यामुळे ते द्रावणापासून भिन्न असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for scientific concepts. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses solution with a heterogeneous mixture",
+        "Confuses solution with a colloid",
+        "Confuses solution with a suspension",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about mixtures.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 62,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 63,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 64,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a property of elements?",
+      "choices": [
+        "They can be separated into simpler substances by physical means",
+        "They are made of two or more elements",
+        "They have a constant composition",
+        "They have a variable composition"
+      ],
+      "answerIndex": 2,
+      "solution": "Elements are made of only one type of atom and have a constant composition. They cannot be broken into simpler substances by physical means. Mixtures have a variable composition. Therefore, the correct answer is that they have a constant composition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तत्व का गुण है?",
+          "choices": [
+            "उन्हें भौतिक विधियों द्वारा सरल उपादानों में अलग किया जा सकता है",
+            "वे दो या अधिक तत्वों से बने होते हैं",
+            "उनका संघटन नियत होता है",
+            "उनका संघटन चर होता है"
+          ],
+          "solution": "तत्व केवल एक प्रकार के परमाणु से बने होते हैं और उनका संघटन नियत होता है। भौतिक विधियों द्वारा उन्हें सरल उपादानों में नहीं तोड़ा जा सकता। मिश्रण का संघटन चर होता है। इसलिए, सही उत्तर यह है कि उनका संघटन नियत होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते घटकाचे गुणधर्म आहे?",
+          "choices": [
+            "त्यांना भौमिक पद्धतीने सोपविले जाऊ शकते",
+            "ते दोन किंवा अधिक घटकांनी बनलेले असतात",
+            "त्यांना अचूक रचना असते",
+            "त्यांना बदलती रचना असते"
+          ],
+          "solution": "घटक केवळ एक प्रकारच्या परमाणूंनी बनलेले असतात आणि अचूक रचना असते. त्यांना भौमिक पद्धतीने सोपविले जाऊ शकत नाही. मिश्रणांना बदलती रचना असते. म्हणून, योग्य उत्तर अचूक रचना असणे हे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks elements can be separated physically",
+        "Confuses elements with compounds",
+        null,
+        "Thinks mixtures have a constant composition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as elements have a constant composition. The author's reasoning aligns with scientific understanding, and the misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 59,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 60,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 61,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A student observed that when a mixture of iron and sulphur was heated, the magnet no longer attracted the mixture. What explains this change?",
+      "choices": [
+        "The mixture became a solution",
+        "The iron and sulphur formed a compound",
+        "The mixture became a colloid",
+        "The mixture became a suspension"
+      ],
+      "answerIndex": 1,
+      "solution": "When iron and sulphur are heated, they undergo a chemical reaction to form a new compound, which does not retain the magnetic properties of iron. The other options describe physical mixtures that would still show the properties of their individual components. A compound is a substance formed by the chemical combination of elements, which explains the loss of magnetism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने देखा कि जब लोहे और सल्फर के मिश्रण को गर्म किया गया, तो चुंबक मिश्रण को आकर्षित नहीं करता रहा। इस परिवर्तन की व्याख्या क्या करती है?",
+          "choices": [
+            "मिश्रण एक विलयन बन गया",
+            "लोहा और सल्फर एक यौगिक बना लिया",
+            "मिश्रण एक कोलॉइड बन गया",
+            "मिश्रण एक लस्सा बन गया"
+          ],
+          "solution": "जब लोहा और सल्फर को गर्म किया जाता है, तो वे एक नए यौगिक के रूप में रासायनिक अभिक्रिया करते हैं, जो लोहे के चुंबकीय गुण नहीं रखता है। अन्य विकल्प भौतिक मिश्रणों का वर्णन करते हैं जो अपने घटकों के गुण बरकरार रखते हैं। एक यौगिक तत्वों के रासायनिक संयोजन से बना एक पदार्थ होता है, जो चुंबकत्व के नुकसान की व्याख्या करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with correct scientific terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने लक्षात घेतले की, लोह आणि सल्फरच्या मिश्रणाला गरम केल्यानंतर चुंबक मिश्रणाला आकर्षित करत नाही. हा बदल कोणत्या गोष्टीने स्पष्टीकरण देतो?",
+          "choices": [
+            "मिश्रण द्रावण बनले",
+            "लोह आणि सल्फर एक यौगिक बनवले",
+            "मिश्रण कोलॉइड बनले",
+            "मिश्रण राखीव बनले"
+          ],
+          "solution": "लोह आणि सल्फरला गरम केल्यानंतर ते रासायनिक अभिक्रियेतून नवीन यौगिक बनतात, जे लोहच्या चुंबकीय गुणांना राखत नाहीत. इतर विकल्पांमध्ये भौमितिक मिश्रणांचे वर्णन आहे, जे त्यांच्या विशिष्ट घटकांच्या गुणांना राखतात. एक यौगिक घटकांच्या रासायनिक संयोजनाने बनलेले एक द्रव्य आहे, जे चुंबकीयतेच्या गुणांच्या गमतीचे स्पष्टीकरण देते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a compound with a solution",
+        null,
+        "Confuses a compound with a colloid",
+        "Confuses a compound with a suspension"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as heating iron and sulphur forms a compound (iron sulphide) that is no longer magnetic. The other options describe types of mixtures, not chemical compounds, and thus do not explain the observed loss of magnetism.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 62,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 63,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 64,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best describes a homogeneous mixture?",
+      "choices": [
+        "A mixture with two or more phases",
+        "A mixture that separates into layers",
+        "A mixture with a uniform composition",
+        "A mixture that has visible particles"
+      ],
+      "answerIndex": 2,
+      "solution": "A homogeneous mixture has a uniform composition throughout, meaning its components are evenly distributed. A mixture with two or more phases or visible particles is heterogeneous. A mixture that separates into layers is also not uniform. Therefore, the correct answer is a mixture with a uniform composition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक समांगी मिश्रण का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "दो या अधिक चरणों वाला मिश्रण",
+            "स्तरों में अलग हो जाने वाला मिश्रण",
+            "समान संरचना वाला मिश्रण",
+            "दृश्य कणों वाला मिश्रण"
+          ],
+          "solution": "एक समांगी मिश्रण की पूरे आयतन में समान संरचना होती है, जिसका अर्थ है कि इसके घटक समान रूप से वितरित होते हैं। दो या अधिक चरणों वाला या दृश्य कणों वाला मिश्रण असमांगी होता है। स्तरों में अलग हो जाने वाला मिश्रण भी असमान नहीं होता है। इसलिए, सही उत्तर समान संरचना वाला मिश्रण है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक समजावू मिश्रणाचे श्रेष्ठ वर्णन करते?",
+          "choices": [
+            "एका विषयात दोन किंवा अधिक टप्पे असलेले मिश्रण",
+            "पर्यायाने थरांमध्ये विभाजित होणारे मिश्रण",
+            "एका समान रचनेसह मिश्रण",
+            "दृश्यमान कण असलेले मिश्रण"
+          ],
+          "solution": "एका समजावू मिश्रणाची एका समान रचना असते, ज्यामुळे त्याचे घटक समान रीतीने वितरित असतात. दोन किंवा अधिक टप्पे असलेले किंवा दृश्यमान कण असलेले मिश्रण असमजावू असते. पर्यायाने थरांमध्ये विभाजित होणारे मिश्रण देखील समान नसते. म्हणून, योग्य उत्तर हे एका समान रचनेसह मिश्रण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks homogeneous mixtures have layers",
+        "Confuses heterogeneous with homogeneous",
+        null,
+        "Thinks particles make a mixture homogeneous"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions in the distractors. The solution is accurate and aligns with the key.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 59,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 60,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 61,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observed that a mixture of salt and water passed through filter paper and remained transparent. What type of mixture is this?",
+      "choices": [
+        "A suspension",
+        "A colloid",
+        "A compound",
+        "A solution"
+      ],
+      "answerIndex": 3,
+      "solution": "A solution is a homogeneous mixture where the solute is completely dissolved in the solvent, making it transparent and able to pass through filter paper. This matches the observation of a salt and water mixture. A suspension would be cloudy and settle over time, a colloid might scatter light but not fully pass through, and a compound is a pure substance, not a mixture.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने देखा कि नमक और पानी के मिश्रण ने फ़िल्टर पेपर से गुज़र गए और अपारदर्शी रहे। यह किस प्रकार का मिश्रण है?",
+          "choices": [
+            "एक निलंबन",
+            "एक कोलॉइड",
+            "एक यौगिक",
+            "एक विलयन"
+          ],
+          "solution": "एक विलयन एक समांगी मिश्रण होता है जहां विलेय पूरी तरह से विलायक में घुल जाता है, जिससे यह पारदर्शी बन जाता है और फ़िल्टर पेपर से गुज़र जाता है। यह नमक और पानी के मिश्रण के अवलोकन के अनुरूप है। एक निलंबन बादल जैसा होता है और समय के साथ बैठ जाता है, एक कोलॉइड कुछ रोशनी को बिखेर सकता है लेकिन पूरी तरह से गुज़र नहीं सकता, और एक यौगिक एक शुद्ध पदार्थ होता है, मिश्रण नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard scientific terminology appropriate for Hindi-medium education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने लक्षात घेतले की खारट पाणी आणि पाणी याचा मिश्रण फिल्टर कागदाच्या माध्यमातून गेला आणि तो पारदर्शक राहिला. हा कोणत्या प्रकारचा मिश्रण आहे?",
+          "choices": [
+            "एका अवक्षेपणात",
+            "एका कोलॉइडमध्ये",
+            "एका यौगिकात",
+            "एका द्रावणात"
+          ],
+          "solution": "एका द्रावणात हे समजूतदार मिश्रण असते जेथे विरलक अपूर्णपणे विरलकात विरल असते, ज्यामुळे ते पारदर्शक असते आणि फिल्टर कागदाच्या माध्यमातून जाऊ शकते. हे खारट पाणी आणि पाणी याच्या मिश्रणाच्या निरीक्षणाशी जुळते. अवक्षेपणात घोल असतो आणि वेळेनुसार स्थिर राहतो, कोलॉइड कमी प्रमाणात प्रकाश विच्छेदित करू शकतो पण पूर्णपणे जाऊ शकत नाही, आणि एका यौगिकात एका शुद्ध पदार्थ असतो, मिश्रण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a solution with a suspension",
+        "Confuses a solution with a colloid",
+        "Confuses a solution with a compound",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is a solution, as it is homogeneous, transparent, and passes through filter paper. The distractors reflect common misconceptions about mixtures.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 62,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 63,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 64,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a characteristic of a complex compound?",
+      "choices": [
+        "It is made of only one type of atom",
+        "It has a complex structure",
+        "It contains a metal atom in its structure",
+        "It contains a non-metal atom in its structure"
+      ],
+      "answerIndex": 2,
+      "solution": "Complex compounds have a complex structure that includes a metal atom in the centre. They are not made of only one type of atom, nor are they always inorganic. Their structure is not simple. Therefore, the correct answer is that it contains a metal atom in its structure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक जटिल यौगिक का गुण है?",
+          "choices": [
+            "यह केवल एक प्रकार के परमाणु से बना होता है",
+            "इसकी संरचना जटिल होती है",
+            "इसकी संरचना में धातु परमाणु होता है",
+            "इसकी संरचना में अधातु परमाणु होता है"
+          ],
+          "solution": "जटिल यौगिकों की संरचना जटिल होती है जिसमें केंद्र में धातु परमाणु शामिल होता है। ये केवल एक प्रकार के परमाणु से नहीं बने होते हैं, न ही वे हमेशा अकार्बनिक होते हैं। इनकी संरचना सरल नहीं होती। अतः, सही उत्तर यह है कि इसकी संरचना में धातु परमाणु होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक जटिल यौगिकाचे वैशिष्ट्य आहे?",
+          "choices": [
+            "ते केवळ एक प्रकारचे परमाणू बनलेले असते",
+            "त्याची जटिल रचना असते",
+            "त्यात त्याच्या रचनेत धातू परमाणू असतो",
+            "त्यात त्याच्या रचनेत अधातू परमाणू असतो"
+          ],
+          "solution": "जटिल यौगिकांची जटिल रचना असते जी धातू परमाणू च्या केंद्रात असते. ते केवळ एक प्रकारचे परमाणू बनलेले नसतात, आणि ते नेहमी अकार्बनिक नसतात. त्यांची रचना सोपी नसते. म्हणून, योग्य उत्तर हे आहे की त्यात धातू परमाणू असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks complex compounds are simple",
+        "Believes that 'complex' means 'more complicated' rather than referring to coordination chemistry",
+        null,
+        "Student thinks all compounds must contain non-metals, ignoring the role of metals in complex compounds"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as complex compounds in coordination chemistry typically have a metal atom at the center. The author's reasoning aligns with standard chemistry definitions. All distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 59,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 60,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 61,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In an experiment, a student mixed two substances and found that the properties of the original substances were completely different from the new substance formed. What can be concluded about the new substance?",
+      "choices": [
+        "It is a mixture",
+        "It is a solution",
+        "It is a colloid",
+        "It is a compound"
+      ],
+      "answerIndex": 3,
+      "solution": "A compound is formed when substances chemically react, creating a new substance with distinct properties. This matches the observation where the original substances had different properties from the new one. Mixtures, solutions, and colloids do not chemically combine and retain the properties of their components.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक छात्र दो पदार्थों को मिलाया और पाया कि मूल पदार्थों के गुण बने हुए नए पदार्थ से पूरी तरह अलग थे। नए पदार्थ के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक मिश्रण है",
+            "यह एक विलयन है",
+            "यह एक कोलॉइड है",
+            "यह एक यौगिक है"
+          ],
+          "solution": "जब पदार्थ रासायनिक रूप से अभिक्रिया करते हैं, तो एक नया पदार्थ बनता है जिसके गुण मूल पदार्थों से अलग होते हैं। यह अवलोकन के साथ मेल खाता है जहां मूल पदार्थों के गुण नए पदार्थ से अलग थे। मिश्रण, विलयन और कोलॉइड रासायनिक रूप से जुड़े नहीं होते हैं और उनके घटकों के गुण बरकरार रहते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'यौगिक' (compound), 'मिश्रण' (mixture), 'विलयन' (solution), and 'कोलॉइड' (colloid) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका विद्यार्थ्याने दोन द्रव्यांचे मिश्रण केले आणि त्यांनी असे शोधून काढले की मूळ द्रव्यांच्या वैशिष्ट्यांचा नवीन द्रव्याच्या वैशिष्ट्यांपासून पूर्णतः फरक आहे. नवीन द्रव्याबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते मिश्रण आहे",
+            "ते द्रावण आहे",
+            "ते कोलॉइड आहे",
+            "ते अणुभाग आहे"
+          ],
+          "solution": "अणुभाग म्हणजे द्रव्यांच्या रासायनिक अभिक्रियेमुळे बनलेले असते आणि त्यामुळे नवीन द्रव्याचे वैशिष्ट्य असते. हे अवलोकनाशी जुळते जेव्हा मूळ द्रव्यांचे वैशिष्ट्य नवीन द्रव्यापेक्षा पूर्णतः वेगळे असतात. मिश्रण, द्रावण आणि कोलॉइड रासायनिकरित्या संयोजित होत नाहीत आणि त्यांचे घटकांचे वैशिष्ट्य टिकून रहातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a compound with a mixture",
+        "Confuses a compound with a solution",
+        "Confuses a compound with a colloid",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a compound, not a mixture, is formed when substances chemically combine and produce a new substance with different properties. The reasoning aligns with the key.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 62,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 63,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 64,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Composition of Matter"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:01:51.867Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

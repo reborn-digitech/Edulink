@@ -1,0 +1,223 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 10 — Symmetry",
+  "name": "Symmetry",
+  "slug": "balbharati-maths-4-symmetry",
+  "summary": "The chapter teaches about symmetry and how some shapes can be divided into two equal parts.",
+  "position": 10,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 10 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "सममिति।",
+      "summary": "अध्याय सममिति और यह सीखाता है कि कुछ आकृतियां दो समान भागों में विभाजित की जा सकती हैं।"
+    },
+    "mr": {
+      "name": "सममिती.",
+      "summary": "हा अध्याय सममिती आणि काही आकृती दोन बरोबर भागांमध्ये विभागल्या जाऊ शकतात हे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T16:21:34.190Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What is the axis of symmetry for a figure that is folded in half and both parts are equal?",
+      "choices": [
+        "Vertical axis",
+        "Horizontal axis",
+        "Diagonal axis",
+        "The fold line"
+      ],
+      "answerIndex": 3,
+      "solution": "The fold line is the axis of symmetry when a figure is folded in half and both parts are equal. The other options describe types of axes but not the one created by folding the paper. The axis of symmetry is the line along which the fold occurs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक आकृति के सममिति अक्ष क्या है जिसे आधा में मोड़ा जाता है और दोनों भाग समान होते हैं?",
+          "choices": [
+            "उर्ध्वाधर अक्ष",
+            "क्षैतिज अक्ष",
+            "विकर्ण अक्ष",
+            "मोड़ की रेखा"
+          ],
+          "solution": "जब एक आकृति को आधा में मोड़ा जाता है और दोनों भाग समान होते हैं, तो मोड़ की रेखा सममिति का अक्ष होती है। अन्य विकल्प सममिति के अक्ष के प्रकार बताते हैं लेकिन मोड़ के कारण बने अक्ष के बारे में नहीं। सममिति का अक्ष वह रेखा होती है जिसके अनुदिश मोड़ होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology commonly found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीचा सममितीचा अक्ष कोणता असतो ज्याच्या अर्ध्यात तुटलेल्या आकृतीचे दोन्ही भाग समान असतात?",
+          "choices": [
+            "उर्ध्वाधर अक्ष",
+            "क्षैतिज अक्ष",
+            "तिरकस अक्ष",
+            "तुटलेल्या रेषेचा अक्ष"
+          ],
+          "solution": "जेव्हा आकृती अर्ध्यात तुटते आणि दोन्ही भाग समान असतात तेव्हा तुटलेल्या रेषेचा अक्ष सममितीचा अक्ष असतो. इतर विकल्प अक्षाच्या प्रकार दर्शवतात परंतु कागदाच्या तुटलेल्या रेषेने तयार होणारा अक्ष नाहीत. सममितीचा अक्ष हा अक्ष आहे ज्या रेषेने तुटले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the axis of symmetry with a vertical line",
+        "Thinks the axis of symmetry is horizontal",
+        "Fails to recognize that the fold line is the axis of symmetry",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the fold line is the axis of symmetry when a figure is folded in half and both parts are equal. The other options are types of axes but not the specific line created by folding.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 52,
+          "pageStart": 99,
+          "pageEnd": 101,
+          "headingPath": [
+            "10. Symmetry"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 53,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Symmetry",
+            "Tiger"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 54,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Symmetry",
+            "गणिणत"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:21:34.190Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following figures has the most axes of symmetry?",
+      "choices": [
+        "A circle",
+        "A regular hexagon",
+        "A square",
+        "A regular pentagon"
+      ],
+      "answerIndex": 0,
+      "solution": "A circle has an infinite number of axes of symmetry, making it the correct answer. A regular hexagon has six axes of symmetry, a square has four, and a regular pentagon has five.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस आकृति में सबसे अधिक सममिति की अक्ष है?",
+          "choices": [
+            "एक वृत्त",
+            "एक नियमित षट्भुज",
+            "एक वर्ग",
+            "एक नियमित पंचभुज"
+          ],
+          "solution": "एक वृत्त में अनंत सममिति की अक्ष होती है, जिसके कारण यह सही उत्तर है। एक नियमित षट्भुज में छह सममिति की अक्ष होती है, एक वर्ग में चार और एक नियमित पंचभुज में पांच होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या आकृतीला सर्वाधिक सममितीच्या अक्ष आहेत?",
+          "choices": [
+            "एक वर्तुळ",
+            "एक सामान्य षटकोन",
+            "एक चौरस",
+            "एक सामान्य पंचभुज"
+          ],
+          "solution": "एक वर्तुळला अनंत सममितीच्या अक्ष आहेत, ज्यामुळे ते बरोबर उत्तर आहे. एक सामान्य षटकोनला सहा सममितीच्या अक्ष आहेत, चौरसला चार आणि सामान्य पंचभुजला पाच अक्ष आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for geometric shapes and symmetry. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize that a circle has infinite axes of symmetry",
+        "Thinks a regular hexagon has more axes of symmetry than a circle",
+        "Confuses the number of axes of symmetry in a square and a regular pentagon"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A circle has infinite axes of symmetry, which is more than any of the other shapes listed. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 52,
+          "pageStart": 99,
+          "pageEnd": 101,
+          "headingPath": [
+            "10. Symmetry"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 53,
+          "pageStart": 102,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Symmetry",
+            "Tiger"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 54,
+          "pageStart": 103,
+          "pageEnd": 103,
+          "headingPath": [
+            "10. Symmetry",
+            "गणिणत"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T16:21:34.190Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

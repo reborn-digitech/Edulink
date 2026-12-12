@@ -1207,6 +1207,1074 @@
       "generatedAt": "2026-10-21T05:32:24.348Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following events led to the Black Death in Europe?",
+      "choices": [
+        "Deforestation for agriculture",
+        "Shortage of pasturage",
+        "Rats carrying the bubonic plague",
+        "3: Famine in the 1310s"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is rats carrying the bubonic plague, as this is the scientifically established cause of the Black Death. Deforestation for agriculture, shortage of pasturage, and famine are unrelated to the spread of the plague and do not explain its origin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी घटना यूरोप में काला दुःख (ब्लैक डेथ) के कारण बनी?",
+          "choices": [
+            "कृषि के लिए वनों की कटाई",
+            "चरागाह की कमी",
+            "बुबोनिक चेचक ले जाने वाले चूहे",
+            "1310 के दशक में अकाल"
+          ],
+          "solution": "सही उत्तर चूहे हैं जो बुबोनिक चेचक ले जाते हैं, क्योंकि यह ब्लैक डेथ के कारण के रूप में वैज्ञानिक रूप से स्थापित है। कृषि के लिए वनों की कटाई, चरागाह की कमी और अकाल, प्लेग के फैलाव से संबंधित नहीं हैं और इसके उत्पत्ति की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for medical and historical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील पाहुणे घटनांपैकी कोणती घटना युरोपमध्ये काळा मृत्यू झाला?",
+          "choices": [
+            "शेतीसाठी वन तोडणे",
+            "चरणाच्या अभावामुळे",
+            "बुबोनिक खाज वाहिनारूपे बिबटे",
+            "१३१० च्या दशकातील अन्नधान्याच्या अभावामुळे"
+          ],
+          "solution": "बुबोनिक खाज वाहिनारूपे बिबटे ही ब्लॅक डेथ ची वैज्ञानिकरित्या स्थापित कारण आहे. शेतीसाठी वन तोडणे, चरणाच्या अभावामुळे आणि अन्नधान्याच्या अभावामुळे ही खाज वाढीच्या पसरणाशी संबंधित नाहीत आणि त्याच्या उत्पत्तीचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical and medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that environmental changes directly caused the Black Death without understanding the role of trade and rats",
+        "Confusing a cause of famine with a direct cause of the Black Death",
+        null,
+        "Believing that the Black Death was caused by the effects of earlier famines rather than the plague-carrying rats"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the Black Death was caused by rats carrying the bubonic plague, as stated in the author's solution. The other options are plausible historical issues but not direct causes of the plague. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 16,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Crisis of the Fourteenth Century"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 17,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Crisis of the Fourteenth Century"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 18,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Political Changes"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What was the function of the Estates-General in France?",
+      "choices": [
+        "To represent the three estates",
+        "To elect the king",
+        "To approve or reject the king's tax proposals",
+        "To manage the economy"
+      ],
+      "answerIndex": 0,
+      "solution": "The Estates-General in France functioned as a representative body for the three estates: the clergy, the nobility, and the common people. This is supported by historical understanding of its structure and purpose. Electing the king, approving taxes, or managing the economy were not its primary functions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फ्रांस में एस्टेट्स-जनरल का कार्य क्या था?",
+          "choices": [
+            "तीन वर्गों का प्रतिनिधित्व करना",
+            "राजा का चुनाव करना",
+            "राजा के कर के प्रस्तावों को मंजूर करना या अस्वीकृत करना",
+            "अर्थव्यवस्था का प्रबंधन करना"
+          ],
+          "solution": "फ्रांस में एस्टेट्स-जनरल तीन वर्गों - पादरी, जनता एवं सामंत के लिए एक प्रतिनिधिक निकाय के रूप में कार्य करता था। इसकी संरचना एवं उद्देश्य के संदर्भ में ऐतिहासिक ज्ञान इसका समर्थन करता है। राजा का चुनाव करना, कर के प्रस्तावों को मंजूर करना या अर्थव्यवस्था का प्रबंधन करना इसके प्राथमिक कार्य नहीं थे।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology for historical context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फ्रान्समध्ये एस्टेट्स-जनरलचे कार्य काय होते?",
+          "choices": [
+            "तीन अवस्थांचे प्रतिनिधित्व करणे",
+            "राजाचे निवडणे",
+            "राजाच्या कर प्रस्तावांच्या मंजूरी किंवा अस्वीकृती करणे",
+            "अर्थव्यवस्थेचे व्यवस्थापन करणे"
+          ],
+          "solution": "फ्रान्समधील एस्टेट्स-जनरल ही तीन अवस्थांच्या प्रतिनिधित्वासाठी एक प्रतिनिधी शरीर होते: धर्माधिकारी, नोबल आणि सामान्य लोक. त्याच्या संरचना आणि उद्देशाच्या ऐतिहासिक बुद्धीमत्तेने हे समर्थित आहे. राजाची निवड, करांची मंजूरी किंवा अर्थव्यवस्थेचे व्यवस्थापन हे त्याचे प्राथमिक कार्य नव्हते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believing the Estates-General had royal selection powers like a modern parliament",
+        "Believes the Estates-General had a direct role in tax decisions, not just representation",
+        "Believes the Estates-General had direct economic management powers rather than a consultative role"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the Estates-General's primary function was to represent the three estates. The other options reflect common misconceptions about its powers.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 19,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following was a key activity of monks in monasteries?",
+      "choices": [
+        "Practising magic and folk traditions",
+        "Engaging in warfare and conquest",
+        "Spending time in prayer, study and manual labour",
+        "Living in urban centres and interacting with the public"
+      ],
+      "answerIndex": 2,
+      "solution": "Monks in monasteries focused on prayer, study, and manual labor such as farming, which were central to their daily lives. Practicing magic, engaging in warfare, and living in urban centers were not typical activities for monks, as these did not align with the spiritual and communal goals of monastic life.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक मठों में भिक्षुओं की मुख्य गतिविधि थी?",
+          "choices": [
+            "मागिक और लोक विधियों का अभ्यास करना",
+            "युद्ध और विजय में भाग लेना",
+            "प्रार्थना, अध्ययन और हाथ के काम में समय बिताना",
+            "शहरी केंद्रों में रहना और सामाजिक लोगों से बात करना"
+          ],
+          "solution": "मठों में भिक्षुओं के जीवन में प्रार्थना, अध्ययन और हाथ के काम जैसे कार्य मुख्य रहे। मागिक के अभ्यास, युद्ध में भाग लेना और शहरी केंद्रों में रहना भिक्षुओं के लिए सामान्य गतिविधियां नहीं थीं क्योंकि ये मठ के आध्यात्मिक और सामुदायिक लक्ष्यों के विपरीत थे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बिरुद्धांच्या मठांमध्ये मुख्य क्रियाकलाप होते?",
+          "choices": [
+            "मागिक आणि लोककल्पना अभ्यास करणे",
+            "युद्ध आणि विजयात भाग घेणे",
+            "प्रार्थना, अभ्यास आणि हाताच्या कामात वेळ घालवणे",
+            "शहरी केंद्रांमध्ये राहून सामाजिक लोकांशी संपर्क साधणे"
+          ],
+          "solution": "मठांमधील बिरुद्धांनी प्रार्थना, अभ्यास आणि हाताच्या कामाचा भाग असलेल्या शेती यासारख्या गोष्टींवर लक्ष केंद्रित केले, जी त्यांच्या दैनिक जीवनाची मुख्य गोष्ट होती. मागिक अभ्यास, युद्धात भाग घेणे आणि शहरी केंद्रांमध्ये राहणे बिरुद्धांच्या सामान्य गोष्टी नव्हत्या, कारण त्या मठांच्या आध्यात्मिक आणि सामूहिक उद्देशांशी जुळत नव्हत्या.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for monastic life. The correct answer remains option (2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses monks with people who practice magic",
+        "Thinks monks were involved in warfare",
+        null,
+        "Incorrectly assumes monks lived in cities"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies option 2 as the correct answer, and the reasoning for the other options aligns with common misconceptions about the role of monks.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Third Order: Peasants, Free and Unfree"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What was the result of the Black Death in Europe?",
+      "choices": [
+        "Increase in agricultural prices",
+        "Increase in the number of cattle",
+        "Increase in the number of serfs",
+        "Decrease in population"
+      ],
+      "answerIndex": 3,
+      "solution": "The Black Death caused a significant decline in Europe's population due to the high mortality rate from the plague. This led to a decrease in the number of people, which is the correct answer. The other options are incorrect because the plague would have reduced agricultural production and labor, not increased it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यूरोप में काली मृत्यु का परिणाम क्या रहा?",
+          "choices": [
+            "कृषि मूल्यों में वृद्धि",
+            "गायों की संख्या में वृद्धि",
+            "कृषकों की संख्या में वृद्धि",
+            "जनसंख्या में कमी"
+          ],
+          "solution": "काली मृत्यु ने यूरोप की जनसंख्या में उच्च मृत्यु दर के कारण महत्वपूर्ण गिरावट की। इससे लोगों की संख्या में कमी हुई, जो सही उत्तर है। अन्य विकल्प गलत हैं क्योंकि महामारी ने कृषि उत्पादन और श्रम को बढ़ाने के बजाय कम कर दिया।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "युरोपमध्ये काळा मृत्यूचा काय परिणाम झाला?",
+          "choices": [
+            "कृषी किंमतीत वाढ",
+            "गाईंच्या संख्येत वाढ",
+            "श्रमिकांच्या संख्येत वाढ",
+            "लोकसंख्येत घट"
+          ],
+          "solution": "काळा मृत्यूने युरोपमधील लोकसंख्येत मोठी घट झाली, ती विषाणूमुळे उच्च मृत्यू दरामुळे झाली. ही लोकसंख्येतील घट ही योग्य उत्तर आहे. इतर विकल्प चुकीचे आहेत कारण विषाणूमुळे कृषी उत्पादन आणि श्रम घटला असता, वाढ झाली नसती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the effect of the Black Death with its cause",
+        "Mistakes the impact on cattle for the impact on population",
+        "Belief that population decline would lead to more laborers being available for landowners",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Decrease in population), as the Black Death caused a significant population drop. The other options are incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 16,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Crisis of the Fourteenth Century"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 17,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Crisis of the Fourteenth Century"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 18,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Political Changes"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What was the main purpose of the rules in Benedictine monasteries?",
+      "choices": [
+        "To allow monks to own private property",
+        "To encourage idleness and leisure",
+        "To promote humility and obedience",
+        "To allow frequent speaking and socializing"
+      ],
+      "answerIndex": 2,
+      "solution": "The main purpose of the rules in Benedictine monasteries was to promote humility and obedience, as these values were central to the monastic way of life. Ownership of private property was discouraged, and idleness was seen as harmful, while frequent speaking and socializing were restricted to maintain focus on spiritual discipline.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बेडनिक्यूटिन मठों में नियमों का मुख्य उद्देश्य क्या था?",
+          "choices": [
+            "मठ के भिक्षुओं के निजी संपत्ति के मालिक बनाने के लिए",
+            "बेकारी और आराम को बढ़ावा देने के लिए",
+            "कमजोरी और आज्ञाकारिता को बढ़ावा देने के लिए",
+            "अक्सर बात करने और सामाजिक बातचीत की अनुमति देने के लिए"
+          ],
+          "solution": "बेडनिक्यूटिन मठों में नियमों का मुख्य उद्देश्य कमजोरी और आज्ञाकारिता को बढ़ावा देना था, क्योंकि ये मूल्य मठ के जीवन के केंद्र में रहे। निजी संपत्ति के मालिक बनना अस्वीकृत कर दिया गया था, और बेकारी को हानिकारक माना जाता था, जबकि अक्सर बात करने और सामाजिक बातचीत को सीमित रखा गया था ताकि आध्यात्मिक अनुशासन पर ध्यान केंद्रित रहे।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects original meaning with appropriate Hindi terminology for monastic concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बेनेडिक्टिन मठांमधील नियमांचा मुख्य उद्देश काय होता?",
+          "choices": [
+            "मोन्क्सला खाजगी संपत्तीचे मालकी देणे",
+            "निरर्थकता आणि आरामाचे उत्तेजन देणे",
+            "नम्रता आणि आदर्शतेचे प्रोत्साहन देणे",
+            "मोठ्या प्रमाणात बोलणे आणि सामाजिक व्यवहार करण्याची परवानगी देणे"
+          ],
+          "solution": "बेनेडिक्टिन मठांमधील नियमांचा मुख्य उद्देश नम्रता आणि आदर्शता प्रोत्साहित करणे होता, कारण या मूल्यांचा मठांच्या जीवनशैलीत महत्व होता. खाजगी संपत्तीचे मालकी टाळावी लागत होती आणि निरर्थकता नुकसानकारक मानली जात होती, तर मोठ्या प्रमाणात बोलणे आणि सामाजिक व्यवहार धार्मिक विचारांवर लक्ष केंद्रित ठेवण्यासाठी बंदी घालण्यात आली होती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for monastic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the rule about private property",
+        "Confuses the rule about idleness",
+        null,
+        "Thinks the rules encouraged socializing"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies option 2 as the correct answer, and the reasoning aligns with the historical context of Benedictine monastic rules. The author's explanations for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Third Order: Peasants, Free and Unfree"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happened after the king of France tried to avoid sharing power with the three orders?",
+      "choices": [
+        "The Estates-General was summoned again in 1789",
+        "The king was executed",
+        "A republic was established",
+        "The king formed an alliance with the nobility"
+      ],
+      "answerIndex": 0,
+      "solution": "The king's attempt to avoid sharing power with the three orders led to the Estates-General being summoned again in 1789, as this was a significant political event that occurred when the monarchy faced growing pressure. The execution of the king, the establishment of a republic, and an alliance with the nobility did not directly result from this specific action, as they were outcomes of later developments in the French Revolution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फ्रांस के राजा ने तीन वर्गों के साथ शक्ति साझा करने से बचने की कोशिश के बाद क्या हुआ?",
+          "choices": [
+            "1789 में एस्टेट्स-जनरल को फिर से 召集 किया गया",
+            "राजा की हत्या कर दी गई",
+            "एक गणराज्य स्थापित कर दिया गया",
+            "राजा ने नोबलिटी के साथ गठबंधन किया"
+          ],
+          "solution": "राजा के तीन वर्गों के साथ शक्ति साझा करने से बचने के प्रयास ने 1789 में एस्टेट्स-जनरल को फिर से बुलाने के लिए नेतृत्व किया, क्योंकि यह एक महत्वपूर्ण राजनीतिक घटना थी जो जब राजशाही को बढ़ते दबाव का सामना करना पड़ा। राजा की हत्या, गणराज्य की स्थापना और नोबलिटी के साथ गठबंधन इस विशिष्ट कार्रवाई के सीधे परिणाम नहीं थे, क्योंकि वे फ्रांसीसी क्रांति के बाद के विकास के परिणाम थे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate historical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फ्रान्सच्या राजाने तीन वर्गांशी शक्ती शेअर करण्याचा प्रयत्न करून टाळली तर काय झाले?",
+          "choices": [
+            "१७८९ मध्ये एस्टेट्स-जनरल पुन्हा बोलावले गेले",
+            "राजा फाशी दिली गेली",
+            "एक गणराज्य स्थापन करण्यात आले",
+            "राजा नोबिलिटीशी एक आलेख तयार केला"
+          ],
+          "solution": "राजाचा तीन वर्गांशी शक्ती शेअर करण्याचा प्रयत्न टाळण्याचा प्रयत्न १७८९ मध्ये एस्टेट्स-जनरल पुन्हा बोलावले गेले हा एक महत्वपूर्ण राजकीय घटना होती जी राजशाहीला वाढत्या दबावाच्या वेळी घडली. राजाच्या फाशी, गणराज्याची स्थापना आणि नोबिलिटीशी आलेख तयार करणे ही विशिष्ट कृतीची थेट परिणती नव्हती, जी फ्रेंच क्रांतीच्या नंतरच्या विकासाची परिणती होती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical events.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the timeline of events",
+        "refers to events in England, not France",
+        "refers to a different historical event"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage implies the Estates-General was summoned again in 1789 after the king tried to avoid sharing power. The other options are either incorrect or based on misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 19,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a monk wanted to move from place to place and preach to people, which group would he most likely join?",
+      "choices": [
+        "The Benedictine monks",
+        "The nuns",
+        "The friars",
+        "The priests"
+      ],
+      "answerIndex": 2,
+      "solution": "The friars were a group of monks who traveled and preached to people, making them the most likely choice. Benedictine monks typically lived in monasteries and did not travel as much. Nuns were a separate group and not involved in preaching, while priests were a different religious role altogether.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक भिक्षु किसी स्थान से दूसरे स्थान पर जाकर लोगों को धर्म का प्रचार करना चाहता था, तो वह किस समूह में शामिल होने की संभावना सबसे अधिक रखता था?",
+          "choices": [
+            "बेनेडिक्टिन भिक्षु",
+            "नन्हानी",
+            "फ्राईर्स",
+            "पादरी"
+          ],
+          "solution": "फ्राईर्स एक ऐसा समूह था जिसके भिक्षु यात्रा करते रहते थे और लोगों को धर्म का प्रचार करते रहते थे, इसलिए वे सबसे अधिक संभावना वाला विकल्प रहे। बेनेडिक्टिन भिक्षु आमतौर पर मठों में रहते थे और इतनी अधिक यात्रा नहीं करते थे। नन्हानी एक अलग समूह थी और प्रचार में शामिल नहीं रहती थीं, जबकि पादरी एक अलग धार्मिक भूमिका वाले लोग थे।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology for religious groups.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक मुनि ठिकाणांतून ठिकाणांत जाऊन लोकांना शिकवायचा असेल, तर तो सर्वात जास्त शक्यतो कोणत्या गटात सामील होईल?",
+          "choices": [
+            "बेनेडिक्टिन मुनी",
+            "नन्स",
+            "फ्रेयर्स",
+            "कॅनन"
+          ],
+          "solution": "फ्रेयर्स हा मुनींचा गट होता जो प्रवास करत असे आणि लोकांना शिकवत असे, ज्यामुळे ते सर्वात जास्त शक्यतो निवडलेला विकल्प होता. बेनेडिक्टिन मुनी सामान्यतः मठात राहत असत, आणि त्यांनी जास्त प्रमाणात प्रवास केला नसता. नन्स हा एक वेगळा गट होता आणि त्यांनी प्रचारात भाग घेतला नसता, तर कॅनन हा वेगळा धार्मिक भूमिका होती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for religious groups.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses friars with Benedictine monks",
+        "Thinks nuns were involved in preaching",
+        null,
+        "Believes priests were the same as monks"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (the friars), as they were known for traveling and preaching. The other options are correctly dismissed: Benedictine monks were cloistered, nuns were separate, and priests were not monks.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Monks"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The Third Order: Peasants, Free and Unfree"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What was the main purpose of the three-field system in agriculture?",
+      "choices": [
+        "To increase the amount of land under cultivation",
+        "To reduce the need for manual labour",
+        "To improve soil fertility and crop yield",
+        "To replace the use of animals in farming"
+      ],
+      "answerIndex": 2,
+      "solution": "The three-field system improved soil fertility and crop yield by rotating crops and leaving one field fallow, which allowed the soil to recover and supported more consistent food production. The other options are incorrect because the system did not primarily aim to increase land under cultivation, reduce manual labor, or eliminate the use of animals in farming.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कृषि में तीन-खेत प्रणाली का मुख्य उद्देश्य क्या था?",
+          "choices": [
+            "उपजाऊ भूमि की मात्रा बढ़ाना",
+            "हाथ के काम की आवश्यकता कम करना",
+            "मिट्टी की उर्वरता और फसल उत्पादन में सुधार करना",
+            "कृषि में जानवरों के उपयोग को बदल देना"
+          ],
+          "solution": "तीन-खेत प्रणाली फसलों के चक्रवात द्वारा और एक खेत को खाली छोड़कर मिट्टी की उर्वरता और फसल उत्पादन में सुधार करती है, जिससे मिट्टी के ठीक होने और अधिक नियमित भोजन उत्पादन का समर्थन होता है। अन्य विकल्प गलत हैं क्योंकि इस प्रणाली का मुख्य उद्देश्य उपजाऊ भूमि की मात्रा बढ़ाना, हाथ के काम की आवश्यकता कम करना या कृषि में जानवरों के उपयोग को खत्म करना नहीं था।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेतीत तीन-क्षेत्र पद्धतीचा मुख्य उद्देश काय होता?",
+          "choices": [
+            "उपलब्ध जमीनची प्रमाण वाढविणे",
+            "हाताने काम करण्याची आवश्यकता कमी करणे",
+            "मातीची उर्वरता आणि उत्पादन वाढविणे",
+            "शेतीत जीवांच्या वापराचे बदलणे"
+          ],
+          "solution": "तीन-क्षेत्र पद्धतीने फसलींचे वर्गीकरण करून आणि एका क्षेत्राला खाली सोडून ठेवून मातीची उर्वरता आणि उत्पादन वाढविले गेले, जेणेकरून माती पुन्हा बरोबर होऊ शकेल आणि सतत अन्न उत्पादन चालू राहू शकेल. इतर विकल्प अयोग्य आहेत कारण या पद्धतीचा मुख्य उद्देश जमीनची प्रमाण वाढविणे, हाताने काम करण्याची आवश्यकता कमी करणे किंवा शेतीत जीवांच्या वापराचे बदलणे नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi agricultural terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of the three-field system with land expansion",
+        "Misunderstands the impact of the three-field system on manual labor",
+        null,
+        "Overlooks the connection between the system and crop yield improvement','Misinterprets the role of animals in agriculture"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the three-field system's primary purpose was to improve soil fertility and crop yield. The other options are either incorrect or not the main purpose, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "England"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Land Use"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "New Agricultural Technology"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "New Agricultural Technology"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a serf wanted to become a free man in a medieval town, what condition had to be met?",
+      "choices": [
+        "He had to pay a tax to the lord",
+        "He had to stay in the town for one year and one day",
+        "He had to work for the guilds",
+        "He had to build a cathedral"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct condition was that the serf had to stay in the town for one year and one day, as this was a known legal way to gain freedom in medieval times. Paying a tax to the lord, working for guilds, or building a cathedral were not historically recognized methods for a serf to become free.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक शेरफ एक मध्ययुगीन शहर में एक स्वतंत्र व्यक्ति बनना चाहता था, तो कौन सी शर्त पूरी करनी पड़ती?",
+          "choices": [
+            "उसे लॉर्ड को कर देना पड़ता",
+            "उसे शहर में एक साल और एक दिन रहना पड़ता",
+            "उसे गिल्ड्स के लिए काम करना पड़ता",
+            "उसे एक कैथेड्रल बनाना पड़ता"
+          ],
+          "solution": "सही शर्त यह थी कि शेरफ को शहर में एक साल और एक दिन रहना पड़ता, क्योंकि यह मध्ययुगीन समय में स्वतंत्रता प्राप्त करने के लिए एक ज्ञात कानूनी तरीका था। लॉर्ड को कर देना, गिल्ड्स के लिए काम करना या कैथेड्रल बनाना शेरफ के लिए स्वतंत्रता प्राप्त करने के ऐतिहासिक रूप से स्वीकृत तरीके नहीं थे।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for medieval history.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मध्ययुगीन शहरात एक श्रामिक मुक्त व्यक्ती बनू इच्छित असेल तर कोणत्या अटीची पूर्तता करावी लागे?",
+          "choices": [
+            "त्याने लॉर्डला कर भरावा लागे",
+            "त्याने शहरात एक वर्ष आणि एक दिवस राहावे लागे",
+            "त्याने गिल्ड्ससाठी काम करावे लागे",
+            "त्याने एक गॉथिक कॅथेड्रल बांधावा लागे"
+          ],
+          "solution": "मध्ययुगीन काळात मुक्ती मिळवण्याच्या ज्ञात कायदेशीर पद्धतीनुसार, श्रामिकने शहरात एक वर्ष आणि एक दिवस राहणे आवश्यक होते. लॉर्डला कर भरणे, गिल्ड्ससाठी काम करणे किंवा कॅथेड्रल बांधणे श्रामिकांना मुक्त करण्याच्या ऐतिहासिकरित्या मान्य केलेल्या पद्धती नव्हत्या.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the tax with the condition for freedom",
+        null,
+        "Confuses the work for guilds with the condition for freedom",
+        "Confuses the building of a cathedral with the condition for freedom"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the condition for a serf to gain freedom as staying in a town for one year and one day. The other options are plausible but incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 13,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "A Fourth Order? New Towns and Townspeople"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 14,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "A Fourth Order? New Towns and Townspeople"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 15,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Cathedral-towns"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What was the outcome of the different directions that the histories of France and England took after the seventeenth century?",
+      "choices": [
+        "France became a republic and England a democracy",
+        "Both countries became constitutional monarchies",
+        "Both countries became absolute monarchies",
+        "France became a republic and England a monarchy"
+      ],
+      "answerIndex": 3,
+      "solution": "After the seventeenth century, France transitioned to a republic, while England retained a monarchy. This reflects the political developments in each country, with France moving away from monarchical rule and England maintaining its royal system. The other options do not align with the historical outcomes of these nations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सत्ताहवीं शताब्दी के बाद फ्रांस और इंग्लैंड के इतिहास के अलग-अलग दिशाओं का परिणाम क्या रहा?",
+          "choices": [
+            "फ्रांस एक गणतंत्र बन गया और इंग्लैंड एक लोकतंत्र बन गया",
+            "दोनों देश संविधानात्मक राजतंत्र बन गए",
+            "दोनों देश निरपेक्ष राजतंत्र बन गए",
+            "फ्रांस एक गणतंत्र बन गया और इंग्लैंड एक राजतंत्र बन गया"
+          ],
+          "solution": "सत्ताहवीं शताब्दी के बाद फ्रांस एक गणतंत्र में बदल गया, जबकि इंग्लैंड एक राजतंत्र बना रहा। यह दोनों देशों में राजनीतिक विकास को दर्शाता है, जहां फ्रांस राजतंत्रीय शासन से दूर हो गया और इंग्लैंड अपनी राजशाही प्रणाली को बरकरार रखा। अन्य विकल्प इन देशों के ऐतिहासिक परिणामों के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सतराव्या शतकानंतर फ्रान्स आणि इंग्लंडच्या इतिहासाच्या विविध दिशांमुळे काय परिणाम झाला?",
+          "choices": [
+            "फ्रान्स एक गणतंत्र बनला आणि इंग्लंड एक लोकशाही",
+            "दोन्ही देशांनी संविधानिक राजतंत्र बनले",
+            "दोन्ही देशांनी निरपेक्ष राजतंत्र बनले",
+            "फ्रान्स एक गणतंत्र बनला आणि इंग्लंड एक राजतंत्र"
+          ],
+          "solution": "सतराव्या शतकानंतर, फ्रान्स गणतंत्राकडे गेला, तर इंग्लंडने राजतंत्र टिकवले. हे दोन देशांच्या राजकीय विकासाचे प्रतिबिंब आहे, जेथे फ्रान्स राजतंत्रापासून दूर गेला आणि इंग्लंडने आपला राजकीय प्रणाली टिकवली. इतर विकल्प या देशांच्या ऐतिहासिक परिणामांशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi political terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the political systems of France and England post-17th century with modern democratic ideals",
+        "students confuse the development of constitutional limits on monarchy with the establishment of republics",
+        "Confuses absolute monarchy with constitutional monarchy due to misunderstanding of political evolution after the 17th century",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the passage explicitly states that France became a republic and England a monarchy. The other options reflect common misconceptions about the political developments in France and England after the 17th century.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 19,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "The New Monarchy"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best describes the role of peasants in the transformation of the agricultural system?",
+      "choices": [
+        "They were passive recipients of technological changes",
+        "They resisted all changes introduced by the lords",
+        "They adopted new technologies and improved farming methods",
+        "They primarily focused on increasing their own wealth"
+      ],
+      "answerIndex": 2,
+      "solution": "Peasants played an active role in transforming the agricultural system by adopting new technologies and improving farming methods, such as using the three-field system and expanding arable land. This shows they were not passive or resistant but rather proactive in making changes. The other options fail to reflect the actual historical role of peasants in agricultural development.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कृषकों के कृषि प्रणाली में परिवर्तन में भूमिका को सबसे अच्छा वर्णित करता है?",
+          "choices": [
+            "वे तकनीकी परिवर्तनों के सक्रिय ग्राहक रहे",
+            "वे जमींदारों द्वारा पेश किए गए सभी परिवर्तनों का विरोध करते रहे",
+            "वे नई तकनीकों और बेहतर कृषि विधियों को अपनाते रहे",
+            "वे अपने धन को बढ़ाने पर प्रमुख रूप से ध्यान केंद्रित करते रहे"
+          ],
+          "solution": "कृषकों ने नई तकनीकों और बेहतर कृषि विधियों, जैसे तीन-खेत प्रणाली के उपयोग और खेती के भूमि के विस्तार के साथ कृषि प्रणाली में परिवर्तन में सक्रिय भूमिका निभाई। यह दर्शाता है कि वे निष्क्रिय या प्रतिरोधी नहीं रहे बल्कि परिवर्तन करने में सक्रिय रहे। अन्य विकल्प कृषि विकास में कृषकों की वास्तविक भूमिका को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शेतकरीच्या कृषी प्रणालीत बदलाच्या भूमिकेचे उत्तम वर्णन करते?",
+          "choices": [
+            "ते तंत्रज्ञानिक बदलांचे निष्क्रिय प्राप्तकर्ते होते",
+            "ते लॉर्ड्स द्वारे सुचवलेल्या सर्व बदलांना विरोध केला",
+            "त्यांनी नवीन तंत्रज्ञान आणि शेतीच्या विधी अवलंबल्या",
+            "ते आपल्या स्वतःच्या संपत्तीच्या वाढीवर मुख्यतः लक्ष केंद्रित केले"
+          ],
+          "solution": "शेतकरी तंत्रज्ञानिक बदल आणि शेतीच्या विधी अवलंबल्याने कृषी प्रणालीत बदल करण्यात सक्रिय भूमिका बजावली. उदाहरणार्थ, तीन-क्षेत्र पद्धतीचा वापर करणे आणि शेतीसाठी उपयुक्त जमीन विस्तारित करणे. हे दर्शवते की ते निष्क्रिय किंवा प्रतिकारक नव्हते तर बदल करण्यासाठी सक्रिय होते. इतर विकल्प शेतकरीच्या कृषी विकासातील वास्तविक भूमिकेचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for historical and agricultural concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the role of peasants as passive",
+        "Overlooks the evidence of peasant initiative",
+        null,
+        "Underestimates the impact of peasant actions on agriculture','Focuses on individual gain instead of collective progress"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the solution correctly identifies that peasants actively participated in agricultural transformation. The reasoning for the other options reflects common misconceptions about peasant agency.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "England"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "Land Use"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "New Agricultural Technology"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs104.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: THE THREE ORDERS",
+            "New Agricultural Technology"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T08:25:13.529Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,875 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 1 — Units and Measurements",
+  "name": "Units and Measurements",
+  "slug": "balbharati-physics-11-units-and-measurements",
+  "summary": "This chapter explains the importance of units and measurements in physics and how they are standardized.",
+  "position": 1,
+  "source": "generated against Balbharati Physics, Class 11, chapter 1 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 1 - इकाईयां और मापन",
+      "summary": "इस अध्याय में भौतिकी में इकाईयों और मापन के महत्व की व्याख्या की गई है और यह बताया गया है कि उन्हें मानकीकृत कैसे किया जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 1 - एकके आणि मोजणी",
+      "summary": "हा अध्याय भौतिकी में एकके आणि मोजणीच्या महत्त्वाचा अभ्यास करतो आणि त्यांचे मानकीकरण कसे केले जाते याचा अभ्यास करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T05:16:30.655Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the dimensional formula for work?",
+      "choices": [
+        "[M L T]",
+        "[M L T²]",
+        "[M L² T⁻²]",
+        "[M L² T]"
+      ],
+      "answerIndex": 2,
+      "solution": "The dimensional formula for work is [M L² T⁻²] because work is defined as force multiplied by displacement, and force has the dimensional formula [M L T⁻²]. Multiplying by displacement [L] gives [M L² T⁻²]. The other options are incorrect because they do not match this derivation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्य के विमीय सूत्र क्या है?",
+          "choices": [
+            "[M L T]",
+            "[M L T²]",
+            "[M L² T⁻²]",
+            "[M L² T]"
+          ],
+          "solution": "कार्य का विमीय सूत्र [M L² T⁻²] है क्योंकि कार्य बल गुणा विस्थापन के रूप में परिभाषित किया जाता है, और बल का विमीय सूत्र [M L T⁻²] है। विस्थापन [L] से गुणा करने पर [M L² T⁻²] प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे इस व्युत्पत्ति के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्याचे विमीय सूत्र काय आहे?",
+          "choices": [
+            "[M L T]",
+            "[M L T²]",
+            "[M L² T⁻²]",
+            "[M L² T]"
+          ],
+          "solution": "कार्याचे विमीय सूत्र [M L² T⁻²] आहे कारण कार्य बलाच्या गतीने अंतराच्या गुणाकाराने व्यक्त केले जाते, आणि बलाचे विमीय सूत्र [M L T⁻²] आहे. अंतराने गुणाकार करून [M L² T⁻²] मिळते. इतर विकल्प चुकीचे आहेत कारण ते या व्युत्पत्तीशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for force with work",
+        "Incorrectly adds an extra power of time",
+        null,
+        "Incorrectly omits the power of time"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The dimensional formula for work is indeed [M L² T⁻²], derived from force ([M L T⁻²]) multiplied by displacement ([L]). The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the SI unit of work?",
+      "choices": [
+        "Joule",
+        "Erg",
+        "Calorie",
+        "Watt"
+      ],
+      "answerIndex": 0,
+      "solution": "The SI unit of work is the joule. The erg is a CGS unit, the calorie is a unit of heat, and the watt is a unit of power.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्य का एसआई मात्रक क्या है?",
+          "choices": [
+            "जूल",
+            "अर्ग",
+            "कैलोरी",
+            "वॉट"
+          ],
+          "solution": "कार्य का एसआई मात्रक जूल है। अर्ग एक सीजीएस मात्रक है, कैलोरी ऊष्मा का मात्रक है और वॉट शक्ति का मात्रक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्याचे एसआय एकक कोणते आहे?",
+          "choices": [
+            "जूल",
+            "अर्ग",
+            "कॅलरी",
+            "वॉट"
+          ],
+          "solution": "कार्याचे एसआय एकक जूल आहे. अर्ग हे सीजीएस एकक आहे, कॅलरी उष्मा एकक आहे आणि वॉट शक्तीचे एकक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses CGS unit with SI unit",
+        "Confuses unit of heat with SI unit of work",
+        "Confuses unit of power with SI unit of work"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic recall of SI units. The correct answer is 'Joule' and the explanations for the distractors are valid and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the ratio of mean absolute error to the arithmetic mean value of a measurement?",
+      "choices": [
+        "Relative error",
+        "Absolute error",
+        "Percentage error",
+        "Mean error"
+      ],
+      "answerIndex": 0,
+      "solution": "Relative error is the term used to describe the ratio of mean absolute error to the arithmetic mean value of a measurement. Absolute error refers to the difference between the measured value and the true value. Percentage error is the relative error multiplied by 100, and there is no standard term 'mean error' that refers to this specific ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मापन के औसत समाप्त त्रुटि के अनुपात के लिए उपयोग किए जाने वाले शब्द क्या है?",
+          "choices": [
+            "सापेक्ष त्रुटि",
+            "निरपेक्ष त्रुटि",
+            "प्रतिशत त्रुटि",
+            "औसत त्रुटि"
+          ],
+          "solution": "सापेक्ष त्रुटि मापन के औसत समाप्त त्रुटि के अनुपात के लिए उपयोग किए जाने वाला शब्द है। निरपेक्ष त्रुटि मापे गए मान और सही मान के अंतर को संदर्भित करती है। प्रतिशत त्रुटि सापेक्ष त्रुटि के 100 से गुणा होती है, और इस विशिष्ट अनुपात के लिए कोई मानक शब्द 'औसत त्रुटि' नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मोजणीच्या सरासरी आकलन मूल्याच्या मध्यम निरपेक्ष चूकेच्या गुणोत्तराला कोणते शब्द वापरला जातो?",
+          "choices": [
+            "सापेक्ष चूक",
+            "निरपेक्ष चूक",
+            "शतमान चूक",
+            "सरासरी चूक"
+          ],
+          "solution": "सापेक्ष चूक हा मोजणीच्या सरासरी आकलन मूल्याच्या मध्यम निरपेक्ष चूकेच्या गुणोत्तराला म्हणतात. निरपेक्ष चूक ही मोजलेल्या मूल्याच्या खर्या मूल्यापासून फरक आहे. शतमान चूक ही सापेक्ष चूकला 100 ने गुणिले जाते, आणि या विशिष्ट गुणोत्तराला संदर्भित करणारा 'सरासरी चूक' असा मानक शब्द नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses relative error with absolute error",
+        "Confuses relative error with percentage error",
+        "Confuses relative error with percentage error"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Relative error' as defined by the ratio of mean absolute error to the arithmetic mean. The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 24,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 25,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a derived quantity?",
+      "choices": [
+        "Length",
+        "Mass",
+        "Time",
+        "Velocity"
+      ],
+      "answerIndex": 3,
+      "solution": "Velocity is a derived quantity as it is defined in terms of length and time. Length, mass, and time are fundamental quantities. Therefore, the correct answer is velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी एक व्युत्पन्न राशि है?",
+          "choices": [
+            "लंबाई",
+            "द्रव्यमान",
+            "समय",
+            "वेग"
+          ],
+          "solution": "वेग एक व्युत्पन्न राशि है क्योंकि यह लंबाई और समय के पदों में परिभाषित की जाती है। लंबाई, द्रव्यमान और समय मूलभूत राशियां हैं। इसलिए सही उत्तर वेग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक व्युत्पन्न भौमितिक राशी आहे?",
+          "choices": [
+            "लांबी",
+            "द्रव्यमान",
+            "वेळ",
+            "वेग"
+          ],
+          "solution": "वेग ही एक व्युत्पन्न भौमितिक राशी आहे कारण ती लांबी आणि वेळ यांच्या आधारे व्यक्त केली जाते. लांबी, द्रव्यमान आणि वेळ ही मूलभूत भौमितिक राशी आहेत. म्हणूनच, योग्य उत्तर वेग आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fundamental with derived quantities",
+        "Confuses fundamental with derived quantities",
+        "Confuses fundamental with derived quantities",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Velocity is indeed a derived quantity, as it is defined using length and time. The other options are fundamental quantities.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the unit of magnetic field in the SI system?",
+      "choices": [
+        "Tesla",
+        "Newton",
+        "Joule",
+        "Pascal"
+      ],
+      "answerIndex": 0,
+      "solution": "The SI unit of magnetic field is Tesla. Newton is the unit of force, Joule is the unit of energy, and Pascal is the unit of pressure. Therefore, the correct answer is Tesla.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चुंबकीय क्षेत्र का मात्रक SI प्रणाली में क्या है?",
+          "choices": [
+            "टेस्ला",
+            "न्यूटन",
+            "जूल",
+            "पास्कल"
+          ],
+          "solution": "चुंबकीय क्षेत्र का SI मात्रक टेस्ला है। न्यूटन बल का मात्रक है, जूल ऊर्जा का मात्रक है और पास्कल दाब का मात्रक है। अतः सही उत्तर टेस्ला है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चुंबकीय क्षेत्राचे एकक कोणते आहे?",
+          "choices": [
+            "टेस्ला",
+            "न्यूटन",
+            "जूल",
+            "पास्कल"
+          ],
+          "solution": "चुंबकीय क्षेत्राचे SI एकक टेस्ला आहे. न्यूटन बलाचे एकक आहे, जूल ऊर्जेचे एकक आहे आणि पास्कल दाबाचे एकक आहे. म्हणूनच, योग्य उत्तर टेस्ला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses magnetic field with force",
+        "Confuses magnetic field with energy",
+        "Confuses magnetic field with pressure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. Tesla is indeed the SI unit of magnetic field, and the other options are correctly identified as units of force, energy, and pressure respectively.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 30,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 31,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the SI unit of solid angle?",
+      "choices": [
+        "radian",
+        "degree",
+        "steradian",
+        "candela"
+      ],
+      "answerIndex": 2,
+      "solution": "The SI unit of solid angle is steradian. Radian is the unit of plane angle, degree is a non-SI unit of angle, and candela is the SI unit of luminous intensity. Therefore, the correct answer is steradian.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ठोस कोण का एसआई मात्रक क्या है?",
+          "choices": [
+            "रेडियन",
+            "डिग्री",
+            "स्टेरेडियन",
+            "कैण्डेला"
+          ],
+          "solution": "ठोस कोण का एसआई मात्रक स्टेरेडियन है। रेडियन समतल कोण का मात्रक है, डिग्री कोण का गैर-एसआई मात्रक है, और कैण्डेला प्रकाश तीव्रता का एसआई मात्रक है। इसलिए सही उत्तर स्टेरेडियन है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ठोस कोनाचे एसआय एकक काय आहे?",
+          "choices": [
+            "रेडियन",
+            "डिग्री",
+            "स्टेरेडियन",
+            "कॅंडेला"
+          ],
+          "solution": "ठोस कोनाचे एसआय एकक स्टेरेडियन आहे. रेडियन हे समतल कोनाचे एकक आहे, डिग्री हे कोनाचे एसआय नसलेले एकक आहे आणि कॅंडेला हे प्रकाश तीव्रतेचे एसआय एकक आहे. म्हणूनच योग्य उत्तर स्टेरेडियन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses plane angle with solid angle",
+        "Confuses SI unit with non-SI unit",
+        null,
+        "Confuses the unit of solid angle with the unit of luminous intensity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The SI unit of solid angle is indeed steradian, and the reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 12,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the absolute errors in two measurements are 0.2 and 0.3, what is the maximum absolute error in their sum?",
+      "choices": [
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.5"
+      ],
+      "answerIndex": 3,
+      "solution": "When adding two measurements, the maximum absolute error is the sum of their individual absolute errors. Therefore, 0.2 + 0.3 equals 0.5. The other options are incorrect because they do not account for the total possible error when adding the two measurements.",
+      "checkExpr": "0.2+0.3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो मापनों में निरपेक्ष त्रुटियाँ 0.2 और 0.3 हैं, तो उनके योग में अधिकतम निरपेक्ष त्रुटि क्या है?",
+          "choices": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.5"
+          ],
+          "solution": "जब दो मापनों को जोड़ा जाता है, तो अधिकतम निरपेक्ष त्रुटि उनकी व्यक्तिगत निरपेक्ष त्रुटियों के योग होती है। इसलिए, 0.2 + 0.3 बराबर 0.5 होता है। अन्य विकल्प गलत हैं क्योंकि वे दो मापनों के योग में संभावित कुल त्रुटि को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms for 'absolute error' and 'sum'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन मापनांमध्ये निरपेक्ष त्रुटी 0.2 आणि 0.3 असतील, तर त्यांच्या बेरजेमध्ये अधिकतम निरपेक्ष त्रुटी किती असेल?",
+          "choices": [
+            "0.1",
+            "0.2",
+            "0.3",
+            "0.5"
+          ],
+          "solution": "जेव्हा दोन मापन जोडले जातात तेव्हा अधिकतम निरपेक्ष त्रुटी त्यांच्या विशिष्ट निरपेक्ष त्रुटींच्या बेरजेने दर्शवली जाते. म्हणून, 0.2 + 0.3 हे 0.5 च्या बरोबर असते. इतर विकल्प चुकीचे आहेत कारण ते दोन मापनांच्या बेरजेमध्ये असलेल्या एकूण शक्य त्रुटीचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The correct answer remains option (3) in both languages.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Subtracts the errors instead of adding them",
+        "Takes the smaller error as the result",
+        "Takes the larger error as the result",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. When adding two quantities, the maximum absolute error is the sum of the individual absolute errors. The reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 24,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 25,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a student measures the length of a cloth using a metre scale, will all ten students get the same result? Why?",
+      "choices": [
+        "Yes, because the scale is accurate.",
+        "No, because of personal error and parallax.",
+        "Yes, because the scale is precise.",
+        "No, because the scale is faulty."
+      ],
+      "answerIndex": 1,
+      "solution": "No, because of personal error and parallax. Personal errors, like misreading the scale due to parallax, can cause different measurements even when using the same tool. Other options are incorrect because accuracy and precision do not guarantee identical results, and a faulty scale would not be used for measurement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक मीटर पैमाने का उपयोग करके कपड़े की लंबाई मापता है, तो क्या दस छात्रों के परिणाम एक ही होंगे? क्यों?",
+          "choices": [
+            "हाँ, क्योंकि पैमाना सटीक है।",
+            "नहीं, क्योंकि व्यक्तिगत त्रुटि और पैरलैक्स के कारण।",
+            "हाँ, क्योंकि पैमाना निर्देशित है।",
+            "नहीं, क्योंकि पैमाना खराब है।"
+          ],
+          "solution": "नहीं, क्योंकि व्यक्तिगत त्रुटि और पैरलैक्स के कारण। व्यक्तिगत त्रुटियाँ, जैसे पैमाना गलत तरीके से पढ़ना, एक ही उपकरण का उपयोग करने पर भी अलग-अलग माप कारण बन सकती हैं। अन्य विकल्प गलत हैं क्योंकि सटीकता और निर्देशितता समान परिणाम नहीं देती हैं, और खराब पैमाना माप के लिए उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriate, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने कापडाची लांबी मीटर स्केल वापरून मोजली, तर दहा विद्यार्थ्यांना एकसारखा निकाल मिळेल का? का?",
+          "choices": [
+            "होय, कारण स्केल अचूक आहे.",
+            "नाही, कारण व्यक्तिगत चूक आणि पॅरलॅक्स कारणामुळे.",
+            "होय, कारण स्केल अचूकतेने आहे.",
+            "नाही, कारण स्केल खराब आहे."
+          ],
+          "solution": "नाही, कारण व्यक्तिगत चूक आणि पॅरलॅक्स कारणामुळे. व्यक्तिगत चूक, जसे की पॅरलॅक्स कारणामुळे स्केल चुकून वाचली, जेव्हा एकाच उपकरणाचा वापर केला जातो तेव्हा वेगळ्या मोजमापांची शक्यता असते. इतर विकल्प चुकीचे आहेत कारण अचूकता आणि अचूकता एकसारखे निकाल निश्चित करत नाहीत आणि खराब स्केल मोजमापासाठी वापरला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the scale is always accurate",
+        null,
+        "Assumes precision guarantees identical results",
+        "Overlooks the role of human error in measurements"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as personal errors and parallax are valid reasons for variation in measurements. The other options contain misconceptions about accuracy, precision, and the role of faulty instruments.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 21,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 22,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 23,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a measurement is given as 15.43 ± 0.05, how many significant figures are there?",
+      "choices": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answerIndex": 2,
+      "solution": "The measurement 15.43 ± 0.05 has four significant figures because all digits, including the last one which is uncertain, contribute to the precision of the measurement. The option with 2 or 3 significant figures is incorrect because it does not account for all the digits in the value. The option with 5 is incorrect because there are not enough digits to justify that many significant figures.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी माप को 15.43 ± 0.05 के रूप में दिया गया है, तो कितने सार्थक अंक हैं?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "माप 15.43 ± 0.05 में चार सार्थक अंक होते हैं क्योंकि सभी अंक, अंतिम अंक जो अनिश्चित होता है, शामिल होते हैं जो माप की यथार्थता के योगदान करते हैं। 2 या 3 सार्थक अंक वाला विकल्प गलत है क्योंकि यह मान में सभी अंकों की गणना नहीं करता। 5 वाला विकल्प गलत है क्योंकि इतने सार्थक अंकों के लिए पर्याप्त अंक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'सार्थक अंक' (significant figures) as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक उंची 15.43 ± 0.05 असेल, तर त्यात किती अंकनीय अंक आहेत?",
+          "choices": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "solution": "उंची 15.43 ± 0.05 च्या चार अंकनीय अंक आहेत कारण सर्व अंक, शेवटचा अंक जो अनिश्चित आहे, त्यांचा मोजमापाच्या अचूकतेमध्ये वाटा आहे. 2 किंवा 3 अंकनीय अंक असलेला विकल्प चुकीचा आहे कारण तो मोजमापामधील सर्व अंकांचा विचार करत नाही. 5 अंकनीय अंक असलेला विकल्प चुकीचा आहे कारण तितके अंक मोजमापामध्ये उपलब्ध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for significant figures.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts only the certain digits",
+        "Counts the digits before the decimal point only",
+        null,
+        "Counts the uncertain digit only"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 4 significant figures. The measurement 15.43 ± 0.05 has four significant digits, as all non-zero digits and the trailing zero after the decimal are considered significant. The author's key is incorrect.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 24,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 25,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Units and Measurements"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:16:30.655Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

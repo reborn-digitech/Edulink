@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T16:57:50.740Z",
+  "generatedAt": "2026-11-07T05:43:07.649Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2850,6 +2850,578 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T19:26:25.854Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of a plant that grows as a shrub?",
+      "choices": [
+        "Banyan tree",
+        "Neem tree",
+        "Mango tree",
+        "Holy basil"
+      ],
+      "answerIndex": 3,
+      "solution": "Holy basil is a shrub because it grows low to the ground and has a bushy, non-woody structure. Banyan, neem, and mango trees are all tall, woody plants that grow as trees, not shrubs. Shrubs are generally shorter and have multiple stems, which distinguishes them from trees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऐसा पौधा है जो झाड़ी के रूप में उगता है?",
+          "choices": [
+            "बरगद का पेड़",
+            "नीम का पेड़",
+            "आम का पेड़",
+            "हरी तुलसी"
+          ],
+          "solution": "हरी तुलसी एक झाड़ी है क्योंकि यह जमीन के पास उगती है और एक झाड़ी वाली, लकड़ी के बिना संरचना रखती है। बरगद, नीम और आम के पेड़ सभी ऊंचे, लकड़ी वाले पौधे हैं जो झाड़ियों के बजाय पेड़ के रूप में उगते हैं। झाड़ियां आमतौर पर छोटी होती हैं और बहुत सी डालें रखती हैं, जो उन्हें पेड़ों से अलग करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक झाडाचे उदाहरण आहे जे झाडूप्रमाणे वाढते?",
+          "choices": [
+            "बरगद झाड",
+            "नीम झाड",
+            "आंबा झाड",
+            "कुंकुमारत्न"
+          ],
+          "solution": "कुंकुमारत्न एक झाडू आहे कारण ते जमिनीवर निम्न वाढते आणि एक झुडपासारखी, लाकडी नसलेली संरचना असते. बरगद, नीम आणि आंबा झाडे लांब, लाकडी वनस्पती आहेत जी झाडूंऐवजी झाडाप्रमाणे वाढतात. झाडू सामान्यतः निम्न असतात आणि त्यांना अनेक डांबर असतात, जे झाडांपासून त्यांचा फरक ठरवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses trees with shrubs",
+        "Confuses trees with shrubs",
+        "Confuses trees with shrubs",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Holy basil), as it is a shrub. The other options are trees, and the author's reasoning correctly identifies this misconception.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 34,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 35,
+          "pageStart": 45,
+          "pageEnd": 47,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 36,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which type of roots do monocot plants have?",
+      "choices": [
+        "Tap roots",
+        "Fibrous roots",
+        "Both tap and fibrous roots",
+        "No roots"
+      ],
+      "answerIndex": 1,
+      "solution": "Monocot plants have fibrous roots, which consist of many thin, similar-sized roots. Tap roots are found in dicot plants, not monocots. The other options are incorrect because monocots do not have a single dominant tap root, and all plants have some form of root system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एकलबीजपत्री पौधों में किस प्रकार की जड़ें होती हैं?",
+          "choices": [
+            "सीधी जड़ें",
+            "बालक जड़ें",
+            "सीधी एवं बालक जड़ें दोनों",
+            "कोई जड़ नहीं"
+          ],
+          "solution": "एकलबीजपत्री पौधों में बालक जड़ें होती हैं, जिनमें कई पतली, लगभग समान आकार की जड़ें होती हैं। सीधी जड़ें द्विबीजपत्री पौधों में पाई जाती हैं, एकलबीजपत्री पौधों में नहीं। अन्य विकल्प गलत हैं क्योंकि एकलबीजपत्री पौधों में एक प्रमुख सीधी जड़ नहीं होती है, और सभी पौधों के कोई न कोई जड़ प्रणाली होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi botanical terms used. The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकबीजपत्री वनस्पतींना कोणत्या प्रकारची मूळे असतात?",
+          "choices": [
+            "सामान्य मूळे",
+            "तंतूमय मूळे",
+            "सामान्य आणि तंतूमय मूळे दोन्ही",
+            "कोणत्याही मूळांचा अभाव"
+          ],
+          "solution": "एकबीजपत्री वनस्पतींना तंतूमय मूळे असतात, जी अनेक बारीक, समान आकाराची मूळे असतात. सामान्य मूळे द्विबीजपत्री वनस्पतींमध्ये असतात, एकबीजपत्री वनस्पतींमध्ये नाहीत. इतर विकल्प चुकीचे आहेत कारण एकबीजपत्री वनस्पतींमध्ये एक विशिष्ट सामान्य मूळ नसते, आणि सर्व वनस्पतींना काही प्रकारचे मूळ प्रणाली असते.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and natural for a Marathi-medium student. Technical terms like 'तंतूमय मूळे' (fibrous roots) and 'सामान्य मूळे' (tap roots) are standard in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses monocot roots with tap roots",
+        null,
+        "Believes monocots have both types of roots",
+        "Ignores the fact that all plants have roots"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies fibrous roots as the correct answer for monocots. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 37,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 38,
+          "pageStart": 49,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 39,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an aerial animal?",
+      "choices": [
+        "Fish",
+        "Frog",
+        "Goat",
+        "Bird"
+      ],
+      "answerIndex": 3,
+      "solution": "Birds live in the sky and are called aerial animals. Fish live in water, frogs are amphibians, and goats are terrestrial. Hence, the correct answer is Bird.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वायुमंडलीय जंतु का उदाहरण है?",
+          "choices": [
+            "मछली",
+            "मेंढक",
+            "बकरी",
+            "पक्षी"
+          ],
+          "solution": "पक्षी आकाश में रहते हैं और वायुमंडलीय जंतु कहलाते हैं। मछली पानी में रहती है, मेंढक एक उभयचर है और बकरी भूमि पर रहती है। अतः सही उत्तर पक्षी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution. All terms are standard in Hindi science textbooks, and the logic of the solution holds.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वातावरणीय प्राणीचे उदाहरण आहे?",
+          "choices": [
+            "मासा",
+            "मेंढक",
+            "गाय",
+            "पक्षी"
+          ],
+          "solution": "पक्षी आकाशात राहतात आणि वातावरणीय प्राणी म्हणून ओळखले जातात. मासे पाण्यात राहतात, मेंढक अर्धसागरी असतात आणि गाय भूभागावर राहतात. म्हणूनच, योग्य उत्तर पक्षी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terms for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses aquatic animals with aerial",
+        "Thinks amphibians are aerial",
+        "Thinks terrestrial animals are aerial",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning is sound and matches the misconceptions described.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 40,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 41,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 42,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "4. Diversity in Living Organisms",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following plants is most likely to have a tap root system?",
+      "choices": [
+        "Wheat",
+        "Rice",
+        "Jowar",
+        "Mango"
+      ],
+      "answerIndex": 3,
+      "solution": "Mango is a plant that typically has a tap root system, which consists of a single, large primary root with smaller secondary roots. Wheat, rice, and jowar are monocots, which generally have fibrous root systems made up of many thin, similar-sized roots. This distinction in root structure makes mango the most likely answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पौधा एक प्रमुख जड़ प्रणाली होने की संभावना सबसे अधिक है?",
+          "choices": [
+            "गेहूँ",
+            "चावल",
+            "ज्वार",
+            "आम"
+          ],
+          "solution": "आम एक पौधा है जिसके पास आमतौर पर एक एकल, बड़ी प्राथमिक जड़ होती है जिसके साथ छोटी द्वितीयक जड़ें होती हैं। गेहूँ, चावल और ज्वार एकलबीजपत्री होते हैं, जिनके पास आमतौर पर बहुत सी छोटी, समान आकार की जड़ों से बनी जड़ प्रणाली होती है। जड़ संरचना में इस अंतर के कारण आम सबसे संभावित उत्तर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या वनस्पतीला टॅप रूट प्रणाली असण्याची शक्यता जास्त आहे?",
+          "choices": [
+            "गहू",
+            "काजू",
+            "ज्वारी",
+            "आंबा"
+          ],
+          "solution": "आंबा ही वनस्पती सामान्यतः टॅप रूट प्रणाली असते, जी एका मोठ्या प्राथमिक मूळाच्या असते आणि लहान द्वितीयक मूळांच्या असते. गहू, काजू आणि ज्वारी ही एकबीजपत्री असतात, ज्यांना सामान्यतः बहुमूळ प्रणाली असते जी बर्याच लहान, समान आकाराच्या मूळांच्या असते. मूळ संरचनेतील या फरकामुळे आंबा हा सर्वात जास्त शक्यता असलेला उत्तर ठरतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology. The correct answer remains in the same position (option 3), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a monocot plant with fibrous roots",
+        "Chooses a monocot plant with fibrous roots",
+        "Chooses a monocot plant with fibrous roots",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies mango as a dicot with a tap root system, while wheat, rice, and jowar are monocots with fibrous roots. The reasoning aligns with standard biology.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 37,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 38,
+          "pageStart": 49,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 39,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of an animal that lives in caves?",
+      "choices": [
+        "Monkey",
+        "Horse",
+        "Polar Bear",
+        "Bat"
+      ],
+      "answerIndex": 3,
+      "solution": "Bats are known to live in caves. Monkeys live on trees, horses live on dry lands, and polar bears live in snowy regions. Hence, the correct answer is Bat.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गुफाओं में रहने वाले जानवर का उदाहरण है?",
+          "choices": [
+            "मक्खी",
+            "घोड़ा",
+            "ध्रुवीय भालू",
+            "चमगादड़"
+          ],
+          "solution": "चमगादड़ गुफाओं में रहते हैं। मक्खियां वृक्षों पर रहती हैं, घोड़े शुष्क भूमि पर रहते हैं और ध्रुवीय भालू बर्फीले क्षेत्रों में रहते हैं। अतः सही उत्तर चमगादड़ है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match Hindi textbook usage, and the logic of the solution aligns with the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता खाडीत राहणाऱ्या प्राण्याचा उदाहरण आहे?",
+          "choices": [
+            "मांजर",
+            "गाढव",
+            "धुळे भाला",
+            "बाटला"
+          ],
+          "solution": "बाटल्यांना खाड्यात राहण्याची सवय आहे. मांजर झाडांवर राहतात, गाढव शुष्क जमीनीवर राहतात आणि धुळे भाले हिमाच्छादित प्रदेशात राहतात. म्हणूनच, योग्य उत्तर बाटला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms used for animals and habitats. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks animals that live on trees are cave dwellers",
+        "Thinks animals that live on dry lands are cave dwellers",
+        "Confuses polar bears with cave-dwelling animals",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Bat, as they are commonly found in caves. The reasoning provided by the author is accurate and aligns with scientific knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 40,
+          "pageStart": 50,
+          "pageEnd": 51,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 41,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 42,
+          "pageStart": 53,
+          "pageEnd": 53,
+          "headingPath": [
+            "4. Diversity in Living Organisms",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following statements best describes the classification of animals?",
+      "choices": [
+        "All animals have four legs",
+        "Animals include only mammals and birds",
+        "Animals include a wide variety of organisms",
+        "Animals are only found in forests"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct statement is that animals include a wide variety of organisms, as animals are a diverse group that encompasses many different forms of life. The other options are incorrect because not all animals have four legs, animals are not restricted to just mammals and birds, and animals live in various environments, not only forests.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन पशुओं के वर्गीकरण का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "सभी पशुओं के चार पैर होते हैं",
+            "पशुओं में केवल स्तनधारी और पक्षी शामिल होते हैं",
+            "पशुओं में विविध जीव शामिल होते हैं",
+            "पशु केवल वनों में पाए जाते हैं"
+          ],
+          "solution": "सही कथन यह है कि पशुओं में विविध जीव शामिल होते हैं, क्योंकि पशु एक विविध समूह है जो जीवन के कई अलग-अलग रूपों को शामिल करता है। अन्य विकल्प गलत हैं क्योंकि सभी पशुओं के चार पैर नहीं होते, पशुओं को केवल स्तनधारी और पक्षी तक सीमित नहीं किया जा सकता है और पशु वनों के अलावा विभिन्न पर्यावरणों में रहते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान प्राण्यांच्या वर्गीकरणाचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "सर्व प्राणी चार पायांचे असतात",
+            "प्राणी केवळ स्तनधारक आणि पक्षी असतात",
+            "प्राणी एका विस्तृत विविध जीवांचा समावेश करतात",
+            "प्राणी केवळ जंगलात आढळतात"
+          ],
+          "solution": "सही विधान म्हणजे प्राणी एका विस्तृत विविध जीवांचा समावेश करतात, कारण प्राणी विविध प्रकारच्या जीवांचा एक विविध गट आहेत. इतर विधाने चुकीची आहेत कारण सर्व प्राणी चार पायांचे नसतात, प्राणी केवळ स्तनधारक आणि पक्षी असे मर्यादित नसतात आणि प्राणी विविध पर्यावरणात राहतात, केवळ जंगलात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological classification.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes all animals have four legs",
+        "Limits the definition of animals to mammals and birds",
+        null,
+        "Assumes animals are only found in forests"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as it accurately reflects the diversity of animal life. The other options represent common misconceptions about animal classification.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 37,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 38,
+          "pageStart": 49,
+          "pageEnd": 49,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 39,
+          "pageStart": 50,
+          "pageEnd": 50,
+          "headingPath": [
+            "4. Diversity in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:43:07.649Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -1851,6 +1851,769 @@
       "generatedAt": "2026-10-19T10:36:45.841Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main raw material used in the production of glass?",
+      "choices": [
+        "Soda",
+        "Lime",
+        "Sand",
+        "Boric acid"
+      ],
+      "answerIndex": 2,
+      "solution": "The main raw material used in the production of glass is sand, which is composed of silica (SiO₂). The other options are additives used in specific types of glass.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ग्लास के उत्पादन में प्रयुक्त मुख्य खाद्य सामग्री क्या है?",
+          "choices": [
+            "सोडा",
+            "चूना",
+            "रेत",
+            "बोरिक एसिड"
+          ],
+          "solution": "ग्लास के उत्पादन में प्रयुक्त मुख्य खाद्य सामग्री रेत है, जो सिलिका (SiO₂) से बनी होती है। अन्य विकल्प विशिष्ट प्रकार के ग्लास में उपयोग किए जाने वाले उपाय हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ग्लास तयार करण्यासाठी वापरल्या जाणार्या मुख्य कच्चा माल कोणता आहे?",
+          "choices": [
+            "सोडा",
+            "लाइम",
+            "रेती",
+            "बोरिक अॅसिड"
+          ],
+          "solution": "ग्लास तयार करण्यासाठी वापरल्या जाणारा मुख्य कच्चा माल रेती आहे, जी सिलिका (SiO₂) ने बनलेली असते. इतर विकल्प विशिष्ट प्रकारच्या ग्लासमध्ये वापरले जाणारे उपाय आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Used in soda-lime glass",
+        "Used in borosilicate glass",
+        null,
+        "Used in borosilicate glass"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is sand, as it is the primary component of glass (silica). The other options are additives used in specific types of glass. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a property of thermoplastic?",
+      "choices": [
+        "Can be remoulded",
+        "Is hard and brittle",
+        "Cannot be melted",
+        "Is used in electric switches"
+      ],
+      "answerIndex": 0,
+      "solution": "Thermoplastics can be remoulded when heated, which is why they are suitable for shaping and reshaping. Hard and brittle materials are not typical properties of thermoplastics. Thermoplastics can be melted, which is the opposite of what the incorrect option states. Thermosetting plastics, not thermoplastics, are used in electric switches due to their inability to melt.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा थर्मोप्लास्टिक का गुण है?",
+          "choices": [
+            "अनुप्रक्षेपित किया जा सकता है",
+            "कठोर और भंगुर होता है",
+            "गलाया नहीं जा सकता",
+            "विद्युत स्विच में उपयोग किया जाता है"
+          ],
+          "solution": "थर्मोप्लास्टिक को गर्म करके पुनः आकार दिया जा सकता है, जिसके कारण ये आकार देने और पुनः आकार देने के लिए उपयुक्त होते हैं। कठोर और भंगुर सामग्री थर्मोप्लास्टिक के विशिष्ट गुण नहीं होते। थर्मोप्लास्टिक को गलाया जा सकता है, जो गलत विकल्प द्वारा कहे गए विपरीत है। विद्युत स्विच में थर्मोसेटिंग प्लास्टिक का उपयोग किया जाता है, क्योंकि ये गलाने योग्य नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते उकडता बाजार वस्तूचे गुणधर्म आहे?",
+          "choices": [
+            "पुन्हा आकृती देण्यायोग्य असते",
+            "कठीण आणि फुगलेले असते",
+            "उकडू शकत नाही",
+            "विद्युत स्विचमध्ये वापरले जाते"
+          ],
+          "solution": "उकडता बाजार वस्तू उकडल्यानंतर पुन्हा आकृती देण्यायोग्य असतात, ज्यामुळे त्यांचा आकृती देण्यासाठी उपयोग केला जातो. कठीण आणि फुगलेले वस्तू उकडता बाजार वस्तूचे सामान्य गुणधर्म नाहीत. उकडता बाजार वस्तू उकडू शकतात, जे चुकीच्या विकल्पाच्या विरुद्ध आहे. विद्युत स्विचमध्ये उकडता बाजार वस्तू नसून उकडता बाजार वस्तू वापरल्या जातात कारण त्यांचा उकडण्याचा असंभव असतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution correctly identifies option (1) as the correct answer, and the distractors remain incorrect in the translated version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses thermoplastic with thermosetting plastic",
+        "chooses a property of glass",
+        "selects a use of thermosetting plastic"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as thermoplastics can be remoulded when heated. The other options reflect common misconceptions about thermoplastics versus thermosetting plastics or other materials.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which property of glass makes it suitable for use as an insulator in electric appliances?",
+      "choices": [
+        "It is transparent",
+        "It is brittle",
+        "It is a slow conductor of heat",
+        "It is a bad conductor of electricity"
+      ],
+      "answerIndex": 3,
+      "solution": "Glass is a bad conductor of electricity, which makes it suitable for use as an insulator in electric appliances. The other options are properties of glass but not relevant to its use as an insulator.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "काँच के कौन से गुण कारण इसे विद्युत उपकरणों में विद्युत विसंपर्क के रूप में उपयोग के लिए उपयुक्त बनाते हैं?",
+          "choices": [
+            "यह पारदर्शी है",
+            "यह भंगुर है",
+            "यह ऊष्मा का धीमा चालक है",
+            "यह विद्युत का खराब चालक है"
+          ],
+          "solution": "काँच विद्युत का खराब चालक होता है, जिस कारण इसे विद्युत उपकरणों में विद्युत विसंपर्क के रूप में उपयोग किया जाता है। अन्य विकल्प काँच के गुण हैं लेकिन इसके विद्युत विसंपर्क के रूप में उपयोग के लिए संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काचेच्या कोणत्या गुणधर्मामुळे ती विद्युत उपकरणांमध्ये विद्युत अवाहक म्हणून उपयुक्त ठरते?",
+          "choices": [
+            "ती पारदर्शक आहे",
+            "ती भंगुर आहे",
+            "ती ऊष्मा धीम्याने वाहू शकते",
+            "ती विद्युत अवाहक आहे"
+          ],
+          "solution": "काच विद्युत अवाहक असल्यामुळे ती विद्युत उपकरणांमध्ये अवाहक म्हणून उपयुक्त ठरते. इतर विकल्प काचेचे गुणधर्म आहेत पण ती अवाहक म्हणून वापरली जाण्यासाठी अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses transparency with insulating property",
+        "Relates to physical structure rather than electrical property",
+        "Relates to thermal property, not electrical property",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as glass being a bad conductor of electricity is the key property that makes it suitable as an insulator. The other options, while true properties of glass, are not relevant to its use as an insulator.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of glass is used in the production of spectacles and lenses?",
+      "choices": [
+        "Soda-lime glass",
+        "Borosilicate glass",
+        "Optical glass",
+        "Lead glass"
+      ],
+      "answerIndex": 2,
+      "solution": "Optical glass is used in the production of spectacles and lenses because it is pure and has specific optical properties. The other types of glass are used for different purposes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्पेक्टेकल्स और लेंस के उत्पादन में किस प्रकार के कांच का उपयोग किया जाता है?",
+          "choices": [
+            "सोडा-लाइम कांच",
+            "बोरोसिलिकेट कांच",
+            "ऑप्टिकल कांच",
+            "लीड कांच"
+          ],
+          "solution": "ऑप्टिकल कांच का उपयोग स्पेक्टेकल्स और लेंस के उत्पादन में किया जाता है क्योंकि यह शुद्ध होता है और इसके विशिष्ट ऑप्टिकल गुण होते हैं। अन्य प्रकार के कांच का उपयोग अलग-अलग उद्देश्यों के लिए किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terms used in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या काचेचा चश्मा आणि लेंस तयार करण्यासाठी वापरला जातो?",
+          "choices": [
+            "सोडा-लाइम काच",
+            "बोरोसिलिकेट काच",
+            "ऑप्टिकल काच",
+            "लीड काच"
+          ],
+          "solution": "चश्मा आणि लेंस तयार करण्यासाठी ऑप्टिकल काच वापरली जाते कारण ती शुद्ध आहे आणि तिला विशिष्ट ऑप्टिकल गुणधर्म आहेत. इतर काचेच्या प्रकारांचा वेगवेगळ्या उद्देशांसाठी वापर केला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Common type of glass used for general purposes",
+        "Used for storing medicines",
+        null,
+        "Used for electric bulbs and tubes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Optical glass), as it is specifically designed for optical applications like spectacles and lenses. The other options are correctly associated with different uses, and the reasoning provided by the author aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct statement about the environmental impact of glass?",
+      "choices": [
+        "Glass is easily degraded in the environment.",
+        "Glass production releases greenhouse gases.",
+        "Glass waste does not affect water bodies.",
+        "Glass is not used in electrical appliances."
+      ],
+      "answerIndex": 1,
+      "solution": "Glass production involves high-temperature processes that release greenhouse gases such as carbon dioxide. Glass is not easily degraded in the environment, and its waste can pollute water bodies. Glass is commonly used in electrical appliances due to its insulating properties. The correct statement is that glass production releases greenhouse gases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वातावरण पर ग्लास के प्रभाव के बारे में सही कथन है?",
+          "choices": [
+            "ग्लास वातावरण में आसानी से अपघटित हो जाता है।",
+            "ग्लास उत्पादन ग्रीनहाउस गैसों के उत्सर्जन में लाता है।",
+            "ग्लास के अपशिष्ट जल निकायों को प्रभावित नहीं करते।",
+            "ग्लास विद्युत उपकरणों में उपयोग नहीं किया जाता है।"
+          ],
+          "solution": "ग्लास उत्पादन उच्च तापमान की प्रक्रियाओं के लिए आवश्यक होता है जो कार्बन डाइऑक्साइड जैसी ग्रीनहाउस गैसों के उत्सर्जन में लाता है। वातावरण में ग्लास आसानी से अपघटित नहीं होता है और इसके अपशिष्ट जल निकायों को प्रभावित कर सकते हैं। ग्लास के विद्युत उपकरणों में इसके विद्युत रोधी गुणों के कारण आम उपयोग किया जाता है। सही कथन यह है कि ग्लास उत्पादन ग्रीनहाउस गैसों के उत्सर्जन में लाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वातावरणावरील ग्लासच्या परिणामाबद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "ग्लास वातावरणात सहज विघटित होतो.",
+            "ग्लास उत्पादन ग्रीनहाउस वायू बाहेर काढते.",
+            "ग्लास अपशिष्ट पाणी शरीरांना प्रभावित करत नाही.",
+            "ग्लास विद्युत उपकरणांमध्ये वापरले जात नाही."
+          ],
+          "solution": "ग्लास उत्पादन उच्च तापमानाच्या प्रक्रियांमध्ये असते ज्यामुळे कार्बन डायऑक्साइड सारखे ग्रीनहाउस वायू बाहेर काढले जातात. वातावरणात ग्लास सहज विघटित होत नाही आणि त्याचे अपशिष्ट पाणी शरीरांना प्रदूषित करू शकते. ग्लास त्याच्या विद्युत अविरोधक गुणधर्मांमुळे विद्युत उपकरणांमध्ये सामान्यतः वापरले जाते. बरोबर विधान असे आहे की ग्लास उत्पादन ग्रीनहाउस वायू बाहेर काढते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes glass is degradable",
+        null,
+        "overlooks the environmental impact of glass waste",
+        "misunderstands the use of glass in electrical appliances"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that glass production releases greenhouse gases, which aligns with the correct answer. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following materials would be best suited for storing a corrosive chemical?",
+      "choices": [
+        "Soda-lime glass",
+        "Borosilicate glass",
+        "Lead glass",
+        "Optical glass"
+      ],
+      "answerIndex": 1,
+      "solution": "Borosilicate glass is the best choice because it is resistant to chemical corrosion, which prevents reactions with corrosive substances. Soda-lime glass lacks this resistance and can degrade when exposed to acids or bases. Lead glass is primarily used for its density in applications like radiation shielding, and optical glass is designed for clarity and light manipulation, not chemical resistance.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित सामग्रियों में से कौन-सी अम्लीय रसायन के भंडारण के लिए सबसे उपयुक्त होगी?",
+          "choices": [
+            "सोडा-लाइम कांच",
+            "बोरोसिलिकेट कांच",
+            "लेड कांच",
+            "ऑप्टिकल कांच"
+          ],
+          "solution": "बोरोसिलिकेट कांच सबसे अच्छा चयन है क्योंकि यह रासायनिक क्षरण के प्रति प्रतिरोधक होता है, जो कि अम्लीय पदार्थों के साथ अभिक्रिया को रोकता है। सोडा-लाइम कांच इस प्रतिरोधकता के बिना होता है और अम्लों या क्षारों के संपर्क में आने पर क्षयित हो सकता है। लेड कांच का उपयोग मुख्य रूप से विकिरण अवरोधक के रूप में घनत्व के कारण किया जाता है, और ऑप्टिकल कांच क्लारिटी और प्रकाश के नियंत्रण के लिए डिज़ाइन किया गया है, रासायनिक प्रतिरोध के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option 1.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता सामग्री अतिक्रियाशील रसायन जमा करण्यासाठी सर्वात योग्य असेल?",
+          "choices": [
+            "सोडा-लाइम काच",
+            "बोरोसिलिकेट काच",
+            "लेड काच",
+            "ऑप्टिकल काच"
+          ],
+          "solution": "बोरोसिलिकेट काच ही अतिक्रियाशील पदार्थांशी अभिक्रिया करण्यापासून रोखण्यासाठी रासायनिक अविघटनाच्या प्रतिरोधासाठी उत्तम निवड आहे. सोडा-लाइम काच या प्रतिरोधाची कमतरता असते आणि खनिज अम्ले किंवा क्षारांच्या संपर्कात असताना ती निर्जीव होऊ शकते. लेड काच विकिरण शिल्डिंगसाठी त्याच्या घनतेसाठी वापरली जाते, आणि ऑप्टिकल काच रोशनीच्या विचलनासाठी दृश्यतेसाठी डिझाइन केली गेलेली असते, रासायनिक प्रतिरोधासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "selects a general-purpose glass",
+        null,
+        "chooses a glass for pharmaceutical use but not for chemicals",
+        "selects a glass for optical purposes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies borosilicate glass as the best choice due to its resistance to acids and alkalis. The reasoning for the other options aligns with common misconceptions about the uses of different glass types.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is silica glass preferred for laboratory glassware?",
+      "choices": [
+        "It is inexpensive.",
+        "It is highly transparent.",
+        "It has high thermal expansion.",
+        "It has minimal expansion on heating."
+      ],
+      "answerIndex": 3,
+      "solution": "Silica glass is preferred because it expands very little when heated, reducing the risk of cracking during temperature changes. High transparency and low cost are not the primary reasons for its use in laboratory settings. The option stating minimal expansion on heating is correct because it directly addresses the material's thermal stability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सिलिका ग्लास को प्रयोगशाला ग्लासवेयर के लिए क्यों पसंद किया जाता है?",
+          "choices": [
+            "यह सस्ता है।",
+            "यह अत्यधिक पारदर्शी है।",
+            "इसका उच्च तापीय प्रसार होता है।",
+            "इसका गर्म होने पर न्यूनतम प्रसार होता है।"
+          ],
+          "solution": "सिलिका ग्लास को पसंद किया जाता है क्योंकि यह गर्म होने पर बहुत कम प्रसारित होता है, जिससे तापमान परिवर्तनों के दौरान फूटने के जोखिम में कमी आती है। उच्च पारदर्शिता और कम लागत प्रयोगशाला स्थितियों में इसके उपयोग के मुख्य कारण नहीं हैं। गर्म होने पर न्यूनतम प्रसार के बारे में विकल्प सही है क्योंकि यह सीधे आधार पर आधारित सामग्री के तापीय स्थिरता के बारे में बताता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सिलिका ग्लासला प्रयोगशाळेच्या ग्लासवेअरसाठी का प्राधान्य दिले जाते?",
+          "choices": [
+            "ते अर्थात खर्चिक आहे.",
+            "ते उच्च पारदर्शकता असते.",
+            "त्याचे उष्मीय विस्तार उच्च असते.",
+            "त्याचे उष्मीय विस्तार खूप कमी असते."
+          ],
+          "solution": "सिलिका ग्लासला उष्मा दिल्यास त्याचा विस्तार खूप कमी होतो, ज्यामुळे तापमान बदलांमुळे फुटण्याचा धोका कमी होतो. उच्च पारदर्शकता आणि कमी खर्च हे त्याच्या वापराचे प्रमुख कारण नाहीत. उष्मीय विस्तार खूप कमी असल्याचा विधान बरोबर आहे कारण ते सामग्रीच्या उष्मीय स्थिरतेला थेट उत्तर देते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses an economic factor",
+        "selects a property not relevant to laboratory use",
+        "confuses expansion with contraction",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as silica glass's minimal expansion on heating is crucial for lab glassware. The author's reasoning aligns with scientific understanding, and the distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 155,
+          "pageStart": 129,
+          "pageEnd": 129,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 156,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "17. Man made Materials",
+            "Wooden chair Wood Comb Plastic"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 157,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 158,
+          "pageStart": 131,
+          "pageEnd": 131,
+          "headingPath": [
+            "17. Man made Materials",
+            "Exercises",
+            "Field Visit :"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:21:25.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

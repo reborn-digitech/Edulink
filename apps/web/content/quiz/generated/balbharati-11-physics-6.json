@@ -1,0 +1,703 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 6 — Mechanical Properties of Solids",
+  "name": "Mechanical Properties of Solids",
+  "slug": "balbharati-physics-11-mechanical-properties-of-solids",
+  "summary": "The chapter discusses the mechanical properties of solids like elasticity, stress, strain, and Hooke's law.",
+  "position": 6,
+  "source": "generated against Balbharati Physics, Class 11, chapter 6 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 6 - ठोसों के यांत्रिक गुण",
+      "summary": "अध्याय में ठोसों के यांत्रिक गुण जैसे प्रत्यास्थता, तनाव, विकृति और हुक के नियम की चर्चा की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 6 - घनत्वांक गुण",
+      "summary": "अध्यायात घनत्वांक गुण, ताण, विकृती आणि हुकचा नियम यांचा अभ्यास केला गेला आहे."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T06:36:29.544Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which property of a material enables it to resist plastic deformation?",
+      "choices": [
+        "Hardness",
+        "Toughness",
+        "Strength",
+        "Elasticity"
+      ],
+      "answerIndex": 0,
+      "solution": "Hardness is the property that allows a material to resist plastic deformation, as it measures the material's ability to withstand localized permanent deformation. Toughness refers to the energy a material can absorb before fracturing, strength is the resistance to deformation under stress, and elasticity is the ability to return to its original shape after deformation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस पदार्थ के गुण के कारण यह लोचपूर्ण विकृति का प्रतिरोध कर सकता है?",
+          "choices": [
+            "कठोरता",
+            "टूगनेस",
+            "शक्ति",
+            "लोच"
+          ],
+          "solution": "कठोरता वह गुण है जो एक पदार्थ के लोचपूर्ण विकृति का प्रतिरोध करने में सक्षम बनाता है, क्योंकि यह पदार्थ के स्थानीय स्थायी विकृति का प्रतिरोध करने की क्षमता को मापता है। टूगनेस अपघटन से पहले पदार्थ द्वारा अवशोषित ऊर्जा को संदर्भित करता है, शक्ति तनाव के तहत विकृति का प्रतिरोध है, और लोच विकृति के बाद अपनी मूल आकृति में वापस आने की क्षमता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता गुण एका सामग्रीच्या वैशिष्ट्यामुळे तिच्या विकृतीमध्ये बदल टाळतो?",
+          "choices": [
+            "कठोरता",
+            "सुस्तता",
+            "शक्ती",
+            "लोच"
+          ],
+          "solution": "कठोरता हा गुण आहे जो एका सामग्रीच्या वैशिष्ट्यामुळे तिच्या विकृतीमध्ये बदल टाळतो, कारण ती सामग्रीच्या अस्थायी विकृतीला टिकू शकते. सुस्तता हा एका सामग्रीच्या फुटण्यापूर्वी शोषित ऊर्जेचा गुण आहे, शक्ती हा ताणाखाली विकृतीला विरोध करण्याचा गुण आहे आणि लोच हा विकृतीनंतर मूळ आकारात परत येण्याचा गुण आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses hardness with toughness",
+        "Confuses hardness with strength",
+        "Confuses hardness with elasticity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Hardness, as it is the property that resists plastic deformation. The author's reasoning for the other options is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 149,
+          "pageStart": 117,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 150,
+          "pageStart": 117,
+          "pageEnd": 118,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 151,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 152,
+          "pageStart": 119,
+          "pageEnd": 119,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the SI unit of stress?",
+      "choices": [
+        "Newton",
+        "Pascal",
+        "Joule",
+        "Watt"
+      ],
+      "answerIndex": 1,
+      "solution": "The SI unit of stress is pascal (Pa). Stress is defined as the internal restoring force per unit area, and its SI unit is newton per square meter, which is equivalent to pascal. The other options are units of force, energy, and power respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तनाव का एसआई मात्रक क्या है?",
+          "choices": [
+            "न्यूटन",
+            "पास्कल",
+            "जूल",
+            "वॉट"
+          ],
+          "solution": "तनाव का एसआई मात्रक पास्कल (पीए) है। तनाव को एकाग्र बल प्रति क्षेत्रफल के रूप में परिभाषित किया जाता है, और इसका एसआई मात्रक न्यूटन प्रति वर्ग मीटर है, जो पास्कल के बराबर है। अन्य विकल्प क्रमशः बल, ऊर्जा और शक्ति के मात्रक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi technical terms used (e.g., 'पास्कल' for Pascal, 'जूल' for Joule). The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तणावाचे एसआय एकक कोणते आहे?",
+          "choices": [
+            "न्यूटन",
+            "पॅस्कल",
+            "जूल",
+            "वॉट"
+          ],
+          "solution": "तणावाचे एसआय एकक पॅस्कल (पीए) आहे. तणाव म्हणजे एकक क्षेत्रफळावरील आंतरिक पुनर्स्थिती कार्य आहे, आणि त्याचे एसआय एकक न्यूटन प्रति चौरस मीटर आहे, जे पॅस्कल च्या बरोबरीचे आहे. उरलेल्या विकल्पांमध्ये बल, ऊर्जा आणि शक्तीचे एकक आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses force with stress",
+        null,
+        "Misconceives energy as stress",
+        "Incorrectly identifies power as stress"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies pascal as the SI unit of stress, and the reasoning aligns with standard physics definitions. The distractors reflect common misconceptions about force, energy, and power.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 140,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 141,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 142,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the energy gained by a wire during elongation by a stretching force?",
+      "choices": [
+        "Strain energy",
+        "Kinetic energy",
+        "Potential energy",
+        "Thermal energy"
+      ],
+      "answerIndex": 0,
+      "solution": "Strain energy is the term for the energy stored in a wire when it is stretched. Kinetic energy relates to motion, potential energy is a general term for stored energy, and thermal energy is associated with heat, not deformation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक खींचने वाले बल द्वारा तार के फैलाव के दौरान तार द्वारा प्राप्त ऊर्जा के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "प्रतिबल ऊर्जा",
+            "गतिज ऊर्जा",
+            "स्थितिज ऊर्जा",
+            "तापीय ऊर्जा"
+          ],
+          "solution": "प्रतिबल ऊर्जा वह ऊर्जा है जो तार में खींचे जाने पर संग्रहीत होती है। गतिज ऊर्जा गति से संबंधित है, स्थितिज ऊर्जा सामान्य रूप से संग्रहीत ऊर्जा के लिए उपयोग की जाती है, और तापीय ऊर्जा ऊष्मा से संबंधित है, न कि विरूपण से।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ताराच्या विस्तारामुळे त्याने जमा केलेल्या ऊर्जेच्या वर्णनासाठी वापरलेले शब्द काय आहे?",
+          "choices": [
+            "स्ट्रेन ऊर्जा",
+            "गतीज ऊर्जा",
+            "स्थितिज ऊर्जा",
+            "तापीय ऊर्जा"
+          ],
+          "solution": "स्ट्रेन ऊर्जा ही ताराला खींचणाऱ्या बलामुळे त्यात जमा केलेल्या ऊर्जेचे नाव आहे. गतीज ऊर्जा गतीशी संबंधित आहे, स्थितिज ऊर्जा ही सामान्य शब्द आहे ज्यामध्ये जमा केलेली ऊर्जा आहे आणि तापीय ऊर्जा ही उष्णतेशी संबंधित आहे, नाही की विरूद्ध बलाने विस्तारलेल्या ऊर्जेशी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for physics concepts. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses strain energy with kinetic energy",
+        "Confuses strain energy with potential energy",
+        "Confuses strain energy with thermal energy"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Strain energy' as it refers to the energy stored in a material when it is deformed. The other options are incorrect because they represent different types of energy, and the author's reasoning aligns with standard physics concepts.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 149,
+          "pageStart": 117,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 150,
+          "pageStart": 117,
+          "pageEnd": 118,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 151,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 152,
+          "pageStart": 119,
+          "pageEnd": 119,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to a solid when a deforming force is applied to it?",
+      "choices": [
+        "It always breaks",
+        "It regains its original shape and size",
+        "It changes its shape or size",
+        "It becomes heavier"
+      ],
+      "answerIndex": 2,
+      "solution": "When a deforming force is applied to a solid, its shape or size or both change due to changes in the relative positions of molecules. This is called deformation. Solids may or may not regain their original shape, depending on their elastic or plastic nature.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस पर विकृतिकारी बल लगाने पर क्या होता है?",
+          "choices": [
+            "यह हमेशा टूट जाता है",
+            "यह अपनी मूल आकृति और आकार को पुनः प्राप्त कर लेता है",
+            "यह अपनी आकृति या आकार बदल देता है",
+            "यह भारी हो जाता है"
+          ],
+          "solution": "जब एक ठोस पर विकृतिकारी बल लगाया जाता है, तो अणुओं के सापेक्ष स्थिति में परिवर्तन के कारण इसकी आकृति या आकार या दोनों बदल जाते हैं। इसे विकृति कहते हैं। ठोस अपनी मूल आकृति को पुनः प्राप्त कर सकते हैं या नहीं, जो इसकी प्रत्यास्थ या प्लास्टिक प्रकृति पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घन पदार्थावर विकृतिकारी बल लावल्यास काय होते?",
+          "choices": [
+            "तो नेहमी तुटतो",
+            "तो आपल्या मूळ आकार आणि मापात फिरतो",
+            "तो आकार किंवा मापात बदलतो",
+            "तो भारी होतो"
+          ],
+          "solution": "एका घन पदार्थावर विकृतिकारी बल लावल्यास त्याच्या आकार किंवा माप किंवा दोन्हीत बदल होतात, जे अणूंच्या सापेक्ष स्थानात बदलामुळे होतात. हे विकृती म्हणून ओळखले जाते. घन पदार्थ आपल्या मूळ आकारात फिरू शकतात किंवा नाही, जे त्यांच्या लोचक वा प्लास्टिक प्रकृतीवर अवलंबून असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes all solids break",
+        "Overgeneralizes elasticity",
+        null,
+        "Misunderstands deformation as weight change"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as deformation of a solid involves a change in shape or size. The other options reflect common misconceptions: assuming all solids break, overgeneralizing elasticity, and misunderstanding deformation as a change in weight.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 140,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 141,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 142,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the definition of strain?",
+      "choices": [
+        "The change in shape or size of a body due to an external force",
+        "The internal restoring force per unit area of a body",
+        "The ratio of change in dimensions to the original dimensions",
+        "The force applied to a body"
+      ],
+      "answerIndex": 2,
+      "solution": "Strain is defined as the ratio of the change in dimensions of a body to its original dimensions. It is a dimensionless quantity and has no units. The other options describe deformation, stress, and force respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तनाव की परिभाषा क्या है?",
+          "choices": [
+            "बाह्य बल के कारण एक वस्तु के आकार या आकृति में परिवर्तन",
+            "वस्तु के इकाई क्षेत्रफल पर आंतरिक पुनर्स्थापना बल",
+            "आयामों में परिवर्तन का मूल आयामों के अनुपात",
+            "वस्तु पर लगाया गया बल"
+          ],
+          "solution": "तनाव की परिभाषा एक वस्तु के आयामों में परिवर्तन के अनुपात के मूल आयामों के रूप में है। यह एक आयामहीन राशि है और कोई इकाई नहीं है। अन्य विकल्प क्रमशः विकृति, तनाव और बल का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या वस्तूच्या आकारात किंवा मापात बदलाचे वर्णन करणारे विधान काय आहे?",
+          "choices": [
+            "बाह्य बलामुळे वस्तूच्या आकारात किंवा मापात झालेला बदल",
+            "वस्तूच्या एकक क्षेत्रफळावरील आंतरिक पुनर्स्थिती बल",
+            "मापात झालेल्या बदलाचे मूळ मापाशी अनुपात",
+            "वस्तूवर लागू केलेले बल"
+          ],
+          "solution": "विकृती वस्तूच्या मापात झालेल्या बदलाचे मूळ मापाशी अनुपात म्हणून वर्णन केले जाते. हे एक विमानरहित राशी आहे आणि कोणतेही एकक नाही. इतर विकल्पांमध्ये विकृती, दाब आणि बलाचे वर्णन आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original intent. The correct answer remains option 2, and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes deformation",
+        "Defines stress",
+        null,
+        "Misinterprets strain as force"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, which accurately defines strain as the ratio of change in dimensions to original dimensions. The other options describe deformation, stress, and force, which are distinct concepts.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 140,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 141,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 142,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the coefficient of static friction between two surfaces is 0.5 and the normal reaction is 10 N, what is the limiting force of friction?",
+      "choices": [
+        "5 N",
+        "10 N",
+        "2 N",
+        "15 N"
+      ],
+      "answerIndex": 0,
+      "solution": "The limiting force of friction is calculated as F = μN. Substituting values, F = 0.5 × 10 = 5 N. Other options are incorrect calculations or misunderstandings of the formula.",
+      "checkExpr": "0.5*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो सतहों के बीच स्थैतिक घर्षण गुणांक 0.5 है और अभिलम्ब प्रतिक्रिया 10 न्यूटन है, तो घर्षण का सीमांत बल क्या है?",
+          "choices": [
+            "5 न्यूटन",
+            "10 न्यूटन",
+            "2 न्यूटन",
+            "15 न्यूटन"
+          ],
+          "solution": "सीमांत घर्षण बल की गणना F = μN के रूप में की जाती है। मान रखने पर, F = 0.5 × 10 = 5 न्यूटन। अन्य विकल्प गलत गणना या सूत्र के गलत समझ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन पृष्ठभागांमधील स्थैतिक घर्षणाचा गुणांक 0.5 आहे आणि सामान्य प्रतिक्रिया 10 एन आहे, तर घर्षणाचा सीमित बल किती आहे?",
+          "choices": [
+            "5 एन",
+            "10 एन",
+            "2 एन",
+            "15 एन"
+          ],
+          "solution": "सीमित घर्षण बल F = μN असा गणित केला जातो. मूल्य ठेवल्यास, F = 0.5 × 10 = 5 एन. इतर विकल्प गणिताच्या चूकीमुळे किंवा सूत्राच्या चुकीच्या समजुतीमुळे अचूक आहेत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the normal force with the limiting friction force",
+        "Uses N = 10 and ignores μ",
+        "Divides 10 by 5 instead of multiplying, '"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the standard formula for limiting friction. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 153,
+          "pageStart": 119,
+          "pageEnd": 120,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 154,
+          "pageStart": 120,
+          "pageEnd": 120,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What property of a solid allows it to regain its original shape after the removal of a deforming force?",
+      "choices": [
+        "Plasticity",
+        "Elasticity",
+        "Hardness",
+        "Ductility"
+      ],
+      "answerIndex": 1,
+      "solution": "The property that allows a solid to regain its original shape after the removal of a deforming force is called elasticity. Plasticity is the opposite property, where the solid does not regain its original shape. Hardness and ductility are unrelated to this specific property.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस गुण के कारण एक ठोस विरूपण बल के हटाए जाने के बाद अपनी मूल आकृति वापस प्राप्त कर लेता है?",
+          "choices": [
+            "प्लास्टिसिटी",
+            "लोच",
+            "कठोरता",
+            "तन्यता"
+          ],
+          "solution": "एक ठोस के विरूपण बल के हटाए जाने के बाद अपनी मूल आकृति वापस प्राप्त करने के गुण को लोच कहते हैं। प्लास्टिसिटी विपरीत गुण है, जहां ठोस अपनी मूल आकृति वापस नहीं प्राप्त करता है। कठोरता और तन्यता इस विशिष्ट गुण से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution. Technical terms like 'लोच' (elasticity), 'प्लास्टिसिटी' (plasticity), 'कठोरता' (hardness), and 'तन्यता' (ductility) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घनाच्या वस्तुमानाच्या विरूद्ध कार्य करणारा बल दूर केल्यानंतर त्याच्या मूळ आकृतीला पुन्हा मिळविण्याची कोणती गुणधर्म आहे?",
+          "choices": [
+            "प्लास्टिकता",
+            "लोच",
+            "कठोरता",
+            "तांतुता"
+          ],
+          "solution": "एका घनाच्या वस्तुमानाच्या विरूद्ध कार्य करणारा बल दूर केल्यानंतर त्याच्या मूळ आकृतीला पुन्हा मिळविण्याची गुणधर्म लोच म्हणतात. प्लास्टिकता ही विरुद्ध गुणधर्म आहे, जेथे घन मूळ आकृती पुन्हा मिळवित नाही. कठोरता आणि तांतुता ही विशिष्ट गुणधर्माशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses plasticity with elasticity",
+        null,
+        "Misunderstands hardness",
+        "Overlooks the key concept of elasticity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies elasticity as the property that allows a solid to regain its original shape after a deforming force is removed. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 140,
+          "pageStart": 110,
+          "pageEnd": 110,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 141,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 142,
+          "pageStart": 111,
+          "pageEnd": 111,
+          "headingPath": [
+            "6. Mechanical Properties of Solids"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T06:36:29.544Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

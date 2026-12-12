@@ -122,6 +122,923 @@
       "generatedAt": "2026-10-28T10:10:45.160Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a common example of motion through a fluid that causes a retarding force?",
+      "choices": [
+        "Swinging of a pendulum bob",
+        "Growth of plants",
+        "Melting of ice",
+        "Formation of clouds"
+      ],
+      "answerIndex": 0,
+      "solution": "Swinging of a pendulum bob is a common example of motion through a fluid, such as air, which creates a retarding force due to air resistance. The other options—growth of plants, melting of ice, and formation of clouds—do not involve motion through a fluid that results in a retarding force.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक तरल में गति का एक सामान्य उदाहरण है जो एक अवमंदक बल के कारण होता है?",
+          "choices": [
+            "लोलक के गोले का झूलना",
+            "पौधों की वृद्धि",
+            "बर्फ का पिघलना",
+            "बादलों का बनना"
+          ],
+          "solution": "लोलक के गोले का झूलना एक तरल, जैसे हवा में गति का एक सामान्य उदाहरण है जो हवा के प्रतिरोध के कारण एक अवमंदक बल उत्पन्न करता है। अन्य विकल्प—पौधों की वृद्धि, बर्फ का पिघलना और बादलों का बनना—तरल में गति के कारण एक अवमंदक बल के कारण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक वायुमार्गात चालत असलेल्या गतीचे सामान्य उदाहरण आहे ज्यामुळे एक विरोधी बल उत्पन्न होतो?",
+          "choices": [
+            "पेंडुलम बॉबची झूल",
+            "वनस्पतींचा विकास",
+            "हिमाचा वितळणे",
+            "मेघांची निर्मिती"
+          ],
+          "solution": "पेंडुलम बॉबची झूल हा वायुमार्गात चालत असलेल्या गतीचे सामान्य उदाहरण आहे, ज्यामुळे वायु प्रतिरोधामुळे एक विरोधी बल उत्पन्न होतो. इतर विकल्प, वनस्पतींचा विकास, हिमाचा वितळणे आणि मेघांची निर्मिती, यांमध्ये वायुमार्गात चालत असलेल्या गतीचा समावेश नाही ज्यामुळे विरोधी बल उत्पन्न होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses motion with other physical phenomena",
+        "Ignores the fluid aspect",
+        "Misunderstands the concept of retarding force"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as swinging of a pendulum bob involves motion through a fluid (air) and experiences a retarding force. The other options do not involve motion through a fluid or retarding forces.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 18,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 20,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the phenomenon where liquids have a free surface and possess additional energy?",
+      "choices": [
+        "Viscosity",
+        "Surface tension",
+        "Density",
+        "Buoyancy"
+      ],
+      "answerIndex": 1,
+      "solution": "Surface tension is the term used to describe the phenomenon where liquids have a free surface and possess additional energy due to the cohesive forces between liquid molecules. Viscosity refers to a liquid's resistance to flow, density is mass per unit volume, and buoyancy is the upward force exerted by a fluid on an object. None of these other options relate to the energy at the surface of a liquid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तरल पदार्थों के मुक्त पृष्ठ होने और अतिरिक्त ऊर्जा के कारण होने वाली घटना के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "श्यानता",
+            "पृष्ठ तनाव",
+            "घनत्व",
+            "उत्प्लावन"
+          ],
+          "solution": "पृष्ठ तनाव तरल पदार्थों के मुक्त पृष्ठ होने और अतिरिक्त ऊर्जा के कारण होने वाली घटना के लिए शब्द है। श्यानता तरल के प्रवाह के प्रतिरोध को संदर्भित करती है, घनत्व इकाई आयतन पर द्रव्यमान है और उत्प्लावन तरल द्वारा वस्तु पर लगाए गए ऊपर की दिशा में बल है। इनमें से कोई भी अन्य विकल्प तरल के पृष्ठ पर ऊर्जा से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्रव असलेल्या स्वतंत्र पृष्ठभागाच्या अस्तित्वामुळे आणि द्रव अणूंमधील एकत्रित बलांमुळे अतिरिक्त ऊर्जा असलेल्या घटनेला काय नाव आहे?",
+          "choices": [
+            "विस्कॉसिटी",
+            "पृष्ठतनाव",
+            "घनता",
+            "उत्प्लाविता"
+          ],
+          "solution": "पृष्ठतनाव हा द्रव असलेल्या स्वतंत्र पृष्ठभागाच्या अस्तित्वामुळे आणि द्रव अणूंमधील एकत्रित बलांमुळे अतिरिक्त ऊर्जा असलेल्या घटनेला नाव आहे. विस्कॉसिटी हा द्रवाच्या प्रवाहाला प्रतिरोध दर्शवतो, घनता ही एकक आयतनातील द्रव्यमान आहे आणि उत्प्लाविता ही द्रवाद्वारे वस्तूवर लागणारी वरच्या दिशेने बल आहे. या इतर विकल्पांपैकी कोणाचाही द्रवाच्या पृष्ठभागावर ऊर्जेशी संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to a different property of fluids",
+        null,
+        "Mistakenly identifies the phenomenon",
+        "Confuses with another physical property"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Surface tension), as it refers to the phenomenon where liquids have a free surface and possess additional energy. The other options are unrelated to this concept.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 18,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 20,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the key property that distinguishes fluids from solids?",
+      "choices": [
+        "Fluids have a fixed volume",
+        "Fluids can flow",
+        "Solids can flow",
+        "Solids have a definite shape"
+      ],
+      "answerIndex": 1,
+      "solution": "The key property that distinguishes fluids from solids is that fluids can flow. Solids have a definite shape and do not flow, while fluids do not have a definite shape and can flow. The other options are incorrect because they either describe solids or are not unique to fluids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तरलों और ठोसों के बीच अंतर दर्शाने वाला मुख्य गुण क्या है?",
+          "choices": [
+            "तरलों का निश्चित आयतन होता है",
+            "तरल बह सकते हैं",
+            "ठोस बह सकते हैं",
+            "ठोस का निश्चित आकार होता है"
+          ],
+          "solution": "तरलों और ठोसों के बीच अंतर दर्शाने वाला मुख्य गुण यह है कि तरल बह सकते हैं। ठोसों का निश्चित आकार होता है और वे बह नहीं सकते, जबकि तरलों का निश्चित आकार नहीं होता और वे बह सकते हैं। अन्य विकल्प गलत हैं क्योंकि वे या तो ठोसों का वर्णन करते हैं या तरलों के लिए विशिष्ट नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms common in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तरले आणि घन पदार्थांमध्ये फरक करणारा मुख्य गुण कोणता आहे?",
+          "choices": [
+            "तरलांमध्ये निश्चित आयतन असतो",
+            "तरले वाहू शकतात",
+            "घन पदार्थ वाहू शकतात",
+            "घन पदार्थांमध्ये निश्चित आकृती असते"
+          ],
+          "solution": "तरले आणि घन पदार्थांमध्ये फरक करणारा मुख्य गुण तरले वाहू शकतात हा आहे. घन पदार्थांमध्ये निश्चित आकृती असते आणि ते वाहू शकत नाहीत, तर तरलांमध्ये निश्चित आकृती नसते आणि ते वाहू शकतात. इतर विकल्प चुकीचे आहेत कारण ते घन पदार्थांचे वर्णन करतात किंवा तरलांच्या विशिष्ट गुणांना निश्चित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of solids and fluids",
+        null,
+        "Confuses properties of solids and fluids",
+        "Confuses properties of solids and fluids"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as fluids are defined by their ability to flow, which is a key distinction from solids. The other options either describe solids or are incorrect. The author's reasoning for the distractors is valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the difference between the actual pressure and the atmospheric pressure?",
+      "choices": [
+        "Absolute pressure",
+        "Gauge pressure",
+        "Dynamic pressure",
+        "Stagnation pressure"
+      ],
+      "answerIndex": 1,
+      "solution": "Gauge pressure is the term for the difference between the actual pressure and the atmospheric pressure. It represents the pressure measured relative to the surrounding atmospheric pressure. Absolute pressure includes atmospheric pressure, dynamic pressure relates to fluid motion, and stagnation pressure is the pressure when fluid is brought to rest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वास्तविक दबाव और वातावरणीय दबाव के बीच अंतर के लिए क्या शब्द है?",
+          "choices": [
+            "परम दबाव",
+            "गेज दबाव",
+            "गतिशील दबाव",
+            "स्थिर दबाव"
+          ],
+          "solution": "गेज दबाव वास्तविक दबाव और वातावरणीय दबाव के बीच अंतर के लिए शब्द है। यह वातावरणीय दबाव के सापेक्ष मापा गया दबाव होता है। परम दबाव में वातावरणीय दबाव शामिल होता है, गतिशील दबाव तरल गति से संबंधित होता है और स्थिर दबाव तरल के रुक जाने पर दबाव होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi engineering textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वास्तविक दाब आणि वातावरणीय दाब दरम्यानच्या फरकाला कोणते नाव आहे?",
+          "choices": [
+            "निरपेक्ष दाब",
+            "मापन दाब",
+            "गतिशील दाब",
+            "स्थिरीकृत दाब"
+          ],
+          "solution": "मापन दाब हा वास्तविक दाब आणि वातावरणीय दाब दरम्यानच्या फरकाला म्हणतात. हा दाब आजूबाजूच्या वातावरणीय दाबाशी तुलनेत मोजला जातो. निरपेक्ष दाबामध्ये वातावरणीय दाब समाविष्ट असतो, गतिशील दाब द्रवाच्या गतीशी संबंधित असतो आणि स्थिरीकृत दाब हा द्रव थांबवल्याच्या वेळी असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the total pressure measured relative to a vacuum",
+        null,
+        "Confuses the concept of pressure difference with absolute pressure",
+        "Misunderstands dynamic pressure as the difference between actual and atmospheric pressure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. Gauge pressure is indeed the difference between actual pressure and atmospheric pressure, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a force of 50 N is applied on an area of 5 m², what is the pressure exerted?",
+      "choices": [
+        "5 Pa",
+        "10 Pa",
+        "25 Pa",
+        "50 Pa"
+      ],
+      "answerIndex": 1,
+      "solution": "Pressure is calculated as force divided by area. So, 50 N divided by 5 m² equals 10 Pa. The other options are incorrect because they do not result from the correct calculation.",
+      "checkExpr": "50/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 50 न्यूटन का बल 5 मीटर² के क्षेत्रफल पर लगाया जाता है, तो लगाया गया दाब क्या है?",
+          "choices": [
+            "5 पास्कल",
+            "10 पास्कल",
+            "25 पास्कल",
+            "50 पास्कल"
+          ],
+          "solution": "दाब की गणना बल के क्षेत्रफल से भाग देकर की जाती है। अतः 50 न्यूटन को 5 मीटर² से भाग देने पर 10 पास्कल प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे सही गणना से प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with correct technical terms and consistent answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "50 N बल 5 m² क्षेत्रफळावर लावल्यास लागणारा दाब किती असेल?",
+          "choices": [
+            "5 Pa",
+            "10 Pa",
+            "25 Pa",
+            "50 Pa"
+          ],
+          "solution": "दाब बलाच्या क्षेत्रफळाने भाग देऊन काढला जातो. म्हणून 50 N ला 5 m² ने भागल्यास 10 Pa मिळतो. इतर विकल्प चूक असतात कारण ते योग्य गणनेने मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the force and area",
+        null,
+        "Divides incorrectly",
+        "Multiplies the force and area"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The calculation is correct: 50 N / 5 m² = 10 Pa. The author's reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A fluid element in equilibrium has equal pressure on all its faces. Why is this the case?",
+      "choices": [
+        "Because the fluid is incompressible",
+        "Because the fluid is at rest",
+        "Because the fluid is under high pressure",
+        "Because the fluid is in a closed container"
+      ],
+      "answerIndex": 1,
+      "solution": "The fluid element is in equilibrium because the pressures on all faces are equal. This is a fundamental property of fluids in static equilibrium. The option 'Because the fluid is at rest' is correct because in a static fluid, pressure is uniform in all directions. The other options are incorrect because incompressibility, high pressure, or being in a closed container do not explain why the pressures are equal on all faces.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक साम्यावस्था में एक द्रव तत्व के सभी फलकों पर दाब समान होता है। ऐसा क्यों होता है?",
+          "choices": [
+            "क्योंकि द्रव असंपीड्य है",
+            "क्योंकि द्रव विरामावस्था में है",
+            "क्योंकि द्रव उच्च दाब में है",
+            "क्योंकि द्रव एक बंद पात्र में है"
+          ],
+          "solution": "द्रव तत्व साम्यावस्था में होता है क्योंकि सभी फलकों पर दाब समान होता है। यह एक स्थैतिक साम्यावस्था में द्रव का मौलिक गुण है। 'क्योंकि द्रव विरामावस्था में है' विकल्प सही है क्योंकि स्थैतिक द्रव में दाब सभी दिशाओं में समान होता है। अन्य विकल्प गलत हैं क्योंकि असंपीड्यता, उच्च दाब या बंद पात्र में होना सभी फलकों पर दाब समान होने की व्याख्या नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक द्रव घटक संतुलनात असताना त्याच्या सर्व बाजूंवर दाब समान असतो. हे का असते?",
+          "choices": [
+            "कारण द्रव असंपीड्य आहे",
+            "कारण द्रव विरामात आहे",
+            "कारण द्रव उच्च दाबाखाली आहे",
+            "कारण द्रव बंद वास्तूमध्ये आहे"
+          ],
+          "solution": "द्रव घटक संतुलनात असतो कारण सर्व बाजूंवर दाब समान असतो. हे अस्तित्वात असलेल्या द्रवांच्या एक आधारभूत वैशिष्ट्याचे उदाहरण आहे. 'कारण द्रव विरामात आहे' हा विकल्प बरोबर आहे कारण स्थैतिक द्रवात दाब सर्व दिशांमध्ये समान असतो. इतर विकल्प चुकीचे आहेत कारण असंपीड्यता, उच्च दाब किंवा बंद वास्तूमध्ये असणे हे सर्व बाजूंवर दाब समान असण्याचे कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the condition of incompressibility with the equilibrium of pressure",
+        null,
+        "A student might think that high pressure causes uniformity, not realizing that pressure equality is due to the fluid being at rest.",
+        "Misinterprets pressure as a result of high external conditions rather than equilibrium dynamics\",\"Assumes that a closed container alone ensures pressure uniformity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as pressure uniformity in a static fluid is due to it being at rest. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why does a spinning cricket ball in air not follow a parabolic trajectory?",
+      "choices": [
+        "Because of the Magnus effect",
+        "Because of the Bernoulli’s principle",
+        "Because of the viscosity of air",
+        "Because of the surface tension of air"
+      ],
+      "answerIndex": 0,
+      "solution": "A spinning cricket ball does not follow a parabolic trajectory due to the Magnus effect, which is a result of the difference in air pressure on either side of the ball caused by its spin. This effect is not explained by Bernoulli’s principle alone. The other options are incorrect because they do not accurately describe the phenomenon responsible for the deviation from a parabolic path.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घूमते हुए क्रिकेट के गेंद हवा में क्यों पराबोलिक पथ का अनुसरण नहीं करता?",
+          "choices": [
+            "मैग्नस प्रभाव के कारण",
+            "बर्नूली के सिद्धांत के कारण",
+            "हवा के श्यानता के कारण",
+            "हवा के पृष्ठ तनाव के कारण"
+          ],
+          "solution": "एक घूमते हुए क्रिकेट गेंद पराबोलिक पथ का अनुसरण नहीं करता क्योंकि मैग्नस प्रभाव के कारण, जो गेंद के दोनों ओर हवा के दबाव में अंतर के कारण होता है। इस प्रभाव की व्याख्या बर्नूली के सिद्धांत द्वारा अकेले नहीं की जा सकती। अन्य विकल्प गलत हैं क्योंकि वे पराबोलिक पथ से विचलन के लिए उत्तरदायी घटना का सही वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घुमता क्रिकेट चेंडू हवेत का वर्तुळाकार मार्ग न जाता पराबोलिक मार्ग निर्माण करत नाही?",
+          "choices": [
+            "मॅग्नस परिणामामुळे",
+            "बर्नॉलीच्या नियमामुळे",
+            "हवेच्या चिकटपणामुळे",
+            "हवेच्या सततामुळे"
+          ],
+          "solution": "घुमता क्रिकेट चेंडू पराबोलिक मार्ग न जाता कारण मॅग्नस परिणाम आहे, जो चेंडूच्या घुमत्या गतीमुळे चेंडूच्या दोन्ही बाजूंवर वायु दाबात फरक निर्माण करतो. हा परिणाम बर्नॉलीच्या नियमाने जास्तीत जास्त स्पष्टीकरण देत नाही. इतर विकल्प चुकीचे आहेत कारण ते पराबोलिक मार्गापासून विचलित होण्याच्या घटनेचे योग्य स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misinterprets the Magnus effect as a direct application of Bernoulli’s principle",
+        "Confuses the role of viscosity in the motion of the ball",
+        "Incorrectly attributes the phenomenon to surface tension in air"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Magnus effect), which is the correct explanation for the curved trajectory of a spinning cricket ball. The author's solution is accurate and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a fluid at rest, in which direction is the force exerted by the fluid on an object?",
+      "choices": [
+        "Parallel to the object's surface",
+        "Perpendicular to the object's surface",
+        "In the direction of gravity",
+        "In the direction of the object's motion"
+      ],
+      "answerIndex": 1,
+      "solution": "In a fluid at rest, the force exerted by the fluid on an object is always perpendicular to the object's surface. This is because if there were a parallel component, it would cause the fluid to flow, which contradicts the condition of rest. The other options are incorrect because they do not align with the properties of a fluid at rest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तरल में विराम में, तरल द्वारा वस्तु पर लगाए गए बल की दिशा क्या होती है?",
+          "choices": [
+            "वस्तु के सतह के समांतर",
+            "वस्तु के सतह के लंबवत",
+            "गुरुत्व की दिशा में",
+            "वस्तु की गति की दिशा में"
+          ],
+          "solution": "एक तरल में विराम में, तरल द्वारा वस्तु पर लगाए गए बल हमेशा वस्तु के सतह के लंबवत होता है। ऐसा इसलिए होता है क्योंकि यदि समांतर घटक होता, तो तरल के प्रवाह का कारण बनता, जो विराम की स्थिति के विरोधी होता। अन्य विकल्प गलत हैं क्योंकि वे विराम में तरल के गुणों के साथ मेल नहीं खाते।",
+          "imageAlt": "एक बीकर जिसमें तरल भरा हुआ है और वस्तु पर तरल द्वारा लगाए गए बल को दर्शाने वाला तीर।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard technical terms from Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका द्रवात विरामात, वस्तूवर द्रवाकडून लागणारा बल कोणत्या दिशेने असतो?",
+          "choices": [
+            "वस्तूच्या पृष्ठभागाला समांतर",
+            "वस्तूच्या पृष्ठभागाला लंब",
+            "गुरुत्वाकर्षणाच्या दिशेने",
+            "वस्तूच्या गतीच्या दिशेने"
+          ],
+          "solution": "एका द्रवात विरामात, द्रवाकडून वस्तूवर लागणारा बल वस्तूच्या पृष्ठभागाला लंब असतो. हे असते कारण जर एखादा समांतर घटक असल्यास तो द्रवाला प्रवाहित करेल, जे विरामाच्या अटीला विरोधी आहे. इतर विकल्प चुकीचे आहेत कारण ते विरामात असलेल्या द्रवाच्या गुणधर्मांशी जुळत नाहीत.",
+          "imageAlt": "एका भरलेल्या बीकरमध्ये द्रव आणि वस्तूवर द्रवाकडून लागणारा बल दर्शविणारा तीर.",
+          "critique": "The translation is accurate and maintains the technical integrity of the original question. The Marathi terms used are standard in physics education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A beaker filled with fluid and an arrow showing the force exerted by the fluid on an object.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "liquid"
+              ],
+              "text": {
+                "liquid": "fluid"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                50,
+                10
+              ],
+              "label": "force",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {
+          "fluid": {
+            "en": "fluid",
+            "hi": "तरल",
+            "mr": "द्रव"
+          },
+          "force": {
+            "en": "force",
+            "hi": "बल",
+            "mr": "बल"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses direction of force in fluid",
+        null,
+        "Confuses direction of force in fluid",
+        "Confuses direction of force in fluid"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. In a fluid at rest, the force exerted by the fluid on an object is indeed perpendicular to the object's surface, as any parallel component would cause fluid flow, contradicting the condition of rest.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a fluid, how does the pressure vary with depth?",
+      "choices": [
+        "It decreases linearly with depth",
+        "It increases linearly with depth",
+        "It remains constant",
+        "It increases exponentially with depth"
+      ],
+      "answerIndex": 1,
+      "solution": "The pressure in a fluid increases linearly with depth according to the equation P = P_0 + ρgh, where P_0 is the atmospheric pressure, ρ is the density, g is the acceleration due to gravity, and h is the depth. This is a direct application of the hydrostatic pressure formula. The other options are incorrect because pressure does not decrease, remain constant, or increase exponentially with depth in an incompressible fluid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक द्रव में, दाब गहराई के साथ कैसे बदलता है?",
+          "choices": [
+            "यह गहराई के साथ रैखिक रूप से कम हो जाता है",
+            "यह गहराई के साथ रैखिक रूप से बढ़ जाता है",
+            "यह नियत रहता है",
+            "यह गहराई के साथ एक्स्पोनेंशियल रूप से बढ़ जाता है"
+          ],
+          "solution": "द्रव में दाब गहराई के साथ रैखिक रूप से बढ़ता है, समीकरण P = P_0 + ρgh के अनुसार, जहां P_0 वायुमंडलीय दाब है, ρ घनत्व है, g गुरुत्वीय त्वरण है, और h गहराई है। यह हाइड्रोस्टैटिक दाब सूत्र के सीधे लागू होने के रूप में होता है। अन्य विकल्प गलत हैं क्योंकि एक असंपीड़नीय द्रव में दाब गहराई के साथ कम नहीं होता, नियत नहीं रहता और एक्स्पोनेंशियल रूप से बढ़ता नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तरल मध्ये दाब गहनतेसह कसा बदलतो?",
+          "choices": [
+            "तो गहनतेसह रेषीयपणे कमी होतो",
+            "तो गहनतेसह रेषीयपणे वाढतो",
+            "तो अचल रहतो",
+            "तो गहनतेसह एक्स्पोनेन्शियलपणे वाढतो"
+          ],
+          "solution": "तरल मध्ये दाब गहनतेसह रेषीयपणे वाढतो, समीकरण P = P_0 + ρgh नुसार, जेथे P_0 हा वातावरणीय दाब आहे, ρ घनता आहे, g गुरुत्वीय त्वरण आहे, आणि h गहनता आहे. हे द्रवस्थैतिक दाबाच्या सूत्राचे एक सीधे अनुप्रयोग आहे. इतर विकल्प चुकीचे आहेत कारण अनिस्तरित तरलामध्ये दाब घटत नाही, अचल रहत नाही, किंवा एक्स्पोनेन्शियलपणे वाढत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terminology as found in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that pressure decreases with depth",
+        null,
+        "Believes pressure remains constant regardless of depth",
+        "Misinterprets the relationship between pressure and depth as exponential"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that pressure increases linearly with depth according to the hydrostatic pressure formula. The reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph202.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: Mechanical Properties of Fluids",
+            "L A = L A"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:20:20.133Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

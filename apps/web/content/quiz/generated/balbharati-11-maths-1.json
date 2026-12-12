@@ -1,0 +1,504 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 1 — Angle and its Measurement",
+  "name": "Angle and its Measurement",
+  "slug": "balbharati-maths-11-angle-and-its-measurement",
+  "summary": "This chapter explains how to measure angles in degrees and radians and their conversions.",
+  "position": 1,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 1 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 1) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "कोण और उसके मापन",
+      "summary": "इस अध्याय में कोणों के डिग्री और रेडियन में मापन और उनके रूपांतरण की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "कोन आणि त्याचे मापन",
+      "summary": "हा अध्याय कोनांचे डिग्री आणि रेडियनमध्ये मापन आणि त्यांचे रूपांतरण व्याख्यात करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T22:58:45.093Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the measure of one complete rotation of the minute hand of a clock in degrees?",
+      "choices": [
+        "360°",
+        "180°",
+        "90°",
+        "120°"
+      ],
+      "answerIndex": 0,
+      "solution": "A complete rotation of the minute hand of a clock covers 360°, as it completes a full circle in 60 minutes. The other options are incorrect because they represent fractions of a full rotation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "घड़ी की मिनट की सुई के एक पूर्ण घूर्णन का माप कितने डिग्री में होता है?",
+          "choices": [
+            "360°",
+            "180°",
+            "90°",
+            "120°"
+          ],
+          "solution": "घड़ी की मिनट की सुई के एक पूर्ण घूर्णन का माप 360° होता है क्योंकि यह 60 मिनट में एक पूर्ण वृत्त पूरा करती है। अन्य विकल्प गलत हैं क्योंकि वे एक पूर्ण घूर्णन के अंश का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तासमाप्पा च्या मिनिटे सुईच्या एकूण फिरत जाण्याचे अंशात किती माप असते?",
+          "choices": [
+            "360°",
+            "180°",
+            "90°",
+            "120°"
+          ],
+          "solution": "तासमाप्पा च्या मिनिटे सुईच्या एकूण फिरत जाण्याचे माप 360° असते, कारण ती 60 मिनिटांमध्ये एक पूर्ण वर्तुळ पूर्ण करते. इतर विकल्प चुकीचे आहेत कारण ते पूर्ण फिरत जाण्याच्या भागाचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for clock-related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the full rotation with half a rotation.",
+        "Fails to recognize that the full rotation of the minute hand is 360°.",
+        "Incorrectly assumes the rotation is only a quarter of a full circle."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and correctly solved. The correct answer is 360°, as one complete rotation of the minute hand covers a full circle. The distractors reflect common misconceptions about the relationship between clock hands and angles.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T22:58:45.093Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the angle rotated by the minute hand of a clock in 1 minute?",
+      "choices": [
+        "6°",
+        "30°",
+        "90°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "solution": "The minute hand of a clock completes a full circle, which is 360°, in 60 minutes. Therefore, in 1 minute, it moves 360° divided by 60, which equals 6°. The other options are incorrect because 30° is the movement of the hour hand in 1 hour, 90° is a quarter of a circle, and 180° is half a circle, neither of which correspond to the minute hand's movement in just 1 minute.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घड़ी की मिनट की सुई द्वारा 1 मिनट में घूमे गए कोण क्या है?",
+          "choices": [
+            "6°",
+            "30°",
+            "90°",
+            "180°"
+          ],
+          "solution": "एक घड़ी की मिनट की सुई 60 मिनट में एक पूर्ण वृत्त, जो 360° है, पूरा करती है। अतः 1 मिनट में यह 360° के 60 से भाग देने पर 6° घूमती है। अन्य विकल्प गलत हैं क्योंकि 30° घंटा की सुई द्वारा 1 घंटे में घूमे गए कोण है, 90° एक चौथाई वृत्त है और 180° आधा वृत्त है, जो भी मिनट की सुई द्वारा केवल 1 मिनट में घूमे गए कोण के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "घड्याच्या मिनिटाच्या सूईने 1 मिनिटात किती कोन फिरला जातो?",
+          "choices": [
+            "6°",
+            "30°",
+            "90°",
+            "180°"
+          ],
+          "solution": "घड्याच्या मिनिटाच्या सूईने 60 मिनिटांत एक पूर्ण वर्तुळ, जे 360° असते, पूर्ण करते. म्हणून एका मिनिटात ती 360° ला 60 ने भागल्यास 6° चा फिरते. इतर विकल्प चुकीचे आहेत कारण 30° तासाच्या सूईने 1 तासात फिरते, 90° वर्तुळाच्या चौथाई आहे आणि 180° वर्तुळाच्या अर्ध्या आहे, जे मिनिटाच्या सूईच्या 1 मिनिटात फिरण्याच्या गतीशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for clock components and angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the minute hand movement with hour hand movement",
+        "Confuses the minute hand movement with a larger angle",
+        "Confuses the minute hand movement with a larger angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 6°, as the minute hand moves 360° in 60 minutes, which is 6° per minute. The other options are incorrect, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T22:58:45.093Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the measure of a directed angle if the initial arm is rotated 180° in the clockwise direction?",
+      "choices": [
+        "-90°",
+        "180°",
+        "-180°",
+        "360°"
+      ],
+      "answerIndex": 2,
+      "solution": "The directed angle is negative if the rotation is clockwise. A rotation of 180° in the clockwise direction is -180°. 90° is a right angle, 180° is a straight angle measured anticlockwise, and 360° is a full rotation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि प्रारंभिक किरण को घड़ी की दिशा में 180° घुमाया जाता है तो दिशाबद्ध कोण का माप क्या होता है?",
+          "choices": [
+            "-90°",
+            "180°",
+            "-180°",
+            "360°"
+          ],
+          "solution": "दिशाबद्ध कोण ऋणात्मक होता है यदि घूर्णन घड़ी की दिशा में होता है। घड़ी की दिशा में 180° के घूर्णन के लिए -180° होता है। 90° एक समकोण है, 180° एक सीधा कोण है जो विपरीत घड़ी की दिशा में मापा जाता है, और 360° एक पूर्ण घूर्णन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दिशाबद्ध कोनाचे माप किती असेल जर प्रारंभिक बाजू 180° वामावर्त दिशेने फिरवली गेली?",
+          "choices": [
+            "-90°",
+            "180°",
+            "-180°",
+            "360°"
+          ],
+          "solution": "दिशाबद्ध कोन वामावर्त दिशेने फिरवल्यास ऋणात्मक असतो. 180° वामावर्त दिशेने फिरवल्यास तो -180° असतो. 90° एक समकोन आहे, 180° एक सरळ कोन असतो जो वामावर्त दिशेने मोजला जातो आणि 360° एक पूर्ण फिरत असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for angles and directions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of rotation with a quarter turn instead of a half turn",
+        "Confuses the direction of rotation with the angle measure, thinking that clockwise rotation does not affect the numerical value of the angle",
+        null,
+        "Student thinks clockwise rotation doesn't affect the angle measure and assumes it's equivalent to a full rotation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is -180°, as a clockwise rotation is considered negative in directed angles. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T22:58:45.093Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the hour hand moves 30° in 1 hour, how many degrees does it move in 30 minutes?",
+      "choices": [
+        "15°",
+        "30°",
+        "45°",
+        "60°"
+      ],
+      "answerIndex": 0,
+      "solution": "The hour hand moves 30° in 1 hour, so in 30 minutes, which is half an hour, it moves half of 30°, which is 15°. The option 30° is incorrect because it represents the movement for a full hour, not half. The options 45° and 60° are larger than the actual movement and do not match the proportional relationship between time and angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि घंटा सूई 1 घंटे में 30° घूमती है, तो 30 मिनट में यह कितने डिग्री घूमती है?",
+          "choices": [
+            "15°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "घंटा सूई 1 घंटे में 30° घूमती है, अतः 30 मिनट, जो आधा घंटा है, में यह 30° के आधे, अर्थात 15° घूमती है। 30° विकल्प गलत है क्योंकि यह पूरे घंटे के गति का प्रतिनिधित्व करता है, न कि आधे घंटे के। 45° और 60° विकल्प वास्तविक गति से अधिक हैं और समय और कोण के बीच अनुपाती संबंध के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तासाचा हात 1 तासात 30° चालतो, तर 30 मिनिटांमध्ये तो किती अंश चालेल?",
+          "choices": [
+            "15°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "तासाचा हात 1 तासात 30° चालतो, त्यामुळे 30 मिनिटांमध्ये, जे अर्धा तास आहे, तो 30° च्या अर्ध्याने चालतो, जो 15° आहे. 30° ची निवड चुकीची आहे कारण ती एकूण तासाच्या गतीला दर्शवते, नाही की अर्ध्या तासाच्या गतीला. 45° आणि 60° च्या निवडा खर्च गतीपेक्षा मोठ्या आहेत आणि समय आणि कोनाच्या अनुपाताशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to halve the angle for half the time",
+        "Confuses the movement for 1 hour with 30 minutes",
+        "Adds an extra 15° by mistake"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically follows from the given information. The hour hand moves 30° in 1 hour, so in 30 minutes (half an hour), it moves 15°. The reasoning for the distractors is also valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T22:58:45.093Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the angle rotated by the hour hand of a clock in 1 hour?",
+      "choices": [
+        "30°",
+        "60°",
+        "90°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "solution": "The hour hand of a clock completes a full circle of 360° in 12 hours, so it moves 360° ÷ 12 = 30° per hour. The other options are incorrect because 60°, 90°, and 180° would require the hour hand to move faster than it actually does in one hour.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घड़ी के घंटे के हाथ द्वारा 1 घंटे में घूमा गया कोण क्या है?",
+          "choices": [
+            "30°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "solution": "एक घड़ी के घंटे के हाथ 12 घंटे में 360° का पूरा चक्कर लगाता है, इसलिए यह प्रति घंटा 360° ÷ 12 = 30° चलता है। अन्य विकल्प गलत हैं क्योंकि 60°, 90° और 180° के लिए घंटे के हाथ एक घंटे में वास्तविक गति से तेज चलना आवश्यक होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for clock-related concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका तासात घड्यालाच्या तासाच्या सूईने किती कोन फिरलेला असतो?",
+          "choices": [
+            "30°",
+            "60°",
+            "90°",
+            "180°"
+          ],
+          "solution": "घड्यालाच्या तासाच्या सूईने 12 तासांत 360° चा पूर्ण वर्तुळ पूर्ण केला जातो, म्हणून ती एका तासात 360° ÷ 12 = 30° चा कोन फिरते. इतर विकल्प चुकीचे आहेत कारण 60°, 90° आणि 180° चा कोन एका तासात तासाच्या सूईने फिरण्याचा वेग वास्तविक वेगापेक्षा जास्त असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for clock components.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the hour hand movement with minute hand movement",
+        "Confuses the hour hand movement with a larger angle",
+        "Confuses the hour hand movement with a larger angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 30°, as the hour hand moves 30° in one hour. The other options represent common misconceptions, such as confusing the hour hand with the minute hand or assuming larger angles.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Angle and its Measurement"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T22:58:45.093Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

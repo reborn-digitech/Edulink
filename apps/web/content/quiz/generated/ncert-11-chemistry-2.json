@@ -1652,6 +1652,496 @@
       "generatedAt": "2026-10-23T05:43:01.321Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the word 'atom' mean in Greek?",
+      "choices": [
+        "Divisible",
+        "Uncuttable",
+        "Heavy",
+        "Light"
+      ],
+      "answerIndex": 1,
+      "solution": "The word 'atom' comes from the Greek term meaning 'uncuttable,' referring to the idea that atoms cannot be divided further. 'Divisible' is incorrect because it contradicts the fundamental nature of atoms. 'Heavy' and 'Light' are unrelated to the original meaning of the word.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "परमाणु शब्द का ग्रीक में क्या अर्थ है?",
+          "choices": [
+            "विभाज्य",
+            "अविभाज्य",
+            "भारी",
+            "हल्का"
+          ],
+          "solution": "शब्द 'परमाणु' ग्रीक शब्द से आया है जिसका अर्थ 'अविभाज्य' होता है, जो ऐसी अवधारणा को संदर्भित करता है कि परमाणु आगे विभाजित नहीं किए जा सकते। 'विभाज्य' गलत है क्योंकि यह परमाणु की मूल विशेषता के विरोधी है। 'भारी' और 'हल्का' शब्द शब्द के मूल अर्थ से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains in the same position, and the distractors are still incorrect. Technical terms like 'विभाज्य' and 'अविभाज्य' are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शब्द 'अणू' ग्रीकमध्ये काय अर्थ दर्शवितो?",
+          "choices": [
+            "विभाज्य",
+            "अविभाज्य",
+            "भारी",
+            "हलका"
+          ],
+          "solution": "शब्द 'अणू' ग्रीक शब्दाचा अर्थ असा आहे की 'अविभाज्य', जो अणू विभाजित करता येणार नाहीत अशा विचाराला दर्शवितो. 'विभाज्य' चुकीचा आहे कारण तो अणूच्या मूलभूत स्वरूपाशी विरोधात आहे. 'भारी' आणि 'हलका' शब्द शब्दाच्या मूलभूत अर्थाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confusing 'atom' with a different word",
+        null,
+        "Incorrectly associating the meaning",
+        "Incorrectly associating the meaning"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 ('Uncuttable'), as 'atom' comes from the Greek 'a-tomos,' meaning 'uncuttable.' The solution is accurate and matches the key.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:32:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of the oil drop experiment conducted by Millikan?",
+      "choices": [
+        "To determine the mass of the electron",
+        "To determine the charge on the electron",
+        "To determine the charge to mass ratio of the electron",
+        "To determine the stability of the atom"
+      ],
+      "answerIndex": 1,
+      "solution": "The oil drop experiment was designed to measure the electric charge on individual electrons. This was achieved by observing how oil droplets moved in an electric field. The other options involve different scientific goals, such as determining mass or stability, which were not the primary focus of the experiment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मिलिकन द्वारा किए गए तेल बूंद प्रयोग का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "इलेक्ट्रॉन के द्रव्यमान का निर्धारण करना",
+            "इलेक्ट्रॉन पर आवेश का निर्धारण करना",
+            "इलेक्ट्रॉन के आवेश द्रव्यमान अनुपात का निर्धारण करना",
+            "परमाणु के स्थायित्व का निर्धारण करना"
+          ],
+          "solution": "तेल बूंद प्रयोग का उद्देश्य वैद्युत आवेश के निर्धारण के लिए था। इसका उपयोग विद्युत क्षेत्र में तेल की बूंदों के गति के अवलोकन से किया गया। अन्य विकल्पों में द्रव्यमान या स्थायित्व के निर्धारण के जैसे वैज्ञानिक उद्देश्य शामिल हैं जो प्रयोग के प्राथमिक उद्देश्य नहीं थे।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मिलिकन द्वारा केलेल्या तेल थेंब प्रयोगाचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "इलेक्ट्रॉनचा द्रव्यमान ठरवणे",
+            "इलेक्ट्रॉनवरील आवेश ठरवणे",
+            "इलेक्ट्रॉनचा आवेश द्रव्यमान गुणोत्तर ठरवणे",
+            "परमाणूची स्थिरता ठरवणे"
+          ],
+          "solution": "तेल थेंब प्रयोगाचा उद्देश इलेक्ट्रॉनवरील विद्युत आवेश मोजणे हा होता. हे विद्युत क्षेत्रात तेल थेंबांच्या गतीच्या अवलोकनाद्वारे पूर्ण करण्यात आले. इतर विकल्पांमध्ये इलेक्ट्रॉनचा द्रव्यमान किंवा स्थिरता ठरवण्यासारखे वेगळे वैज्ञानिक उद्देश आहेत, जे प्रयोगाच्या प्राथमिक लक्ष्याचा भाग नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the purpose of the experiment with determining the mass of the electron",
+        null,
+        "confuses the purpose of the experiment with determining the charge to mass ratio of the electron",
+        "confuses the purpose of the experiment with determining the stability of the atom"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The oil drop experiment by Millikan was primarily designed to measure the charge on the electron. While the experiment indirectly contributed to determining the mass of the electron (via the charge-to-mass ratio), the main purpose was to find the charge. The other options represent common misconceptions about the experiment's goals.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:32:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the shape of an atom according to Thomson's model?",
+      "choices": [
+        "Spherical",
+        "Cylindrical",
+        "Elliptical",
+        "Rectangular"
+      ],
+      "answerIndex": 0,
+      "solution": "According to Thomson's model, the atom is described as spherical because it consists of a positively charged sphere with electrons embedded within it. Cylindrical, elliptical, and rectangular shapes are not consistent with this model and do not represent the structure proposed by Thomson.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "थॉमसन के मॉडल के अनुसार परमाणु की आकृति क्या होती है?",
+          "choices": [
+            "गोलाकार",
+            "बेलनाकार",
+            "अण्डाकार",
+            "आयताकार"
+          ],
+          "solution": "थॉमसन के मॉडल के अनुसार परमाणु को गोलाकार के रूप में वर्णित किया जाता है क्योंकि इसमें धनावेशित गोले में इलेक्ट्रॉन निहित होते हैं। बेलनाकार, अण्डाकार और आयताकार आकृतियां इस मॉडल के साथ संगत नहीं हैं और थॉमसन द्वारा प्रस्तावित संरचना का प्रतिनिधित्व नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "थॉमसनच्या मॉडेलनुसार अणूचा आकार काय असतो?",
+          "choices": [
+            "गोल",
+            "बेलूनाकृती",
+            "अंडाकृती",
+            "चौरस"
+          ],
+          "solution": "थॉमसनच्या मॉडेलनुसार, अणू गोल असतो कारण त्यामध्ये धनावेशित गोलाकार गोलाकृती असतो आणि इलेक्ट्रॉन त्यामध्ये एम्बेड केलेले असतात. बेलूनाकृती, अंडाकृती आणि चौरस आकृती या मॉडेलशी असंगत असून थॉमसनने मांडलेल्या रचनेचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology commonly found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the shape of the atom with a cylindrical shape",
+        "confuses the shape of the atom with an elliptical shape",
+        "confuses the shape of the atom with a rectangular shape"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies the spherical shape as per Thomson's model. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:32:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a substance becomes electrically charged when rubbed with silk or fur, what does this indicate about the substance?",
+      "choices": [
+        "It is made of atoms",
+        "It has unpaired electrons",
+        "It is a conductor",
+        "It has a non-uniform structure"
+      ],
+      "answerIndex": 1,
+      "solution": "When a substance becomes electrically charged through friction, it indicates that it has unpaired electrons, which can be transferred during the process. Substances with unpaired electrons can gain or lose electrons, leading to a net charge. The other options do not directly relate to the mechanism of charging through friction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई पदार्थ रेशम या बाल से रगड़ने पर विद्युतीय रूप से आवेशित हो जाता है, तो इसका क्या अर्थ है?",
+          "choices": [
+            "यह परमाणुओं से बना होता है",
+            "इसमें अयुग्मित इलेक्ट्रॉन होते हैं",
+            "यह चालक होता है",
+            "इसकी संरचना असमान होती है"
+          ],
+          "solution": "जब कोई पदार्थ घर्षण द्वारा विद्युतीय रूप से आवेशित हो जाता है, तो इसका अर्थ है कि इसमें अयुग्मित इलेक्ट्रॉन होते हैं, जो प्रक्रिया के दौरान स्थानांतरित किए जा सकते हैं। अयुग्मित इलेक्ट्रॉन वाले पदार्थ इलेक्ट्रॉन ग्रहण कर सकते हैं या खो सकते हैं, जिससे शुद्ध आवेश उत्पन्न होता है। अन्य विकल्प घर्षण द्वारा आवेशन के यथार्थ तंत्र से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणताही द्रव्य रेशम किंवा गायड ने घासल्यास विद्युतीय आवेश घेतो, तर हे द्रव्याबद्दल काय सूचित करते?",
+          "choices": [
+            "तो अणूंनी बनलेला आहे",
+            "त्याकडे अयुग्मित इलेक्ट्रॉन आहेत",
+            "तो वाहक आहे",
+            "त्याची संरचना असमान आहे"
+          ],
+          "solution": "जेव्हा एखादा पदार्थ घर्षणाने विद्युतीय आवेश घेतो, तेव्हा त्याच्याकडे अयुग्मित इलेक्ट्रॉन असतात, जे प्रक्रियेदरम्यान हस्तांतरित केले जाऊ शकतात. अयुग्मित इलेक्ट्रॉन असलेले पदार्थ इलेक्ट्रॉन गमावू शकतात किंवा मिळवू शकतात, ज्यामुळे एकूण आवेश निर्माण होतो. इतर विकल्प घर्षणाने आवेश घेण्याच्या यंत्रणेशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly associating the phenomenon with atoms",
+        null,
+        "Confusing the cause of charging",
+        "Incorrectly associating the phenomenon with structure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the phenomenon of charging by friction is related to the presence of unpaired electrons. The other options are not supported by the passage and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:32:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A neutral atom of an element has a mass number of 32 and 16 neutrons. What is the atomic number of this element?",
+      "choices": [
+        "16",
+        "32",
+        "17",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The atomic number (Z) is the number of protons in an atom. The mass number (A) is the sum of protons and neutrons. So, Z = A - number of neutrons = 32 - 16 = 16. The option '32' is incorrect because it assumes the mass number is the atomic number. '17' and '15' are incorrect because they do not match the correct calculation.",
+      "checkExpr": "32-16",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी तत्व का एक उदासीन परमाणु का द्रव्यमान संख्या 32 और 16 न्यूट्रॉन है। इस तत्व की परमाणु संख्या क्या है?",
+          "choices": [
+            "16",
+            "32",
+            "17",
+            "15"
+          ],
+          "solution": "परमाणु संख्या (Z) परमाणु में प्रोटॉनों की संख्या होती है। द्रव्यमान संख्या (A) प्रोटॉन और न्यूट्रॉन के योग के बराबर होती है। इसलिए, Z = A - न्यूट्रॉनों की संख्या = 32 - 16 = 16। विकल्प '32' गलत है क्योंकि यह द्रव्यमान संख्या को परमाणु संख्या मान लेता है। '17' और '15' गलत हैं क्योंकि वे सही गणना के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard terminology used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घटकाचे उदासीन अणूचे द्रव्यमान संख्या 32 आणि 16 न्यूट्रॉन आहेत. या घटकाची परमाणु संख्या किती आहे?",
+          "choices": [
+            "16",
+            "32",
+            "17",
+            "15"
+          ],
+          "solution": "परमाणु संख्या (Z) ही अणूतील प्रोटॉनची संख्या आहे. द्रव्यमान संख्या (A) ही प्रोटॉन आणि न्यूट्रॉनच्या एकूण संख्येचे बरोबर आहे. म्हणून, Z = A - न्यूट्रॉनची संख्या = 32 - 16 = 16. विकल्प '32' अयोग्य आहे कारण तो द्रव्यमान संख्या परमाणु संख्या मानतो. '17' आणि '15' अयोग्य आहेत कारण ते योग्य गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses mass number with atomic number",
+        "Confuses the number of neutrons with the atomic number",
+        "Confuses mass number with atomic number by subtracting neutrons from mass number incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the correct answer. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech102.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: strUctUre of atom",
+            "objectives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:32:13.496Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1788,6 +1788,692 @@
       "generatedAt": "2026-10-21T07:20:56.271Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the boundary region between surface waters and deeper layers of the ocean where temperature decreases rapidly?",
+      "choices": [
+        "Thermocline",
+        "Continental slope",
+        "Seamount",
+        "Guyot"
+      ],
+      "answerIndex": 0,
+      "solution": "The thermocline is the term for the region where ocean temperature drops quickly with depth. The continental slope is the steep area leading to the deep ocean, a seamount is an underwater mountain, and a guyot is a flat-topped seamount. Only the thermocline specifically refers to the temperature transition zone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सतही जल और महासागर की गहरी परतों के बीच के सीमा क्षेत्र के लिए उपयोग किया जाने वाला शब्द क्या है जहां तापमान तेजी से गिर जाता है?",
+          "choices": [
+            "थर्मोक्लाइन",
+            "महाद्वीपीय ढलान",
+            "सीमांत",
+            "गियोट"
+          ],
+          "solution": "थर्मोक्लाइन उस क्षेत्र के लिए शब्द है जहां महासागर के तापमान की गहराई के साथ तेजी से गिरावट आती है। महाद्वीपीय ढलान गहरे महासागर तक जाने वाले ढलान के क्षेत्र के लिए है, एक सीमांत एक ज्वालामुखी है और गियोट एक चपटे शीर्ष वाला सीमांत है। केवल थर्मोक्लाइन तापमान संक्रमण क्षेत्र के लिए विशिष्ट रूप से संदर्भित करता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are correctly translated and maintain their scientific definitions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ओशनच्या सतही जलाच्या विस्तारातून खालच्या थरांमध्ये जाताना तापमान जलद घटत असलेल्या सीमा प्रदेशाला कोणत्या शब्दाने ओळखले जाते?",
+          "choices": [
+            "थर्मोक्लाइन",
+            "महाद्वीपीय ढाल",
+            "सीमांट",
+            "गायोट"
+          ],
+          "solution": "थर्मोक्लाइन हा ओशनमधील तापमान खालावल्याच्या प्रदेशाचा शब्द आहे. महाद्वीपीय ढाल हा खालच्या समुद्राकडे जाणारा खडकदार प्रदेश आहे, सीमांट हा खालच्या समुद्रातील पर्वत आहे आणि गायोट हा समतल शिखर असलेला सीमांट आहे. थर्मोक्लाइन हा फक्त तापमान प्रतिसादाच्या प्रदेशाला संदर्भित करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard geography textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the thermocline with the continental slope",
+        "Confuses the thermocline with a seamount",
+        "Confuses the thermocline with a guyot"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Thermocline), as it is the region where temperature decreases rapidly with depth. The other options refer to different oceanographic features and are correctly identified as distractors.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the average salinity of the Indian Ocean?",
+      "choices": [
+        "33 /",
+        "35 /",
+        "37 /",
+        "41 /"
+      ],
+      "answerIndex": 1,
+      "solution": "The average salinity of the Indian Ocean is 35 parts per thousand, which is a well-established scientific fact. Other options represent salinity levels from different bodies of water, such as the Red Sea or the Dead Sea, which have higher salinity due to different environmental conditions. The correct answer reflects the typical salinity found in open ocean waters.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारतीय महासागर की औसत लवणता क्या है?",
+          "choices": [
+            "33 /",
+            "35 /",
+            "37 /",
+            "41 /"
+          ],
+          "solution": "भारतीय महासागर की औसत लवणता 35 हजार में से भाग है, जो एक अच्छी तरह से स्थापित वैज्ञानिक तथ्य है। अन्य विकल्प विभिन्न जल निकायों, जैसे लाल सागर या मृत सागर के लवणता स्तरों का प्रतिनिधित्व करते हैं, जिनकी लवणता विभिन्न पर्यावरणीय परिस्थितियों के कारण अधिक होती है। सही उत्तर खुले महासागर में पाई जाने वाली औसत लवणता का प्रतिनिधित्व करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, structure, and scientific terminology of the original English question. All options are correctly translated, and the solution aligns with the original. The term 'लवणता' is the standard Hindi term for 'salinity' used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारतीय महासागराची सरासरी लवणता किती आहे?",
+          "choices": [
+            "33 /",
+            "35 /",
+            "37 /",
+            "41 /"
+          ],
+          "solution": "भारतीय महासागराची सरासरी लवणता 35 हजारांमध्ये भाग आहे, जे एक चाचपट वैज्ञानिक तथ्य आहे. इतर विकल्पांमध्ये लवणता स्तर अलग जलस्रोतांपासून आहेत, जसे की लाल समुद्र किंवा मृत समुद्र, जे वेगळ्या पर्यावरणीय परिस्थितीमुळे जास्त लवणता असतात. योग्य उत्तर खुल्या महासागरात आढळणारी सामान्य लवणता दर्शवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the salinity of the Indian Ocean with that of the Red Sea",
+        null,
+        "Mistakes the salinity of the North Sea for the Indian Ocean",
+        "Confuses the salinity of the Dead Sea with that of the Indian Ocean"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (35). The author's solution is sound, and the reasoning for the distractors aligns with common misconceptions about salinity levels of different bodies of water.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Where is the highest salinity of ocean water typically found?",
+      "choices": [
+        "At the equator",
+        "In the polar regions",
+        "Between 15° and 20° latitudes",
+        "In the deep ocean"
+      ],
+      "answerIndex": 2,
+      "solution": "The highest salinity of ocean water is typically found between 15° and 20° latitudes. This is because these regions experience high evaporation and low precipitation, leading to a higher concentration of salt in the water. The equator and polar regions do not show the same level of salinity due to different climatic conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ओशन पानी की उच्चतम लवणता सामान्य रूप से कहाँ पाई जाती है?",
+          "choices": [
+            "भूमध्य रेखा पर",
+            "ध्रुवीय क्षेत्रों में",
+            "15° और 20° अक्षांश के बीच",
+            "गहरे महासागर में"
+          ],
+          "solution": "ओशन पानी की उच्चतम लवणता सामान्य रूप से 15° और 20° अक्षांश के बीच पाई जाती है। इन क्षेत्रों में उच्च वाष्पीकरण और कम वर्षा होती है, जिसके कारण पानी में लवण की सांद्रता अधिक हो जाती है। भूमध्य रेखा और ध्रुवीय क्षेत्र इस लवणता के स्तर के समान नहीं होते क्योंकि विभिन्न जलवायु परिस्थितियाँ होती हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geographical and oceanographic concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समुद्राच्या पाण्याची उच्चतम लवणता सामान्यतः कुठे आढळते?",
+          "choices": [
+            "भूमध्यरेखेवर",
+            "ध्रुवीय प्रदेशांमध्ये",
+            "15° आणि 20° अक्षांशांमध्ये",
+            "खोल समुद्रात"
+          ],
+          "solution": "समुद्राच्या पाण्याची उच्चतम लवणता सामान्यतः 15° आणि 20° अक्षांशांमध्ये आढळते. हे कारण या प्रदेशांमध्ये उच्च वाफीकरण आणि कमी पाऊस होतो, ज्यामुळे पाण्यात लवणाची उच्च एकाग्रता होते. भूमध्यरेखा आणि ध्रुवीय प्रदेश यांची लवणता वेगळी असते कारण वेगवेगळ्या हवामानाच्या परिस्थितींमुळे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes equator has highest salinity",
+        "Thinks polar regions are saltiest",
+        null,
+        "Confuses deep ocean with surface salinity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The highest salinity is indeed found between 15° and 20° latitudes due to high evaporation and low precipitation, which matches the correct answer. The distractors reflect common misconceptions about salinity distribution.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to the salinity of water when there is a high influx of river water?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It fluctuates unpredictably"
+      ],
+      "answerIndex": 1,
+      "solution": "When there is a high influx of river water, the salinity of ocean water decreases. River water is fresh and dilutes the salt content of the ocean, leading to lower salinity in the area. This is why regions near river mouths often have lower salinity than open ocean areas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब नदी के जल का उच्च प्रवाह होता है तो जल की लवणता क्या होती है?",
+          "choices": [
+            "यह बढ़ जाती है",
+            "यह घट जाती है",
+            "यह एक ही रहती है",
+            "यह अनिश्चित रूप से उतार-चढ़ाव करती है"
+          ],
+          "solution": "जब नदी के जल का उच्च प्रवाह होता है तो महासागर के जल की लवणता घट जाती है। नदी का जल ताजा होता है और यह महासागर के लवण को खोल देता है, जिसके कारण क्षेत्र में लवणता कम हो जाती है। इसी कारण से नदी के मुहाने के पास के क्षेत्र महासागर के खुले क्षेत्रों की तुलना में कम लवणता वाले होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जेव्हा नदीच्या पाण्याचा उच्च प्रवाह असतो तेव्हा पाण्याची लवणता काय होते?",
+          "choices": [
+            "ती वाढते",
+            "ती घटते",
+            "ती एकसारखी रहाते",
+            "ती अनिश्चित रीतीने बदलते"
+          ],
+          "solution": "जेव्हा नदीच्या पाण्याचा उच्च प्रवाह असतो तेव्हा समुद्राच्या पाण्याची लवणता घटते. नदीचे पाणी ताजे असते आणि समुद्रातील लवणाची विलीनता करते, ज्यामुळे त्या भागात लवणता कमी होते. हे कारण आहे की नदीच्या मुखाजवळच्या भागांमध्ये समुद्राच्या मध्यभागापेक्षा लवणता कमी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks river water adds salt",
+        null,
+        "Assumes salinity is unaffected",
+        "Believes salinity is always constant"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that river water, being fresh, dilutes ocean water and reduces salinity. The reasoning aligns with the scientific understanding of salinity changes due to freshwater input.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a correct statement about the temperature distribution in oceans?",
+      "choices": [
+        "The temperature decreases uniformly with depth",
+        "The temperature of surface water is higher near the poles than at the equator",
+        "The temperature of enclosed seas in low latitudes is lower than that of open seas",
+        "The temperature of the ocean decreases rapidly up to a depth of 200 m and then slows down"
+      ],
+      "answerIndex": 3,
+      "solution": "The temperature of the ocean decreases rapidly up to a depth of 200 meters due to the mixing of surface waters with colder deep waters, and then the rate of decrease slows down as the water becomes more stable. The other options are incorrect because temperature does not decrease uniformly with depth, surface water is warmer at the equator than near the poles, and enclosed seas in low latitudes are typically warmer, not colder, than open seas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा विकल्प महासागरों में तापमान वितरण के बारे में सही कथन है?",
+          "choices": [
+            "तापमान गहराई के साथ एकसमान रूप से कम होता है",
+            "ध्रुवों के पास सतह के जल का तापमान भूमध्य रेखा पर अधिक होता है",
+            "कम अक्षांशों में बंद सागरों के जल का तापमान खुले सागरों के जल की तुलना में कम होता है",
+            "महासागर के तापमान में 200 मीटर की गहराई तक तेजी से कमी होती है और फिर धीमी हो जाती है"
+          ],
+          "solution": "महासागर के तापमान में 200 मीटर की गहराई तक तेजी से कमी होती है क्योंकि सतही जल का मिश्रण ठंडे गहरे जल के साथ होता है, और फिर जल अधिक स्थिर हो जाने के कारण कमी की दर धीमी हो जाती है। अन्य विकल्प गलत हैं क्योंकि तापमान गहराई के साथ एकसमान रूप से कम नहीं होता है, सतही जल भूमध्य रेखा पर ध्रुवों की तुलना में गर्म होता है, और कम अक्षांशों में बंद सागर खुले सागरों की तुलना में आमतौर पर गर्म होते हैं, न कि ठंडे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms common in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ओशनमधील तापमान वितरण बद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "तापमान खाली जात जात एकसारखे कमी होते",
+            "ध्रुवांजवळ पृष्ठभागाच्या पाण्याचा तापमान विषुववृत्तावर असलेल्यापेक्षा जास्त असतो",
+            "कमी अक्षांशांमधील बंद सागरांचा तापमान खुल्या सागरांच्या तुलनेत कमी असतो",
+            "ओशनचा तापमान 200 मीटरपर्यंत जलद घटतो आणि नंतर घटतो"
+          ],
+          "solution": "ओशनचा तापमान 200 मीटरपर्यंत जलद घटतो कारण पृष्ठभागाच्या पाण्याचे खोल पाण्याशी मिश्रण होते, आणि नंतर पाणी अधिक स्थिर होते म्हणून घटतो. इतर विधाने अचूक नाहीत कारण तापमान खाली जात जात एकसारखे कमी होत नाही, पृष्ठभागाच्या पाण्याचा तापमान विषुववृत्तावर असलेल्यापेक्षा ध्रुवांजवळ कमी असतो, आणि कमी अक्षांशांमधील बंद सागरांचा तापमान खुल्या सागरांच्या तुलनेत जास्त असतो, नाही कमी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for oceanography.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the rate of temperature decrease with depth",
+        "Confuses the temperature distribution between poles and equator",
+        "Confuses the temperature of enclosed seas in low and high latitudes",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as it accurately reflects the temperature profile described in the passage. The other options represent common misconceptions about ocean temperature distribution.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is the smallest ocean?",
+      "choices": [
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean"
+      ],
+      "answerIndex": 1,
+      "solution": "The Arctic Ocean is the smallest ocean based on its surface area, which is significantly less than the other oceans listed. The Indian, Atlantic, and Pacific Oceans are all larger in size compared to the Arctic Ocean. This makes the Arctic Ocean the correct answer, while the others are incorrect due to their greater size.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सबसे छोटा महासागर है?",
+          "choices": [
+            "हिंद महासागर",
+            "आर्कटिक महासागर",
+            "अटलांटिक महासागर",
+            "प्रशांत महासागर"
+          ],
+          "solution": "आर्कटिक महासागर सतह के क्षेत्रफल के आधार पर सबसे छोटा महासागर है, जो अन्य वर्णित महासागरों की तुलना में बहुत कम है। हिंद, अटलांटिक और प्रशांत महासागर आर्कटिक महासागर की तुलना में बड़े हैं। इस कारण आर्कटिक महासागर सही उत्तर है, जबकि अन्य उत्तर उनके बड़े आकार के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian geography terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता सर्वात लहान महासागर आहे?",
+          "choices": [
+            "हिंदी महासागर",
+            "आर्क्टिक महासागर",
+            "अटलांटिक महासागर",
+            "प्रशांत महासागर"
+          ],
+          "solution": "आर्क्टिक महासागर महासागराच्या सतही क्षेत्रफळानुसार सर्वात लहान आहे, जो इतर नमूद केलेल्या महासागरांपेक्षा खूप कमी आहे. हिंदी, अटलांटिक आणि प्रशांत महासागर आर्क्टिक महासागरापेक्षा जास्त आहेत. हे आर्क्टिक महासागर योग्य उत्तर बनवते, जर इतर उत्तरे त्यांच्या जास्त आकारामुळे चुकीची आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ocean names.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the Indian Ocean as the smallest",
+        null,
+        "Confuses the Pacific Ocean with the smallest",
+        "Misidentifies the Atlantic Ocean as the smallest"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is the Arctic Ocean, which is indeed the smallest ocean. The author's solution is accurate and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the temperature of ocean water decrease with increasing latitude?",
+      "choices": [
+        "Because of the uneven distribution of land and water",
+        "Because of the high salinity of water",
+        "Because of the presence of ocean currents",
+        "Because of the high evaporation rate"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is because of the uneven distribution of land and water. This affects how solar radiation is absorbed and distributed, leading to temperature differences with latitude. The other options, such as salinity, ocean currents, and evaporation, do not directly explain the general trend of decreasing temperature with increasing latitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "महासागरीय पानी का तापमान बढ़ते अक्षांश के साथ क्यों कम हो जाता है?",
+          "choices": [
+            "भूमि एवं जल के असमान वितरण के कारण",
+            "जल के उच्च लवणता के कारण",
+            "महासागरीय धाराओं की उपस्थिति के कारण",
+            "उच्च वाष्पीकरण दर के कारण"
+          ],
+          "solution": "सही उत्तर भूमि एवं जल के असमान वितरण के कारण है। यह सौर विकिरण के अवशोषण एवं वितरण को प्रभावित करता है, जिसके कारण अक्षांश के साथ तापमान में अंतर आ जाता है। अन्य विकल्प, जैसे लवणता, महासागरीय धाराएं एवं वाष्पीकरण, बढ़ते अक्षांश के साथ तापमान में कमी के सामान्य प्रवृत्ति की व्याख्या सीधे नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समुद्राच्या पाण्याची तापमान किमान वाढत जाण्यामुळे का घटते?",
+          "choices": [
+            "भूभाग आणि पाणी असमान वितरणामुळे",
+            "पाण्याच्या उच्च लवणता मुळे",
+            "समुद्र धारांच्या उपस्थितीमुळे",
+            "उच्च वाष्पीकरण दरामुळे"
+          ],
+          "solution": "योग्य उत्तर भूभाग आणि पाणी असमान वितरणामुळे आहे. हे सौर विकिरणाच्या शोषण आणि वितरणावर परिणाम करते, ज्यामुळे अक्षांशानुसार तापमानात फरक निर्माण होतो. इतर विकल्प, जसे की लवणता, समुद्र धारा आणि वाष्पीकरण, अक्षांशानुसार तापमानाच्या सामान्य प्रवृत्तीला स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cause of temperature variation with salinity",
+        "Misattributes the temperature change to ocean currents",
+        "Fails to recognize the role of evaporation in temperature"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the uneven distribution of land and water affects heat absorption and retention, leading to temperature differences with latitude. The other options are incorrect because salinity, ocean currents, and evaporation do not directly explain the temperature decrease with latitude.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 6,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 7,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy212.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: Water (oceans)",
+            "NIT"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:49:41.846Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

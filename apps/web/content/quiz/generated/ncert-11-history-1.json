@@ -1015,6 +1015,822 @@
       "generatedAt": "2026-10-21T05:10:32.398Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why did the Mesopotamians use clay tablets for writing?",
+      "choices": [
+        "Because they were easy to carry",
+        "Because they were indestructible once dried",
+        "Because they were cheap to make",
+        "Because they were easy to read"
+      ],
+      "answerIndex": 1,
+      "solution": "Clay tablets were indestructible once dried because the sun hardened them, making them durable for long-term record-keeping. They were not primarily chosen for being easy to carry, cheap to make, or easy to read, as these factors do not explain their widespread and lasting use.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेसोपोटामियाई क्यों क्ले टेबल्स का उपयोग लेखन के लिए करते थे?",
+          "choices": [
+            "क्योंकि वे ले जाने में आसान थे",
+            "क्योंकि वे सूख जाने पर अक्षत रहते थे",
+            "क्योंकि उन्हें बनाना सस्ता था",
+            "क्योंकि वे पढ़ने में आसान थे"
+          ],
+          "solution": "क्ले टेबल्स सूख जाने पर अक्षत रहते थे क्योंकि सूर्य ने उन्हें कठोर बना दिया था, जिससे लंबे समय तक रिकॉर्ड रखने के लिए वे प्रबल हो गए। उन्हें मुख्य रूप से ले जाने में आसान, सस्ता बनाना या पढ़ने में आसान होने के कारण नहीं चुना गया था, क्योंकि इन कारकों के बारे में उनके व्यापक और लंबे समय तक उपयोग के लिए कोई व्याख्या नहीं दी जा सकती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेसोपोटामियन लोगांनी लेखनासाठी कंकराच्या पट्ट्या का वापरल्या?",
+          "choices": [
+            "कारण त्या परिवहन करण्यास सोप्या होत्या",
+            "कारण त्या शुष्क झाल्यानंतर अअनिर्माण्य होत्या",
+            "कारण त्या तयार करण्यास स्वस्त होत्या",
+            "कारण त्या वाचण्यास सोप्या होत्या"
+          ],
+          "solution": "कंकराच्या पट्ट्या शुष्क झाल्यानंतर अअनिर्माण्य होत्या कारण त्यांच्यावर सूर्याचा ताप पडल्यामुळे त्या टिकाऊ बनल्या, ज्यामुळे त्यांचा लांबलचक रेकॉर्डिंगसाठी वापर केला गेला. त्यांना परिवहन करण्यास सोप्या, स्वस्त किंवा वाचण्यास सोप्या असल्यामुळे निवडले गेले नाही, कारण हे घटक त्यांच्या व्यापक आणि टिकाऊ वापराचे व्याख्यान देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical and technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrect assumption about portability",
+        null,
+        "Incorrect assumption about cost",
+        "Incorrect assumption about readability"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage supports that clay tablets were indestructible once dried. The other options are not supported and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Development of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The System of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Uses of Writing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the purpose of Assurbanipal's library in Nineveh?",
+      "choices": [
+        "To store food supplies for the city",
+        "To preserve and study ancient texts and traditions",
+        "To display treasures from conquered lands",
+        "To train new soldiers for the army"
+      ],
+      "answerIndex": 1,
+      "solution": "Assurbanipal's library was created to preserve and study ancient texts and traditions, as evidenced by the collection of tablets on various subjects. Storing food supplies, displaying treasures, or training soldiers do not align with the historical evidence of the library's contents and purpose.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निनेवह में अस्सुरबानिपल के पुस्तकालय के उद्देश्य का सबसे अच्छा वर्णन निम्नलिखित में से कौन-सा है?",
+          "choices": [
+            "शहर के लिए खाद्य सामग्री संग्रहित करना",
+            "प्राचीन पाठों और परंपराओं को संरक्षित और अध्ययन करना",
+            "जीते गए भूमि के ताजमहल प्रदर्शित करना",
+            "सेना के लिए नए सैनिकों के प्रशिक्षण के लिए"
+          ],
+          "solution": "अस्सुरबानिपल के पुस्तकालय का उद्देश्य प्राचीन पाठों और परंपराओं को संरक्षित और अध्ययन करना था, जैसा कि विभिन्न विषयों पर टेबलेट के संग्रह द्वारा साक्ष्य है। खाद्य सामग्री संग्रहित करना, ताजमहल प्रदर्शित करना या सैनिकों के प्रशिक्षण के लिए उपयोग करना पुस्तकालय के सामग्री और उद्देश्य के ऐतिहासिक साक्ष्य के साथ सुसंगत नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "निनेव्हाच्या अस्सुरानिपालच्या पुस्तकागाराचा उद्देश कोणता अत्यंत योग्यरीत्या वर्णन करतो?",
+          "choices": [
+            "शहरासाठी खाद्य साठा ठेवणे",
+            "प्राचीन लेख आणि परंपरा जतन करणे आणि अभ्यास करणे",
+            "जिंकलेल्या भूमीतून ताज्या वस्तू प्रदर्शित करणे",
+            "सैन्यासाठी नवीन सैनिकांचे प्रशिक्षण करणे"
+          ],
+          "solution": "अस्सुरानिपालच्या पुस्तकागाराचा उद्देश जतन करणे आणि प्राचीन लेख आणि परंपरा अभ्यास करणे होता, ज्याचे पुष्टीकरण विविध विषयांवरील टॅबलेटच्या संग्रहाद्वारे केले जाऊ शकते. खाद्य साठा ठेवणे, ताज्या वस्तू प्रदर्शित करणे किंवा सैनिकांचे प्रशिक्षण करणे हे पुस्तकागाराच्या वस्तुस्थिती आणि उद्देशाशी संगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of a storage facility with that of a library",
+        null,
+        "Incorrectly assumes the library was for displaying treasures",
+        "Misinterprets the role of a library as a military training ground"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as it aligns with the historical purpose of Assurbanipal's library. The distractors reflect common misconceptions about the function of ancient libraries.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Legacy of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "And, an Early Archaeologist!"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a written document from Mesopotamia?",
+      "choices": [
+        "Cave paintings in France",
+        "Aristotle's writings",
+        "A Mesopotamian clay tablet with cuneiform script",
+        "A manuscript of the Rig Veda"
+      ],
+      "answerIndex": 2,
+      "solution": "A Mesopotamian clay tablet with cuneiform script is an example of a written document from Mesopotamia, as cuneiform was a writing system developed there. Cave paintings are not written documents but visual art. Aristotle's writings are from ancient Greece, not Mesopotamia. The Rig Veda is a religious text from ancient India, not Mesopotamia.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मेसोपोटामिया से लिखित दस्तावेज का उदाहरण है?",
+          "choices": [
+            "फ्रांस में गुफा चित्र",
+            "अरस्तू के लेख",
+            "मेसोपोटामियाई मिट्टी के टुकड़े पर चिन्हित सीनूफॉर्म लिपि",
+            "ऋग्वेद का मनुष्यलिपि"
+          ],
+          "solution": "मेसोपोटामियाई मिट्टी के टुकड़े पर चिन्हित सीनूफॉर्म लिपि मेसोपोटामिया से एक लिखित दस्तावेज का उदाहरण है क्योंकि सीनूफॉर्म मेसोपोटामिया में विकसित एक लिपि प्रणाली थी। गुफा चित्र लिखित दस्तावेज नहीं हैं बल्कि दृश्य कला हैं। अरस्तू के लेख प्राचीन ग्रीस से हैं, मेसोपोटामिया से नहीं। ऋग्वेद प्राचीन भारत से एक धार्मिक पाठ है, मेसोपोटामिया से नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते मेसोपोटामियाच्या लिखित दस्तऐवजाचे उदाहरण आहे?",
+          "choices": [
+            "फ्रान्समधील गुहा चित्रे",
+            "अरिस्टॉटलचे लेख",
+            "क्यूनिफॉर्म लेखनाने लिहिलेले मेसोपोटामियन शिल्प टेबलेट",
+            "ऋग्वेदाचा हातोडा"
+          ],
+          "solution": "मेसोपोटामियन शिल्प टेबलेट क्यूनिफॉर्म लेखनाने लिहिलेले मेसोपोटामियाच्या लिखित दस्तऐवजाचे उदाहरण आहे, कारण क्यूनिफॉर्म मेसोपोटामियामध्ये विकसित केलेल्या लेखन प्रणाली होती. गुहा चित्रे लिखित दस्तऐवज नसून दृश्य कला आहेत. अरिस्टॉटलचे लेख प्राचीन ग्रीसमधून आलेले आहेत, मेसोपोटामियामधून नाही. ऋग्वेद मेसोपोटामियामधून आलेला धार्मिक ग्रंथ नसून प्राचीन भारतामधून आलेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cave paintings with written documents",
+        "Associates philosophy with Mesopotamia",
+        null,
+        "Confuses Indian texts with Mesopotamian texts"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly 2, as cuneiform script on clay tablets is a well-documented example of written documents from Mesopotamia. The other options are from different regions or are not written documents.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "This timeline focuses on the emergence of humans and the domestication of plants and animals. It highlights some major technological developments such as the use of fire, metals, plough agriculture and the wheel. Other processes that are shown include the emergence of cities and the use of writing. You will also find mention of some of the earliest empires – a theme that will be developed in Timeline II."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "This timeline focuses on the emergence of humans and the domestication of plants and animals. It highlights some major technological developments such as the use of fire, metals, plough agriculture and the wheel. Other processes that are shown include the emergence of cities and the use of writing. You will also find mention of some of the earliest empires – a theme that will be developed in Timeline II."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "writing and city life"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a group of people in an early society started to grow crops, what change in their lifestyle would be expected?",
+      "choices": [
+        "They would continue to live in caves",
+        "They would move frequently to find new food sources",
+        "They would build permanent structures",
+        "They would stop using stone tools"
+      ],
+      "answerIndex": 2,
+      "solution": "Growing crops requires people to remain in one place to tend and harvest the plants, which leads to the construction of permanent homes. Living in caves or moving frequently would not be practical for a settled agricultural society. Stopping the use of stone tools is unrelated to the shift to farming, as tools would still be needed for cultivation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक प्राचीन समाज के लोग फसलें उगाना शुरू कर दें, तो उनके जीवनशैली में कौन सा परिवर्तन अपेक्षित होगा?",
+          "choices": [
+            "वे गुफाओं में रहते रहेंगे",
+            "वे नए खाद्य स्रोत खोजने के लिए अक्सर चले जाएंगे",
+            "वे स्थायी संरचनाएं बनाएंगे",
+            "वे पत्थर के उपकरणों का उपयोग बंद कर देंगे"
+          ],
+          "solution": "फसल उगाने के लिए लोगों को एक ही स्थान पर रहना पड़ता है ताकि वे पौधों की देखभाल और फसल काट सकें, जिसके परिणामस्वरूप स्थायी घरों का निर्माण होता है। एक स्थायी कृषि समाज के लिए गुफाओं में रहना या अक्सर चले जाना व्यावहारिक नहीं होता। पत्थर के उपकरणों का उपयोग बंद कर देना कृषि में परिवर्तन से असंबंधित है, क्योंकि खेती के लिए उपकरणों की आवश्यकता होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology consistent with Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका प्राचीन समाजातील लोकांनी शेती सुरू केली, तर त्यांच्या जीवनशैलीत कोणता बदल अपेक्षित असेल?",
+          "choices": [
+            "त्यांनी गुहेत राहणे सुरू ठेवले असेल",
+            "त्यांनी नवीन खाद्य स्त्रोत शोधण्यासाठी नियमितपणे हलून जाणे असेल",
+            "त्यांनी स्थायी इमारती बांधल्या असतील",
+            "त्यांनी शिलासाधनांचा वापर थांबवला असता"
+          ],
+          "solution": "शेती करण्यासाठी लोकांना एका जागी राहून वनस्पतींची देखभाल आणि त्यांचे उत्पादन करावे लागते, ज्यामुळे स्थायी घरांची बांधकाम होते. एका बसलेल्या शेती समाजासाठी गुहेत राहणे किंवा नियमितपणे हलून जाणे अयोग्य असते. शिलासाधनांचा वापर थांबवणे शेतीकडे जाण्याशी संबंधित नसतो, कारण शेतीसाठी साधनांची आवश्यकता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Ignores the impact of agriculture on settlement patterns",
+        "Misunderstands the shift from nomadic to settled life",
+        null,
+        "Overlooks the continued use of stone tools after agriculture began"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that agriculture leads to permanent settlement, and the reasoning for the wrong options aligns with common misconceptions about early societies.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 0,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Writing and City Life"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Writing and City Life"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Writing and City Life"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "This timeline focuses on the emergence of humans and the domestication of plants and animals. It highlights some major technological developments such as the use of fire, metals, plough agriculture and the wheel. Other processes that are shown include the emergence of cities and the use of writing. You will also find mention of some of the earliest empires – a theme that will be developed in Timeline II."
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a historian wants to study the social practices of early societies, which of the following sources would be most useful?",
+      "choices": [
+        "A map of ancient trade routes",
+        "A set of ancient coins",
+        "A religious text like the Mahabharata",
+        "A list of ancient rulers"
+      ],
+      "answerIndex": 2,
+      "solution": "A religious text like the Mahabharata provides insights into the beliefs, values, and social norms of early societies, making it a valuable source for studying social practices. A map of ancient trade routes reflects economic interactions, not social customs. A set of ancient coins indicates economic systems, not societal behaviors. A list of ancient rulers focuses on political leadership, not the daily social life of people.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक इतिहासकार जिन समाजिक प्रथाओं का अध्ययन करना चाहता है, तो निम्नलिखित में से कौन-सा स्रोत सबसे उपयोगी होगा?",
+          "choices": [
+            "प्राचीन व्यापार मार्गों का एक मानचित्र",
+            "प्राचीन सिक्कों का एक सेट",
+            "महाभारत जैसा धार्मिक पाठ",
+            "प्राचीन शासकों की सूची"
+          ],
+          "solution": "महाभारत जैसा धार्मिक पाठ जीवन के विचारों, मूल्यों और सामाजिक मानकों के बारे में जानकारी प्रदान करता है, जो समाजिक प्रथाओं के अध्ययन के लिए एक मूल्यवान स्रोत है। प्राचीन व्यापार मार्गों का मानचित्र आर्थिक अंतरक्रियाओं को दर्शाता है, न कि सामाजिक रीति-रिवाजों को। प्राचीन सिक्कों का सेट आर्थिक प्रणालियों को दर्शाता है, न कि समाजीय व्यवहारों को। प्राचीन शासकों की सूची राजनीतिक नेतृत्व पर केंद्रित होती है, न कि लोगों के दैनिक सामाजिक जीवन पर।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with Indian educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर इतिहासकाराला प्राचीन समाजांच्या सामाजिक प्रथा अभ्यासायच्या असतील, तर खालीलपैकी कोणता स्रोत सर्वात उपयुक्त असेल?",
+          "choices": [
+            "प्राचीन व्यापार मार्गांचा नकाशा",
+            "प्राचीन द्रव्यमानांचा एकत्रित संग्रह",
+            "महाभारत अशा धार्मिक ग्रंथ",
+            "प्राचीन शासकांची यादी"
+          ],
+          "solution": "महाभारत अशा धार्मिक ग्रंथ समाजाच्या विश्वासां, मूल्यां आणि सामाजिक मानकांबद्दल ज्ञान देतात, ज्यामुळे ते प्राचीन समाजांच्या सामाजिक प्रथा अभ्यासण्यासाठी मूल्यवान स्रोत बनतात. प्राचीन व्यापार मार्गांचा नकाशा आर्थिक अवलंबितता दर्शवतो, नकारात्मक सामाजिक संस्कृती नाही. प्राचीन द्रव्यमानांचा एकत्रित संग्रह आर्थिक प्रणाली दर्शवतो, नकारात्मक समाजातील वर्तन नाही. प्राचीन शासकांची यादी राजकीय नेतृत्वावर लक्ष केंद्रित करते, नकारात्मक लोकांच्या दैनिक सामाजिक जीवनावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on economic data",
+        "Focuses on economic data",
+        null,
+        "Confuses political history with social practices"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and aligns with the correct answer. The Mahabharata is indeed a valuable source for understanding social practices, while the other options relate to economic or political aspects.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "This timeline focuses on the emergence of humans and the domestication of plants and animals. It highlights some major technological developments such as the use of fire, metals, plough agriculture and the wheel. Other processes that are shown include the emergence of cities and the use of writing. You will also find mention of some of the earliest empires – a theme that will be developed in Timeline II."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "This timeline focuses on the emergence of humans and the domestication of plants and animals. It highlights some major technological developments such as the use of fire, metals, plough agriculture and the wheel. Other processes that are shown include the emergence of cities and the use of writing. You will also find mention of some of the earliest empires – a theme that will be developed in Timeline II."
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "writing and city life"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What was the main reason for the development of writing in Mesopotamia?",
+      "choices": [
+        "To record religious texts",
+        "To keep records of transactions",
+        "To write poetry",
+        "To create art"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason for the development of writing in Mesopotamia was to keep track of trade and economic activities, which required a reliable system to record transactions. Other purposes like religious texts, poetry, or art were not the primary drivers of early writing systems. Writing emerged as a practical tool for managing resources and commerce.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेसोपोटामिया में लिखावट के विकास का मुख्य कारण क्या था?",
+          "choices": [
+            "धार्मिक पाठों को दर्ज करने के लिए",
+            "लेन-देन के रिकॉर्ड रखने के लिए",
+            "कविता लिखने के लिए",
+            "कला बनाने के लिए"
+          ],
+          "solution": "मेसोपोटामिया में लिखावट के विकास का मुख्य कारण व्यापार और आर्थिक गतिविधियों के ट्रैक रखना था, जिसके लिए लेन-देन के रिकॉर्ड रखने के लिए एक विश्वसनीय प्रणाली की आवश्यकता थी। धार्मिक पाठों, कविता या कला के लिए अन्य उद्देश्य अकाल के लिए शुरूआती लिखावट प्रणालियों के प्रमुख चालक नहीं रहे। लिखावट के रूप में एक व्यावहारिक उपकरण के रूप में संसाधनों और व्यापार के प्रबंधन के लिए उत्पन्न हुई।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for historical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेसोपोटामियामध्ये लेखनाच्या विकासाचे मुख्य कारण काय होते?",
+          "choices": [
+            "धार्मिक लेख नोंदवण्यासाठी",
+            "व्यवहारांची नोंद ठेवण्यासाठी",
+            "काव्य लिहिण्यासाठी",
+            "कला तयार करण्यासाठी"
+          ],
+          "solution": "मेसोपोटामियामध्ये लेखनाच्या विकासाचे मुख्य कारण व्यापार आणि आर्थिक क्रियाकलापांची नोंद ठेवणे होते, ज्यासाठी व्यवहारांची नोंद ठेवण्याचा विश्वासार्ह प्रणाली आवश्यक होती. धार्मिक लेख, काव्य किंवा कला यासारख्या इतर उद्देशांमुळे लेखन प्रणालीचा उदय झाला नाही. लेखन हा संसाधने आणि व्यापाराची व्यवस्थापन करण्यासाठी एक व्यावहारिक साधन बनला.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for historical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses religious texts with the main purpose",
+        null,
+        "Incorrect assumption about poetry",
+        "Incorrect assumption about art"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the primary purpose of writing in Mesopotamia was to keep records of transactions. The other options are not supported by historical evidence and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Development of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The System of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Uses of Writing"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a city in Mesopotamia had access to large quantities of food, but no metal tools, what would be the most likely outcome?",
+      "choices": [
+        "It would grow rapidly into a large metropolis",
+        "It would struggle to sustain a population beyond a certain size",
+        "It would become a major trade hub",
+        "It would develop advanced irrigation systems"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that it would struggle to sustain a population beyond a certain size. Without metal tools, tasks like farming, construction, and manufacturing would be more labor-intensive and less efficient, limiting the city's ability to support a large population. The other options are incorrect because they assume advancements or economic activities that typically require metal tools for development.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मेसोपोटामिया में एक शहर को खाद्य पदार्थों की बड़ी मात्रा के साथ-साथ धातु के उपकरणों के अभाव में रहते हुए भी बड़ी मात्रा में खाद्य पदार्थ मिलते हैं, तो संभावित परिणाम क्या होगा?",
+          "choices": [
+            "इसके द्वारा एक बड़ा महानगर बन जाएगा",
+            "इसके द्वारा एक निश्चित सीमा तक आबादी का अनुरक्षण करना कठिन हो जाएगा",
+            "इसके द्वारा एक प्रमुख व्यापार बिंदु बन जाएगा",
+            "इसके द्वारा उन्नत सिंचाई प्रणाली विकसित हो जाएगी"
+          ],
+          "solution": "सही उत्तर यह है कि इसके द्वारा एक निश्चित सीमा तक आबादी का अनुरक्षण करना कठिन हो जाएगा। धातु के उपकरणों के अभाव में कृषि, निर्माण और उत्पादन जैसे कार्य अधिक श्रम-कुशल और कम प्रभावी होंगे, जिसके कारण शहर के लिए बड़ी आबादी का अनुरक्षण संभव नहीं होगा। अन्य विकल्प गलत हैं क्योंकि वे धातु के उपकरणों के बिना विकास के लिए आवश्यक उन्नति या आर्थिक गतिविधियों के अनुमान पर आधारित हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology consistent with Indian educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मेसोपोटामियातील एक शहराला खूप मोठ्या प्रमाणात खाद्याची उपलब्धता असली, परंतु धातूच्या उपकरणांची नसल्यास, त्याचा सर्वात शक्य परिणाम काय असेल?",
+          "choices": [
+            "ते एका मोठ्या महानगरात वाढेल",
+            "ते एका निश्चित मानापेक्षा लोकसंख्या टिकवू शकणार नाही",
+            "ते एका महत्त्वाच्या व्यापारी बिंदूत रूपांतरित होईल",
+            "ते उन्नत सिंचन प्रणाली विकसित करेल"
+          ],
+          "solution": "सही उत्तर असे आहे की ते एका निश्चित मानापेक्षा लोकसंख्या टिकवू शकणार नाही. धातूच्या उपकरणांशिवाय, शेती, बांधकाम आणि उत्पादन यासारख्या कामांमध्ये अधिक श्रम आणि कमी दक्षता असते, ज्यामुळे शहराला मोठ्या लोकसंख्येचे समर्थन करण्याची क्षमता मर्यादित होते. इतर विकल्प अयोग्य आहेत कारण ते धातूच्या उपकरणांशिवाय विकसित होणार्या उन्नती आणि आर्थिक क्रियाकलापांची अपेक्षा करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for historical and archaeological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "It assumes that food alone is sufficient for city growth",
+        null,
+        "It ignores the role of metal tools in urban development",
+        "It misinterprets the role of irrigation in city development"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and aligns with the reasoning provided. The key is correct, and the distractors reflect common misconceptions about the role of metal tools in urban development.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "Mesopotamia and its Geography"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Significance of Urbanism"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Warka Head"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why might Assurbanipal have included a reference to his own name and the date on the copied tablets?",
+      "choices": [
+        "To prove that he was the original author of the texts",
+        "To ensure that the tablets were properly attributed and dated",
+        "To make it easier to find the tablets in the library",
+        "To show that he was the most powerful ruler of his time"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is to ensure that the tablets were properly attributed and dated, as this reflects the importance of accurate record-keeping in ancient scholarship. The other options are incorrect because there is no evidence that Assurbanipal claimed authorship, there is no indication that the tablets were organized for easy retrieval, and the reference does not directly relate to his power or status.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अस्सुरबनिपल ने कॉपी किए गए टेबलेट्स पर अपने नाम और तारीख का उल्लेख क्यों किया हो सकता है?",
+          "choices": [
+            "उसके द्वारा लिखे गए पाठों के मूल लेखक होने का प्रमाण प्रदान करने के लिए",
+            "यह सुनिश्चित करने के लिए कि टेबलेट्स को सही तरह से लेखक और तारीख दिए गए हैं",
+            "पुस्तकालय में टेबलेट्स को खोजना आसान बनाने के लिए",
+            "उसके द्वारा अपने समय के सबसे शक्तिशाली शासक होने का प्रदर्शन करने के लिए"
+          ],
+          "solution": "सही विकल्प यह है कि टेबलेट्स को सही तरह से लेखक और तारीख दिए गए हैं, क्योंकि यह प्राचीन शिक्षा में सटीक रिकॉर्ड रखने के महत्व को दर्शाता है। अन्य विकल्प गलत हैं क्योंकि अस्सुरबनिपल ने लेखकत्व का दावा नहीं किया गया है, टेबलेट्स को आसानी से खोजने के लिए व्यवस्थित किए गए हैं, इसका सीधा संबंध उसकी शक्ति या स्थिति से नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology. The correct answer remains option 1, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "असुबनिपलने कॉपी केलेल्या टॅबलेट्सवर त्याचे नाव आणि तारीख समाविष्ट करण्याचा उद्देश काय असू शकतो?",
+          "choices": [
+            "त्याच्या लेखनाचा मूळ लेखक असल्याचे सिद्ध करण्यासाठी",
+            "टॅबलेट्स योग्य प्रकारे विचारले आणि तारीख दिली गेली आहेत याची खात्री करण्यासाठी",
+            "महाविद्यालयात टॅबलेट्स शोधणे सोपे करण्यासाठी",
+            "त्याच्या वेळेत सर्वात शक्तिशाली राजा असल्याचे दर्शविण्यासाठी"
+          ],
+          "solution": "योग्य विकल्प टॅबलेट्स योग्य प्रकारे विचारले आणि तारीख दिली गेली आहेत याची खात्री करण्यासाठी आहे, कारण हे जुन्या शिक्षणात योग्य नोंद ठेवण्याच्या महत्त्वाचे प्रतिबिंब दर्शवते. इतर विकल्प अयोग्य आहेत कारण असुबनिपलने लेखनाचा दावा केल्याचे कोणतेही पुरावे नाहीत, टॅबलेट्स शोधण्यासाठी व्यवस्थित व्यवस्था असल्याचे निर्देश नाहीत आणि उल्लेख त्याच्या शक्ती किंवा स्थितीशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option 1, and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that kings were the original authors of all texts they commissioned",
+        null,
+        "Believing that names and dates were used for cataloging purposes rather than for attribution or historical record",
+        "Believing that the primary purpose of the inscription was to assert political dominance rather than scholarly or archival intent"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the passage implies that Assurbanipal wanted to ensure proper attribution and dating of the tablets. The other options reflect common misconceptions about the purpose of royal inscriptions.",
+      "sources": [
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 23,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "The Legacy of Writing"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 24,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "And, an Early Archaeologist!"
+          ]
+        },
+        {
+          "document": "ncert/11/history/kehs101.pdf",
+          "ordinal": 25,
+          "pageStart": 28,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 1: early societies",
+            "Timeline i",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T07:55:09.265Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

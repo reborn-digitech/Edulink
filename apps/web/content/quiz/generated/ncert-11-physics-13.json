@@ -223,6 +223,1069 @@
       "generatedAt": "2026-10-28T10:54:00.151Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the maximum displacement of a particle in simple harmonic motion?",
+      "choices": [
+        "Amplitude",
+        "Frequency",
+        "Period",
+        "Phase"
+      ],
+      "answerIndex": 0,
+      "solution": "Amplitude is the term used to describe the maximum displacement of a particle in simple harmonic motion because it represents the furthest distance the particle moves from its equilibrium position. Frequency refers to how often the motion repeats in a given time, period is the time it takes to complete one full cycle, and phase describes the position of the particle in its cycle relative to a reference point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सरल आवर्त गति में एक कण के अधिकतम विस्थापन के लिए उपयोग किए जाने वाले शब्द क्या है?",
+          "choices": [
+            "आयाम",
+            "आवृत्ति",
+            "आवर्तकाल",
+            "कला"
+          ],
+          "solution": "आयाम सरल आवर्त गति में एक कण के अधिकतम विस्थापन के लिए उपयोग किए जाने वाला शब्द है क्योंकि यह कण द्वारा साम्यावस्था से अधिकतम दूरी का प्रतिनिधित्व करता है। आवृत्ति किसी दिए गए समय में गति के कितनी बार दोहराए जाने को संदर्भित करती है, आवर्तकाल एक पूर्ण चक्र पूरा करने में लगा समय होता है और कला कण के चक्र में एक संदर्भ बिंदु के सापेक्ष उसकी स्थिति का वर्णन करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सरळ आवर्त गतीमध्ये कणाच्या अधिकतम विस्थापनाच्या वर्णनासाठी वापरलेला शब्द काय आहे?",
+          "choices": [
+            "आयाम",
+            "बारंबारता",
+            "कालावधी",
+            "फेस"
+          ],
+          "solution": "आयाम हा शब्द सरळ आवर्त गतीमध्ये कणाच्या अधिकतम विस्थापनाच्या वर्णनासाठी वापरला जातो कारण तो कणाच्या संतुलन स्थितीपासून जास्तीत जास्त अंतर दर्शवतो. बारंबारता हा दिलेल्या वेळेत गती पुनरावृत्ती किती वेळा होते याचा संदर्भ देते, कालावधी हा एक पूर्ण चक्र पूर्ण करण्यासाठी लागणारा वेळ दर्शवतो आणि फेस हा कणाच्या चक्रातील स्थितीचा संदर्भ देतो एका संदर्भ बिंदूशी तुलनेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard technical terms from Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses frequency with displacement",
+        "Refers to the time for one oscillation",
+        "Refers to the position in the cycle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. Amplitude is indeed the maximum displacement in SHM, and the other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the total mechanical energy of a harmonic oscillator?",
+      "choices": [
+        "It changes with time",
+        "It is always zero",
+        "It is independent of time",
+        "It depends on the velocity"
+      ],
+      "answerIndex": 2,
+      "solution": "The total mechanical energy of a harmonic oscillator remains constant over time because energy is conserved in such systems. It does not change with time, making 'It is independent of time' the correct answer. The other options are incorrect because the energy is not zero at all times, and while velocity affects kinetic energy, the total mechanical energy depends on displacement and the system's properties, not directly on velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "हार्मोनिक ऑसिलेटर की कुल यांत्रिक ऊर्जा क्या है?",
+          "choices": [
+            "यह समय के साथ बदलता है",
+            "यह हमेशा शून्य होता है",
+            "यह समय के साथ निर्भर नहीं करता है",
+            "यह वेग पर निर्भर करता है"
+          ],
+          "solution": "हार्मोनिक ऑसिलेटर की कुल यांत्रिक ऊर्जा समय के साथ नहीं बदलती क्योंकि ऐसे प्रणालियों में ऊर्जा संरक्षित रहती है। इसलिए 'यह समय के साथ निर्भर नहीं करता है' सही उत्तर है। अन्य विकल्प गलत हैं क्योंकि ऊर्जा हमेशा शून्य नहीं होती है, और यद्यपि वेग गतिज ऊर्जा को प्रभावित करता है, कुल यांत्रिक ऊर्जा विस्थापन और प्रणाली के गुणों पर निर्भर करती है, वेग पर सीधे नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हार्मोनिक ऑसिलेटरच्या एकूण यांत्रिक ऊर्जेची किंमत काय आहे?",
+          "choices": [
+            "ते वेळेसह बदलते",
+            "ते नेहमी शून्य असते",
+            "ते वेळावर अवलंबून नसते",
+            "ते वेगावर अवलंबून असते"
+          ],
+          "solution": "हार्मोनिक ऑसिलेटरच्या एकूण यांत्रिक ऊर्जा वेळावर बदलत नाही कारण अशा प्रणालीत ऊर्जा संरक्षित राहते. ती वेळासह बदलत नाही, ज्यामुळे 'ते वेळावर अवलंबून नसते' हा बरोबर उत्तर असतो. इतर विकल्प चुकीचे आहेत कारण ऊर्जा सर्ववेळ शून्य नसते आणि वेग गतीशील ऊर्जेवर प्रभाव टाकतो, परंतु एकूण यांत्रिक ऊर्जा विस्थापन आणि प्रणालीच्या गुणधर्मांवर अवलंबून असते, वेगावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses time-dependent energy with time-independent energy",
+        "incorrectly assumes energy is always zero",
+        null,
+        "misunderstands the factors affecting total energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'It is independent of time' because the total mechanical energy of a harmonic oscillator remains constant in the absence of non-conservative forces. The other options reflect common misconceptions about energy in oscillatory motion.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 14,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct representation of the displacement of a particle executing simple harmonic motion?",
+      "choices": [
+        "x = A cos(ωt + φ)",
+        "x = A sin(ωt)",
+        "x = A tan(ωt + φ)",
+        "x = A cot(ωt)"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct representation of displacement for a particle in simple harmonic motion is x = A cos(ωt + φ), as it accounts for both amplitude and phase shift. The option x = A sin(ωt) is also a valid form but lacks the phase constant φ, which is necessary for a general solution. The options involving tangent and cotangent are not valid because they do not describe periodic motion with constant amplitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन सा सरल आवर्त गति कर रहे कण के विस्थापन के सही निरूपण है?",
+          "choices": [
+            "x = A cos(ωt + φ)",
+            "x = A sin(ωt)",
+            "x = A tan(ωt + φ)",
+            "x = A cot(ωt)"
+          ],
+          "solution": "सरल आवर्त गति कर रहे कण के विस्थापन का सही निरूपण x = A cos(ωt + φ) है, क्योंकि यह आयाम और कला विस्थापन दोनों को ध्यान में रखता है। x = A sin(ωt) विकल्प भी एक वैध रूप है लेकिन यह कला नियतांक φ को छोड़ देता है, जो सामान्य हल के लिए आवश्यक है। टैनजेंट और कॉटैनजेंट वाले विकल्प वैध नहीं हैं क्योंकि वे स्थिर आयाम के साथ आवर्ती गति का वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक सरळ आवर्त गती करत असलेल्या कणाच्या खेचाचे योग्य प्रतिनिधित्व आहे?",
+          "choices": [
+            "x = A cos(ωt + φ)",
+            "x = A sin(ωt)",
+            "x = A tan(ωt + φ)",
+            "x = A cot(ωt)"
+          ],
+          "solution": "सरळ आवर्त गती करत असलेल्या कणाच्या खेचाचे योग्य प्रतिनिधित्व x = A cos(ωt + φ) आहे, कारण ते आयाम आणि प्रारंभ कोन दोन्ही लक्षात घेते. x = A sin(ωt) चा विकल्प देखील वैध आहे परंतु त्यात प्रारंभ कोन φ असणे आवश्यक असलेल्या सामान्य उत्तरामध्ये नाही. टॅन आणि कॉट वापरलेले विकल्प वैध नाहीत कारण ते स्थिर आयामासह आवर्त गती वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "omits the phase constant φ",
+        "Confuses SHM with tangent function, which is not bounded like SHM",
+        "uses trigonometric functions not applicable to SHM"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the general form of SHM displacement is x = A cos(ωt + φ). The other options are incorrect: option 1 lacks the phase constant, and options 2 and 3 use unbounded trigonometric functions, which do not represent SHM.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 17,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 18,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a body completes 10 oscillations in 2 seconds, what is the frequency of the motion?",
+      "choices": [
+        "2 Hz",
+        "5 Hz",
+        "10 Hz",
+        "20 Hz"
+      ],
+      "answerIndex": 1,
+      "solution": "Frequency is the number of oscillations per second. Since 10 oscillations occur in 2 seconds, the frequency is 10 divided by 2, which is 5 Hz. 2 Hz would be if there were 4 oscillations, 10 Hz would be if there were 20 oscillations, and 20 Hz would be if there were 40 oscillations.",
+      "checkExpr": "10/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई वस्तु 2 सेकंड में 10 दोलन पूरा करती है, तो गति की आवृत्ति क्या है?",
+          "choices": [
+            "2 हर्ट्ज",
+            "5 हर्ट्ज",
+            "10 हर्ट्ज",
+            "20 हर्ट्ज"
+          ],
+          "solution": "आवृत्ति प्रति सेकंड दोलनों की संख्या होती है। चूंकि 10 दोलन 2 सेकंड में होते हैं, आवृत्ति 10 को 2 से भाग देने पर 5 हर्ट्ज होती है। 2 हर्ट्ज तभी होगा यदि 4 दोलन होते और 10 हर्ट्ज तभी होगा यदि 20 दोलन होते और 20 हर्ट्ज तभी होगा यदि 40 दोलन होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक वस्तू 2 सेकंदात 10 दोलन पूर्ण करत असेल, तर गतीची वारंवारता किती असेल?",
+          "choices": [
+            "2 हर्ट्झ",
+            "5 हर्ट्झ",
+            "10 हर्ट्झ",
+            "20 हर्ट्झ"
+          ],
+          "solution": "वारंवारता सेकंदातील दोलनांची संख्या आहे. 10 दोलन 2 सेकंदात होत असल्याने, वारंवारता 10 भाग 2 असेल, जो 5 हर्ट्झ आहे. 2 हर्ट्झ असेल जर 4 दोलन होत असतील, 10 हर्ट्झ असेल जर 20 दोलन होत असतील आणि 20 हर्ट्झ असेल जर 40 दोलन होत असतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'हर्ट्झ' for 'Hz'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses period with frequency, calculating 2 seconds per oscillation instead of oscillations per second",
+        null,
+        "Confuses the number of oscillations with the frequency without dividing by time",
+        "multiplies instead of divides"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A particle is in linear simple harmonic motion between two points, A and B, 10 cm apart. What is the direction of the force acting on the particle when it is at point A?",
+      "choices": [
+        "Towards A",
+        "Towards B",
+        "Zero",
+        "Cannot be determined"
+      ],
+      "answerIndex": 1,
+      "solution": "In simple harmonic motion, the force is always directed towards the equilibrium position. When the particle is at point A, the force acts towards point B, which is the equilibrium position. The force is zero only at the equilibrium position, and it cannot be determined without knowing the position of the equilibrium. The force is not zero at point A, as the particle is at the extreme end of the motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण दो बिंदुओं, A और B के बीच रेखीय सरल आवर्त गति में है, जो 10 सेमी दूर हैं। जब कण बिंदु A पर होता है तो उस पर लगने वाले बल की दिशा क्या होती है?",
+          "choices": [
+            "A की ओर",
+            "B की ओर",
+            "शून्य",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "सरल आवर्त गति में, बल हमेशा साम्यावस्था की स्थिति की ओर दिष्ट होता है। जब कण बिंदु A पर होता है, तो बल B की ओर कार्य करता है, जो साम्यावस्था की स्थिति है। साम्यावस्था की स्थिति पर बल शून्य होता है, और साम्यावस्था की स्थिति के बिना इसे निर्धारित नहीं किया जा सकता। बल बिंदु A पर शून्य नहीं होता है, क्योंकि कण गति के अंतिम बिंदु पर होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi technical terms for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण दोन बिंदूं A आणि B दरम्यान रेषीय सरळ आवर्त गतीत आहे, जे 10 सेमी अंतरावर आहेत. जेव्हा कण बिंदू A वर असतो तेव्हा त्यावर क्रियाकलाप करणारी बलाची दिशा काय असते?",
+          "choices": [
+            "A कडे",
+            "B कडे",
+            "शून्य",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "सरळ आवर्त गतीत, बल हमेशा संतुलन स्थितीकडे दिशात असतो. जेव्हा कण बिंदू A वर असतो तेव्हा बल बिंदू B कडे क्रियाकलाप करते, जे संतुलन स्थिती आहे. संतुलन स्थितीवर बल शून्य असते, आणि संतुलन स्थितीच्या स्थितीशिवाय बल निश्चित करता येत नाही. बिंदू A वर बल शून्य नसते, कारण कण गतीच्या अंतर्गत असतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of the force at the extreme point",
+        null,
+        "Thinks the force is zero at the extreme point",
+        "Does not understand the nature of the restoring force in SHM"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. In SHM, the force is always directed toward the equilibrium position, not the extreme point. Since A is an extreme point, the force at A is toward B, which is the equilibrium position.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 20,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 21,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a particle is executing simple harmonic motion with displacement x(t) = A cos(ωt + φ), what is the phase of the motion at time t = 0?",
+      "choices": [
+        "A",
+        "ω",
+        "φ",
+        "T"
+      ],
+      "answerIndex": 2,
+      "solution": "The phase of the motion at time t = 0 is determined by the constant φ in the equation x(t) = A cos(ωt + φ). At t = 0, the argument of the cosine function is simply φ, making it the phase. A represents the amplitude, ω is the angular frequency, and T is the period, none of which represent the phase at t = 0.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई कण सरल आवर्त गति कर रहा है जिसका विस्थापन x(t) = A cos(ωt + φ) है, तो समय t = 0 पर गति की कला क्या है?",
+          "choices": [
+            "A",
+            "ω",
+            "φ",
+            "T"
+          ],
+          "solution": "समीकरण x(t) = A cos(ωt + φ) में नियतांक φ गति की कला को निर्धारित करता है। t = 0 पर कोज्या फलन का आरंभिक कोण सिर्फ φ होता है, जिसके कारण यह कला होती है। A आयाम को दर्शाता है, ω कोणीय आवृत्ति है और T आवर्तकाल है, जो कि t = 0 पर कला का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कण सरळ आवर्त गतीत असेल आणि विस्थापन x(t) = A cos(ωt + φ) असेल, तर t = 0 वर गतीचा टप्पा किती आहे?",
+          "choices": [
+            "A",
+            "ω",
+            "φ",
+            "T"
+          ],
+          "solution": "गतीचा टप्पा t = 0 वर समीकरण x(t) = A cos(ωt + φ) मधील अचल φ द्वारे निर्धारित केला जातो. t = 0 वर, कॉसाईन फंक्शनचा अर्गुमेंट फक्त φ असतो, जे टप्पा बनतो. A अभिमुखता दर्शवते, ω कोनीय वारंवारता आहे आणि T आवर्तकाळ आहे, जे t = 0 वर टप्पा दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms (e.g., 'टप्पा' for 'phase', 'अभिमुखता' for 'amplitude', 'कोनीय वारंवारता' for 'angular frequency', 'आवर्तकाळ' for 'period').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the amplitude",
+        "Refers to the angular frequency",
+        null,
+        "Refers to the period"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution correctly identifies φ as the phase at t = 0. The distractors are common misconceptions, as they refer to amplitude, angular frequency, and period, which are all distinct quantities in SHM.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A particle in simple harmonic motion (SHM) has a displacement given by x(t) = A cos(ωt + φ). What is the condition for the motion to be periodic?",
+      "choices": [
+        "The displacement must be zero at t = 0",
+        "The displacement must be maximum at t = 0",
+        "The angular frequency ω must be zero",
+        "The motion must repeat itself after a fixed time interval"
+      ],
+      "answerIndex": 3,
+      "solution": "The motion is periodic if it repeats itself after a fixed time interval, which is a fundamental property of periodic motion. The other options are not general conditions for periodicity; the displacement at a specific time does not define periodicity, and a zero angular frequency would result in no motion at all.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण सरल आवर्त गति (SHM) में है, जिसका विस्थापन x(t) = A cos(ωt + φ) द्वारा दिया जाता है। गति के आवर्ती होने की शर्त क्या है?",
+          "choices": [
+            "t = 0 पर विस्थापन शून्य होना चाहिए",
+            "t = 0 पर विस्थापन अधिकतम होना चाहिए",
+            "कोणीय आवृत्ति ω शून्य होनी चाहिए",
+            "गति एक निश्चित समय अंतराल के बाद अपने आप को दोहरानी चाहिए"
+          ],
+          "solution": "गति आवर्ती होती है यदि यह एक निश्चित समय अंतराल के बाद अपने आप को दोहराती है, जो आवर्ती गति के मूल गुण है। अन्य विकल्प आवर्ती होने की सामान्य शर्त नहीं हैं; एक विशिष्ट समय पर विस्थापन आवर्ती होने की परिभाषा नहीं है, और शून्य कोणीय आवृत्ति के कारण कोई गति नहीं होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण सरळ आवर्त गतीत (SHM) मध्ये आहे आणि त्याचा विस्थापन x(t) = A cos(ωt + φ) द्वारे दिला जातो. गती आवर्ती असण्यासाठी कोणती शर्त आहे?",
+          "choices": [
+            "t = 0 वर विस्थापन शून्य असावे",
+            "t = 0 वर विस्थापन महामात्रा असावे",
+            "कोनीय वेग ω शून्य असावा",
+            "गती एक निश्चित कालावधीनंतर पुनरावृत्ती करावी"
+          ],
+          "solution": "गती आवर्ती असेल जर ती एक निश्चित कालावधीनंतर पुनरावृत्ती करेल, हे आवर्ती गतीचे मूलभूत गुणधर्म आहे. इतर विकल्प आवर्तितेच्या सामान्य शर्ती नाहीत; विशिष्ट काळावर विस्थापन विशिष्ट असणे आवर्तितेचे निर्धारण करत नाही, आणि शून्य कोनीय वेग असल्यास गती नसेलच.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses initial displacement condition with periodicity",
+        "Assumes maximum displacement at t = 0 is required for periodicity",
+        "Misunderstands the role of angular frequency in SHM definition",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 3, as periodic motion is defined by repeating itself after a fixed interval. The other options are common misconceptions about initial conditions and the role of angular frequency.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the angular displacement of a simple pendulum is small, what is the nature of its motion?",
+      "choices": [
+        "Non-periodic",
+        "Simple harmonic",
+        "Damped",
+        "Random"
+      ],
+      "answerIndex": 1,
+      "solution": "For small angular displacements, the restoring force of a pendulum is proportional to the displacement, leading to simple harmonic motion. Non-periodic motion does not repeat, which contradicts the predictable back-and-forth motion of a pendulum. Damped motion involves energy loss due to friction, which is not a factor in the idealized scenario. Random motion lacks a defined pattern, which is not observed in a pendulum's movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सरल लोलक का कोणीय विस्थापन छोटा है, तो इसकी गति की प्रकृति क्या होती है?",
+          "choices": [
+            "अनावर्ती",
+            "सरल आवर्ती",
+            "अवमंदित",
+            "यादृच्छिक"
+          ],
+          "solution": "छोटे कोणीय विस्थापन के लिए, लोलक का बलाघूर्ण विस्थापन के समानुपाती होता है, जिसके कारण सरल आवर्त गति होती है। अनावर्ती गति दोहराए नहीं जाती, जो लोलक की पूर्वानुमानित आगे-पीछे गति के विरोधी है। अवमंदित गति में घर्षण के कारण ऊर्जा का ह्रास होता है, जो आदर्श परिस्थिति में एक कारक नहीं है। यादृच्छिक गति के पास एक निश्चित पैटर्न नहीं होता, जो लोलक की गति में देखा नहीं जाता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi physics textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर साध्या लटकत असलेल्या दोलकाचा कोनीय खिसका लहान असेल, तर त्याच्या गतीची प्रकृती काय असते?",
+          "choices": [
+            "अनावर्ती",
+            "साधी आवर्ती",
+            "अवमंदित",
+            "यादृच्छिक"
+          ],
+          "solution": "लहान कोनीय खिसका असताना, दोलकाच्या फेरत बलाचा खिसका अनुलोमी असतो, ज्यामुळे साधी आवर्ती गती होते. अनावर्ती गती दोहरली जात नाही, जे दोलकाच्या निश्चित आगळी-वागळी गतीला विरोधी आहे. अवमंदित गतीमध्ये घर्षणामुळे ऊर्जा गमावली जाते, जे आदर्श वातावरणात नसते. यादृच्छिक गतीला निश्चित पॅटर्न नसतो, जे दोलकाच्या गतीत दिसत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the definition of periodic motion",
+        null,
+        "assumes damped motion without justification",
+        "confuses types of motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 'Simple harmonic' for small angular displacements, and the reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 16,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 17,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 18,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A body executes a periodic motion with a frequency of 5 Hz. How many oscillations does it complete in 10 seconds?",
+      "choices": [
+        "5",
+        "10",
+        "25",
+        "50"
+      ],
+      "answerIndex": 3,
+      "solution": "Frequency is the number of oscillations per second. If the frequency is 5 Hz, then in 10 seconds, the number of oscillations is 5 multiplied by 10, which is 50. 5 would be if the time was 1 second, 10 if the time was 2 seconds, and 25 if the frequency was 2.5 Hz.",
+      "checkExpr": "5*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वस्तु 5 हर्ट्ज़ की आवृत्ति से आवर्ती गति करती है। 10 सेकंड में यह कितनी दोलन पूर्ण करती है?",
+          "choices": [
+            "5",
+            "10",
+            "25",
+            "50"
+          ],
+          "solution": "आवृत्ति प्रति सेकंड दोलनों की संख्या होती है। यदि आवृत्ति 5 हर्ट्ज़ है, तो 10 सेकंड में दोलनों की संख्या 5 को 10 से गुणा करने पर प्राप्त होती है, जो 50 है। 5 तब होगा यदि समय 1 सेकंड हो, 10 यदि समय 2 सेकंड हो और 25 यदि आवृत्ति 2.5 हर्ट्ज़ हो।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वस्तू 5 हर्ट्झ च्या आवृत्तीने एका आवर्ती गतीत असते. 10 सेकंदात ती किती दोलने पूर्ण करते?",
+          "choices": [
+            "5",
+            "10",
+            "25",
+            "50"
+          ],
+          "solution": "आवृत्ती सेकंदातील दोलनांची संख्या आहे. जर आवृत्ती 5 हर्ट्झ असेल, तर 10 सेकंदात दोलनांची संख्या 5 चे 10 ने गुणाकार केल्यास 50 असते. 5 हे 1 सेकंदासाठी असते, 10 हे 2 सेकंदासाठी असते आणि 25 हे आवृत्ती 2.5 हर्ट्झ असल्यास असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly uses the frequency as the answer",
+        "confuses frequency with time",
+        "uses frequency multiplied by 5 instead of 10",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the number of oscillations as frequency multiplied by time. The author's reasoning for the wrong options is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A particle of mass m is located in a one-dimensional potential field U(x) = U₀(1 - cos(ax)). Which of the following statements is correct for small displacements?",
+      "choices": [
+        "The particle will execute simple harmonic motion.",
+        "The particle will execute periodic motion but not simple harmonic motion.",
+        "The particle will execute non-periodic motion.",
+        "The particle will not oscillate at all."
+      ],
+      "answerIndex": 0,
+      "solution": "For small displacements, the potential energy function can be approximated as a parabola, which corresponds to simple harmonic motion. The other options either describe incorrect types of motion or fail to recognize the nature of the potential energy for small oscillations. The particle will not exhibit non-periodic motion, and it will not stop oscillating.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "m द्रव्यमान का एक कण एक एक-आयामी बल क्षेत्र में स्थित है जहाँ U(x) = U₀(1 - cos(ax)) है। छोटे विस्थापन के लिए निम्नलिखित में से कौन-सा कथन सही है?",
+          "choices": [
+            "कण सरल आवर्त गति करेगा।",
+            "कण आवर्त गति करेगा लेकिन सरल आवर्त गति नहीं।",
+            "कण अआवर्त गति करेगा।",
+            "कण कंपन नहीं करेगा।"
+          ],
+          "solution": "छोटे विस्थापन के लिए, स्थितिज ऊर्जा फलन को एक परवलय के रूप में अनुमानित किया जा सकता है, जो सरल आवर्त गति के अनुरूप होता है। अन्य विकल्प गलत प्रकार की गति का वर्णन करते हैं या छोटे दोलनों के लिए स्थितिज ऊर्जा की प्रकृति को नहीं समझते। कण अआवर्त गति नहीं दर्शाएगा, और यह कंपन नहीं रोकेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्रव्यमान m असलेला कण एका एकमापकीय विद्युत क्षेत्रात U(x) = U₀(1 - cos(ax)) या स्थितिज ऊर्जेसह असतो. लहान विस्थापनासाठी खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "कण सरळ आवर्त गती करेल.",
+            "कण आवर्त गती करेल परंतु सरळ आवर्त गती नाही.",
+            "कण आवर्त नसलेली गती करेल.",
+            "कण विस्पंदन करणार नाही."
+          ],
+          "solution": "लहान विस्थापनासाठी, स्थितिज ऊर्जा फलनाला परबोलाच्या रूपात मूल्यांकन केले जाऊ शकते, जे सरळ आवर्त गतीच्या अनुरूप असते. इतर विधानांमध्ये गतीच्या अयोग्य प्रकार वर्णन केले गेले आहेत किंवा लहान दोलनांसाठी स्थितिज ऊर्जेच्या प्रकृतीचा ओळख नाही. कण आवर्त नसलेली गती दर्शवणार नाही आणि ते विस्पंदन करणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the nature of the potential energy function",
+        "Thinks the motion is not periodic for small displacements",
+        "Does not understand the approximation for small oscillations"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that for small displacements, the potential energy function U(x) = U₀(1 - cos(ax)) can be approximated as a parabola, leading to simple harmonic motion. The reasoning aligns with standard physics principles.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 20,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 21,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a particle is executing simple harmonic motion and its displacement is given by x(t) = A cos(ωt + φ), what is the expression for its acceleration?",
+      "choices": [
+        "a(t) = -ω²A cos(ωt + φ)",
+        "a(t) = -ωA cos(ωt + φ)",
+        "a(t) = -A cos(ωt + φ)",
+        "a(t) = -ω²A sin(ωt + φ)"
+      ],
+      "answerIndex": 0,
+      "solution": "The acceleration of a particle in simple harmonic motion is proportional to the negative of its displacement. Since the displacement is given by x(t) = A cos(ωt + φ), the acceleration is a(t) = -ω²x(t), which becomes a(t) = -ω²A cos(ωt + φ). The option with -ωA is incorrect because the acceleration depends on the square of the angular frequency. The option with -A is incorrect because it omits the ω² factor. The option with sine is incorrect because the acceleration is in phase with the displacement, not out of phase as sine would imply.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कण सरल आवर्त गति कर रहा है और इसका विस्थापन x(t) = A cos(ωt + φ) द्वारा दिया जाता है, तो इसके त्वरण के लिए व्यंजक क्या है?",
+          "choices": [
+            "a(t) = -ω²A cos(ωt + φ)",
+            "a(t) = -ωA cos(ωt + φ)",
+            "a(t) = -A cos(ωt + φ)",
+            "a(t) = -ω²A sin(ωt + φ)"
+          ],
+          "solution": "सरल आवर्त गति में कण के त्वरण का विस्थापन के ऋणात्मक के अनुक्रमानुपाती होता है। चूंकि विस्थापन x(t) = A cos(ωt + φ) द्वारा दिया जाता है, तो त्वरण a(t) = -ω²x(t) होता है, जो a(t) = -ω²A cos(ωt + φ) में बदल जाता है। -ωA वाला विकल्प गलत है क्योंकि त्वरण कोणीय आवृत्ति के वर्ग पर निर्भर करता है। -A वाला विकल्प गलत है क्योंकि इसमें ω² कारक लुप्त होता है। साइन वाला विकल्प गलत है क्योंकि त्वरण विस्थापन के साथ एक ही कला में होता है, जबकि साइन विपरीत कला को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण सरळ आवर्त गती करत असल्यास आणि त्याचा खेच वर्णन केला गेला आहे x(t) = A cos(ωt + φ), तर त्याच्या त्वरणाचे व्यंजक काय आहे?",
+          "choices": [
+            "a(t) = -ω²A cos(ωt + φ)",
+            "a(t) = -ωA cos(ωt + φ)",
+            "a(t) = -A cos(ωt + φ)",
+            "a(t) = -ω²A sin(ωt + φ)"
+          ],
+          "solution": "सरळ आवर्त गतीमध्ये कणाचे त्वरण त्याच्या खेचाच्या विरुद्ध बरोबर असते. जर खेच x(t) = A cos(ωt + φ) द्वारे दिला गेला असेल, तर त्वरण a(t) = -ω²x(t) असते, जे a(t) = -ω²A cos(ωt + φ) मध्ये बदलते. -ωA असलेला पर्याय चुकीचा आहे कारण त्वरण चौपट अंगावर अवलंबून असते. -A असलेला पर्याय चुकीचा आहे कारण त्वरणामध्ये ω² घटक असतो. साइन असलेला पर्याय चुकीचा आहे कारण त्वरण खेचासह एकाच टप्प्यात असते, साइन असल्याने त्वरण खेचापासून विरुद्ध टप्प्यात असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses the wrong power of ω",
+        "neglects the ω² factor",
+        "uses the sine function instead of cosine"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the physics of simple harmonic motion. The correct answer is option 0, which matches the expected form of acceleration in SHM.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph206.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Oscillations"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:39:24.631Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

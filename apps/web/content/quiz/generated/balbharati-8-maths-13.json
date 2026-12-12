@@ -1531,6 +1531,306 @@
       "generatedAt": "2026-11-01T01:00:05.668Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a condition for congruence of triangles?",
+      "choices": [
+        "SSA",
+        "AAA",
+        "ASA",
+        "SAA"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is ASA. This condition states that if two angles and the side between them are congruent, the triangles are congruent. SSA is not a valid condition because it can result in ambiguous cases, AAA only confirms similarity, and SAA is essentially the same as ASA but not typically used as a standard congruence rule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी त्रिभुजों के अनुलोमता की शर्त है?",
+          "choices": [
+            "SSA",
+            "AAA",
+            "ASA",
+            "SAA"
+          ],
+          "solution": "सही उत्तर ASA है। यह शर्त बताती है कि यदि दो कोण और उनके बीच की भुजा सर्वांगसम होती है, तो त्रिभुज सर्वांगसम होते हैं। SSA एक वैध शर्त नहीं है क्योंकि इसके कारण अस्पष्ट मामले हो सकते हैं, AAA केवल समरूपता की पुष्टि करता है, और SAA वास्तव में ASA के समान होता है लेकिन मानक अनुलोमता नियम के रूप में उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी त्रिकोणांच्या एकरूपतेची अट कोणती आहे?",
+          "choices": [
+            "SSA",
+            "AAA",
+            "ASA",
+            "SAA"
+          ],
+          "solution": "बरोबर उत्तर ASA आहे. ही अट सांगते की जर दोन कोन आणि त्यांच्यातील बाजू समान असतील तर त्रिकोण एकरूप असतात. SSA अवैध अट आहे कारण ती अस्पष्ट परिस्थिती निर्माण करू शकते, AAA केवळ समरूपता दर्शवते आणि SAA ही ASA शी सारखी आहे परंतु मानक एकरूपता नियम म्हणून वापरली जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ASA with SSA",
+        "Does not know the valid congruence conditions",
+        null,
+        "Does not know the valid congruence conditions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ASA (option 2). The author's reasoning is accurate, and the misconceptions listed for the wrong options are plausible for students who have not fully grasped the congruence conditions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 56,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "13. Congruence of triangles"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 57,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "13. Congruence of triangles"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 58,
+          "pageStart": 93,
+          "pageEnd": 95,
+          "headingPath": [
+            "13. Congruence of triangles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:50:09.652Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the given figure, seg AD is congruent to seg BE, and seg BD is congruent to seg AE. Which test can be used to prove that triangles ABD and BEA are congruent?",
+      "choices": [
+        "SAS test",
+        "SSS test",
+        "ASA test",
+        "AAS test"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is the SAS test. Two sides and the included angle of triangle ABD are congruent to two sides and the included angle of triangle BEA, which satisfies the SAS congruence criterion. The SSS test requires all three sides to be congruent, the ASA test requires two angles and the included side, and the AAS test requires two angles and a non-included side, none of which are fully established in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए आकृति में, खंड AD सर्वांगसम है खंड BE के, और खंड BD सर्वांगसम है खंड AE के। त्रिभुज ABD और BEA को सर्वांगसम सिद्ध करने के लिए कौन सा परीक्षण उपयोग किया जा सकता है?",
+          "choices": [
+            "SAS परीक्षण",
+            "SSS परीक्षण",
+            "ASA परीक्षण",
+            "AAS परीक्षण"
+          ],
+          "solution": "सही उत्तर SAS परीक्षण है। त्रिभुज ABD के दो भुजाएं और उनके बीच का कोण त्रिभुज BEA के दो भुजाओं और उनके बीच के कोण के सर्वांगसम हैं, जो SAS सर्वांगसमता आधार को संतुष्ट करता है। SSS परीक्षण में तीनों भुजाओं के सर्वांगसम होने की आवश्यकता होती है, ASA परीक्षण में दो कोणों और उनके बीच के भुजा के सर्वांगसम होने की आवश्यकता होती है, और AAS परीक्षण में दो कोणों और एक अंतर्गत भुजा के सर्वांगसम होने की आवश्यकता होती है, इनमें से कोई भी इस मामले में पूरी तरह से स्थापित नहीं है।",
+          "imageAlt": "एक चतुर्भुज ABED जिसमें AD ≅ BE और BD ≅ AE हैं, और विकर्णों द्वारा बने त्रिभुज ABD और BEA हैं।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या आकृतीत, खंड AD आणि खंड BE एकरूप आहेत, आणि खंड BD आणि खंड AE एकरूप आहेत. त्रिकोण ABD आणि BEA एकरूप दाखवण्यासाठी कोणता परीक्षण वापरता येईल?",
+          "choices": [
+            "SAS परीक्षण",
+            "SSS परीक्षण",
+            "ASA परीक्षण",
+            "AAS परीक्षण"
+          ],
+          "solution": "योग्य उत्तर SAS परीक्षण आहे. त्रिकोण ABD च्या दोन बाजू आणि त्यांच्यातील कोन त्रिकोण BEA च्या दोन बाजू आणि त्यांच्यातील कोनाशी एकरूप आहेत, जे SAS एकरूपता नियम पूर्ण करते. SSS परीक्षणासाठी तीनही बाजू एकरूप असाव्यात, ASA परीक्षणासाठी दोन कोन आणि त्यांच्यातील बाजू एकरूप असाव्यात, आणि AAS परीक्षणासाठी दोन कोन आणि एक असमावेशी बाजू एकरूप असाव्यात, ज्यापैकी कोणाचीही एकरूपता ह्या प्रकरणात पूर्णपणे स्थापित करता येत नाही.",
+          "imageAlt": "एक चौकोन ABED ज्यात AD ≅ BE आणि BD ≅ AE आहेत, आणि विकर्णांद्वारे तयार झालेले त्रिकोण ABD आणि BEA.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A quadrilateral ABED with AD ≅ BE and BD ≅ AE, and triangles ABD and BEA formed by the diagonals.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "D",
+              "x": 5,
+              "y": 1,
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 5,
+              "label": "B"
+            },
+            {
+              "id": "E",
+              "x": 1,
+              "y": 5,
+              "label": "E"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "D",
+              "label": "AD"
+            },
+            {
+              "from": "D",
+              "to": "B",
+              "label": "DB"
+            },
+            {
+              "from": "B",
+              "to": "E",
+              "label": "BE"
+            },
+            {
+              "from": "E",
+              "to": "A",
+              "label": "EA"
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB"
+            },
+            {
+              "from": "D",
+              "to": "E",
+              "label": "DE"
+            }
+          ],
+          "polygons": [
+            {
+              "vertices": [
+                "A",
+                "B",
+                "D"
+              ],
+              "shade": false
+            },
+            {
+              "vertices": [
+                "B",
+                "E",
+                "A"
+              ],
+              "shade": false
+            }
+          ]
+        },
+        "labels": {
+          "AD": {
+            "en": "AD",
+            "hi": "AD",
+            "mr": "AD"
+          },
+          "DB": {
+            "en": "DB",
+            "hi": "DB",
+            "mr": "DB"
+          },
+          "BE": {
+            "en": "BE",
+            "hi": "BE",
+            "mr": "BE"
+          },
+          "EA": {
+            "en": "EA",
+            "hi": "EA",
+            "mr": "EA"
+          },
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          },
+          "DE": {
+            "en": "DE",
+            "hi": "DE",
+            "mr": "DE"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the SAS test with the SSS test, which requires three sides to be congruent.",
+        "Confuses the SAS test with the ASA test, which requires two angles and the included side.",
+        "Confuses the SAS test with the AAS test, which requires two angles and a non-included side."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies SAS as the appropriate test, citing the congruent sides and the included angle (∠ADB ≅ ∠BEA as vertical angles). The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 59,
+          "pageStart": 95,
+          "pageEnd": 96,
+          "headingPath": [
+            "13. Congruence of triangles"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 60,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "13. Congruence of triangles"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:50:09.652Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

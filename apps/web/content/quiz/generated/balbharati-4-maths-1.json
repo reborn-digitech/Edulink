@@ -1,0 +1,1179 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 1 — Playing with Numbers",
+  "name": "Playing with Numbers",
+  "slug": "balbharati-maths-4-playing-with-numbers",
+  "summary": "This chapter teaches how to work with numbers and understand their properties through different activities.",
+  "position": 1,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 1 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 1 - संख्यां के साथ खेलना",
+      "summary": "इस अध्याय में संख्याओं के साथ खेलना और उनके गुणों को समझना सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 1 - संख्यांच्या सोबत खेळणे",
+      "summary": "हा अध्याय संख्यांच्या सोबत खेळणे आणि त्यांच्या गुणांचे ज्ञान शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T11:07:38.774Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the place value of zero in the number 5005?",
+      "choices": [
+        "0",
+        "50",
+        "500",
+        "5000"
+      ],
+      "answerIndex": 0,
+      "solution": "The place value of a digit in a number is determined by its position. In the number 5005, the zeros are in the tens and hundreds places, and any digit in these positions has a place value of zero. The other options represent the place values of the non-zero digits, which are not relevant to the question.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "5005 या संख्येमध्ये शून्याचे स्थान किंमत काय आहे?",
+          "choices": [
+            "0",
+            "50",
+            "500",
+            "5000"
+          ],
+          "solution": "संख्येतील अंकाची स्थान किंमत त्याच्या स्थानावर अवलंबून असते. 5005 या संख्येमध्ये शून्य दशक आणि शतक स्थानावर असते, आणि या स्थानावरील कोणताही अंकाची स्थान किंमत शून्य असते. इतर विकल्पांमध्ये शून्यविना अंकांची स्थान किंमत दर्शवली गेली आहे, जी प्रश्नाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the value of the non-zero digits with the place value of zero",
+        "Thinks the zero represents the tens place",
+        "Thinks the zero represents the hundreds place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The place value of zero in any position is always zero, and the author's reasoning aligns with this. The distractors reflect common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of an even number?",
+      "choices": [
+        "9",
+        "7",
+        "5",
+        "6"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 6 because even numbers are those that are divisible by 2 and leave no remainder. The number 6 ends with 6, which is one of the digits (0, 2, 4, 6, 8) that indicate an even number. The other options (9, 7, 5) end with digits that indicate odd numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "खालीलपैकी कोणते सम संख्येचे उदाहरण आहे?",
+          "choices": [
+            "9",
+            "7",
+            "5",
+            "6"
+          ],
+          "solution": "बरोबर उत्तर 6 आहे कारण सम संख्या अशा संख्या आहेत ज्या 2 ने भागल्यास शिल्लक राहत नाही. संख्या 6 चा अंत 6 असतो, जो सम संख्या दर्शविणारी अंक (0, 2, 4, 6, 8) चा एक अंक आहे. उरलेल्या विकल्पांमध्ये (9, 7, 5) अंत अंक विषम संख्या दर्शवितात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and correctly identifies 6 as the even number. The reasoning is sound and aligns with the definition of even numbers. The distractors are all odd numbers, and the author's explanation of why they are wrong is accurate.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is an example of an odd number?",
+      "choices": [
+        "8",
+        "6",
+        "4",
+        "7"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 7 because odd numbers are those that are not divisible by 2 and leave a remainder of 1. The number 7 ends with 7, which is one of the digits (1, 3, 5, 7, 9) that indicate an odd number. The other options (8, 6, 4) end with digits that indicate even numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक विषम संख्या का उदाहरण है?",
+          "choices": [
+            "8",
+            "6",
+            "4",
+            "7"
+          ],
+          "solution": "सही उत्तर 7 है क्योंकि विषम संख्याएं वे होती हैं जो 2 से विभाजित नहीं होती हैं और शेष 1 छोड़ देती हैं। संख्या 7 अंक 7 से समाप्त होती है, जो विषम संख्या को दर्शाने वाले अंकों (1, 3, 5, 7, 9) में से एक है। अन्य विकल्प (8, 6, 4) विषम संख्या को दर्शाने वाले अंकों से समाप्त नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विषम संख्येचे उदाहरण आहे?",
+          "choices": [
+            "8",
+            "6",
+            "4",
+            "7"
+          ],
+          "solution": "बरोबर उत्तर 7 आहे कारण विषम संख्या अशा संख्या आहेत ज्या 2 ने विभाज्य नाहीत आणि बाकी 1 असते. संख्या 7 चा अंत 7 असतो, जो विषम संख्या दर्शविणारी अंक (1, 3, 5, 7, 9) चा एक अंक आहे. इतर विकल्प (8, 6, 4) चा अंत जो विषम संख्या दर्शविणारी अंक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The key is accurate, and the reasoning for the distractors is valid as they are all even numbers, which a student might confuse with odd numbers.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is equal to 4000 + 500 + 90 + 3?",
+      "choices": [
+        "4593",
+        "4953",
+        "4539",
+        "4935"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 4000 + 500 + 90 + 3 results in 4593, as each term represents a different place value. The other options incorrectly rearrange the digits, leading to different values. 4953 places 9 in the hundreds place instead of the tens, 4539 places 3 in the tens instead of the ones, and 4935 places 9 in the hundreds and 3 in the tens incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 4000 + 500 + 90 + 3 बरोबर आहे?",
+          "choices": [
+            "4593",
+            "4953",
+            "4539",
+            "4935"
+          ],
+          "solution": "4000 + 500 + 90 + 3 जोडल्याने 4593 मिळतो, कारण प्रत्येक विषय वेगवेगळ्या स्थान मूल्याचे दर्शवतो. इतर विकल्प अयोग्यरीतीने अंक विस्तारतात, ज्यामुळे वेगळे मूल्य मिळते. 4953 मध्ये 9 शेजारी शेकडा स्थानावर ठेवले आहे जेणेकरून ते दहाच्या स्थानावर असावे. 4539 मध्ये 3 दहाच्या स्थानावर ठेवले आहे जेणेकरून ते एककाच्या स्थानावर असावे. 4935 मध्ये 9 शेजारी शेकडा स्थानावर आणि 3 दहाच्या स्थानावर अयोग्यरीतीने ठेवले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Correctly adds the numbers but arranges the digits in the wrong order",
+        "Mixes up the hundreds and tens places",
+        "Mixes up the thousands and hundreds places"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 4593, as 4000 + 500 + 90 + 3 = 4593. The other options reflect common place value errors.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is divisible by 2?",
+      "choices": [
+        "15",
+        "17",
+        "19",
+        "18"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 18 because numbers that are divisible by 2 are called even numbers. The number 18 ends with 8, which is one of the digits (0, 2, 4, 6, 8) that indicate an even number. The other options (15, 17, 19) end with digits that indicate odd numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 2 से विभाज्य है?",
+          "choices": [
+            "15",
+            "17",
+            "19",
+            "18"
+          ],
+          "solution": "सही उत्तर 18 है क्योंकि 2 से विभाज्य संख्याओं को सम संख्याएं कहते हैं। संख्या 18 के अंत में 8 है, जो सम संख्या को इंगित करने वाले अंकों (0, 2, 4, 6, 8) में से एक है। अन्य विकल्प (15, 17, 19) विषम संख्याओं को इंगित करने वाले अंकों के अंत में हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 2 ने भाग जाते?",
+          "choices": [
+            "15",
+            "17",
+            "19",
+            "18"
+          ],
+          "solution": "बरोबर उत्तर 18 आहे कारण 2 ने भाग जाणाऱ्या संख्यांना सम संख्या म्हणतात. संख्या 18 चा अंत 8 असतो, जो सम संख्या दर्शविणाऱ्या अंकांमध्ये (0, 2, 4, 6, 8) एक आहे. इतर विकल्प (15, 17, 19) अंकांनी संपतात जे विषम संख्या दर्शवितात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical definition of even numbers. All distractors are odd, and the reasoning for each is valid as a common misconception.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is not divisible by 2?",
+      "choices": [
+        "12",
+        "14",
+        "16",
+        "17"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 17 because numbers that are not divisible by 2 are called odd numbers. The number 17 ends with 7, which is one of the digits (1, 3, 5, 7, 9) that indicate an odd number. The other options (12, 14, 16) end with digits that indicate even numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 2 से विभाज्य नहीं है?",
+          "choices": [
+            "12",
+            "14",
+            "16",
+            "17"
+          ],
+          "solution": "सही उत्तर 17 है क्योंकि जो संख्याएँ 2 से विभाज्य नहीं होती हैं उन्हें विषम संख्याएँ कहते हैं। संख्या 17 अंक 7 से समाप्त होती है, जो विषम संख्या को दर्शाने वाले अंकों (1, 3, 5, 7, 9) में से एक है। अन्य विकल्प (12, 14, 16) अंकों से समाप्त होते हैं जो सम संख्या को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या 2 ने भाग जात नाही?",
+          "choices": [
+            "12",
+            "14",
+            "16",
+            "17"
+          ],
+          "solution": "बरोबर उत्तर 17 आहे कारण 2 ने भाग जाणारी नसलेल्या संख्यांना विषम संख्या म्हणतात. संख्या 17 चा अंत 7 असतो, जो विषम संख्या दर्शविणारी अंक (1, 3, 5, 7, 9) च्या एका अंकाने आहे. इतर विकल्प (12, 14, 16) चा अंत जोड संख्या दर्शविणारी अंकाने आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        "Confuses even and odd numbers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the definition of even and odd numbers. The reasoning is sound and matches the misconception described.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers has 0 in the units place?",
+      "choices": [
+        "15",
+        "22",
+        "30",
+        "43"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 30 because it has 0 in the units place, which is one of the characteristics of even numbers. The other options, 15, 22, and 43, do not have 0 in the units place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या इकाई के स्थान पर 0 रखती है?",
+          "choices": [
+            "15",
+            "22",
+            "30",
+            "43"
+          ],
+          "solution": "सही उत्तर 30 है क्योंकि इसके इकाई के स्थान पर 0 होता है, जो सम संख्याओं की विशेषता में से एक है। अन्य विकल्प, 15, 22 और 43, इकाई के स्थान पर 0 नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses units place with other digits",
+        "Confuses units place with other digits",
+        null,
+        "Confuses units place with other digits"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 30, as it has 0 in the units place. The author's solution is correct, and the reasoning for the distractors is valid as they all involve confusion about the units place.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the smallest number that can be formed using the digits 3, 5, 7, and 9 exactly once?",
+      "choices": [
+        "3579",
+        "3759",
+        "3597",
+        "3795"
+      ],
+      "answerIndex": 0,
+      "solution": "To form the smallest number, we arrange the digits in ascending order. The smallest number is 3579. The other options are permutations of the same digits but not in the correct order.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "3, 5, 7 आणि 9 अंकांचा एकदा वापर करून तयार केलेला सर्वांत लहान संख्या काय आहे?",
+          "choices": [
+            "3579",
+            "3759",
+            "3597",
+            "3795"
+          ],
+          "solution": "सर्वांत लहान संख्या तयार करण्यासाठी, आपण अंकांचे वर्णक्रमानुसार विन्यास करतो. सर्वांत लहान संख्या 3579 आहे. इतर विकल्प एकाच अंकांचे पुनर्विन्यास असले तरी ते योग्य क्रमानुसार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Correctly uses the digits but arranges them in the wrong order",
+        "Incorrectly places the largest digit in the hundreds place",
+        "Incorrectly places the largest digit in the tens place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The smallest number is formed by arranging the digits in ascending order: 3, 5, 7, 9. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number ends with 3 in the units place, what type of number is it?",
+      "choices": [
+        "Even number",
+        "Odd number",
+        "Prime number",
+        "Composite number"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is Odd number because numbers that end with 1, 3, 5, 7, or 9 in the units place are odd numbers. The other options (Even number, Prime number, Composite number) do not describe the property of ending with 3 in the units place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या इकाई के स्थान पर 3 से समाप्त होती है, तो यह किस प्रकार की संख्या है?",
+          "choices": [
+            "सम संख्या",
+            "विषम संख्या",
+            "अभाज्य संख्या",
+            "भाज्य संख्या"
+          ],
+          "solution": "सही उत्तर विषम संख्या है क्योंकि जिन संख्याओं के इकाई के स्थान पर 1, 3, 5, 7 या 9 होता है, वे विषम संख्याएं होती हैं। अन्य विकल्प (सम संख्या, अभाज्य संख्या, भाज्य संख्या) इकाई के स्थान पर 3 होने के गुण को नहीं बताते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या एकक स्थानी 3 ने संपत असेल, तर ती कोणत्या प्रकारची संख्या असेल?",
+          "choices": [
+            "सम संख्या",
+            "विषम संख्या",
+            "अभाज्य संख्या",
+            "भाज्य संख्या"
+          ],
+          "solution": "बरोबर उत्तर विषम संख्या आहे कारण एकक स्थानी 1, 3, 5, 7 किंवा 9 असलेल्या संख्या विषम संख्या आहेत. उरलेल्या विकल्पांमध्ये (सम संख्या, अभाज्य संख्या, भाज्य संख्या) एकक स्थानी 3 असलेल्या संख्यांच्या गुणधर्माचे वर्णन केलेले नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses even and odd numbers",
+        null,
+        "Misunderstands the definition of prime and composite numbers",
+        "Misunderstands the definition of prime and composite numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. The key is accurate, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number ends with 6 in the units place, what type of number is it?",
+      "choices": [
+        "Even number",
+        "Odd number",
+        "Prime number",
+        "Composite number"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Even number because numbers that end with 0, 2, 4, 6, or 8 in the units place are even numbers. The other options (Odd number, Prime number, Composite number) do not describe the property of ending with 6 in the units place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या इकाई के स्थान पर 6 से समाप्त होती है, तो यह किस प्रकार की संख्या है?",
+          "choices": [
+            "सम संख्या",
+            "विषम संख्या",
+            "अभाज्य संख्या",
+            "भाज्य संख्या"
+          ],
+          "solution": "सही उत्तर सम संख्या है क्योंकि जिन संख्याओं के इकाई के स्थान पर 0, 2, 4, 6 या 8 होता है, वे सम संख्याएं होती हैं। अन्य विकल्प (विषम संख्या, अभाज्य संख्या, भाज्य संख्या) इकाई के स्थान पर 6 होने के गुण को वर्णित नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses even and odd numbers",
+        "Misunderstands the definition of prime and composite numbers",
+        "Misunderstands the definition of prime and composite numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the mathematical definition of even numbers. The reasoning for the distractors is valid, as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 16,
+          "pageStart": 25,
+          "pageEnd": 28,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 17,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following numbers is greater than 5461 and less than 5463?",
+      "choices": [
+        "5460",
+        "5462",
+        "5464",
+        "5465"
+      ],
+      "answerIndex": 1,
+      "solution": "The number 5462 is greater than 5461 and less than 5463 because it is the only number that falls between them on the number line. 5460 is less than 5461, so it does not meet the condition. 5464 and 5465 are both greater than 5463, so they also do not fit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या 5461 से अधिक और 5463 से कम है?",
+          "choices": [
+            "5460",
+            "5462",
+            "5464",
+            "5465"
+          ],
+          "solution": "संख्या 5462, 5461 से अधिक और 5463 से कम है क्योंकि यह संख्या रेखा पर इनके बीच में है। 5460, 5461 से कम है, इसलिए इसकी शर्त पूरी नहीं होती। 5464 और 5465 दोनों ही 5463 से अधिक हैं, इसलिए ये भी फिट नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi numerical and mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the number just before the range",
+        null,
+        "Chooses the number just after the range",
+        "Chooses a number outside the range"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 5462, which is the only number between 5461 and 5463. The other options are either below or above the range, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the expanded form of a number is 9000 + 700 + 60 + 5, what is the number?",
+      "choices": [
+        "9765",
+        "9675",
+        "9756",
+        "9657"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 9000 + 700 + 60 + 5 results in 9765 because each term represents the value of a digit in its place. The other options rearrange the digits but do not match the place values given. 9765 correctly places 9 in the thousands, 7 in the hundreds, 6 in the tens, and 5 in the ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या का विस्तारित रूप 9000 + 700 + 60 + 5 है, तो संख्या क्या है?",
+          "choices": [
+            "9765",
+            "9675",
+            "9756",
+            "9657"
+          ],
+          "solution": "9000 + 700 + 60 + 5 को जोड़ने पर 9765 प्राप्त होता है क्योंकि प्रत्येक पद किसी अंक के स्थान के मान का प्रतिनिधित्व करता है। अन्य विकल्प अंकों को फिर से व्यवस्थित करते हैं लेकिन दिए गए स्थान मान के अनुरूप नहीं होते। 9765 सही रूप से 9 को हजारों, 7 को सैकड़ों, 6 को दहाई और 5 को इकाई में रखता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका संख्येचे विस्तारित रूप 9000 + 700 + 60 + 5 असल्यास, संख्या काय असेल?",
+          "choices": [
+            "9765",
+            "9675",
+            "9756",
+            "9657"
+          ],
+          "solution": "9000 + 700 + 60 + 5 जोडल्याने 9765 मिळतो कारण प्रत्येक पद अंकाच्या जागेचे मूल्य दर्शवते. इतर विकल्प अंकांची जागा बदलतात परंतु दिलेल्या जागेच्या मूल्यांसोबत जुळत नाहीत. 9765 योग्यरित्या 9 चे हजार, 7 चे शेकडा, 6 चे दहाचे आणि 5 चे एकक ठेवते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Correctly uses the digits but arranges them in the wrong order",
+        "Mixes up the hundreds and tens places",
+        "Mixes up the thousands and hundreds places"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 9765, as the expanded form 9000 + 700 + 60 + 5 directly adds to that. The author's reasoning for the distractors is valid and reflects common misconceptions about place value.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number has 7 thousands, 4 hundreds, 5 tens, and 6 units, which of the following is its expanded form?",
+      "choices": [
+        "7000 + 400 + 5 + 6",
+        "7000 + 40 + 50 + 6",
+        "7000 + 400 + 50 + 6",
+        "7000 + 400 + 5 + 60"
+      ],
+      "answerIndex": 2,
+      "solution": "The expanded form of a number is created by adding the value of each digit based on its place. For 7 thousands, 4 hundreds, 5 tens, and 6 units, the values are 7000, 400, 50, and 6, making the correct form 7000 + 400 + 50 + 6. The other options incorrectly represent the place values of the tens or hundreds digits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी संख्या में 7 हजार, 4 सैकड़ा, 5 दहाई और 6 इकाई हैं, तो निम्नलिखित में से कौन इसका विस्तारित रूप है?",
+          "choices": [
+            "7000 + 400 + 5 + 6",
+            "7000 + 40 + 50 + 6",
+            "7000 + 400 + 50 + 6",
+            "7000 + 400 + 5 + 60"
+          ],
+          "solution": "किसी संख्या का विस्तारित रूप उसके प्रत्येक अंक के स्थान के मूल्य को जोड़कर बनाया जाता है। 7 हजार, 4 सैकड़ा, 5 दहाई और 6 इकाई के लिए मूल्य 7000, 400, 50 और 6 हैं, जिससे सही रूप 7000 + 400 + 50 + 6 बनता है। अन्य विकल्प दहाई या सैकड़ा अंक के स्थान मूल्य को गलत तरीके से प्रस्तुत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'हजार' (thousand), 'सैकड़ा' (hundred), 'दहाई' (ten), and 'इकाई' (unit) are standard in Hindi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly writes 50 as 5",
+        "incorrectly writes 400 as 40",
+        null,
+        "Confuses the place value of tens and units, writing 50 as 5 and 60 as 6"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct expanded form is 7000 + 400 + 50 + 6. The author's solution is correct and matches the reasoning for the distractors.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a number has 4 in the thousands place, 0 in the hundreds place, 5 in the tens place, and 2 in the units place, what is the number?",
+      "choices": [
+        "4052",
+        "4502",
+        "4025",
+        "4520"
+      ],
+      "answerIndex": 0,
+      "solution": "According to the place values given, the number has 4 in the thousands place (4000), 0 in the hundreds place (0), 5 in the tens place (50), and 2 in the units place (2). Adding these gives 4052. The other options mix up the positions of the digits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "mr": {
+          "stem": "जर एक संख्या चार हजारांच्या स्थानावर 4, शेकडा स्थानावर 0, दहाच्या स्थानावर 5 आणि एककांच्या स्थानावर 2 असेल, तर ती संख्या कोणती आहे?",
+          "choices": [
+            "4052",
+            "4502",
+            "4025",
+            "4520"
+          ],
+          "solution": "दिलेल्या स्थान मूल्यांनुसार, संख्येचे हजारांचे स्थान 4 (4000), शेकडा स्थान 0 (0), दहाचे स्थान 5 (50) आणि एककांचे स्थान 2 (2) असते. यांची बेरीज करून 4052 मिळते. इतर विकल्पांमध्ये अंकांचे स्थान चुकून दिलेले असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for place values (हजारांचे स्थान, शेकडा स्थान, दहाचे स्थान, एककांचे स्थान). The correct answer (4052) is in the same position (option 1) as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mixes up the positions of the digits 5 and 2.",
+        "Mixes up the positions of the digits 0 and 5.",
+        "Mixes up the positions of the digits 4 and 5."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the place value interpretation. The correct number is 4052, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Playing with Numbers"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T11:07:38.774Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

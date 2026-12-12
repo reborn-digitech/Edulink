@@ -1,0 +1,753 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 4 — Multiplication and Division",
+  "name": "Multiplication and Division",
+  "slug": "balbharati-maths-5-multiplication-and-division",
+  "summary": "This chapter teaches how to multiply and divide numbers with and without remainders.",
+  "position": 4,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 4 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 4 - गुणा आणि भागाकार",
+      "summary": "या अध्यायात संख्यांचा गुणा आणि भागाकार करण्याचे शिकतो."
+    },
+    "mr": {
+      "name": "अध्याय 4 - गुणाकार आणि भागाकर",
+      "summary": "हा अध्याय संख्यांचा गुणाकार आणि भागाकर करण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:13:41.560Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the number being multiplied in a multiplication problem?",
+      "choices": [
+        "Multiplier",
+        "Product",
+        "Divisor",
+        "Multiplicand"
+      ],
+      "answerIndex": 3,
+      "solution": "The term used for the number being multiplied in a multiplication problem is 'multiplicand'. 'Multiplier' refers to the number that multiplies the other, 'product' is the result of the multiplication, and 'divisor' is related to division, not multiplication.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गुणन समस्या में गुणित करने वाली संख्या के लिए उपयोग किया जाने वाला शब्द क्या है?",
+          "choices": [
+            "गुणक",
+            "गुणनफल",
+            "भाजक",
+            "गुण्य"
+          ],
+          "solution": "गुणन समस्या में गुणित करने वाली संख्या के लिए उपयोग किया जाने वाला शब्द 'गुण्य' है। 'गुणक' वह संख्या है जो अन्य संख्या को गुणित करती है, 'गुणनफल' गुणन का परिणाम है, और 'भाजक' भाग के साथ संबंधित है, गुणन के साथ नहीं।",
+          "imageAlt": null,
+          "critique": "Hindi terms are standard mathematical terms used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गुणन करण्याच्या समस्येत गुणिले जाणारा संख्येला कोणत्या शब्दाने बोलायचे?",
+          "choices": [
+            "गुणक",
+            "गुणाकार",
+            "भाजक",
+            "गुणनीय"
+          ],
+          "solution": "गुणन करण्याच्या समस्येत गुणिले जाणारा संख्येला 'गुणनीय' असे म्हणतात. 'गुणक' हा दुसऱ्या संख्येला गुणणारा संख्या दर्शवतो, 'गुणाकार' हा गुणनाचा फलित असतो आणि 'भाजक' हा भागाकाराशी संबंधित असतो, गुणनाशी नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Marathi medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses multiplicand with multiplier",
+        "Refers to the result of the multiplication",
+        "Relates to division, not multiplication",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Multiplicand' (option 3), and the author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 21,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the total cost of uniforms for 754 students if one uniform costs 368 rupees?",
+      "choices": [
+        "2,77,472",
+        "2,77,480",
+        "2,77,475",
+        "2,77,468"
+      ],
+      "answerIndex": 0,
+      "solution": "The total cost is calculated by multiplying the number of students (754) by the cost of one uniform (368). This gives 754 × 368 = 2,77,472. The other options are incorrect because they differ from the correct product by small amounts, likely due to miscalculations during multiplication.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "754 छात्रों के लिए वॉर्मर की कुल कीमत क्या है यदि एक वॉर्मर की कीमत 368 रुपये है?",
+          "choices": [
+            "2,77,472",
+            "2,77,480",
+            "2,77,475",
+            "2,77,468"
+          ],
+          "solution": "कुल लागत की गणना छात्रों की संख्या (754) को एक वॉर्मर की कीमत (368) से गुणा करके की जाती है। इससे 754 × 368 = 2,77,472 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणनफल से छोटे अंतर द्वारा भिन्न होते हैं, जो गुणन में गलतियों के कारण हो सकते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "754 विद्यार्थ्यांसाठी एकूण वर्णमाला किंमत किती आहे जर एक वर्णमाला 368 रुपयांची असेल?",
+          "choices": [
+            "2,77,472",
+            "2,77,480",
+            "2,77,475",
+            "2,77,468"
+          ],
+          "solution": "एकूण खर्च विद्यार्थ्यांच्या संख्या (754) आणि एका वर्णमालेच्या किंमती (368) च्या गुणाकाराने गणला जातो. हे 754 × 368 = 2,77,472 देते. इतर विकल्प चुकीचे आहेत कारण ते खर्या गुणाकारापासून थोड्या अंतराने विस्थलित आहेत, जे गुणाकारादरम्यान चुकीच्या गणनेमुळे असू शकतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used for 'uniform' and 'cost'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding 10 to the correct answer due to a miscalculation in the final step",
+        "Subtracts 2 from the correct product",
+        "Adds 3 to the correct product"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2,77,472, which is the product of 754 × 368. The distractors are all off by small amounts, which matches common miscalculations during multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 21,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the total amount granted to a taluka if 154 students each received 5000 rupees?",
+      "choices": [
+        "7,70,000",
+        "7,70,005",
+        "7,70,010",
+        "7,70,015"
+      ],
+      "answerIndex": 0,
+      "solution": "The total amount is calculated by multiplying the number of students (154) by the amount each student received (5000). This gives 154 × 5000 = 7,70,000. The other options are incorrect because they differ from the correct product by small amounts, likely due to miscalculations during multiplication.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तालुका को कुल कितनी राशि दी गई अगर 154 छात्रों में प्रत्येक को 5000 रुपये मिले?",
+          "choices": [
+            "7,70,000",
+            "7,70,005",
+            "7,70,010",
+            "7,70,015"
+          ],
+          "solution": "कुल राशि की गणना छात्रों की संख्या (154) को प्रत्येक छात्र द्वारा प्राप्त राशि (5000) से गुणा करके की जाती है। इससे 154 × 5000 = 7,70,000 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणनफल से थोड़े अलग हैं, जो गुणा के दौरान गलती के कारण हो सकते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical formatting and terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "154 विद्यार्थींना प्रत्येकी 5000 रुपये दिले गेले असतील, तर एका तालुक्याला एकूण किती रक्कम देण्यात आली?",
+          "choices": [
+            "7,70,000",
+            "7,70,005",
+            "7,70,010",
+            "7,70,015"
+          ],
+          "solution": "एकूण रक्कम विद्यार्थ्यांच्या संख्येच्या (154) आणि प्रत्येक विद्यार्थ्याला दिलेल्या रकमेच्या (5000) गुणाकाराने काढली जाते. हे 154 × 5000 = 7,70,000 देते. इतर विकल्प चुकीचे आहेत कारण ते योग्य गुणाकारापासून थोड्या अंतराने विस्थलित असतात, जे गुणाकाराच्या चुकीमुळे असू शकतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical formatting and terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 5 to the correct product",
+        "Adds 10 to the correct product",
+        "Adds 15 to the correct product"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct calculation is 154 × 5000 = 7,70,000. The other options add small values (5, 10, 15) to the correct result, which matches the author's explanation of miscalculations.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 21,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If 35 kilograms of wheat cost 910 rupees, what is the rate of wheat per kilogram?",
+      "choices": [
+        "24 rupees",
+        "26 rupees",
+        "28 rupees",
+        "30 rupees"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the rate of wheat per kilogram, divide the total cost by the weight. 910 divided by 35 equals 26. The other options do not result from this calculation. 26 rupees is the correct rate because it is the exact quotient of 910 divided by 35.",
+      "checkExpr": "910/35",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 35 किलोग्राम गेहूं का मूल्य 910 रुपए है, तो गेहूं की कीमत प्रति किलोग्राम क्या है?",
+          "choices": [
+            "24 रुपए",
+            "26 रुपए",
+            "28 रुपए",
+            "30 रुपए"
+          ],
+          "solution": "गेहूं की कीमत प्रति किलोग्राम ज्ञात करने के लिए कुल मूल्य को भार से विभाजित करें। 910 को 35 से विभाजित करने पर 26 प्राप्त होता है। अन्य विकल्प इस गणना से प्राप्त नहीं होते। 26 रुपए सही कीमत है क्योंकि यह 910 को 35 से विभाजित करने पर प्राप्त शुद्ध भागफल है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "35 किलोग्राम गहूच्या किंमती 910 रुपये असतील, तर गहूची दर किलोग्रामानुसार किती असेल?",
+          "choices": [
+            "24 रुपये",
+            "26 रुपये",
+            "28 रुपये",
+            "30 रुपये"
+          ],
+          "solution": "गहूची दर किलोग्रामानुसार शोधण्यासाठी, एकूण किंमत वजननुसार भागा. 910 ला 35 ने भागल्यास 26 मिळते. इतर विकल्पांमधून ही गणना होत नाही. 26 रुपये ही बरोबर दर असेल कारण ती 910 ला 35 ने भागल्याचा बरोबर भागाकार आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the numbers instead of dividing",
+        null,
+        "Multiplies instead of dividing",
+        "Fails to divide correctly"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 26 rupees per kilogram, obtained by dividing 910 by 35. The author's solution is correct, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 22,
+          "pageStart": 29,
+          "pageEnd": 29,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 23,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How many rows of chillies did the farmer plant if he had 3360 seedlings and planted 32 in each row?",
+      "choices": [
+        "100 rows",
+        "105 rows",
+        "110 rows",
+        "115 rows"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the number of rows, divide the total number of seedlings by the number of seedlings per row: 3360 ÷ 32 = 105. The correct answer is 105 rows because it is the exact result of the division. 100 rows would leave many seedlings unused, while 110 and 115 rows would require more seedlings than available.",
+      "checkExpr": "3360/32",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसान ने यदि 3360 बीज लगाए और प्रत्येक पंक्ति में 32 लगाए, तो उसने कितनी पंक्तियां लगाईं?",
+          "choices": [
+            "100 पंक्तियां",
+            "105 पंक्तियां",
+            "110 पंक्तियां",
+            "115 पंक्तियां"
+          ],
+          "solution": "कुल बीजों की संख्या को प्रति पंक्ति बीजों की संख्या से विभाजित करके पंक्तियों की संख्या ज्ञात करें: 3360 ÷ 32 = 105। सही उत्तर 105 पंक्तियां है क्योंकि यह विभाजन का ठीक परिणाम है। 100 पंक्तियां बचे हुए बीज छोड़ देंगी, जबकि 110 और 115 पंक्तियां उपलब्ध बीजों से अधिक चाहेंगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology commonly found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शेतकऱ्याने 3360 बियाणे असलेले आणि प्रत्येक ओळीत 32 बियाणे लावलेले असल्यास, त्याने किती ओळी लावल्या?",
+          "choices": [
+            "100 ओळी",
+            "105 ओळी",
+            "110 ओळी",
+            "115 ओळी"
+          ],
+          "solution": "ओळींची संख्या शोधण्यासाठी, बियाण्यांची एकूण संख्या ओळीत लावलेल्या बियाण्यांच्या संख्येने भागा: 3360 ÷ 32 = 105. 105 ओळी हे बरोबर उत्तर आहे कारण हे भागाकाराचे अचूक परिणाम आहे. 100 ओळी लावल्यास बरेच बियाणे बाकी राहतील, तर 110 आणि 115 ओळी लावल्यास उपलब्ध बियाण्यांपेक्षा जास्त बियाणे लागतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for 'rows' and 'seedlings'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "divides 3360 by 33 instead of 32",
+        null,
+        "estimates 3360 ÷ 32 as 110",
+        "estimates 3360 ÷ 32 as 115"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 105 rows, as 3360 ÷ 32 = 105. The author's solution is correct, and the reasons for the distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 22,
+          "pageStart": 29,
+          "pageEnd": 29,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 23,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the total cost of 18 computers if one computer costs 27,540 rupees?",
+      "choices": [
+        "495,720",
+        "495,722",
+        "495,725",
+        "495,728"
+      ],
+      "answerIndex": 0,
+      "solution": "The total cost is calculated by multiplying the number of computers (18) by the cost of one computer (27,540). This gives 27,540 × 18 = 495,720. The other options are incorrect because they differ from the correct product by small amounts, likely due to miscalculations during multiplication.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "18 कंप्यूटरों की कुल कीमत क्या है यदि एक कंप्यूटर की कीमत 27,540 रुपये है?",
+          "choices": [
+            "495,720",
+            "495,722",
+            "495,725",
+            "495,728"
+          ],
+          "solution": "कुल कीमत की गणना कंप्यूटरों की संख्या (18) को एक कंप्यूटर की कीमत (27,540) से गुणा करके की जाती है। इससे 27,540 × 18 = 495,720 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे सही गुणनफल से छोटे अंतर द्वारा भिन्न होते हैं, जो गुणा के दौरान गणना त्रुटि के कारण हो सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate numerical and mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "18 कंप्यूटरची एकूण किंमत किती असेल जर एक कंप्यूटरची किंमत 27,540 रुपये असेल?",
+          "choices": [
+            "495,720",
+            "495,722",
+            "495,725",
+            "495,728"
+          ],
+          "solution": "एकूण किंमत कम्प्यूटरच्या संख्या (18) आणि एक कंप्यूटरच्या किंमती (27,540) च्या गुणाकाराने काढली जाते. हे 27,540 × 18 = 495,720 देते. इतर विकल्प चुकीचे असतात कारण ते योग्य गुणाकारापासून थोड्या अंतराने विस्थलित असतात, जे गुणाकारादरम्यान चुकीच्या गणनेमुळे असू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for 'computer' and 'rupees'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 2 to the correct product",
+        "Adds 5 to the correct product",
+        "Adds 8 to the correct product"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The calculation 27,540 × 18 = 495,720 is correct. The distractors are each 2, 5, and 8 more than the correct answer, which matches the author's explanation of small miscalculations.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 19,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 20,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 21,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the quotient when the smallest five-digit number is divided by the smallest four-digit number?",
+      "choices": [
+        "10",
+        "9",
+        "8",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "The smallest five-digit number is 10000 and the smallest four-digit number is 1000. Dividing 10000 by 1000 gives a quotient of 10. The other options are incorrect because they do not match the result of this division. The first option correctly reflects the quotient from the division.",
+      "checkExpr": "10000/1000",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सबसे छोटी पांच अंकीय संख्या को सबसे छोटी चार अंकीय संख्या से भाग देने पर भागफल क्या होता है?",
+          "choices": [
+            "10",
+            "9",
+            "8",
+            "7"
+          ],
+          "solution": "सबसे छोटी पांच अंकीय संख्या 10000 है और सबसे छोटी चार अंकीय संख्या 1000 है। 10000 को 1000 से भाग देने पर भागफल 10 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि इनका मान इस भागफल के साथ मेल नहीं खाता। पहला विकल्प भागफल के सही मान को दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्वात लहान पाच अंकीय संख्या लहान चार अंकीय संख्येने भागल्यास भागाकार किती असेल?",
+          "choices": [
+            "10",
+            "9",
+            "8",
+            "7"
+          ],
+          "solution": "सर्वात लहान पाच अंकीय संख्या 10000 आहे आणि सर्वात लहान चार अंकीय संख्या 1000 आहे. 10000 ला 1000 ने भागल्यास भागाकार 10 येतो. इतर विकल्प चुकीचे आहेत कारण ते या भागाकराच्या परिणामाशी मेळ बसत नाहीत. पहिला विकल्प भागाकराचा योग्य परिणाम दर्शवतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize the smallest numbers",
+        "Fails to divide correctly",
+        "Fails to understand the concept of quotient"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The smallest five-digit number is 10000 and the smallest four-digit number is 1000. Dividing 10000 by 1000 gives 10, which matches the correct answer. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 22,
+          "pageStart": 29,
+          "pageEnd": 29,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 23,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The contribution for a picnic was 65 rupees each. Altogether, 2925 rupees were collected. How many people paid for the picnic?",
+      "choices": [
+        "43 people",
+        "45 people",
+        "46 people",
+        "47 people"
+      ],
+      "answerIndex": 1,
+      "solution": "The total contribution was 2925 rupees, and each person contributed 65 rupees. To find the number of people, we divide 2925 by 65. 2925 ÷ 65 = 45. The option '44 people' is incorrect because it is one less than the actual number. '46' and '47' are higher than the actual result.",
+      "checkExpr": "2925/65",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पिकनिक के लिए योगदान 65 रुपये प्रति व्यक्ति था। कुल मिलाकर 2925 रुपये एकत्र किए गए। पिकनिक के लिए कितने लोगों ने योगदान दिया?",
+          "choices": [
+            "43 लोग",
+            "45 लोग",
+            "46 लोग",
+            "47 लोग"
+          ],
+          "solution": "कुल योगदान 2925 रुपये था, और प्रत्येक व्यक्ति ने 65 रुपये योगदान दिया। लोगों की संख्या ज्ञात करने के लिए, हम 2925 को 65 से विभाजित करते हैं। 2925 ÷ 65 = 45। विकल्प '44 लोग' गलत है क्योंकि यह वास्तविक संख्या से एक कम है। '46' और '47' वास्तविक परिणाम से अधिक हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 2), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पिकनिकसाठी योगदान 65 रुपये प्रति व्यक्ती होते. एकूण 2925 रुपये एकत्रित केले गेले. पिकनिकसाठी किती लोकांनी योगदान दिले?",
+          "choices": [
+            "43 लोक",
+            "45 लोक",
+            "46 लोक",
+            "47 लोक"
+          ],
+          "solution": "एकूण योगदान 2925 रुपये होते आणि प्रत्येक व्यक्तीने 65 रुपये योगदान दिले. लोकांची संख्या शोधण्यासाठी, आम्ही 2925 ला 65 ने भाग देतो. 2925 ÷ 65 = 45. ऑप्शन '44 लोक' अयोग्य आहे कारण हे खर्या संख्येपेक्षा एक कमी आहे. '46' आणि '47' ही खर्या परिणामापेक्षा जास्त आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils might subtract 65 from 2925 instead of dividing, leading to an incorrect result.",
+        null,
+        "Student divides 2925 by 65 but subtracts incorrectly, leading to an off-by-one error.",
+        "Thinking that 65 × 45 = 2925 and adding 2 to the quotient by mistake"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 45 people, as 2925 ÷ 65 = 45. The author's reasoning for the distractors aligns with common student misconceptions, such as subtraction instead of division, off-by-one errors, and miscalculating the multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 22,
+          "pageStart": 29,
+          "pageEnd": 29,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 23,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "4. Multiplication and Division"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:13:41.560Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

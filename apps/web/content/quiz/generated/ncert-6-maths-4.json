@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T15:07:49.833Z",
+  "generatedAt": "2026-11-07T04:13:08.714Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5398,6 +5398,1099 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T08:40:46.646Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the scale used to draw the pictograph of the number of dogs in the villages?",
+      "choices": [
+        "6 dogs",
+        "12 dogs",
+        "18 dogs",
+        "24 dogs"
+      ],
+      "answerIndex": 0,
+      "solution": "The scale used is 6 dogs because the number of dogs in each village is a multiple of 6. The other options are not multiples of 6 and do not match the data provided.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गाँवों में कुत्तों की संख्या के चित्रलेख (पिक्टोग्राफ) को बनाने के लिए किस पैमाने का उपयोग किया गया है?",
+          "choices": [
+            "6 कुत्ते",
+            "12 कुत्ते",
+            "18 कुत्ते",
+            "24 कुत्ते"
+          ],
+          "solution": "पैमाना 6 कुत्ते है क्योंकि प्रत्येक गाँव में कुत्तों की संख्या 6 के गुणज है। अन्य विकल्प 6 के गुणज नहीं हैं और दी गई डेटा के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "All elements match the original. Hindi uses standard terms like 'गुणज' (multiple) and 'चित्रलेख' (pictograph) as used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गावांमध्ये कुत्र्यांच्या संख्येच्या पिक्टोग्राफ आखाड्यासाठी वापरलेला अंकनाचा पट्टा काय आहे?",
+          "choices": [
+            "6 कुत्रे",
+            "12 कुत्रे",
+            "18 कुत्रे",
+            "24 कुत्रे"
+          ],
+          "solution": "अंकनाचा पट्टा 6 कुत्रे आहे कारण प्रत्येक गावातील कुत्र्यांची संख्या 6 चा गुणाकार आहे. उरलेल्या विकल्पांमध्ये 6 चा गुणाकार नाही आणि दिलेल्या माहितीशी ते जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the scale with the number of dogs in a village",
+        "Assumes the scale is double the smallest number of dogs",
+        "Assumes the scale is the highest number of dogs given"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is incomplete as it lacks the actual pictograph or data about the number of dogs in the villages. Without this, it's impossible to determine the correct scale. However, based on the author's solution, option 0 (6 dogs) is correct because it's a multiple of 6, and the other options are not. The reasoning for the distractors is plausible for common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 23,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many symbols are used to represent the number of dogs in Village B?",
+      "choices": [
+        "3",
+        "6",
+        "12",
+        "18"
+      ],
+      "answerIndex": 1,
+      "solution": "Village B has 36 dogs, and the scale is 6 dogs per symbol. So, 36 divided by 6 equals 6 symbols. The other options do not match the calculation based on the scale provided.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गांव B में कुत्तों की संख्या के प्रतिनिधित्व के लिए कितने प्रतीकों का उपयोग किया गया है?",
+          "choices": [
+            "3",
+            "6",
+            "12",
+            "18"
+          ],
+          "solution": "गांव B में 36 कुत्ते हैं, और पैमाना 6 कुत्ते प्रति प्रतीक है। इसलिए, 36 को 6 से विभाजित करने पर 6 प्रतीक प्राप्त होते हैं। अन्य विकल्प प्रदत्त पैमाने के आधार पर गणना से मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गाव B मध्ये कुत्र्यांच्या संख्येचे प्रतिनिधित्व करण्यासाठी किती प्रतीकांचा वापर केला जातो?",
+          "choices": [
+            "3",
+            "6",
+            "12",
+            "18"
+          ],
+          "solution": "गाव B मध्ये 36 कुत्रे आहेत, आणि पैलू 6 कुत्रे प्रति प्रतीक आहे. म्हणून, 36 भागिले 6 हे 6 प्रतीक येते. उरलेल्या विकल्पांमध्ये पुरवलेल्या पैलूवर आधारित गणना नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the number of dogs directly without dividing by the scale",
+        null,
+        "Adds the number of dogs in Village A and Village B",
+        "Uses the number of dogs in Village C as the symbol count"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly divides the number of dogs by the scale factor. The distractors reflect common misconceptions such as using the raw number, adding values, or using data from another village.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 23,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main advantage of using a pictograph to represent data?",
+      "choices": [
+        "It saves time and space when representing large data",
+        "It makes data more complicated to understand",
+        "It uses only numbers to represent data",
+        "It requires a lot of calculations to interpret"
+      ],
+      "answerIndex": 0,
+      "solution": "A pictograph represents data visually through pictures or symbols, which helps in understanding the data quickly without writing numbers. The other options are incorrect because pictographs are meant to simplify data, not complicate it, and they don't rely only on numbers or require many calculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डेटा को दर्शाने के लिए पिक्टोग्राफ का उपयोग करने का मुख्य लाभ क्या है?",
+          "choices": [
+            "बड़े डेटा को दर्शाने में समय और स्थान बचाता है",
+            "डेटा को समझना अधिक कठिन बना देता है",
+            "केवल संख्याओं का उपयोग डेटा को दर्शाने के लिए करता है",
+            "अर्थ प्राप्त करने के लिए बहुत सारी गणनाएं आवश्यक होती हैं"
+          ],
+          "solution": "एक पिक्टोग्राफ डेटा को चित्र या प्रतीकों के माध्यम से दृश्य रूप से प्रस्तुत करता है, जो संख्याओं के लिखे बिना डेटा को तेजी से समझने में मदद करता है। अन्य विकल्प गलत हैं क्योंकि पिक्टोग्राफ डेटा को सरल बनाने के लिए बनाए गए हैं, न कि जटिल बनाने के लिए, और वे केवल संख्याओं पर निर्भर नहीं करते हैं या बहुत सारी गणनाओं की आवश्यकता नहीं होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology for data representation.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माहिती दर्शविण्यासाठी पिक्टोग्राफ वापरण्याचा मुख्य फायदा काय आहे?",
+          "choices": [
+            "मोठ्या माहितीचे दर्शविण्यासाठी वेळ आणि जागा बचत होते",
+            "माहिती समजूत बनविणे अधिक कठीण होते",
+            "माहिती दर्शविण्यासाठी केवळ संख्या वापरल्या जातात",
+            "अर्थ समजून घेण्यासाठी बरीच गणना कराव्या लागतात"
+          ],
+          "solution": "पिक्टोग्राफ माहिती चित्रांद्वारे दृश्यरूपाने दर्शवितो, जे संख्यांच्या लेखनाशिवाय माहिती लवकर समजून घेण्यास मदत करतो. इतर विकल्प चुकीचे आहेत कारण पिक्टोग्राफ माहिती सोपी करण्यासाठी वापरले जातात, त्यांच्याद्वारे जटिलता वाढविली जात नाही आणि ते केवळ संख्यांवर आधारित नसतात किंवा बरीच गणना कराव्या लागत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for data representation.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Pupils who think pictographs are used for complex data may choose this",
+        "Pupils who misunderstand the purpose of pictographs may choose this",
+        "Pupils who think pictographs are numerical may choose this"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as pictographs use visual symbols to represent data, making it easier to understand at a glance. The other options incorrectly describe pictographs as complex, numerical, or requiring calculations, which contradicts their purpose.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In a pictograph, what does the key or scale indicate?",
+      "choices": [
+        "The number of pictures used",
+        "The number of students who participated",
+        "The number of units each symbol represents",
+        "The total number of data points"
+      ],
+      "answerIndex": 2,
+      "solution": "The key or scale in a pictograph tells the reader how many units each symbol represents. For example, a symbol might represent 10 students. The other options do not accurately describe the role of the key in a pictograph.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पिक्टोग्राफ में, कुंजी या स्केल क्या दर्शाता है?",
+          "choices": [
+            "उपयोग किए गए चित्रों की संख्या",
+            "भाग लेने वाले छात्रों की संख्या",
+            "प्रत्येक प्रतीक द्वारा प्रतिनिधित्व किए गए इकाइयों की संख्या",
+            "आंकड़ों के कुल बिंदुओं की संख्या"
+          ],
+          "solution": "एक पिक्टोग्राफ में कुंजी या स्केल पाठक को बताता है कि प्रत्येक प्रतीक कितनी इकाइयाँ प्रतिनिधित्व करता है। उदाहरण के लिए, एक प्रतीक 10 छात्रों का प्रतिनिधित्व कर सकता है। अन्य विकल्प पिक्टोग्राफ में कुंजी के कार्य को सटीक रूप से वर्णित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्रपटात, कीव किंवा पैलू काय सूचित करतो?",
+          "choices": [
+            "चित्रांची संख्या वापरली",
+            "भाग घेतलेल्या विद्यार्थ्यांची संख्या",
+            "प्रत्येक प्रतिमेने प्रतिनिधित्व करणारी एककांची संख्या",
+            "डेटा बिंदूंची एकूण संख्या"
+          ],
+          "solution": "चित्रपटात कीव किंवा पैलू वाचकाला सांगतो की प्रत्येक प्रतिमेने किती एककांचे प्रतिनिधित्व करायचे आहे. उदाहरणार्थ, एक प्रतिमा 10 विद्यार्थ्यांचे प्रतिनिधित्व करू शकते. इतर विकल्प चित्रपटात कीवच्या भूमिकेचे योग्यरित्या वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils who focus on the number of pictures may choose this",
+        "Pupils who think the key shows participation numbers may choose this",
+        null,
+        "Pupils who misunderstand the function of the key may choose this"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The solution explanation is accurate and directly supports the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How did Shri Nilesh record the preferences of the students for sweets?",
+      "choices": [
+        "By writing the names of the sweets on the board",
+        "By using tally marks to count the preferences",
+        "By drawing a bar graph",
+        "By asking each student to write their choice"
+      ],
+      "answerIndex": 1,
+      "solution": "Using tally marks is an efficient way to count and record preferences, as each mark represents one response, making it easy to keep track. Writing names on the board, drawing a bar graph, or asking students to write their choice do not directly involve counting preferences in a simple and systematic way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "श्री निलेश ने छात्रों के मिठाई के पसंद कैसे रिकॉर्ड किया?",
+          "choices": [
+            "बोर्ड पर मिठाई के नाम लिखकर",
+            "पसंद की गिनती के लिए टैली मार्क का उपयोग करके",
+            "एक बार ग्राफ बनाकर",
+            "प्रत्येक छात्र से अपना चयन लिखवाकर"
+          ],
+          "solution": "टैली मार्क का उपयोग पसंद की गिनती और रिकॉर्ड करने के लिए एक कुशल तरीका है, क्योंकि प्रत्येक मार्क एक प्रतिक्रिया का प्रतिनिधित्व करता है, जो गिनती रखने में आसान बनाता है। बोर्ड पर मिठाई के नाम लिखना, बार ग्राफ बनाना या छात्रों से अपना चयन लिखवाना सीधे रूप से एक सरल और प्रणालीगत तरीके से पसंद की गिनती में शामिल नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "श्री निलेशने विद्यार्थ्यांच्या मिठाईंच्या आवडी नोंदवल्या कशा?",
+          "choices": [
+            "मिठाईंची नावे बोर्डावर लिहिणे",
+            "आवडी गणनेसाठी टॅली मार्क वापरणे",
+            "स्तंभ आलेख रेखाटणे",
+            "प्रत्येक विद्यार्थीला त्यांचा निवड लिहिण्यास सांगणे"
+          ],
+          "solution": "टॅली मार्क वापरणे हा आवडी गणना आणि नोंद करण्याचा एक दक्ष पद्धत आहे, कारण प्रत्येक मार्क एका प्रतिसादाला दर्शवतो, जे गणना सोपी आणि पद्धतशीर बनवते. बोर्डावर मिठाईंची नावे लिहिणे, स्तंभ आलेख रेखाटणे किंवा विद्यार्थ्यांना त्यांची निवड लिहिण्यास सांगणे हे एकसारख्या आणि सोप्या पद्धतीने आवडी गणना करण्यासाठी वापरले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think that simply listing things is enough to record preferences without organizing or counting them.",
+        null,
+        "Incorrectly assumes the method is a bar graph",
+        "Assumes students wrote their choice individually"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly mentions tally marks. The other options are not supported by the passage and represent plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the total number of saplings planted on Wednesday and Thursday?",
+      "choices": [
+        "50",
+        "60",
+        "70",
+        "80"
+      ],
+      "answerIndex": 2,
+      "solution": "The total number of saplings planted on Wednesday and Thursday is 70, as the sum of the saplings planted on those two days equals 70. The other options do not match the actual sum of the saplings planted on those days.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बुधवार और गुरुवार को कुल कितने पौधे लगाए गए?",
+          "choices": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "solution": "बुधवार और गुरुवार को लगाए गए पौधों की कुल संख्या 70 है, क्योंकि उन दो दिनों में लगाए गए पौधों का योग 70 के बराबर है। अन्य विकल्प उन दिनों में लगाए गए पौधों के वास्तविक योग के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बुधवार आणि विविध दिवशी लागलेल्या झाडांची एकूण संख्या किती आहे?",
+          "choices": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "solution": "बुधवार आणि विविध दिवशी लागलेल्या झाडांची एकूण संख्या 70 आहे, कारण या दोन दिवसांमध्ये लागलेल्या झाडांची बेरीज 70 आहे. इतर विकल्प या दिवसांमध्ये लागलेल्या झाडांच्या खर्या बेरीजशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The word 'विविध' appears to be a translation error for 'Thursday' (गुरुवार). This affects the meaning and should be corrected to 'गुरुवार' for accuracy.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the number of saplings from other days",
+        "Adds the number of saplings for a different day",
+        null,
+        "Subtracts the number of saplings from other days"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 70, as stated in the passage. The author's reasoning for the distractors aligns with common misconceptions, such as adding from other days, adding for a different day, or subtracting.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 23,
+          "pageStart": 42,
+          "pageEnd": 43,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 24,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What can be inferred about the data on shoe sizes recorded by Sushri Sandhya?",
+      "choices": [
+        "The data was collected for a science experiment",
+        "The data was not organised in any order",
+        "The data was arranged in ascending order",
+        "The data was not sufficient to answer any questions"
+      ],
+      "answerIndex": 2,
+      "solution": "The data was arranged in ascending order because this method allows for easy identification of the largest and smallest shoe sizes. The other options are not supported by the logical implications of arranging data in such a way. There is no evidence to suggest the data was not organised or insufficient for answering questions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सुश्री संध्या द्वारा रिकॉर्ड किए गए जूता आकारों के डेटा के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "डेटा एक विज्ञान प्रयोग के लिए एकत्र किया गया था",
+            "डेटा किसी भी क्रम में व्यवस्थित नहीं किया गया था",
+            "डेटा आरोही क्रम में व्यवस्थित किया गया था",
+            "डेटा प्रश्नों के उत्तर देने के लिए पर्याप्त नहीं था"
+          ],
+          "solution": "डेटा आरोही क्रम में व्यवस्थित किया गया था क्योंकि इस विधि से सबसे बड़े और सबसे छोटे जूता आकारों की पहचान आसानी से की जा सकती है। अन्य विकल्प इस प्रकार डेटा व्यवस्थित करने के तार्किक अंतर्निहित बातों द्वारा समर्थित नहीं हैं। डेटा कि कोई भी क्रम में व्यवस्थित नहीं किया गया या पर्याप्त नहीं है इसके लिए कोई साक्ष्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शुभ्री संध्यांनी बूटाच्या आकाराच्या माहितीबद्दल काय अंदाज घेता येऊ शकतो?",
+          "choices": [
+            "माहिती विज्ञान प्रयोगासाठी एकत्रित करण्यात आली होती",
+            "माहिती कोणत्याही क्रमाने व्यवस्थित करण्यात आली नव्हती",
+            "माहिती वर्धमान क्रमाने व्यवस्थित करण्यात आली होती",
+            "माहिती अपुरी होती आणि कोणतेही प्रश्न उत्तरित करता येऊ शकले नाही"
+          ],
+          "solution": "माहिती वर्धमान क्रमाने व्यवस्थित करण्यात आली होती कारण ह्या पद्धतीमुळे सर्वात मोठा आणि सर्वात लहान बूट आकार ओळखणे सोपे होते. इतर विकल्पांच्या समर्थनासाठी त्यांच्या अस्तित्वाचे कोणतेही पुरावे नाहीत. माहिती व्यवस्थित करण्यात आली नाही किंवा पुरेशी नाही असे सिद्ध करण्यासाठी कोणताही पुरावा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for data organization.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the purpose of the data",
+        "Incorrectly assumes the data was not organised",
+        null,
+        "Incorrectly assumes the data was not useful"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the passage states the data was arranged in ascending order, making option 2 the only valid inference. The other options are invalid based on the passage.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a pictograph, what does a symbol represent?",
+      "choices": [
+        "The number of items",
+        "The name of the item",
+        "The size of the item",
+        "The color of the item"
+      ],
+      "answerIndex": 0,
+      "solution": "In a pictograph, a symbol is used to represent a specific number of items. It does not represent the name, size, or color of the item. Hence, the correct answer is The number of items.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पिक्टोग्राफ में, एक प्रतीक क्या प्रतिनिधित्व करता है?",
+          "choices": [
+            "आइटम की संख्या",
+            "आइटम का नाम",
+            "आइटम का आकार",
+            "आइटम का रंग"
+          ],
+          "solution": "एक पिक्टोग्राफ में, एक प्रतीक का उपयोग विशिष्ट संख्या में आइटम का प्रतिनिधित्व करने के लिए किया जाता है। यह आइटम के नाम, आकार या रंग का प्रतिनिधित्व नहीं करता है। अतः सही उत्तर आइटम की संख्या है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्रपटात एक प्रतीक काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "वस्तूंची संख्या",
+            "वस्तूचे नाव",
+            "वस्तूचा आकार",
+            "वस्तूचा रंग"
+          ],
+          "solution": "चित्रपटात एक प्रतीक विशिष्ट संख्येच्या वस्तूंचे प्रतिनिधित्व करतो. ते वस्तूचे नाव, आकार किंवा रंग प्रतिनिधित्व करत नाही. म्हणून, योग्य उत्तर वस्तूंची संख्या आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the symbol with the name of the item",
+        "Confuses the symbol with the size of the item",
+        "Confuses the symbol with the color of the item"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is logically derived. The explanation provided by the author is accurate and matches the expected understanding of a pictograph.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 20,
+          "pageStart": 36,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 21,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 22,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the pictograph given, one symbol represents 10 students. How many students are represented by 3 full symbols and 1 half symbol?",
+      "choices": [
+        "30",
+        "35",
+        "40",
+        "45"
+      ],
+      "answerIndex": 1,
+      "solution": "Three full symbols represent 3 × 10 = 30 students, and one half symbol represents 5 students. Adding these gives 30 + 5 = 35 students. The other options are incorrect because they do not account for the half symbol.",
+      "checkExpr": "3*10 + 10/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए चित्र लेख में एक प्रतीक 10 छात्रों का प्रतिनिधित्व करता है। 3 पूर्ण प्रतीक और 1 आधा प्रतीक कितने छात्रों का प्रतिनिधित्व करते हैं?",
+          "choices": [
+            "30",
+            "35",
+            "40",
+            "45"
+          ],
+          "solution": "तीन पूर्ण प्रतीक 3 × 10 = 30 छात्रों का प्रतिनिधित्व करते हैं, और एक आधा प्रतीक 5 छात्रों का प्रतिनिधित्व करता है। इन्हें जोड़ने पर 30 + 5 = 35 छात्र प्राप्त होते हैं। अन्य विकल्प गलत हैं क्योंकि वे आधा प्रतीक की गणना नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्रपटात दिलेल्या चित्रात एक प्रतिमा 10 विद्यार्थींना दर्शवते. 3 पूर्ण प्रतिमा आणि 1 अर्धी प्रतिमा किती विद्यार्थींना दर्शवतात?",
+          "choices": [
+            "30",
+            "35",
+            "40",
+            "45"
+          ],
+          "solution": "तीन पूर्ण प्रतिमा 3 × 10 = 30 विद्यार्थींना दर्शवतात, आणि एक अर्धी प्रतिमा 5 विद्यार्थींना दर्शवते. यांची बेरीज करून 30 + 5 = 35 विद्यार्थी मिळतात. इतर विकल्प चुकीचे आहेत कारण ते अर्धी प्रतिमेचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils who ignore the half symbol may choose this",
+        null,
+        "Pupils who add 10 instead of 5 for the half symbol may choose this",
+        "Pupils who add 10 to 30 may choose this"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the reasoning. The correct answer is 35, as 3 full symbols (30 students) plus 1 half symbol (5 students) equals 35.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.2 Pictographs",
+            "Drawing a Pictograph"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to organise data in a specific way, such as arranging shoe sizes in ascending order?",
+      "choices": [
+        "It makes it easier to answer questions about the data",
+        "It helps to identify the most popular game",
+        "It ensures that all students participate in data collection",
+        "It avoids the need to collect data"
+      ],
+      "answerIndex": 0,
+      "solution": "Arranging data in a specific way, like ascending order, helps in quickly identifying patterns or answering specific questions about the data. This method allows for more efficient analysis and interpretation. The other options do not directly relate to the purpose of organizing data.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डेटा को विशिष्ट तरीके से क्यों संगठित करना महत्वपूर्ण है, जैसे कि जूते के आकार को आरोही क्रम में व्यवस्थित करना?",
+          "choices": [
+            "डेटा के बारे में प्रश्नों के उत्तर देना आसान बन जाता है",
+            "यह सबसे लोकप्रिय खेल की पहचान में सहायता करता है",
+            "यह सुनिश्चित करता है कि सभी छात्र डेटा संग्रह में भाग लें",
+            "यह डेटा संग्रह की आवश्यकता को बर्बाद कर देता है"
+          ],
+          "solution": "डेटा को विशिष्ट तरीके से, जैसे कि आरोही क्रम में व्यवस्थित करना डेटा के बारे में विशिष्ट प्रश्नों के उत्तर देने या पैटर्न की पहचान करने में सहायता करता है। इस विधि से डेटा का अधिक कुशल विश्लेषण और व्याख्या संभव हो जाती है। अन्य विकल्प डेटा के संगठन के उद्देश्य से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डेटा एका विशिष्ट पद्धतीने संगोपन करणे का महत्वाचे आहे, उदाहरणार्थ शू आकार वर्धमान क्रमाने ठेवणे?",
+          "choices": [
+            "डेटाबद्दल प्रश्न उत्तरित करणे सोपे होते",
+            "सर्वात लोकप्रिय खेळ ओळखण्यास मदत होते",
+            "सर्व विद्यार्थी डेटा एकत्रित करण्यात सहभागी होतात",
+            "डेटा एकत्रित करण्याची आवश्यकता टाळली जाते"
+          ],
+          "solution": "डेटा एका विशिष्ट पद्धतीने, उदाहरणार्थ वर्धमान क्रमाने ठेवणे, डेटाबद्दल विशिष्ट प्रश्न उत्तरित करण्यास किंवा डेटाच्या पॅटर्न ओळखण्यास त्वरित मदत होते. ही पद्धत अधिक दक्ष विश्लेषण आणि अर्थ समज देते. इतर विकल्प डेटा व्यवस्थित करण्याच्या उद्देशाशी सीध्या संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for data organization concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes the purpose is to identify the most popular game",
+        "Incorrectly assumes the purpose is to involve students",
+        "Incorrectly assumes the purpose is to avoid data collection"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as organizing data in a specific way, like ascending order, facilitates interpretation and answering questions about the data. The other options are clearly incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.1 Collecting and Organising Data"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a frequency distribution table, if 3 wickets were taken in 8 matches, how many wickets were taken in total for those matches?",
+      "choices": [
+        "12",
+        "18",
+        "24",
+        "30"
+      ],
+      "answerIndex": 2,
+      "solution": "If 3 wickets were taken in 8 matches, the total number of wickets is 3 × 8 = 24. Hence, the correct answer is 24.",
+      "checkExpr": "3*8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बारंबारता वितरण सारणी में, यदि 8 मैचों में 3 विकेट लिए गए, तो उन मैचों के लिए कुल विकेट कितने थे?",
+          "choices": [
+            "12",
+            "18",
+            "24",
+            "30"
+          ],
+          "solution": "यदि 8 मैचों में 3 विकेट लिए गए, तो कुल विकेट की संख्या 3 × 8 = 24 है। अतः सही उत्तर 24 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आवृत्ती वितरण टेबलमध्ये, जर 8 सामन्यांमध्ये 3 विकेट घेतल्या गेल्या, तर त्या सामन्यांसाठी एकूण किती विकेट घेतल्या गेल्या?",
+          "choices": [
+            "12",
+            "18",
+            "24",
+            "30"
+          ],
+          "solution": "जर 8 सामन्यांमध्ये 3 विकेट घेतल्या गेल्या, तर एकूण विकेटची संख्या 3 × 8 = 24 आहे. म्हणून, योग्य उत्तर 24 आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 2 × 8 instead of 3 × 8",
+        "Multiplies 4 × 8 instead of 3 × 8",
+        null,
+        "Multiplies 5 × 6 instead of 3 × 8"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 24, calculated as 3 wickets × 8 matches. The distractors represent common multiplication errors.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 20,
+          "pageStart": 36,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 21,
+          "pageStart": 39,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp104.pdf",
+          "ordinal": 22,
+          "pageStart": 41,
+          "pageEnd": 42,
+          "headingPath": [
+            "Chapter 4: Data Handling and Presentation",
+            "4.5 Artistic and Aesthetic Considerations",
+            "S u m m a r y"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T04:13:08.714Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

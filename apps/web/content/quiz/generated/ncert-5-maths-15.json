@@ -1,0 +1,241 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 15 — Data Through Pictures",
+  "name": "Data Through Pictures",
+  "slug": "maths-5-data-through-pictures",
+  "summary": "This chapter teaches how to represent and understand data using pictures and simple charts.",
+  "position": 15,
+  "source": "generated against NCERT Mathematics, Class 5, chapter 15 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 15 - चित्रों द्वारा डेटा",
+      "summary": "इस अध्याय में चित्रों और सरल चार्ट के माध्यम से डेटा के प्रतिनिधित्व और समझ के बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 15 - चित्रांमार्फत डेटा",
+      "summary": "हा अध्याय चित्रांमार्फत आकडेमाप आणि सोपे चार्ट वापरून डेटा कसा प्रतिनिधित्व करायचा आणि समजायचा याबद्दल शिकवतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Math-Mela",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-13T00:13:25.904Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 3,
+      "stem": "If one icon represents 5 toys, how many icons would be needed to represent 25 toys?",
+      "choices": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "If one icon represents 5 toys, then 25 toys would need 25 ÷ 5 = 5 icons. The other options are incorrect because they do not divide 25 by 5 correctly.",
+      "checkExpr": "25/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक प्रतीक 5 खिलौनों का प्रतिनिधित्व करता है, तो 25 खिलौनों का प्रतिनिधित्व करने के लिए कितने प्रतीकों की आवश्यकता होगी?",
+          "choices": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "solution": "यदि एक प्रतीक 5 खिलौनों का प्रतिनिधित्व करता है, तो 25 खिलौनों के लिए 25 ÷ 5 = 5 प्रतीकों की आवश्यकता होगी। अन्य विकल्प गलत हैं क्योंकि वे 25 को 5 से सही से विभाजित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक चिन्ह 5 खेळणींना दर्शवत असेल, तर 25 खेळणींना दर्शवण्यास किती चिन्हांची आवश्यकता असेल?",
+          "choices": [
+            "5",
+            "6",
+            "4",
+            "7"
+          ],
+          "solution": "जर एक चिन्ह 5 खेळणींना दर्शवत असेल, तर 25 खेळणींसाठी 25 ÷ 5 = 5 चिन्हांची आवश्यकता असेल. इतर विकल्प चुकीचे आहेत कारण ते 25 ला 5 ने भागले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terms for 'icon' and 'toys'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 5 to 25 instead of dividing",
+        "Adds 1 to the correct answer",
+        "Subtracts 1 from the correct answer"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, and the reasoning aligns with a common misconception where students might add instead of divide, or adjust the correct answer by 1.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures",
+            "Day in My Life"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures",
+            "Day in My Life"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:13:25.904Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If Joseph Uncle uses a scale of 1 icon = 10 items, how many icons would represent 50 toys?",
+      "choices": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answerIndex": 0,
+      "solution": "If 1 icon represents 10 items, then to find how many icons represent 50 toys, divide 50 by 10, which equals 5. The correct answer is 5 because it accurately reflects the scale. The other options do not result from dividing 50 by 10.",
+      "checkExpr": "50/10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर जोसेफ अंकल 1 प्रतीक = 10 वस्तुएं के पैमाने का उपयोग करते हैं, तो 50 खिलौनों का प्रतिनिधित्व करने वाले कितने प्रतीक होंगे?",
+          "choices": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "solution": "अगर 1 प्रतीक 10 वस्तुओं का प्रतिनिधित्व करता है, तो 50 खिलौनों के लिए कितने प्रतीक होंगे, इसकी गणना करने के लिए 50 को 10 से विभाजित करें, जो 5 के बराबर होता है। सही उत्तर 5 है क्योंकि यह पैमाने को सही ढंग से प्रतिबिंबित करता है। अन्य विकल्प 50 को 10 से विभाजित करने पर नहीं आते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जोसेफ अंकल जर 1 इकॉन = 10 वस्तुंच्या पैकी वापरतात, तर 50 खेळणींचे प्रतिनिधित्व करणाऱ्या किती इकॉन असतील?",
+          "choices": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "solution": "जर 1 इकॉन 10 वस्तुंचे प्रतिनिधित्व करतो, तर 50 खेळणींचे प्रतिनिधित्व करणाऱ्या इकॉनची संख्या शोधण्यासाठी 50 ला 10 ने भागायला हवे, जे 5 च्या बरोबर होते. योग्य उत्तर 5 आहे कारण ते पैकी अचूक असते. इतर उत्तरे 50 ला 10 ने भागण्याच्या परिणामापासून नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the scale and calculates 50 / 5 = 10",
+        "Adds 50 + 10 = 60 and divides by 10",
+        "Multiplies 50 by 10 and divides by 5"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The question is straightforward, and the reasoning is sound. The distractors reflect plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures",
+            "Day in My Life"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm115.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 15: Data Through Pictures",
+            "Day in My Life"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-13T00:13:25.904Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

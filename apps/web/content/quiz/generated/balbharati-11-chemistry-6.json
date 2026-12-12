@@ -1,0 +1,1487 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 6 — Redox Reactions",
+  "name": "Redox Reactions",
+  "slug": "balbharati-chemistry-11-redox-reactions",
+  "summary": "Redox reactions involve the transfer of electrons between substances, causing oxidation and reduction.",
+  "position": 6,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 6 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 6 - ऑक्सीकरण अपचयन अभिक्रियाएं",
+      "summary": "ऑक्सीकरण अपचयन अभिक्रियाएं इलेक्ट्रॉन के स्थानांतरण के कारण होती हैं, जिससे ऑक्सीकरण और अपचयन होता है।"
+    },
+    "mr": {
+      "name": "अध्याय 6 - ऑक्सीकरण आणि अपचयन प्रतिक्रिया",
+      "summary": "ऑक्सीकरण आणि अपचयन प्रतिक्रिया इलेक्ट्रॉनच्या हस्तांतरणामुळे होतात, ज्यामुळे ऑक्सीकरण आणि अपचयन होते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T15:07:13.252Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is not an example of a redox reaction?",
+      "choices": [
+        "CuO + H → Cu + H2O",
+        "1: Fe2O3 + 3CO → 2Fe + 3CO2",
+        "2: 2K + F2 → 2KF",
+        "BaCl2 + H2SO4 → BaSO4 + 2HCl"
+      ],
+      "answerIndex": 3,
+      "solution": "The reaction BaCl2 + H2SO4 → BaSO4 + 2HCl is a double displacement reaction, not a redox reaction, as there is no change in oxidation states of any element. The other reactions involve a change in oxidation states, making them redox reactions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन ऑक्सीकरण-अपचयन अभिक्रिया का उदाहरण नहीं है?",
+          "choices": [
+            "CuO + H → Cu + H2O",
+            "Fe2O3 + 3CO → 2Fe + 3CO2",
+            "2K + F2 → 2KF",
+            "BaCl2 + H2SO4 → BaSO4 + 2HCl"
+          ],
+          "solution": "अभिक्रिया BaCl2 + H2SO4 → BaSO4 + 2HCl एक द्विस्थानांतरण अभिक्रिया है, ऑक्सीकरण-अपचयन अभिक्रिया नहीं है, क्योंकि किसी भी तत्व के ऑक्सीकरण अंक में कोई परिवर्तन नहीं होता है। अन्य अभिक्रियाएं ऑक्सीकरण अंक में परिवर्तन के कारण ऑक्सीकरण-अपचयन अभिक्रियाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता ऑक्सीकरण-अपचयन अभिक्रियेचा उदाहरण नाही?",
+          "choices": [
+            "CuO + H → Cu + H2O",
+            "Fe2O3 + 3CO → 2Fe + 3CO2",
+            "2K + F2 → 2KF",
+            "BaCl2 + H2SO4 → BaSO4 + 2HCl"
+          ],
+          "solution": "BaCl2 + H2SO4 → BaSO4 + 2HCl अभिक्रिया द्विविस्थापन अभिक्रिया आहे, ऑक्सीकरण-अपचयन अभिक्रिया नाही, कारण कोणत्याही घटकाच्या ऑक्सीकरण अवस्थेत बदल होत नाही. इतर अभिक्रियांमध्ये ऑक्सीकरण अवस्थेत बदल होतो, ज्यामुळे त्या ऑक्सीकरण-अपचयन अभिक्रिया बनतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses oxidation and reduction by thinking hydrogen is being reduced when it's actually acting as a reducing agent",
+        "Student thinks CO is a reducing agent and doesn't recognize the oxidation states change in Fe and C",
+        "believes that all reactions involving metals and nonmetals are redox reactions",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that option 3 is a double displacement reaction with no change in oxidation states, and the other options involve redox changes. The distractor explanations reflect common misconceptions about redox reactions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 124,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 125,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 126,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 127,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which halogen always shows an oxidation state of -1?",
+      "choices": [
+        "F",
+        "Cl",
+        "Br",
+        "I"
+      ],
+      "answerIndex": 0,
+      "solution": "Fluorine (F) always shows an oxidation state of -1 in its compounds. The other halogens can show different oxidation states depending on the compound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सा हैलोजन हमेशा ऑक्सीकरण अवस्था -1 दर्शाता है?",
+          "choices": [
+            "F",
+            "Cl",
+            "Br",
+            "I"
+          ],
+          "solution": "फ्लुओरीन (F) अपने यौगिकों में हमेशा ऑक्सीकरण अवस्था -1 दर्शाता है। अन्य हैलोजन यौगिक के आधार पर अलग-अलग ऑक्सीकरण अवस्था दर्शा सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता हॅलोजन सदैव ऑक्सिडेशन अवस्था -1 दाखवतो?",
+          "choices": [
+            "F",
+            "Cl",
+            "Br",
+            "I"
+          ],
+          "solution": "फ्लुओरिन (F) त्याच्या यौगिकांमध्ये सदैव ऑक्सिडेशन अवस्था -1 दाखवतो. इतर हॅलोजन यौगिकांवर अवलंबून वेगवेगळ्या ऑक्सिडेशन अवस्था दाखवू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses fluorine with other halogens that can show multiple oxidation states",
+        "Mistakenly assumes chlorine always has -1",
+        "Mistakenly assumes bromine always has -1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. Fluorine is the only halogen that consistently exhibits an oxidation state of -1 in all its compounds, while the others can show multiple oxidation states. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 124,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 125,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 126,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 127,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of oxidation according to classical ideas?",
+      "choices": [
+        "Combination of an element with hydrogen",
+        "Removal of an electronegative element",
+        "Addition of an electropositive element",
+        "Addition of oxygen"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Addition of oxygen' because, according to classical ideas, oxidation is defined as the addition of oxygen. The other options are incorrect because removal of an electronegative element and addition of an electropositive element are forms of reduction, while combination with hydrogen is not a classical definition of oxidation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा शास्त्रीय विचारों के अनुसार ऑक्सीकरण का उदाहरण है?",
+          "choices": [
+            "एक तत्व के हाइड्रोजन के साथ संयोजन",
+            "एक विद्युत ऋणात्मक तत्व के निष्कर्षण",
+            "एक विद्युत सकारात्मक तत्व के जोड़ना",
+            "ऑक्सीजन के जोड़ना"
+          ],
+          "solution": "सही उत्तर 'ऑक्सीजन के जोड़ना' है क्योंकि शास्त्रीय विचारों के अनुसार ऑक्सीकरण की परिभाषा ऑक्सीजन के जोड़ने के रूप में की गई है। अन्य विकल्प गलत हैं क्योंकि विद्युत ऋणात्मक तत्व के निष्कर्षण और विद्युत सकारात्मक तत्व के जोड़ना अपचयन के रूप हैं, जबकि हाइड्रोजन के साथ संयोजन ऑक्सीकरण की शास्त्रीय परिभाषा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are in line with standard Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते शास्त्रीय विचारांनुसार ऑक्सिडेशनाचे उदाहरण आहे?",
+          "choices": [
+            "एका घटकाचे हायड्रोजनशी संयोग",
+            "इलेक्ट्रोनेगेटिव घटकाचे दूर करणे",
+            "इलेक्ट्रोपॉजिटिव घटकाचे जोडणे",
+            "ऑक्सीजनचे जोडणे"
+          ],
+          "solution": "सही उत्तर 'ऑक्सीजनचे जोडणे' आहे कारण शास्त्रीय विचारांनुसार ऑक्सिडेशन म्हणजे ऑक्सीजनचे जोडणे. इतर विकल्प चुकीचे आहेत कारण इलेक्ट्रोनेगेटिव घटकाचे दूर करणे आणि इलेक्ट्रोपॉजिटिव घटकाचे जोडणे रिडक्शनचे रूप आहेत, तर हायड्रोजनशी संयोग हा ऑक्सिडेशनचा शास्त्रीय परिभाषा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for chemical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses oxidation with reduction",
+        "Misunderstands the definition of oxidation",
+        "Confuses oxidation with reduction",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Addition of oxygen' as the classical definition of oxidation. The reasoning for the other options is sound, as they align with common misconceptions about oxidation and reduction.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 112,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 113,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 114,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a redox reaction?",
+      "choices": [
+        "A reaction where only oxidation takes place",
+        "A reaction where only reduction takes place",
+        "A reaction where both oxidation and reduction take place",
+        "A reaction where oxidation and reduction take place in different compounds"
+      ],
+      "answerIndex": 2,
+      "solution": "A redox reaction involves both oxidation and reduction. Oxidation is the loss of electrons, while reduction is the gain of electrons. A reaction where only oxidation or only reduction takes place is not a redox reaction. A reaction with no change in oxidation number also cannot be a redox reaction. Therefore, the correct option is the one that states both oxidation and reduction occur.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऑक्सीकरण-अपचयन अभिक्रिया है?",
+          "choices": [
+            "केवल ऑक्सीकरण होने वाली अभिक्रिया",
+            "केवल अपचयन होने वाली अभिक्रिया",
+            "जहां ऑक्सीकरण एवं अपचयन दोनों होते हैं",
+            "जहां ऑक्सीकरण एवं अपचयन अलग-अलग यौगिकों में होते हैं"
+          ],
+          "solution": "एक ऑक्सीकरण-अपचयन अभिक्रिया में ऑक्सीकरण एवं अपचयन दोनों शामिल होते हैं। ऑक्सीकरण इलेक्ट्रॉन के ह्रास के रूप में होता है, जबकि अपचयन इलेक्ट्रॉन के लाभ के रूप में होता है। केवल ऑक्सीकरण या केवल अपचयन होने वाली अभिक्रिया ऑक्सीकरण-अपचयन अभिक्रिया नहीं होती है। ऑक्सीकरण संख्या में कोई परिवर्तन न होने वाली अभिक्रिया भी ऑक्सीकरण-अपचयन अभिक्रिया नहीं होती है। अतः सही विकल्प वह है जो कहता है कि ऑक्सीकरण एवं अपचयन दोनों होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. The correct answer remains option (3), and the distractors are still incorrect. Technical terms like 'ऑक्सीकरण-अपचयन' are correctly used as per standard Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक ऑक्सीकरण-अपचयन अभिक्रिया आहे?",
+          "choices": [
+            "केवळ ऑक्सीकरण होणारी अभिक्रिया",
+            "केवळ अपचयन होणारी अभिक्रिया",
+            "ऑक्सीकरण आणि अपचयन दोन्ही होणारी अभिक्रिया",
+            "ऑक्सीकरण आणि अपचयन वेगळ्या द्रव्यांमध्ये होणारी अभिक्रिया"
+          ],
+          "solution": "ऑक्सीकरण-अपचयन अभिक्रियेमध्ये ऑक्सीकरण आणि अपचयन दोन्ही होतात. ऑक्सीकरण हे इलेक्ट्रॉन गमावणे आहे, तर अपचयन हे इलेक्ट्रॉन घेणे आहे. केवळ ऑक्सीकरण किंवा केवळ अपचयन होणारी अभिक्रिया ऑक्सीकरण-अपचयन अभिक्रिया नाही. ऑक्सीकरण क्रमांकात कोणताही बदल नसलेली अभिक्रिया देखील ऑक्सीकरण-अपचयन अभिक्रिया नाही. त्यामुळे, योग्य विकल्प हा आहे जो ऑक्सीकरण आणि अपचयन दोन्ही होत असल्याचे सांगतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for redox reactions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses redox with only oxidation",
+        "Confuses redox with only reduction",
+        null,
+        "Believes redox reactions require separate compounds for oxidation and reduction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and clearly explains that a redox reaction requires both oxidation and reduction. The distractors reflect common misconceptions about redox reactions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 118,
+          "pageStart": 95,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 119,
+          "pageStart": 96,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 120,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following reactions is a disproportionation reaction?",
+      "choices": [
+        "2Fe3+ + 2I- → 2Fe2+ + I2",
+        "2H2O2 → 2H2O + O2",
+        "2Cu2+ + 4I- → 2CuI + I2",
+        "Fe2O3 + 3CO → 2Fe + 3CO2"
+      ],
+      "answerIndex": 1,
+      "solution": "The reaction 2H2O2 → 2H2O + O2 is a disproportionation reaction because oxygen in H2O2 is both oxidized and reduced. The other reactions do not involve an element undergoing both oxidation and reduction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सी अभिक्रिया एक विसमानुपातन अभिक्रिया है?",
+          "choices": [
+            "2Fe3+ + 2I- → 2Fe2+ + I2",
+            "2H2O2 → 2H2O + O2",
+            "2Cu2+ + 4I- → 2CuI + I2",
+            "Fe2O3 + 3CO → 2Fe + 3CO2"
+          ],
+          "solution": "2H2O2 → 2H2O + O2 अभिक्रिया एक विसमानुपातन अभिक्रिया है क्योंकि H2O2 में ऑक्सीजन दोनों ऑक्सीकृत और अपचयित होता है। अन्य अभिक्रियाओं में कोई तत्व ऑक्सीकरण और अपचयन दोनों के अधीन नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणती अभिक्रिया अनियमित अभिक्रिया आहे?",
+          "choices": [
+            "2Fe3+ + 2I- → 2Fe2+ + I2",
+            "2H2O2 → 2H2O + O2",
+            "2Cu2+ + 4I- → 2CuI + I2",
+            "Fe2O3 + 3CO → 2Fe + 3CO2"
+          ],
+          "solution": "2H2O2 → 2H2O + O2 अभिक्रिया अनियमित अभिक्रिया आहे कारण H2O2 मधील ऑक्सीजन ऑक्सीकृत आणि अपचयित होते. इतर अभिक्रियांमध्ये एका घटकाचा ऑक्सीकरण आणि अपचयन होत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Identifies a redox reaction without recognizing disproportionation",
+        null,
+        "Confuses a redox reaction with a displacement reaction",
+        "Misidentifies a displacement reaction as disproportionation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as it is a classic example of a disproportionation reaction where oxygen is both oxidized and reduced. The other options are correctly identified as not being disproportionation reactions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 124,
+          "pageStart": 99,
+          "pageEnd": 100,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 125,
+          "pageStart": 100,
+          "pageEnd": 101,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 126,
+          "pageStart": 101,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 127,
+          "pageStart": 102,
+          "pageEnd": 102,
+          "headingPath": [
+            "6. Redox Reactions",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the reaction 2 FeO + 3 C → 4 Fe + 3 CO, what is the role of carbon?",
+      "choices": [
+        "Oxidising agent",
+        "Reducing agent",
+        "Catalyst",
+        "Inert substance"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Reducing agent' because carbon is responsible for the reduction of FeO to Fe by losing electrons. The other options are incorrect because carbon is not an oxidising agent, catalyst, or inert substance in this reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया 2 FeO + 3 C → 4 Fe + 3 CO में कार्बन की भूमिका क्या है?",
+          "choices": [
+            "ऑक्सीकारक",
+            "अपचायक",
+            "उत्प्रेरक",
+            "अक्रिय पदार्थ"
+          ],
+          "solution": "सही उत्तर 'अपचायक' है क्योंकि कार्बन इलेक्ट्रॉन के हानि के कारण FeO के Fe में अपचयन के लिए जिम्मेदार है। अन्य विकल्प गलत हैं क्योंकि कार्बन इस अभिक्रिया में ऑक्सीकारक, उत्प्रेरक या अक्रिय पदार्थ नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi terminology for chemistry concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभिक्रिया 2 FeO + 3 C → 4 Fe + 3 CO मध्ये कार्बनची भूमिका काय आहे?",
+          "choices": [
+            "ऑक्सीकारक",
+            "अपचायक",
+            "उत्प्रेरक",
+            "निष्क्रिय पदार्थ"
+          ],
+          "solution": "सही उत्तर 'अपचायक' आहे कारण कार्बन FeO ला Fe मध्ये अपचयन करण्यासाठी इलेक्ट्रॉन गमावतो. इतर विकल्प चुकीचे आहेत कारण कार्बन ह्या अभिक्रियेमध्ये ऑक्सीकारक, उत्प्रेरक किंवा निष्क्रिय पदार्थ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The solution clearly explains the reasoning, and the options are correctly translated.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reducing agent with oxidising agent",
+        null,
+        "Misunderstands the role of carbon in redox reactions",
+        "Incorrectly identifies carbon as inert"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies carbon as the reducing agent, as it is oxidized (loses electrons) in the reaction, causing FeO to be reduced. The reasoning aligns with standard redox concepts.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 112,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 113,
+          "pageStart": 91,
+          "pageEnd": 92,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 114,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a redox reaction, which of the following is true about the oxidation half-reaction?",
+      "choices": [
+        "It involves gain of electrons",
+        "It involves loss of electrons",
+        "It involves gain of protons",
+        "It involves loss of protons"
+      ],
+      "answerIndex": 1,
+      "solution": "In a redox reaction, the oxidation half-reaction involves the loss of electrons. This is because oxidation is defined as the loss of electrons. The other options are incorrect because they describe reduction (gain of electrons) or unrelated processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेडॉक्स अभिक्रिया में, ऑक्सीकरण अर्ध-अभिक्रिया के बारे में निम्नलिखित में से कौन-सा सही है?",
+          "choices": [
+            "इसमें इलेक्ट्रॉनों के लाभ के साथ जुड़ा होता है",
+            "इसमें इलेक्ट्रॉनों के हानि के साथ जुड़ा होता है",
+            "इसमें प्रोटॉनों के लाभ के साथ जुड़ा होता है",
+            "इसमें प्रोटॉनों के हानि के साथ जुड़ा होता है"
+          ],
+          "solution": "रेडॉक्स अभिक्रिया में, ऑक्सीकरण अर्ध-अभिक्रिया में इलेक्ट्रॉनों के हानि के साथ जुड़ा होता है। इसका कारण यह है कि ऑक्सीकरण की परिभाषा इलेक्ट्रॉनों के हानि के रूप में है। अन्य विकल्प गलत हैं क्योंकि वे अपचयन (इलेक्ट्रॉनों के लाभ) या असंबंधित प्रक्रियाओं का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the technical terms used are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेडॉक्स अभिक्रियेत, ऑक्सिडेशन हाफ-अभिक्रियेबद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "त्यात इलेक्ट्रॉनचा जोड करणे होते",
+            "त्यात इलेक्ट्रॉनचा गमावणे होते",
+            "त्यात प्रोटॉनचा जोड करणे होते",
+            "त्यात प्रोटॉनचा गमावणे होते"
+          ],
+          "solution": "रेडॉक्स अभिक्रियेत, ऑक्सिडेशन हाफ-अभिक्रिया इलेक्ट्रॉनचा गमावणे असतो. कारण ऑक्सिडेशन इलेक्ट्रॉनच्या गमावण्याच्या विधीने विधिनिषेधित केले जाते. इतर विकल्प चुकीचे आहेत कारण ते रिडक्शन (इलेक्ट्रॉनचा जोड करणे) किंवा अनुसंधान नसलेल्या प्रक्रिया वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for redox reactions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses oxidation with reduction",
+        null,
+        "Confuses oxidation with reduction, thinking that gaining protons is part of oxidation",
+        "incorrectly associates oxidation with protons instead of electrons"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as oxidation involves the loss of electrons. The author's reasoning is accurate and aligns with standard redox definitions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 121,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 122,
+          "pageStart": 98,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 123,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the reaction 3H3AsO3 + BrO3- → Br- + 3H3AsO4, which element is oxidized?",
+      "choices": [
+        "As",
+        "Br",
+        "O",
+        "H"
+      ],
+      "answerIndex": 0,
+      "solution": "The element that is oxidized is the one whose oxidation number increases. In the reaction, the oxidation number of As increases from +3 to +5, indicating it is oxidized. Br is reduced as its oxidation number decreases from +5 to -1, O remains at -2, and H remains at +1 throughout the reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया 3H3AsO3 + BrO3- → Br- + 3H3AsO4 में कौन-सा तत्व ऑक्सीकृत होता है?",
+          "choices": [
+            "As",
+            "Br",
+            "O",
+            "H"
+          ],
+          "solution": "ऑक्सीकृत तत्व वह होता है जिसकी ऑक्सीकरण संख्या बढ़ जाती है। अभिक्रिया में As की ऑक्सीकरण संख्या +3 से +5 तक बढ़ जाती है, जो इसके ऑक्सीकरण को दर्शाता है। Br अपचयित होता है क्योंकि इसकी ऑक्सीकरण संख्या +5 से -1 तक घट जाती है, O -2 पर बनी रहती है और H पूरी अभिक्रिया में +1 पर बनी रहती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिक्रियेत 3H3AsO3 + BrO3- → Br- + 3H3AsO4, कोणता घटक ऑक्सीकृत होतो?",
+          "choices": [
+            "As",
+            "Br",
+            "O",
+            "H"
+          ],
+          "solution": "ऑक्सीकृत होणारा घटक असा असतो ज्याचा ऑक्सीकरण नंबर वाढतो. प्रतिक्रियेत As चा ऑक्सीकरण नंबर +3 ते +5 वाढतो, जे त्याच्या ऑक्सीकरणाचा संकेत आहे. Br घटक घटतो कारण त्याचा ऑक्सीकरण नंबर +5 ते -1 वाढतो, O चा ऑक्सीकरण नंबर -2 राहतो आणि H चा ऑक्सीकरण नंबर +1 राहतो प्रतिक्रियेत संपूर्ण वेळा.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "This is the correct answer, so it is not a distractor",
+        "Br is reduced, not oxidized",
+        "O and H do not show a change in oxidation number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies arsenic (As) as the element that is oxidized, as its oxidation state increases from +3 to +5. The other options are correctly dismissed based on no change in oxidation state or reduction.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 115,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 116,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 117,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the oxidation number of sulfur in SO₃?",
+      "choices": [
+        "+3",
+        "+4",
+        "+5",
+        "+6"
+      ],
+      "answerIndex": 3,
+      "solution": "The oxidation number of oxygen in most compounds is -2. In SO₃, there are three oxygen atoms, so their total oxidation number is 3 × (-2) = -6. Since the molecule is neutral, the oxidation number of sulfur must be +6 to balance the -6 from oxygen. The other options result from incorrect calculations or misunderstanding the rules for oxidation numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "SO₃ में सल्फर का ऑक्सीकरण संख्या क्या है?",
+          "choices": [
+            "+3",
+            "+4",
+            "+5",
+            "+6"
+          ],
+          "solution": "अधिकांश यौगिकों में ऑक्सीजन का ऑक्सीकरण संख्या -2 होता है। SO₃ में तीन ऑक्सीजन परमाणु हैं, इसलिए उनका कुल ऑक्सीकरण संख्या 3 × (-2) = -6 है। चूंकि अणु उदासीन है, ऑक्सीजन के -6 को संतुलित करने के लिए सल्फर का ऑक्सीकरण संख्या +6 होना चाहिए। अन्य विकल्प गलत गणना या ऑक्सीकरण संख्या के नियमों के गलत समझ के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "SO₃ मध्ये सल्फर चा ऑक्सिडेशन नंबर किती आहे?",
+          "choices": [
+            "+3",
+            "+4",
+            "+5",
+            "+6"
+          ],
+          "solution": "अक्सीजन चा बहुतेक प्रकरणांमध्ये ऑक्सिडेशन नंबर -2 असतो. SO₃ मध्ये तीन ऑक्सीजन अणू असतात, म्हणून त्यांचा एकूण ऑक्सिडेशन नंबर 3 × (-2) = -6 असतो. अणू निरपेक्ष असल्याने सल्फर चा ऑक्सिडेशन नंबर -6 ला संतुलित करण्यासाठी +6 असणे आवश्यक आहे. इतर विकल्प अपयश गणना किंवा ऑक्सिडेशन नंबर च्या नियमांच्या चुकीच्या समजीवर आधारित आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of oxygen atoms",
+        "Adds the oxidation number of oxygen instead of multiplying",
+        "Miscalculates the total oxidation number of oxygen",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and follows standard oxidation number rules. The reasoning aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 115,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 116,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 117,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the reaction 3HAsO3 + BrO3- → 3HAsO4 + Br-, which species is the oxidizing agent?",
+      "choices": [
+        "HAsO3",
+        "HAsO4",
+        "BrO3-",
+        "Br-"
+      ],
+      "answerIndex": 2,
+      "solution": "An oxidizing agent is a species that gains electrons and is reduced in the reaction. In the given reaction, BrO3- is reduced to Br-, which means it gains electrons. Therefore, BrO3- is the oxidizing agent. HAsO3 is oxidized to HAsO4, so it is the reducing agent. HAsO4 and Br- are products and not the oxidizing agents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिक्रिया 3HAsO3 + BrO3- → 3HAsO4 + Br- में, कौन-सा प्रजाति ऑक्सीकारक है?",
+          "choices": [
+            "HAsO3",
+            "HAsO4",
+            "BrO3-",
+            "Br-"
+          ],
+          "solution": "एक ऑक्सीकारक प्रजाति वह होती है जो इलेक्ट्रॉन ग्रहण करती है और अभिक्रिया में अपचयित हो जाती है। दी गई अभिक्रिया में, BrO3- के Br- में अपचयन होता है, जिसका अर्थ है कि यह इलेक्ट्रॉन ग्रहण करता है। इसलिए, BrO3- ऑक्सीकारक है। HAsO3 के HAsO4 में ऑक्सीकरण होता है, इसलिए यह अपचायक है। HAsO4 और Br- उत्पाद हैं और ऑक्सीकारक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रतिक्रियेत 3HAsO3 + BrO3- → 3HAsO4 + Br-, कोणता प्रज्वलक एजंट आहे?",
+          "choices": [
+            "HAsO3",
+            "HAsO4",
+            "BrO3-",
+            "Br-"
+          ],
+          "solution": "प्रज्वलक एजंट हा प्रज्वलनाच्या प्रतिक्रियेत इलेक्ट्रॉन जोडून घेतो आणि कमी होतो. दिलेल्या प्रतिक्रियेत, BrO3- ला Br- मध्ये कमी केले जाते, जे इलेक्ट्रॉन जोडून घेते. त्यामुळे, BrO3- हा प्रज्वलक एजंट आहे. HAsO3 ला HAsO4 मध्ये ऑक्सिडाइज केले जाते, म्हणून तो घटक एजंट आहे. HAsO4 आणि Br- हे उत्पादने आहेत आणि प्रज्वलक एजंट नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the reducing agent with the oxidizing agent",
+        "Confuses the product with the oxidizing agent",
+        null,
+        "Confuses the reducing agent with the oxidizing agent"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies BrO3- as the oxidizing agent because it is reduced in the reaction. The reasoning aligns with standard redox principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 118,
+          "pageStart": 95,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 119,
+          "pageStart": 96,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 120,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Given the half-reaction: ClO⁻(aq) → ClO₃⁻(aq), which of the following best describes this process?",
+      "choices": [
+        "Oxidation",
+        "Reduction",
+        "Neither oxidation nor reduction",
+        "Both oxidation and reduction"
+      ],
+      "answerIndex": 0,
+      "solution": "The half-reaction ClO⁻(aq) → ClO₃⁻(aq) involves an increase in the oxidation state of chlorine, which means it is oxidized. Reduction is the gain of electrons, and this process involves a loss of electrons. The other options are incorrect because the reaction is not a reduction, nor is it neither or both.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अर्ध-अभिक्रिया दी गई है: ClO⁻(aq) → ClO₃⁻(aq), निम्नलिखित में से कौन-सा इस प्रक्रिया का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "ऑक्सीकरण",
+            "अपचयन",
+            "न ऑक्सीकरण न अपचयन",
+            "दोनों ऑक्सीकरण एवं अपचयन"
+          ],
+          "solution": "अर्ध-अभिक्रिया ClO⁻(aq) → ClO₃⁻(aq) में क्लोरीन की ऑक्सीकरण अवस्था में वृद्धि होती है, जिसका अर्थ है कि यह ऑक्सीकृत हो जाता है। अपचयन इलेक्ट्रॉन के लाभ के रूप में होता है, और इस प्रक्रिया में इलेक्ट्रॉन के हानि के रूप में होता है। अन्य विकल्प गलत हैं क्योंकि अभिक्रिया अपचयन नहीं है, न ही न ऑक्सीकरण न अपचयन और न ही दोनों है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terminology for redox processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्ध-अभिक्रिया: ClO⁻(aq) → ClO₃⁻(aq), खालीलपैकी कोणते या प्रक्रियेचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "ऑक्सिडेशन",
+            "रिडक्शन",
+            "ऑक्सिडेशन किंवा रिडक्शन नाही",
+            "ऑक्सिडेशन आणि रिडक्शन दोन्ही"
+          ],
+          "solution": "अर्ध-अभिक्रिया ClO⁻(aq) → ClO₃⁻(aq) मध्ये क्लोरिनच्या ऑक्सिडेशन स्थितीत वाढ होते, जी ऑक्सिडेशन आहे. रिडक्शन हे इलेक्ट्रॉन गिळणे आहे, आणि ही प्रक्रिया इलेक्ट्रॉन गमावण्याची आहे. इतर विकल्प अयोग्य आहेत कारण अभिक्रिया रिडक्शन नाही, नाहीतर निर्देश नाही किंवा दोन्ही नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for oxidation and reduction.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the direction of electron flow, thinking that gaining oxygen always means reduction",
+        "confuses oxidation with reduction",
+        "incorrectly assumes no change in oxidation state"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the oxidation state of Cl increases from +1 in ClO⁻ to +5 in ClO₃⁻, indicating oxidation. The reasoning aligns with standard redox principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 121,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 122,
+          "pageStart": 98,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 123,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following compounds can undergo disproportionation reaction?",
+      "choices": [
+        "HCl",
+        "HOClO3",
+        "HOClO",
+        "NaCl"
+      ],
+      "answerIndex": 2,
+      "solution": "HOClO has chlorine in an intermediate oxidation state (+3), which allows it to undergo disproportionation. HCl has chlorine in its lowest oxidation state (-1), and HOClO3 has chlorine in its highest oxidation state (+7), so neither can disproportionate. NaCl also has chlorine in its lowest oxidation state (-1), making it unable to undergo the reaction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा यौगिक असमानीकरण अभिक्रिया गुजार सकता है?",
+          "choices": [
+            "HCl",
+            "HOClO3",
+            "HOClO",
+            "NaCl"
+          ],
+          "solution": "HOClO में क्लोरीन एक मध्यम ऑक्सीकरण अवस्था (+3) में होती है, जो असमानीकरण अभिक्रिया के लिए अनुमति देती है। HCl में क्लोरीन अपनी निम्नतम ऑक्सीकरण अवस्था (-1) में होती है, और HOClO3 में क्लोरीन अपनी उच्चतम ऑक्सीकरण अवस्था (+7) में होती है, इसलिए दोनों असमानीकरण नहीं कर सकते। NaCl भी क्लोरीन के निम्नतम ऑक्सीकरण अवस्था (-1) में होता है, जिसके कारण इसमें अभिक्रिया नहीं हो सकती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अणू अपचयन-प्रतिलोमन अभिक्रिया करू शकतो?",
+          "choices": [
+            "HCl",
+            "HOClO3",
+            "HOClO",
+            "NaCl"
+          ],
+          "solution": "HOClO मध्ये क्लोरीनचा अंतर्मुख ऑक्सिडेशन अवस्था (+3) असतो, ज्यामुळे तो प्रतिलोमन अभिक्रिया करू शकतो. HCl मध्ये क्लोरीनची न्यूनतम ऑक्सिडेशन अवस्था (-1) असते, आणि HOClO3 मध्ये क्लोरीनची उच्चतम ऑक्सिडेशन अवस्था (+7) असते, म्हणून ते दोन्ही प्रतिलोमन अभिक्रिया करू शकत नाहीत. NaCl मध्ये क्लोरीनची न्यूनतम ऑक्सिडेशन अवस्था (-1) असते, ज्यामुळे अभिक्रिया करू शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Marathi textbooks, and preserves the meaning, structure, and logic of the original question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "HCl has Cl in -1, which is the lowest oxidation state",
+        "HOClO3 has Cl in +7, which is the highest oxidation state",
+        null,
+        "This is the correct answer, so it is not a distractor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that HOClO (option 2) has Cl in an intermediate oxidation state (+3), which allows for disproportionation. The other options have Cl in its lowest (-1 in HCl) or highest (+7 in HOClO3) oxidation states, which cannot disproportionate. NaCl (option 3) is a stable ionic compound and does not undergo disproportionation.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 115,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 116,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 117,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following compounds can an element show both oxidation and reduction?",
+      "choices": [
+        "HCl",
+        "HOClO2",
+        "HOClO",
+        "NaCl"
+      ],
+      "answerIndex": 2,
+      "solution": "HOClO can show both oxidation and reduction because the chlorine atom is in an intermediate oxidation state. HCl and HOClO3 have chlorine in the lowest and highest oxidation states respectively, and NaCl is a simple ionic compound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस यौगिक में एक तत्व ऑक्सीकरण और अपचयन दोनों प्रदर्शित कर सकता है?",
+          "choices": [
+            "HCl",
+            "HOClO2",
+            "HOClO",
+            "NaCl"
+          ],
+          "solution": "HOClO क्लोरीन परमाणु मध्यम ऑक्सीकरण अवस्था में होने के कारण ऑक्सीकरण और अपचयन दोनों प्रदर्शित कर सकता है। HCl और HOClO3 में क्लोरीन क्रमशः निम्नतम और उच्चतम ऑक्सीकरण अवस्था में होता है, और NaCl एक साधारण आयनिक यौगिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील कोणत्या यौगिकामध्ये एक घटक ऑक्सिडेशन आणि रिडक्शन दर्शवू शकतो?",
+          "choices": [
+            "HCl",
+            "HOClO2",
+            "HOClO",
+            "NaCl"
+          ],
+          "solution": "HOClO ऑक्सिडेशन आणि रिडक्शन दर्शवू शकतो कारण क्लोरीन अणू एका मध्यम ऑक्सिडेशन अवस्थेत असतो. HCl आणि HOClO3 मध्ये क्लोरीन अनुक्रमे निम्नतम आणि उच्चतम ऑक्सिडेशन अवस्थेत असतो आणि NaCl एक साधे आयनिक यौगिक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for chemical compounds and oxidation states.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses lowest oxidation state with intermediate",
+        "Student confuses the formula of hypochlorous acid with similar chlorine oxoacids",
+        null,
+        "Confuses highest oxidation state with intermediate"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is HOClO (option 2) because chlorine is in an intermediate oxidation state (+1), allowing it to both oxidize and reduce. HCl (option 0) has Cl in -1 (lowest), HOClO2 (option 1) has Cl in +3 (intermediate but not the correct formula for the question), and NaCl (option 3) is ionic with Cl in -1 (lowest). The author's reasoning aligns with standard redox principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 118,
+          "pageStart": 95,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 119,
+          "pageStart": 96,
+          "pageEnd": 96,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 120,
+          "pageStart": 96,
+          "pageEnd": 97,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If an element has an oxidation number of +3 in a compound, which of the following is most likely to be true?",
+      "choices": [
+        "The element is a non-metal.",
+        "The element is in its highest oxidation state.",
+        "The element is in its lowest oxidation state.",
+        "The element is in an intermediate oxidation state."
+      ],
+      "answerIndex": 3,
+      "solution": "An oxidation number of +3 indicates that the element has lost three electrons, but not the maximum possible, so it is in an intermediate state. Elements in their highest oxidation state would have lost the maximum number of electrons, while those in the lowest would have gained electrons. Non-metals typically have lower oxidation numbers or negative values, making the other options less likely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी तत्व का ऑक्सीकरण संख्या एक यौगिक में +3 है, तो निम्नलिखित में से कौन-सा सबसे अधिक संभावित रूप से सत्य है?",
+          "choices": [
+            "तत्व एक अधातु है।",
+            "तत्व अपने उच्चतम ऑक्सीकरण अवस्था में है।",
+            "तत्व अपने निम्नतम ऑक्सीकरण अवस्था में है।",
+            "तत्व एक मध्यवर्ती ऑक्सीकरण अवस्था में है।"
+          ],
+          "solution": "ऑक्सीकरण संख्या +3 दर्शाती है कि तत्व तीन इलेक्ट्रॉन खो चुका है, लेकिन अधिकतम संभव नहीं, इसलिए यह मध्यवर्ती अवस्था में है। उच्चतम ऑक्सीकरण अवस्था में तत्व अधिकतम संख्या में इलेक्ट्रॉन खो चुका होता है, जबकि निम्नतम अवस्था में इलेक्ट्रॉन ले लेता है। अधातु आमतौर पर कम ऑक्सीकरण संख्या या ऋणात्मक मान होते हैं, जिसके कारण अन्य विकल्प कम संभावित होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका घटकाचे एखाद्या अणूत ऑक्सिडेशन संख्या +3 असल्यास, खालीलपैकी कोणते सर्वात शक्य खरे असेल?",
+          "choices": [
+            "घटक हा अधातू आहे.",
+            "घटक आपल्या उच्चतम ऑक्सिडेशन अवस्थेत आहे.",
+            "घटक आपल्या निम्नतम ऑक्सिडेशन अवस्थेत आहे.",
+            "घटक एखाद्या मध्यम ऑक्सिडेशन अवस्थेत आहे."
+          ],
+          "solution": "ऑक्सिडेशन संख्या +3 असल्याने घटक तीन इलेक्ट्रॉन गमावले आहेत, परंतु अधिकतम शक्य नाहीत, म्हणून तो मध्यम अवस्थेत आहे. उच्चतम ऑक्सिडेशन अवस्थेत असलेल्या घटकांनी अधिकतम इलेक्ट्रॉन गमावले असतात, तर निम्नतम अवस्थेत असलेल्या घटकांनी इलेक्ट्रॉन जोडले असतात. अधातूंच्या ऑक्सिडेशन संख्या कमी असतात किंवा ऋणात्मक असतात, ज्यामुळे इतर विकल्प कमी शक्य असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for oxidation states and elements.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Non-metals typically have negative oxidation numbers",
+        "This would be the highest oxidation state, not +3",
+        "This would be the lowest oxidation state, not +3",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a +3 oxidation state is not the highest or lowest for most elements, and thus is likely an intermediate state. The reasoning aligns with standard redox principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 115,
+          "pageStart": 93,
+          "pageEnd": 93,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 116,
+          "pageStart": 93,
+          "pageEnd": 94,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 117,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In an electrochemical cell, the flow of electrons is from the anode to the cathode. What is the reason for this?",
+      "choices": [
+        "The anode has a higher potential than the cathode",
+        "The anode is the site of reduction",
+        "The cathode is the site of oxidation",
+        "The anode is the site of oxidation"
+      ],
+      "answerIndex": 3,
+      "solution": "The anode is the site of oxidation, where electrons are released. These electrons flow through the external circuit to the cathode, which is the site of reduction. The other options are incorrect because the anode has a lower potential, not a higher one, and the cathode is not the site of oxidation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत रासायनिक सेल में, इलेक्ट्रॉनों का प्रवाह एनोड से कैथोड की ओर होता है। इसका क्या कारण है?",
+          "choices": [
+            "एनोड के पोटेंशियल कैथोड की तुलना में अधिक होता है",
+            "एनोड अपचयन के स्थान होता है",
+            "कैथोड ऑक्सीकरण के स्थान होता है",
+            "एनोड ऑक्सीकरण के स्थान होता है"
+          ],
+          "solution": "एनोड ऑक्सीकरण के स्थान होता है, जहां इलेक्ट्रॉन छोड़े जाते हैं। इन इलेक्ट्रॉनों का प्रवाह बाह्य परिपथ में कैथोड की ओर होता है, जहां अपचयन होता है। अन्य विकल्प गलत हैं क्योंकि एनोड का पोटेंशियल अधिक नहीं होता है, बल्कि कम होता है, और कैथोड ऑक्सीकरण के स्थान नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इलेक्ट्रोकेमिकल सेल मध्ये, इलेक्ट्रॉनचा प्रवाह अॅनोडपासून कॅथोडकडे होतो. ह्याचे कारण काय आहे?",
+          "choices": [
+            "अॅनोडचा विद्युत प्रतिक्षेप अधिक असतो",
+            "अॅनोड हा अपचयनाचा जागा आहे",
+            "कॅथोड हा ऑक्सिडेशनाचा जागा आहे",
+            "अॅनोड हा ऑक्सिडेशनाचा जागा आहे"
+          ],
+          "solution": "अॅनोड हा ऑक्सिडेशनाचा जागा आहे, जेथे इलेक्ट्रॉन मुक्त होतात. हे इलेक्ट्रॉन बाह्य परिपथातून कॅथोडकडे प्रवाहित होतात, जेथे अपचयन होतो. इतर विकल्प चुकीचे आहेत कारण अॅनोडचा विद्युत प्रतिक्षेप अधिक नसून कमी असतो आणि कॅथोड हा ऑक्सिडेशनाचा जागा नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the anode has a higher potential",
+        "confuses the roles of anode and cathode",
+        "incorrectly states the site of oxidation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the anode is the site of oxidation, where electrons are released and flow to the cathode. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 121,
+          "pageStart": 97,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 122,
+          "pageStart": 98,
+          "pageEnd": 98,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 123,
+          "pageStart": 98,
+          "pageEnd": 99,
+          "headingPath": [
+            "6. Redox Reactions"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T15:07:13.252Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

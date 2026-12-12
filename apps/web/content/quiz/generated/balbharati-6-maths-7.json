@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:11:01.204Z",
+  "generatedAt": "2026-12-07T12:48:07.722Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1651,6 +1651,1205 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T13:43:29.476Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the ratio of length to width in picture A?",
+      "choices": [
+        "60:40",
+        "40:60",
+        "30:20",
+        "20:30"
+      ],
+      "answerIndex": 0,
+      "solution": "The ratio of length to width in picture A is 60:40 because the length is measured as 60 units and the width as 40 units. The option 40:60 reverses the order, while 30:20 and 20:30 refer to different proportions not present in picture A.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र A में लंबाई का चौड़ाई से अनुपात क्या है?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "30:20",
+            "20:30"
+          ],
+          "solution": "चित्र A में लंबाई का चौड़ाई से अनुपात 60:40 है क्योंकि लंबाई को 60 इकाई मापा गया है और चौड़ाई को 40 इकाई मापा गया है। विकल्प 40:60 क्रम को उलट देता है, जबकि 30:20 और 20:30 अलग-अलग अनुपात हैं जो चित्र A में नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्र A मध्ये लांबी आणि रुंदीचे गुणोत्तर किती आहे?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "30:20",
+            "20:30"
+          ],
+          "solution": "चित्र A मध्ये लांबी आणि रुंदीचे गुणोत्तर 60:40 आहे कारण लांबी 60 एकके आणि रुंदी 40 एकके मोजल्या गेल्या आहेत. पर्याय 40:60 गुणोत्तराची व्यवस्थित बदललेली आहे, तर 30:20 आणि 20:30 वेगळ्या प्रमाणांचे आहेत जे चित्र A मध्ये नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'length' (लांबी) and 'width' (रुंदी).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the order of the ratio",
+        "reverses the ratio",
+        "refers to picture C's dimensions instead of picture A's dimensions', "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. The correct answer is 60:40, as the length is 60 mm and the width is 40 mm. The other options either reverse the ratio or refer to a different picture.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:19:37.267Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the ratio of length to width in picture C?",
+      "choices": [
+        "30:20",
+        "20:30",
+        "60:40",
+        "40:60"
+      ],
+      "answerIndex": 0,
+      "solution": "The ratio of length to width in picture C is 30:20 because the length is measured as 30 units and the width as 20 units. The option 20:30 reverses the order, while 60:40 and 40:60 suggest different measurements not present in picture C.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र C में लंबाई का चौड़ाई से अनुपात क्या है?",
+          "choices": [
+            "30:20",
+            "20:30",
+            "60:40",
+            "40:60"
+          ],
+          "solution": "चित्र C में लंबाई का चौड़ाई से अनुपात 30:20 है क्योंकि लंबाई 30 इकाई और चौड़ाई 20 इकाई मापी गई है। विकल्प 20:30 क्रम को उलट देता है, जबकि 60:40 और 40:60 अलग-अलग माप दर्शाते हैं जो चित्र C में उपस्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्र C मध्ये लांबी आणि रुंदीचे गुणोत्तर किती आहे?",
+          "choices": [
+            "30:20",
+            "20:30",
+            "60:40",
+            "40:60"
+          ],
+          "solution": "चित्र C मध्ये लांबी आणि रुंदीचे गुणोत्तर 30:20 आहे कारण लांबी 30 एकके आणि रुंदी 20 एकके मोजल्या गेल्या आहेत. विकल्प 20:30 च्या क्रमाचे उलट करतो, तर 60:40 आणि 40:60 च्या मापनाचे विचार करतो जे चित्र C मध्ये उपलब्ध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the ratio, thinking width to length instead of length to width",
+        "reverses the ratio",
+        "refers to picture A's dimensions instead of picture C's dimensions', "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution correctly identifies the ratio of length to width as 30:20 based on the given dimensions. The reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:19:37.267Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the method called where the price of one item is found from the price of many items using division and the price of many items is found from the price of one item using multiplication?",
+      "choices": [
+        "Unitary Method",
+        "Multiplication Method",
+        "Division Method",
+        "Proportion Method"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct method is the Unitary Method, which involves finding the price of one item by dividing the total price of many items and then using multiplication to find the price of many items from the price of one. The other options do not accurately describe this specific process of scaling between single and multiple quantities.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वस्तु के मूल्य को बहुत सारी वस्तुओं के मूल्य से भाग द्वारा ज्ञात करने वाली विधि क्या कहलाती है तथा एक वस्तु के मूल्य से बहुत सारी वस्तुओं के मूल्य को गुणा द्वारा ज्ञात करने वाली विधि क्या कहलाती है?",
+          "choices": [
+            "एकाधिक विधि",
+            "गुणा विधि",
+            "भाग विधि",
+            "अनुपात विधि"
+          ],
+          "solution": "सही विधि एकाधिक विधि है, जिसमें कई वस्तुओं के कुल मूल्य को भाग द्वारा एक वस्तु के मूल्य को ज्ञात किया जाता है तथा फिर एक वस्तु के मूल्य को गुणा द्वारा बहुत सारी वस्तुओं के मूल्य को ज्ञात किया जाता है। अन्य विकल्प इस विशिष्ट प्रक्रिया को सटीक रूप से वर्णित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्तूची किंमत बहुतेक वस्तूंच्या किंमतीवरून भागाकाराने आणि एका वस्तूच्या किंमतीवरून बहुतेक वस्तूंच्या किंमतीवरून गुणाकाराने शोधण्याच्या पद्धतीला काय म्हणतात?",
+          "choices": [
+            "एकक पद्धती",
+            "गुणाकार पद्धती",
+            "भागाकार पद्धती",
+            "प्रमाण पद्धती"
+          ],
+          "solution": "योग्य पद्धती ही एकक पद्धती आहे, जी बहुतेक वस्तूंच्या एकूण किंमतीवरून एका वस्तूची किंमत भागाकाराने शोधते आणि एका वस्तूच्या किंमतीवरून बहुतेक वस्तूंच्या किंमतीवरून गुणाकाराने शोधते. इतर पर्याय या विशिष्ट प्रमाणातील एकक आणि बहुतेक वस्तूंच्या किंमतींमधील विस्ताराच्या प्रक्रियेला अचूकपणे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the term with a general term for multiplication",
+        "Confuses the term with a general term for division",
+        "Confuses the term with a general term for proportion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the correct answer is clearly 'Unitary Method'. The distractors are plausible misconceptions for students who confuse the terminology of basic arithmetic operations.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 46,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 47,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:19:37.267Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the simplest form of the ratio 30:20?",
+      "choices": [
+        "3:2",
+        "2:3",
+        "1:2",
+        "4:3"
+      ],
+      "answerIndex": 0,
+      "solution": "The simplest form of the ratio 30:20 is found by dividing both numbers by their greatest common divisor, which is 10, resulting in 3:2. The other options either do not reduce the ratio correctly or represent different ratios altogether.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुपात 30:20 का सरलतम रूप क्या है?",
+          "choices": [
+            "3:2",
+            "2:3",
+            "1:2",
+            "4:3"
+          ],
+          "solution": "अनुपात 30:20 का सरलतम रूप उन दोनों संख्याओं को उनके महत्तम सामान्य भाजक द्वारा विभाजित करके ज्ञात किया जाता है, जो 10 है, जिसके परिणामस्वरूप 3:2 प्राप्त होता है। अन्य विकल्प या अनुपात को सही तरह से सरल नहीं करते हैं या अलग-अलग अनुपात दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "30:20 चे सरळ रूप काय आहे?",
+          "choices": [
+            "3:2",
+            "2:3",
+            "1:2",
+            "4:3"
+          ],
+          "solution": "30:20 चे सरळ रूप शोधण्यासाठी दोन्ही संख्या त्यांच्या महत्तम सामायिक भाजकाने भागिल्या जातात, जो 10 आहे, जे 3:2 मध्ये बदलते. इतर विकल्प अपयशी झाले आहेत किंवा वेगळे अनुपात दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the ratio, thinking the smaller number should come first",
+        "reverses the simplified ratio",
+        "incorrect simplification of the ratio', "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3:2, as both 30 and 20 are divisible by 10. The other options represent common misconceptions such as reversing the ratio or incorrect simplification.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:19:37.267Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a goods train covers 240 km in 4 hours, how much distance will it cover in 7 hours at the same speed?",
+      "choices": [
+        "420 km",
+        "240 km",
+        "60 km",
+        "300 km"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the unitary method, first find the distance covered in 1 hour by dividing 240 km by 4 hours, which is 60 km/h. Then multiply by 7 to get 420 km. The other options do not follow this calculation.",
+      "checkExpr": "(240/4)*7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मालगाड़ी 4 घंटे में 240 किमी की दूरी तय करती है, तो एक ही गति से 7 घंटे में यह कितनी दूरी तय करेगी?",
+          "choices": [
+            "420 किमी",
+            "240 किमी",
+            "60 किमी",
+            "300 किमी"
+          ],
+          "solution": "एकाधिक विधि का उपयोग करके, पहले 1 घंटे में तय की गई दूरी ज्ञात करें जो 240 किमी को 4 घंटे से भाग देने पर प्राप्त होती है, जो 60 किमी/घंटा है। फिर 7 से गुणा करके 420 किमी प्राप्त करें। अन्य विकल्प इस गणना का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक मालगाडी 4 तासात 240 किमी अंतर कापते, तर ती त्याच वेगाने 7 तासात किती अंतर कापेल?",
+          "choices": [
+            "420 किमी",
+            "240 किमी",
+            "60 किमी",
+            "300 किमी"
+          ],
+          "solution": "एकक पद्धतीचा वापर करून, सर्वप्रथम 240 किमी ला 4 तासांनी भागून 1 तासात कापलेले अंतर शोधावे, जे 60 किमी/तास आहे. नंतर 7 ने गुणाकार करून 420 किमी मिळते. इतर विकल्प या गणनेच्या पद्धतीचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes that the distance remains the same regardless of time",
+        "Uses the distance for 4 hours instead of 7",
+        "Divides instead of multiplies"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically follows the unitary method. The correct answer is 420 km, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 46,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 47,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:19:37.267Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the ratio of length to width of picture A?",
+      "choices": [
+        "60:40",
+        "40:60",
+        "30:20",
+        "20:30"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of picture A is 60 units and the width is 40 units, making the ratio of length to width 60:40. The option 40:60 reverses the order, 30:20 and 20:30 suggest different dimensions that do not match the given measurements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र A की लंबाई और चौड़ाई का अनुपात क्या है?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "30:20",
+            "20:30"
+          ],
+          "solution": "चित्र A की लंबाई 60 इकाई और चौड़ाई 40 इकाई है, जिसके कारण लंबाई और चौड़ाई का अनुपात 60:40 है। विकल्प 40:60 क्रम को उलट देता है, 30:20 और 20:30 अलग-अलग आयामों के सुझाव देते हैं जो दिए गए मापों के मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्र A च्या लांबी आणि रुंदीचे गुणोत्तर किती आहे?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "30:20",
+            "20:30"
+          ],
+          "solution": "चित्र A ची लांबी 60 एकके आहे आणि रुंदी 40 एकके आहे, ज्यामुळे लांबी आणि रुंदीचे गुणोत्तर 60:40 असते. ऑप्शन 40:60 चे क्रम उलट करतो, 30:20 आणि 20:30 चे मापन दिलेल्या मापांनी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the order of the ratio",
+        "reverses the terms of the ratio",
+        "refers to the dimensions of picture C instead of A"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 60:40, as the question asks for the ratio of length to width. The other options either reverse the ratio or refer to different pictures.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:40:06.576Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the method used to find the price of one item from the price of many items using division?",
+      "choices": [
+        "Unitary Method",
+        "Proportion Method",
+        "Ratio Method",
+        "Multiplication Method"
+      ],
+      "answerIndex": 0,
+      "solution": "The Unitary Method is the correct term for finding the price of one item by dividing the total price of multiple items. This method involves determining the value of a single unit first, which is then used to calculate the value of multiple units. The other options do not specifically refer to this process of division to find the price of a single item.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बहुत सारे वस्तुओं के मूल्य से एक वस्तु के मूल्य की गणना करने के लिए विभाजन के उपयोग से विधि का नाम क्या है?",
+          "choices": [
+            "इकाई विधि",
+            "अनुपात विधि",
+            "अनुपात विधि",
+            "गुणन विधि"
+          ],
+          "solution": "इकाई विधि एक वस्तु के मूल्य की गणना करने के लिए सही शब्द है जो बहुत सारे वस्तुओं के कुल मूल्य के विभाजन के उपयोग से की जाती है। इस विधि में पहले एक इकाई के मूल्य को निर्धारित किया जाता है, जिसका बाद में बहुत सारी इकाइयों के मूल्य की गणना के लिए उपयोग किया जाता है। अन्य विकल्प इस प्रक्रिया के विभाजन द्वारा एक वस्तु के मूल्य की गणना के लिए विशिष्ट रूप से संदर्भित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्तूच्या किंमतीचे एकूण वस्तूंच्या किंमतीमधून भागाकार वापरून शोधण्यासाठी वापरल्या जाणार्‍या पद्धतीचे नाव काय आहे?",
+          "choices": [
+            "एकक पद्धत",
+            "प्रमाण पद्धत",
+            "अनुपात पद्धत",
+            "गुणाकार पद्धत"
+          ],
+          "solution": "एकक पद्धत ही एका वस्तूच्या किंमतीचे एकूण वस्तूंच्या किंमतीमधून भागाकार वापरून शोधण्यासाठी वापरल्या जाणार्‍या योग्य शब्द आहे. ही पद्धत एका एककाच्या मूल्याचे निर्धारण करण्यावर आधारित असते, जे एकूण एककांच्या मूल्याचे गणना करण्यासाठी वापरले जाते. इतर विकल्प एका वस्तूच्या किंमतीचे शोधण्यासाठी भागाकार वापरल्याचे विशिष्ट वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the method with a general term",
+        "Misunderstands the process",
+        "Misinterprets the method"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Unitary Method' as it refers to the process of finding the value of one unit and then using it to find the value of the required number of units, which matches the description in the question.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 46,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 47,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:40:06.576Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A school purchased 35 saplings from 'Yashoda' nursery for ₹455 and the remaining 15 saplings from 'Amol' nursery for ₹240. Which nursery sells the saplings at a lower price?",
+      "choices": [
+        "Yashoda",
+        "Amol",
+        "Both same",
+        "Cannot be determined"
+      ],
+      "answerIndex": 1,
+      "solution": "To determine the price per sapling, we divide the total cost by the number of saplings. For Yashoda, 455 ÷ 35 = 13. For Amol, 240 ÷ 15 = 16. Since 13 < 16, Yashoda sells at a lower price. The other options incorrectly compare total prices or assume equal pricing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक स्कूल ने 'यशोदा' बीजवाटिका से 35 पौधे ₹455 में खरीदे और शेष 15 पौधे 'अमोल' बीजवाटिका से ₹240 में खरीदे। कौन-सी बीजवाटिका पौधों को कम कीमत पर बेचती है?",
+          "choices": [
+            "यशोदा",
+            "अमोल",
+            "दोनों समान",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "मूल्य प्रति पौधा निर्धारित करने के लिए, हम कुल लागत को पौधों की संख्या से विभाजित करते हैं। यशोदा के लिए, 455 ÷ 35 = 13। अमोल के लिए, 240 ÷ 15 = 16। चूंकि 13 < 16, यशोदा कम कीमत पर बेचती है। अन्य विकल्प गलत रूप से कुल कीमतों की तुलना करते हैं या समान मूल्य पर मान लेते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेने 'यशोदा' बागायतीतून ₹455 ला 35 पौगंड खरेदी केले आणि उरलेले 15 पौगंड 'अमोल' बागायतीतून ₹240 ला खरेदी केले. कोणत्या बागायतीत पौगंड खालच्या किमतीत विकले जातात?",
+          "choices": [
+            "यशोदा",
+            "अमोल",
+            "दोन्ही समान",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "किंमत प्रति पौगंड निश्चित करण्यासाठी, आम्ही एकूण खर्चाला पौगंडांच्या संख्येने भाग देतो. यशोदासाठी, 455 ÷ 35 = 13. अमोलसाठी, 240 ÷ 15 = 16. 13 < 16 असल्यामुळे, यशोदा पौगंड खालच्या किमतीत विकतो. इतर विकल्पांमध्ये एकूण किंमतींची तुलना केली जाते किंवा समान किंमती असल्याचा अंदाज घेतला जातो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Compares total prices instead of per sapling",
+        null,
+        "Assumes both nurseries have the same price",
+        "Fails to calculate per sapling cost"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the price per sapling for both nurseries and compares them. The correct answer is Amol, as 16 > 13, meaning Yashoda has the lower price. The author's key is correct.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 46,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 47,
+          "pageStart": 70,
+          "pageEnd": 70,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T00:40:06.576Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the ratio of the length to the width of picture A?",
+      "choices": [
+        "60:40",
+        "40:60",
+        "20:30",
+        "30:40"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of picture A is 60 units and the width is 40 units, so the ratio of length to width is 60:40. The other options either reverse the order or use different measurements that do not match the given dimensions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चित्र A की लंबाई और चौड़ाई का अनुपात क्या है?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "20:30",
+            "30:40"
+          ],
+          "solution": "चित्र A की लंबाई 60 इकाई और चौड़ाई 40 इकाई है, इसलिए लंबाई का चौड़ाई से अनुपात 60:40 है। अन्य विकल्प या तो क्रम को उलट देते हैं या अलग-अलग माप उपयोग करते हैं जो दिए गए आयामों के मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चित्र A च्या लांबी आणि रुंदीचे गुणोत्तर किती आहे?",
+          "choices": [
+            "60:40",
+            "40:60",
+            "20:30",
+            "30:40"
+          ],
+          "solution": "चित्र A ची लांबी 60 एकके आहे आणि रुंदी 40 एकके आहे, म्हणून लांबी आणि रुंदीचे गुणोत्तर 60:40 आहे. इतर विकल्पांमध्ये क्रम उलटलेला आहे किंवा विविध मापने वापरली गेली आहेत जी दिलेल्या आकाराशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'गुणोत्तर' for 'ratio' and 'एकके' for 'units'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of terms in the ratio",
+        "Confuses the order of the ratio, thinking width to length instead of length to width",
+        "Uses measurements from picture C instead of A"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 60:40, as the question asks for the ratio of length to width, and the passage explicitly states that picture A has a length of 60 mm and a width of 40 mm. The other options either reverse the ratio or use incorrect measurements.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:48:07.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the length and width of picture C are 30 mm and 20 mm, what is the ratio of length to width?",
+      "choices": [
+        "30:20",
+        "20:30",
+        "15:10",
+        "10:15"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of picture C is 30 mm and the width is 20 mm, so the ratio of length to width is 30:20. The option 20:30 reverses the order, while 15:10 and 10:15 are simplified or reversed forms of the original ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि चित्र C की लंबाई और चौड़ाई क्रमशः 30 मिमी और 20 मिमी है, तो लंबाई का चौड़ाई से अनुपात क्या है?",
+          "choices": [
+            "30:20",
+            "20:30",
+            "15:10",
+            "10:15"
+          ],
+          "solution": "चित्र C की लंबाई 30 मिमी और चौड़ाई 20 मिमी है, अतः लंबाई का चौड़ाई से अनुपात 30:20 है। विकल्प 20:30 क्रम को उलट देता है, जबकि 15:10 और 10:15 मूल अनुपात के सरलीकृत या उलटे रूप हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चित्र C ची लांबी आणि रुंदी 30 मिमी आणि 20 मिमी असेल, तर लांबी आणि रुंदीचे गुणोत्तर किती असेल?",
+          "choices": [
+            "30:20",
+            "20:30",
+            "15:10",
+            "10:15"
+          ],
+          "solution": "चित्र C ची लांबी 30 मिमी आणि रुंदी 20 मिमी असल्यामुळे लांबी आणि रुंदीचे गुणोत्तर 30:20 असेल. पर्याय 20:30 चे क्रम उलटलेला आहे, तर 15:10 आणि 10:15 हे मूळ गुणोत्तराचे सरलीकृत किंवा उलटलेले रूप आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Reverses the order of the ratio",
+        "Uses the simplified form but reverses the order",
+        "Simplifies the ratio incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. The correct ratio is 30:20 as given in the stem. The other options are either reversed or simplified incorrectly, which are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:48:07.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the length of a wall built by Anil is 50 feet and Sandeep is 25 feet, what is the ratio of the lengths of their walls?",
+      "choices": [
+        "2:1",
+        "1:2",
+        "5:2",
+        "2:5"
+      ],
+      "answerIndex": 0,
+      "solution": "The ratio of the lengths of their walls is 2:1. Anil's wall is 50 feet and Sandeep's wall is 25 feet, so dividing both by 25 gives 2:1. The other options do not correctly represent the relationship between the two lengths.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनिल द्वारा बनाई गई दीवार की लंबाई 50 फीट है और संदीप की दीवार की लंबाई 25 फीट है, तो उनकी दीवारों की लंबाइयों का अनुपात क्या है?",
+          "choices": [
+            "2:1",
+            "1:2",
+            "5:2",
+            "2:5"
+          ],
+          "solution": "उनकी दीवारों की लंबाइयों का अनुपात 2:1 है। अनिल की दीवार 50 फीट है और संदीप की दीवार 25 फीट है, इसलिए दोनों को 25 से विभाजित करने पर 2:1 प्राप्त होता है। अन्य विकल्प दोनों लंबाइयों के बीच संबंध को सही ढंग से प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनिलच्या भिंतीची लांबी 50 फूट आहे आणि संदीपची 25 फूट आहे, तर त्यांच्या भिंतींच्या लांबींचे गुणोत्तर किती आहे?",
+          "choices": [
+            "2:1",
+            "1:2",
+            "5:2",
+            "2:5"
+          ],
+          "solution": "त्यांच्या भिंतींच्या लांबींचे गुणोत्तर 2:1 आहे. अनिलच्या भिंतीची लांबी 50 फूट आहे आणि संदीपच्या भिंतीची 25 फूट आहे, म्हणून दोन्हीला 25 ने भागल्यास 2:1 मिळते. इतर विकल्प दोन लांबींमधील संबंध योग्यरित्या प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the ratio, thinking it's Sandeep's length to Anil's instead of Anil's to Sandeep's",
+        "Confuses the order of the ratio, thinking the smaller number always comes first",
+        "Confuses the order of the ratio, thinking it should be Sandeep's length to Anil's length instead of Anil's to Sandeep's"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2:1, as the ratio of Anil's wall (50 feet) to Sandeep's wall (25 feet) simplifies to 2:1. The author's reasoning is sound and the distractors reflect common misconceptions about ratio order.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:48:07.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a ratio is 12:18, what is its simplest form?",
+      "choices": [
+        "2:3",
+        "3:2",
+        "4:6",
+        "6:4"
+      ],
+      "answerIndex": 0,
+      "solution": "The simplest form of the ratio 12:18 is 2:3. To simplify, divide both numbers by their greatest common divisor, which is 6, resulting in 2:3. The other options are not fully simplified or reverse the order of the ratio.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अनुपात 12:18 है, तो इसका सरलतम रूप क्या है?",
+          "choices": [
+            "2:3",
+            "3:2",
+            "4:6",
+            "6:4"
+          ],
+          "solution": "अनुपात 12:18 का सरलतम रूप 2:3 है। सरलीकरण के लिए दोनों संख्याओं को उनके महत्तम सामान्य भाजक, जो 6 है, से विभाजित करें, जिससे 2:3 प्राप्त होता है। अन्य विकल्प सही रूप से सरल नहीं हैं या अनुपात के क्रम को उलट देते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक अनुपात 12:18 असेल, तर त्याचे सर्वात सोपे रूप काय असेल?",
+          "choices": [
+            "2:3",
+            "3:2",
+            "4:6",
+            "6:4"
+          ],
+          "solution": "अनुपात 12:18 चे सर्वात सोपे रूप 2:3 आहे. सोपे करण्यासाठी, दोन्ही संख्या त्यांच्या महत्तम सामायिक भाजकाने भागून द्या, जो 6 आहे, ज्यामुळे 2:3 मिळते. इतर विकल्प पूर्णपणे सोपे केलेले नाहीत किंवा अनुपाताच्या क्रमाची उलट केली आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the ratio, writing the simplified form as 3:2 instead of 2:3",
+        "Student divides only the first term by 6 instead of both terms",
+        "Fails to reduce the ratio to its simplest form"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2:3, as 12 and 18 are both divisible by 6. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:48:07.722Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If Suresh walks 1700 meters and Ramesh walks 2 kilometers, what is the ratio of the distance covered by Suresh to the distance covered by Ramesh?",
+      "choices": [
+        "1700:2",
+        "1700:2000",
+        "1700:200",
+        "1700:20"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the ratio of the distances, both measurements must be in the same unit. Suresh walks 1700 meters, and Ramesh walks 2 kilometers, which is equivalent to 2000 meters. Therefore, the correct ratio is 1700:2000. The other options use inconsistent units or incorrect conversions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सुरेश 1700 मीटर चलता है और रमेश 2 किलोमीटर चलता है, तो सुरेश द्वारा तय की गई दूरी और रमेश द्वारा तय की गई दूरी का अनुपात क्या है?",
+          "choices": [
+            "1700:2",
+            "1700:2000",
+            "1700:200",
+            "1700:20"
+          ],
+          "solution": "दूरी के अनुपात को ज्ञात करने के लिए, दोनों मापन को एक ही इकाई में होना चाहिए। सुरेश 1700 मीटर चलता है, जबकि रमेश 2 किलोमीटर चलता है, जो 2000 मीटर के बराबर होता है। अतः सही अनुपात 1700:2000 है। अन्य विकल्प असमान इकाइयों या गलत रूपांतरण का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सुरेश 1700 मीटर चालला आणि रमेश 2 किलोमीटर चालला, तर सुरेशने अंतर चाललेल्या अंतराच्या गुणोत्तराचे रेखाचित्र काय आहे?",
+          "choices": [
+            "1700:2",
+            "1700:2000",
+            "1700:200",
+            "1700:20"
+          ],
+          "solution": "अंतराचे गुणोत्तर शोधण्यासाठी, दोन्ही मापने एकाच एककात असावीत. सुरेश 1700 मीटर चालला आहे आणि रमेश 2 किलोमीटर चालला आहे, जे 2000 मीटर च्या बरोबरीत आहे. म्हणून, योग्य गुणोत्तर 1700:2000 आहे. इतर विकल्पांमध्ये असमान एकके किंवा चुकीचे रूपांतर वापरले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to convert kilometers to meters",
+        null,
+        "Uses the original values without converting units",
+        "Incorrectly converts 2 km to 200 meters instead of 2000 meters"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (1700:2000) because both distances must be in the same unit. The author's solution is correct and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 43,
+          "pageStart": 64,
+          "pageEnd": 65,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 44,
+          "pageStart": 65,
+          "pageEnd": 67,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 45,
+          "pageStart": 67,
+          "pageEnd": 68,
+          "headingPath": [
+            "7. Ratio and Proportion"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:48:07.722Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

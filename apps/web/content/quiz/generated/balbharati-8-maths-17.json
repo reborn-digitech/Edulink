@@ -404,6 +404,477 @@
       "generatedAt": "2026-11-01T01:27:23.713Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of the central angle subtended by a minor arc of a circle?",
+      "choices": [
+        "The angle formed by two radii",
+        "The angle formed by two chords",
+        "The angle formed by two tangents",
+        "The angle formed by two secants"
+      ],
+      "answerIndex": 0,
+      "solution": "The central angle is formed by two radii of the circle that connect the center to the endpoints of the arc. A pupil might confuse a central angle with an angle formed by other lines like chords or tangents, but the correct definition is based on radii. The other options involve different geometric elements that do not form a central angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त के एक छोटे चाप द्वारा अंतरित केंद्रीय कोण का माप क्या है?",
+          "choices": [
+            "दो त्रिज्याओं द्वारा बना कोण",
+            "दो जीवाओं द्वारा बना कोण",
+            "दो स्पर्श रेखाओं द्वारा बना कोण",
+            "दो छेदक रेखाओं द्वारा बना कोण"
+          ],
+          "solution": "केंद्रीय कोण वृत्त की दो त्रिज्याओं द्वारा बनता है जो चाप के अंत बिंदुओं तक केंद्र को जोड़ती हैं। एक छात्र केंद्रीय कोण को जीवाओं या स्पर्श रेखाओं द्वारा बने कोण के साथ भ्रमित कर सकता है, लेकिन सही परिभाषा त्रिज्याओं पर आधारित है। अन्य विकल्प अलग ज्यामितीय तत्वों को दर्शाते हैं जो केंद्रीय कोण नहीं बनाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाच्या लहान चापाद्वारे अंतर्गत केलेल्या केंद्रीय कोनाचे माप किती आहे?",
+          "choices": [
+            "दोन त्रिज्यांद्वारे तयार होणारा कोन",
+            "दोन ज्यांद्वारे तयार होणारा कोन",
+            "दोन स्पर्शिकांद्वारे तयार होणारा कोन",
+            "दोन छेदिकांद्वारे तयार होणारा कोन"
+          ],
+          "solution": "केंद्रीय कोन वर्तुळाच्या दोन त्रिज्यांद्वारे तयार होतो जी केंद्राला चापाच्या अंत्य बिंदूंशी जोडतात. एका विद्यार्थ्याला एखाद्या केंद्रीय कोनाच्या जागी ज्या किंवा स्पर्शिकांद्वारे तयार होणारा कोन चूक करू शकतो, परंतु योग्य व्याख्या त्रिज्यांवर आधारित आहे. इतर विकल्पांमध्ये केंद्रीय कोन तयार करणार्या वेगळ्या भौमितिक घटकांचा समावेश आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geometric terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses central angle with angle formed by two chords",
+        "Confuses central angle with angle formed by two tangents",
+        "Confuses central angle with angle formed by two secants"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a central angle is defined by two radii. The other options describe different types of angles (inscribed, tangent, and secant angles), which are not central angles. The author's reasoning aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 76,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 77,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 78,
+          "pageStart": 128,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:08:31.900Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of a central angle subtended by a semicircular arc?",
+      "choices": [
+        "180°",
+        "90°",
+        "360°",
+        "60°"
+      ],
+      "answerIndex": 0,
+      "solution": "The measure of a central angle subtended by a semicircular arc is 180°, as a semicircular arc covers half the circle, which is 180°. The other options are incorrect because 90° is a quarter of a circle, 360° is a full circle, and 60° is not a standard angle for a semicircle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अर्धवृत्ताकार चाप द्वारा अंतरित केंद्रीय कोण का माप क्या है?",
+          "choices": [
+            "180°",
+            "90°",
+            "360°",
+            "60°"
+          ],
+          "solution": "एक अर्धवृत्ताकार चाप द्वारा अंतरित केंद्रीय कोण का माप 180° होता है क्योंकि एक अर्धवृत्ताकार चाप पूरे वृत्त के आधे को कवर करता है जो 180° होता है। अन्य विकल्प गलत हैं क्योंकि 90° एक चौथाई वृत्त है, 360° पूरा वृत्त है, और 60° अर्धवृत्त के लिए एक मानक कोण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धवृत्ताकार चापामुळे रचलेल्या केंद्रीय कोनाचे माप किती आहे?",
+          "choices": [
+            "180°",
+            "90°",
+            "360°",
+            "60°"
+          ],
+          "solution": "अर्धवृत्ताकार चापामुळे रचलेल्या केंद्रीय कोनाचे माप 180° आहे, कारण अर्धवृत्ताकार चाप वृत्ताच्या अर्ध्या भागाला आवरतो, जो 180° आहे. इतर विकल्प चुकीचे आहेत कारण 90° वृत्ताच्या चौथांशाचे माप आहे, 360° पूर्ण वृत्ताचे माप आहे आणि 60° अर्धवृत्तासाठी मानक कोन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses semicircle with a quarter circle",
+        "Misunderstands the definition of a semicircle",
+        "Thinks a full circle is a semicircle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 180°, as a semicircular arc spans half a circle. The author's reasoning is accurate and aligns with standard geometric principles.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 76,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 77,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 78,
+          "pageStart": 128,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:08:31.900Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the arc that is less than a semicircle?",
+      "choices": [
+        "Major arc",
+        "Minor arc",
+        "Semicircular arc",
+        "Congruent arc"
+      ],
+      "answerIndex": 1,
+      "solution": "The arc that is less than a semicircle is called a minor arc. The other options are incorrect because a major arc is greater than a semicircle, a semicircular arc is exactly half the circle, and congruent arc refers to arcs with the same measure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अर्धवृत्त से कम लंबाई वाले चाप का नाम क्या है?",
+          "choices": [
+            "प्रमुख चाप",
+            "लघु चाप",
+            "अर्धवृत्तीय चाप",
+            "सर्वांगसम चाप"
+          ],
+          "solution": "अर्धवृत्त से कम लंबाई वाले चाप को लघु चाप कहा जाता है। अन्य विकल्प गलत हैं क्योंकि प्रमुख चाप अर्धवृत्त से अधिक लंबाई वाला होता है, अर्धवृत्तीय चाप वृत्त के ठीक आधे के बराबर होता है और सर्वांगसम चाप का अर्थ उन चापों के समान माप वाला होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the original meaning with appropriate terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अर्धवृत्तापेक्षा कमी असलेल्या चापाचे नाव काय आहे?",
+          "choices": [
+            "महाचाप",
+            "लघुचाप",
+            "अर्धवृत्ताकार चाप",
+            "सर्वसम चाप"
+          ],
+          "solution": "अर्धवृत्तापेक्षा कमी असलेला चाप लघुचाप म्हणतात. इतर विकल्प अयोग्य आहेत कारण महाचाप अर्धवृत्तापेक्षा जास्त असतो, अर्धवृत्ताकार चाप वृत्ताच्या अर्ध्यापेक्षा अचूक असतो आणि सर्वसम चाप हा एकसारख्या मापाच्या चापांना संदर्भित करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses minor arc with major arc",
+        null,
+        "Confuses semicircular arc with minor arc",
+        "Thinks congruent arc is a type of minor arc"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Minor arc' as it is defined as an arc less than a semicircle. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 76,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 77,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 78,
+          "pageStart": 128,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:08:31.900Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a circle with center O, a chord AB subtends an angle of 100° at the center. What is the measure of the angle subtended by the same chord at a point on the circumference of the circle?",
+      "choices": [
+        "50°",
+        "100°",
+        "200°",
+        "180°"
+      ],
+      "answerIndex": 0,
+      "solution": "The angle subtended by a chord at the center of a circle is twice the angle subtended at the circumference. Therefore, the angle at the circumference is 100°/2 = 50°. The other options are incorrect because 100° is the angle at the center, 200° is double the angle at the center, and 180° is a straight angle.",
+      "checkExpr": "100/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "O केंद्र वाले एक वृत्त में, एक जीवा AB केंद्र पर 100° का कोण बनाती है। वृत्त की परिधि पर उसी जीवा द्वारा बनाए गए कोण का माप क्या है?",
+          "choices": [
+            "50°",
+            "100°",
+            "200°",
+            "180°"
+          ],
+          "solution": "एक जीवा द्वारा वृत्त के केंद्र पर बनाए गए कोण, परिधि पर बनाए गए कोण के दुगुने होते हैं। इसलिए, परिधि पर कोण 100°/2 = 50° है। अन्य विकल्प गलत हैं क्योंकि 100° केंद्र पर कोण है, 200° केंद्र पर कोण का दुगुना है और 180° एक सीधा कोण है।",
+          "imageAlt": "O केंद्र वाला एक वृत्त जिसमें जीवा AB केंद्र पर 100° का कोण बनाती है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळाच्या केंद्र O वर एक जीवा AB केंद्रावर 100° चा कोन बनवते. वर्तुळाच्या परिघावर त्या जीवेने बनवलेला कोन किती असेल?",
+          "choices": [
+            "50°",
+            "100°",
+            "200°",
+            "180°"
+          ],
+          "solution": "एका जीवेने वर्तुळाच्या केंद्रावर बनवलेला कोन वर्तुळाच्या परिघावर बनवलेल्या कोनाच्या दुप्पट असतो. म्हणून, परिघावर बनवलेला कोन 100°/2 = 50° असेल. इतर विकल्प चुकीचे आहेत कारण 100° केंद्रावरील कोन आहे, 200° केंद्रावरील कोनाच्या दुप्पट आहे आणि 180° एक सरळ कोन आहे.",
+          "imageAlt": "केंद्र O असलेले वर्तुळ आणि जीवा AB जी केंद्रावर 100° चा कोन बनवते.",
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circle with center O and chord AB subtending an angle of 100° at the center.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "O",
+              "x": 5,
+              "y": 3,
+              "label": "O",
+              "place": "c"
+            },
+            {
+              "id": "A",
+              "x": 2,
+              "y": 3,
+              "label": "A",
+              "place": "w"
+            },
+            {
+              "id": "B",
+              "x": 8,
+              "y": 3,
+              "label": "B",
+              "place": "e"
+            }
+          ],
+          "segments": [
+            {
+              "from": "O",
+              "to": "A",
+              "label": "OA"
+            },
+            {
+              "from": "O",
+              "to": "B",
+              "label": "OB"
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "O",
+              "from": "A",
+              "to": "B",
+              "measure": 100,
+              "label": "AOB"
+            }
+          ]
+        },
+        "labels": {
+          "O": {
+            "en": "O"
+          },
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "AOB": {
+            "en": "AOB",
+            "hi": "AOB",
+            "mr": "AOB"
+          },
+          "OA": {
+            "en": "OA",
+            "hi": "OA",
+            "mr": "OA"
+          },
+          "OB": {
+            "en": "OB",
+            "hi": "OB",
+            "mr": "OB"
+          },
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Thinks the angle at the center is the same as at the circumference",
+        "Thinks the angle at the circumference is double the angle at the center",
+        "Thinks the angle at the circumference is a straight angle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the circle theorem that the angle at the center is twice the angle at the circumference. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 76,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 77,
+          "pageStart": 126,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 78,
+          "pageStart": 128,
+          "pageEnd": 128,
+          "headingPath": [
+            "17. Circle : Chord and Arc"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:08:31.900Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

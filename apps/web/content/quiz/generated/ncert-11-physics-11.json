@@ -119,6 +119,1200 @@
       "generatedAt": "2026-10-28T10:35:41.247Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which process is described as one where the system remains in thermal and mechanical equilibrium with its surroundings throughout?",
+      "choices": [
+        "Adiabatic process",
+        "Isothermal process",
+        "Quasi-static process",
+        "Isobaric process"
+      ],
+      "answerIndex": 2,
+      "solution": "A quasi-static process is one where the system remains in thermal and mechanical equilibrium with its surroundings at every stage, allowing for a smooth and reversible change. An isothermal process maintains constant temperature but does not necessarily imply equilibrium at every step. An adiabatic process involves no heat exchange but may not maintain equilibrium. An isobaric process maintains constant pressure but does not guarantee equilibrium throughout.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन सी प्रक्रिया वह है जिसमें प्रणाली अपने आसपास के साथ तापीय एवं यांत्रिक साम्य में रहती है?",
+          "choices": [
+            "एडियाबैटिक प्रक्रिया",
+            "समतापी प्रक्रिया",
+            "आभासी-स्थैतिक प्रक्रिया",
+            "समदाबी प्रक्रिया"
+          ],
+          "solution": "आभासी-स्थैतिक प्रक्रिया वह है जिसमें प्रणाली प्रत्येक चरण में अपने आसपास के साथ तापीय एवं यांत्रिक साम्य में रहती है, जिससे एक चिकनी एवं उत्क्रमणीय परिवर्तन संभव होता है। समतापी प्रक्रिया स्थिर तापमान बनाए रखती है लेकिन प्रत्येक चरण में साम्य की आवश्यकता नहीं होती। एडियाबैटिक प्रक्रिया में ऊष्मा का आदान-प्रदान नहीं होता लेकिन साम्य बनाए रखने की आवश्यकता नहीं होती। समदाबी प्रक्रिया स्थिर दाब बनाए रखती है लेकिन पूरी प्रक्रिया में साम्य की गारंटी नहीं होती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता प्रक्रिया अशी आहे ज्यामध्ये प्रणाली आपल्या वातावरणाशी तापमान आणि यांत्रिक संतुलनात राहते?",
+          "choices": [
+            "एडियाबॅटिक प्रक्रिया",
+            "समतापी प्रक्रिया",
+            "क्वासी-स्टॅटिक प्रक्रिया",
+            "समदाब प्रक्रिया"
+          ],
+          "solution": "क्वासी-स्टॅटिक प्रक्रिया ही एक अशी प्रक्रिया आहे ज्यामध्ये प्रणाली प्रत्येक टप्प्यात आपल्या वातावरणाशी तापमान आणि यांत्रिक संतुलनात राहते, ज्यामुळे एक चिकट आणि व्युत्क्रमित बदल होऊ शकतो. समतापी प्रक्रिया स्थिर तापमान बरोबर ठेवते परंतु प्रत्येक टप्प्यात संतुलन असणे आवश्यक नाही. एडियाबॅटिक प्रक्रिया ही तापाच्या विनिमयाशिवाय असते परंतु संतुलन ठेवणे आवश्यक नाही. समदाब प्रक्रिया स्थिर दाब बरोबर ठेवते परंतु पूर्णपणे संतुलन असणे आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses isothermal with quasi-static",
+        "Confuses adiabatic with quasi-static",
+        null,
+        "Confuses isobaric with quasi-static"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Quasi-static process' as it is defined as a process that occurs slowly enough for the system to remain in thermal and mechanical equilibrium with its surroundings at every stage. The author's reasoning is accurate and matches the standard definition.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 13,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 14,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 15,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What happens to the temperature of a gas when work is done by the gas in an adiabatic process?",
+      "choices": [
+        "Temperature decreases",
+        "Temperature remains constant",
+        "Temperature increases",
+        "Temperature becomes zero"
+      ],
+      "answerIndex": 0,
+      "solution": "When work is done by the gas in an adiabatic process, the gas loses internal energy, which results in a decrease in temperature. The other options are incorrect because temperature does not remain constant or increase, and it does not become zero in such a process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एडियाबेटिक प्रक्रिया में जब गैस द्वारा कार्य किया जाता है, तो गैस का तापमान क्या होता है?",
+          "choices": [
+            "तापमान घटता है",
+            "तापमान स्थिर रहता है",
+            "तापमान बढ़ता है",
+            "तापमान शून्य हो जाता है"
+          ],
+          "solution": "जब एक एडियाबेटिक प्रक्रिया में गैस द्वारा कार्य किया जाता है, तो गैस आंतरिक ऊर्जा खो देती है, जिसके परिणामस्वरूप तापमान घटता है। अन्य विकल्प गलत हैं क्योंकि तापमान स्थिर नहीं रहता या बढ़ता नहीं है, और ऐसी प्रक्रिया में तापमान शून्य नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका एडियाबॅटिक प्रक्रियेत वायूवर कार्य केल्यास वायूच्या तापमानाचा काय फेरफार होतो?",
+          "choices": [
+            "तापमान कमी होतो",
+            "तापमान स्थिर रहातो",
+            "तापमान वाढतो",
+            "तापमान शून्य होतो"
+          ],
+          "solution": "एका एडियाबॅटिक प्रक्रियेत वायूवर कार्य केल्यास वायूची आंतरिक ऊर्जा गमावली जाते, ज्यामुळे तापमान कमी होतो. इतर विकल्प चुकीचे आहेत कारण तापमान स्थिर राहत नाही किंवा वाढत नाही आणि अशा प्रक्रियेत तापमान शून्य होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the effect of work done on the gas with work done by the gas",
+        "does not understand that temperature changes in an adiabatic process",
+        "does not understand that temperature cannot become zero in such a process"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The key is accurate, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 16,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 17,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 18,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 19,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the law that states that two systems in thermal equilibrium with a third system are in thermal equilibrium with each other?",
+      "choices": [
+        "First Law of Thermodynamics",
+        "Second Law of Thermodynamics",
+        "Third Law of Thermodynamics",
+        "Zeroth Law of Thermodynamics"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is the Zeroth Law of Thermodynamics. This law defines thermal equilibrium between systems, stating that if two systems are in equilibrium with a third, they are in equilibrium with each other. The First Law deals with energy conservation, the Second with entropy and the direction of processes, and the Third with the behavior of systems as they approach absolute zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तापीय संतुलन में दो प्रणालियां एक तीसरी प्रणाली के साथ तापीय संतुलन में होती हैं, तो उनके बीच तापीय संतुलन के बारे में कौन सा नियम कहता है?",
+          "choices": [
+            "ऊष्मागतिकी का प्रथम नियम",
+            "ऊष्मागतिकी का द्वितीय नियम",
+            "ऊष्मागतिकी का तृतीय नियम",
+            "ऊष्मागतिकी का शून्यवां नियम"
+          ],
+          "solution": "सही उत्तर ऊष्मागतिकी का शून्यवां नियम है। इस नियम द्वारा प्रणालियों के बीच तापीय संतुलन की परिभाषा की जाती है, जो कहता है कि यदि दो प्रणालियां एक तीसरी प्रणाली के साथ तापीय संतुलन में हैं, तो वे एक दूसरे के साथ भी तापीय संतुलन में होती हैं। प्रथम नियम ऊर्जा संरक्षण के बारे में होता है, द्वितीय नियम एंट्रॉपी और प्रक्रियाओं की दिशा के बारे में होता है, और तृतीय नियम शून्य डिग्री केल्विन के निकट आने पर प्रणालियों के व्यवहार के बारे में होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for thermodynamic laws.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तापीय संतुलनात असलेल्या दोन प्रणालींच्या तिसर्‍या प्रणालीशी तापीय संतुलनात असल्याचे काय नाव असते?",
+          "choices": [
+            "ऊष्मागतिकीचा पहिला नियम",
+            "ऊष्मागतिकीचा दुसरा नियम",
+            "ऊष्मागतिकीचा तिसरा नियम",
+            "ऊष्मागतिकीचा शून्यावा नियम"
+          ],
+          "solution": "योग्य उत्तर ऊष्मागतिकीचा शून्यावा नियम आहे. हा नियम प्रणालींमधील तापीय संतुलन वर्णन करतो, जो दर्शवतो की जर दोन प्रणाली तिसर्‍या प्रणालीशी तापीय संतुलनात असतील, तर त्या दोन प्रणाली एकमेकांशी तापीय संतुलनात असतील. पहिला नियम ऊर्जा संरक्षणाशी संबंधित असतो, दुसरा नियम एंट्रॉपी आणि प्रक्रियांच्या दिशेशी संबंधित असतो आणि तिसरा नियम शून्य अंशाकडे जात असलेल्या प्रणालींच्या वर्तनाशी संबंधित असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the order of the laws",
+        "Confuses the focus of the law",
+        "Confuses the focus of the law",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies the Zeroth Law of Thermodynamics as the law describing thermal equilibrium between systems. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which type of process does no work get done on or by the gas?",
+      "choices": [
+        "Adiabatic process",
+        "Isochoric process",
+        "Isobaric process",
+        "Cyclic process"
+      ],
+      "answerIndex": 1,
+      "solution": "In an isochoric process, the volume of the gas remains constant, so no work is done on or by the gas. The other options are incorrect because work is done in adiabatic, isobaric, and cyclic processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रक्रिया में गैस पर या गैस द्वारा कोई कार्य नहीं किया जाता है?",
+          "choices": [
+            "एडियाबैटिक प्रक्रिया",
+            "समआयतन प्रक्रिया",
+            "समदाब प्रक्रिया",
+            "चक्रीय प्रक्रिया"
+          ],
+          "solution": "समआयतन प्रक्रिया में गैस का आयतन नियत रहता है, अतः गैस पर या गैस द्वारा कोई कार्य नहीं किया जाता है। अन्य विकल्प गलत हैं क्योंकि एडियाबैटिक, समदाब और चक्रीय प्रक्रियाओं में कार्य किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या प्रक्रियेत वायूवर किंवा वायूमार्फत कार्य होत नाही?",
+          "choices": [
+            "एडियाबॅटिक प्रक्रिया",
+            "समआयतन प्रक्रिया",
+            "समदाब प्रक्रिया",
+            "चक्रीय प्रक्रिया"
+          ],
+          "solution": "समआयतन प्रक्रियेत, वायूचा आयतन बदलत नाही, म्हणून वायूवर किंवा वायूमार्फत कार्य होत नाही. इतर विकल्प अयोग्य आहेत कारण एडियाबॅटिक, समदाब आणि चक्रीय प्रक्रियांमध्ये कार्य होते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the characteristics of an adiabatic process with those of an isochoric process",
+        null,
+        "does not understand that work is done in isobaric and cyclic processes",
+        "does not understand that work is not done in isochoric processes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. In an isochoric process, volume is constant, so no work is done. The other options are correctly dismissed because work is done in adiabatic, isobaric, and cyclic processes.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 16,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 17,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 18,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 19,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why does the climate of a harbour town have a more temperate climate than that of a town in a desert at the same latitude?",
+      "choices": [
+        "Because of the high specific heat of water",
+        "Because of the low specific heat of water",
+        "Because of the high density of water",
+        "Because of the low density of water"
+      ],
+      "answerIndex": 0,
+      "solution": "The climate of a harbour town is more temperate because water has a high specific heat. This means that water can absorb and release a large amount of heat without a significant change in temperature. The option 'Because of the low specific heat of water' is incorrect because it contradicts the property of water. The option 'Because of the high density of water' is incorrect because density is not the main factor in temperature regulation. The option 'Because of the low density of water' is incorrect because it is not relevant to the climate effect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बंदरगाह शहर के जलवायु क्यों एक रेगिस्तान में एक शहर की जलवायु की तुलना में अधिक उष्णकटिबंधीय होती है जो उसी अक्षांश पर होता है?",
+          "choices": [
+            "जल के उच्च विशिष्ट ऊष्मा के कारण",
+            "जल के निम्न विशिष्ट ऊष्मा के कारण",
+            "जल के उच्च घनत्व के कारण",
+            "जल के निम्न घनत्व के कारण"
+          ],
+          "solution": "एक बंदरगाह शहर की जलवायु अधिक उष्णकटिबंधीय होती है क्योंकि जल के पास उच्च विशिष्ट ऊष्मा होती है। इसका अर्थ है कि जल तापमान में बड़े परिवर्तन के बिना बड़ी मात्रा में ऊष्मा को अवशोषित और निकाल सकता है। विकल्प 'जल के निम्न विशिष्ट ऊष्मा के कारण' गलत है क्योंकि यह जल के गुण के विरोधी है। विकल्प 'जल के उच्च घनत्व के कारण' गलत है क्योंकि घनत्व तापमान नियंत्रण का मुख्य कारक नहीं है। विकल्प 'जल के निम्न घनत्व के कारण' गलत है क्योंकि यह जलवायु प्रभाव के लिए संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हार्बर शहराचा जलवायू किरकोळ जमीनीवरील शहरापेक्षा जास्त उष्णता असतो कारण एकाच अक्षांशावर असतो?",
+          "choices": [
+            "पाण्याच्या उच्च विशिष्ट उष्मा क्षमतेमुळे",
+            "पाण्याच्या निम्न विशिष्ट उष्मा क्षमतेमुळे",
+            "पाण्याच्या उच्च घनतेमुळे",
+            "पाण्याच्या निम्न घनतेमुळे"
+          ],
+          "solution": "हार्बर शहराचा जलवायू जास्त उष्णता असतो कारण पाणी उच्च विशिष्ट उष्मा क्षमता असते. हे अर्थ असा की पाणी उष्मा असलेल्या विशाल प्रमाणात शोषू शकते आणि तापमानात निर्णायक बदल न करता त्याचे विमोचन करू शकते. 'पाण्याच्या निम्न विशिष्ट उष्मा क्षमतेमुळे' हा विकल्प अयोग्य आहे कारण तो पाण्याच्या गुणधर्माशी विरोधात आहे. 'पाण्याच्या उच्च घनतेमुळे' हा विकल्प अयोग्य आहे कारण घनता तापमान नियंत्रणाचा मुख्य कारण नाही. 'पाण्याच्या निम्न घनतेमुळे' हा विकल्प अयोग्य आहे कारण तो जलवायू प्रभावाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "contradicts the property of water",
+        "not the main factor in temperature regulation",
+        "not relevant to the climate effect"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as water's high specific heat allows it to absorb and release heat slowly, moderating temperature. The author's reasoning for the incorrect options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 26,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 27,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the Zeroth Law of Thermodynamics imply about the temperatures of two systems in thermal equilibrium?",
+      "choices": [
+        "Their temperatures are different",
+        "Their temperatures are the same",
+        "Their pressures are the same",
+        "Their volumes are the same"
+      ],
+      "answerIndex": 1,
+      "solution": "The Zeroth Law of Thermodynamics implies that if two systems are in thermal equilibrium, their temperatures must be the same. This is because the law defines thermal equilibrium as a state where no net heat flows between the systems, which only occurs when their temperatures are equal. Other properties like pressure or volume are not directly addressed by this law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शून्यवां ऊष्मागतिकी नियम द्वारा दो ऊष्मीय साम्य में रहने वाले निकायों के तापमानों के बारे में क्या अर्थ होता है?",
+          "choices": [
+            "उनके तापमान अलग-अलग हैं",
+            "उनके तापमान एक समान हैं",
+            "उनके दाब एक समान हैं",
+            "उनके आयतन एक समान हैं"
+          ],
+          "solution": "शून्यवां ऊष्मागतिकी नियम द्वारा यह संकेत मिलता है कि यदि दो निकाय ऊष्मीय साम्य में हैं, तो उनके तापमान आवश्यक रूप से एक समान होने चाहिए। इसका कारण यह है कि नियम ऊष्मीय साम्य को एक ऐसी स्थिति के रूप में परिभाषित करता है जहां निकायों के बीच कोई भी शुद्ध ऊष्मा प्रवाह नहीं होता, जो केवल तभी होता है जब उनके तापमान बराबर होते हैं। इस नियम द्वारा दाब या आयतन जैसे अन्य गुणों का सीधा उल्लेख नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology used for thermodynamics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शून्यांक कायदा उष्णता गतिशास्त्राचा दोन तापमानमापक विषयांच्या उष्णता संतुलनाबद्दल काय सूचित करतो?",
+          "choices": [
+            "त्यांचे तापमान वेगळे आहेत",
+            "त्यांचे तापमान एकसारखे आहेत",
+            "त्यांचे दाब एकसारखे आहेत",
+            "त्यांचे आयतन एकसारखे आहेत"
+          ],
+          "solution": "शून्यांक कायदा उष्णता गतिशास्त्राचा दोन विषयांच्या उष्णता संतुलनाबद्दल सूचित करतो की त्यांचे तापमान एकसारखे असतात. हे कारण असे आहे की कायदा उष्णता संतुलन असे अवस्था म्हणतो जेथे प्रणालींमध्ये कोणताही उष्णता प्रवाह नसतो, जे केवळ त्यांचे तापमान समान असल्यास घडते. या कायद्याने दाब किंवा आयतन या इतर गुणधर्मांचा सीधा उल्लेख केलेला नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for thermodynamics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of thermal equilibrium",
+        null,
+        "Focuses on other variables",
+        "Focuses on other variables"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution aligns with the Zeroth Law of Thermodynamics, which states that if two systems are in thermal equilibrium with a third, they are in thermal equilibrium with each other, implying equal temperatures.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A gas is in a container with a movable piston. When the gas expands and pushes the piston outward, what happens to the internal energy of the gas?",
+      "choices": [
+        "It increases because work is done on the gas",
+        "It decreases because work is done by the gas",
+        "It remains constant because the process is adiabatic",
+        "It increases because heat is added to the gas"
+      ],
+      "answerIndex": 1,
+      "solution": "The internal energy of a gas decreases when it does work on the surroundings. In this case, the gas expands and pushes the piston outward, which means the gas does work on the piston. This leads to a decrease in internal energy. The option stating that it increases because work is done on the gas is incorrect because the gas is doing work, not having work done on it. The option stating it remains constant because the process is adiabatic is incorrect because no information is given about heat exchange. The option stating it increases because heat is added is also incorrect as there is no mention of heat addition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोई गैस एक गतिशील पिस्टन वाले कंटेनर में है। जब गैस पिस्टन को बाहर की ओर धकेलते हुए फैलती है, तो गैस की आंतरिक ऊर्जा क्या होती है?",
+          "choices": [
+            "यह बढ़ जाती है क्योंकि कार्य गैस पर किया जाता है",
+            "यह कम हो जाती है क्योंकि गैस द्वारा कार्य किया जाता है",
+            "यह अपरिवर्तित रहती है क्योंकि प्रक्रिया एडियाबैटिक है",
+            "यह बढ़ जाती है क्योंकि ऊष्मा गैस में जोड़ी जाती है"
+          ],
+          "solution": "जब गैस अपने आसपास के वातावरण पर कार्य करती है तो इसकी आंतरिक ऊर्जा कम हो जाती है। इस मामले में, गैस फैलती है और पिस्टन को बाहर की ओर धकेलती है, जिसका अर्थ है कि गैस पिस्टन पर कार्य करती है। इससे आंतरिक ऊर्जा कम हो जाती है। यह विकल्प गलत है कि यह बढ़ जाती है क्योंकि कार्य गैस पर किया जाता है, क्योंकि गैस कार्य कर रही है, न कि कार्य उस पर किया जा रहा है। यह विकल्प गलत है कि यह अपरिवर्तित रहती है क्योंकि प्रक्रिया एडियाबैटिक है, क्योंकि कोई जानकारी ऊष्मा विनिमय के बारे में नहीं दी गई है। यह विकल्प भी गलत है कि यह बढ़ जाती है क्योंकि ऊष्मा गैस में जोड़ी जाती है, क्योंकि ऊष्मा जोड़े जाने के बारे में कोई उल्लेख नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायु एका गतिशील पिस्टन असलेल्या बरखासला मध्ये आहे. जेव्हा वायू विस्तारतो आणि पिस्टन बाहेर धक्का देतो, तेव्हा वायूच्या आंतरिक ऊर्जेवर काय परिणाम होतो?",
+          "choices": [
+            "ते वायूवर कार्य केले जाते म्हणून वाढते",
+            "ते वायू कार्य करतो म्हणून कमी होते",
+            "प्रक्रिया अनादानी असल्यामुळे ते स्थिर राहते",
+            "ते उष्णता वायूमध्ये जोडली जाते म्हणून वाढते"
+          ],
+          "solution": "वायूने आजूबाजूला कार्य केल्यास वायूची आंतरिक ऊर्जा कमी होते. या प्रकरणात, वायू विस्तारतो आणि पिस्टन बाहेर धक्का देतो, जे वायूने पिस्टनवर कार्य केल्याचा अर्थ आहे. हे आंतरिक ऊर्जेमध्ये कमी होण्याचा कारण बनते. वायूवर कार्य केले जाते म्हणून ते वाढते असे विधान अयोग्य आहे कारण वायू कार्य करत आहे, नाहीतर वायूवर कार्य केले जात नाही. अनादानी प्रक्रिया असल्यामुळे ते स्थिर राहते असे विधान अयोग्य आहे कारण उष्णता विनिमयाबद्दल कोणतीही माहिती दिली गेलेली नाही. उष्णता वायूमध्ये जोडली जाते म्हणून ते वाढते असे विधान देखील अयोग्य आहे कारण उष्णता जोडण्याबद्दल कोणतीही उल्लेख नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses work done by the gas with work done on the gas",
+        null,
+        "incorrectly assumes the process is adiabatic without evidence",
+        "incorrectly assumes heat is added without evidence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that when a gas expands and does work on the surroundings, its internal energy decreases. The reasoning aligns with the first law of thermodynamics, ΔU = Q - W, where W is work done by the gas.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following best describes the first law of thermodynamics?",
+      "choices": [
+        "Energy is conserved in an isolated system",
+        "Heat always flows from a hot to a cold object",
+        "The entropy of an isolated system never decreases",
+        "No process is 100% efficient"
+      ],
+      "answerIndex": 0,
+      "solution": "The first law of thermodynamics states that energy cannot be created or destroyed, only converted from one form to another. This means that energy is conserved in an isolated system. The option stating heat always flows from hot to cold is related to the second law. The option stating the entropy of an isolated system never decreases is the second law. The option stating no process is 100% efficient is also related to the second law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन प्रथम थर्मोडायनामिक नियम के सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "एक आइसोलेटेड प्रणाली में ऊर्जा संरक्षित रहती है",
+            "ऊष्मा हमेशा गर्म वस्तु से ठंडी वस्तु में प्रवाहित होती है",
+            "एक आइसोलेटेड प्रणाली की एंट्रॉपी कभी कम नहीं होती",
+            "कोई प्रक्रिया 100% कुशल नहीं होती"
+          ],
+          "solution": "प्रथम थर्मोडायनामिक नियम कहता है कि ऊर्जा को उत्पन्न नहीं किया जा सकता है या नष्ट नहीं किया जा सकता है, केवल एक रूप से दूसरे रूप में परिवर्तित किया जा सकता है। इसका अर्थ है कि एक आइसोलेटेड प्रणाली में ऊर्जा संरक्षित रहती है। गर्म से ठंडी वस्तु में ऊष्मा के प्रवाह का विकल्प द्वितीय नियम से संबंधित है। एक आइसोलेटेड प्रणाली की एंट्रॉपी कभी कम नहीं होती के विकल्प का संबंध भी द्वितीय नियम से है। 100% कुशल प्रक्रिया के विकल्प का संबंध भी द्वितीय नियम से है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते थर्मोडायनॅमिक्सच्या पहिल्या नियमाला सर्वात चांगल्या प्रकारे वर्णन करते?",
+          "choices": [
+            "एका अस्थिर प्रणालीत ऊर्जा संरक्षित राहते",
+            "ऊष्मा अस्थिर वस्तूपासून थंड वस्तूकडे वाहते",
+            "अस्थिर प्रणालीची एंट्रॉपी कधीही घटत नाही",
+            "कोणताही प्रक्रिया 100% दक्ष नसते"
+          ],
+          "solution": "थर्मोडायनॅमिक्सचा पहिला नियम असा आहे की ऊर्जा निर्माण करता येऊ शकत नाही किंवा नष्ट करता येऊ शकत नाही, फक्त एका प्रकारापासून दुसऱ्या प्रकारात रूपांतरित करता येते. हे अर्थात एका अस्थिर प्रणालीत ऊर्जा संरक्षित राहते. जो विधान ऊष्मा अस्थिर वस्तूपासून थंड वस्तूकडे वाहते असे वर्णन करते तो दुसऱ्या नियमाशी संबंधित आहे. जो विधान अस्थिर प्रणालीची एंट्रॉपी कधीही घटत नाही असे वर्णन करते तो दुसऱ्या नियमाशी संबंधित आहे. जो विधान कोणताही प्रक्रिया 100% दक्ष नसते असे वर्णन करते तो दुसऱ्या नियमाशी संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for thermodynamics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the first law with the second law",
+        "mistakenly applies the second law to the first",
+        "incorrectly attributes the second law to the first"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the first law as the conservation of energy in an isolated system, and correctly attributes the other options to the second law. The reasoning for the distractors is valid as they reflect common misconceptions about the laws of thermodynamics.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the scenario where an adiabatic wall is replaced by a diathermic wall between two systems, what happens to the systems?",
+      "choices": [
+        "They stop exchanging energy",
+        "They start exchanging energy",
+        "They become isolated",
+        "They become identical"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that they start exchanging energy. A diathermic wall allows heat transfer, so replacing an adiabatic wall enables energy exchange between the systems. The other options are incorrect because they do not reflect the properties of diathermic or adiabatic walls.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एडियाबैटिक दीवार के स्थान पर दो प्रणालियों के बीच एक डायथर्मिक दीवार रखे जाने की स्थिति में, प्रणालियाँ क्या होती हैं?",
+          "choices": [
+            "वे ऊर्जा का आदान-प्रदान बंद कर देती हैं",
+            "वे ऊर्जा का आदान-प्रदान शुरू कर देती हैं",
+            "वे आइसोलेटेड हो जाती हैं",
+            "वे समान हो जाती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे ऊर्जा का आदान-प्रदान शुरू कर देती हैं। एक डायथर्मिक दीवार ऊष्मा संचरण की अनुमति देती है, इसलिए एडियाबैटिक दीवार के स्थान पर डायथर्मिक दीवार रखने से प्रणालियों के बीच ऊर्जा का आदान-प्रदान संभव हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे डायथर्मिक या एडियाबैटिक दीवारों के गुणों को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अॅडियाबॅटिक दिवाल एका प्रणालीतून दुसऱ्या प्रणालीमध्ये बदलल्यास, दोन प्रणालींच्या संदर्भात काय होते?",
+          "choices": [
+            "त्यांनी ऊर्जा बदल करणे थांबवतात",
+            "त्यांनी ऊर्जा बदल करू लागतात",
+            "त्यांना स्वतंत्र बनतात",
+            "त्यांना समान बनतात"
+          ],
+          "solution": "उत्तर त्यांनी ऊर्जा बदल करू लागतात. डायथर्मिक दिवाल ऊष्मा हस्तांतरणास परवानगी देते, त्यामुळे अॅडियाबॅटिक दिवाल बदलल्याने प्रणालींमध्ये ऊर्जा बदल होऊ शकतो. इतर विकल्प अयोग्य आहेत कारण ते डायथर्मिक किंवा अॅडियाबॅटिक दिवालच्या गुणधर्मांचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning. Technical terms like 'adiabatic' and 'diathermic' are correctly translated as 'अॅडियाबॅटिक' and 'डायथर्मिक' respectively, which are standard in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the function of a diathermic wall",
+        null,
+        "Confuses the role of an adiabatic wall",
+        "Confuses the role of an adiabatic wall"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is logically sound. The correct answer is 1, as a diathermic wall allows energy exchange, unlike an adiabatic wall. The distractors reflect common misconceptions about the roles of adiabatic and diathermic walls.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A gas undergoes a process where it absorbs heat and does work on the surroundings. How does the internal energy of the gas change?",
+      "choices": [
+        "It increases because heat is added",
+        "It decreases because work is done by the gas",
+        "It remains the same because the process is isothermal",
+        "It increases because work is done on the gas"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the first law of thermodynamics, the change in internal energy is equal to the heat added to the system minus the work done by the system. If the gas absorbs heat and does work on the surroundings, the internal energy of the gas will decrease. The option stating it increases because heat is added is incorrect because it ignores the work done. The option stating it remains the same because the process is isothermal is incorrect because the question does not mention the process being isothermal. The option stating it increases because work is done on the gas is incorrect because the gas is doing work, not having work done on it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस एक ऐसी प्रक्रिया में गुजरती है जिसमें यह ऊष्मा अवशोषित करती है और वातावरण पर कार्य करती है। गैस के आंतरिक ऊर्जा का क्या परिवर्तन होता है?",
+          "choices": [
+            "यह बढ़ती है क्योंकि ऊष्मा जोड़ी गई है",
+            "यह घटती है क्योंकि गैस द्वारा कार्य किया गया है",
+            "यह समान रहती है क्योंकि प्रक्रिया समतापी है",
+            "यह बढ़ती है क्योंकि गैस पर कार्य किया गया है"
+          ],
+          "solution": "प्रथम उष्मागतिकी नियम के अनुसार, आंतरिक ऊर्जा में परिवर्तन तंत्र में जोड़ी गई ऊष्मा के बराबर होता है जिसमें तंत्र द्वारा किया गया कार्य घटा दिया जाता है। यदि गैस ऊष्मा अवशोषित करती है और वातावरण पर कार्य करती है, तो गैस के आंतरिक ऊर्जा में कमी आएगी। यह बढ़ती है क्योंकि ऊष्मा जोड़ी गई है वाला विकल्प गलत है क्योंकि यह कार्य के बारे में अनदेखा करता है। यह समान रहती है क्योंकि प्रक्रिया समतापी है वाला विकल्प गलत है क्योंकि प्रश्न में प्रक्रिया के समतापी होने का उल्लेख नहीं किया गया है। यह बढ़ती है क्योंकि गैस पर कार्य किया गया है वाला विकल्प गलत है क्योंकि गैस कार्य कर रही है, न कि गैस पर कार्य किया जा रहा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms. The correct answer remains option (1) and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायू प्रक्रियेत ज्यामध्ये तो ऊष्मा शोषतो आणि वातावरणावर कार्य करतो. वायूच्या आंतरिक ऊर्जेत काय बदल होतो?",
+          "choices": [
+            "ते वाढते कारण ऊष्मा जोडली जाते",
+            "ते कमी होते कारण वायू द्वारा कार्य केले जाते",
+            "ते तापमानाच्या प्रक्रियेत तापमान बदलत नाही",
+            "ते वाढते कारण वायूवर कार्य केले जाते"
+          ],
+          "solution": "पहिल्या ऊष्मागतिकी नियमानुसार, आंतरिक ऊर्जेत बदल हा प्रणालीत जोडलेल्या ऊष्मेच्या तुलनेत प्रणालीद्वारे केलेल्या कार्याएवढा असतो. जर वायू ऊष्मा शोषतो आणि वातावरणावर कार्य करतो, तर वायूच्या आंतरिक ऊर्जेत कमी होईल. ते वाढते कारण ऊष्मा जोडली जाते असे निवडक असलेले विकल्प चुकीचे आहे कारण ते कार्य केलेल्याचा विचार करत नाही. ते तापमानाच्या प्रक्रियेत तापमान बदलत नाही असे निवडक असलेले विकल्प चुकीचे आहे कारण प्रश्नात प्रक्रिया तापमानाची असल्याचे सांगितले जात नाही. ते वाढते कारण वायूवर कार्य केले जाते असे निवडक असलेले विकल्प चुकीचे आहे कारण वायू कार्य करत आहे, नाहीतर वायूवर कार्य केले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "overlooks the effect of work done by the gas",
+        null,
+        "assumes the process is isothermal without evidence",
+        "confuses work done by the gas with work done on the gas"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the first law of thermodynamics (ΔU = Q - W), and the reasoning matches the misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If two systems are in thermal equilibrium with a third system, and then the adiabatic wall between them is replaced by a conducting wall, what will happen?",
+      "choices": [
+        "They will not change",
+        "They will reach equilibrium",
+        "They will become isolated",
+        "They will become identical"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that they will reach equilibrium. When an adiabatic wall is replaced with a conducting one, heat can transfer between the systems, allowing them to reach thermal equilibrium. The other options are incorrect because they do not align with the principles of heat transfer and thermal equilibrium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो प्रणालियां एक तीसरी प्रणाली के साथ ऊष्मीय साम्य में हैं, और फिर उनके बीच के एडियाबैटिक दीवार को एक चालक दीवार से बदल दिया जाता है, तो क्या होगा?",
+          "choices": [
+            "वे बदल नहीं जाएंगे",
+            "वे साम्य में पहुंच जाएंगे",
+            "वे अलग हो जाएंगे",
+            "वे समान हो जाएंगे"
+          ],
+          "solution": "सही उत्तर यह है कि वे साम्य में पहुंच जाएंगे। जब एडियाबैटिक दीवार को चालक दीवार से बदल दिया जाता है, तो ऊष्मा प्रणालियों के बीच स्थानांतरित हो सकती है, जिससे ऊष्मीय साम्य बन सकता है। अन्य विकल्प गलत हैं क्योंकि वे ऊष्मा स्थानांतरण और ऊष्मीय साम्य के सिद्धांतों के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Hindi-medium physics curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन प्रणाली तिसर्या प्रणालीशी उष्ण संतुलनात असतील, आणि नंतर त्यांच्यामध्ये अवाहक भिंत बदलली जाईल तर काय होईल?",
+          "choices": [
+            "ते बदलणार नाहीत",
+            "ते संतुलनात येतील",
+            "ते विलग राहतील",
+            "ते एकरूप होतील"
+          ],
+          "solution": "सही उत्तर असे आहे की ते संतुलनात येतील. जेव्हा अवाहक भिंत वाहक भिंतीने बदलली जाते तेव्हा प्रणालीमध्ये उष्णतेचा प्रवाह होऊ शकतो, ज्यामुळे ते उष्ण संतुलनात येतात. इतर विकल्प अयोग्य आहेत कारण ते उष्णता हस्तांतरण आणि उष्ण संतुलनाच्या तत्वांशी सुसंगत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of equilibrium",
+        null,
+        "Confuses the role of the adiabatic wall",
+        "Confuses the role of the adiabatic wall"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is based on the zeroth law of thermodynamics. If two systems are in thermal equilibrium with a third, they are in equilibrium with each other. Replacing an adiabatic wall with a conducting one allows heat transfer, so they will reach equilibrium. The reasoning in the solution is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a system is in thermal equilibrium with a third system, what can we infer about the temperature of the system?",
+      "choices": [
+        "It is higher than the third system",
+        "It is lower than the third system",
+        "It is the same as the third system",
+        "It is different from the third system"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that it is the same as the third system. When two systems are in thermal equilibrium, they must have the same temperature. The other options conflict with the fundamental principle that equilibrium occurs when temperatures are equal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई प्रणाली एक तीसरी प्रणाली के साथ ऊष्मीय साम्य में है, तो हम क्या निष्कर्ष निकाल सकते हैं कि प्रणाली का तापमान क्या है?",
+          "choices": [
+            "यह तीसरी प्रणाली से अधिक है",
+            "यह तीसरी प्रणाली से कम है",
+            "यह तीसरी प्रणाली के समान है",
+            "यह तीसरी प्रणाली से अलग है"
+          ],
+          "solution": "सही उत्तर यह है कि यह तीसरी प्रणाली के समान है। जब दो प्रणालियाँ ऊष्मीय साम्य में होती हैं, तो उनका तापमान एक ही होता है। अन्य विकल्प तापमान समान होने के मूल सिद्धांत के विरोध में हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक प्रणाली तिसर्या प्रणालीशी उष्ण संतुलनात असेल, तर आपण प्रणालीच्या तापमानाबद्दल काय निष्कर्ष काढू शकतो?",
+          "choices": [
+            "ते तिसर्या प्रणालीपेक्षा जास्त आहे",
+            "ते तिसर्या प्रणालीपेक्षा कमी आहे",
+            "ते तिसर्या प्रणालीसारखेच आहे",
+            "ते तिसर्या प्रणालीपासून वेगळे आहे"
+          ],
+          "solution": "सही उत्तर हे असे आहे की ते तिसर्या प्रणालीसारखेच आहे. जेव्हा दोन प्रणाली उष्ण संतुलनात असतात, तेव्हा त्यांचे तापमान एकसारखे असते. इतर विकल्प तापमान समान असताना संतुलन होत नाही या मूलभूत नियमाशी विरोधाभास आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of equilibrium",
+        "Misunderstands the concept of equilibrium",
+        null,
+        "Confuses the concept of equilibrium"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly applies the Zeroth Law of Thermodynamics, which states that if two systems are in thermal equilibrium with a third, they are in equilibrium with each other. The correct answer is 2, and the distractors reflect common misconceptions about thermal equilibrium.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph204.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Thermodynamics"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:55:58.686Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

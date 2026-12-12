@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T01:42:00.233Z",
+  "generatedAt": "2026-11-07T11:39:58.027Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3176,6 +3176,785 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T04:06:48.327Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What type of triangle has one right angle?",
+      "choices": [
+        "Equilateral",
+        "Isosceles",
+        "Scalene",
+        "Right-angled"
+      ],
+      "answerIndex": 3,
+      "solution": "A right-angled triangle is defined as a triangle that has one angle measuring exactly 90 degrees. Equilateral triangles have all sides and angles equal, isosceles triangles have two equal sides and two equal angles, and scalene triangles have no equal sides or angles. None of these classifications inherently include a right angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के त्रिभुज में एक समकोण होता है?",
+          "choices": [
+            "समबाहु",
+            "समद्विबाहु",
+            "विषमबाहु",
+            "समकोण"
+          ],
+          "solution": "एक समकोण त्रिभुज की परिभाषा एक त्रिभुज है जिसमें एक कोण ठीक 90 डिग्री मापता है। समबाहु त्रिभुज में सभी भुजाएं और कोण बराबर होते हैं, समद्विबाहु त्रिभुज में दो बराबर भुजाएं और दो बराबर कोण होते हैं, और विषमबाहु त्रिभुज में कोई बराबर भुजाएं या कोण नहीं होते हैं। इनमें से किसी भी वर्गीकरण में समकोण अंतःस्थ होने की आवश्यकता नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are standard in Hindi mathematics education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या त्रिकोणाचा एक समकोन असतो?",
+          "choices": [
+            "समभुज",
+            "समद्विभुज",
+            "विषमभुज",
+            "समकोनी"
+          ],
+          "solution": "समकोनी त्रिकोण म्हणजे एका कोनाचे माप थेट 90 अंश असलेला त्रिकोण आहे. समभुज त्रिकोणाच्या सर्व बाजू आणि कोन समान असतात, समद्विभुज त्रिकोणाच्या दोन बाजू आणि कोन समान असतात आणि विषमभुज त्रिकोणाच्या कोणत्याही बाजू किंवा कोन समान असत नाहीत. या वर्गीकरणांपैकी कोणत्याही वर्गीकरणामध्ये समकोन असणे आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to classification based on sides",
+        "Refers to classification based on sides",
+        "Refers to classification based on sides",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward. A right-angled triangle is defined by having one right angle, and the other options are classifications based on side lengths, not angles. The solution is correct and matches the key.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.4 Constructions Related to Altitudes of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "In which case do the circles touch each other at a point?",
+      "choices": [
+        "Case 1: Circles touch each other",
+        "1: Case 2: Circles intersect each other internally",
+        "Case 3: Circles intersect each other internally",
+        "Case 2: Circles intersect each other"
+      ],
+      "answerIndex": 0,
+      "solution": "Case 1 describes circles that touch each other at exactly one point, which is the definition of tangency. Case 2 refers to circles that do not intersect, meaning they are separate. Case 3 involves one circle lying inside the other and intersecting, which is not the same as touching at a single point. The incorrect option misclassifies the relationship between the circles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस स्थिति में वृत्त एक-दूसरे को एक बिंदु पर स्पर्श करते हैं?",
+          "choices": [
+            "मामला 1: वृत्त एक-दूसरे को स्पर्श करते हैं",
+            "मामला 2: वृत्त एक-दूसरे को आंतरिक रूप से काटते हैं",
+            "मामला 3: वृत्त एक-दूसरे को आंतरिक रूप से काटते हैं",
+            "मामला 2: वृत्त एक-दूसरे को काटते हैं"
+          ],
+          "solution": "मामला 1 वृत्तों के एक बिंदु पर स्पर्श करने का वर्णन करता है, जो स्पर्श रेखा की परिभाषा है। मामला 2 वृत्तों के एक-दूसरे को न काटने को दर्शाता है, जिसका अर्थ है वे अलग-अलग हैं। मामला 3 एक वृत्त के दूसरे के अंदर होने और काटने को दर्शाता है, जो एक बिंदु पर स्पर्श करने के समान नहीं है। गलत विकल्प वृत्तों के बीच संबंध को गलत तरीके से वर्गीकृत करता है।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology for geometric concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या परिस्थितीत वर्तुळे एका बिंदूवर स्पर्श करतात?",
+          "choices": [
+            "केस 1: वर्तुळे एकमेकांना स्पर्श करतात",
+            "केस 2: वर्तुळे एकमेकांना आंतरिकरित्या छेदतात",
+            "केस 3: वर्तुळे एकमेकांना आंतरिकरित्या छेदतात",
+            "केस 2: वर्तुळे एकमेकांना छेदतात"
+          ],
+          "solution": "केस 1 मध्ये वर्तुळे एका बिंदूवर स्पर्श करतात, जे स्पर्श विशिष्टतेचे वर्णन आहे. केस 2 मध्ये वर्तुळे एकमेकांशी छेदत नाहीत, जे ते अलग असल्याचे दर्शवते. केस 3 मध्ये एक वर्तुळ दुसऱ्या वर्तुळाच्या आत असते आणि छेदते, जे एका बिंदूवर स्पर्श करण्यापेक्षा वेगळे आहे. चुकीचा विकल्प वर्तुळांच्या संबंधाचे वर्गीकरण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses the conditions for internal and external intersection",
+        "Confuses non-intersection with touching",
+        "Misunderstands the condition for internal intersection"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 0. The author's solution is accurate and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.2 Constructing a Triangle When its Sides are",
+            "Given"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.2 Constructing a Triangle When its Sides are",
+            "Given"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 9,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.3 Construction of Triangles When Some Sides",
+            "and Angles are Given"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the sum of the angles in any triangle?",
+      "choices": [
+        "90°",
+        "180°",
+        "270°",
+        "360°"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle sum property of triangles states that the sum of the angles in any triangle is always 180°. The option 90° is incorrect because it is the sum of a right angle and two other angles. The option 270° is incorrect because it is greater than 180°. The option 360° is incorrect because it is the sum of the angles in a quadrilateral, not a triangle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी भी त्रिभुज में कोणों का योग क्या होता है?",
+          "choices": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "solution": "त्रिभुजों के कोण योग गुणधर्म के अनुसार किसी भी त्रिभुज में कोणों का योग हमेशा 180° होता है। विकल्प 90° गलत है क्योंकि यह एक समकोण और अन्य दो कोणों के योग के बराबर है। विकल्प 270° गलत है क्योंकि यह 180° से अधिक है। विकल्प 360° गलत है क्योंकि यह चतुर्भुज के कोणों के योग के बराबर है, त्रिभुज के नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्याही त्रिकोणाच्या कोनांची बेरीज किती असते?",
+          "choices": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "solution": "त्रिकोणाच्या कोनांच्या बेरीजेच्या गुणधर्मामुळे कोणत्याही त्रिकोणाच्या कोनांची बेरीज हमेशा 180° असते. 90° हा विकल्प चुकीचा आहे कारण हा एक समकोन आणि दुसरे दोन कोनांची बेरीज आहे. 270° हा विकल्प चुकीचा आहे कारण हा 180° पेक्षा मोठा आहे. 360° हा विकल्प चुकीचा आहे कारण हा चौकोनाच्या कोनांची बेरीज आहे, त्रिकोणाची नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the sum is a right angle",
+        null,
+        "thinks the sum is three right angles",
+        "thinks the sum is a full circle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 180°. The author's reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 10,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.3 Construction of Triangles When Some Sides",
+            "and Angles are Given"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 11,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.3 Construction of Triangles When Some Sides",
+            "and Angles are Given"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.3 Construction of Triangles When Some Sides",
+            "and Angles are Given"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 13,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.3 Construction of Triangles When Some Sides",
+            "and Angles are Given"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A triangle has sides of length 5 cm, 5 cm, and 6 cm. Which of the following is true about this triangle?",
+      "choices": [
+        "It is equilateral",
+        "It is right-angled",
+        "It is scalene",
+        "It is isosceles"
+      ],
+      "answerIndex": 3,
+      "solution": "The triangle is isosceles because it has two sides of equal length. An equilateral triangle requires all three sides to be equal, which is not the case here. A right-angled triangle must have one 90° angle, which is not indicated by the side lengths. A scalene triangle has all sides of different lengths, which also does not apply here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज की भुजाओं की लंबाई 5 सेमी, 5 सेमी, और 6 सेमी है। निम्नलिखित में से कौन सा इस त्रिभुज के बारे में सत्य है?",
+          "choices": [
+            "यह समबाहु है",
+            "यह समकोणीय है",
+            "यह विषमबाहु है",
+            "यह समद्विबाहु है"
+          ],
+          "solution": "त्रिभुज समद्विबाहु है क्योंकि इसकी दो भुजाएं समान लंबाई की हैं। एक समबाहु त्रिभुज में तीनों भुजाएं समान होनी चाहिए, जो यहां नहीं है। एक समकोणीय त्रिभुज में एक 90° का कोण होता है, जो भुजाओं की लंबाई से निर्दिष्ट नहीं है। एक विषमबाहु त्रिभुज में सभी भुजाएं अलग-अलग लंबाई की होती हैं, जो यहां भी लागू नहीं होता है।",
+          "imageAlt": "एक त्रिभुज जिसमें दो भुजाएं 5 सेमी और एक भुजा 6 सेमी है।",
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका त्रिकोणाच्या बाजूंची लांबी 5 सेंमी, 5 सेंमी आणि 6 सेंमी आहे. खालीलपैकी कोणते या त्रिकोणाबद्दल खरे आहे?",
+          "choices": [
+            "तो समभुज आहे",
+            "तो समकोनी आहे",
+            "तो विषमभुज आहे",
+            "तो समद्विभुज आहे"
+          ],
+          "solution": "त्रिकोण समद्विभुज आहे कारण त्याला दोन समान बाजू आहेत. समभुज त्रिकोणासाठी तीनही बाजू समान असाव्यात, जे येथे नाही. समकोनी त्रिकोणाला एक 90° कोन असावा, जे बाजूंच्या लांबीमुळे दर्शविले जात नाही. विषमभुज त्रिकोणाला सर्व बाजू वेगळ्या लांबीच्या असाव्यात, जे येथे नाही.",
+          "imageAlt": "5 सेंमी, 5 सेंमी आणि 6 सेंमी बाजू असलेला त्रिकोण.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for triangle types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A triangle with two sides of 5 cm and one side of 6 cm.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 8,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 5,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "length": {
+                "value": 6,
+                "unit": "cm"
+              },
+              "label": "AB"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "length": {
+                "value": 5,
+                "unit": "cm"
+              },
+              "label": "AC"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "length": {
+                "value": 5,
+                "unit": "cm"
+              },
+              "label": "BC"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "6 cm",
+            "hi": "6 सेमी",
+            "mr": "6 सेंमी"
+          },
+          "AC": {
+            "en": "5 cm",
+            "hi": "5 सेमी",
+            "mr": "5 सेंमी"
+          },
+          "BC": {
+            "en": "5 cm",
+            "hi": "5 सेमी",
+            "mr": "5 सेंमी"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses equilateral with isosceles",
+        "Confuses right-angled with isosceles",
+        "Confuses scalene with isosceles",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The triangle is isosceles because it has two sides of equal length (5 cm each). The other options are incorrect: equilateral requires all sides to be equal, scalene requires all sides to be different, and right-angled requires a 90° angle, which is not mentioned. The author's reasoning is sound.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.4 Constructions Related to Altitudes of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A triangle has two angles of 70° each. What is the measure of the third angle?",
+      "choices": [
+        "40°",
+        "50°",
+        "60°",
+        "70°"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the angles in a triangle is 180°. If two angles are 70° each, then the third angle is 180° - (70° + 70°) = 40°. The other options either do not add up to 180° or are not consistent with the angle sum rule.",
+      "checkExpr": "180 - 70 - 70",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में 70° के दो कोण हैं। तीसरे कोण का माप क्या है?",
+          "choices": [
+            "40°",
+            "50°",
+            "60°",
+            "70°"
+          ],
+          "solution": "त्रिभुज के कोणों का योग 180° होता है। यदि दो कोण 70° प्रत्येक हैं, तो तीसरा कोण 180° - (70° + 70°) = 40° होगा। अन्य विकल्प योग 180° नहीं बनाते या कोण योग नियम के अनुरूप नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाचे दोन कोन 70° प्रत्येक आहेत. तिसरा कोन मोजण्याचे माप काय आहे?",
+          "choices": [
+            "40°",
+            "50°",
+            "60°",
+            "70°"
+          ],
+          "solution": "त्रिकोणाच्या कोनांची बेरीज 180° आहे. जर दोन कोन 70° प्रत्येक असतील, तर तिसरा कोन 180° - (70° + 70°) = 40° असेल. इतर विकल्प 180° च्या बेरजेत बरोबर नाहीत किंवा कोनांच्या बेरजेच्या नियमाशी असंगत आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sum of the two given angles with the third angle, subtracting 70 from 120 instead of 140",
+        "Confuses the angle sum of a triangle with the properties of an equilateral triangle",
+        "Assumes all angles are equal."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the angle sum property of a triangle. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 17,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 19,
+          "pageStart": 32,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A triangle is constructed with side lengths 3 cm, 4 cm, and 5 cm. What can be said about the type of triangle it is?",
+      "choices": [
+        "It is equilateral",
+        "It is isosceles",
+        "It is scalene",
+        "It is right-angled"
+      ],
+      "answerIndex": 3,
+      "solution": "The triangle is right-angled because the side lengths satisfy the Pythagorean theorem (3² + 4² = 5²). The other options are incorrect because 'equilateral' requires all sides to be equal, 'isosceles' requires two sides to be equal, and 'scalene' requires all sides to be different.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज की भुजाओं की लंबाई 3 सेमी, 4 सेमी, और 5 सेमी है। इसके प्रकार के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह समबाहु है",
+            "यह समद्विबाहु है",
+            "यह विषमबाहु है",
+            "यह समकोणीय है"
+          ],
+          "solution": "त्रिभुज समकोणीय है क्योंकि भुजाओं की लंबाई पाइथागोरस प्रमेय को संतुष्ट करती हैं (3² + 4² = 5²)। अन्य विकल्प गलत हैं क्योंकि 'समबाहु' के लिए सभी भुजाएं समान होनी चाहिए, 'समद्विबाहु' के लिए दो भुजाएं समान होनी चाहिए, और 'विषमबाहु' के लिए सभी भुजाएं अलग-अलग होनी चाहिए।",
+          "imageAlt": "3 सेमी, 4 सेमी और 5 सेमी भुजाओं वाला समकोणीय त्रिभुज।",
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन बाजूंच्या लांबी 3 सेमी, 4 सेमी आणि 5 सेमी असलेले त्रिकोण बनवले गेले आहेत. त्याच्या प्रकाराबद्दल काय म्हणता येईल?",
+          "choices": [
+            "ते समभुज आहे",
+            "ते समद्विबाहू आहे",
+            "ते विषमभुज आहे",
+            "ते समकोनी आहे"
+          ],
+          "solution": "त्रिकोण समकोनी आहे कारण बाजूंच्या लांबी पायथागोरसच्या प्रमेयाच्या पूर्तता करतात (3² + 4² = 5²). इतर विकल्प अयोग्य आहेत कारण 'समभुज' सर्व बाजू बरोबर असल्याचे आवश्यकता असते, 'समद्विबाहू' दोन बाजू बरोबर असल्याचे आवश्यकता असते आणि 'विषमभुज' सर्व बाजू वेगळ्या असल्याचे आवश्यकता असते.",
+          "imageAlt": "3 सेमी, 4 सेमी आणि 5 सेमी बाजूंच्या लांबी असलेला समकोनी त्रिकोण.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A right-angled triangle with side lengths 3 cm, 4 cm, and 5 cm.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 1,
+              "y": 4,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "length": {
+                "value": 4,
+                "unit": "cm"
+              },
+              "label": "AB"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "length": {
+                "value": 3,
+                "unit": "cm"
+              },
+              "label": "AC"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "length": {
+                "value": 5,
+                "unit": "cm"
+              },
+              "label": "BC"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "B",
+              "to": "C",
+              "mark": "right",
+              "label": "rightAngle"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "4 cm",
+            "hi": "4 सेमी",
+            "mr": "4 सेमी"
+          },
+          "AC": {
+            "en": "3 cm",
+            "hi": "3 सेमी",
+            "mr": "3 सेमी"
+          },
+          "BC": {
+            "en": "5 cm",
+            "hi": "5 सेमी",
+            "mr": "5 सेमी"
+          },
+          "rightAngle": {
+            "en": "Right Angle",
+            "hi": "समकोण",
+            "mr": "समकोन"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses equilateral with right-angled",
+        "Confuses isosceles with right-angled",
+        "Confuses scalene with right-angled",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the triangle is right-angled due to the Pythagorean theorem. All distractors are logically incorrect, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 14,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.4 Constructions Related to Altitudes of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 15,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp107.pdf",
+          "ordinal": 16,
+          "pageStart": 26,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 7: A Tale of Three Intersecting Lines",
+            "7.5 Types of Triangles",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:39:58.027Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

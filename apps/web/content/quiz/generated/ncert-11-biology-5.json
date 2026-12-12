@@ -808,6 +808,1172 @@
       "generatedAt": "2026-10-26T02:07:12.658Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the outermost covering of a seed?",
+      "choices": [
+        "Testa",
+        "Tegmen",
+        "Hilum",
+        "Micropyle"
+      ],
+      "answerIndex": 0,
+      "solution": "The outermost covering of a seed is called the testa. The tegmen is the inner layer of the seed coat, the hilum is a scar on the seed coat, and the micropyle is a small pore on the seed coat.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बीज के बाहरी सबसे बाहरी आवरण के लिए उपयोग किए जाने वाले शब्द क्या है?",
+          "choices": [
+            "टेस्टा",
+            "टेगमेन",
+            "हिलम",
+            "माइक्रोपाइल"
+          ],
+          "solution": "एक बीज के बाहरी सबसे बाहरी आवरण को टेस्टा कहा जाता है। टेगमेन बीज आवरण की आंतरिक परत होती है, हिलम बीज आवरण पर एक चिह्न होता है और माइक्रोपाइल बीज आवरण पर एक छोटा छिद्र होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बियांच्या बाह्य आवरणासाठी वापरल्या जाणार्‍या शब्दाचे नाव काय आहे?",
+          "choices": [
+            "टेस्टा",
+            "टेगमेन",
+            "हिलम",
+            "मायक्रॉपाइल"
+          ],
+          "solution": "बियांच्या बाह्य आवरणासाठी टेस्टा शब्द वापरला जातो. टेगमेन हे बियांच्या आवरणाच्या आतल्या थराला म्हणतात, हिलम हे बियांच्या आवरणावरील एक खांब आहे आणि मायक्रॉपाइल हे बियांच्या आवरणावरील छोट्या छिद्राला म्हणतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and options match the English version perfectly.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the inner seed coat layer with the outermost layer",
+        "Confuses tegmen with testa",
+        "Confuses hilum with testa"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The testa is indeed the outermost covering of a seed, and the author's explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which part of a flowering plant is responsible for absorbing water and minerals from the soil?",
+      "choices": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ],
+      "answerIndex": 0,
+      "solution": "Roots are responsible for absorbing water and minerals from the soil because they are specialized to take in these substances directly from the ground. Stems transport water and nutrients but do not absorb them, leaves are primarily for photosynthesis, and flowers are involved in reproduction, not absorption.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पुष्पीय पौधे का कौन-सा भाग मृदा से जल एवं खनिज अवशोषित करने के लिए उत्तरदायी है?",
+          "choices": [
+            "जड़ें",
+            "तने",
+            "पत्तियां",
+            "फूल"
+          ],
+          "solution": "जड़ें मृदा से जल एवं खनिज अवशोषित करने के लिए उत्तरदायी हैं क्योंकि वे इन पदार्थों को सीधे भूमि से अवशोषित करने के लिए विशेषित होती हैं। तने जल एवं पोषक तत्वों का परिवहन करते हैं लेकिन इन्हें अवशोषित नहीं करते हैं, पत्तियां मुख्य रूप से प्रकाश संश्लेषण के लिए होती हैं एवं फूल पुष्पन में शामिल होते हैं, अवशोषण के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुष्पीय वनस्पतीचा कोणता भाग जमीनमधून पाणी आणि खनिज शोषून घेण्यास जबाबदार असतो?",
+          "choices": [
+            "मुळे",
+            "कांडे",
+            "पाने",
+            "पुष्पे"
+          ],
+          "solution": "मुळे जमीनमधून पाणी आणि खनिज शोषून घेण्यास जबाबदार असतात कारण ते या पदार्थांना थेट जमीनमधून शोषून घेण्यासाठी विशेषित असतात. कांडे पाणी आणि पोषक द्रव्ये परिवहन करतात परंतु ते शोषून घेत नाहीत, पाने फक्त प्रकाशसंश्लेषणासाठी असतात आणि पुष्पे प्रजोत्पादनाशी संबंधित असतात, शोषणाशी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, natural, and uses standard Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the function of roots with that of stems, which are more involved in transport",
+        "Confuses the role of leaves, which are mainly for photosynthesis, with that of roots",
+        "Confuses the role of flowers, which are reproductive structures, with that of roots"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear and unambiguous correct answer. The distractors are based on common misconceptions about plant anatomy, and the reasoning provided by the author aligns with these misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the function of the root cap in a plant?",
+      "choices": [
+        "To store food",
+        "To protect the tender apex of the root",
+        "To absorb water and minerals",
+        "To produce flowers"
+      ],
+      "answerIndex": 1,
+      "solution": "The root cap is a structure at the tip of the root that shields the delicate growing region as the root grows through the soil. This protective role is essential for the root's development. The other options describe functions of different plant parts, such as the storage of food in the root or the absorption of water and minerals by root hairs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे में जड़ के शीर्षक का कार्य क्या है?",
+          "choices": [
+            "खाद्य पदार्थ संग्रहित करना",
+            "जड़ के नरम शीर्ष की रक्षा करना",
+            "जल एवं खनिज अवशोषित करना",
+            "फूलों का उत्पादन करना"
+          ],
+          "solution": "जड़ के शीर्षक जड़ के शीर्ष पर एक संरचना होती है जो जड़ मिट्टी में बढ़ते समय नाजुक वृद्धि क्षेत्र की रक्षा करती है। यह सुरक्षात्मक कार्य महत्वपूर्ण है। अन्य विकल्प जड़ के अन्य भागों के कार्यों का वर्णन करते हैं, जैसे जड़ में खाद्य पदार्थ का संग्रहण या जड़ के बालों द्वारा जल एवं खनिज का अवशोषण।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतीमध्ये मूळ शिराचे कार्य काय आहे?",
+          "choices": [
+            "खाद्य पदार्थ भंडारित करणे",
+            "मूळाच्या निर्जीव शिराची रक्षा करणे",
+            "पाणी आणि खनिज शोषण करणे",
+            "पुष्प तयार करणे"
+          ],
+          "solution": "मूळ शिर हे मूळाच्या टिपेवरील संरचना आहे जी मूळ जमीनीत वाढत असताना निर्जीव वाढीच्या भागाला संरक्षण प्रदान करते. ही रक्षणात्मक भूमिका मूळाच्या विकासासाठी आवश्यक आहे. इतर विकल्पांमध्ये वनस्पतीच्या वेगवेगळ्या भागांचे कार्य वर्णन केले गेले आहे, जसे की मूळामध्ये खाद्य पदार्थ भंडारित करणे किंवा मूळ रोमांद्वारे पाणी आणि खनिज शोषण करणे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the root cap with that of storage, which is performed by other parts of the root",
+        null,
+        "Confuses the function of the root cap with that of absorption, which is performed by root hairs",
+        "Confuses the function of the root cap with that of flowering structures, which are not related to the root cap"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the root cap's primary function is to protect the tender apex of the root. The other options describe functions of different plant structures, and the author's reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which part of the leaf helps in holding the blade to light?",
+      "choices": [
+        "Stipule",
+        "Petiole",
+        "Leaf base",
+        "Lamina"
+      ],
+      "answerIndex": 1,
+      "solution": "The petiole helps hold the blade to light. A pupil might confuse the petiole with the leaf base or stipule, which are parts of the leaf attachment, or the lamina, which is the green part of the leaf. The petiole is specifically the stalk that supports the leaf blade.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पत्ती का कौन सा भाग प्रकाश में पत्ती के पंख को धारण करने में सहायता करता है?",
+          "choices": [
+            "टिप्यूल",
+            "पेटिओल",
+            "पत्ती का आधार",
+            "लेमिना"
+          ],
+          "solution": "पेटिओल पत्ती के पंख को प्रकाश में धारण करने में सहायता करता है। एक छात्र पेटिओल को पत्ती के आधार या टिप्यूल के साथ गलती से घुल मिला सकता है, जो पत्ती के जुड़ाव के भाग हैं, या लेमिना के साथ, जो पत्ती का हरा भाग है। पेटिओल विशेष रूप से पंख के समर्थन के लिए छड़ी होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard botanical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पानाचा कोणता भाग पानाच्या ब्लेडला प्रकाशात ठेवण्यास मदत करतो?",
+          "choices": [
+            "स्टिप्युल",
+            "पेटिओल",
+            "पानाचा बेस",
+            "लॅमिना"
+          ],
+          "solution": "पेटिओल पानाच्या ब्लेडला प्रकाशात ठेवण्यास मदत करतो. एका विद्यार्थ्याला पेटिओलला पानाच्या बेस किंवा स्टिप्युलशी चूक करू शकतो, जे पानाच्या जोडणीचे भाग आहेत, किंवा लॅमिनाशी, जो पानाचा हिरवा भाग आहे. पेटिओल विशिष्टपणे ब्लेडला समर्थन देणारा छडी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for botanical parts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses petiole with leaf base",
+        null,
+        "Confuses petiole with stipule",
+        "Confuses petiole with lamina"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The petiole is the stalk that attaches the leaf blade to the stem and helps in holding the blade to light. The other options are parts of the leaf that do not serve this function.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which type of venation do the veins run parallel to each other within the lamina?",
+      "choices": [
+        "Reticulate",
+        "Parallel",
+        "Circulate",
+        "Divergent"
+      ],
+      "answerIndex": 1,
+      "solution": "In parallel venation, the veins run parallel to each other within the lamina. A pupil might think reticulate venation is when veins run parallel, but reticulate is when they form a network. Circulate and divergent are not terms used to describe venation patterns.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के शिरा विन्यास में शिराएँ लैमिना के भीतर समानांतर रूप से चलती हैं?",
+          "choices": [
+            "जालीदार",
+            "समानांतर",
+            "चक्रवाती",
+            "विच्छिन्न"
+          ],
+          "solution": "समानांतर शिरा विन्यास में शिराएँ लैमिना के भीतर समानांतर रूप से चलती हैं। एक छात्र जालीदार शिरा विन्यास को समानांतर शिराओं के रूप में सोच सकता है, लेकिन जालीदार विन्यास में शिराएँ जाल के रूप में बनती हैं। चक्रवाती और विच्छिन्न शिरा विन्यास के विवरण के लिए उपयोग नहीं किए जाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या शिरा वितरणात शिरा लॅमिना आत एकमेकांना समांतर असतात?",
+          "choices": [
+            "जाळीदार",
+            "समांतर",
+            "वृत्ताकार",
+            "विचलित"
+          ],
+          "solution": "समांतर शिरा वितरणात, शिरा लॅमिना आत एकमेकांना समांतर असतात. एका विद्यार्थी जाळीदार शिरा वितरणाचा असा अंदाज घेऊ शकतो की शिरा समांतर असतात, परंतु जाळीदार शिरा वितरणात त्या जाळ्याचा आकार बनतो. वृत्ताकार आणि विचलित हे शिरा वितरणाच्या पॅटर्न वर्णन करण्यासाठी वापरलेले शब्द नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for botanical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses parallel venation with reticulate",
+        null,
+        "Confuses parallel venation with a different pattern",
+        "Confuses parallel venation with a different pattern"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is 1. The author's solution is accurate, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is true about monocotyledonous seeds?",
+      "choices": [
+        "They always have two cotyledons",
+        "They are usually non-endospermic",
+        "They have a shield-shaped cotyledon called scutellum",
+        "They have a bulky endosperm that stores food"
+      ],
+      "answerIndex": 3,
+      "solution": "Monocotyledonous seeds have a bulky endosperm that stores food, which is a defining characteristic of this group. They typically have only one cotyledon, not two, and they are usually endospermic, not non-endospermic. While some monocots have a scutellum, it is not a universal feature of all monocotyledonous seeds.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एककेंद्रीय बीज के बारे में सही है?",
+          "choices": [
+            "उनमें हमेशा दो बीजपत्र होते हैं",
+            "वे आमतौर पर अंडाशयरहित होते हैं",
+            "उनमें एक शील्ड के आकार का बीजपत्र जिसे स्कूटेलम कहते हैं होता है",
+            "उनमें भोजन को संग्रहित करने वाला मोटा अंडाशय होता है"
+          ],
+          "solution": "एककेंद्रीय बीज में भोजन को संग्रहित करने वाला मोटा अंडाशय होता है, जो इस समूह की परिभाषात्मक विशेषता है। वे आमतौर पर केवल एक बीजपत्र रखते हैं, दो नहीं, और वे आमतौर पर अंडाशयरहित नहीं होते, बल्कि अंडाशयरहित होते हैं। कुछ एककेंद्रीय पौधों में स्कूटेलम हो सकता है, लेकिन यह सभी एककेंद्रीय बीजों की एक सार्वभौमिक विशेषता नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. The correct answer remains option 3, and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एककोशी बीयांबद्दल खरे आहे?",
+          "choices": [
+            "त्यांना बेरोजगार दोन कॉटिलेडॉन असतात",
+            "ते सामान्यतः अंडाशयी असतात",
+            "त्यांना शिल्पाकृत बीजपत्राचा शिरा म्हणून ओळखले जाते",
+            "त्यांना खोल अंडाशय असतो जो खाद्य पदार्थ जमा करतो"
+          ],
+          "solution": "एककोशी बीयांमध्ये खोल अंडाशय असतो जो खाद्य पदार्थ जमा करतो, हे या वर्गाचे वैशिष्ट्य आहे. ते सामान्यतः केवळ एक कॉटिलेडॉन असतात, दोन नाहीत, आणि ते सामान्यतः अंडाशयी असतात, अंडाशयी नाहीत. जरी काही एककोशी बीयांमध्ये शिरा असते, तरी ते सर्व एककोशी बीयांचे सामान्य लक्षण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium biology curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses with dicotyledonous seeds",
+        "Confuses with non-endospermic seeds",
+        "Confuses the term scutellum with the general feature of all monocotyledonous seeds",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as monocots typically have a bulky endosperm. The distractors reflect common misconceptions about cotyledon number, endosperm presence, and the scutellum.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In which type of inflorescence does the main axis continue to grow and flowers are borne laterally in an acropetal succession?",
+      "choices": [
+        "Cymose",
+        "Racemose",
+        "Spike",
+        "Corymb"
+      ],
+      "answerIndex": 1,
+      "solution": "In racemose inflorescence, the main axis continues to grow and flowers are borne laterally in an acropetal succession. A pupil might confuse cymose inflorescence, where the main axis terminates in a flower, with racemose. Spike and corymb are specific types of racemose inflorescence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के फूलों की विन्यास में मुख्य अक्ष लंबे समय तक बढ़ता रहता है और पुष्प शीर्ष की ओर एक अक्रोमेटल क्रम में बनते हैं?",
+          "choices": [
+            "काइमोस",
+            "रैसिमोस",
+            "स्पाइक",
+            "कॉरिम्ब"
+          ],
+          "solution": "रैसिमोस फूलों की विन्यास में मुख्य अक्ष लंबे समय तक बढ़ता रहता है और पुष्प शीर्ष की ओर एक अक्रोमेटल क्रम में बनते हैं। एक छात्र शायद काइमोस फूलों की विन्यास, जिसमें मुख्य अक्ष एक पुष्प में समाप्त हो जाता है, को रैसिमोस से भ्रमित कर ले। स्पाइक और कॉरिम्ब रैसिमोस विन्यास के विशिष्ट प्रकार हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate botanical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या पुष्पसंस्थेमध्ये मुख्य अक्ष चालू राहतो आणि पुष्पे ऊर्ध्वप्रवर्ती क्रमाने बाजूला निर्माण होतात?",
+          "choices": [
+            "कायमो",
+            "रॅसिमोस",
+            "स्पाईक",
+            "कॉरिम्ब"
+          ],
+          "solution": "रॅसिमोस पुष्पसंस्थेमध्ये, मुख्य अक्ष चालू राहतो आणि पुष्पे ऊर्ध्वप्रवर्ती क्रमाने बाजूला निर्माण होतात. एका विद्यार्थी लक्षात ठेवू शकतो की कायमो पुष्पसंस्थेमध्ये मुख्य अक्ष एका पुष्पात असतो, तर रॅसिमोसमध्ये नाही. स्पाईक आणि कॉरिम्ब हे रॅसिमोस पुष्पसंस्थेचे विशिष्ट प्रकार आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses cymose with racemose",
+        null,
+        "Confuses spike with racemose",
+        "Confuses corymb with racemose"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies racemose inflorescence as the correct answer, and the reasons for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A plant's flower has a structure that allows it to be pollinated by wind. Which of the following is likely to be true about this flower?",
+      "choices": [
+        "It has showy petals",
+        "It has a strong fragrance",
+        "It has large, heavy pollen",
+        "It has light, small pollen"
+      ],
+      "answerIndex": 3,
+      "solution": "Wind-pollinated flowers typically have light, small pollen that can be easily carried by the wind. Showy petals and strong fragrance are characteristics of insect-pollinated flowers. Large, heavy pollen is not suited for wind pollination. The correct answer is light, small pollen.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे के फूल में एक संरचना होती है जो इसे हवा द्वारा परागित होने की अनुमति देती है। निम्नलिखित में से कौन-सा इस फूल के बारे में संभावित रूप से सत्य होगा?",
+          "choices": [
+            "इसमें चमकदार पंखुड़ियां होती हैं",
+            "इसमें मजबूत गंध होती है",
+            "इसमें बड़ा, भारी पराग होता है",
+            "इसमें हल्का, छोटा पराग होता है"
+          ],
+          "solution": "हवा द्वारा परागित होने वाले फूल आमतौर पर हल्का, छोटा पराग रखते हैं जो हवा द्वारा आसानी से ले जाया जा सकता है। चमकदार पंखुड़ियां और मजबूत गंध कीट परागित फूलों की विशेषताएं हैं। बड़ा, भारी पराग हवा परागण के लिए उपयुक्त नहीं होता। सही उत्तर हल्का, छोटा पराग है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीच्या पुष्पात असा संरचना असते की ज्यामुळे त्याचे वायूद्वारे परागण होते. खालीलपैकी कोणते असणे शक्य आहे या पुष्पाबद्दल?",
+          "choices": [
+            "त्यात रंगीत पंखुड्या असतात",
+            "त्यात तीव्र वास असतो",
+            "त्यात मोठे, भारी पराग कण असतात",
+            "त्यात हलके, लहान पराग कण असतात"
+          ],
+          "solution": "वायूद्वारे परागण होणाऱ्या पुष्पांमध्ये सामान्यतः हलके, लहान पराग कण असतात जे वायूमुळे सहज वाहू शकतात. रंगीत पंखुड्या आणि तीव्र वास अंजिरीद्वारे परागण होणाऱ्या पुष्पांच्या वैशिष्ट्यांमध्ये आहेत. मोठे, भारी पराग कण वायूद्वारे परागणासाठी योग्य नसतात. योग्य उत्तर हलके, लहान पराग कण असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "characteristic of insect-pollinated flowers",
+        "characteristic of insect-pollinated flowers",
+        "not suited for wind pollination",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with botanical knowledge. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes that a plant has a compound leaf with leaflets attached at a common point. What type of compound leaf is this?",
+      "choices": [
+        "Pinnately compound",
+        "Palmately compound",
+        "Whorled compound",
+        "Opposite compound"
+      ],
+      "answerIndex": 1,
+      "solution": "A pinnately compound leaf has leaflets attached along a common axis, called the rachis. A pupil might confuse palmately compound, where leaflets are attached at a common point, with pinnately compound. Whorled and opposite are types of phyllotaxy, not leaf types.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को लगता है कि एक पौधे में एक जटिल पत्ती है जिसके पत्तियां एक सामान्य बिंदु पर लगी हुई हैं। यह किस प्रकार की जटिल पत्ती है?",
+          "choices": [
+            "पिनेटली जटिल",
+            "पैल्मेटली जटिल",
+            "चक्रीय जटिल",
+            "विपरीत जटिल"
+          ],
+          "solution": "एक पिनेटली जटिल पत्ती में पत्तियां एक सामान्य अक्ष, जिसे रैकिस कहा जाता है, पर लगी हुई होती हैं। एक छात्र पैल्मेटली जटिल, जिसमें पत्तियां एक सामान्य बिंदु पर लगी हुई होती हैं, को पिनेटली जटिल के साथ गलती से समझ सकता है। चक्रीय और विपरीत पर्णस्थिति के प्रकार हैं, न कि पत्ती के प्रकार।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला असे दिसते की एका वनस्पतीचा बहुपर्णी पान आहे ज्याचे पर्णपट्टी एका सामान्य बिंदूवर जुडलेले आहेत. हा कोणत्या प्रकारचा बहुपर्णी पान आहे?",
+          "choices": [
+            "पिनॅटली बहुपर्णी",
+            "पॅल्मॅटली बहुपर्णी",
+            "व्हॉर्ल्ड बहुपर्णी",
+            "ओपोझिट बहुपर्णी"
+          ],
+          "solution": "पिनॅटली बहुपर्णी पानात पर्णपट्टी एका सामान्य अक्षावर जुडलेल्या असतात, ज्याला रॅकिस म्हणतात. एका विद्यार्थ्याला पॅल्मॅटली बहुपर्णी, जेथे पर्णपट्टी एका सामान्य बिंदूवर जुडलेल्या असतात, बरोबर पिनॅटली बहुपर्णी असे वाटू शकते. व्हॉर्ल्ड आणि ओपोझिट हे पर्णस्थितीचे प्रकार आहेत, पानाचे प्रकार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses palmately compound with pinnately compound",
+        null,
+        "Confuses whorled with pinnately compound",
+        "Confuses opposite with pinnately compound"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 1 (palmately compound), as leaflets are attached at a common point. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A flower has a superior ovary and a perigynous flower. What does this imply about the position of the sepals, petals, and stamens?",
+      "choices": [
+        "They are attached below the ovary",
+        "They are attached at the same level as the ovary",
+        "They are attached above the ovary",
+        "They are attached to the base of the flower"
+      ],
+      "answerIndex": 1,
+      "solution": "In a perigynous flower, the sepals, petals, and stamens are attached at the same level as the ovary. A superior ovary is positioned above the attachment point of these floral parts. This implies that the sepals, petals, and stamens are attached at the same level as the ovary. The correct answer is they are attached at the same level as the ovary.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पुष्प में उपस्थित अंडाशय उपरि स्थित है और यह परिगिनस फूल है। इसका अर्थ यह है कि पंखुड़ियों, पुंकेसरों और बाह्यांडपिंड की स्थिति क्या होगी?",
+          "choices": [
+            "उन्हें अंडाशय के नीचे लगाया गया है",
+            "उन्हें अंडाशय के समान स्तर पर लगाया गया है",
+            "उन्हें अंडाशय के ऊपर लगाया गया है",
+            "उन्हें पुष्प के आधार पर लगाया गया है"
+          ],
+          "solution": "एक परिगिनस फूल में, पंखुड़ियाँ, पुंकेसर और बाह्यांडपिंड अंडाशय के समान स्तर पर लगे होते हैं। एक उपरि अंडाशय इन फूल के भागों के लगाने के बिंदु से ऊपर स्थित होता है। इसका अर्थ है कि पंखुड़ियाँ, पुंकेसर और बाह्यांडपिंड अंडाशय के समान स्तर पर लगे होते हैं। सही उत्तर यह है कि वे अंडाशय के समान स्तर पर लगे होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फुलात उच्च स्थितीत अंडाशय आहे आणि पेरिगिनस फूल आहे. तर याचा अर्थ अंडाशयाच्या स्थितीबद्दल अंगुली, पाने आणि पुंकेसाठी काय असतो?",
+          "choices": [
+            "ते अंडाशयाखाली जुळलेले असतात",
+            "ते अंडाशयाच्या तारखेच्या स्तरावर जुळलेले असतात",
+            "ते अंडाशयावर जुळलेले असतात",
+            "ते फूलाच्या तळावर जुळलेले असतात"
+          ],
+          "solution": "पेरिगिनस फूलात, अंगुली, पाने आणि पुंकेस अंडाशयाच्या तारखेच्या स्तरावर जुळलेले असतात. उच्च स्थितीत अंडाशय या फुलाच्या भागांच्या जुळण्याच्या बिंदूपेक्षा वर असतो. हे अंगुली, पाने आणि पुंकेस अंडाशयाच्या तारखेच्या स्तरावर जुळलेले असतात असा अर्थ असतो. योग्य उत्तर अंगुली, पाने आणि पुंकेस अंडाशयाच्या तारखेच्या स्तरावर जुळलेले असतात हे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "characteristic of an inferior ovary",
+        null,
+        "not related to perigynous flowers",
+        "not related to perigynous flowers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that in a perigynous flower, the sepals, petals, and stamens are attached at the same level as the ovary. The explanation aligns with botanical definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a flower, the petals are arranged such that the largest petal overlaps the two lateral ones, which in turn overlap the two smallest. What is this type of aestivation called?",
+      "choices": [
+        "Valvate",
+        "Twisted",
+        "Imbricate",
+        "Vexillary"
+      ],
+      "answerIndex": 3,
+      "solution": "This type of aestivation, where the largest petal (standard) overlaps the two lateral ones (wings), which in turn overlap the two smallest (keel), is called vexillary or papilionaceous. Valvate is when petals touch without overlapping, twisted is when they overlap in a specific direction, and imbricate is when they overlap in any direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पुष्प में, पंखुड़ियां इस प्रकार व्यवस्थित होती हैं कि सबसे बड़ा पंखुड़ा दो बाजू के पंखुड़ियों को ढक लेता है, जो दो सबसे छोटे पंखुड़ियों को ढक लेते हैं। इस प्रकार के अलंकरण को क्या कहते हैं?",
+          "choices": [
+            "वैल्वेट",
+            "ट्विस्टेड",
+            "इम्ब्रिकेट",
+            "वेक्सिलरी"
+          ],
+          "solution": "इस प्रकार के अलंकरण में, सबसे बड़ा पंखुड़ा (स्टैंडर्ड) दो बाजू के पंखुड़ियों (विंग्स) को ढक लेता है, जो दो सबसे छोटे (कील) पंखुड़ियों को ढक लेते हैं, इसे वेक्सिलरी या पैपिलियोनेसकस कहते हैं। वैल्वेट में पंखुड़ियां बिना आच्छादन के छू जाती हैं, ट्विस्टेड में वे एक विशिष्ट दिशा में आच्छादित होती हैं, और इम्ब्रिकेट में वे किसी भी दिशा में आच्छादित होती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly translated, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फुलात, पाने असे व्यवस्थित केलेली असतात की ज्यामध्ये सर्वात मोठी पाना दोन बाजूच्या पानांवर आच्छादित करते, ज्यामुळे दोन सर्वात लहान पानांवर आच्छादित होते. हा प्रकार एस्टेव्हेशनला काय म्हणतात?",
+          "choices": [
+            "वॅल्वेट",
+            "ट्विस्टेड",
+            "इम्ब्रिकेट",
+            "वेक्झिलरी"
+          ],
+          "solution": "हा प्रकार एस्टेव्हेशन, जेथे सर्वात मोठी पाना (स्टँडर्ड) दोन बाजूच्या पानांवर (विंग्स) आच्छादित करते, ज्यामुळे दोन सर्वात लहान पानांवर (कील) आच्छादित होते, त्याला वेक्झिलरी किंवा पॅपिलियोनॅस किंवा फूल आकाराचे म्हणतात. वॅल्वेट म्हणजे पाने एकमेकांवर आच्छादित न करता स्पर्श करतात, ट्विस्टेड म्हणजे ते एक विशिष्ट दिशेने आच्छादित करतात आणि इम्ब्रिकेट म्हणजे ते कोणत्याही दिशेने आच्छादित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi botany textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes valvate, where petals just touch without overlapping.",
+        "Describes twisted, where petals overlap in a specific direction.",
+        "Confuses imbricate, where petals overlap in any direction.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3 (vexillary), as described in the author's solution. The explanation aligns with botanical terminology, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 8,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a seed has a single cotyledon and an endosperm, which of the following is most likely true about the plant?",
+      "choices": [
+        "It is a dicotyledonous plant",
+        "It is a non-endospermic plant",
+        "It is a monocotyledonous plant",
+        "It is a gymnosperm"
+      ],
+      "answerIndex": 2,
+      "solution": "A seed with a single cotyledon and an endosperm is most likely a monocotyledonous plant. Dicotyledonous plants usually have two cotyledons and often lack endosperm. Gymnosperms do not have endosperm in the same way as angiosperms. Non-endospermic plants do not have endosperm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बीज में एक कोटिलेडन और एंडोस्पर्म होता है, तो निम्नलिखित में से कौन-सा अधिक संभावना है कि पौधे के बारे में सही है?",
+          "choices": [
+            "यह द्विबीजपत्री पौधा है",
+            "यह अंडोस्पर्मी पौधा है",
+            "यह एक एकबीजपत्री पौधा है",
+            "यह एक जिम्नोस्पर्म है"
+          ],
+          "solution": "एक बीज जिसमें एक कोटिलेडन और एंडोस्पर्म होता है, अधिक संभावना एक एकबीजपत्री पौधा होता है। द्विबीजपत्री पौधों में आमतौर पर दो कोटिलेडन होते हैं और अक्सर एंडोस्पर्म की कमी होती है। जिम्नोस्पर्म एंगियोस्पर्म के समान एंडोस्पर्म नहीं होते हैं। अंडोस्पर्मी पौधों में एंडोस्पर्म नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका बियामध्ये एक कॉटिलेडॉन आणि एंडोस्पर्म असेल, तर खालीलपैकी कोणते अतिशय शक्य आहे की वनस्पतीबद्दल?",
+          "choices": [
+            "ती द्विबीजपत्री वनस्पती आहे",
+            "ती अंडोस्पर्मी वनस्पती आहे",
+            "ती एकबीजपत्री वनस्पती आहे",
+            "ती जिम्नोस्पर्म आहे"
+          ],
+          "solution": "एक कॉटिलेडॉन आणि एंडोस्पर्म असलेले बियाम अतिशय शक्यतो एकबीजपत्री वनस्पती आहे. द्विबीजपत्री वनस्पतींमध्ये दोन कॉटिलेडॉन असतात आणि त्यांच्याकडे एंडोस्पर्म नसतो. जिम्नोस्पर्ममध्ये एंडोस्पर्म असतो जसे एंगिओस्पर्ममध्ये नाही. अंडोस्पर्मी वनस्पतींमध्ये एंडोस्पर्म नसतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses dicotyledonous with monocotyledonous",
+        "Misunderstands the definition of non-endospermic",
+        null,
+        "Incorrectly identifies gymnosperms as having endosperm"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Monocots typically have a single cotyledon and an endosperm, while dicots usually lack endosperm. Gymnosperms do not have endosperm in the same way as angiosperms. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo105.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: NIT",
+            "STRUCTURAL ORGANISATION IN PLANTS AND ANIMALS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:08:53.748Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

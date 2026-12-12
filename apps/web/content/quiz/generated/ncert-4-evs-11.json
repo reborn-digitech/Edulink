@@ -922,6 +922,84 @@
       "generatedAt": "2026-10-22T23:14:44.544Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What can be done with dried flowers?",
+      "choices": [
+        "They can be eaten",
+        "They can be used to make cards",
+        "They can be planted",
+        "They can be used to make fuel"
+      ],
+      "answerIndex": 1,
+      "solution": "Dried flowers can be used to make cards because they retain their shape and color, making them suitable for decorative purposes. Eating dried flowers is unsafe as they are not meant for consumption. Planting them is not possible since they are no longer alive. Using them as fuel is impractical because they do not produce enough energy to be effective.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शुष्क फूलों के साथ क्या किया जा सकता है?",
+          "choices": [
+            "उन्हें खाया जा सकता है",
+            "उन्हें कार्ड बनाने के लिए उपयोग किया जा सकता है",
+            "उन्हें लगाया जा सकता है",
+            "उन्हें ईंधन बनाने के लिए उपयोग किया जा सकता है"
+          ],
+          "solution": "शुष्क फूलों का उपयोग कार्ड बनाने के लिए किया जा सकता है क्योंकि वे अपने आकार और रंग को बरकरार रखते हैं, जो सजावटी उद्देश्यों के लिए उपयुक्त होता है। शुष्क फूलों को खाना असुरक्षित होता है क्योंकि वे खाने के लिए नहीं बनाए जाते हैं। उन्हें लगाना संभव नहीं है क्योंकि वे अब जीवित नहीं हैं। उन्हें ईंधन के रूप में उपयोग करना अव्यावहारिक है क्योंकि वे प्रभावी ऊर्जा उत्पन्न नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शुष्क पुष्पांचा काय करता येईल?",
+          "choices": [
+            "ते खाता येईल",
+            "ते कार्ड बनवण्यासाठी वापरता येईल",
+            "ते लावता येईल",
+            "ते इंधन म्हणून वापरता येईल"
+          ],
+          "solution": "शुष्क पुष्पांचा कार्ड बनवण्यासाठी वापर केला जाऊ शकतो कारण ते आपली आकृती आणि रंग टिकवून ठेवतात, जे सजावटीसाठी उपयुक्त असतात. शुष्क पुष्प खाणे असुरक्षित असते कारण ते खाण्यासाठी तयार केलेले नसतात. त्यांच्यावर लावणे शक्य नसते कारण ते आता जिवंत नसतात. इंधन म्हणून वापरणे अनुप्रयुक्त असते कारण ते पर्याप्त ऊर्जा उत्पन्न करू शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and natural, with appropriate Marathi terminology for the context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A pupil might think dried flowers are safe to eat because they are natural.",
+        null,
+        "Belief that dried flowers can still grow into new plants",
+        "Confuses dried flowers with materials that can be burned, like wood or dry leaves"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage explicitly states that dried flowers can be used to make cards. The other options represent common misconceptions about the uses of dried flowers.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap111.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11",
+            "Let us know some more"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:32:44.358Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,1173 @@
+{
+  "subject": "CHEMISTRY",
+  "classLevel": 11,
+  "chapter": "Chapter 13 — Nuclear Chemistry and Radioactivity",
+  "name": "Nuclear Chemistry and Radioactivity",
+  "slug": "balbharati-chemistry-11-nuclear-chemistry-and-radioactivity",
+  "summary": "This chapter explains the structure of the nucleus, types of radioactive decay, and the properties of radioactive elements.",
+  "position": 13,
+  "source": "generated against Balbharati Chemistry, Class 11, chapter 13 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "परमाणु रसायन और रेडियोएक्टिवता",
+      "summary": "इस अध्याय में परमाणु के संरचना, रेडियोएक्टिव क्षय के प्रकार और रेडियोएक्टिव तत्वों के गुणों की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "परमाणु रसायन आणि रेडिओएक्टिविटी",
+      "summary": "हा अध्याय परमाणूच्या रचनेचे, रेडिओएक्टिव क्षयाच्या प्रकारांचे आणि रेडिओएक्टिव घटकांच्या गुणांचे वर्णन करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी रसायनशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T17:12:37.288Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a factor that contributes to the stability of a nucleus?",
+      "choices": [
+        "The number of electrons in the atom",
+        "The ratio of neutrons to protons",
+        "The number of protons in the atom",
+        "The temperature of the atom"
+      ],
+      "answerIndex": 1,
+      "solution": "The stability of a nucleus is primarily determined by the balance between the number of neutrons and protons. A proper neutron-to-proton ratio ensures that the strong nuclear force can overcome the repulsive electrostatic forces between protons. The number of electrons and the temperature of the atom do not affect the nuclear structure, and the number of protons alone does not account for the necessary balance for stability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक कारक है जो नाभिक की स्थिरता में योगदान देता है?",
+          "choices": [
+            "परमाणु में इलेक्ट्रॉनों की संख्या",
+            "न्यूट्रॉनों का प्रोटॉनों से अनुपात",
+            "परमाणु में प्रोटॉनों की संख्या",
+            "परमाणु का तापमान"
+          ],
+          "solution": "नाभिक की स्थिरता मुख्य रूप से न्यूट्रॉनों और प्रोटॉनों की संख्या के बीच संतुलन द्वारा निर्धारित की जाती है। एक उचित न्यूट्रॉन-प्रोटॉन अनुपात यह सुनिश्चित करता है कि शक्तिशाली नाभिकीय बल प्रोटॉनों के बीच प्रतिकर्षण विद्युत बल को जीत सकता है। इलेक्ट्रॉनों की संख्या और परमाणु का तापमान नाभिकीय संरचना को प्रभावित नहीं करते हैं, और प्रोटॉनों की संख्या अकेले स्थिरता के लिए आवश्यक संतुलन की गारंटी नहीं दे सकती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटक न्यूक्लियसच्या स्थिरतेस प्रोत्साहन देतो?",
+          "choices": [
+            "अणूमधील इलेक्ट्रॉनची संख्या",
+            "न्यूट्रॉन आणि प्रोटॉनचे गुणोत्तर",
+            "अणूमधील प्रोटॉनची संख्या",
+            "अणूची तापमान"
+          ],
+          "solution": "न्यूक्लियसची स्थिरता ही न्यूट्रॉन आणि प्रोटॉनच्या संख्यांमधील संतुलनावर अवलंबून असते. योग्य न्यूट्रॉन-प्रोटॉन गुणोत्तरामुळे बल न्यूक्लियर बल इलेक्ट्रोस्टॅटिक बलांमुळे प्रोटॉनमधील प्रतिकर्षणाला जिंकू शकते. इलेक्ट्रॉनची संख्या आणि अणूचे तापमान न्यूक्लियस संरचनेवर प्रभाव टाकत नाहीत आणि प्रोटॉनची संख्या एकटीच नियंत्रणाचे आवश्यक संतुलन दर्शवत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses atomic structure with nuclear structure",
+        null,
+        "Students often confuse the role of protons with the neutron-to-proton ratio in nuclear stability.",
+        "Irrelevant property of the nucleus is considered as a factor of stability"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as nuclear stability is primarily determined by the neutron-to-proton ratio. The other options are incorrect because they relate to atomic structure (electrons), atomic number (protons), or external properties (temperature), which do not directly affect nuclear stability.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 260,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 261,
+          "pageStart": 202,
+          "pageEnd": 202,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 262,
+          "pageStart": 202,
+          "pageEnd": 203,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the correct unit for the decay constant (λ)?",
+      "choices": [
+        "disintegrations per second",
+        "seconds",
+        "per second",
+        "no unit"
+      ],
+      "answerIndex": 2,
+      "solution": "The decay constant (λ) represents the probability of decay per unit time. Its unit is per second because it is a rate of decay per second. Disintegrations per second is the unit for activity, not the decay constant. Seconds is the unit for time, not the decay constant. The decay constant has no unit in terms of time alone, but it is expressed as 'per second'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अपघटन नियतांक (λ) के लिए सही इकाई है?",
+          "choices": [
+            "द्विकरण प्रति सेकंड",
+            "सेकंड",
+            "प्रति सेकंड",
+            "कोई इकाई नहीं"
+          ],
+          "solution": "अपघटन नियतांक (λ) प्रति इकाई समय में अपघटन की संभावना का प्रतिनिधित्व करता है। इसकी इकाई प्रति सेकंड होती है क्योंकि यह सेकंड प्रति अपघटन की दर है। द्विकरण प्रति सेकंड गतिविधि के लिए इकाई है, अपघटन नियतांक के लिए नहीं। सेकंड समय के लिए इकाई है, अपघटन नियतांक के लिए नहीं। अपघटन नियतांक के पास समय के संदर्भ में कोई इकाई नहीं होती, लेकिन इसे 'प्रति सेकंड' के रूप में व्यक्त किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अपक्षय खोल (λ) साठी योग्य एकक आहे?",
+          "choices": [
+            "दुर्मिळ तासांचे दर",
+            "सेकंद",
+            "प्रति सेकंद",
+            "कोणतेही एकक नाही"
+          ],
+          "solution": "अपक्षय खोल (λ) हा एकक वेळेसाठी अपक्षयाच्या संभाव्यतेचे प्रतिनिधित्व करतो. त्याचे एकक प्रति सेकंद आहे कारण ते सेकंदाच्या अपक्षयाच्या दराचे प्रतिनिधित्व करते. दुर्मिळ तासांचे दर हे क्रियाशीलतेचे एकक आहे, अपक्षय खोलासाठी नाही. सेकंद हे वेळेचे एकक आहे, अपक्षय खोलासाठी नाही. अपक्षय खोलाला वेळेच्या दृष्टीने कोणतेही एकक नसते, परंतु ते 'प्रति सेकंद' म्हणून व्यक्त केले जाते.",
+          "imageAlt": null,
+          "critique": "The translation accurately conveys the original meaning, with appropriate Marathi terminology for physics concepts like 'decay constant' and 'activity'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses activity with decay constant",
+        "confuses time with decay constant",
+        null,
+        "understands the unit but misrepresents it"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'per second' because the decay constant (λ) is a probability per unit time, not a count or a time itself. The author's explanation is accurate, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 263,
+          "pageStart": 203,
+          "pageEnd": 204,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 264,
+          "pageStart": 204,
+          "pageEnd": 205,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 265,
+          "pageStart": 205,
+          "pageEnd": 206,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the unit of radioactivity that is equal to 1 disintegration per second?",
+      "choices": [
+        "Curie",
+        "Becquerel",
+        "Rutherford",
+        "Gray"
+      ],
+      "answerIndex": 1,
+      "solution": "The Becquerel is the unit of radioactivity that equals 1 disintegration per second. The Curie is a much larger unit, equal to 3.7 x 10^10 disintegrations per second. The Rutherford is another unit of radioactivity but represents 10^6 disintegrations per second, and the Gray measures radiation dose, not the rate of disintegration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेडियोएक्टिविटी की इकाई क्या है जो 1 विघटन प्रति सेकंड के बराबर है?",
+          "choices": [
+            "क्यूरी",
+            "बेकरेल",
+            "रदरफोर्ड",
+            "ग्रे"
+          ],
+          "solution": "बेकरेल रेडियोएक्टिविटी की इकाई है जो 1 विघटन प्रति सेकंड के बराबर है। क्यूरी एक बहुत बड़ी इकाई है, जो 3.7 x 10^10 विघटन प्रति सेकंड के बराबर है। रदरफोर्ड एक अन्य रेडियोएक्टिविटी की इकाई है लेकिन 10^6 विघटन प्रति सेकंड के बराबर है, और ग्रे विकिरण खुराक को मापता है, न कि विघटन की दर।",
+          "imageAlt": null,
+          "critique": "All terms are correctly translated and match standard Hindi scientific terminology. The solution and options align with the original English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेडियोसक्रियतेच्या एककाचे नाव काय असेल जे 1 विघटन प्रति सेकंद बरोबर असेल?",
+          "choices": [
+            "क्यूरी",
+            "बेकरेल",
+            "रदरफोर्ड",
+            "ग्रे"
+          ],
+          "solution": "बेकरेल हे रेडियोसक्रियतेचे एकक आहे जे 1 विघटन प्रति सेकंद बरोबर असते. क्यूरी हे एक अतिशय मोठे एकक आहे, जे 3.7 x 10^10 विघटन प्रति सेकंद बरोबर असते. रदरफोर्ड हे रेडियोसक्रियतेचे दुसरे एकक आहे परंतु 10^6 विघटन प्रति सेकंड दर्शवते, आणि ग्रे रेडिएशन डोस मोजतो, नाहीतर विघटनाच्या दराचे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms used for scientific concepts. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of Curie",
+        null,
+        "Incorrectly identifies the unit of radioactivity",
+        "Mistakenly associates Rutherford with disintegration per second"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Becquerel (option 1), as it is defined as 1 disintegration per second. The other options are incorrect for the reasons stated, and the misconceptions listed are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 266,
+          "pageStart": 207,
+          "pageEnd": 207,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 267,
+          "pageStart": 207,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 268,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the charge on the nucleus of an atom?",
+      "choices": [
+        "+Ze",
+        "-Ze",
+        "Zero",
+        "+e"
+      ],
+      "answerIndex": 0,
+      "solution": "The charge on the nucleus of an atom is +Ze, where Z is the number of protons and e is the elementary charge. Protons carry a positive charge, so the nucleus has a positive overall charge. A charge of -Ze would imply a negative nucleus, which is incorrect. A charge of zero would mean no net charge, but the nucleus contains protons, which are positively charged.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परमाणु के नाभिक पर आवेश क्या है?",
+          "choices": [
+            "+Ze",
+            "-Ze",
+            "शून्य",
+            "+e"
+          ],
+          "solution": "एक परमाणु के नाभिक पर आवेश +Ze होता है, जहां Z प्रोटॉनों की संख्या है और e मूलभूत आवेश है। प्रोटॉन धनात्मक आवेश ले लेते हैं, इसलिए नाभिक के पास धनात्मक कुल आवेश होता है। -Ze के आवेश का अर्थ ऋणात्मक नाभिक होता है, जो गलत है। शून्य के आवेश का अर्थ होता है कोई भी शुद्ध आवेश नहीं, लेकिन नाभिक में प्रोटॉन होते हैं, जो धनात्मक आवेश ले लेते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परमाणूच्या नाभिकावरील आवेश किती आहे?",
+          "choices": [
+            "+Ze",
+            "-Ze",
+            "शून्य",
+            "+e"
+          ],
+          "solution": "एका परमाणूच्या नाभिकावरील आवेश +Ze आहे, जेथे Z प्रोटॉनची संख्या आहे आणि e अविभाज्य आवेश आहे. प्रोटॉन धनावेश असतात, म्हणून नाभिकाचा समग्र आवेश धनात्मक असतो. -Ze आवेशाचा अर्थ नकारात्मक नाभिक असेल, जे अयोग्य आहे. शून्य आवेश म्हणजे कोणताही नेट आवेश नसल्याचा अर्थ असतो, परंतु नाभिकामध्ये प्रोटॉन असतात, जे धनात्मक आवेश असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses charge of nucleus with that of electrons",
+        "Believes the nucleus has no charge because it contains neutrons",
+        "Misunderstands the charge of nucleus as zero (not supported by passage)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is +Ze, as the nucleus contains protons, which have a positive charge. The solution correctly explains that the nucleus is positively charged and that +e refers to the charge of an electron, not the nucleus.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 257,
+          "pageStart": 200,
+          "pageEnd": 200,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 258,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 259,
+          "pageStart": 201,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for nuclides that have the same number of protons but different numbers of neutrons?",
+      "choices": [
+        "Isotopes",
+        "Isobars",
+        "Isotones",
+        "Nuclear isomers"
+      ],
+      "answerIndex": 0,
+      "solution": "Isotopes are nuclides that have the same number of protons but different numbers of neutrons, which makes them the correct answer. Isobars have the same mass number but different numbers of protons and neutrons. Isotones have the same number of neutrons but different numbers of protons. Nuclear isomers are different energy states of the same nucleus, not different numbers of neutrons.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रोटॉनों की संख्या समान लेकिन न्यूट्रॉनों की संख्या अलग-अलग वाले न्यूक्लाइड के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "समस्थानिक",
+            "समभारिक",
+            "समन्यूटॉनिक",
+            "नाभिकीय समावयवी"
+          ],
+          "solution": "समस्थानिक प्रोटॉनों की संख्या समान लेकिन न्यूट्रॉनों की संख्या अलग-अलग वाले न्यूक्लाइड होते हैं, जिसके कारण ये सही उत्तर हैं। समभारिक के पास समान द्रव्यमान संख्या होती है लेकिन प्रोटॉन और न्यूट्रॉन की संख्या अलग-अलग होती है। समन्यूटॉनिक के पास न्यूट्रॉन की संख्या समान होती है लेकिन प्रोटॉन की संख्या अलग-अलग होती है। नाभिकीय समावयवी एक ही नाभिक के अलग-अलग ऊर्जा अवस्थाएं होती हैं, न कि न्यूट्रॉनों की संख्या में अंतर।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct technical terminology as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्रोटॉनच्या समान संख्या पण वेगवेगळ्या न्यूट्रॉनच्या संख्या असलेल्या न्यूक्लाइडसाठी वापरलेला शब्द काय आहे?",
+          "choices": [
+            "आइसोटोप्स",
+            "आइसोबार्स",
+            "आइसोटोन्स",
+            "न्यूक्लियर आइसोमर्स"
+          ],
+          "solution": "आइसोटोप्स हे न्यूक्लाइड आहेत ज्यांच्या प्रोटॉनच्या समान संख्या असतात पण न्यूट्रॉनच्या वेगवेगळ्या संख्या असतात, ज्यामुळे ते योग्य उत्तर ठरतात. आइसोबार्स च्या समान द्रव्यमान संख्या असतात पण प्रोटॉन आणि न्यूट्रॉनच्या वेगवेगळ्या संख्या असतात. आइसोटोन्स च्या समान न्यूट्रॉनच्या संख्या असतात पण प्रोटॉनच्या वेगवेगळ्या संख्या असतात. न्यूक्लियर आइसोमर्स हे एकाच न्यूक्लियसच्या वेगवेगळ्या ऊर्जा स्थिती असतात, न्यूट्रॉनच्या वेगवेगळ्या संख्या नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi scientific terminology. The terms 'आइसोटोप्स', 'आइसोबार्स', 'आइसोटोन्स', and 'न्यूक्लियर आइसोमर्स' are direct transliterations but are commonly used in Marathi science textbooks, so they are acceptable.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses isotopes with isobars, thinking they have the same number of protons but different neutrons",
+        "Confuses isotones (same number of neutrons) with isotopes (same number of protons)",
+        "Confuses isomers with nuclides having different neutrons but same protons"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly 0 (Isotopes). The author's explanations for the incorrect options align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 257,
+          "pageStart": 200,
+          "pageEnd": 200,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 258,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 259,
+          "pageStart": 201,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the use of radioisotopes in medicine?",
+      "choices": [
+        "Radioisotopes are only used for diagnostic purposes",
+        "Therapeutic radioisotopes are used to limit radiation exposure",
+        "Short-lived isotopes are used for therapeutic purposes",
+        "Short-lived isotopes are used for diagnostic purposes"
+      ],
+      "answerIndex": 3,
+      "solution": "Short-lived isotopes are used for diagnostic purposes because they emit radiation briefly, reducing patient exposure. This makes option D correct. Option A is wrong because radioisotopes are also used for treatment. Option B is incorrect because therapeutic radioisotopes are designed to deliver radiation, not limit it. Option C is wrong because long-lived isotopes are typically used for therapy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन चिकित्सा में रेडियोआइसोटोप के उपयोग के बारे में सही है?",
+          "choices": [
+            "रेडियोआइसोटोप केवल निदान के लिए उपयोग किए जाते हैं",
+            "उपचारात्मक रेडियोआइसोटोप के उपयोग से विकिरण के संपर्क को सीमित किया जाता है",
+            "अल्प जीवित आइसोटोप का उपयोग उपचारात्मक उद्देश्यों के लिए किया जाता है",
+            "अल्प जीवित आइसोटोप का उपयोग निदान के लिए किया जाता है"
+          ],
+          "solution": "अल्प जीवित आइसोटोप का उपयोग निदान के लिए किया जाता है क्योंकि वे अल्प समय के लिए विकिरण उत्सर्जित करते हैं, जिससे रोगी के संपर्क में विकिरण कम हो जाता है। इस कारण विकल्प D सही है। विकल्प A गलत है क्योंकि रेडियोआइसोटोप उपचार के लिए भी उपयोग किए जाते हैं। विकल्प B गलत है क्योंकि उपचारात्मक रेडियोआइसोटोप विकिरण के वितरण के लिए डिज़ाइन किए गए हैं, न कि इसको सीमित करने के लिए। विकल्प C गलत है क्योंकि लंबे जीवित आइसोटोप आमतौर पर उपचार के लिए उपयोग किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता वैद्यकीय उपयोगात रेडिओआइसोटोपच्या वापराबद्दल बरोबर विधान आहे?",
+          "choices": [
+            "रेडिओआइसोटोप फक्त निदान कार्यासाठी वापरले जातात",
+            "उपचारात्मक रेडिओआइसोटोप तीव्रता घटविण्यासाठी वापरले जातात",
+            "लघु जीवनाचे आइसोटोप उपचारासाठी वापरले जातात",
+            "लघु जीवनाचे आइसोटोप निदान कार्यासाठी वापरले जातात"
+          ],
+          "solution": "लघु जीवनाचे आइसोटोप निदान कार्यासाठी वापरले जातात कारण ते तीव्रता लहान काळ उत्सर्जित करतात, ज्यामुळे रुग्णांच्या उत्सर्जनाची प्रमाण घटते. हे विधान विकल्प D च्या बरोबर असते. विकल्प A चूक आहे कारण रेडिओआइसोटोप उपचारासाठी देखील वापरले जातात. विकल्प B चूक आहे कारण उपचारात्मक रेडिओआइसोटोप तीव्रता घटविण्यासाठी नसून त्यांचे उद्देश तीव्रता प्रदान करणे असते. विकल्प C चूक आहे कारण उपचारासाठी लंब जीवनाचे आइसोटोप वापरले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses diagnostic and therapeutic uses",
+        "misunderstands the purpose of short-lived isotopes",
+        "misunderstands the purpose of short-lived isotopes and therapeutic isotopes both are used for different purposes",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as short-lived isotopes are indeed used for diagnostic purposes to minimize radiation exposure. The author's reasoning aligns with standard nuclear chemistry principles.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 272,
+          "pageStart": 211,
+          "pageEnd": 212,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 273,
+          "pageStart": 212,
+          "pageEnd": 213,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 274,
+          "pageStart": 213,
+          "pageEnd": 213,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an atom has an atomic number of 12, and a mass number of 24, how many neutrons does it have?",
+      "choices": [
+        "12",
+        "24",
+        "36",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "The number of neutrons in an atom is calculated by subtracting the atomic number (which equals the number of protons) from the mass number. Here, 24 - 12 = 12, so the correct answer is 12. The mass number includes both protons and neutrons, so 24 is incorrect. Adding the atomic number and mass number gives 36, which is not the number of neutrons. 6 is too low and does not match the calculation.",
+      "checkExpr": "24-12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी परमाणु की परमाणु संख्या 12 है और द्रव्यमान संख्या 24 है, तो इसमें कितने न्यूट्रॉन होते हैं?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "6"
+          ],
+          "solution": "किसी परमाणु में न्यूट्रॉनों की संख्या परमाणु संख्या (जो प्रोटॉनों की संख्या के बराबर होती है) को द्रव्यमान संख्या में से घटाकर निकाली जाती है। यहां, 24 - 12 = 12, इसलिए सही उत्तर 12 है। द्रव्यमान संख्या प्रोटॉन और न्यूट्रॉन दोनों को शामिल करती है, इसलिए 24 गलत है। परमाणु संख्या और द्रव्यमान संख्या को जोड़ने से 36 प्राप्त होता है, जो न्यूट्रॉनों की संख्या नहीं है। 6 बहुत कम है और गणना के साथ मेल नहीं खाता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परमाणूचा परमाणु क्रमांक 12 आहे आणि द्रव्यमान क्रमांक 24 आहे, तर त्यात किती न्यूट्रॉन असतील?",
+          "choices": [
+            "12",
+            "24",
+            "36",
+            "6"
+          ],
+          "solution": "एका परमाणूत न्यूट्रॉनची संख्या परमाणु क्रमांक (जो प्रोटॉनच्या संख्येसारखा असतो) ची द्रव्यमान क्रमांकापासून बेरीज करून काढली जाते. इथे, 24 - 12 = 12, त्यामुळे योग्य उत्तर 12 आहे. द्रव्यमान क्रमांक प्रोटॉन आणि न्यूट्रॉन दोन्हींचा समावेश करतो, त्यामुळे 24 चूक आहे. परमाणु क्रमांक आणि द्रव्यमान क्रमांक जोडून 36 मिळतो, जो न्यूट्रॉनच्या संख्येचा नाही. 6 खूप कमी आहे आणि गणनेशी मेळ बसत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses mass number with the number of neutrons",
+        "thinking mass number is the sum of protons and neutrons, but adds them instead of subtracting",
+        "Confuses the number of protons with the number of neutrons"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The number of neutrons is calculated as mass number minus atomic number (24 - 12 = 12). The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 257,
+          "pageStart": 200,
+          "pageEnd": 200,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 258,
+          "pageStart": 200,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 259,
+          "pageStart": 201,
+          "pageEnd": 201,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of the mass defect (Δm) for a nucleus if the calculated mass is 206 u and the observed mass is 205.974 u?",
+      "choices": [
+        "0.026 u",
+        "0.036 u",
+        "0.046 u",
+        "0.056 u"
+      ],
+      "answerIndex": 0,
+      "solution": "The mass defect (Δm) is the difference between the calculated mass and the observed mass of a nucleus. In this case, the calculated mass is 206 u, and the observed mass is 205.974 u. Therefore, Δm = 206 u - 205.974 u = 0.026 u. The correct answer is 0.026 u. The other options are incorrect because they involve miscalculations of the difference between the calculated and observed mass.",
+      "checkExpr": "206-205.974",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक नाभिक के लिए द्रव्यमान अंतर (Δm) का मान क्या है यदि गणना किए गए द्रव्यमान का मान 206 u है और प्रेक्षित द्रव्यमान 205.974 u है?",
+          "choices": [
+            "0.026 u",
+            "0.036 u",
+            "0.046 u",
+            "0.056 u"
+          ],
+          "solution": "द्रव्यमान अंतर (Δm) एक नाभिक के गणना किए गए द्रव्यमान और प्रेक्षित द्रव्यमान के अंतर के बराबर होता है। इस मामले में, गणना किए गए द्रव्यमान का मान 206 u है और प्रेक्षित द्रव्यमान का मान 205.974 u है। इसलिए, Δm = 206 u - 205.974 u = 0.026 u। सही उत्तर 0.026 u है। अन्य विकल्प गलत हैं क्योंकि वे गणना किए गए और प्रेक्षित द्रव्यमान के अंतर की गलत गणना करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका न्यूक्लियसच्या द्रव्यमान विचलनाचे (Δm) मूल्य किती असेल, जर गणितीय द्रव्यमान 206 u असेल आणि अवलोकित द्रव्यमान 205.974 u असेल?",
+          "choices": [
+            "0.026 u",
+            "0.036 u",
+            "0.046 u",
+            "0.056 u"
+          ],
+          "solution": "द्रव्यमान विचलन (Δm) हे न्यूक्लियसच्या गणितीय द्रव्यमान आणि अवलोकित द्रव्यमानमधील फरक आहे. या प्रकरणात, गणितीय द्रव्यमान 206 u आहे आणि अवलोकित द्रव्यमान 205.974 u आहे. म्हणून, Δm = 206 u - 205.974 u = 0.026 u. योग्य उत्तर 0.026 u आहे. इतर विकल्प गणितीय आणि अवलोकित द्रव्यमानमधील फरकाच्या चुकीच्या गणनेमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates the difference incorrectly by subtracting 205.974 u from 206 u but adds an extra 0.01 u.",
+        "Adds 0.012 u instead of subtracting it.",
+        "Adds 0.03 u instead of subtracting 0.026 u."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The calculation is straightforward: Δm = calculated mass - observed mass = 206 u - 205.974 u = 0.026 u. The author's solution is correct and the reasoning for the distractors aligns with plausible student errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 260,
+          "pageStart": 201,
+          "pageEnd": 202,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 261,
+          "pageStart": 202,
+          "pageEnd": 202,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 262,
+          "pageStart": 202,
+          "pageEnd": 203,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main reason for using short-lived isotopes in medical diagnostics?",
+      "choices": [
+        "To avoid radiation exposure",
+        "To increase the accuracy of diagnosis",
+        "To reduce the cost of treatment",
+        "To ensure the isotope is completely eliminated from the body"
+      ],
+      "answerIndex": 0,
+      "solution": "Short-lived isotopes are used in medical diagnostics to minimize the time the body is exposed to radiation, which reduces potential harm. This makes 'To avoid radiation exposure' the correct answer. The other options are incorrect because accuracy, cost, and complete elimination from the body are not the primary reasons for their use.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चिकित्सीय निदान में अल्पजीवी समस्थानिकों के उपयोग का मुख्य कारण क्या है?",
+          "choices": [
+            "किरणों के प्रभाव से बचने के लिए",
+            "निदान की सटीकता बढ़ाने के लिए",
+            "उपचार की लागत कम करने के लिए",
+            "यह सुनिश्चित करने के लिए कि समस्थानिक शरीर से पूरी तरह बाहर हो गया है"
+          ],
+          "solution": "अल्पजीवी समस्थानिकों का चिकित्सीय निदान में उपयोग शरीर के किरणों के प्रभाव के समय को कम करने के लिए किया जाता है, जो हानि को कम करता है। इसके कारण 'किरणों के प्रभाव से बचने के लिए' सही उत्तर है। अन्य विकल्प गलत हैं क्योंकि सटीकता, लागत और शरीर से पूरी तरह बाहर होना उनके उपयोग के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the original English question, with appropriate technical terms like 'किरणों के प्रभाव' (radiation effect) and 'अल्पजीवी समस्थानिकों' (short-lived isotopes) that match standard Hindi science terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चिकित्सकीय निदानासाठी लघु जीवनाच्या समस्थानिकांचा वापर करण्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "त्रासदायक विकिरणाच्या प्रतिकूल परिणामांचा टाळा लावण्यासाठी",
+            "निदानाची अचूकता वाढविण्यासाठी",
+            "उपचाराच्या खर्चाची वाढ टाळण्यासाठी",
+            "समस्थानिक शरीरातून पूर्णपणे बाहेर काढला जाईल याची खात्री करण्यासाठी"
+          ],
+          "solution": "लघु जीवनाच्या समस्थानिकांचा चिकित्सकीय निदानासाठी वापर करण्याचा उद्देश शरीराला विकिरणाच्या प्रतिकूल परिणामांपासून बचाव करणे आहे. यामुळे त्रासदायक विकिरणाच्या प्रतिकूल परिणामांचा टाळा लावला जातो. त्यामुळे 'त्रासदायक विकिरणाच्या प्रतिकूल परिणामांचा टाळा लावण्यासाठी' ही योग्य उत्तर आहे. इतर विकल्प अयोग्य आहेत कारण अचूकता, खर्च आणि शरीरातून पूर्णपणे बाहेर काढला जाणे हे समस्थानिकांच्या वापराचे प्राथमिक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the purpose of short-lived isotopes",
+        "overlooks the main reason for using short-lived isotopes",
+        "focuses on cost rather than safety"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as short-lived isotopes are used to minimize radiation exposure. The author's reasoning aligns with this, and the distractors reflect common misconceptions about the purpose of short-lived isotopes in medical diagnostics.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 272,
+          "pageStart": 211,
+          "pageEnd": 212,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 273,
+          "pageStart": 212,
+          "pageEnd": 213,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 274,
+          "pageStart": 213,
+          "pageEnd": 213,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In alpha decay, how does the atomic number of the daughter nucleus compare to the parent nucleus?",
+      "choices": [
+        "It is two units less",
+        "It is one unit less",
+        "It remains the same",
+        "It is one unit more"
+      ],
+      "answerIndex": 0,
+      "solution": "In alpha decay, the atomic number of the daughter nucleus is two units less than the parent nucleus because an alpha particle, which contains two protons, is emitted. The other options are incorrect because they do not reflect the loss of two protons during this type of radioactive decay.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एल्फा अपघटन में, डॉटर नाभिक की परमाणु संख्या मातृ नाभिक की तुलना में कैसी होती है?",
+          "choices": [
+            "इसकी परमाणु संख्या दो इकाई कम हो जाती है",
+            "इसकी परमाणु संख्या एक इकाई कम हो जाती है",
+            "इसकी परमाणु संख्या समान रहती है",
+            "इसकी परमाणु संख्या एक इकाई अधिक हो जाती है"
+          ],
+          "solution": "एल्फा अपघटन में, डॉटर नाभिक की परमाणु संख्या मातृ नाभिक की तुलना में दो इकाई कम हो जाती है क्योंकि एक एल्फा कण, जिसमें दो प्रोटॉन होते हैं, उत्सर्जित हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे इस प्रकार के रेडियोएक्टिव अपघटन के दौरान दो प्रोटॉन के नुकसान को नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अल्फा विघटनात, डॉटर न्यूक्लियसचा परमाणु क्रमांक पैतृक न्यूक्लियसच्या तुलनेत कसा असतो?",
+          "choices": [
+            "तो दोन एककांनी कमी असतो",
+            "तो एक एककाने कमी असतो",
+            "तो त्याच राहतो",
+            "तो एक एककाने जास्त असतो"
+          ],
+          "solution": "अल्फा विघटनात, डॉटर न्यूक्लियसचा परमाणु क्रमांक पैतृक न्यूक्लियसपेक्षा दोन एककांनी कमी असतो, कारण अल्फा कणामध्ये दोन प्रोटॉन असतात आणि तो उत्सर्जित होतो. इतर विकल्प अयोग्य आहेत कारण ते या प्रकारच्या रेडिओएक्टिव्ह विघटनादरम्यान दोन प्रोटॉनच्या गमावण्याचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes the atomic number decreases by one",
+        "Mistakenly believes the atomic number remains unchanged",
+        "Confuses the effect of beta decay on atomic number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that an alpha particle (helium nucleus) has a charge of +2, so the atomic number decreases by 2. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 266,
+          "pageStart": 207,
+          "pageEnd": 207,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 267,
+          "pageStart": 207,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 268,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is true about nuclear fission?",
+      "choices": [
+        "It involves the fusion of light nuclei",
+        "It releases a large amount of energy",
+        "It is the process that powers the sun",
+        "It always produces stable isotopes"
+      ],
+      "answerIndex": 1,
+      "solution": "Nuclear fission involves the splitting of a heavy nucleus into smaller fragments, which releases a large amount of energy due to the mass defect. Fusion, not fission, powers the sun by combining light nuclei. Fission often produces radioactive isotopes, not necessarily stable ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा परमाणु विखंडन के बारे में सही है?",
+          "choices": [
+            "इसमें हल्के नाभिकों का संयोजन होता है",
+            "इसमें बड़ी मात्रा में ऊर्जा निकलती है",
+            "यह सूर्य को ऊर्जा प्रदान करने की प्रक्रिया है",
+            "इसमें हमेशा स्थायी समस्थानिक बनते हैं"
+          ],
+          "solution": "परमाणु विखंडन में भारी नाभिक के छोटे अवयवों में विभाजन होता है, जो द्रव्यमान विचलन के कारण बड़ी मात्रा में ऊर्जा निकालता है। सूर्य को ऊर्जा देने वाली प्रक्रिया संलयन है, जो हल्के नाभिकों के संयोजन द्वारा होती है। विखंडन आमतौर पर रेडियोधर्मी समस्थानिक बनाता है, जो आवश्यक नहीं है कि स्थायी हों।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते न्यूक्लियर विभाजन बद्दल खरे आहे?",
+          "choices": [
+            "त्यात हलक्या न्यूक्लियसचा संयोग होतो",
+            "त्यामुळे मोठ्या प्रमाणात ऊर्जा सुक्ष्म होते",
+            "हे सूर्याच्या शक्तीच्या प्रक्रियेचे वर्णन करते",
+            "ते नेहमी स्थिर आइसोटोप प्रदान करते"
+          ],
+          "solution": "न्यूक्लियर विभाजन हा एक भारी न्यूक्लियस छोट्या खंडांमध्ये विभाजित करण्याची प्रक्रिया आहे, जी द्रव्यमान विसंगतीमुळे मोठ्या प्रमाणात ऊर्जा सुक्ष्म करते. सूर्याची शक्ती जोडण्याच्या प्रक्रियेमुळे आहे, नाहीतर विभाजनामुळे. विभाजन नेहमी स्थिर आइसोटोप प्रदान करत नाही, तर ते रेडिओएक्टिव्ह आइसोटोप प्रदान करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fission with fusion",
+        null,
+        "Confuses nuclear fusion with fission, thinking the sun uses fission instead of fusion",
+        "Confuses fusion with fission"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as nuclear fission does release a large amount of energy. The other options are incorrect: fission involves splitting heavy nuclei, not fusion; the sun is powered by fusion, not fission; and fission does not always produce stable isotopes.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 266,
+          "pageStart": 207,
+          "pageEnd": 207,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 267,
+          "pageStart": 207,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 268,
+          "pageStart": 208,
+          "pageEnd": 208,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a nuclear reaction, the mass of the products is less than the mass of the reactants. Which of the following best explains this observation?",
+      "choices": [
+        "Energy is released in the reaction",
+        "Mass is converted into energy",
+        "The reaction is not balanced",
+        "The reactants are unstable"
+      ],
+      "answerIndex": 1,
+      "solution": "The loss of mass in a nuclear reaction is due to the conversion of mass into energy, as described by Einstein's equation E = mc². The other options are incorrect because they do not explain the mass difference in terms of energy release or fail to address the fundamental principle of mass-energy equivalence.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक नाभिकीय अभिक्रिया में, उत्पादों का द्रव्यमान अभिकर्मकों के द्रव्यमान से कम होता है। निम्नलिखित में से कौन-सा इस अवलोकन की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "अभिक्रिया में ऊर्जा उत्सर्जित होती है",
+            "द्रव्यमान ऊर्जा में परिवर्तित हो जाता है",
+            "अभिक्रिया असंतुलित है",
+            "अभिकर्मक अस्थायी होते हैं"
+          ],
+          "solution": "नाभिकीय अभिक्रिया में द्रव्यमान के कम होने का कारण द्रव्यमान के ऊर्जा में परिवर्तन के कारण होता है, जैसा कि आइंस्टीन के समीकरण E = mc² द्वारा वर्णित है। अन्य विकल्प गलत हैं क्योंकि वे ऊर्जा उत्सर्जन के संदर्भ में द्रव्यमान अंतर की व्याख्या नहीं करते या द्रव्यमान-ऊर्जा तुल्यता के मूल सिद्धांत को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, technical terms are appropriate for a Hindi-medium curriculum, and the correct answer remains option (1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका न्यूक्लियर अभिक्रियेत, उत्पादनांचा द्रव्यमान अभिकर्तांच्या द्रव्यमानापेक्षा कमी असतो. खालीलपैकी कोणते उत्तमरीत्या या निरीक्षणाचे विवरण देते?",
+          "choices": [
+            "अभिक्रियेत ऊर्जा बाहेर पडते",
+            "द्रव्यमान ऊर्जेमध्ये बदलले जाते",
+            "अभिक्रिया असंतुलित आहे",
+            "अभिकर्ता अस्थिर आहेत"
+          ],
+          "solution": "न्यूक्लियर अभिक्रियेत द्रव्यमानाचा गमाव एस्टाइनच्या समीकरणानुसार ऊर्जेमध्ये द्रव्यमानाच्या रूपांतरामुळे होतो, E = mc². इतर विकल्प चुकीचे आहेत कारण ते ऊर्जा बाहेर पडण्याच्या शब्दांमध्ये द्रव्यमानाच्या फरकाचे विवरण देत नाहीत किंवा द्रव्यमान-ऊर्जा समतुल्यतेच्या मूलभूत तत्वाला नकार देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between mass and energy",
+        null,
+        "Fails to recognize the concept of mass-energy equivalence",
+        "Assumes the reaction is unbalanced without evidence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as mass is indeed converted into energy in nuclear reactions, as per E = mc². The other options represent common misconceptions or incorrect reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 269,
+          "pageStart": 208,
+          "pageEnd": 209,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 270,
+          "pageStart": 209,
+          "pageEnd": 210,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        },
+        {
+          "document": "balbharati/11/chemistry/1103030414.pdf",
+          "ordinal": 271,
+          "pageStart": 210,
+          "pageEnd": 211,
+          "headingPath": [
+            "13. Nuclear Chemistry and Radioactivity"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T17:12:37.288Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

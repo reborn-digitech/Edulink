@@ -1,0 +1,1298 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 15 — Functions",
+  "name": "Functions",
+  "slug": "balbharati-maths-11-functions",
+  "summary": "A function is a relation between two sets where each element of the first set is related to exactly one element of the second set.",
+  "position": 15,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 15 (\"११ वी गणित कला-विज्ञान भा-२ इंग्रजी\", chapter 6) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 15 - फलन",
+      "summary": "एक फलन दो सेटों के बीच एक संबंध होता है जहां पहले सेट का प्रत्येक तत्व दूसरे सेट के ठीक एक तत्व से संबंधित होता है।"
+    },
+    "mr": {
+      "name": "अध्याय 15 - फलन",
+      "summary": "फलन हे दो संचांच्या मध्ये असलेला संबंध आहे जेथे पहिल्या संचाचा प्रत्येक घटक दुसऱ्या संचाच्या ठिक एक घटकाशी संबंधित असतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-२ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T01:56:12.044Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the domain of the function f(x) = ln(x − 5)?",
+      "choices": [
+        "(−∞, 5)",
+        "(5, ∞)",
+        "(−∞, −5)",
+        "(−5, ∞)"
+      ],
+      "answerIndex": 1,
+      "solution": "The function ln(x − 5) is defined only when x − 5 > 0. This means x > 5, so the domain is (5, ∞). The option (−∞, 5) is incorrect because it includes values less than 5. The option (−∞, −5) is incorrect because it includes values less than −5. The option (−5, ∞) is incorrect because it includes values less than 5.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = ln(x − 5) का प्रांत क्या है?",
+          "choices": [
+            "(−∞, 5)",
+            "(5, ∞)",
+            "(−∞, −5)",
+            "(−5, ∞)"
+          ],
+          "solution": "फलन ln(x − 5) केवल तभी परिभाषित होता है जब x − 5 > 0 हो। इसका अर्थ है x > 5, अतः प्रांत (5, ∞) है। विकल्प (−∞, 5) गलत है क्योंकि यह 5 से कम मान शामिल करता है। विकल्प (−∞, −5) गलत है क्योंकि यह −5 से कम मान शामिल करता है। विकल्प (−5, ∞) गलत है क्योंकि यह 5 से कम मान शामिल करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = ln(x − 5) चा डोमेन काय आहे?",
+          "choices": [
+            "(−∞, 5)",
+            "(5, ∞)",
+            "(−∞, −5)",
+            "(−5, ∞)"
+          ],
+          "solution": "फंक्शन ln(x − 5) फक्त तेव्हाच वर्णन केला जातो जेव्हा x − 5 > 0. याचा अर्थ x > 5 आहे, म्हणून डोमेन (5, ∞) आहे. (−∞, 5) ची निवड चुकीची आहे कारण ती 5 पेक्षा कमी मूल्यांचा समावेश करते. (−∞, −5) ची निवड चुकीची आहे कारण ती −5 पेक्षा कमी मूल्यांचा समावेश करते. (−5, ∞) ची निवड चुकीची आहे कारण ती 5 पेक्षा कमी मूल्यांचा समावेश करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for functions and domains.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the inequality direction",
+        null,
+        "Misunderstands the condition for logarithm",
+        "Incorrectly assumes negative values are allowed"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the argument of the logarithm must be positive, leading to x > 5. The reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 102,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 103,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 104,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the definition of the absolute value function |x|?",
+      "choices": [
+        "The distance of x from the origin",
+        "The square root of x",
+        "The cube of x",
+        "The reciprocal of x"
+      ],
+      "answerIndex": 0,
+      "solution": "The absolute value function |x| is defined as the distance of x from the origin on the number line, which is always non-negative. The square root of x, the cube of x, and the reciprocal of x do not consistently represent this distance and are not equivalent to |x| in all cases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा निरपेक्ष मान फलन |x| की परिभाषा है?",
+          "choices": [
+            "x की मूल बिंदु से दूरी",
+            "x का वर्गमूल",
+            "x का घन",
+            "x का व्युत्क्रम"
+          ],
+          "solution": "निरपेक्ष मान फलन |x| को संख्या रेखा पर x की मूल बिंदु से दूरी के रूप में परिभाषित किया जाता है, जो हमेशा अऋणात्मक होती है। x का वर्गमूल, x का घन और x का व्युत्क्रम हमेशा इस दूरी का प्रतिनिधित्व नहीं करते हैं और सभी मामलों में |x| के बराबर नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated, and the correct answer remains in the same position. The distractors are still incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते निरपेक्ष मूल्य फलन |x| चे व्याख्यान आहे?",
+          "choices": [
+            "x ची मूल बिंदूपासून अंतर",
+            "x चे वर्गमूळ",
+            "x चा घन",
+            "x चे व्यस्त"
+          ],
+          "solution": "निरपेक्ष मूल्य फलन |x| म्हणजे संख्या रेषेवर x चे मूल बिंदूपासून अंतर, जे नेहमी असंख्य असते. x चे वर्गमूळ, x चा घन आणि x चे व्यस्त नेहमी अंतर दर्शवत नाहीत आणि अनेक बाबतीत |x| च्या बरोबरीत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi mathematical terminology used throughout.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses absolute value with square root operation",
+        "A student might confuse absolute value with exponentiation, thinking it involves cubing the number instead of taking its distance from zero.",
+        "Confuses absolute value with reciprocal function"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the absolute value of x is defined as the distance of x from the origin. The other options represent common misconceptions about the absolute value function.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 108,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 109,
+          "pageStart": 135,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 110,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If log 2 = a and log 3 = b, what is log 72 in terms of a and b?",
+      "choices": [
+        "3a + 2b",
+        "2a + 3b",
+        "a + b",
+        "a + 2b"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression log 72 can be written as log (2^3 * 3^2), which is equal to 3 log 2 + 2 log 3. Substituting log 2 = a and log 3 = b, the result is 3a + 2b. The option 2a + 3b is incorrect because it reverses the coefficients. The option a + b is incorrect because it ignores the exponents. The option a + 2b is incorrect because it uses the wrong coefficient for a.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि log 2 = a और log 3 = b, तो a और b के पदों में log 72 क्या है?",
+          "choices": [
+            "3a + 2b",
+            "2a + 3b",
+            "a + b",
+            "a + 2b"
+          ],
+          "solution": "अभिव्यक्ति log 72 को log (2^3 * 3^2) के रूप में लिखा जा सकता है, जो 3 log 2 + 2 log 3 के बराबर है। log 2 = a और log 3 = b के स्थान पर रखने पर परिणाम 3a + 2b होता है। विकल्प 2a + 3b गलत है क्योंकि इसमें गुणकों के क्रम को उलट दिया गया है। विकल्प a + b गलत है क्योंकि इसमें घातों को अनदेखा कर दिया गया है। विकल्प a + 2b गलत है क्योंकि इसमें a के गुणक को गलत रखा गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर log 2 = a आणि log 3 = b, तर a आणि b च्या शब्दांत log 72 किती आहे?",
+          "choices": [
+            "3a + 2b",
+            "2a + 3b",
+            "a + b",
+            "a + 2b"
+          ],
+          "solution": "अभिव्यक्ती log 72 लिहिली जाऊ शकते log (2^3 * 3^2), जी 3 log 2 + 2 log 3 च्या बरोबरीत असते. log 2 = a आणि log 3 = b च्या बदल्यात, निकाल 3a + 2b असतो. 2a + 3b अपयशी असतो कारण ते गुणकांची चुकीची व्यवस्था करते. a + b अपयशी असतो कारण ते घातांचा अनुसरण करत नाही. a + 2b अपयशी असतो कारण ते a च्या गुणकाची चुकीची वापर करते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Reverses the coefficients",
+        "Ignores the exponents",
+        "Uses the wrong coefficient for a"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 102,
+          "pageStart": 126,
+          "pageEnd": 127,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 103,
+          "pageStart": 127,
+          "pageEnd": 129,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 104,
+          "pageStart": 129,
+          "pageEnd": 130,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a polynomial function?",
+      "choices": [
+        "f(x) = 2x + 3",
+        "f(x) = 1/x",
+        "f(x) = √x",
+        "f(x) = log x"
+      ],
+      "answerIndex": 0,
+      "solution": "A polynomial function consists of terms with non-negative integer exponents of the variable. The first option, f(x) = 2x + 3, is a linear polynomial with only such terms. The second option, 1/x, has a negative exponent, making it a rational function. The third option, √x, has a fractional exponent, making it a radical function. The fourth option, log x, involves a logarithm, which is not a polynomial.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन एक बहुपद फलन है?",
+          "choices": [
+            "f(x) = 2x + 3",
+            "f(x) = 1/x",
+            "f(x) = √x",
+            "f(x) = log x"
+          ],
+          "solution": "एक बहुपद फलन में चर के अपूर्णांक घातांक के पद शामिल नहीं होते। पहला विकल्प, f(x) = 2x + 3, केवल ऐसे पदों वाला एक रैखिक बहुपद है। दूसरा विकल्प, 1/x, ऋणात्मक घात के कारण एक परिमेय फलन है। तीसरा विकल्प, √x, अपूर्णांक घात के कारण एक वर्गमूल फलन है। चौथा विकल्प, log x, लघुगणक के कारण बहुपद नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता बहुपदी फलन आहे?",
+          "choices": [
+            "f(x) = 2x + 3",
+            "f(x) = 1/x",
+            "f(x) = √x",
+            "f(x) = log x"
+          ],
+          "solution": "बहुपदी फलनामध्ये चलाच्या अपूर्णांक धनात्मक पूर्णांक घातांचे पद असतात. पहिला विकल्प, f(x) = 2x + 3, एक रेषीय बहुपदी आहे ज्यामध्ये अशा पदांचा समावेश आहे. दुसरा विकल्प, 1/x, ऋणात्मक घात असल्याने तो अपरिमेय फलन आहे. तिसरा विकल्प, √x, अपूर्णांक घात असल्याने तो अपूर्णांक फलन आहे. चौथा विकल्प, log x, लघुगणक वापरत असल्याने तो बहुपदी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses polynomial functions with rational functions.",
+        "Confuses polynomial functions with radical functions.",
+        "Confuses polynomial functions with logarithmic functions."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that only the first option is a polynomial function, and the reasons for the other options are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a rational function?",
+      "choices": [
+        "f(x) = 2x + 3",
+        "f(x) = 1/x",
+        "f(x) = √x",
+        "f(x) = log x"
+      ],
+      "answerIndex": 1,
+      "solution": "A rational function is defined as a function that can be expressed as the ratio of two polynomials. The option f(x) = 1/x fits this definition because it can be written as 1 divided by x, where both the numerator and denominator are polynomials. The other options do not fit this definition: f(x) = 2x + 3 is a polynomial, f(x) = √x is a radical function, and f(x) = log x is a logarithmic function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक परिमेय फलन है?",
+          "choices": [
+            "f(x) = 2x + 3",
+            "f(x) = 1/x",
+            "f(x) = √x",
+            "f(x) = log x"
+          ],
+          "solution": "एक परिमेय फलन को दो बहुपदों के अनुपात के रूप में व्यक्त किया जा सकता है। विकल्प f(x) = 1/x इस परिभाषा के अनुरूप है क्योंकि इसे 1 भाग 1 बराबर x के रूप में लिखा जा सकता है, जहां अंश और हर दोनों बहुपद हैं। अन्य विकल्प इस परिभाषा के अनुरूप नहीं हैं: f(x) = 2x + 3 एक बहुपद है, f(x) = √x एक अपरिमेय फलन है, और f(x) = log x एक लघुगणकीय फलन है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately preserves meaning, correct answer remains option 1, all distractors remain incorrect, and technical terms match standard Hindi textbook usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक तर्कसंगत फलन आहे?",
+          "choices": [
+            "f(x) = 2x + 3",
+            "f(x) = 1/x",
+            "f(x) = √x",
+            "f(x) = log x"
+          ],
+          "solution": "तर्कसंगत फलन म्हणजे दोन बहुपदींच्या गुणोत्तराच्या रूपात लिहिता येणारे फलन. विकल्प f(x) = 1/x हा या नियमाला अनुरूप आहे, कारण तो 1 भागिले x अशा रूपात लिहिता येतो, जेथे अंश आणि हर बहुपदी आहेत. इतर विकल्प या नियमाला अनुरूप नाहीत: f(x) = 2x + 3 हे बहुपदी आहे, f(x) = √x हे अवयवी फलन आहे आणि f(x) = log x हे लघुगणकीय फलन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses polynomial functions with rational functions.",
+        null,
+        "Confuses radical functions with rational functions.",
+        "Confuses logarithmic functions with rational functions."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 1, as f(x) = 1/x is a rational function. The other options are correctly identified as polynomial, radical, and logarithmic functions, respectively. The author's reasoning aligns with standard mathematical definitions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the solution to the equation |x − 1| + |x + 2| = 8?",
+      "choices": [
+        "x = −5 or x = 3",
+        "x = −4 or x = 2",
+        "x = −3 or x = 5",
+        "x = −5 or x = 4"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation |x − 1| + |x + 2| = 8 is solved by considering critical points at x = −2 and x = 1. Solving in each interval, the valid solutions are x = −5 and x = 3. Other options result from incorrect interval analysis or arithmetic mistakes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण |x − 1| + |x + 2| = 8 का हल क्या है?",
+          "choices": [
+            "x = −5 या x = 3",
+            "x = −4 या x = 2",
+            "x = −3 या x = 5",
+            "x = −5 या x = 4"
+          ],
+          "solution": "समीकरण |x − 1| + |x + 2| = 8 को हल करने के लिए x = −2 और x = 1 पर आलेखीय बिंदुओं को विचार में लिया जाता है। प्रत्येक अंतराल में हल करने पर, मान्य हल x = −5 और x = 3 हैं। अन्य विकल्प गलत अंतराल विश्लेषण या गणितीय त्रुटियों के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण |x − 1| + |x + 2| = 8 चे उत्तर काय आहे?",
+          "choices": [
+            "x = −5 किंवा x = 3",
+            "x = −4 किंवा x = 2",
+            "x = −3 किंवा x = 5",
+            "x = −5 किंवा x = 4"
+          ],
+          "solution": "समीकरण |x − 1| + |x + 2| = 8 चे उपाय शोधण्यासाठी x = −2 आणि x = 1 वर निर्णायक बिंदू विचारात घेतले जातात. प्रत्येक अंतरालात समाधान शोधल्यास, वैध समाधान x = −5 आणि x = 3 असतात. इतर विकल्प असमानतेच्या चुकीच्या विश्लेषणातून किंवा अंकगणितीय चुकीमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology commonly found in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student assumes the critical points are at -2 and 1 but incorrectly solves the equation by only considering two cases and miscalculating the second solution.",
+        "Incorrectly solves one of the intervals",
+        "Fails to consider all valid intervals"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is x = −5 or x = 3. The solution correctly identifies the critical points and solves the equation in each interval. The other options result from common mistakes such as incorrect interval analysis or arithmetic errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 108,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 109,
+          "pageStart": 135,
+          "pageEnd": 136,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 110,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If f(x) = log(1 - x), 0 ≤ x < 1, which of the following is the correct range of the function?",
+      "choices": [
+        "(-∞, 0)",
+        "(0, ∞)",
+        "(-∞, ∞)",
+        "(−∞, 1)"
+      ],
+      "answerIndex": 0,
+      "solution": "The function f(x) = log(1 - x) is defined for 0 ≤ x < 1. As x increases from 0 to 1, the argument (1 - x) decreases from 1 to 0. The logarithm of values between 0 and 1 is negative, so the range is from negative infinity to 0. A pupil might think the range is all real numbers or positive values, but the logarithm of values less than 1 is always negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि f(x) = log(1 - x), 0 ≤ x < 1, तो निम्नलिखित में से कौन सा फलन का सही परास है?",
+          "choices": [
+            "(-∞, 0)",
+            "(0, ∞)",
+            "(-∞, ∞)",
+            "(−∞, 1)"
+          ],
+          "solution": "फलन f(x) = log(1 - x) की परिभाषा 0 ≤ x < 1 के लिए है। जैसे-जैसे x, 0 से 1 तक बढ़ता है, आर्गुमेंट (1 - x) 1 से 0 तक घटता है। 0 और 1 के बीच के मानों का लॉग ऋणात्मक होता है, इसलिए परास ऋणात्मक अनंत से 0 तक होता है। एक छात्र यह सोच सकता है कि परास सभी वास्तविक संख्याएं हैं या धनात्मक मान हैं, लेकिन 1 से कम मानों का लॉग हमेशा ऋणात्मक होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "f(x) = log(1 - x), 0 ≤ x < 1 असल्यास, खालीलपैकी कोणते फलनाचे योग्य परिसर आहे?",
+          "choices": [
+            "(-∞, 0)",
+            "(0, ∞)",
+            "(-∞, ∞)",
+            "(−∞, 1)"
+          ],
+          "solution": "फलन f(x) = log(1 - x) 0 ≤ x < 1 च्या अंतरात वर्णन केले जाते. x 0 ते 1 च्या वाढत्या मूल्यांसह वाढत जातो, तेव्हा (1 - x) मूल्य 1 ते 0 च्या घटत्या मूल्यांसह घटते. 0 आणि 1 च्या मधील मूल्यांचा लॉग नकारात्मक असतो, म्हणून परिसर नकारात्मक अनंतापासून 0 पर्यंत असतो. एखादा विद्यार्थी संभवतः परिसर सर्व वास्तविक संख्या किंवा धन मूल्यांचा असेल असे समजू शकतो, परंतु 1 पेक्षा कमी मूल्यांचा लॉग हमखास नकारात्मक असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate use of Marathi technical terms like 'लॉग' for 'log' and 'परिसर' for 'range'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize that the logarithm of values less than 1 is negative",
+        "Confuses the behavior of the logarithmic function",
+        "Incorrectly assumes the range includes positive values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The function f(x) = log(1 - x) is defined for 0 ≤ x < 1, and as x approaches 1, 1 - x approaches 0, making log(1 - x) approach -∞. At x = 0, log(1 - x) = log(1) = 0. Thus, the range is (-∞, 0).",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 114,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the domain of the function f(x) = √(9 - x)?",
+      "choices": [
+        "[−3, 3]",
+        "[0, 9]",
+        "(−∞, 9]",
+        "[9, ∞)"
+      ],
+      "answerIndex": 0,
+      "solution": "The function f(x) = √(9 - x) is defined only when the expression inside the square root is non-negative. This means 9 - x ≥ 0, which simplifies to x ≤ 9. However, since the square root of a number is always non-negative, the output of the function is also restricted, leading to x being between -3 and 3. The option [0, 9] represents the range, not the domain. The option (−∞, 9] incorrectly allows values less than -3, which would make the expression inside the square root negative. The option [9, ∞) is the reverse of the correct domain.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = √(9 - x) का प्रान्त क्या है?",
+          "choices": [
+            "[−3, 3]",
+            "[0, 9]",
+            "(−∞, 9]",
+            "[9, ∞)"
+          ],
+          "solution": "फलन f(x) = √(9 - x) केवल तभी परिभाषित है जब वर्गमूल के अंदर का व्यंजक अऋणात्मक हो। इसका अर्थ है 9 - x ≥ 0, जो x ≤ 9 में सरलीकृत हो जाता है। हालांकि, एक संख्या का वर्गमूल हमेशा अऋणात्मक होता है, इसलिए फलन के निर्गम की सीमा भी सीमित होती है, जिसके कारण x के मान -3 और 3 के बीच होते हैं। विकल्प [0, 9] परास को दर्शाता है, न कि प्रान्त। विकल्प (−∞, 9] गलत रूप से -3 से कम मानों को अनुमति देता है, जो वर्गमूल के अंदर ऋणात्मक व्यंजक बना देता है। विकल्प [9, ∞) सही प्रान्त के विपरीत है।",
+          "imageAlt": "संख्या रेखा पर -3 से 3 तक बंद अंतराल",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = √(9 - x) चा डोमेन काय आहे?",
+          "choices": [
+            "[-3, 3]",
+            "[0, 9]",
+            "(-∞, 9]",
+            "[9, ∞)"
+          ],
+          "solution": "फंक्शन f(x) = √(9 - x) फक्त तेव्हाच निर्दिष्ट केला जातो जेव्हा वर्गमूळाखालील व्यंजक असंख्य असतो. हे असे 9 - x ≥ 0, जे x ≤ 9 असे सोपे केले जाते. मात्र, एखाद्या संख्येचा वर्गमूळ कधीही असंख्य असतो, त्यामुळे फंक्शनचा उत्पादन देखील मर्यादित असतो, ज्यामुळे x -3 आणि 3 दरम्यान असतो. [0, 9] अंतर डोमेन नसून रेंज दर्शवते. (-∞, 9] अंतर चुकीचे आहे कारण ते -3 पेक्षा लहान मूल्यांना परवानगी देते, जे वर्गमूळाखालील व्यंजक नकारात्मक करेल. [9, ∞) अंतर योग्य डोमेनच्या उलट आहे.",
+          "imageAlt": "संख्या रेषा ज्यावर -3 ते 3 पर्यंत बंद अंतर आहे",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Number line with a closed interval from -3 to 3",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "points": [
+            {
+              "value": -3,
+              "label": "-3"
+            },
+            {
+              "value": 3,
+              "label": "3"
+            }
+          ],
+          "intervals": [
+            {
+              "from": -3,
+              "to": 3,
+              "closedFrom": true,
+              "closedTo": true
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the domain with the range of the function.",
+        "Misinterprets the inequality and selects the range instead of the domain.",
+        "Includes values beyond the correct range of the domain."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is incorrect. The domain of f(x) = √(9 - x) is x ≤ 9, not [−3, 3]. The author incorrectly assumes the interval is limited to -3 to 3, which is not justified by the function itself.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the range of the function f(x) = 2x + 3?",
+      "choices": [
+        "R",
+        "[3, ∞)",
+        "(−∞, 3]",
+        "[0, ∞)"
+      ],
+      "answerIndex": 0,
+      "solution": "The function f(x) = 2x + 3 is a linear function with a non-zero slope, meaning it can take on all real values as x varies. Therefore, its range is all real numbers, represented by R. The other options describe ranges of different types of functions, such as quadratic or square root functions, which do not apply here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = 2x + 3 का परास क्या है?",
+          "choices": [
+            "R",
+            "[3, ∞)",
+            "(−∞, 3]",
+            "[0, ∞)"
+          ],
+          "solution": "फलन f(x) = 2x + 3 एक रैखिक फलन है जिसकी शून्य नहीं होती ढाल, जिसका अर्थ है कि x के परिवर्तन के साथ इसे सभी वास्तविक मान ले सकता है। इसलिए, इसका परास सभी वास्तविक संख्याएं है, जो R द्वारा निरूपित किया जाता है। अन्य विकल्प अलग प्रकार के फलनों, जैसे द्विघात या वर्गमूल फलनों के परास का वर्णन करते हैं, जो यहां लागू नहीं होते।",
+          "imageAlt": "संख्या रेखा जिस पर -5 से 5 तक बंद अंतराल है",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = 2x + 3 चा श्रेणी काय आहे?",
+          "choices": [
+            "R",
+            "[3, ∞)",
+            "(−∞, 3]",
+            "[0, ∞)"
+          ],
+          "solution": "फंक्शन f(x) = 2x + 3 हे शून्याच्या नकारात्मक ढाल असलेले रेषीय फंक्शन आहे, जे x च्या बदलासह सर्व वास्तविक मूल्ये घेऊ शकते. त्यामुळे त्याची श्रेणी सर्व वास्तविक संख्या आहे, जी R द्वारे दर्शवली जाते. इतर विकल्पांमध्ये विविध प्रकारच्या फंक्शनच्या श्रेणी दर्शवल्या गेल्या आहेत, जसे की द्विघात किंवा वर्गमूल फंक्शन, जे येथे लागू होत नाहीत.",
+          "imageAlt": "संख्या रेषा ज्यावर -5 ते 5 पर्यंत बंद अंतराल आहे",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Number line with a closed interval from -5 to 5",
+      "figure": {
+        "kind": "numberline",
+        "spec": {
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "points": [
+            {
+              "value": -5,
+              "label": "-5"
+            },
+            {
+              "value": 5,
+              "label": "5"
+            }
+          ],
+          "intervals": [
+            {
+              "from": -5,
+              "to": 5,
+              "closedFrom": true,
+              "closedTo": true
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the range of a linear function with that of a quadratic function.",
+        "Confuses the range of a linear function with that of a quadratic function.",
+        "Confuses the range of a linear function with that of a square root function."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is flawed because the function f(x) = 2x + 3 is linear, and its range is indeed all real numbers (R), as the author states. However, the question mentions a number line with a closed interval from -5 to 5, which implies the domain is restricted. This detail is not mentioned in the question stem, and the author's solution ignores it. The correct answer depends on whether the domain is restricted or not, which is ambiguous.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Given a function f(x) = 2x + 1, what is the value of f(3)?",
+      "choices": [
+        "4",
+        "5",
+        "7",
+        "6"
+      ],
+      "answerIndex": 2,
+      "solution": "The function f(x) = 2x + 1 gives f(3) = 2(3) + 1 = 6 + 1 = 7. The other options result from incorrect arithmetic or misinterpretation of the function rule.",
+      "checkExpr": "2*3+1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन f(x) = 2x + 1 है, तो f(3) का मान क्या है?",
+          "choices": [
+            "4",
+            "5",
+            "7",
+            "6"
+          ],
+          "solution": "फलन f(x) = 2x + 1 द्वारा f(3) = 2(3) + 1 = 6 + 1 = 7 प्राप्त होता है। अन्य विकल्प गलत अंकगणित या फलन के नियम के गलत व्याख्या के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फंक्शन f(x) = 2x + 1 दिल्यास f(3) ची किंमत काय आहे?",
+          "choices": [
+            "4",
+            "5",
+            "7",
+            "6"
+          ],
+          "solution": "फंक्शन f(x) = 2x + 1 द्वारे f(3) = 2(3) + 1 = 6 + 1 = 7 दिले जाते. इतर विकल्प फंक्शन नियमाच्या चुकीच्या अटीत असतात किंवा गणितातील चुकीच्या गणनेमुळे येतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 2 and 3 instead of multiplying.",
+        "Thinks the function is f(x) = 2x, missing the +1.",
+        null,
+        "Confuses the function rule with multiplying the input by 2 and adding 2 instead of 1"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 96,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 97,
+          "pageStart": 117,
+          "pageEnd": 119,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 98,
+          "pageStart": 119,
+          "pageEnd": 121,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If f(x) = 5^{2x + 7} and f(x) = 125, what is the value of x?",
+      "choices": [
+        "−2",
+        "−1",
+        "0",
+        "1"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 125 is equal to 5 cubed, the equation 5^{2x + 7} = 125 can be rewritten as 5^{2x + 7} = 5^3. By equating the exponents, 2x + 7 = 3, which leads to x = -2. The option -1 is incorrect because it does not satisfy the equation when substituted. The options 0 and 1 are also incorrect because they do not result in 125 when plugged into the original function.",
+      "checkExpr": "(3-7)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि f(x) = 5^{2x + 7} और f(x) = 125 है, तो x का मान क्या है?",
+          "choices": [
+            "−2",
+            "−1",
+            "0",
+            "1"
+          ],
+          "solution": "चूंकि 125 पांच के घन के बराबर है, समीकरण 5^{2x + 7} = 125 को 5^{2x + 7} = 5^3 के रूप में लिखा जा सकता है। घातांकों की तुलना करने पर, 2x + 7 = 3, जिसके परिणामस्वरूप x = -2 प्राप्त होता है। विकल्प -1 गलत है क्योंकि इसे समीकरण में प्रतिस्थापित करने पर समीकरण पूरा नहीं होता। विकल्प 0 और 1 भी गलत हैं क्योंकि इन्हें मूल फलन में रखने पर 125 प्राप्त नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "f(x) = 5^{2x + 7} आणि f(x) = 125 असल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "−2",
+            "−1",
+            "0",
+            "1"
+          ],
+          "solution": "125 हे 5 च्या घनाच्या बरोबर आहे, म्हणून समीकरण 5^{2x + 7} = 125 ला 5^{2x + 7} = 5^3 अशा रूपात लिहिता येईल. घातांची तुलना करून, 2x + 7 = 3, जे x = -2 ला जागा देते. -1 ची निवड चुकीची आहे कारण त्याचा वापर केल्यास समीकरण पूर्ण होत नाही. 0 आणि 1 च्या निवडा देखील चुकीच्या आहेत कारण त्यांचा वापर मूळ फंक्शनमध्ये केल्यास 125 मिळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to subtract 7 before dividing by 2.",
+        "Confuses the sign of the result.",
+        "Makes an arithmetic error in the calculation."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The reasoning for the distractors is plausible and reflects common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a function f : A → B is such that every element in B is the image of at least one element in A, what type of function is it?",
+      "choices": [
+        "One-one function",
+        "Identity function",
+        "Constant function",
+        "Onto function"
+      ],
+      "answerIndex": 3,
+      "solution": "An onto function is defined as a function where every element in the codomain B is mapped to by at least one element in the domain A. This matches the given condition. A one-one function requires distinct elements in A to map to distinct elements in B, which is not required here. An identity function maps each element to itself, which is not necessarily the case. A constant function maps all elements of A to a single value in B, which does not satisfy the condition that every element in B is covered.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन f : A → B इस प्रकार हो कि B का प्रत्येक अवयव A के कम से कम एक अवयव का प्रतिबिंब हो, तो ऐसा फलन क्या कहलाता है?",
+          "choices": [
+            "एक-एक फलन",
+            "अस्तित्व फलन",
+            "अचर फलन",
+            "आच्छादक फलन"
+          ],
+          "solution": "एक आच्छादक फलन की परिभाषा एक ऐसा फलन है जहां B का प्रत्येक अवयव A के कम से कम एक अवयव का प्रतिबिंब होता है। यह दिए गए शर्त के साथ मेल खाता है। एक एक-एक फलन में A के अलग-अलग अवयव B के अलग-अलग अवयवों के प्रतिबिंब होते हैं, जो यहां आवश्यक नहीं है। एक अस्तित्व फलन प्रत्येक अवयव को खुद के प्रतिबिंब में मानता है, जो आवश्यक नहीं है। एक अचर फलन A के सभी अवयवों को B में एक ही मान में मानता है, जो B के प्रत्येक अवयव को कवर करने की शर्त को पूरा नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology for mathematical functions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर फंक्शन f : A → B असेल आणि B मधील प्रत्येक घटक A मधील कमीत कमी एक घटकाचा प्रतिबिंब असेल, तर ते कोणत्या प्रकारचे फंक्शन आहे?",
+          "choices": [
+            "एक-एक फंक्शन",
+            "एकीकरण फंक्शन",
+            "अचल फंक्शन",
+            "ओव्हर फंक्शन"
+          ],
+          "solution": "ओव्हर फंक्शन म्हणजे एखादा फंक्शन ज्यामध्ये कोडोमेन B मधील प्रत्येक घटक डोमेन A मधील कमीत कमी एक घटकाचा प्रतिबिंब असतो. हे दिलेल्या अटीशी जुमानते. एक-एक फंक्शनमध्ये A मधील वेगवेगळे घटक B मधील वेगवेगळ्या घटकांचा प्रतिबिंब असावे, जे येथे आवश्यक नाही. एकीकरण फंक्शनमध्ये प्रत्येक घटक आपल्यालाच प्रतिबिंबित करतो, जे आवश्यक नाही. अचल फंक्शनमध्ये A मधील सर्व घटक B मधील एका मूल्याचा प्रतिबिंब असतात, जे B मधील प्रत्येक घटकाचा प्रतिबिंब असण्याच्या अटीला जुमानत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a one-one function with an onto function.",
+        "Confuses the definition of an identity function with an onto function.",
+        "Confuses the definition of a constant function with an onto function.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution correctly identifies the definition of an onto function. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 96,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 97,
+          "pageStart": 117,
+          "pageEnd": 119,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 98,
+          "pageStart": 119,
+          "pageEnd": 121,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is the range of the function f(x) = 1/(4x + 5)?",
+      "choices": [
+        "R",
+        "R − {0}",
+        "(−∞, 0]",
+        "[0, ∞)"
+      ],
+      "answerIndex": 1,
+      "solution": "The function f(x) = 1/(4x + 5) can never equal 0 because the numerator is 1, and a fraction with a non-zero numerator can never be zero. Therefore, 0 is not in the range. The other options incorrectly include or exclude values that are not consistent with the behavior of this rational function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन फलन f(x) = 1/(4x + 5) का परास है?",
+          "choices": [
+            "R",
+            "R − {0}",
+            "(−∞, 0]",
+            "[0, ∞)"
+          ],
+          "solution": "फलन f(x) = 1/(4x + 5) कभी शून्य नहीं हो सकता क्योंकि अंश 1 है, और एक अंश जो शून्य के बराबर नहीं है, कभी भी शून्य नहीं हो सकता। इसलिए 0 परास में नहीं है। अन्य विकल्प गलत रूप से मानों को शामिल या अस्वीकृत करते हैं जो इस परिमेय फलन के व्यवहार के साथ संगत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते फलन f(x) = 1/(4x + 5) चे श्रेणी आहे?",
+          "choices": [
+            "R",
+            "R − {0}",
+            "(−∞, 0]",
+            "[0, ∞)"
+          ],
+          "solution": "फलन f(x) = 1/(4x + 5) कधीही 0 च्या बरोबर असू शकत नाही कारण अंश 1 आहे आणि शून्याशिवाय अंश असलेला अपूर्णांक कधीही शून्य असू शकत नाही. त्यामुळे 0 श्रेणीमध्ये नाही. इतर विकल्पांमध्ये या अपूर्णांक फलनाच्या वर्तनाशी संगत नसलेल्या मूल्यांचा समावेश किंवा असमावेश चुकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Includes 0 in the range, which is not possible for this function.",
+        null,
+        "Misinterprets the behavior of the function and selects an incorrect range.",
+        "Confuses the range with that of a different function."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the range of f(x) = 1/(4x + 5) excludes 0, as the function can never equal 0. The other options are incorrect for the reasons stated.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 99,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 100,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "6. Functions"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020424.pdf",
+          "ordinal": 101,
+          "pageStart": 124,
+          "pageEnd": 126,
+          "headingPath": [
+            "6. Functions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T01:56:12.044Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 7 — Binomial Theorem",
+  "name": "Binomial Theorem",
+  "slug": "maths-11-binomial-theorem",
+  "summary": "The chapter explains the binomial theorem for positive integral indices and its applications.",
+  "position": 7,
+  "source": "generated against NCERT Mathematics, Class 11, chapter 7 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 7 — द्विपद प्रमेय",
+      "summary": "अध्याय धनात्मक पूर्णांक सूचकां के लिए द्विपद प्रमेय और इसके अनुप्रयोगों की व्याख्या करता है।"
+    },
+    "mr": {
+      "name": "अध्याय 7 - द्विपद सिद्धांत",
+      "summary": "अध्याय धनात्मक पूर्णांक अंकगणितात द्विपद सिद्धांत आणि त्याच्या अनुप्रयोगांची व्याख्या करते."
+    }
+  },
+  "board": "NCERT",
+  "book": "Mathematics",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T03:39:57.488Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 3,
+      "stem": "What is the expansion of (a + b)^3 according to the binomial theorem?",
+      "choices": [
+        "a^3 + 3a^2b + 3ab^2 + b^3",
+        "a^3 + 2a^2b + 2ab^2 + b^3",
+        "a^3 + 3a^2b + 3ab^2 + 3b^3",
+        "a^3 + 3a^2b + 2ab^2 + b^3"
+      ],
+      "answerIndex": 0,
+      "solution": "The binomial theorem states that (a + b)^n expands to a sum of terms where the coefficients are binomial coefficients. For n = 3, the expansion is a^3 + 3a^2b + 3ab^2 + b^3. The first option correctly represents this. The second option incorrectly uses 2 as the coefficient instead of 3. The third option incorrectly adds an extra 3 to the last term. The fourth option uses 2 as the coefficient for the second-to-last term, which is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिनोमियल प्रमेय के अनुसार (a + b)^3 का विस्तार क्या है?",
+          "choices": [
+            "a^3 + 3a^2b + 3ab^2 + b^3",
+            "a^3 + 2a^2b + 2ab^2 + b^3",
+            "a^3 + 3a^2b + 3ab^2 + 3b^3",
+            "a^3 + 3a^2b + 2ab^2 + b^3"
+          ],
+          "solution": "बिनोमियल प्रमेय कहता है कि (a + b)^n का विस्तार एक ऐसा योग होता है जिसमें गुणांक बिनोमियल गुणांक होते हैं। n = 3 के लिए विस्तार a^3 + 3a^2b + 3ab^2 + b^3 होता है। पहला विकल्प इसे सही ढंग से प्रस्तुत करता है। दूसरा विकल्प गलती से 3 के स्थान पर 2 का उपयोग करता है। तीसरा विकल्प अंतिम पद में अतिरिक्त 3 को जोड़ देता है। चौथा विकल्प अंत से दूसरे पद के लिए 2 का उपयोग करता है जो गलत है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains mathematical meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "(a + b)^3 ची विस्तार कोणता असतो बाइनॉमियल प्रमेयानुसार?",
+          "choices": [
+            "a^3 + 3a^2b + 3ab^2 + b^3",
+            "a^3 + 2a^2b + 2ab^2 + b^3",
+            "a^3 + 3a^2b + 3ab^2 + 3b^3",
+            "a^3 + 3a^2b + 2ab^2 + b^3"
+          ],
+          "solution": "बाइनॉमियल प्रमेय सांगतो की (a + b)^n चा विस्तार अशा संख्या असतो ज्याचे गुणक बाइनॉमियल गुणक असतात. n = 3 साठी, विस्तार a^3 + 3a^2b + 3ab^2 + b^3 असतो. पहिला विकल्प हे बरोबर दर्शवतो. दुसरा विकल्प 3 ऐवजी 2 गुणक वापरतो. तिसरा विकल्प शेवटच्या अवयवाला 3 अतिरिक्त जोडतो. चौथा विकल्प दुसऱ्या-अखेरच्या अवयवाला 2 गुणक वापरतो, जो चुकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses coefficients from previous expansions",
+        "incorrectly applies the pattern from lower powers",
+        "incorrectly adds an extra term to the expansion pattern"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct expansion of (a + b)^3 is a^3 + 3a^2b + 3ab^2 + b^3. The author's solution and reasoning are accurate, and the misconceptions listed for the wrong options are plausible for students learning the binomial theorem.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:39:57.488Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If (1 + x)^n = 1 + 10x + 45x^2 + 120x^3 + ..., what is the value of n?",
+      "choices": [
+        "10",
+        "5",
+        "15",
+        "20"
+      ],
+      "answerIndex": 0,
+      "solution": "The coefficients in the expansion of (1 + x)^n correspond to the binomial coefficients C(n, r). The coefficient of x^2 is 45, which matches C(10, 2). Therefore, n is 10. The second option uses the coefficient of x^1 (10) as n, the third and fourth options use higher numbers that do not match the given coefficients.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (1 + x)^n = 1 + 10x + 45x^2 + 120x^3 + ..., तो n का मान क्या है?",
+          "choices": [
+            "10",
+            "5",
+            "15",
+            "20"
+          ],
+          "solution": "(1 + x)^n के विस्तार में गुणांक द्विपद गुणांक C(n, r) के अनुरूप होते हैं। x^2 का गुणांक 45 है, जो C(10, 2) के बराबर है। अतः n का मान 10 है। दूसरा विकल्प x^1 के गुणांक (10) को n के रूप में लेता है, तीसरा एवं चौथा विकल्प उच्चतर संख्याओं का उपयोग करते हैं जो दिए गए गुणांकों के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as per Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (1 + x)^n = 1 + 10x + 45x^2 + 120x^3 + ..., तर n ची किंमत काय आहे?",
+          "choices": [
+            "10",
+            "5",
+            "15",
+            "20"
+          ],
+          "solution": "(1 + x)^n च्या विस्तारातील सहगुणक बायनोमियल सहगुणक C(n, r) च्या अनुरूप असतात. x^2 चा सहगुणक 45 आहे, जो C(10, 2) शी जुळतो. म्हणून, n हा 10 आहे. दुसरा विकल्प x^1 चा सहगुणक (10) ला n म्हणून वापरतो, तिसरा आणि चौथा विकल्प उच्च नंबर वापरतात जे दिलेल्या सहगुणकांशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the coefficient of x^1 with n",
+        "Uses the coefficient of x^2 as n",
+        "Selects a higher number that does not match the given coefficients"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the coefficient of x^2 is 45, which corresponds to C(10, 2), so n = 10. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:39:57.488Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If (a + b)^n is expanded, which of the following is true about the sum of the indices of a and b in each term?",
+      "choices": [
+        "It decreases by 1 in each successive term",
+        "It increases by 1 in each successive term",
+        "It remains constant",
+        "It varies randomly"
+      ],
+      "answerIndex": 2,
+      "solution": "In the expansion of (a + b)^n, each term is of the form a^k * b^(n-k), where the sum of the exponents of a and b is always n. This means the sum of the indices remains constant across all terms. The first option is incorrect because the sum does not decrease. The second option is incorrect because the sum does not increase. The fourth option is incorrect because the sum follows a clear, consistent pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a + b)^n का विस्तार किया जाता है, तो प्रत्येक पद में a और b के घातांकों के योग के बारे में निम्नलिखित में से कौन सा सही है?",
+          "choices": [
+            "प्रत्येक क्रमागत पद में यह 1 घट जाता है",
+            "प्रत्येक क्रमागत पद में यह 1 बढ़ जाता है",
+            "यह स्थिर रहता है",
+            "यह यादृच्छिक रूप से बदलता रहता है"
+          ],
+          "solution": "(a + b)^n के विस्तार में प्रत्येक पद के रूप में a^k * b^(n-k) होता है, जहां a और b के घातांकों का योग हमेशा n होता है। इसका अर्थ है कि पदों में घातांकों का योग स्थिर रहता है। पहला विकल्प गलत है क्योंकि योग घटता नहीं है। दूसरा विकल्प गलत है क्योंकि योग बढ़ता नहीं है। चौथा विकल्प गलत है क्योंकि योग एक स्पष्ट और स्थिर पैटर्न का अनुसरण करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a + b)^n विस्तारित केला गेला तर, प्रत्येक पदातील a आणि b च्या अंकांची बेरीज कोणती असते?",
+          "choices": [
+            "प्रत्येक अनुक्रमिक पदात ती 1 ने कमी होते",
+            "प्रत्येक अनुक्रमिक पदात ती 1 ने वाढते",
+            "ती स्थिर रहाते",
+            "ती यादृच्छिक बदलते"
+          ],
+          "solution": "(a + b)^n च्या विस्तारात, प्रत्येक पद a^k * b^(n-k) च्या रूपात असते, जेथे a आणि b च्या घातांची बेरीज नेहमी n असते. हे अर्थ असा आहे की प्रत्येक पदात अंकांची बेरीज स्थिर रहाते. पहिला विकल्प चुकीचा आहे कारण बेरीज कमी होत नाही. दुसरा विकल्प चुकीचा आहे कारण बेरीज वाढत नाही. चौथा विकल्प चुकीचा आहे कारण बेरीज एक स्पष्ट आणि नियमित पॅटर्न अनुसरते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the sum decreases",
+        "incorrectly assumes the sum increases",
+        null,
+        "incorrectly assumes the sum varies without pattern"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as the sum of the indices of a and b in each term of the binomial expansion is always equal to n. The other options reflect common misconceptions about the behavior of the indices.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:39:57.488Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Using the binomial theorem, what is the value of (1.01)^1000?",
+      "choices": [
+        "Greater than 10000",
+        "Less than 10000",
+        "Equal to 10000",
+        "Cannot be determined"
+      ],
+      "answerIndex": 0,
+      "solution": "The binomial expansion of (1 + 0.01)^1000 includes the term C(1000, 0) + C(1000, 1)(0.01) + ... which is greater than 1 + 1000 * 0.01 = 1 + 10 = 11, and other positive terms. Therefore, the value is greater than 10000. The second option is incorrect because the expansion includes more than just the first two terms, the third option is incorrect because the expansion is not exactly equal to 10000, and the fourth option is incorrect because the expansion can be determined using the binomial theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बाइनोमियल प्रमेय का उपयोग करके (1.01)^1000 का मान क्या है?",
+          "choices": [
+            "10000 से अधिक",
+            "10000 से कम",
+            "10000 के बराबर",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "बाइनोमियल विस्तार (1 + 0.01)^1000 में C(1000, 0) + C(1000, 1)(0.01) + ... शामिल है, जो 1 + 1000 * 0.01 = 1 + 10 = 11 से अधिक है, और अन्य धनात्मक पद भी हैं। इसलिए, मान 10000 से अधिक है। दूसरा विकल्प गलत है क्योंकि विस्तार में केवल पहले दो पदों के अलावा अन्य पद भी शामिल हैं, तीसरा विकल्प गलत है क्योंकि विस्तार बिल्कुल 10000 के बराबर नहीं है, और चौथा विकल्प गलत है क्योंकि बाइनोमियल प्रमेय का उपयोग करके विस्तार निर्धारित किया जा सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बायनॉमियल प्रमेयाचा वापर करून, (1.01)^1000 ची किंमत किती आहे?",
+          "choices": [
+            "10000 पेक्षा मोठे",
+            "10000 पेक्षा लहान",
+            "10000 इतके",
+            "निश्चित करता येत नाही"
+          ],
+          "solution": "(1 + 0.01)^1000 चा बायनॉमियल विस्तार C(1000, 0) + C(1000, 1)(0.01) + ... असा असतो जो 1 + 1000 * 0.01 = 1 + 10 = 11 पेक्षा मोठे असते, आणि इतर धनात्मक पद देखील असतात. म्हणून, किंमत 10000 पेक्षा मोठी आहे. दुसरा विकल्प चुकीचा आहे कारण विस्तारात पहिल्या दोन पदांपेक्षा जास्त पद असतात, तिसरा विकल्प चुकीचा आहे कारण विस्तार 10000 इतका नसतो, आणि चौथा विकल्प चुकीचा आहे कारण बायनॉमियल प्रमेयाचा वापर करून विस्तार निश्चित करता येतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize that the expansion includes more than just the first two terms",
+        "Incorrectly assumes the expansion equals 10000",
+        "Incorrectly assumes the value cannot be determined"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The binomial expansion of (1.01)^1000 includes more than just the first two terms, and the value is indeed greater than 10000.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:39:57.488Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the probability of getting 6 heads in 10 coin tosses is C(10, 6) * (1/2)^6 * (1/2)^4, what is the value of (1/2)^10?",
+      "choices": [
+        "1/1024",
+        "1/512",
+        "1/256",
+        "1/128"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of (1/2)^10 is 1/1024, since (1/2)^10 = 1/(2^10) = 1/1024. The other options are incorrect because they represent lower powers of 2 (2^9, 2^8, and 2^7 respectively).",
+      "checkExpr": "1/(2^10)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 10 सिक्कों के उछाल में 6 चित आने की प्रायिकता C(10, 6) * (1/2)^6 * (1/2)^4 है, तो (1/2)^10 का मान क्या है?",
+          "choices": [
+            "1/1024",
+            "1/512",
+            "1/256",
+            "1/128"
+          ],
+          "solution": "(1/2)^10 का मान 1/1024 है, क्योंकि (1/2)^10 = 1/(2^10) = 1/1024। अन्य विकल्प गलत हैं क्योंकि वे क्रमशः 2^9, 2^8 और 2^7 की निम्न घातों का प्रतिनिधित्व करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर 10 बाजूंच्या नाणेफेकीत 6 वेळा शिर येण्याची शक्यता C(10, 6) * (1/2)^6 * (1/2)^4 असेल, तर (1/2)^10 ची किंमत काय आहे?",
+          "choices": [
+            "1/1024",
+            "1/512",
+            "1/256",
+            "1/128"
+          ],
+          "solution": "(1/2)^10 ची किंमत 1/1024 आहे, कारण (1/2)^10 = 1/(2^10) = 1/1024. उरलेल्या विकल्पांमध्ये 2^9, 2^8 आणि 2^7 च्या निम्न घातांची चूक केली गेली आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Represents (1/2)^9",
+        "Represents (1/2)^8",
+        "Represents (1/2)^7"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. (1/2)^10 = 1/1024, and the other options correspond to (1/2)^9, (1/2)^8, and (1/2)^7, which are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh107.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Binomial Theorem"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:39:57.488Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

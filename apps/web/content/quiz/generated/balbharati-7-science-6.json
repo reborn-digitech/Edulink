@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:44:03.604Z",
+  "generatedAt": "2026-11-07T14:24:45.147Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1072,6 +1072,483 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T16:18:30.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a vector quantity?",
+      "choices": [
+        "Mass",
+        "Temperature",
+        "Distance",
+        "Displacement"
+      ],
+      "answerIndex": 3,
+      "solution": "Displacement is a vector quantity because it has both magnitude and direction. Mass and temperature are scalar quantities as they have only magnitude. Distance is also a scalar quantity as it only has magnitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सदिश राशि है?",
+          "choices": [
+            "द्रव्यमान",
+            "तापमान",
+            "दूरी",
+            "विस्थापन"
+          ],
+          "solution": "विस्थापन एक सदिश राशि है क्योंकि इसके परिमाण एवं दिशा दोनों होते हैं। द्रव्यमान एवं तापमान अदिश राशियां हैं क्योंकि इनके केवल परिमाण होते हैं। दूरी भी एक अदिश राशि है क्योंकि इसके केवल परिमाण होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक वेक्टर राशी आहे?",
+          "choices": [
+            "द्रव्यमान",
+            "तापमान",
+            "अंतर",
+            "विस्थापन"
+          ],
+          "solution": "विस्थापन ही एक वेक्टर राशी आहे कारण तीला मोजमाप आणि दिशा दोन्ही आहेत. द्रव्यमान आणि तापमान ही अदिश राशी आहेत कारण त्यांना केवळ मोजमाप आहे. अंतर ही अदिश राशी आहे कारण त्याला केवळ मोजमाप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mass with displacement",
+        "Confuses temperature with displacement",
+        "Confuses distance with displacement",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly formulated. Displacement is a vector quantity, while mass, temperature, and distance are scalars. The author's reasoning is accurate and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 47,
+          "pageStart": 51,
+          "pageEnd": 51,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 48,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 49,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:24:45.147Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a derived unit?",
+      "choices": [
+        "Kelvin",
+        "Second",
+        "Metre",
+        "Kilogram per cubic metre"
+      ],
+      "answerIndex": 3,
+      "solution": "Kilogram per cubic metre is a derived unit used to measure density. Kelvin, second, and metre are fundamental units in the SI system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक व्युत्पन्न इकाई है?",
+          "choices": [
+            "केल्विन",
+            "सेकंड",
+            "मीटर",
+            "किलोग्राम प्रति घन मीटर"
+          ],
+          "solution": "किलोग्राम प्रति घन मीटर एक व्युत्पन्न इकाई है जिसका उपयोग घनत्व को मापने के लिए किया जाता है। केल्विन, सेकंड और मीटर एसआई प्रणाली में मूल इकाइयाँ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, technical terms, and structure. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते व्युत्पन्न एकक आहे?",
+          "choices": [
+            "केल्विन",
+            "द्वितीय",
+            "मीटर",
+            "किलोग्राम प्रति घन मीटर"
+          ],
+          "solution": "किलोग्राम प्रति घन मीटर हे घनत्व मोजण्यासाठी वापरले जाणारे व्युत्पन्न एकक आहे. केल्विन, द्वितीय आणि मीटर ही एसआय प्रणालीतील मूलभूत एकके आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Identifies a fundamental unit",
+        "Identifies a fundamental unit",
+        "Identifies a fundamental unit",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Kilogram per cubic metre is a derived unit, while Kelvin, second, and metre are fundamental SI units.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 50,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 51,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 52,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Measurement of Physical Quantities",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:24:45.147Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of standardization of weights and measures?",
+      "choices": [
+        "To make measurements faster",
+        "To ensure accuracy and fairness",
+        "To make measurements more complex",
+        "To make devices more expensive"
+      ],
+      "answerIndex": 1,
+      "solution": "Standardization ensures that measurements are accurate and fair, so people are not cheated. This is essential for trade and daily life. The other options do not reflect the true purpose of standardization.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानक भार एवं माप का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "मापन को तेज करना",
+            "सटीकता एवं न्यायपूर्णता सुनिश्चित करना",
+            "मापन को अधिक कठिन बनाना",
+            "उपकरणों को अधिक महंगा बनाना"
+          ],
+          "solution": "मानकीकरण सुनिश्चित करता है कि मापन सटीक एवं न्यायपूर्ण होता है, ताकि लोग धोखा न खाएं। यह व्यापार एवं दैनिक जीवन के लिए आवश्यक है। अन्य विकल्प मानकीकरण के वास्तविक उद्देश्य को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मापने आणि वजनांचे मानकीकरण करण्याचे मुख्य उद्देश काय आहे?",
+          "choices": [
+            "मापन जलद करणे",
+            "अचूकता आणि न्याय्यता खात्री करणे",
+            "मापन अधिक जटिल करणे",
+            "उपकरणे अधिक खर्चिक बनवणे"
+          ],
+          "solution": "मानकीकरणामुळे मापने अचूक आणि न्याय्य असतात, जेणेकरून लोक चांबरले जात नाहीत. हे व्यापार आणि दैनिक जीवनासाठी आवश्यक आहे. इतर विकल्प मानकीकरणाचा खरा उद्देश दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of standardization",
+        null,
+        "students may think standardization complicates measurement instead of simplifying it",
+        "Confuses standardization with other objectives"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as standardization ensures accuracy and fairness, which aligns with the author's key. The reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 50,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 51,
+          "pageStart": 54,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 52,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "6. Measurement of Physical Quantities",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:24:45.147Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the standard unit of mass in the International System of Units (SI)?",
+      "choices": [
+        "Kilogram",
+        "Gram",
+        "Pound",
+        "Ton"
+      ],
+      "answerIndex": 0,
+      "solution": "The kilogram is the standard unit of mass in the International System of Units. It is defined based on a physical prototype and is universally used for measurements. Gram is a smaller unit, and pound and ton are part of the imperial system, not the SI system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अंतरराष्ट्रीय मात्रक प्रणाली (एसआई) में द्रव्यमान की मानक इकाई क्या है?",
+          "choices": [
+            "किलोग्राम",
+            "ग्राम",
+            "पाउंड",
+            "टन"
+          ],
+          "solution": "किलोग्राम अंतरराष्ट्रीय मात्रक प्रणाली में द्रव्यमान की मानक इकाई है। इसे एक भौतिक प्रोटोटाइप पर आधारित परिभाषित किया गया है और इसका वैश्विक रूप से उपयोग मापन में किया जाता है। ग्राम एक छोटी इकाई है, और पाउंड और टन आइम्पीरियल प्रणाली के हिस्से हैं, एसआई प्रणाली के नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the question structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आंतरराष्ट्रीय एकक प्रणाली (SI) मध्ये द्रव्यमानाचे मानक एकक काय आहे?",
+          "choices": [
+            "किलोग्राम",
+            "ग्राम",
+            "पाउंड",
+            "टन"
+          ],
+          "solution": "किलोग्राम हे आंतरराष्ट्रीय एकक प्रणालीमध्ये द्रव्यमानाचे मानक एकक आहे. त्याची व्याख्या एका भौतिक प्रोटोटाईप वर आधारित आहे आणि त्याचा वैश्विक वापर उपायांसाठी केला जातो. ग्राम हे लहान एकक आहे, आणि पाउंड आणि टन हे इम्पिरियल प्रणालीचे आहेत, SI प्रणालीचे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The structure and content match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the SI unit with a smaller unit",
+        "Does not recognize that pound and ton are not SI units",
+        "Does not recognize that pound and ton are not SI units"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Kilogram' as it is the SI unit of mass. The other options are either non-SI units or smaller units, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 47,
+          "pageStart": 51,
+          "pageEnd": 51,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 48,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 49,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:24:45.147Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the MKS system, what is the unit of time?",
+      "choices": [
+        "Second",
+        "Minute",
+        "Hour",
+        "Day"
+      ],
+      "answerIndex": 0,
+      "solution": "In the MKS system, the unit of time is the second. The MKS system uses metre for length, kilogram for mass, and second for time. The other options are not the standard units of time in this system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एमके एस प्रणाली में समय की इकाई क्या है?",
+          "choices": [
+            "सेकंड",
+            "मिनट",
+            "घंटा",
+            "दिन"
+          ],
+          "solution": "एमके एस प्रणाली में समय की इकाई सेकंड है। एमके एस प्रणाली लंबाई के लिए मीटर, द्रव्यमान के लिए किलोग्राम और समय के लिए सेकंड का उपयोग करती है। अन्य विकल्प इस प्रणाली में समय की मानक इकाई नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms (e.g., 'सेकंड', 'मीटर', 'किलोग्राम') are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मीटर-किलोग्रॅम-सेकंद पद्धतीत, समयाची एकक कोणती आहे?",
+          "choices": [
+            "सेकंद",
+            "मिनिट",
+            "तास",
+            "दिवस"
+          ],
+          "solution": "मीटर-किलोग्रॅम-सेकंद पद्धतीत, समयाची एकक सेकंद आहे. मीटर-किलोग्रॅम-सेकंद पद्धतीत लांबीसाठी मीटर, द्रव्यमानासाठी किलोग्रॅम आणि समयासाठी सेकंद वापरले जाते. इतर विकल्प ह्या पद्धतीत समयाची मानक एकक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a larger unit of time",
+        "Chooses a larger unit of time",
+        "Chooses a larger unit of time"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The MKS system uses the second as the standard unit of time, and the other options are indeed larger units, which aligns with the author's reasoning.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 47,
+          "pageStart": 51,
+          "pageEnd": 51,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 48,
+          "pageStart": 51,
+          "pageEnd": 52,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 49,
+          "pageStart": 52,
+          "pageEnd": 53,
+          "headingPath": [
+            "6. Measurement of Physical Quantities"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:24:45.147Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

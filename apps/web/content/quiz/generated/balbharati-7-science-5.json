@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:39:09.721Z",
+  "generatedAt": "2026-11-07T14:18:16.963Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1549,6 +1549,577 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T16:12:27.770Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a method of food preservation?",
+      "choices": [
+        "Freezing",
+        "Cooking",
+        "Washing vegetables",
+        "Throwing away leftovers"
+      ],
+      "answerIndex": 0,
+      "solution": "Freezing is a method of food preservation because it slows down biological and chemical reactions in food, keeping it safe for longer. Cooking is not a preservation method, washing vegetables can lead to loss of nutrients, and throwing away leftovers causes food wastage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी खाद्य पदार्थों के संरक्षण की विधि है?",
+          "choices": [
+            "हिमीकरण",
+            "तैयार करना",
+            "सब्जियों को धोना",
+            "बचे हुए खाने को फेंक देना"
+          ],
+          "solution": "हिमीकरण खाद्य पदार्थों के संरक्षण की एक विधि है क्योंकि यह खाद्य पदार्थ में जैविक एवं रासायनिक अभिक्रियाओं को धीमा कर देता है, जिससे यह लंबे समय तक सुरक्षित रहता है। तैयार करना संरक्षण की विधि नहीं है, सब्जियों को धोना पोषक तत्वों के ह्रास के कारण हो सकता है, और बचे हुए खाने को फेंक देना खाद्य पदार्थ के बर्बादी के कारण हो सकता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते खाद्य पदार्थ राखण्याचे एक पद्धत आहे?",
+          "choices": [
+            "हिमीकरण",
+            "खाणे तयार करणे",
+            "भाजी धुणे",
+            "उरलेले खाद्य पदार्थ फेकून देणे"
+          ],
+          "solution": "हिमीकरण खाद्य पदार्थ राखण्याचे एक पद्धत आहे कारण ते खाद्यातील जैविक आणि रासायनिक प्रतिक्रिया धीमी करते, जेणेकरून ते लांब वेळ खासकरून सुरक्षित राहते. खाणे तयार करणे राखण्याचे पद्धत नाही, भाजी धुणे पोषक द्रव्यांच्या गुंतागुंतीत घालते आणि उरलेले खाद्य पदार्थ फेकून देणे खाद्य अपव्ययाचे कारण होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for food preservation methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Pupils may confuse cooking with preservation.",
+        "Pupils may think washing is a preservation method.",
+        "Pupils may think throwing away leftovers is a way to preserve food."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is freezing, as it is a recognized method of food preservation. The other options are either not preservation methods or are misconceptions about food safety.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 41,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 42,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 43,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main purpose of food preservation?",
+      "choices": [
+        "To make food taste better",
+        "To prevent food spoilage",
+        "To increase the size of food",
+        "To make food more expensive"
+      ],
+      "answerIndex": 1,
+      "solution": "The main purpose of food preservation is to prevent food spoilage by slowing down the growth of microorganisms and other factors that cause food to go bad. It does not aim to improve taste, increase size, or raise the price of food.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "खाद्य संरक्षण का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "खाद्य के स्वाद को बेहतर बनाना",
+            "खाद्य के खराब होने से रोकना",
+            "खाद्य के आकार को बढ़ाना",
+            "खाद्य के मूल्य को बढ़ाना"
+          ],
+          "solution": "खाद्य संरक्षण का मुख्य उद्देश्य खाद्य के खराब होने से रोकना होता है, जिससे जीवाणुओं और अन्य कारकों के वृद्धि को धीमा किया जा सके जो खाद्य को खराब कर देते हैं। इसका उद्देश्य खाद्य के स्वाद को बेहतर बनाना, आकार बढ़ाना या मूल्य बढ़ाना नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पदार्थांच्या संचयनाचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "खाद्य पदार्थांचा स्वाद चांगला करणे",
+            "खाद्य पदार्थांच्या खराब होण्याचा अडथळा निर्माण करणे",
+            "खाद्य पदार्थांचा आकार वाढवणे",
+            "खाद्य पदार्थांची किंमत वाढवणे"
+          ],
+          "solution": "खाद्य पदार्थांच्या संचयनाचा मुख्य उद्देश खाद्य पदार्थांच्या खराब होण्याचा अडथळा निर्माण करणे होय, जेणेकरून जीवाणूंच्या वाढीला वेग घटवला जाईल आणि खाद्य पदार्थ खराब होणार नाहीत. त्याचा उद्देश खाद्य पदार्थांचा स्वाद सुधारणे, आकार वाढवणे किंवा किंमत वाढवणे नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils may think the purpose is to improve taste.",
+        null,
+        "Pupils may not understand the true purpose of food preservation.",
+        "Pupils may think preservation increases food size or cost."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the main purpose of food preservation as preventing spoilage, and the reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 41,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 42,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 43,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a chemical preservative?",
+      "choices": [
+        "Salt",
+        "Sugar",
+        "Acetic acid",
+        "Oil"
+      ],
+      "answerIndex": 2,
+      "solution": "Acetic acid is a chemical preservative used in sauces, jellies, and packaged foods to keep them safe for longer. Salt and sugar are natural preservatives, while oil is not a preservative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक रासायनिक संरक्षक है?",
+          "choices": [
+            "नमक",
+            "चीनी",
+            "एसिटिक अम्ल",
+            "तेल"
+          ],
+          "solution": "एसिटिक अम्ल संग्रहीत खाद्य पदार्थों, जेली और पैक किए गए खाद्य पदार्थों को लंबे समय तक सुरक्षित रखने के लिए एक रासायनिक संरक्षक है। नमक और चीनी प्राकृतिक संरक्षक हैं, जबकि तेल एक संरक्षक नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the question and solution is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रासायनिक परिरक्षक आहे?",
+          "choices": [
+            "खारट",
+            "शक्कर",
+            "एसिटिक अम्ल",
+            "तेल"
+          ],
+          "solution": "एसिटिक अम्ल हा रासायनिक परिरक्षक आहे जो सॉस, जेली आणि पॅक केलेल्या खाद्यपदार्थांमध्ये त्यांना लांब वेळ ताजा ठेवण्यासाठी वापरला जातो. खारट आणि शक्कर हे प्राकृतिक परिरक्षक आहेत, तर तेल हे परिरक्षक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for preservatives.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils may think salt is a chemical preservative.",
+        "Pupils may think sugar is a chemical preservative.",
+        null,
+        "Pupils may think oil is used for preservation."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Acetic acid is a chemical preservative, while salt and sugar are natural preservatives, and oil is not a preservative.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 41,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 42,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 43,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the function of nitrogen gas in food packaging?",
+      "choices": [
+        "To add flavor",
+        "To increase shelf life",
+        "To make food look better",
+        "To make food more expensive"
+      ],
+      "answerIndex": 1,
+      "solution": "Nitrogen gas is used in food packaging to increase shelf life by preventing the growth of fungus and insects. It does not affect flavor, appearance, or price.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "खाद्य पैकेजिंग में नाइट्रोजन गैस का कार्य क्या है?",
+          "choices": [
+            "स्वाद जोड़ना",
+            "शेल्फ जीवन बढ़ाना",
+            "खाद्य पदार्थ को बेहतर दिखाना",
+            "खाद्य पदार्थ को महंगा बनाना"
+          ],
+          "solution": "खाद्य पैकेजिंग में नाइट्रोजन गैस का उपयोग फंगस और कीटों के विकास को रोककर शेल्फ जीवन बढ़ाने के लिए किया जाता है। यह स्वाद, दिखावा या कीमत पर प्रभाव नहीं डालता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य पॅकिंगमध्ये नायट्रोजन वायूचे कार्य काय आहे?",
+          "choices": [
+            "स्वाद जोडणे",
+            "शेल्फ आयुष्य वाढविणे",
+            "खाद्य पदार्थांचे दिसायला चांगले करणे",
+            "खाद्य पदार्थांची किंमत जास्त करणे"
+          ],
+          "solution": "खाद्य पॅकिंगमध्ये नायट्रोजन वायू वापरला जातो कारण तो फंगास आणि कीटकांच्या वाढीला अडवतो आणि शेल्फ आयुष्य वाढवतो. त्यामुळे स्वाद, दिसायला चांगले करणे किंवा किंमत बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Pupils may think it adds flavor.",
+        null,
+        "Pupils may not know the purpose of nitrogen in food packaging.",
+        "Pupils may think it affects the price of food."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that nitrogen gas is used to increase shelf life by displacing oxygen, which prevents the growth of microorganisms. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 41,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 42,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 43,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A food label shows that E304 and E307b are added to a product. Which of the following is added to food packets for the same reason?",
+      "choices": [
+        "Salt",
+        "Vinegar",
+        "Nitrogen",
+        "Vanilla"
+      ],
+      "answerIndex": 2,
+      "solution": "Nitrogen is added to food packets to prevent the growth of microorganisms by displacing oxygen, similar to the function of E304 and E307b, which are preservatives. Salt and vinegar can also act as preservatives but do not function in the same way as nitrogen. Vanilla is a flavoring agent, not a preservative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक खाद्य लेबल दर्शाता है कि ए304 और ए307बी एक उत्पाद में जोड़े गए हैं। निम्नलिखित में से कौन सा खाद्य पैकेट में एक ही कारण के लिए जोड़ा जाता है?",
+          "choices": [
+            "नमक",
+            "सिरका",
+            "नाइट्रोजन",
+            "वैनिला"
+          ],
+          "solution": "नाइट्रोजन को खाद्य पैकेट में जीवाणुओं के वृद्धि को रोकने के लिए ऑक्सीजन को विस्थापित करने के लिए जोड़ा जाता है, जैसा कि ए304 और ए307बी के कार्य के समान है, जो संरक्षक हैं। नमक और सिरका भी संरक्षक के रूप में कार्य कर सकते हैं लेकिन नाइट्रोजन के समान तरीके से कार्य नहीं करते। वैनिला एक स्वाद एजेंट है, संरक्षक नहीं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms for food additives.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका खाद्य पॅकेटच्या लेबलवर असे दाखवले आहे की त्यात E304 आणि E307b जोडले गेले आहेत. खाद्य पॅकेटमध्ये त्याच्या बरोबर खालीलपैकी कोणते जोडले जाते?",
+          "choices": [
+            "तुप",
+            "मीठ",
+            "नायट्रोजन",
+            "व्हॅनिला"
+          ],
+          "solution": "नायट्रोजन खाद्य पॅकेटमध्ये जीवाणूंच्या वृद्धीला रोखण्यासाठी ऑक्सीजन बदलण्यासाठी जोडले जाते, जे E304 आणि E307b च्या कार्यासारखे आहे, जे परिरक्षक आहेत. मीठ आणि साखर देखील परिरक्षक म्हणून कार्य करू शकतात परंतु नायट्रोजन सारखे कार्य करत नाहीत. व्हॅनिला एक चव वाढविणारा घटक आहे, परिरक्षक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for food additives and preservatives.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks salt is used for the same reason",
+        "Thinks vinegar is used for the same reason",
+        null,
+        "Believes vanilla is a preservative, but it is not"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that E304 and E307b are preservatives, and nitrogen is also used for preservation. The reasoning about salt and vinegar being preservatives is accurate, but they are not used for the same reason as nitrogen. Vanilla is not a preservative, so the reasoning is sound.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 41,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 42,
+          "pageStart": 45,
+          "pageEnd": 46,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 43,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A shopkeeper changes the expiry date on a food packet to avoid financial loss. Which of the following is the most appropriate action?",
+      "choices": [
+        "Buy the packet",
+        "Report the shopkeeper",
+        "Ignore it",
+        "Use it immediately"
+      ],
+      "answerIndex": 1,
+      "solution": "Changing the expiry date on a food packet is an unethical and unsafe practice that can endanger consumers. Reporting the shopkeeper is the most appropriate action because it helps prevent harm and holds the individual accountable. Buying or using the packet could lead to health risks, while ignoring the issue does nothing to address the problem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दुकानदार खाद्य पैकेट पर अवधि समाप्ति तिथि बदल देता है ताकि वित्तीय हानि न हो। निम्नलिखित में से कौन-सी सबसे उपयुक्त कार्यवाही है?",
+          "choices": [
+            "पैकेट खरीदें",
+            "दुकानदार की शिकायत करें",
+            "इसे अनदेखा करें",
+            "तुरंत इसका उपयोग करें"
+          ],
+          "solution": "खाद्य पैकेट पर अवधि समाप्ति तिथि बदलना अनैतिक और असुरक्षित व्यवहार है जो उपभोक्ताओं के स्वास्थ्य को खतरे में डाल सकता है। दुकानदार की शिकायत करना सबसे उपयुक्त कार्यवाही है क्योंकि यह हानि को रोकने और व्यक्ति के जिम्मेदारी को सुनिश्चित करने में मदद करता है। पैकेट खरीदना या इसका उपयोग करना स्वास्थ्य जोखिम का कारण बन सकता है, जबकि समस्या को अनदेखा करना समस्या को हल करने में कोई सहायता नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दुकानदाराने खाद्य पॅकेटवर अमर्यादित तारीख बदलली आहे जेणेकरून आर्थिक नुकसान टाळता येईल. खालीलपैकी कोणती कृती सर्वात योग्य आहे?",
+          "choices": [
+            "पॅकेट खरेदी करा",
+            "दुकानदाराला अहवाल द्या",
+            "त्याकडे दुर्लक्ष करा",
+            "त्वरित वापरा"
+          ],
+          "solution": "खाद्य पॅकेटवर अमर्यादित तारीख बदलणे अनुचित आणि असुरक्षित प्रथा आहे जी ग्राहकांच्या सुरक्षेला धोका देऊ शकते. दुकानदाराला अहवाल देणे ही सर्वात योग्य कृती आहे कारण ती हानी टाळण्यात आणि व्यक्तीला जबाबदारी घेण्यात मदत करते. पॅकेट खरेदी करणे किंवा त्याचा वापर करणे आरोग्य धोक्यात घालू शकते, तर अशा समस्येकडे दुर्लक्ष करणे समस्येचे निराकरण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks buying is acceptable",
+        null,
+        "thinks ignoring is the right approach",
+        "thinks using immediately is safe"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as reporting the shopkeeper is the ethical and responsible action when faced with food adulteration. The reasoning in the solution is sound and aligns with the ethical implications of the scenario.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 44,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 45,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "5. Food Safety"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 46,
+          "pageStart": 49,
+          "pageEnd": 50,
+          "headingPath": [
+            "5. Food Safety",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:18:16.963Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

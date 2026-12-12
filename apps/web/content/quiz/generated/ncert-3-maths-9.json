@@ -1194,6 +1194,123 @@
       "generatedAt": "2026-10-22T21:16:43.079Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following numbers is a three-digit number with all digits the same?",
+      "choices": [
+        "210",
+        "404",
+        "800",
+        "111"
+      ],
+      "answerIndex": 3,
+      "solution": "The number 111 is a three-digit number where all digits are the same. The other options—210, 404, and 800—each have at least two different digits, so they do not meet the requirement of having all digits identical.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या तीन अंकों की संख्या है जिसके सभी अंक समान हैं?",
+          "choices": [
+            "210",
+            "404",
+            "800",
+            "111"
+          ],
+          "solution": "संख्या 111 तीन अंकों की संख्या है जिसके सभी अंक समान हैं। अन्य विकल्पों - 210, 404 और 800 में प्रत्येक में कम से कम दो अलग-अलग अंक हैं, इसलिए वे सभी अंक समान होने की आवश्यकता को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या तीन अंकांची असेल आणि सर्व अंक समान असतील?",
+          "choices": [
+            "210",
+            "404",
+            "800",
+            "111"
+          ],
+          "solution": "संख्या 111 ही तीन अंकांची असून सर्व अंक समान आहेत. इतर विकल्प 210, 404 आणि 800 यांमध्ये प्रत्येकी कमीत कमी दोन वेगवेगळे अंक असतात, त्यामुळे ते सर्व अंक समान असण्याच्या आवश्यकतेला पात्र नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer (option 4) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Has two digits the same",
+        "Has two digits the same",
+        "Has zero digits the same",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 111, as it has all digits the same. The author's reasoning is correct, and the misconceptions stated for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: House of Hundreds - I I"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm109.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: House of Hundreds - I I",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm109.pdf",
+          "ordinal": 2,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: House of Hundreds - I I",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm109.pdf",
+          "ordinal": 3,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: House of Hundreds - I I",
+            "Let us Think"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm109.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: House of Hundreds - I I",
+            "Let us Think"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T09:12:11.827Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

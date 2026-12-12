@@ -3692,6 +3692,1694 @@
       "generatedAt": "2026-10-19T11:08:39.157Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main reason for the peels of fruits and vegetables turning into manure?",
+      "choices": [
+        "They are stored in a dry place",
+        "They are broken down by microorganisms",
+        "They are exposed to sunlight",
+        "They are mixed with water"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason fruit and vegetable peels turn into manure is that they are broken down by microorganisms, which decompose organic material. Microorganisms such as bacteria and fungi play a key role in breaking down complex organic compounds into simpler substances. The other options do not explain the process of decomposition, which is essential for forming manure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फल और सब्जियों के छिलके खाद में क्यों बदल जाते हैं?",
+          "choices": [
+            "उन्हें एक शुष्क स्थान में रखा जाता है",
+            "उन्हें सूक्ष्मजीवों द्वारा टूटा जाता है",
+            "उन्हें सूर्य के प्रकाश में रखा जाता है",
+            "उन्हें पानी के साथ मिलाया जाता है"
+          ],
+          "solution": "फल और सब्जियों के छिलके खाद में बदल जाते हैं क्योंकि उन्हें सूक्ष्मजीवों द्वारा टूटा जाता है, जो कि जैविक सामग्री के विघटन में महत्वपूर्ण भूमिका निभाते हैं। बैक्टीरिया और कवक जैसे सूक्ष्मजीव जटिल जैविक यौगिकों के सरल पदार्थों में विघटन में मुख्य भूमिका निभाते हैं। अन्य विकल्प खाद बनाने की प्रक्रिया की व्याख्या नहीं करते हैं।",
+          "imageAlt": "एक बीकर में फल के छिलके खाद में बदल रहे हैं",
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms like 'सूक्ष्मजीव' for 'microorganisms'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फळांच्या आणि भाज्यांच्या वाळू वर्मीच्या रूपात का बदलतात?",
+          "choices": [
+            "त्यांना शुष्क ठिकाणी ठेवले जाते",
+            "त्यांना जीवाणूंद्वारे तोडले जाते",
+            "त्यांना सूर्याच्या तेजाचा संपर्क येतो",
+            "त्यांना पाण्यासोबत मिसळले जाते"
+          ],
+          "solution": "फळांच्या आणि भाज्यांच्या वाळू वर्मीच्या रूपात बदलण्याचे मुख्य कारण त्यांना जीवाणूंद्वारे तोडले जाणे आहे, जे कार्बनिक सामग्रीचे विघटन करतात. बॅक्टेरिया आणि कवक अशा जीवाणूंचा जटिल कार्बनिक अणूंचे सोपे पदार्थांमध्ये विघटन करण्यात महत्त्वपूर्ण भूमिका असते. इतर विकल्प वर्मी तयार करण्यासाठी आवश्यक असलेल्या विघटन प्रक्रियेला स्पष्टीकरण देत नाहीत.",
+          "imageAlt": "एक बीकरमध्ये फळांच्या वाळू वर्मीमध्ये बदलत आहेत",
+          "critique": "The translation accurately reflects the original English content with appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A beaker containing fruit peels turning into manure",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "beaker",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "liquid"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 50,
+              "label": "manure"
+            }
+          ]
+        },
+        "labels": {
+          "liquid": {
+            "en": "fruit peels",
+            "hi": "फल के छिलके",
+            "mr": "फळांच्या वाळू"
+          },
+          "manure": {
+            "en": "nutrient-rich material",
+            "hi": "पोषक तत्वों वाला सामग्री",
+            "mr": "पोषक द्रव्यांनी समृद्ध सामग्री"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses the process with storage",
+        null,
+        "does not mention the role of microorganisms",
+        "does not explain the transformation process"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors that reflect common misconceptions about decomposition.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a reason why microalgae are important for the environment?",
+      "choices": [
+        "They cause diseases in plants",
+        "They release oxygen and help maintain Earth's oxygen balance",
+        "They are unicellular organisms",
+        "They are used to make chemical fertilizers"
+      ],
+      "answerIndex": 1,
+      "solution": "Microalgae release oxygen through photosynthesis, which is crucial for maintaining Earth's oxygen balance. They do not cause plant diseases, as they are not pathogens. While some microalgae are unicellular, this is not their primary environmental importance. They are not used in the production of chemical fertilizers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक कारण है कि माइक्रोअल्गी पर्यावरण के लिए महत्वपूर्ण हैं?",
+          "choices": [
+            "वे पौधों में बीमारियाँ उत्पन्न करते हैं",
+            "वे ऑक्सीजन उत्पन्न करते हैं और पृथ्वी के ऑक्सीजन संतुलन को बनाए रखते हैं",
+            "वे एककोशिक जीव होते हैं",
+            "वे रासायनिक उर्वरक बनाने के लिए उपयोग किए जाते हैं"
+          ],
+          "solution": "माइक्रोअल्गी प्रकाशसंश्लेषण द्वारा ऑक्सीजन उत्पन्न करते हैं, जो पृथ्वी के ऑक्सीजन संतुलन को बनाए रखने के लिए महत्वपूर्ण है। वे पौधों की बीमारियाँ उत्पन्न नहीं करते, क्योंकि वे रोगजनक नहीं होते। कुछ माइक्रोअल्गी एककोशिक जीव होते हैं, लेकिन यह उनका पर्यावरणीय महत्व नहीं है। उनका रासायनिक उर्वरक बनाने में उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक वातावरणासाठी मायक्रोअल्गी च्या महत्वाचे कारण आहे?",
+          "choices": [
+            "ते वनस्पतींमध्ये रोग पसरवतात",
+            "ते ऑक्सीजन बाहेर काढतात आणि खाजगी जगाच्या ऑक्सीजन संतुलनाची मदत करतात",
+            "ते एककोशिक जीव आहेत",
+            "त्यांचा रासायनिक खतांच्या तयारीमध्ये वापर केला जातो"
+          ],
+          "solution": "मायक्रोअल्गी प्रकाशसंश्लेषणाद्वारे ऑक्सीजन बाहेर काढतात, जे खाजगी जगाच्या ऑक्सीजन संतुलनासाठी निर्णायक आहे. ते वनस्पतींच्या रोगांचे कारण नसतात, कारण ते पॅथॉजन नसतात. काही मायक्रोअल्गी एककोशिक असतात, परंतु हे त्यांच्या मुख्य वातावरणीय महत्वाचे नाही. त्यांचा रासायनिक खतांच्या तयारीमध्ये वापर केला जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakes the negative impact of some microorganisms for microalgae",
+        null,
+        "Confuses the definition of unicellular organisms",
+        "Incorrectly associates microalgae with chemical fertilizers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as microalgae are known for producing oxygen. The other options represent common misconceptions or incorrect associations.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.9: Let us prepare"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a microorganism that helps in increasing soil fertility?",
+      "choices": [
+        "Lactobacillus",
+        "Yeast",
+        "Cuscuta",
+        "Rhizobium"
+      ],
+      "answerIndex": 3,
+      "solution": "Rhizobium is a microorganism that lives in the root nodules of legumes and helps in increasing soil fertility by fixing atmospheric nitrogen. Lactobacillus is used in curd formation, yeast is used in baking, and Cuscuta is a parasitic plant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सूक्ष्मजीव है जो मृदा उर्वरता बढ़ाने में सहायता करता है?",
+          "choices": [
+            "लैक्टोबैसिलस",
+            "खमीर",
+            "कुसकुता",
+            "राइजोबियम"
+          ],
+          "solution": "राइजोबियम एक सूक्ष्मजीव है जो दानेदार पौधों के मूल कैंपिल्स में रहता है और वायुमंडलीय नाइट्रोजन को स्थिर करके मृदा उर्वरता बढ़ाता है। लैक्टोबैसिलस दही बनाने में प्रयोग किया जाता है, खमीर बेकिंग में प्रयोग किया जाता है, और कुसकुता एक परजीवी पौधा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक छोट्या जीवाचा उदाहरण आहे जो जमीन उपजदायकता वाढवतो?",
+          "choices": [
+            "लॅक्टोबॅसिलस",
+            "यीस्ट",
+            "कुसकूता",
+            "रायजोबियम"
+          ],
+          "solution": "रायजोबियम हा जादा वाढविण्यास मदत करणारा छोट्या जीव आहे जो कांद्याच्या मूळ गोळ्यात राहतो आणि वातावरणातील नायट्रोजन निश्चित करतो. लॅक्टोबॅसिलस दुधाच्या तयारीत वापरला जातो, यीस्ट बेकिंगमध्ये आणि कुसकूता एक परजीवी वनस्पती आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses Lactobacillus with Rhizobium",
+        "Confuses yeast with Rhizobium",
+        "Confuses Cuscuta with Rhizobium",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies Rhizobium as the microorganism that fixes atmospheric nitrogen and increases soil fertility. The reasons for the wrong options are valid misconceptions, as Lactobacillus, yeast, and Cuscuta do not perform nitrogen fixation.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a microorganism that is used in making bread and cakes?",
+      "choices": [
+        "Yeast",
+        "Lactobacillus",
+        "Cuscuta",
+        "Rhizobium"
+      ],
+      "answerIndex": 0,
+      "solution": "Yeast is a microorganism used in making bread and cakes. It produces carbon dioxide during fermentation, which makes the bread and cakes soft and fluffy. Lactobacillus is used in curd formation, Cuscuta is a parasitic plant, and Rhizobium helps in nitrogen fixation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक सूक्ष्मजीव है जिसका ब्रेड और केक बनाने में उपयोग किया जाता है?",
+          "choices": [
+            "खमीर",
+            "लैक्टोबैसिलस",
+            "कुसकुता",
+            "राइजोबियम"
+          ],
+          "solution": "खमीर ब्रेड और केक बनाने में उपयोग किए जाने वाला एक सूक्ष्मजीव है। यह फेरमेंटेशन के दौरान कार्बन डाइऑक्साइड उत्पन्न करता है, जो ब्रेड और केक को मुलायम और फूले हुए बनाता है। लैक्टोबैसिलस दही बनाने में उपयोग किया जाता है, कुसकुता एक परजीवी पौधा है और राइजोबियम नाइट्रोजन स्थिरीकरण में सहायता करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक लघुजीव आहे जो रोटी आणि केक तयार करण्यासाठी वापरला जातो?",
+          "choices": [
+            "यीस्ट",
+            "लॅक्टोबॅसिलस",
+            "कुस्कुटा",
+            "रायझोबियम"
+          ],
+          "solution": "यीस्ट रोटी आणि केक तयार करण्यासाठी वापरल्या जाणारा लघुजीव आहे. ते अणुविघटनादरम्यान कार्बन डायऑक्साइड तयार करते, ज्यामुळे रोटी आणि केक मऊ आणि फुफ्फुसी बनतात. लॅक्टोबॅसिलस चीज तयार करण्यासाठी वापरला जातो, कुस्कुटा एक परजीवी वनस्पती आहे आणि रायझोबियम नायट्रोजन जमा करण्यास मदत करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Lactobacillus with Yeast",
+        "Confuses Cuscuta with Yeast",
+        "Confuses Rhizobium with Yeast"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is yeast, which is a microorganism used in baking. The other options are incorrect, and the author's reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the purpose of using a coverslip when observing microorganisms under a microscope?",
+      "choices": [
+        "To protect the microscope lens",
+        "To prevent the sample from drying out",
+        "To increase the magnification",
+        "To make the sample visible"
+      ],
+      "answerIndex": 1,
+      "solution": "A coverslip helps keep the sample moist and prevents it from drying out, which is important for observing living microorganisms. The other options are incorrect because a coverslip does not protect the lens, increase magnification, or make the sample visible on its own.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "माइक्रोस्कोप के तहत सूक्ष्मजीवों के अवलोकन में कवरस्लिप के उपयोग का उद्देश्य क्या है?",
+          "choices": [
+            "माइक्रोस्कोप लेंस की रक्षा करना",
+            "नमूना सूखने से रोकना",
+            "बढ़ाए आवर्धन करना",
+            "नमूना दृश्यमान बनाना"
+          ],
+          "solution": "एक कवरस्लिप नमूना नम रखने में मदद करता है और नमूना सूखने से रोकता है, जो जीवित सूक्ष्मजीवों के अवलोकन के लिए महत्वपूर्ण है। अन्य विकल्प गलत हैं क्योंकि कवरस्लिप लेंस की रक्षा नहीं करता, आवर्धन नहीं बढ़ाता और नमूना अकेले दृश्यमान नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, retains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "माइक्रोस्कोपमध्ये माइक्रोऑर्गनिझम्स अवलोकन करताना कवरस्लिप वापरण्याचा उद्देश काय आहे?",
+          "choices": [
+            "माइक्रोस्कोप लेंस बचावण्यासाठी",
+            "नमुना वाळू नये म्हणून",
+            "विस्तार वाढवण्यासाठी",
+            "नमुना दिसू देण्यासाठी"
+          ],
+          "solution": "कवरस्लिप नमुना नम ठेवतो आणि तो वाळू नये म्हणून मदत करतो, जे जीवित माइक्रोऑर्गनिझम्स अवलोकन करण्यासाठी महत्वाचे आहे. इतर विकल्प अयोग्य आहेत कारण कवरस्लिप लेंस बचावत नाही, विस्तार वाढवत नाही, किंवा नमुना एकटाच दिसू देत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of a coverslip with other microscope parts",
+        null,
+        "Believes coverslips increase magnification",
+        "Incorrectly assumes coverslips make samples visible"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a coverslip prevents the sample from drying out. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.3 What Are Microorganisms?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.3 What Are Microorganisms?",
+            "Activity 2.6: Let us study"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a microorganism used in food preparation?",
+      "choices": [
+        "Yeast",
+        "Bread",
+        "Milk",
+        "Curd"
+      ],
+      "answerIndex": 0,
+      "solution": "Yeast is a microorganism that plays a key role in food preparation, particularly in fermentation processes like baking bread. The other options—bread, milk, and curd—are either products or ingredients, not microorganisms themselves. Yeast's ability to ferment sugars and produce carbon dioxide makes it essential in many food-making processes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन खाद्य प्रस्तुति में उपयोग किए जाने वाले एक सूक्ष्मजीव का उदाहरण है?",
+          "choices": [
+            "खमीर",
+            "रोटी",
+            "दूध",
+            "दही"
+          ],
+          "solution": "खमीर एक सूक्ष्मजीव है जो खाद्य प्रस्तुति में मुख्य भूमिका निभाता है, विशेष रूप से बेकिंग रोटी जैसी फेरमेंटेशन प्रक्रियाओं में। अन्य विकल्प—रोटी, दूध और दही—या तो उत्पाद हैं या अवयव हैं, सूक्ष्मजीव नहीं। खमीर के शर्करा के फेरमेंटेशन और कार्बन डाइऑक्साइड उत्पादन की क्षमता बहुत सारी खाद्य बनाने की प्रक्रियाओं में आवश्यक है।",
+          "imageAlt": "एक शुष्क सेल का चित्र जिसमें 'खमीर' और 'आटा' लेबल किए गए हैं, 'खमीर वाला आटा' तक जाते हैं",
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते खाद्य तयार करण्यासाठी वापरल्या जाणार्‍या सूक्ष्मजीवाचे उदाहरण आहे?",
+          "choices": [
+            "यीस्ट",
+            "रोटी",
+            "दूध",
+            "मलई"
+          ],
+          "solution": "यीस्ट हा एक सूक्ष्मजीव आहे जो खाद्य तयार करण्यात महत्वपूर्ण भूमिका बजावतो, विशेषतः बेकिंग रोटीसारख्या फेरमेंटेशन प्रक्रियांमध्ये. उरलेल्या विकल्पांमध्ये रोटी, दूध आणि मलई हे उत्पादने किंवा घटक आहेत, सूक्ष्मजीव नाहीत. यीस्टची साखरा फेरमेंट करून कार्बन डायऑक्साइड उत्पादन करण्याची क्षमता खाद्य तयार करण्याच्या अनेक प्रक्रियांसाठी आवश्यक आहे.",
+          "imageAlt": "एक शुष्क सेल चित्र ज्यामध्ये 'यीस्ट' आणि 'मैदा' लेबल केले आहेत, 'उठलेला आटा' ला जोडले आहे",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing a dry cell labeled with 'yeast' and 'flour', leading to 'rising dough'",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "dryCell",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "positive",
+                "negative"
+              ],
+              "text": {
+                "positive": "yeast",
+                "negative": "flour"
+              }
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 50,
+              "label": "dough"
+            }
+          ]
+        },
+        "labels": {
+          "yeast": {
+            "en": "yeast",
+            "hi": "खमीर",
+            "mr": "यीस्ट"
+          },
+          "flour": {
+            "en": "flour",
+            "hi": "आटा",
+            "mr": "मैदा"
+          },
+          "dough": {
+            "en": "rising dough",
+            "hi": "खमीर वाला आटा",
+            "mr": "उठलेला आटा"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "refers to a product, not a microorganism",
+        "refers to a food item, not a microorganism",
+        "refers to a food item, not a microorganism"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. Yeast is a microorganism used in food preparation, while the other options are either products (bread) or food items (milk, curd). The author's reasoning aligns with the correct scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a reason for the dough in bowl A to rise and become fluffy?",
+      "choices": [
+        "The sugar in the dough reacts with the flour to produce gas",
+        "The yeast in the dough releases carbon dioxide during respiration",
+        "The warm water causes the dough to expand",
+        "The flour absorbs the water and becomes soft"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that the yeast in the dough releases carbon dioxide during respiration. Yeast is a microorganism that respires and breaks down food, releasing carbon dioxide as a byproduct. This gas forms bubbles in the dough, making it rise and become fluffy. The other options are incorrect because sugar does not react with flour to produce gas, warm water alone does not cause expansion, and the dough’s softness is not the main reason for rising.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा बर्तन A में खमीर के द्वारा फूले हुए आटे के लिए कारण है?",
+          "choices": [
+            "खमीर में शर्करा आटे के साथ अभिक्रिया करके गैस उत्पन्न करती है",
+            "खमीर श्वसन के दौरान कार्बन डाइऑक्साइड छोड़ता है",
+            "गर्म पानी आटे को फैला देता है",
+            "आटा पानी को अवशोषित कर नरम हो जाता है"
+          ],
+          "solution": "सही उत्तर यह है कि खमीर श्वसन के दौरान कार्बन डाइऑक्साइड छोड़ता है। खमीर एक सूक्ष्मजीव है जो श्वसन करता है और भोजन के विघटन के दौरान कार्बन डाइऑक्साइड के रूप में उत्पाद के रूप में छोड़ता है। यह गैस आटे में बुलबुले बनाती है, जिससे आटा फूल जाता है और फूला हुआ हो जाता है। अन्य विकल्प गलत हैं क्योंकि शर्करा आटे के साथ अभिक्रिया नहीं करती है, गर्म पानी अकेले फैलाव का कारण नहीं होता है, और आटे की नरमता फूलने का मुख्य कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बाउल A मधील बिस्किट का वाढते आणि फुफुंदी बनते?",
+          "choices": [
+            "बिस्किट मधील चातुर्य अन्नाशी अभिक्रिया करून गॅस तयार करते",
+            "बिस्किट मधील खमीर श्वसन दरम्यान कार्बन डायऑक्साइड जास्तीत जास्त करतो",
+            "उबदार पाणी बिस्किट विस्तार करते",
+            "अन्नाचा पाणी शोषला जातो आणि नरम होतो"
+          ],
+          "solution": "बरोबर उत्तर बिस्किट मधील खमीर श्वसन दरम्यान कार्बन डायऑक्साइड जास्तीत जास्त करतो. खमीर एक छोटा जीव आहे जो श्वसन करतो आणि अन्न विघटित करतो, कार्बन डायऑक्साइड एक उत्पादन म्हणून जास्तीत जास्त करतो. हा गॅस बिस्किट मध्ये बुडबुडे तयार करतो, जो बिस्किट वाढते आणि फुफुंदी बनते. इतर विकल्प चुकीचे आहेत कारण चातुर्य अन्नाशी अभिक्रिया करून गॅस तयार करत नाही, उबदार पाणी एकटे विस्तार करत नाही, आणि बिस्किट नरम होणे वाढीचे मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of sugar with a chemical reaction that produces gas",
+        null,
+        "Misunderstands the process of respiration in yeast",
+        "Thinks temperature alone affects dough texture without considering gas release"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as yeast releases carbon dioxide during respiration, which causes the dough to rise. The other options reflect common misconceptions about the role of sugar, temperature, and flour in the rising process.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen if yeast was not added to the sugar solution in the experimental set-up?",
+      "choices": [
+        "The balloon would inflate completely",
+        "The balloon would not inflate",
+        "The solution would turn blue",
+        "The solution would become cloudy"
+      ],
+      "answerIndex": 1,
+      "solution": "If yeast was not added, there would be no fermentation, and hence no gas would be produced to inflate the balloon. The balloon would not inflate. The other options are not related to the role of yeast in the experiment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यीस्ट को चीनी घोल में नहीं मिलाने पर प्रयोगात्मक व्यवस्था में क्या होगा?",
+          "choices": [
+            "बैलून पूरी तरह से फूल जाएगा",
+            "बैलून फूलेगा नहीं",
+            "घोल नीला हो जाएगा",
+            "घोल धूलिल रह जाएगा"
+          ],
+          "solution": "यदि यीस्ट को नहीं मिलाया जाए तो फेरमेंटेशन नहीं होगा और इसलिए बैलून को फूलने के लिए कोई गैस उत्पन्न नहीं होगी। बैलून फूलेगा नहीं। अन्य विकल्प यीस्ट के प्रयोग में भूमिका से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "यीस्ट न जोडल्यास चावलाच्या द्रावणात प्रयोगात्मक व्यवस्थेत काय होईल?",
+          "choices": [
+            "बॅलन खाली येईल",
+            "बॅलन खाली येणार नाही",
+            "द्रावण निळा होईल",
+            "द्रावण घाण झाले जाईल"
+          ],
+          "solution": "जर यीस्ट जोडला गेला नाही तर अन्नपदार्थाचा प्रक्रिया नसेल आणि त्यामुळे बॅलन फुगवण्यासाठी वायू तयार होणार नाही. बॅलन खाली येणार नाही. इतर विकल्प यीस्टच्या भूमिकेशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks yeast is not necessary for gas production",
+        null,
+        "Thinks the balloon inflates without yeast",
+        "Thinks the solution changes color without yeast"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the solution correctly identifies that without yeast, no gas is produced, so the balloon would not inflate. The distractors reflect plausible misconceptions about the role of yeast in fermentation.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main purpose of keeping bowl A in a warm place and bowl B in a cool place in the curd formation experiment?",
+      "choices": [
+        "To test the effect of temperature on curd formation",
+        "To compare the taste of curd in different temperatures",
+        "To see which milk is better for making curd",
+        "To observe the difference in colour of the milk"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is to test the effect of temperature on curd formation. The experiment is designed to observe how curd forms in different temperature conditions. The warm place helps the bacteria in the curd to multiply and work effectively, while the cool place may slow down or prevent curd formation. The other options are incorrect because they do not address the main purpose of the experiment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कर्द के निर्माण प्रयोग में बर्तन A को गर्म जगह पर रखने और बर्तन B को ठंडी जगह पर रखने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "तापमान के प्रभाव की जांच करना कर्द के निर्माण पर",
+            "अलग-अलग तापमान में कर्द के स्वाद की तुलना करना",
+            "यह देखना कि कौन-सा दूध कर्द बनाने के लिए अच्छा है",
+            "दूध के रंग में अंतर देखना"
+          ],
+          "solution": "सही उत्तर तापमान के प्रभाव की जांच करना कर्द के निर्माण पर है। प्रयोग का डिज़ाइन अलग-अलग तापमान की स्थितियों में कर्द के बनने का अवलोकन करने के लिए है। गर्म जगह कर्द में बैक्टीरिया के बढ़ने और प्रभावी रूप से काम करने में सहायता करती है, जबकि ठंडी जगह कर्द के बनने को धीमा कर सकती है या रोक सकती है। अन्य विकल्प गलत हैं क्योंकि वे प्रयोग के मुख्य उद्देश्य को नहीं संबोधित करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "करड तयार होण्याच्या प्रयोगात बाऊल A ला उबदार जागी ठेवण्याचा मुख्य उद्देश काय आहे आणि बाऊल B ला थंड जागी ठेवण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "तापमानाचा करड तयार होण्यावर होणारा प्रभाव तपासणे",
+            "विविध तापमानात करडचा स्वाद तुलना करणे",
+            "करड तयार करण्यासाठी कोणता दूध चांगला आहे ते पाहणे",
+            "दूधाच्या रंगातील फरकाचे निरीक्षण करणे"
+          ],
+          "solution": "योग्य उत्तर तापमानाचा करड तयार होण्यावर होणारा प्रभाव तपासणे आहे. प्रयोगाचा उद्देश करड विविध तापमानात कसा तयार होतो याचे अवलोकन करणे आहे. उबदार जागेत करडातील बॅक्टेरिया वाढून अधिक प्रभावीपणे कार्य करतात, तर थंड जागेत करड तयार होणे विलंबित किंवा थांबवले जाऊ शकते. इतर विकल्प अयोग्य आहेत कारण ते प्रयोगाच्या मुख्य उद्देशाला जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the experiment is about taste",
+        "Believes the goal is to find the best milk",
+        "Does not understand the purpose of temperature in bacterial activity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about the purpose of temperature in bacterial processes.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student observes that the dough in bowl A has not risen after 4–5 hours, what could be a possible reason?",
+      "choices": [
+        "The yeast was not active due to cold temperature",
+        "The flour was not mixed properly with the water",
+        "The sugar was not added to the dough",
+        "The cloth covering the dough was not damp"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that the yeast was not active due to cold temperature. Yeast requires warm conditions to grow and release carbon dioxide. If the dough was kept in a cold place, the yeast may not have been active enough to cause rising. The other options are incorrect because the mixing of flour and water, the addition of sugar, and the dampness of the cloth are not the main reasons for the dough not rising.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र देखता है कि बर्तन A में दोहा 4-5 घंटे बाद नहीं फूला, तो संभावित कारण क्या हो सकता है?",
+          "choices": [
+            "खमीर ठंडे तापमान के कारण अक्रिय रहा होगा",
+            "आटा पानी के साथ ठीक से मिश्रित नहीं किया गया था",
+            "दोहा में चीनी नहीं डाली गई थी",
+            "दोहा को ढकने वाले कपड़े की गीलापन नहीं रहा होगा"
+          ],
+          "solution": "सही उत्तर यह है कि खमीर ठंडे तापमान के कारण अक्रिय रहा होगा। खमीर को गर्म स्थितियों की आवश्यकता होती है ताकि वह बढ़े और कार्बन डाइऑक्साइड छोड़े। यदि दोहा ठंडे स्थान में रखा गया था, तो खमीर पर्याप्त रूप से सक्रिय नहीं हो सका होगा जिससे फूलना नहीं हुआ। अन्य विकल्प गलत हैं क्योंकि आटा और पानी का मिश्रण, चीनी के जोड़ना और कपड़े की गीलापन दोहा न फूलने के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium science context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने बाउल A मधील दूध चार-पाच तासांनंतर वाढलेले नसल्याचे निरीक्षण केले, तर त्याचे एक शक्य कारण काय असू शकते?",
+          "choices": [
+            "यीस्ट थंड तापमानामुळे अक्रिय राहिली असेल",
+            "पाण्यासह गहू चांगल्या प्रकारे मिसळला नसेल",
+            "दूधात चावल जोडला गेला नसेल",
+            "दूधावर झाली असलेल्या कपड्याची आर्द्रता नसल्यामुळे"
+          ],
+          "solution": "योग्य उत्तर असे की, यीस्ट थंड तापमानामुळे अक्रिय राहिली असेल. यीस्टला उष्ण परिस्थिती लागते जेणेकरून ती कार्बन डायऑक्साइड निर्माण करू शकेल. जर दूध थंड ठिकाणी ठेवले गेले असेल, तर यीस्ट उतन्यापेक्षा अक्रिय असेल आणि वाढ होणार नाही. इतर विकल्प अयोग्य आहेत कारण गहू आणि पाण्याचे मिश्रण, चावल जोडणे आणि कपड्याची आर्द्रता ही दूध वाढलेले नसल्याचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks mixing is the main factor for rising",
+        "Believes sugar is the key to dough rising",
+        "Assumes the cloth's dampness is the main issue"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as yeast requires warmth to become active. The other options reflect common misconceptions about the role of mixing, sugar, and cloth dampness in dough rising.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following organisms is food digested outside the body?",
+      "choices": [
+        "Amoeba",
+        "Mushroom",
+        "Paramoecium",
+        "Lice"
+      ],
+      "answerIndex": 1,
+      "solution": "Mushrooms are fungi, and they digest food outside their bodies by secreting enzymes onto the food and then absorbing the nutrients. Amoeba, Paramoecium, and Lice digest food inside their bodies.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस जीव में भोजन शरीर के बाहर पचाया जाता है?",
+          "choices": [
+            "अमीबा",
+            "कांटा",
+            "पैरामेशियम",
+            "क्षुद्रांत्र"
+          ],
+          "solution": "कांटे फफूंद होते हैं और वे भोजन को शरीर के बाहर पचाने के लिए भोजन पर एंजाइम निकालते हैं और फिर पोषक तत्व अवशोषित करते हैं। अमीबा, पैरामेशियम और क्षुद्रांत्र भोजन को अपने शरीर के भीतर पचाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील प्राण्यांपैकी कोणत्या प्राण्यामध्ये खाद्य शरीराबाहेर चाचणी केला जातो?",
+          "choices": [
+            "अमीबा",
+            "कवक",
+            "पॅरामेशियम",
+            "किटी"
+          ],
+          "solution": "कवक एक प्रकारचे जीव आहेत आणि ते आपल्या शरीराबाहेर खाद्य चाचणी करतात. ते खाद्यावर एन्झाईम घालून त्याचे अंश विलीन करतात. अमीबा, पॅरामेशियम आणि किटी खाद्य आपल्या शरीरात चाचणी करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks Amoeba digests outside the body",
+        null,
+        "Thinks Paramoecium digests outside the body",
+        "Thinks Lice digests outside the body"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. Mushrooms (fungi) digest food externally by secreting enzymes, while the other options (amoebae, paramecia, and lice) digest internally.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why are pickles and murabbas less likely to get infected by microorganisms?",
+      "choices": [
+        "They have a high salt or sugar content",
+        "They are made in cold temperatures",
+        "They are stored in dark places",
+        "They are not exposed to air"
+      ],
+      "answerIndex": 0,
+      "solution": "High salt or sugar content creates an environment that prevents microorganisms from growing by drawing water out of their cells through osmosis. Cold temperatures, dark storage, and lack of air exposure do not directly inhibit microbial growth as effectively as high salt or sugar concentrations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पिकल्स और मुरब्बे माइक्रोज़ोम्स द्वारा संक्रमित होने की कम संभावना क्यों होती है?",
+          "choices": [
+            "उनमें उच्च लवण या शर्करा सांद्रता होती है",
+            "उन्हें ठंडे तापमान पर बनाया जाता है",
+            "उन्हें अंधेरे स्थानों में रखा जाता है",
+            "उन्हें हवा के संपर्क में नहीं रखा जाता है"
+          ],
+          "solution": "उच्च लवण या शर्करा सांद्रता ओस्मोसिस द्वारा माइक्रोज़ोम्स के कोशिकाओं से पानी बाहर निकालकर उनके विकास के लिए एक वातावरण बनाती है। ठंडे तापमान, अंधेरे संग्रहण और हवा के संपर्क में न रखना माइक्रोज़ोम्स के विकास को उच्च लवण या शर्करा सांद्रता के समान रूप से अवरुद्ध नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मायक्रोऑर्गनिझम्स द्वारा पिकल्स आणि मुरब्बांचे संक्रमण कमी होण्याचे कारण काय आहे?",
+          "choices": [
+            "त्यांच्यात उच्च तांबडा किंवा चाखणारा असतो",
+            "ते थंड तापमानात बनवले जातात",
+            "ते गडद ठिकाणी ठेवले जातात",
+            "ते हवेशी संपर्क नसतात"
+          ],
+          "solution": "उच्च तांबडा किंवा चाखणारा असलेल्या वातावरणामुळे मायक्रोऑर्गनिझम्सच्या वृद्धीला अडथळा येतो, जे ओस्मोसिसद्वारे त्यांच्या कोशिकांमधून पाणी बाहेर काढते. थंड तापमान, गडद ठिकाणी ठेवणे आणि हवेशी संपर्क नसणे उच्च तांबडा किंवा चाखणारा असलेल्या वातावरणापेक्षा मायक्रोऑर्गनिझम्सच्या वृद्धीला अडथळा नक्की करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the effect of salt and sugar with other preservation methods",
+        "Assumes cold temperatures prevent growth without evidence",
+        "Incorrectly believes darkness prevents microorganisms from growing"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as high salt or sugar content inhibits microbial growth. The other options reflect common misconceptions about preservation methods.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.3 What Are Microorganisms?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.3 What Are Microorganisms?",
+            "Activity 2.6: Let us study"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why did Robert Hooke call the small spaces in cork 'cells'?",
+      "choices": [
+        "Because they looked like honeycombs",
+        "Because they contained nuclei",
+        "Because they were the smallest units of life",
+        "Because they were round in shape"
+      ],
+      "answerIndex": 0,
+      "solution": "Robert Hooke called the small spaces in cork 'cells' because they resembled the structure of a honeycomb. The other options are incorrect because cells in cork were empty and did not contain nuclei, and they were not the smallest units of life, as the concept of cells as the basic unit of life came later. The shape of the spaces was not the reason for the name.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रॉबर्ट हूक ने कॉर्क में छोटे स्थानों को 'कोशिकाएं' क्यों कहा?",
+          "choices": [
+            "क्योंकि वे मधुमक्खी के छत्ते के जैसे दिखाई देते थे",
+            "क्योंकि उनमें नाभिक होता था",
+            "क्योंकि वे जीवन की सबसे छोटी इकाइयां थीं",
+            "क्योंकि वे गोल आकृति में थे"
+          ],
+          "solution": "रॉबर्ट हूक ने कॉर्क में छोटे स्थानों को 'कोशिकाएं' कहा क्योंकि वे मधुमक्खी के छत्ते के संरचना के समान दिखाई देते थे। अन्य विकल्प गलत हैं क्योंकि कॉर्क में कोशिकाएं खाली होती थीं और उनमें नाभिक नहीं होता था, और वे जीवन की सबसे छोटी इकाइयां नहीं थीं, क्योंकि कोशिकाओं के जीवन की आधारभूत इकाई के रूप में अवधारणा बाद में आई। स्थानों के आकार के कारण नाम नहीं रखा गया था।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi scientific terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रॉबर्ट हूकने कॉर्कमधील छोट्या जागा 'कोशिका' म्हणून का ओळखले?",
+          "choices": [
+            "कारण त्या मधमाशाच्या मोठ्या जागांसारख्या दिसत होत्या",
+            "कारण त्यांमध्ये न्यूक्लियस होता",
+            "कारण ते जीवनाचे सर्वात छोटे एकक होते",
+            "कारण ते गोल आकाराची होती"
+          ],
+          "solution": "रॉबर्ट हूकने कॉर्कमधील छोट्या जागा 'कोशिका' म्हणून ओळखले कारण त्या मधमाशाच्या मोठ्या जागांसारख्या दिसत होत्या. इतर विकल्प अयोग्य आहेत कारण कॉर्कमधील कोशिका खालील होत्या आणि त्यांमध्ये न्यूक्लियस नव्हता, आणि ते जीवनाचे सर्वात छोटे एकक नव्हते, कारण कोशिका जीवनाचे आधारभूत एकक म्हणून ओळखली गेली नव्हती. जागांचा आकार नावाचा कारण नव्हता.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students often confuse cell structure with the definition of a cell",
+        "Confuses cell with nucleus",
+        "Confuses cell with the basic unit of life, which is a later concept in biology, not what Hooke meant when he used the term"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as Hooke named the structures 'cells' because they resembled honeycombs. The other options reflect common misconceptions about cell biology, which align with the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.1 What Is a Cell?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.1 What Is a Cell?",
+            "Activity 2.2: Let us study a cell (Teacher demonstration activity)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What would happen if microorganisms were not present in the environment?",
+      "choices": [
+        "The soil would become richer in nutrients",
+        "The cycle of nutrients would stop",
+        "The food chain would become more stable",
+        "The temperature would remain constant"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that the cycle of nutrients would stop. Microorganisms play a crucial role in decomposing organic matter and recycling nutrients back into the soil. Without them, the process of decomposition would not occur, and nutrients would not be available for plants. The other options are incorrect because they do not reflect the actual role of microorganisms in the environment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पर्यावरण में जीवाणु न हों तो क्या होगा?",
+          "choices": [
+            "मिट्टी में पोषक तत्व अधिक हो जाएंगे",
+            "पोषक तत्वों का चक्र रुक जाएगा",
+            "खाद्य श्रृंखला अधिक स्थिर हो जाएगी",
+            "तापमान स्थिर रहेगा"
+          ],
+          "solution": "सही उत्तर यह है कि पोषक तत्वों का चक्र रुक जाएगा। जीवाणु पर्यावरण में जैविक पदार्थों के विघटन और पोषक तत्वों के पुनर्चक्रण में महत्वपूर्ण भूमिका निभाते हैं। बिना उनके, विघटन की प्रक्रिया नहीं होगी और पौधों के लिए पोषक तत्व उपलब्ध नहीं होंगे। अन्य विकल्प गलत हैं क्योंकि वे पर्यावरण में जीवाणुओं की वास्तविक भूमिका को प्रतिबिंबित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पर्यावरणात जीवाणू नसतील तर काय होईल?",
+          "choices": [
+            "माती अधिक पोषक तत्वांनी भरलेली होईल",
+            "पोषक तत्वांचा चक्र थांबेल",
+            "खाद्य प्रतिसाद अधिक स्थिर होईल",
+            "तापमान स्थिर राहील"
+          ],
+          "solution": "पोषक तत्वांचा चक्र थांबेल हे योग्य उत्तर आहे. जीवाणूंची अणुविकृती आणि पोषक तत्वांच्या पुनर्चक्रणात महत्वपूर्ण भूमिका आहे. त्यांशिवाय, अणुविकृतीची प्रक्रिया घडू शकत नाही आणि पौष्टिक तत्वांची उपलब्धता नसते. इतर विकल्प चुकीचे आहेत कारण ते पर्यावरणात जीवाणूंच्या खर्या भूमिकेचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks microorganisms reduce soil fertility",
+        null,
+        "Believes the food chain benefits without microorganisms",
+        "Assumes temperature is unaffected by microorganisms"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The reasoning that microorganisms are essential for nutrient cycling is accurate, and the misconceptions listed for the other options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.7: Let us do"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.8: Let us perform"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a researcher wants to study the structure of a bacterial cell in detail, which microscope should they use?",
+      "choices": [
+        "Simple microscope",
+        "Compound microscope",
+        "Electron microscope",
+        "Magnifying glass"
+      ],
+      "answerIndex": 2,
+      "solution": "An electron microscope provides the highest magnification and resolution, allowing scientists to observe the intricate details of a bacterial cell's structure. Simple and compound microscopes lack the necessary magnification to see such small structures clearly, and a magnifying glass is too basic for this level of detail.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अनुसंधानकर्ता एक जीवाणु कोशिका की संरचना का विस्तृत अध्ययन करना चाहता है, तो उसे कौन-सा सूक्ष्मदर्शी उपयोग करना चाहिए?",
+          "choices": [
+            "साधारण सूक्ष्मदर्शी",
+            "यूं बन्द सूक्ष्मदर्शी",
+            "इलेक्ट्रॉन सूक्ष्मदर्शी",
+            "बढ़ती हुई लेंस"
+          ],
+          "solution": "इलेक्ट्रॉन सूक्ष्मदर्शी सबसे अधिक आवर्धन और विभेदन क्षमता प्रदान करता है, जिससे वैज्ञानिक एक जीवाणु कोशिका की संरचना के जटिल विवरणों को देख सकते हैं। साधारण और यूं बन्द सूक्ष्मदर्शी ऐसी छोटी संरचनाओं को स्पष्ट रूप से देखने के लिए आवश्यक आवर्धन की कमी के कारण अक्षम हैं, और बढ़ती हुई लेंस इस स्तर के विवरण के लिए बहुत आधुनिक नहीं है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अनुसंधानकर्त्याला बॅक्टेरियल कोशिकेच्या संरचनेचा विस्तृत अभ्यास करायचा असेल तर त्यांनी कोणता सूक्ष्मदर्शक वापरावा?",
+          "choices": [
+            "साधा सूक्ष्मदर्शक",
+            "द्विकेंद्री सूक्ष्मदर्शक",
+            "इलेक्ट्रॉन सूक्ष्मदर्शक",
+            "विस्तारक दर्शक"
+          ],
+          "solution": "इलेक्ट्रॉन सूक्ष्मदर्शक सर्वाधिक आवर्धन आणि विभेदन क्षमता प्रदान करतो, ज्यामुळे वैज्ञानिकांना बॅक्टेरियल कोशिकेच्या संरचनेच्या अत्यंत विस्तृत विवरणाचा अभ्यास करता येतो. साधा आणि द्विकेंद्री सूक्ष्मदर्शकांमध्ये अशा छोट्या संरचना दिसू शकत नाहीत आणि विस्तारक दर्शक हा अशा पातळीच्या विवरणासाठी खूप साधा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses simple microscopes with electron microscopes",
+        "Chooses a microscope that does not offer high enough magnification",
+        null,
+        "Incorrectly assumes a magnifying glass can be used for such detailed observation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the scientific understanding that electron microscopes provide the necessary magnification for studying bacterial cell structures in detail.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.4 How Are We Connected to Microbes?",
+            "Activity 2.9: Let us prepare"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following microorganisms is responsible for the souring of curd when it is left out for a day?",
+      "choices": [
+        "Yeast",
+        "Lactobacillus",
+        "Rhizobium",
+        "Cuscuta"
+      ],
+      "answerIndex": 1,
+      "solution": "Lactobacillus is a bacterium that is responsible for the souring of curd. It converts lactose into lactic acid, making the curd more sour. Yeast is used in baking, Rhizobium helps in nitrogen fixation, and Cuscuta is a parasitic plant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्न में से कौन-सा जीवाणु दूध के दही के खट्टा होने के लिए जिम्मेदार होता है जब इसे एक दिन के लिए छोड़ दिया जाता है?",
+          "choices": [
+            "खमीर",
+            "लैक्टोबैसिलस",
+            "राइजोबियम",
+            "कुसकुता"
+          ],
+          "solution": "लैक्टोबैसिलस एक जीवाणु है जो दही के खट्टा होने के लिए जिम्मेदार होता है। यह लैक्टोज को लैक्टिक एसिड में बदल देता है, जिससे दही अधिक खट्टा हो जाता है। खमीर बेकिंग में प्रयोग किया जाता है, राइजोबियम नाइट्रोजन स्थिरीकरण में मदद करता है, और कुसकुता एक परजीवी पौधा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता छोटा जीव दिवसभर बाजूला ठेवलेल्या दूधाच्या तयारीच्या खराबीसाठी जबाबदार आहे?",
+          "choices": [
+            "यीस्ट",
+            "लॅक्टोबॅसिलस",
+            "रायजोबियम",
+            "कुसकूटा"
+          ],
+          "solution": "लॅक्टोबॅसिलस हा बॅक्टेरिया दूधाच्या तयारीच्या खराबीसाठी जबाबदार आहे. तो लॅक्टोजला लॅक्टिक ऍसिडमध्ये बदलतो, ज्यामुळे दूधाची तयारी जास्त खारट होते. यीस्ट बेकिंगमध्ये वापरली जाते, रायजोबियम नायट्रोजन जमा करते, आणि कुसकूटा एक परजीवी वनस्पती आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses yeast with Lactobacillus",
+        null,
+        "Thinks Rhizobium is involved in curd souring",
+        "Confuses Cuscuta with Lactobacillus"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is accurate and aligns with the correct answer. Lactobacillus is indeed responsible for curd souring through lactic acid production. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 17,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu102.pdf",
+          "ordinal": 18,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 2: — The Invisible Living World: Beyond Our Naked Eye",
+            "2.5 Why Is Cell Considered to Be a Basic Unit",
+            "of Life?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T01:10:34.356Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

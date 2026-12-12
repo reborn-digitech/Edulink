@@ -4482,6 +4482,1350 @@
       "generatedAt": "2026-10-19T13:26:21.049Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the process by which plants make their own food?",
+      "choices": [
+        "Photosynthesis",
+        "Respiration",
+        "Fermentation",
+        "Transpiration"
+      ],
+      "answerIndex": 0,
+      "solution": "Plants make their own food through the process of photosynthesis. Respiration is the process of taking in oxygen and releasing carbon dioxide, fermentation is a type of anaerobic respiration, and transpiration is the loss of water from plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे अपना भोजन किस प्रक्रिया द्वारा बनाते हैं?",
+          "choices": [
+            "प्रकाश संश्लेषण",
+            "श्वसन",
+            "लैक्टिक अपचयन",
+            "वाष्पोत्सर्जन"
+          ],
+          "solution": "पौधे अपना भोजन प्रकाश संश्लेषण की प्रक्रिया द्वारा बनाते हैं। श्वसन ऑक्सीजन लेने और कार्बन डाइऑक्साइड छोड़ने की प्रक्रिया है, लैक्टिक अपचयन एक प्रकार का अवायवीय श्वसन है, और वाष्पोत्सर्जन पौधों से जल के नुकसान की प्रक्रिया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतींनी आपले खाद्य तयार करण्याचा प्रक्रिया काय आहे?",
+          "choices": [
+            "प्रकाशसंश्लेषण",
+            "श्वसन",
+            "अणुश्वसन",
+            "वाष्पोत्सर्जन"
+          ],
+          "solution": "वनस्पती आपले खाद्य प्रकाशसंश्लेषण या प्रक्रियेद्वारे तयार करतात. श्वसन ही ऑक्सिजन घेण्याची आणि कार्बन डायऑक्साइड बाहेर काढण्याची प्रक्रिया आहे, अणुश्वसन हे अनॉक्सिक श्वसनाचे एक प्रकार आहे आणि वाष्पोत्सर्जन ही वनस्पतींमधून पाणी गमावण्याची प्रक्रिया आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses photosynthesis with respiration",
+        "Confuses photosynthesis with fermentation",
+        "Confuses photosynthesis with transpiration"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning for the distractors are accurate and reflect common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Activity 12.5: Let us classify"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?",
+            "Activity 12.8: Let us trace and link"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.6 What Happens to Waste in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason elephants enter human settlements?",
+      "choices": [
+        "To find shelter",
+        "To find food",
+        "To escape predators",
+        "To find water"
+      ],
+      "answerIndex": 1,
+      "solution": "Elephants enter human settlements mainly to find food when their natural environment lacks sufficient resources. They often seek crops like bananas and sugarcane when vegetation and water become scarce. Shelter and escaping predators are not primary reasons, and water is usually found in their natural habitats.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मुख्य कारण क्या है जिसके कारण हाथी मानव बस्तियों में प्रवेश करते हैं?",
+          "choices": [
+            "शरण खोजने के लिए",
+            "भोजन खोजने के लिए",
+            "शिकारियों से भागने के लिए",
+            "पानी खोजने के लिए"
+          ],
+          "solution": "हाथी मुख्य रूप से अपने प्राकृतिक वातावरण में संसाधनों की कमी के कारण मानव बस्तियों में प्रवेश करते हैं। जब वनस्पति और पानी कम हो जाते हैं तो वे कभी-कभी केले और गन्ने जैसी फसलों की तलाश में रहते हैं। शरण और शिकारियों से भागना मुख्य कारण नहीं हैं, और पानी आमतौर पर उनके प्राकृतिक आवास में पाया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुख्य कारण काय आहे ज्यामुळे हाडक्यांना माणसांच्या वस्तीत प्रवेश करावा लागतो?",
+          "choices": [
+            "शियारा शोधण्यासाठी",
+            "खाद्य शोधण्यासाठी",
+            "शिकारींपासून बचावण्यासाठी",
+            "पाणी शोधण्यासाठी"
+          ],
+          "solution": "हाडक्यांना माणसांच्या वस्तीत प्रवेश करावा लागतो कारण त्यांच्या प्राकृतिक वातावरणात पुरेसे संसाधन नसतात. जेव्हा वनस्पती आणि पाणी उपलब्ध नसतात तेव्हा ते बनाना आणि गवताचे शेत शोधतात. शियारा आणि शिकारींपासून बचावणे हे मुख्य कारण नसते आणि पाणी त्यांच्या प्राकृतिक वातावरणात असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for wildlife concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the main reason for elephant movement",
+        null,
+        "Confuses the main reason for elephant movement",
+        "Confuses the main reason for elephant movement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the main reason elephants enter human settlements as seeking food, as supported by the explanation provided. The other options are plausible but not the primary reason according to the passage.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Our Surroundings?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Activity 12.1: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.2 Who All Live Together in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of a mutualistic relationship?",
+      "choices": [
+        "Orchids growing on trees",
+        "Ticks feeding on dogs",
+        "Frogs eating insects",
+        "Birds eating seeds"
+      ],
+      "answerIndex": 0,
+      "solution": "Mutualism is a relationship where both organisms benefit. Orchids growing on trees get physical support, and the tree is not affected, which fits the definition of mutualism. Ticks feeding on dogs harm the dog, so it is not mutualistic. Frogs eating insects is a predator-prey relationship. Birds eating seeds can be commensalism or predation, not mutualism.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक सहभोजी संबंध का उदाहरण है?",
+          "choices": [
+            "पेड़ों पर बरगद के बढ़ना",
+            "कुत्तों पर क्षुद्रजीवों का खाना",
+            "मेंढक के कीटों को खाना",
+            "पक्षियों के बीज खाना"
+          ],
+          "solution": "सहभोजिता एक ऐसा संबंध है जहां दोनों जीव लाभान्वित होते हैं। बरगद के पेड़ों पर बढ़ने में भौतिक समर्थन मिलता है और पेड़ को कोई प्रभाव नहीं पड़ता, जो सहभोजिता के परिभाषा के अनुरूप है। कुत्तों पर क्षुद्रजीवों का खाना कुत्ते को नुकसान पहुंचाता है, इसलिए यह सहभोजिता नहीं है। मेंढक के कीटों को खाना एक शिकार-शिकारी संबंध है। पक्षियों के बीज खाना सहभोजिता या शिकारी संबंध हो सकता है, लेकिन सहभोजिता नहीं है।",
+          "imageAlt": "एक आरेख जो बरगद और पेड़ के बीच सहभोजिता को दर्शाता है।",
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option (1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अन्योन्याश्रयी संबंधाचे उदाहरण आहे?",
+          "choices": [
+            "वृक्षांवर वास्ते वाढणे",
+            "कुत्र्यांवर टिक्स खाणे",
+            "माकडांनी कीटकांचे खाणे",
+            "बर्ड्सनी बीजांचे खाणे"
+          ],
+          "solution": "अन्योन्याश्रयी संबंध हा एक असा संबंध आहे ज्यामध्ये दोन्ही सजीव फायदा करतात. वृक्षांवर वास्ते वाढतात आणि वृक्षाला कोणताही फायदा झालेला नसतो, जे अन्योन्याश्रयी संबंधाच्या व्याख्येस अनुरूप आहे. कुत्र्यांवर टिक्स खातात आणि कुत्र्याला नुकसान होते, म्हणून ते अन्योन्याश्रयी नसते. माकडांनी कीटकांचे खाणे हा शिकारी-शिकारी संबंध आहे. बर्ड्सनी बीजांचे खाणे अन्योन्याश्रयी असू शकते किंवा शिकारी-शिकारी संबंध असू शकते, परंतु अन्योन्याश्रयी नसते.",
+          "imageAlt": "वास्ते आणि वृक्षांमधील अन्योन्याश्रयी संबंध दर्शविणारा आकृती.",
+          "critique": "The translation accurately preserves the meaning, technical terms, and structure of the original question. The correct answer (option 1) is in the same position, and all distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing mutualism between an orchid and a tree.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 20,
+              "y": 30,
+              "size": 15,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ]
+            },
+            {
+              "part": "barMagnet",
+              "x": 70,
+              "y": 30,
+              "size": 15,
+              "labels": [
+                "north",
+                "south"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 50,
+              "y": 50,
+              "label": "mutualism"
+            }
+          ]
+        },
+        "labels": {
+          "incidentRay": {
+            "en": "Incident ray",
+            "hi": "आपतित किरण",
+            "mr": "अवलंबित किरण"
+          },
+          "reflectedRay": {
+            "en": "Reflected ray",
+            "hi": "परावर्तित किरण",
+            "mr": "प्रतिबिंबित किरण"
+          },
+          "normal": {
+            "en": "Normal",
+            "hi": "अभिलंब",
+            "mr": "सामान्य"
+          },
+          "north": {
+            "en": "North pole",
+            "hi": "उत्तरी ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South pole",
+            "hi": "दक्षिणी ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          },
+          "mutualism": {
+            "en": "Mutualism",
+            "hi": "सहभोजिता",
+            "mr": "अन्योन्याश्रयी"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses parasitism with mutualism",
+        "Identifies parasitism instead of mutualism",
+        "Recognizes predation instead of mutualism"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as orchids growing on trees is a classic example of mutualism. The author's solution is accurate, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.7 How Does One Change Lead to Another?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.8 How Do Interactions Maintain",
+            "Balance in Ecosystems?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.9 What Are the Benefits of an Ecosystem?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a forest is cleared for construction, what is the most likely effect on the animals living there?",
+      "choices": [
+        "They will adapt easily to the new environment",
+        "They will move to a different habitat",
+        "They will grow stronger and healthier",
+        "They will not be affected"
+      ],
+      "answerIndex": 1,
+      "solution": "If a forest is cleared for construction, animals will be forced to leave their current environment because their habitat is no longer available. Moving to a different habitat is a natural response to losing a home. Adapting easily, growing stronger, and not being affected are not typical outcomes when a habitat is destroyed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि निर्माण के लिए एक वन को साफ कर दिया जाता है, तो वहाँ रहने वाले जानवरों पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "वे नए वातावरण में आसानी से अनुकूलित हो जाएंगे",
+            "वे एक अलग आवास में चले जाएंगे",
+            "वे मजबूत और स्वस्थ हो जाएंगे",
+            "वे प्रभावित नहीं होंगे"
+          ],
+          "solution": "यदि निर्माण के लिए एक वन को साफ कर दिया जाता है, तो जानवरों को अपने वर्तमान वातावरण छोड़ने के लिए मजबूर कर दिया जाएगा क्योंकि उनका आवास अब उपलब्ध नहीं है। एक अलग आवास में जाना घर खोने के बाद एक प्राकृतिक प्रतिक्रिया है। आसानी से अनुकूलित होना, मजबूत होना और प्रभावित न होना आवास के नष्ट होने पर सामान्य परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (1), and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका जंगलाची बांधकामासाठी नीट केली जाईल, तर त्या जंगलात राहणाऱ्या प्राण्यांवर सर्वात जास्त परिणाम काय असेल?",
+          "choices": [
+            "ते नवीन वातावरणात सहज अनुकूलित होतील",
+            "ते वेगळ्या निवासस्थानात जातील",
+            "ते शक्तिशाली आणि आरोग्यवान होतील",
+            "त्यांना कोणताही परिणाम होणार नाही"
+          ],
+          "solution": "जर एका जंगलाची बांधकामासाठी नीट केली जाईल, तर प्राण्यांना त्यांच्या वर्तमान वातावरणापासून बाहेर काढले जाईल कारण त्यांचे निवासस्थान आता उपलब्ध राहणार नाही. वेगळ्या निवासस्थानात जाणे हे घर गमावल्यानंतर प्राकृतिक प्रतिक्रिया आहे. सहज अनुकूलित होणे, शक्तिशाली आणि आरोग्यवान होणे आणि कोणताही परिणाम होणार नाही हे निवासस्थान नष्ट होण्यानंतर सामान्य निकाल नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes animals can adapt without moving",
+        null,
+        "Believes animals will not be affected by habitat loss",
+        "Believes animals will not be affected by habitat loss"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as clearing a forest destroys the natural habitat, forcing animals to move. The reasoning in the solution is sound and aligns with the author's key. All distractors reflect common misconceptions about animal adaptation and habitat loss.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Our Surroundings?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Activity 12.1: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.2 Who All Live Together in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a food chain, which organism is at the first trophic level?",
+      "choices": [
+        "Carnivore",
+        "Herbivore",
+        "Omnivore",
+        "Producer"
+      ],
+      "answerIndex": 3,
+      "solution": "Producers, like plants, are at the first trophic level because they make their own food. Carnivores, herbivores, and omnivores are all consumers and occupy higher trophic levels.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक खाद्य श्रृंखला में, कौन-सा जीव प्रथम पोषण स्तर पर होता है?",
+          "choices": [
+            "मांसाहारी",
+            "शाकाहारी",
+            "सर्वाहारी",
+            "उत्पादक"
+          ],
+          "solution": "उत्पादक, जैसे पौधे, प्रथम पोषण स्तर पर होते हैं क्योंकि वे अपना भोजन स्वयं बनाते हैं। मांसाहारी, शाकाहारी और सर्वाहारी सभी उपभोक्ता होते हैं और उच्च पोषण स्तर ले लेते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in Indian science education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खाद्य परिपथात, पहिल्या पोषण स्तरावर कोणता सजीव असतो?",
+          "choices": [
+            "मांसाहारी",
+            "शाकाहारी",
+            "सर्वाहारी",
+            "उत्पादक"
+          ],
+          "solution": "उत्पादक, जसे की वनस्पती, पहिल्या पोषण स्तरावर असतात कारण ते स्वतः आपले खाद्य तयार करतात. मांसाहारी, शाकाहारी आणि सर्वाहारी सर्वत्र उपभोक्ते असून उच्च पोषण स्तरांवर असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the trophic level of consumers with producers",
+        "Confuses the trophic level of consumers with producers",
+        "Confuses the trophic level of consumers with producers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the scientific understanding of trophic levels. Producers are indeed at the first trophic level, while all other options are consumers.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Activity 12.5: Let us classify"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?",
+            "Activity 12.8: Let us trace and link"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.6 What Happens to Waste in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best describes the relationship between a habitat's biotic and abiotic components?",
+      "choices": [
+        "Biotic components depend on abiotic components for survival.",
+        "Abiotic components are not affected by biotic components.",
+        "Biotic components are more important than abiotic components.",
+        "Abiotic components can exist independently of biotic components."
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that biotic components depend on abiotic components for survival. This is because living organisms require non-living resources like water, sunlight, and soil to live. The other options are incorrect because abiotic components are influenced by biotic factors, biotic components are not more important, and abiotic components cannot exist independently of biotic ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक आवास के जैविक एवं अजैविक घटकों के बीच संबंध का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "जैविक घटक अपने जीवित रहने के लिए अजैविक घटकों पर निर्भर करते हैं।",
+            "अजैविक घटक जैविक घटकों से प्रभावित नहीं होते हैं।",
+            "जैविक घटक अजैविक घटकों की तुलना में अधिक महत्वपूर्ण होते हैं।",
+            "अजैविक घटक जैविक घटकों के बिना स्वतंत्र रूप से अस्तित्व में रह सकते हैं।"
+          ],
+          "solution": "सही उत्तर यह है कि जैविक घटक अपने जीवित रहने के लिए अजैविक घटकों पर निर्भर करते हैं। इसका कारण यह है कि जीवित जीवों को जल, सूर्य के प्रकाश और मिट्टी जैसे अजैविक संसाधनों की आवश्यकता होती है। अन्य विकल्प गलत हैं क्योंकि अजैविक घटक जैविक कारकों द्वारा प्रभावित होते हैं, जैविक घटक अधिक महत्वपूर्ण नहीं होते हैं, और अजैविक घटक जैविक घटकों के बिना स्वतंत्र रूप से अस्तित्व में नहीं रह सकते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक जीवनावर आणि अजीवन घटकांच्या संबंधाचे उत्तम वर्णन करते?",
+          "choices": [
+            "जीवन घटकांना जीवनावर घटकांवर अवलंबून राहण्याची आवश्यकता असते.",
+            "जीवनावर घटकांचा जीवन घटकांवर प्रभाव पडत नाही.",
+            "जीवन घटक जीवनावर घटकांपेक्षा जास्त महत्वाचे असतात.",
+            "जीवनावर घटक जीवन घटकांशिवाय स्वतंत्रपणे असू शकतात."
+          ],
+          "solution": "सही उत्तर हे आहे की जीवन घटकांना जीवनावर घटकांवर अवलंबून राहण्याची आवश्यकता असते. कारण जीव जीवनावर घटकांच्या सारख्या अजीवन वस्तूंच्या आवश्यकता भागवतात जसे की पाणी, सूर्यप्रकाश आणि माती. इतर विकल्प चुकीचे आहेत कारण जीवनावर घटकांवर जीवन घटकांचा प्रभाव पडतो, जीवन घटक जीवनावर घटकांपेक्षा जास्त महत्वाचे नाहीत आणि जीवनावर घटक जीवन घटकांशिवाय स्वतंत्रपणे असू शकत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the roles of biotic and abiotic components.",
+        "Fails to recognize the interdependence between biotic and abiotic components.",
+        "Overemphasizes the importance of biotic components over abiotic ones and ignores their interdependence.','Believes that abiotic components do not depend on biotic components for their existence']}]}]}<tool_response>"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as biotic components depend on abiotic components for survival. The solution is sound and aligns with the correct reasoning. All distractors reflect common misconceptions about the interdependence of biotic and abiotic components.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Our Surroundings?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Activity 12.1: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.2 Who All Live Together in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following would most likely lead to an increase in the population of a particular fish in a pond?",
+      "choices": [
+        "More fish of the same kind are added",
+        "More predators are introduced",
+        "More food and space are available",
+        "More pollution is added"
+      ],
+      "answerIndex": 2,
+      "solution": "More food and space would help the fish population grow, as it provides the necessary resources for survival and reproduction. Adding more fish of the same kind could increase the population, but the question asks for what would lead to an increase, not an artificial addition. Introducing predators or pollution would likely reduce the population.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक नदी में एक विशेष मछली की जनसंख्या में वृद्धि के लिए अधिक संभावना होगी?",
+          "choices": [
+            "उसी प्रकार की अधिक मछली जोड़ी जाती है",
+            "अधिक प्राकृतिक शिकारी जोड़े जाते हैं",
+            "अधिक भोजन और स्थान उपलब्ध होते हैं",
+            "अधिक प्रदूषण जोड़ा जाता है"
+          ],
+          "solution": "अधिक भोजन और स्थान मछली की जनसंख्या के विकास में मदद करता है, क्योंकि यह जीवित रहने और प्रजनन के लिए आवश्यक संसाधन प्रदान करता है। उसी प्रकार की अधिक मछली जोड़ना जनसंख्या को बढ़ा सकता है, लेकिन प्रश्न यह पूछता है कि क्या जनसंख्या में वृद्धि के लिए ले जाएगा, न कि कृत्रिम जोड़। प्राकृतिक शिकारी या प्रदूषण के जोड़ने से जनसंख्या कम हो सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains option (3) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक निश्चित मासा असलेल्या तलावात लोकसंख्या वाढीस प्रोत्साहन देईल?",
+          "choices": [
+            "त्याच जातीचे अधिक मासे जोडले जातात",
+            "अधिक शिकारी जोडल्या जातात",
+            "अधिक अन्न आणि जागा उपलब्ध असतात",
+            "अधिक अपशिष्ट जोडले जाते"
+          ],
+          "solution": "अधिक अन्न आणि जागा मासांच्या लोकसंख्येच्या वाढीस मदत करते, कारण ते जीवनासाठी आणि प्रजोत्पादनासाठी आवश्यक संसाधन प्रदान करतात. त्याच जातीचे अधिक मासे जोडणे लोकसंख्या वाढवू शकते, परंतु प्रश्नात वाढीस प्रोत्साहन देणारे निर्णय विचारले जात आहे, नाहीतर ताबडतोब जोडलेले. शिकारी किंवा अपशिष्ट जोडल्याने लोकसंख्या घटण्याची शक्यता असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks adding more of the same species is the main cause",
+        "Thinks introducing predators would help the population grow",
+        null,
+        "Thinks pollution would help the population grow"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as more food and space directly support population growth. The other options are either counterproductive (predators, pollution) or represent artificial intervention (adding more fish). The author's reasoning aligns with ecological principles.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "Probe and ponder"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Our Surroundings?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.1 How Do We Experience and Interpret",
+            "Activity 12.1: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.2 Who All Live Together in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a large number of migratory birds stop coming to a region, what is the most likely outcome?",
+      "choices": [
+        "More insects will be present",
+        "More plants will grow",
+        "More frogs will be found",
+        "More predators will be seen"
+      ],
+      "answerIndex": 0,
+      "solution": "Migratory birds often feed on insects, so their absence would reduce the number of insects being eaten, leading to an increase in insect populations. Other options, such as more plants growing or more frogs or predators being seen, are not directly linked to the removal of birds from the ecosystem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक क्षेत्र में बहुत सारे प्रवासी पक्षी नहीं आते, तो सबसे संभावित परिणाम क्या होगा?",
+          "choices": [
+            "अधिक कीट मौजूद होंगे",
+            "अधिक पौधे उगेंगे",
+            "अधिक बिल्लियां पाई जाएंगी",
+            "अधिक शिकारी देखे जाएंगे"
+          ],
+          "solution": "प्रवासी पक्षी अक्सर कीटों पर खाते हैं, इसलिए उनकी अनुपस्थिति कीटों के खाए जाने की संख्या को कम कर देगी, जिसके परिणामस्वरूप कीट आबादी में वृद्धि होगी। अन्य विकल्प, जैसे पौधों के अधिक उगने या अधिक बिल्लियों या शिकारियों के देखे जाने, पक्षियों के पारिस्थितिकी तंत्र से हटाए जाने से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terms. The correct answer (option 1) is in the same position as in the English version. All distractors remain incorrect in the Hindi context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका प्रदेशात अत्यंत जास्त संख्येने प्रवासी पक्षी येणे बंद करत असतील, तर त्याचा सर्वात शक्य निकाल काय असेल?",
+          "choices": [
+            "अधिक कीटक असतील",
+            "अधिक वनस्पती वाढतील",
+            "अधिक बिडक्या दिसतील",
+            "अधिक शिकारी दिसतील"
+          ],
+          "solution": "प्रवासी पक्षी अक्सर कीटकांवर आहार घेतात, म्हणून त्यांच्या अनुपस्थितीमुळे कीटकांवर खाल्ल्याची संख्या घटेल, ज्यामुळे कीटकांच्या लोकसंख्येत वाढ होईल. इतर विकल्प, जसे की अधिक वनस्पती वाढतील किंवा अधिक बिडक्या किंवा शिकारी दिसतील, हे पक्ष्यांच्या पर्यावरणातून निघून जाण्याशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi ecological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to recognize the role of birds in controlling pests",
+        "Assumes a direct effect on plant growth without evidence",
+        "Misinterprets the relationship between predators and prey"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The reasoning is sound and aligns with ecological principles. The correct answer is 0, as migratory birds typically control insect populations, and their absence would lead to an increase in insects.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.7 How Does One Change Lead to Another?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.8 How Do Interactions Maintain",
+            "Balance in Ecosystems?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.9 What Are the Benefits of an Ecosystem?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an ecosystem, if the number of producers decreases, what could happen to the population of decomposers?",
+      "choices": [
+        "It would increase",
+        "It would decrease",
+        "It would remain the same",
+        "It would become zero"
+      ],
+      "answerIndex": 1,
+      "solution": "Producers provide organic matter that decomposers break down. If the number of producers decreases, less organic matter is available, so the decomposer population would decrease. The other options are incorrect because they do not reflect the relationship between producers and decomposers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पारिस्थितिक तंत्र में, यदि उत्पादकों की संख्या कम हो जाती है, तो अपघटकों की जनसंख्या पर क्या प्रभाव पड़ सकता है?",
+          "choices": [
+            "इसकी संख्या बढ़ जाएगी",
+            "इसकी संख्या कम हो जाएगी",
+            "इसकी संख्या वही रहेगी",
+            "इसकी संख्या शून्य हो जाएगी"
+          ],
+          "solution": "उत्पादक अपघटकों द्वारा अपघटित किए जाने वाले कार्बनिक पदार्थ प्रदान करते हैं। यदि उत्पादकों की संख्या कम हो जाती है, तो कम कार्बनिक पदार्थ उपलब्ध होते हैं, इसलिए अपघटकों की जनसंख्या कम हो जाएगी। अन्य विकल्प गलत हैं क्योंकि वे उत्पादकों और अपघटकों के बीच संबंध को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पर्यावरणात, जर उत्पादकांची संख्या कमी होते, तर विघटकांची लोकसंख्या काय होऊ शकते?",
+          "choices": [
+            "ती वाढेल",
+            "ती कमी होईल",
+            "ती तेवढीच राहील",
+            "ती शून्य होईल"
+          ],
+          "solution": "उत्पादक विघटकांना अहार देणारे कार्बनिक पदार्थ पुरवतात. जर उत्पादकांची संख्या कमी होत असेल तर कमी कार्बनिक पदार्थ उपलब्ध होईल, म्हणून विघटकांची लोकसंख्या कमी होईल. इतर विकल्प अयोग्य आहेत कारण ते उत्पादक आणि विघटक यांच्यातील संबंध दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. The terms used are standard in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of decomposers with producers",
+        null,
+        "Incorrectly assumes decomposers are independent of producers",
+        "Assumes decomposers are not affected by producers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a decrease in producers leads to less organic matter for decomposers, resulting in a decrease in their population. The reasoning aligns with ecological principles.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Activity 12.5: Let us classify"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?",
+            "Activity 12.8: Let us trace and link"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.6 What Happens to Waste in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What can be concluded about the importance of maintaining biodiversity in an ecosystem?",
+      "choices": [
+        "It prevents natural disasters",
+        "It ensures a stable environment",
+        "It increases human population",
+        "It reduces the need for farming"
+      ],
+      "answerIndex": 1,
+      "solution": "Maintaining biodiversity ensures a stable environment because diverse species contribute to ecological balance and resilience. Other options are incorrect because biodiversity does not directly prevent natural disasters, increase human population, or reduce the need for farming.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पारिस्थितिक तंत्र में जैव विविधता के बनाए रखने के महत्व के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह प्राकृतिक आपदाओं को रोकता है",
+            "यह एक स्थिर वातावरण सुनिश्चित करता है",
+            "यह मनुष्य जनसंख्या को बढ़ाता है",
+            "यह कृषि की आवश्यकता को कम करता है"
+          ],
+          "solution": "जैव विविधता के बनाए रखने से एक स्थिर वातावरण सुनिश्चित होता है क्योंकि विविध प्रजातियाँ पारिस्थितिक संतुलन और प्रतिरोधक क्षमता में योगदान देती हैं। अन्य विकल्प गलत हैं क्योंकि जैव विविधता प्राकृतिक आपदाओं को सीधे रोकती नहीं है, मनुष्य जनसंख्या को बढ़ाती नहीं है, या कृषि की आवश्यकता को कम नहीं करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पर्यावरणात जैवविविधता बरोबर ठेवण्याच्या महत्त्वाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते प्राकृतिक आपत्ती रोखते",
+            "ते स्थिर वातावरणाची खात्री देते",
+            "ते मानव लोकसंख्या वाढवते",
+            "ते शेतीची आवश्यकता कमी करते"
+          ],
+          "solution": "जैवविविधता बरोबर ठेवणे स्थिर वातावरणाची खात्री देते कारण विविध प्राणी आणि वनस्पती आर्थिक संतुलन आणि प्रतिकार क्षमता देतात. इतर विकल्प चुकीचे आहेत कारण जैवविविधता प्राकृतिक आपत्ती थांबवत नाही, मानव लोकसंख्या वाढवत नाही किंवा शेतीची आवश्यकता कमी करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the role of biodiversity in disaster prevention",
+        null,
+        "Assumes a direct impact on human population without evidence",
+        "Misunderstands the relationship between biodiversity and farming"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as biodiversity contributes to a stable environment through ecological balance. The other options represent common misconceptions about biodiversity.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.7 How Does One Change Lead to Another?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.8 How Do Interactions Maintain",
+            "Balance in Ecosystems?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 13,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.9 What Are the Benefits of an Ecosystem?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a forest ecosystem, if the number of decomposers increases, what effect would this have on the availability of nutrients for plants?",
+      "choices": [
+        "It would decrease",
+        "It would increase",
+        "It would remain the same",
+        "It would cause nutrient depletion"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It would increase' because decomposers break down organic matter and release nutrients back into the soil, making them available for plants. 'It would decrease' is incorrect as decomposers help enrich the soil. 'It would remain the same' is incorrect because the role of decomposers directly affects nutrient availability. 'It would cause nutrient depletion' is incorrect as decomposers contribute to nutrient cycling, not depletion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वन ईकोसिस्टम में, यदि अपघटकों की संख्या बढ़ जाती है, तो यह पौधों के लिए पोषक तत्वों की उपलब्धता पर क्या प्रभाव डालेगा?",
+          "choices": [
+            "यह कम हो जाएगा",
+            "यह बढ़ जाएगा",
+            "यह समान रहेगा",
+            "यह पोषक तत्व के निर्माण के कारण होगा"
+          ],
+          "solution": "सही उत्तर 'यह बढ़ जाएगा' है क्योंकि अपघटक कार्बनिक पदार्थ को तोड़ते हैं और उन पोषक तत्वों को मिट्टी में वापस छोड़ते हैं, जो पौधों के लिए उपलब्ध होते हैं। 'यह कम हो जाएगा' गलत है क्योंकि अपघटक मिट्टी को समृद्ध बनाते हैं। 'यह समान रहेगा' गलत है क्योंकि अपघटकों की भूमिका सीधे रूप से पोषक तत्वों की उपलब्धता को प्रभावित करती है। 'यह पोषक तत्व के निर्माण के कारण होगा' गलत है क्योंकि अपघटक पोषक तत्व चक्र के लिए योगदान देते हैं, न कि निर्माण के लिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वन पर्यावरणात, जर अपघटकांची संख्या वाढली, तर वनस्पतींसाठी पोषक द्रव्यांच्या उपलब्धतेवर काय परिणाम होईल?",
+          "choices": [
+            "ते कमी होईल",
+            "ते वाढेल",
+            "ते अचल राहील",
+            "ते पोषक द्रव्यांच्या निर्मूलनाचा कारण होईल"
+          ],
+          "solution": "सही उत्तर 'ते वाढेल' आहे कारण अपघटक जैविक पदार्थ विघटित करतात आणि त्यांनी पोषक द्रव्यांना मातीत परत देतात, जेणेकरून ते वनस्पतींसाठी उपलब्ध होतात. 'ते कमी होईल' चूक आहे कारण अपघटक मातीची उपयुक्तता वाढवतात. 'ते अचल राहील' चूक आहे कारण अपघटकांची भूमिका पोषक द्रव्यांच्या उपलब्धतेवर थेट परिणाम करते. 'ते पोषक द्रव्यांच्या निर्मूलनाचा कारण होईल' चूक आहे कारण अपघटक पोषक द्रव्यांच्या चक्रीकरणासाठी योगदान देतात, निर्मूलनासाठी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of decomposers with that of predators",
+        null,
+        "Misunderstands the nutrient cycle",
+        "Overlooks the role of decomposers in soil health"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the scientific understanding of decomposers' role in nutrient cycling. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.3 Does Every Organism in a Community",
+            "Activity 12.3: Let us read"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Among Organisms and their Surroundings?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Activity 12.4: Let us relate and identify"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important for decomposers to break down dead matter in an ecosystem?",
+      "choices": [
+        "To provide energy to plants",
+        "To reduce the number of consumers",
+        "To prevent the spread of diseases",
+        "To recycle nutrients back into the soil"
+      ],
+      "answerIndex": 3,
+      "solution": "Decomposers break down dead matter and return nutrients to the soil, which plants can use to grow. This process is crucial for the continuous flow of nutrients in an ecosystem. The other options are not the main reasons for decomposition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पारिस्थितिक तंत्र में मृत पदार्थ के अपघटन के लिए अपघटकों के अपघटन क्यों महत्वपूर्ण है?",
+          "choices": [
+            "पौधों को ऊर्जा प्रदान करना",
+            "उपभोक्ताओं की संख्या कम करना",
+            "रोगों के फैलाव को रोकना",
+            "पोषक तत्वों को मिट्टी में वापस चक्रीकृत करना"
+          ],
+          "solution": "अपघटक मृत पदार्थ के अपघटन करते हैं और पोषक तत्वों को मिट्टी में वापस ले आते हैं, जिनका पौधे उगने के लिए उपयोग कर सकते हैं। यह प्रक्रिया पारिस्थितिक तंत्र में पोषक तत्वों के लगातार प्रवाह के लिए महत्वपूर्ण है। अन्य विकल्प अपघटन के मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकोसिस्टममध्ये मृत पदार्थ विघटित करणे हे विच्छेदकांसाठी महत्वाचे का आहे?",
+          "choices": [
+            "वनस्पतींना ऊर्जा पुरविणे",
+            "उपभोक्तांची संख्या कमी करणे",
+            "रोगांच्या पसरण्याचा अंत करणे",
+            "पोषक द्रव्ये जमीनात परत वापरणे"
+          ],
+          "solution": "विच्छेदक मृत पदार्थ विघटित करतात आणि पोषक द्रव्ये जमीनात परत जातात, जेणेकरून वनस्पती वाढू शकतात. हा प्रक्रिया एकोसिस्टममध्ये पोषक द्रव्यांच्या सतत प्रवाहासाठी निर्णायक आहे. इतर विकल्प मृत पदार्थ विघटनाचे मुख्य कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of decomposers",
+        "Confuses the function of decomposers with other organisms",
+        "Believes decomposition prevents disease",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as decomposers recycle nutrients back into the soil, which is essential for ecosystem function. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.4 What Are the Different Types of Interactions",
+            "Activity 12.5: Let us classify"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.5 Who Eats Whom?",
+            "Activity 12.8: Let us trace and link"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu112.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: — How Nature Works in Harmony",
+            "12.6 What Happens to Waste in Nature?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T03:08:20.916Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,1036 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 2 — Mathematical Methods",
+  "name": "Mathematical Methods",
+  "slug": "balbharati-physics-11-mathematical-methods",
+  "summary": "This chapter introduces mathematical tools used in physics, such as vectors, scalars, and trigonometry.",
+  "position": 2,
+  "source": "generated against Balbharati Physics, Class 11, chapter 2 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 2 - गणितीय विधियाँ",
+      "summary": "इस अध्याय में भौतिकी में उपयोग किए जाने वाले गणितीय उपकरणों, जैसे सदिश, अदिश और त्रिकोणमिति का परिचय दिया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 2 - गणितीय पद्धती",
+      "summary": "हा अध्याय भौतिकीत वापरल्या जाणार्या गणितीय उपकरणांची ओळख करून देतो, जसे की सदिश, अदिश आणि त्रिकोणमिती."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T05:31:08.499Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the integral of sin x?",
+      "choices": [
+        "-cos x",
+        "cos x",
+        "sin x",
+        "-sin x"
+      ],
+      "answerIndex": 0,
+      "solution": "The integral of sin x is -cos x because the derivative of -cos x is sin x, which matches the original function. The other options are incorrect: the derivative of cos x is -sin x, the derivative of sin x is cos x, and the derivative of -sin x is -cos x.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "sin x का समाकलन क्या है?",
+          "choices": [
+            "-cos x",
+            "cos x",
+            "sin x",
+            "-sin x"
+          ],
+          "solution": "sin x का समाकलन -cos x होता है क्योंकि -cos x का अवकलज sin x होता है, जो मूल फलन के साथ मेल खाता है। अन्य विकल्प गलत हैं: cos x का अवकलज -sin x होता है, sin x का अवकलज cos x होता है, और -sin x का अवकलज -cos x होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "sin x चे समाकल किती आहे?",
+          "choices": [
+            "-cos x",
+            "cos x",
+            "sin x",
+            "-sin x"
+          ],
+          "solution": "sin x चे समाकल -cos x आहे कारण -cos x चा व्युत्पन्न sin x आहे, जो मूळ फंक्शनशी जुळतो. इतर विकल्प चूक आहेत: cos x चा व्युत्पन्न -sin x आहे, sin x चा व्युत्पन्न cos x आहे आणि -sin x चा व्युत्पन्न -cos x आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the integral of sin x with the derivative of sin x",
+        "Confuses the sign of the integral",
+        "Confuses with the integral of cos x, which is sin x, not -sin x"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The integral of sin x is indeed -cos x. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 44,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 45,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 46,
+          "pageStart": 39,
+          "pageEnd": 39,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of the scalar product of two vectors P and Q?",
+      "choices": [
+        "PQ sin θ",
+        "PQ tan θ",
+        "PQ cos θ",
+        "PQ cot θ"
+      ],
+      "answerIndex": 2,
+      "solution": "The scalar product of two vectors P and Q is calculated by multiplying their magnitudes and the cosine of the angle between them. This is a fundamental concept in vector mathematics. The other options involve sine, tangent, and cotangent, which are not part of the scalar product definition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो सदिशों P और Q के अदिश गुणन की परिभाषा क्या है?",
+          "choices": [
+            "PQ sin θ",
+            "PQ tan θ",
+            "PQ cos θ",
+            "PQ cot θ"
+          ],
+          "solution": "दो सदिशों P और Q का अदिश गुणन उनके परिमाणों के गुणन और उनके बीच के कोण के कोसाइन के गुणन के रूप में गणना की जाती है। यह सदिश गणित में एक मूलभूत अवधारणा है। अन्य विकल्प साइन, टैन और कोटैन में शामिल हैं, जो अदिश गुणन की परिभाषा में शामिल नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms like 'अदिश गुणन' (scalar product) and 'कोसाइन' (cosine) as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन सदिश P आणि Q च्या अदिश गुणाकाराची व्याख्या काय आहे?",
+          "choices": [
+            "PQ sin θ",
+            "PQ tan θ",
+            "PQ cos θ",
+            "PQ cot θ"
+          ],
+          "solution": "दोन सदिश P आणि Q च्या अदिश गुणाकाराची गणना त्यांच्या परिमाणांच्या गुणाकाराने आणि त्यांच्यामधील कोनाच्या कोसाइन च्या गुणाकाराने केली जाते. हे सदिश गणितातील मूलभूत संकल्पना आहे. इतर विकल्पांमध्ये साइन, टॅन आणि कॉट असतात, जे अदिश गुणाकाराच्या व्याख्येचा भाग नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for vector mathematics.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses scalar product with vector product",
+        "Misunderstands trigonometric functions",
+        null,
+        "Confuses scalar product with cotangent due to confusion between trigonometric functions in vector calculations"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the scalar product is defined as PQ cos θ. The other options correspond to common misconceptions, such as confusing scalar with vector product or misapplying trigonometric functions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 38,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 39,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 40,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a vector is multiplied by a scalar, what happens?",
+      "choices": [
+        "The direction of the vector changes",
+        "The magnitude of the vector changes",
+        "The vector becomes a scalar",
+        "The vector becomes a zero vector"
+      ],
+      "answerIndex": 1,
+      "solution": "When a vector is multiplied by a scalar, the magnitude of the vector changes. The direction remains the same if the scalar is positive, or it reverses if the scalar is negative. It does not become a scalar or a zero vector unless the scalar is zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सदिश को एक अदिश से गुणा किया जाता है, तो क्या होता है?",
+          "choices": [
+            "सदिश की दिशा बदल जाती है",
+            "सदिश का परिमाण बदल जाता है",
+            "सदिश एक अदिश बन जाता है",
+            "सदिश एक शून्य सदिश बन जाता है"
+          ],
+          "solution": "जब एक सदिश को एक अदिश से गुणा किया जाता है, तो सदिश का परिमाण बदल जाता है। यदि अदिश धनात्मक है तो दिशा समान रहती है, अन्यथा दिशा उलट जाती है। यह अदिश या शून्य सदिश तभी बन जाता है जब अदिश शून्य हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक वेक्टर स्कॅलर ने गुणला जातो, तर काय होते?",
+          "choices": [
+            "वेक्टरचा दिशा बदलतो",
+            "वेक्टरचा मापन बदलतो",
+            "वेक्टर एक स्कॅलर बनतो",
+            "वेक्टर शून्य वेक्टर बनतो"
+          ],
+          "solution": "जेव्हा एक वेक्टर स्कॅलर ने गुणला जातो तेव्हा वेक्टरचा मापन बदलतो. स्कॅलर धनात्मक असल्यास दिशा तीच राहते, ऋणात्मक असल्यास दिशा उलटते. जर स्कॅलर शून्य नसेल तर तो स्कॅलर किंवा शून्य वेक्टर बनत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for vectors and scalars.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses scalar multiplication with direction change",
+        null,
+        "Incorrectly states that the vector becomes a scalar",
+        "Confuses scalar multiplication with zero vector"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Multiplying a vector by a scalar changes its magnitude, and may reverse its direction if the scalar is negative. It does not become a scalar or a zero vector unless the scalar is zero.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 32,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 33,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 34,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If two vectors are added using the triangle law, what is the resultant vector?",
+      "choices": [
+        "The vector that completes the triangle from the starting point to the end point",
+        "The vector that is parallel to the triangle",
+        "The vector that is parallel to the triangle's base",
+        "The vector that connects the end of the second vector to the start of the first vector"
+      ],
+      "answerIndex": 0,
+      "solution": "The resultant vector in the triangle law of vector addition is represented by the third side of the triangle, drawn from the starting point of the first vector to the end point of the second vector. The correct option correctly describes this. The other options are incorrect as they do not align with the definition of the triangle law.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो सदिशों को त्रिभुज नियम द्वारा जोड़ा जाता है, तो परिणामी सदिश क्या होता है?",
+          "choices": [
+            "शुरूआती बिंदु से अंतिम बिंदु तक त्रिभुज को पूरा करने वाला सदिश",
+            "त्रिभुज के समांतर वाला सदिश",
+            "त्रिभुज के आधार के समांतर वाला सदिश",
+            "द्वितीय सदिश के अंत बिंदु को प्रथम सदिश के शुरूआती बिंदु से जोड़ने वाला सदिश"
+          ],
+          "solution": "त्रिभुज नियम द्वारा सदिश योग में परिणामी सदिश त्रिभुज के तीसरे पक्ष द्वारा दर्शाया जाता है, जो पहले सदिश के शुरूआती बिंदु से द्वितीय सदिश के अंतिम बिंदु तक खींचा जाता है। सही विकल्प इसका सही वर्णन करता है। अन्य विकल्प गलत हैं क्योंकि वे त्रिभुज नियम के परिभाषा के साथ मेल नहीं खाते।",
+          "imageAlt": "एक समतल दर्पण जिसमें आपतित किरण, परावर्तित किरण एवं अभिलंब है",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन सदिशांचा त्रिकोण कायद्याने जोडला जात असेल, तर परिणामी सदिश काय असेल?",
+          "choices": [
+            "सुरुवातीच्या बिंदूपासून अंतिम बिंदूपर्यंत त्रिकोण पूर्ण करणारा सदिश",
+            "त्रिकोणाशी समांतर असणारा सदिश",
+            "त्रिकोणाच्या तलावर समांतर असणारा सदिश",
+            "दुसऱ्या सदिशाच्या अंताला पहिल्या सदिशाच्या सुरुवातीला जोडणारा सदिश"
+          ],
+          "solution": "त्रिकोण कायद्यानुसार सदिश जोडण्यामध्ये परिणामी सदिश त्रिकोणाच्या तिसऱ्या बाजूने दर्शविला जातो, जो पहिल्या सदिशाच्या सुरुवातीपासून दुसऱ्या सदिशाच्या अंतापर्यंत असतो. योग्य विकल्प हे योग्यरित्या वर्णन करतो. इतर विकल्प त्रिकोण कायद्याच्या व्याख्येशी जुळत नसल्यामुळे अयोग्य आहेत.",
+          "imageAlt": "एक समतल दर्पण ज्यामध्ये आपतन किरण, परावर्तित किरण आणि सामान्य रेषा आहे",
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi textbooks. The meaning, options, and solution align perfectly with the original English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A plane mirror with incident ray, reflected ray, and normal",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {
+                "incidentRay": "A",
+                "reflectedRay": "B",
+                "normal": "N"
+              }
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Student confuses the direction of the resultant with the orientation of the triangle itself",
+        "Student thinks the resultant is parallel to the base of the triangle instead of the third side",
+        "Confuses the direction of the resultant vector in the triangle law"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is about the triangle law of vector addition, and the correct answer is option 0. The solution is sound and aligns with the standard definition. The distractors represent common misconceptions about the direction and orientation of the resultant vector.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 35,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 36,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 37,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the diagram, what does the arrow represent?",
+      "choices": [
+        "A scalar",
+        "A vector",
+        "A unit vector",
+        "A zero vector"
+      ],
+      "answerIndex": 1,
+      "solution": "The arrow represents a vector because it shows both magnitude and direction. A scalar has only magnitude, a unit vector has magnitude 1, and a zero vector has magnitude zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आरेख में, त стрелка क्या दर्शाता है?",
+          "choices": [
+            "एक अदिश",
+            "एक सदिश",
+            "एक इकाई सदिश",
+            "एक शून्य सदिश"
+          ],
+          "solution": "त्रिभुज एक सदिश को दर्शाता है क्योंकि यह परिमाण और दिशा दोनों दर्शाता है। एक अदिश केवल परिमाण होता है, एक इकाई सदिश का परिमाण 1 होता है और एक शून्य सदिश का परिमाण शून्य होता है।",
+          "imageAlt": "एक आरेख जिसमें एक सदिश को दर्शाने वाली त्रिभुज है",
+          "critique": "Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and solution are correctly translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आकृतीत, बाण काय प्रतिनिधित्व करतो?",
+          "choices": [
+            "एक अदिश",
+            "एक सदिश",
+            "एक एकक सदिश",
+            "शून्य सदिश"
+          ],
+          "solution": "बाण सदिश प्रतिनिधित्व करतो कारण तो मापांक आणि दिशा दोन्ही दर्शवतो. अदिश फक्त मापांक असतो, एकक सदिश च्या मापांक 1 असतो आणि शून्य सदिश च्या मापांक शून्य असतो.",
+          "imageAlt": "एक आकृती जी एक सदिश प्रतिनिधित्व करणारा बाण दर्शवते",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for vectors and scalars.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing an arrow representing a vector",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {
+                "incidentRay": "arrow",
+                "reflectedRay": "arrow",
+                "normal": "normal"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "arrow": {
+            "en": "arrow",
+            "hi": "त्रिभुज",
+            "mr": "बाण"
+          },
+          "normal": {
+            "en": "normal",
+            "hi": "सामान्य",
+            "mr": "सामान्य"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Incorrectly identifies the arrow as a scalar",
+        null,
+        "Incorrectly identifies the arrow as a unit vector",
+        "Incorrectly identifies the arrow as a zero vector"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The arrow in the diagram clearly represents a vector, as it conveys both magnitude and direction. The other options are incorrect because they fail to account for both attributes.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 32,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 33,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 34,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the angle between the vectors if they are acting in opposite directions?",
+      "choices": [
+        "0 degrees",
+        "90 degrees",
+        "180 degrees",
+        "270 degrees"
+      ],
+      "answerIndex": 2,
+      "solution": "When two vectors act in opposite directions, the angle between them is 180 degrees. This is because they point in exactly opposite directions, forming a straight line. The other options do not represent the scenario where vectors are in opposite directions. 0 degrees would mean they are in the same direction, 90 degrees would mean they are perpendicular, and 270 degrees is not a standard representation of opposite directions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि सदिश विपरीत दिशाओं में कार्य कर रहे हैं तो सदिशों के बीच कोण क्या है?",
+          "choices": [
+            "0 डिग्री",
+            "90 डिग्री",
+            "180 डिग्री",
+            "270 डिग्री"
+          ],
+          "solution": "जब दो सदिश विपरीत दिशाओं में कार्य करते हैं, तो उनके बीच कोण 180 डिग्री होता है। इसका कारण यह है कि वे ठीक विपरीत दिशाओं में इंगित करते हैं, जो एक सीधी रेखा बनाते हैं। अन्य विकल्प ऐसी स्थिति का प्रतिनिधित्व नहीं करते जहां सदिश विपरीत दिशाओं में होते हैं। 0 डिग्री का अर्थ है कि वे एक ही दिशा में हैं, 90 डिग्री का अर्थ है कि वे लंबवत हैं, और 270 डिग्री विपरीत दिशाओं के मानक प्रतिनिधित्व के रूप में उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सदिशांच्या दिशांमध्ये विरुद्ध दिशा असताना त्यांच्यातील कोन किती असतो?",
+          "choices": [
+            "0 अंश",
+            "90 अंश",
+            "180 अंश",
+            "270 अंश"
+          ],
+          "solution": "जेव्हा दोन सदिश विरुद्ध दिशेने कार्य करतात तेव्हा त्यांच्यातील कोन 180 अंश असतो. हे कारण ते तेजस्वी विरुद्ध दिशेने दाखवतात आणि एका सरळ रेषेचा निर्माण करतात. इतर विकल्प विरुद्ध दिशेच्या परिस्थितीला दर्शवत नाहीत. 0 अंश म्हणजे ते एकाच दिशेने असतात, 90 अंश म्हणजे ते लंब असतात आणि 270 अंश हा विरुद्ध दिशांच्या मानक प्रतिनिधित्वाचा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for vectors and angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks vectors in opposite directions have zero angle between them, which is incorrect as zero degrees means the vectors are in the same direction",
+        "Confuses perpendicular vectors with opposite vectors",
+        null,
+        "Confuses the angle between opposite vectors with a rotational direction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The angle between two vectors acting in opposite directions is indeed 180 degrees, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 35,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 36,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 37,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A force of 10 N is applied at an angle of 60° to a displacement of 5 m. What is the work done?",
+      "choices": [
+        "25 J",
+        "50 J",
+        "75 J",
+        "100 J"
+      ],
+      "answerIndex": 0,
+      "solution": "Work done is calculated as the scalar product of the force and displacement vectors. The formula is W = F × S × cos(θ). Here, F = 10 N, S = 5 m, and θ = 60°, so cos(60°) = 0.5. Therefore, W = 10 × 5 × 0.5 = 25 J. The other options are incorrect because they either use the wrong angle or miscalculate the scalar product.",
+      "checkExpr": "10*5*0.5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10 न्यूटन का बल 5 मीटर विस्थापन पर 60° के कोण पर लगाया जाता है। किया गया कार्य क्या है?",
+          "choices": [
+            "25 जूल",
+            "50 जूल",
+            "75 जूल",
+            "100 जूल"
+          ],
+          "solution": "किया गया कार्य बल एवं विस्थापन सदिशों के अदिश गुणनफल के रूप में गणना किया जाता है। सूत्र W = F × S × cos(θ) है। यहाँ, F = 10 न्यूटन, S = 5 मीटर, एवं θ = 60°, अतः cos(60°) = 0.5। अतः, W = 10 × 5 × 0.5 = 25 जूल। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत कोण का उपयोग करते हैं या अदिश गुणनफल की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 न्यूटनचा बल 60° कोनावर 5 मीटर विस्थापनावर लावला गेला आहे. कार्य किती होईल?",
+          "choices": [
+            "25 जे",
+            "50 जे",
+            "75 जे",
+            "100 जे"
+          ],
+          "solution": "कार्य केले जाते बल आणि विस्थापनाच्या स्कॅलर गुणाकाराच्या माध्यमातून. सूत्र आहे W = F × S × cos(θ). इथे, F = 10 न्यूटन, S = 5 मीटर, आणि θ = 60°, म्हणून cos(60°) = 0.5. म्हणून, W = 10 × 5 × 0.5 = 25 जे. इतर विकल्प अयोग्य आहेत कारण ते कोन चुकीचा वापर करतात किंवा स्कॅलर गुणाकार चुकीचा मोजतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses cos(0°) instead of cos(60°)",
+        "Multiplies F and S without considering the angle",
+        "Confuses the angle with 30°"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The work done is indeed 25 J, calculated using W = F × S × cos(θ). The distractors reflect common misconceptions such as using the wrong angle or ignoring the angle altogether.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 38,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 39,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 40,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a vector has zero magnitude, what is it called?",
+      "choices": [
+        "Unit vector",
+        "Position vector",
+        "Zero vector",
+        "Equal vector"
+      ],
+      "answerIndex": 2,
+      "solution": "A vector with zero magnitude is called a zero vector. It has no specific direction and is represented by a point rather than an arrow.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी सदिश का शून्य परिमाण है, तो इसे क्या कहा जाता है?",
+          "choices": [
+            "इकाई सदिश",
+            "स्थिति सदिश",
+            "शून्य सदिश",
+            "समान सदिश"
+          ],
+          "solution": "शून्य परिमाण वाला सदिश शून्य सदिश कहलाता है। इसकी कोई विशिष्ट दिशा नहीं होती और एक तीर के बजाय एक बिंदु द्वारा इसका प्रतिनिधित्व किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका सदिशाचा शून्य महत्त्व असल्यास त्याला काय म्हणतात?",
+          "choices": [
+            "एकक सदिश",
+            "स्थान सदिश",
+            "शून्य सदिश",
+            "समान सदिश"
+          ],
+          "solution": "शून्य महत्त्व असलेला सदिश शून्य सदिश म्हणतात. त्याला विशिष्ट दिशा नसते आणि त्याचे निरूपण तीराऐवजी बिंदूद्वारे केले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms for vectors.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses with unit vector",
+        "Confuses with position vector",
+        null,
+        "Confuses with equal vector"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The correct answer is 'Zero vector' and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 32,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 33,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 34,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Two vectors A and B are perpendicular to each other. If A = 2i + 3j and B = 4i - 2j, what is the scalar product of A and B?",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answerIndex": 0,
+      "solution": "The scalar product of two vectors is found by multiplying their corresponding components and summing them up. For A = 2i + 3j and B = 4i - 2j, the scalar product is (2×4) + (3×-2) = 8 - 6 = 2. Since the vectors are perpendicular, the scalar product should be zero, but the given vectors are not perpendicular. The calculation confirms the scalar product is 2. The other options are incorrect due to miscalculations or misunderstanding of the scalar product formula.",
+      "checkExpr": "2*4+3*(-2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो सदिश A और B एक दूसरे के लंबवत हैं। यदि A = 2i + 3j और B = 4i - 2j है, तो A और B का अदिश गुणन क्या है?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "दो सदिशों का अदिश गुणन उनके संगत घटकों को गुणा करके और उन्हें जोड़कर पाया जाता है। A = 2i + 3j और B = 4i - 2j के लिए, अदिश गुणन (2×4) + (3×-2) = 8 - 6 = 2 है। चूंकि सदिश लंबवत हैं, अदिश गुणन शून्य होना चाहिए, लेकिन दिए गए सदिश लंबवत नहीं हैं। गणना अदिश गुणन के मान 2 की पुष्टि करती है। अन्य विकल्प गणना त्रुटि या अदिश गुणन के सूत्र के गलत समझ के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन सदिश A आणि B एकमेकांना लंब आहेत. जर A = 2i + 3j आणि B = 4i - 2j असेल, तर A आणि B चा अदिश गुणाकार किती असेल?",
+          "choices": [
+            "2",
+            "4",
+            "6",
+            "8"
+          ],
+          "solution": "दोन सदिशांचा अदिश गुणाकार त्यांच्या अनुरूप घटकांच्या गुणाकाराची बेरीज करून मिळतो. A = 2i + 3j आणि B = 4i - 2j यांसाठी, अदिश गुणाकार (2×4) + (3×-2) = 8 - 6 = 2 असेल. कारण सदिश लंब आहेत, अदिश गुणाकार शून्य असावा, परंतु दिलेले सदिश लंब नाहीत. गणना अदिश गुणाकार 2 असल्याचे सिद्ध करते. इतर विकल्प गणनाच्या चूक किंवा अदिश गुणाकाराच्या सूत्राच्या अपूर्ण ज्ञानामुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for vectors and scalar product.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to subtract the second term correctly",
+        "Confuses the sign of the second component",
+        "Multiplies the components incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and arrives at the right answer. However, the author's statement that 'the vectors are perpendicular' is incorrect, as the scalar product is 2, not 0. This could confuse students about the definition of perpendicular vectors.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 38,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 39,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 40,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the scalar product of two vectors A and B is zero, what can be said about the angle between them?",
+      "choices": [
+        "The vectors are parallel",
+        "The vectors are anti-parallel",
+        "The vectors are perpendicular",
+        "3: The vectors are at an angle of 30 degrees"
+      ],
+      "answerIndex": 2,
+      "solution": "If the scalar product of two vectors is zero, the cosine of the angle between them must be zero, which means the angle is 90°. Therefore, the vectors are perpendicular. The other options are incorrect because they describe different relationships between vectors that do not result in a scalar product of zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो सदिशों A और B का अदिश गुणनफल शून्य है, तो उनके बीच कोण के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "सदिश समांतर हैं",
+            "सदिश विपरीत समांतर हैं",
+            "सदिश लंबवत हैं",
+            "सदिश 30 डिग्री के कोण पर हैं"
+          ],
+          "solution": "यदि दो सदिशों का अदिश गुणनफल शून्य है, तो उनके बीच कोण के कोसाइन का मान शून्य होना चाहिए, जिसका अर्थ है कि कोण 90° है। अतः सदिश लंबवत हैं। अन्य विकल्प गलत हैं क्योंकि वे सदिशों के अलग-अलग संबंधों का वर्णन करते हैं जो अदिश गुणनफल शून्य नहीं देते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन सदिश A आणि B चा अदिश गुणाकार शून्य असेल, तर त्यांच्यातील कोन म्हणजे काय?",
+          "choices": [
+            "सदिश समांतर असतात",
+            "सदिश विरुद्ध समांतर असतात",
+            "सदिश लंब असतात",
+            "सदिश 30 अंशाच्या कोनात असतात"
+          ],
+          "solution": "जर दोन सदिशांचा अदिश गुणाकार शून्य असेल, तर त्यांच्यातील कोनाचा कॉसाईन शून्य असेल, जे कोन 90° असल्याचे सूचित करते. त्यामुळे सदिश लंब असतात. इतर विकल्प चुकीचे आहेत कारण ते सदिशांमधील वेगवेगळ्या संबंधांचे वर्णन करतात जे अदिश गुणाकार शून्य निर्माण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes parallel vectors",
+        "Describes anti-parallel vectors",
+        null,
+        "A student might confuse the condition for a zero scalar product with a specific angle like 30 degrees, not realizing it must be 90 degrees for perpendicular vectors."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a zero scalar product implies the cosine of the angle is zero, which occurs at 90 degrees, making the vectors perpendicular. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 38,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 39,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 40,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Mathematical Methods"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T05:31:08.499Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

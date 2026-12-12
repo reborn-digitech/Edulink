@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:35:10.304Z",
+  "generatedAt": "2026-11-07T09:47:11.842Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1095,6 +1095,178 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T11:28:29.996Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the square root of 64?",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 2,
+      "solution": "The square root of 64 is 8 because 8 multiplied by itself equals 64. The other options, 6, 7, and 9, do not result in 64 when squared.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 64 का वर्गमूल है?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "solution": "64 का वर्गमूल 8 है क्योंकि 8 को खुद से गुणा करने पर 64 प्राप्त होता है। अन्य विकल्प, 6, 7 और 9, जब वर्ग किए जाते हैं तो 64 परिणाम नहीं देते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains in the same position. The distractors remain incorrect, and the term 'वर्गमूल' is the standard term used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 64 चे वर्गमूळ आहे?",
+          "choices": [
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "solution": "64 चे वर्गमूळ 8 आहे कारण 8 ला त्याच्याशी गुणल्यास 64 मिळतो. उरलेल्या विकल्पांमध्ये 6, 7 आणि 9 यांच्या वर्गाने 64 मिळत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the square root of 36",
+        "Chooses the square root of 49",
+        null,
+        "Chooses the square root of 81"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 8, as 8 × 8 = 64. The distractors correspond to square roots of 36, 49, and 81, which are common misconceptions for students who confuse square numbers.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 36,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "6. Indices"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:47:11.842Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of 3^3?",
+      "choices": [
+        "6",
+        "9",
+        "27",
+        "33"
+      ],
+      "answerIndex": 2,
+      "solution": "3^3 means 3 multiplied by itself three times, which is 3 × 3 × 3 = 27. The option 6 is the result of adding 3 + 3, not multiplying. The option 9 is the result of 3 squared, not cubed. The option 33 is not a valid result of multiplying 3 three times.",
+      "checkExpr": "3*3*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "3^3 का मान क्या है?",
+          "choices": [
+            "6",
+            "9",
+            "27",
+            "33"
+          ],
+          "solution": "3^3 का अर्थ है 3 को खुद से तीन बार गुणा करना, जो 3 × 3 × 3 = 27 होता है। विकल्प 6, 3 + 3 के परिणाम हैं, गुणा नहीं। विकल्प 9, 3 के वर्ग के परिणाम हैं, घन नहीं। विकल्प 33, 3 को तीन बार गुणा करने के परिणाम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3^3 ची किंमत काय आहे?",
+          "choices": [
+            "6",
+            "9",
+            "27",
+            "33"
+          ],
+          "solution": "3^3 म्हणजे 3 ला तीन वेळा गुणाकार करणे, जे 3 × 3 × 3 = 27 आहे. ऑप्शन 6 हा 3 + 3 चा निकाल आहे, गुणाकार नाही. ऑप्शन 9 हा 3 च्या वर्गाचा निकाल आहे, घन नाही. ऑप्शन 33 हा 3 चा तीन वेळा गुणाकार केल्याचा निकाल नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds 3 three times instead of multiplying",
+        "confuses 3^2 with 3^3",
+        null,
+        "incorrectly adds 3 three times"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 27, as 3^3 = 3 × 3 × 3 = 27. The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 33,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "6. Indices"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 34,
+          "pageStart": 54,
+          "pageEnd": 57,
+          "headingPath": [
+            "6. Indices"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 35,
+          "pageStart": 57,
+          "pageEnd": 59,
+          "headingPath": [
+            "6. Indices"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:47:11.842Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

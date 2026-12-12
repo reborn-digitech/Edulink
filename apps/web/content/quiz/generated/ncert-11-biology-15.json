@@ -2562,6 +2562,956 @@
       "generatedAt": "2026-10-21T04:28:06.172Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of erythrocytes in the blood?",
+      "choices": [
+        "To fight infections",
+        "To carry oxygen",
+        "To clot blood",
+        "To produce antibodies"
+      ],
+      "answerIndex": 1,
+      "solution": "Erythrocytes, also known as red blood cells, contain hemoglobin, which binds to oxygen and transports it throughout the body. This makes their main function to carry oxygen. The other options describe the roles of leukocytes and platelets, not erythrocytes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रक्त में एरिथ्रोसाइट्स का मुख्य कार्य क्या है?",
+          "choices": [
+            "संक्रमण के विरुद्ध लड़ना",
+            "ऑक्सीजन का वहन करना",
+            "रक्त का थक्का बनाना",
+            "एंटीबॉडी का उत्पादन करना"
+          ],
+          "solution": "एरिथ्रोसाइट्स, जिन्हें लाल रक्त कोशिकाएं कहा जाता है, में हीमोग्लोबिन होता है, जो ऑक्सीजन से जुड़ता है और इसे शरीर के चारों ओर परिवहन करता है। इस कारण इनका मुख्य कार्य ऑक्सीजन का वहन करना है। अन्य विकल्प ल्यूकोसाइट्स और प्लेटलेट्स के कार्यों का वर्णन करते हैं, एरिथ्रोसाइट्स के नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रक्तातील एरिथ्रोसाईट्सचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "संसर्ग लढणे",
+            "ऑक्सीजन वाहून नेणे",
+            "रक्त जमावणे",
+            "अँटीबॉडी तयार करणे"
+          ],
+          "solution": "एरिथ्रोसाईट्स, ज्यांना लाल रक्त कोशिका म्हणतात, हिमोग्लोबिन असतो, जो ऑक्सीजनला बांधून त्याचे शरीरात वाहतूक करतो. हे त्यांचे मुख्य कार्य ऑक्सीजन वाहून नेणे असते. इतर विकल्प ल्यूकोसाईट्स आणि प्लेटलेट्सच्या भूमिका दर्शवतात, नाही की एरिथ्रोसाईट्सच्या.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as found in Marathi-medium biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of leukocytes with erythrocytes",
+        null,
+        "describes the function of platelets",
+        "describes the function of lymphocytes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with the correct answer. The reasoning correctly identifies the role of erythrocytes and distinguishes them from other blood components.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which part of the blood is responsible for carrying oxygen?",
+      "choices": [
+        "Plasma",
+        "Leucocytes",
+        "Erythrocytes",
+        "Platelets"
+      ],
+      "answerIndex": 2,
+      "solution": "Erythrocytes, or red blood cells, are responsible for carrying oxygen due to the presence of hemoglobin. Plasma is the fluid part of the blood, leucocytes are involved in immune responses, and platelets are involved in clotting.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रक्त का कौन सा भाग ऑक्सीजन ले जाने के लिए जिम्मेदार है?",
+          "choices": [
+            "प्लाज्मा",
+            "ल्यूकोसाइट्स",
+            "एरिथ्रोसाइट्स",
+            "प्लेटलेट्स"
+          ],
+          "solution": "एरिथ्रोसाइट्स, या लाल रक्त कोशिकाएं, हीमोग्लोबिन की उपस्थिति के कारण ऑक्सीजन ले जाने के लिए जिम्मेदार हैं। प्लाज्मा रक्त का तरल भाग है, ल्यूकोसाइट्स प्रतिरक्षा प्रतिक्रियाओं में शामिल हैं, और प्लेटलेट्स जमने में शामिल हैं।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi medical terminology. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रक्ताचा कोणता भाग ऑक्सीजन वाहून नेतो?",
+          "choices": [
+            "प्लाज्मा",
+            "ल्यूकोसाईट्स",
+            "एरिथ्रोसाईट्स",
+            "प्लेटलेट्स"
+          ],
+          "solution": "एरिथ्रोसाईट्स, किंवा लाल रक्त कोशिका, ही ऑक्सीजन वाहून नेण्याची जबाबदार असतात कारण त्यांच्यात हिमोग्लोबिन असतो. प्लाज्मा हा रक्ताचा द्रव भाग असतो, ल्यूकोसाईट्स हे रोग प्रतिकार प्रणालीशी संबंधित असतात आणि प्लेटलेट्स हे रक्त थांबवण्याशी संबंधित असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes the function of plasma",
+        "describes the function of leukocytes",
+        null,
+        "describes the function of platelets"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with the correct answer. Erythrocytes are the correct choice as they contain hemoglobin, which binds and carries oxygen.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the significance of double circulation in humans?",
+      "choices": [
+        "It allows the heart to rest",
+        "It ensures efficient oxygenation of blood",
+        "It reduces the workload on the heart",
+        "It increases the speed of blood flow"
+      ],
+      "answerIndex": 1,
+      "solution": "Double circulation ensures that blood is efficiently oxygenated in the lungs and then delivered to the body. This is the primary significance of the system. The other options are not accurate descriptions of the significance of double circulation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्य में द्विगुणित परिसंचरण का क्या महत्व है?",
+          "choices": [
+            "यह हृदय के आराम की अनुमति देता है",
+            "यह रक्त के प्रभावी ऑक्सीजनीकरण को सुनिश्चित करता है",
+            "यह हृदय पर भार को कम करता है",
+            "यह रक्त प्रवाह की गति को बढ़ाता है"
+          ],
+          "solution": "द्विगुणित परिसंचरण यह सुनिश्चित करता है कि फेफड़ों में रक्त प्रभावी रूप से ऑक्सीजनीकृत होता है और फिर शरीर में वितरित किया जाता है। यह प्रणाली का मुख्य महत्व है। अन्य विकल्प द्विगुणित परिसंचरण के महत्व का सही वर्णन नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवांमध्ये दुहेरी परिभ्रमणाचा काय अर्थ आहे?",
+          "choices": [
+            "ते दिलाला आराम देते",
+            "ते रक्ताची अत्यंत दक्षतेने ऑक्सीजनीकरण करते",
+            "ते दिलावरील वजन कमी करते",
+            "ते रक्ताच्या प्रवाहाची वेग वाढवते"
+          ],
+          "solution": "दुहेरी परिभ्रमणामुळे रक्त फुफ्फुसात अत्यंत दक्षतेने ऑक्सीजनीकरण होते आणि नंतर शरीरात पोहोचवले जाते. हे प्रणालीचे प्रमुख अर्थ आहे. इतर विकल्प दुहेरी परिभ्रमणाच्या अर्थाच्या अचूक वर्णनाचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks double circulation allows the heart to rest",
+        null,
+        "Thinks double circulation reduces the workload on the heart",
+        "Thinks double circulation increases the speed of blood flow"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as double circulation ensures efficient oxygenation of blood. The other options represent common misconceptions about the function of double circulation.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A patient is found to have a blood pressure of 140/90 mm Hg. What does this indicate?",
+      "choices": [
+        "Normal blood pressure",
+        "Hypotension",
+        "Hypertension",
+        "Diabetes"
+      ],
+      "answerIndex": 2,
+      "solution": "A blood pressure of 140/90 mm Hg is classified as hypertension, which is higher than the normal range of 120/80 mm Hg. It does not indicate normal blood pressure, hypotension, or diabetes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रोगी के रक्तचाप 140/90 मिमी एचजी पाया गया। इसका क्या अर्थ है?",
+          "choices": [
+            "सामान्य रक्तचाप",
+            "अल्परक्तचाप",
+            "उच्च रक्तचाप",
+            "मधुमेह"
+          ],
+          "solution": "140/90 मिमी एचजी के रक्तचाप को उच्च रक्तचाप के रूप में वर्गीकृत किया जाता है, जो सामान्य श्रेणी 120/80 मिमी एचजी से अधिक है। यह सामान्य रक्तचाप, अल्परक्तचाप या मधुमेह का संकेत नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रुग्णाच्या रक्तदाबाचे निदान 140/90 मिमी एचजी असल्याचे आढळून आले. हे काय सूचित करते?",
+          "choices": [
+            "सामान्य रक्तदाब",
+            "अल्परक्तदाब",
+            "उच्च रक्तदाब",
+            "मधुमेह"
+          ],
+          "solution": "140/90 मिमी एचजी रक्तदाब हा उच्च रक्तदाबाच्या श्रेणीत येतो, जो सामान्य श्रेणी 120/80 मिमी एचजी पेक्षा जास्त आहे. तो सामान्य रक्तदाब, अल्परक्तदाब किंवा मधुमेह दर्शवित नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly identifies 140/90 as normal",
+        "confuses low blood pressure with high",
+        null,
+        "associates it with a different condition"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 140/90 mm Hg as hypertension, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a function of platelets in the blood?",
+      "choices": [
+        "Carrying oxygen",
+        "Fighting infections",
+        "Clotting blood",
+        "Producing antibodies"
+      ],
+      "answerIndex": 2,
+      "solution": "Platelets, also known as thrombocytes, are responsible for clotting blood. They release substances that help in the formation of clots to stop bleeding. The other options describe functions of erythrocytes, leukocytes, and lymphocytes respectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा रक्त में प्लेटलेट्स का कार्य है?",
+          "choices": [
+            "ऑक्सीजन ले जाना",
+            "संक्रमण के विरुद्ध लड़ना",
+            "रक्त का थक्का बनाना",
+            "एंटीबॉडी बनाना"
+          ],
+          "solution": "प्लेटलेट्स, जिन्हें थ्रॉम्बोसाइट्स भी कहा जाता है, रक्त के थक्का बनाने के लिए जिम्मेदार होते हैं। वे थक्का बनाने में सहायता करने वाले पदार्थ उत्पन्न करते हैं। अन्य विकल्प क्रमशः लाल रक्त कणिकाओं, श्वेत रक्त कणिकाओं और लिम्फोसाइट्स के कार्यों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी रक्तातील प्लेटलेट्सचे कार्य कोणते आहे?",
+          "choices": [
+            "ऑक्सीजन वाहून नेणे",
+            "संसर्ग विरुद्ध लढणे",
+            "रक्त थांबवणे",
+            "एंटीबॉडी तयार करणे"
+          ],
+          "solution": "प्लेटलेट्स, ज्यांना थ्रॉम्बोसाइट्स म्हणतात, रक्त थांबवण्याचे कार्य करतात. ते रक्ताच्या जमावटीला आवश्यक घटक विसर्जित करतात. इतर विकल्पांमध्ये लाल रक्ताणू, श्वेत रक्ताणू आणि लिम्फोसाइट्सच्या कार्याचे वर्णन आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "describes the function of erythrocytes",
+        "describes the function of leukocytes",
+        null,
+        "describes the function of lymphocytes"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about blood cell functions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a circulatory system, which part of the heart is responsible for pumping blood to the lungs?",
+      "choices": [
+        "Left atrium",
+        "Right atrium",
+        "Left ventricle",
+        "Right ventricle"
+      ],
+      "answerIndex": 3,
+      "solution": "The right ventricle pumps deoxygenated blood to the lungs through the pulmonary artery. The left ventricle pumps oxygenated blood to the body, and the atria receive blood from the body and lungs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिसंचरण प्रणाली में, हृदय का कौन-सा भाग फेफड़ों तक रक्त पंपित करता है?",
+          "choices": [
+            "बाएं अलिंद",
+            "दाएं अलिंद",
+            "बाएं निलय",
+            "दाएं निलय"
+          ],
+          "solution": "दाएं निलय फेफड़ों तक अक्सीजन रहित रक्त को पुल्मोनरी धमनी द्वारा पंपित करता है। बाएं निलय शरीर को ऑक्सीजन युक्त रक्त पंपित करता है, और अलिंद शरीर और फेफड़ों से रक्त को प्राप्त करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "परिसंचरण प्रणालीत, हृदयाचा कोणता भाग फुफ्फुसांना रक्त पंप करण्यास जबाबदार आहे?",
+          "choices": [
+            "डावा अट्रियम",
+            "उजवा अट्रियम",
+            "डावा वेंट्रिकल",
+            "उजवा वेंट्रिकल"
+          ],
+          "solution": "उजवा वेंट्रिकल फुफ्फुसांना परिशिरा धमनीमार्फत ऑक्सीजनरहित रक्त पंप करतो. डावा वेंट्रिकल शरीराला ऑक्सीजनयुक्त रक्त पंप करतो, आणि अट्रियम शरीर आणि फुफ्फुसांमार्फत रक्त घेतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate medical terminology used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the function of the left ventricle",
+        "mistakenly identifies the atrium as the pumping chamber",
+        "mistakenly identifies the left ventricle as the one pumping to the lungs",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the right ventricle as the chamber that pumps blood to the lungs. The reasoning aligns with standard physiology and the author's explanation is accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A person with blood group A has a wound and needs a blood transfusion. Which blood group can they receive?",
+      "choices": [
+        "A and AB",
+        "A and O",
+        "B and AB",
+        "O only"
+      ],
+      "answerIndex": 1,
+      "solution": "A person with blood group A can receive blood from A and O groups because they have A antigens and do not have anti-A antibodies. The other options are incorrect because they either include incompatible blood groups or exclude compatible ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति के पास रक्त समूह A है और उसे एक खून के ट्रांसफ्यूजन की आवश्यकता है। वे कौन सा रक्त समूह प्राप्त कर सकते हैं?",
+          "choices": [
+            "A और AB",
+            "A और O",
+            "B और AB",
+            "O केवल"
+          ],
+          "solution": "एक व्यक्ति जिसका रक्त समूह A है, A और O समूहों से रक्त प्राप्त कर सकता है क्योंकि उसमें A एंटीजन होते हैं और उसमें anti-A एंटीबॉडी नहीं होती। अन्य विकल्प गलत हैं क्योंकि वे असंगत रक्त समूह शामिल करते हैं या संगत रक्त समूहों को छोड़ देते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीला रक्तगट A असून तिला रक्त दान लागत असेल तर तिला कोणता रक्तगट दिला जाऊ शकतो?",
+          "choices": [
+            "A आणि AB",
+            "A आणि O",
+            "B आणि AB",
+            "O फक्त"
+          ],
+          "solution": "A रक्तगटाच्या व्यक्तीला A आणि O गटाचे रक्त दिले जाऊ शकते कारण त्यांच्याकडे A अँटीजन असतात आणि A विरुद्ध अँटीबॉडी नसतात. इतर विकल्प अयोग्य असतात कारण ते अनुकूल रक्तगटांचा समावेश करत नाहीत किंवा अनुकूल रक्तगटांचा अपवाद करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks AB is compatible with A",
+        null,
+        "Thinks B is compatible with A",
+        "Thinks O is not compatible with A"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is A and O. The author's reasoning is accurate, and the misconceptions listed for the wrong options are common among students.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person has a deficiency in platelets, what is the most likely consequence?",
+      "choices": [
+        "Anemia",
+        "Infection",
+        "Excessive bleeding",
+        "Allergic reactions"
+      ],
+      "answerIndex": 2,
+      "solution": "Platelets are essential for blood clotting. A deficiency in platelets can lead to excessive bleeding because the blood cannot clot properly. Anemia is caused by a lack of red blood cells, infection by a lack of white blood cells, and allergic reactions by a lack of certain types of white blood cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति में प्लेटलेट्स की कमी होती है, तो सबसे संभावित परिणाम क्या होगा?",
+          "choices": [
+            "एनीमिया",
+            "संक्रमण",
+            "अत्यधिक रक्तस्राव",
+            "एलर्जी प्रतिक्रियाएं"
+          ],
+          "solution": "प्लेटलेट्स रक्त जमाव के लिए आवश्यक होते हैं। प्लेटलेट्स की कमी से अत्यधिक रक्तस्राव हो सकता है क्योंकि रक्त सामान्य रूप से जम नहीं सकता। एनीमिया लाल रक्त कोशिकाओं की कमी के कारण होती है, संक्रमण श्वेत रक्त कोशिकाओं की कमी के कारण होता है और एलर्जी प्रतिक्रियाएं कुछ प्रकार की श्वेत रक्त कोशिकाओं की कमी के कारण हो सकती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the structure matches the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला प्लेटलेट्सची कमतरता असेल, तर त्याचे सर्वात शक्य नुकसान काय असेल?",
+          "choices": [
+            "एनीमिया",
+            "संसर्ग",
+            "अतिरिक्त रक्तस्त्राव",
+            "एलर्जीचे प्रतिक्रिया"
+          ],
+          "solution": "प्लेटलेट्स रक्त जमावण्यासाठी आवश्यक आहेत. प्लेटलेट्सच्या कमतरतेमुळे रक्त योग्यरित्या जमत नाही, ज्यमुळे अतिरिक्त रक्तस्त्राव होऊ शकतो. एनीमिया ही लाल रक्त पेशींच्या कमतरतेमुळे होते, संसर्ग हा श्वेत रक्त पेशींच्या कमतरतेमुळे होतो आणि एलर्जीच्या प्रतिक्रिया ह्या काही प्रकारच्या श्वेत रक्त पेशींच्या कमतरतेमुळे होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to the consequence of erythrocyte deficiency",
+        "refers to the consequence of leukocyte deficiency",
+        null,
+        "refers to the consequence of basophil deficiency"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies platelets' role in clotting and explains why the other options are due to deficiencies in other blood components. The reasoning aligns with standard biology knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person has a coronary artery disease, what is the most likely cause of reduced oxygen supply to the heart muscle?",
+      "choices": [
+        "Blockage of the pulmonary artery",
+        "Narrowing of the coronary arteries",
+        "Blockage of the aorta",
+        "Failure of the ventricles"
+      ],
+      "answerIndex": 1,
+      "solution": "Coronary artery disease is caused by the narrowing of the coronary arteries due to deposits of calcium, fat, cholesterol, and fibrous tissues. This reduces blood flow and oxygen supply to the heart muscle. The other options do not directly cause the problem described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति को कोरोनरी धमनी रोग होता है, तो हृदय के मांसपेशी में कम ऑक्सीजन की आपूर्ति के सबसे संभावित कारण क्या है?",
+          "choices": [
+            "फुफ्फुसीय धमनी के अवरोध",
+            "कोरोनरी धमनियों के संकीर्ण होने",
+            "महाधमनी के अवरोध",
+            "निलयों के अक्षम होने"
+          ],
+          "solution": "कोरोनरी धमनी रोग कोरोनरी धमनियों के संकीर्ण होने के कारण होता है, जो कैल्शियम, वसा, कोलेस्ट्रॉल और फाइब्रोस ऊतकों के जमाव के कारण होता है। इससे रक्त प्रवाह और हृदय के मांसपेशी में ऑक्सीजन की आपूर्ति कम हो जाती है। अन्य विकल्प वर्णित समस्या के सीधे कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या व्यक्तीला कॉरोनरी अर्टरी रोग असेल, तर दिलाच्या मांसपेशीला कमी ऑक्सीजन पुरवठा करण्याच्या शक्यतेने सर्वात जास्त कारण काय असू शकते?",
+          "choices": [
+            "पुल्मोनरी अर्टरीचा अवरोध",
+            "कॉरोनरी अर्टरीची अंतर्गत घट",
+            "महाधमनीचा अवरोध",
+            "निचल्या खोलीच्या अक्षमतेमुळे"
+          ],
+          "solution": "कॉरोनरी अर्टरी रोग हा कॅल्शियम, चरबी, कोलेस्टेरॉल आणि फायब्रस तंतूंच्या जमावामुळे कॉरोनरी अर्टरीच्या अंतर्गत घटामुळे होतो. हे रक्ताच्या प्रवाहाला आणि दिलाच्या मांसपेशीला ऑक्सीजन पुरवठ्याला कमी करते. इतर निवडा वर्णन केलेल्या समस्येला थेट कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the pulmonary artery with the coronary arteries",
+        null,
+        "identifies a different part of the circulatory system",
+        "mistakenly attributes the problem to ventricular failure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The solution correctly identifies the narrowing of the coronary arteries as the cause of reduced oxygen supply in coronary artery disease.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is true about the sino-atrial node?",
+      "choices": [
+        "It is responsible for the contraction of the ventricles",
+        "It generates action potentials and sets the pace of the heart",
+        "It is present only in the right atrium",
+        "It is responsible for the relaxation of the heart"
+      ],
+      "answerIndex": 1,
+      "solution": "The sino-atrial node generates action potentials and sets the pace of the heart, which is why it is called the pacemaker. The other options are incorrect because they describe the functions of other parts of the heart, such as the atrio-ventricular node or the ventricles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अभिकथन अर्धचालक नोड के बारे में सही है?",
+          "choices": [
+            "यह निलयों के संकुचन के लिए उत्तरदायी है",
+            "यह एक्शन पोटेंशियल उत्पन्न करता है और हृदय की गति का निर्धारण करता है",
+            "यह केवल दाहिने अलिंद में उपस्थित होता है",
+            "यह हृदय के आराम के लिए उत्तरदायी है"
+          ],
+          "solution": "अर्धचालक नोड एक्शन पोटेंशियल उत्पन्न करता है और हृदय की गति का निर्धारण करता है, इसलिए इसे पेसमेकर कहा जाता है। अन्य विकल्प गलत हैं क्योंकि वे हृदय के अन्य भागों, जैसे अलिंद-निलय नोड या निलयों के कार्यों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते असते ते रक्तवाहिनी-अट्रियम नोडबद्दल?",
+          "choices": [
+            "ते व्हेंट्रिकल्सच्या खिंचणीस जबाबदार आहे",
+            "ते एक्शन पॉटेंशियल तयार करते आणि हृदयाच्या गतीचे नियमन करते",
+            "ते फक्त डाव्या अट्रियममध्ये आहे",
+            "ते हृदयाच्या शिथिलतेची जबाबदारी घेते"
+          ],
+          "solution": "रक्तवाहिनी-अट्रियम नोड एक्शन पॉटेंशियल तयार करते आणि हृदयाच्या गतीचे नियमन करते, ज्यामुळे त्याला पॅकमेकर म्हणतात. इतर विकल्प असतात कारण ते हृदयाच्या इतर भागांच्या कार्याचे वर्णन करतात, जसे की अट्रियो-व्हेंट्रिक्युलर नोड किंवा व्हेंट्रिकल्स.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the sino-atrial node with the atrio-ventricular node",
+        null,
+        "Thinks the sino-atrial node is only in the right atrium",
+        "Confuses the function of the sino-atrial node with the relaxation of the heart"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as the sino-atrial node is indeed the heart's natural pacemaker that generates action potentials. The other options reflect common misconceptions about the functions and location of the SA node.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo115.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 15",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:28:25.231Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

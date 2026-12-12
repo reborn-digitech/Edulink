@@ -1,0 +1,694 @@
+{
+  "subject": "EVS",
+  "classLevel": 4,
+  "chapter": "Chapter 1 — Treasure of Nature",
+  "name": "Treasure of Nature",
+  "slug": "balbharati-evs-4-treasure-of-nature",
+  "summary": "This chapter teaches about the natural resources that nature provides us, like air, water, and soil.",
+  "position": 1,
+  "source": "generated against Balbharati Environmental Studies, Class 4, chapter 1 (\"४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी\", chapter 1) (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "प्रकृति का खजाना।",
+      "summary": "इस अध्याय में प्रकृति द्वारा हमें दिए जाने वाले प्राकृतिक संसाधनों जैसे हवा, पानी और मिट्टी के बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "प्रकृतीचा खजिना",
+      "summary": "हा अध्याय प्रकृतीने आम्हाला दिलेल्या प्राकृतिक संसाधनांच्या ज्ञानासाठी आहे, जसे की हवा, पाणी आणि माती."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T18:01:26.501Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a source of water?",
+      "choices": [
+        "Lake",
+        "Car",
+        "Mobile",
+        "Chair"
+      ],
+      "answerIndex": 0,
+      "solution": "A lake is a source of water because it is a natural body of water that can provide water for various uses. A car, mobile, and chair are not sources of water as they do not contain or supply water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन जल का स्रोत है?",
+          "choices": [
+            "झील",
+            "कार",
+            "मोबाइल",
+            "कुर्सी"
+          ],
+          "solution": "झील जल का एक स्रोत है क्योंकि यह एक प्राकृतिक जल के बर्तन है जो विभिन्न उपयोगों के लिए जल प्रदान कर सकता है। कार, मोबाइल और कुर्सी जल के स्रोत नहीं हैं क्योंकि वे जल नहीं रखते या प्रदान नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते पाण्याचे स्रोत आहे?",
+          "choices": [
+            "तलाव",
+            "गाडी",
+            "मोबाईल",
+            "कुर्सी"
+          ],
+          "solution": "तलाव पाण्याचे स्रोत आहे कारण तो पाण्याचा प्राकृतिक वस्तु आहे जो विविध उपयोगांसाठी पाणी पुरवतो. गाडी, मोबाईल आणि कुर्सी पाण्याचे स्रोत नाहीत कारण त्यांमध्ये पाणी नसते किंवा पाणी पुरवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a natural source with a man-made object",
+        "Incorrectly identifies a vehicle as a source of water",
+        "Incorrectly identifies an electronic device as a source of water"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic environmental knowledge. The correct answer is clearly 0 (Lake), and the other options are clearly not sources of water. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a traditional method to purify water?",
+      "choices": [
+        "Using a filter",
+        "Using chemicals",
+        "Using neem leaves",
+        "Using a tap"
+      ],
+      "answerIndex": 2,
+      "solution": "Using neem leaves is a traditional method to purify water because they have natural antibacterial properties that help remove impurities. Using a filter and chemicals are modern techniques that rely on technology or synthetic substances. A tap is not a method of purification but a source of water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी पानी के शुद्धिकरण की पारंपरिक विधि है?",
+          "choices": [
+            "एक फिल्टर का उपयोग करना",
+            "रसायनों का उपयोग करना",
+            "नीम के पत्तों का उपयोग करना",
+            "एक नल का उपयोग करना"
+          ],
+          "solution": "नीम के पत्तों का उपयोग पानी के शुद्धिकरण की पारंपरिक विधि है क्योंकि वे प्राकृतिक एंटीबैक्टीरियल गुण रखते हैं जो अशुद्धियों को हटाने में मदद करते हैं। फिल्टर और रसायनों का उपयोग आधुनिक तकनीक है जो प्रौद्योगिकी या संश्लेषित पदार्थ पर निर्भर करती है। एक नल पानी के शुद्धिकरण की विधि नहीं है बल्कि पानी के स्रोत के रूप में है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पाणी शुद्ध करण्याचा पारंपारिक पद्धत आहे?",
+          "choices": [
+            "फिल्टर वापरणे",
+            "रसायनांचा वापर करणे",
+            "नीमच्या पानांचा वापर करणे",
+            "टॉप वापरणे"
+          ],
+          "solution": "नीमच्या पानांचा वापर करणे हा पाणी शुद्ध करण्याचा पारंपारिक पद्धत आहे कारण त्यांना प्राकृतिक बॅक्टेरियांच्या विरुद्ध गुणधर्म असतात जे अशुद्धता काढून टाकतात. फिल्टर आणि रसायनांचा वापर हे आधुनिक तंत्रज्ञान किंवा संश्लेषित पदार्थांवर आधारित आहेत. टॉप हा पाणी शुद्ध करण्याचा पद्धत नाही तर पाणी स्रोत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for technical terms like 'neem leaves' and 'filter'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a modern method with a traditional one",
+        "Confuses a modern method with a traditional one",
+        null,
+        "Confuses a modern method with a traditional one"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that using neem leaves is a traditional method, while the other options are modern or not methods of purification. The reasoning for the distractors is valid as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the meaning of the word 'potable'?",
+      "choices": [
+        "Water that can be drunk",
+        "Water that is used for farming",
+        "Water that is used for washing clothes",
+        "Water that is used for cooling"
+      ],
+      "answerIndex": 0,
+      "solution": "Potable refers to water that is safe and suitable for drinking. The other options describe different uses of water, such as for farming, washing, or cooling, which do not align with the definition of potable.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शब्द 'पोटेबल' का अर्थ क्या है?",
+          "choices": [
+            "जो पीया जा सकता है",
+            "जो कृषि के लिए उपयोग किया जाता है",
+            "जो कपड़े धोने के लिए उपयोग किया जाता है",
+            "जो ठंडा करने के लिए उपयोग किया जाता है"
+          ],
+          "solution": "पोटेबल शब्द पीने योग्य पानी के लिए प्रयुक्त किया जाता है। अन्य विकल्प पानी के विभिन्न उपयोगों का वर्णन करते हैं, जैसे कृषि, कपड़े धोना या ठंडा करना, जो पोटेबल के अर्थ के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पोटेबल शब्दाचा अर्थ काय आहे?",
+          "choices": [
+            "पिण्यासाठी योग्य पाणी",
+            "शेतीसाठी वापरले जाणारे पाणी",
+            "कपडे धुण्यासाठी वापरले जाणारे पाणी",
+            "शीतलीकरणासाठी वापरले जाणारे पाणी"
+          ],
+          "solution": "पोटेबल म्हणजे पिण्यासाठी सुरक्षित आणि उपयुक्त पाणी आहे. इतर विकल्पांमध्ये पाणी शेती, कपडे धुणे किंवा शीतलीकरणासाठी वापरले जाते, जे पोटेबल च्या व्याख्येशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for technical terms like 'potable'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the definition of potable water",
+        "Confuses potable water with water used for farming",
+        "Confuses potable water with water used for washing clothes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as 'potable' means water that is safe to drink. The other options describe uses of water but not the definition of 'potable'. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of reusing water?",
+      "choices": [
+        "Using water to wash vegetables",
+        "Using water to drink",
+        "Using water to water plants",
+        "Using water to cook"
+      ],
+      "answerIndex": 2,
+      "solution": "Using water to water plants is an example of reusing water because it involves using water that has already been used for another purpose, such as washing vegetables or fruits, for a different use. The other options involve using water for its primary function, such as washing, drinking, or cooking, which does not count as reusing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा पानी के पुन: उपयोग का उदाहरण है?",
+          "choices": [
+            "सब्जियां धोने के लिए पानी का उपयोग करना",
+            "पीने के लिए पानी का उपयोग करना",
+            "पौधों को सींचने के लिए पानी का उपयोग करना",
+            "खाना पकाने के लिए पानी का उपयोग करना"
+          ],
+          "solution": "पौधों को सींचने के लिए पानी का उपयोग पुन: उपयोग के उदाहरण के रूप में माना जाता है क्योंकि इसमें अन्य उद्देश्य, जैसे सब्जियां या फल धोने के लिए उपयोग किए गए पानी का एक अलग उद्देश्य के लिए उपयोग किया जाता है। अन्य विकल्प पानी के मुख्य कार्य, जैसे धोना, पीना या खाना पकाना के लिए उपयोग करते हैं, जो पुन: उपयोग के रूप में गिना नहीं जाता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, with appropriate Hindi terminology and correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते पाणी पुनर्वापर करण्याचे उदाहरण आहे?",
+          "choices": [
+            "भाजी धुण्यासाठी पाणी वापरणे",
+            "पिण्यासाठी पाणी वापरणे",
+            "वनस्पतींना पाणी घालण्यासाठी पाणी वापरणे",
+            "राखीव करण्यासाठी पाणी वापरणे"
+          ],
+          "solution": "वनस्पतींना पाणी घालण्यासाठी पाणी वापरणे हे पाणी पुनर्वापर करण्याचे उदाहरण आहे कारण त्यात भाजी वा फळे धुण्यासारख्या एखाद्या इतर उद्देशासाठी वापरलेले पाणी वेगळ्या उद्देशासाठी वापरले जाते. इतर विकल्पांमध्ये पाणी त्याच्या मूलभूत कार्यासाठी, जसे की धुणे, पिणे किंवा राखीव करणे, वापरले जाते, जे पुनर्वापर मानले जात नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses primary use with reuse",
+        "Confuses primary use with reuse",
+        null,
+        "Confuses primary use with reuse"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that reusing water involves using it for a secondary purpose, such as watering plants, after its primary use. The other options are primary uses of water and not examples of reuse.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you want to store water for use throughout the year, which of the following should you use?",
+      "choices": [
+        "Bund",
+        "Bottle",
+        "Bowl",
+        "Bucket"
+      ],
+      "answerIndex": 0,
+      "solution": "A bund is a structure designed to hold and store water over extended periods, making it suitable for year-round use. Bottles, bowls, and buckets are small and not built for long-term water storage. These containers would not hold enough water or prevent evaporation and leakage over a full year.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर आप वर्ष भर के उपयोग के लिए पानी के भंडारण के लिए चाहते हैं, तो निम्नलिखित में से किसका उपयोग आप करना चाहिए?",
+          "choices": [
+            "बंड",
+            "बोतल",
+            "कटोरा",
+            "बाल्टी"
+          ],
+          "solution": "एक बंड एक संरचना है जिसका उद्देश्य लंबे समय तक पानी को धारित करना है, जो वर्ष भर के उपयोग के लिए उपयुक्त है। बोतलें, कटोरे और बाल्टियां छोटी होती हैं और लंबे समय तक पानी के भंडारण के लिए नहीं बनाई जाती हैं। इन कंटेनरों में पानी की मात्रा पर्याप्त नहीं होगी या एक पूरे वर्ष में वाष्पीकरण और रिसाव को रोकने में सक्षम नहीं होगी।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्हाला वर्षभर वापरण्यासाठी पाणी जमा करायचा असेल तर खालीलपैकी काय वापरावे लागेल?",
+          "choices": [
+            "बंड",
+            "बॉटल",
+            "बाऊल",
+            "बाल्टी"
+          ],
+          "solution": "एक बंड हा पाणी जमा करण्यासाठी डिझाइन केलेला एक विशेष संरचना आहे जी लांब काळ टिकू शकते, जे वर्षभर वापरासाठी उपयुक्त आहे. बॉटल, बाऊल आणि बाल्टी लहान असतात आणि लांब काळासाठी पाणी जमा करण्यासाठी बांधलेले नसतात. ही वस्तू वर्षभर टिकू शकणार नाहीत किंवा उब आणि लीकिंग रोखू शकणार नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terms used for technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a small container for large-scale water storage",
+        "Chooses a container for immediate use",
+        "Chooses a container for daily use"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Bund), as it is designed for long-term water storage. The other options are small containers not suitable for storing water throughout the year. The author's reasoning aligns with the correct understanding of the question.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you collect rainwater in a pond, which of the following is the best way to use it?",
+      "choices": [
+        "Use it for bathing",
+        "Use it for drinking",
+        "Use it for washing clothes",
+        "Use it for watering plants"
+      ],
+      "answerIndex": 3,
+      "solution": "Rainwater collected in a pond is not typically safe for drinking without purification, making it unsuitable for that purpose. Watering plants is a safe and effective use because it does not require the same level of purity as drinking water. Bathing and washing clothes may waste water that could be better used for irrigation, and they do not take advantage of the water's potential for plant growth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आप एक तालाब में बरसात के पानी को एकत्र करते हैं, तो निम्नलिखित में से कौन-सा इसका सबसे अच्छा उपयोग है?",
+          "choices": [
+            "इसका नहाने के लिए उपयोग करें",
+            "इसका पीने के लिए उपयोग करें",
+            "इसका कपड़े धोने के लिए उपयोग करें",
+            "इसका पौधों के सिंचाई के लिए उपयोग करें"
+          ],
+          "solution": "एक तालाब में एकत्रित बरसात के पानी को बिना शुद्धिकरण के पीने के लिए उपयुक्त नहीं माना जाता है, जिसके कारण इसका उपयोग इस उद्देश्य के लिए अयोग्य होता है। पौधों के सिंचाई के लिए इसका उपयोग सुरक्षित और प्रभावी होता है क्योंकि इसकी शुद्धता की आवश्यकता जैसी नहीं होती है जैसी कि पीने के लिए होती है। नहाने और कपड़े धोने के लिए इसका उपयोग पानी के बर्बादी के कारण अच्छा उपयोग नहीं होता है और यह पौधों के विकास के संभावित लाभ का लाभ नहीं उठाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms like 'सिंचाई' for irrigation. The correct answer remains option 3, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्ही एका तालुक्यात वर्षाच्या पाण्याचा एकत्रित कराल, तर खालीलपैकी कोणता उत्तम उपयोग करावा?",
+          "choices": [
+            "त्याचा शॉवर किंवा नाही वापर करा",
+            "त्याचा पिण्याच्या पाण्यासाठी वापर करा",
+            "त्याचा कपडे धुण्यासाठी वापर करा",
+            "त्याचा वनस्पतींच्या सिंचनासाठी वापर करा"
+          ],
+          "solution": "तालुक्यात एकत्रित केलेले वर्षाचे पाणी निर्जंतुकीकरण न केल्यास सामान्यतः पिण्यायोग्य नसते, ज्यामुळे त्याचा त्या हेतूसाठी वापर अयोग्य ठरतो. वनस्पतींच्या सिंचनासाठी त्याचा वापर सुरक्षित आणि प्रभावी असतो कारण त्यासाठी त्याची एवढी शुद्धता आवश्यक नसते जेवढी पिण्याच्या पाण्यासाठी आवश्यक असते. शॉवर आणि कपडे धुण्यासाठी त्याचा वापर पाणी बरबाद करतो जे जास्त उपयुक्त सिंचनासाठी असू शकतो आणि त्याच्या वनस्पतींच्या वृद्धीच्या संभाव्यतेचा फायदा घेत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for technical concepts like 'rainwater' and 'irrigation'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a personal use with an efficient use",
+        "Confuses a direct use with an efficient use",
+        "Confuses a personal use with an efficient use",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as watering plants is an appropriate and efficient use of collected rainwater. The author's reasoning aligns with the solution, and the misconceptions described for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a method to make water safe to drink?",
+      "choices": [
+        "Filtering",
+        "Burning",
+        "Freezing",
+        "Evaporating"
+      ],
+      "answerIndex": 0,
+      "solution": "Filtering is a method that removes impurities and contaminants from water, making it safe to drink. Burning, freezing, and evaporating do not effectively remove harmful substances or make water potable. Filtering physically separates particles, while the other options do not address water safety in the same way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी विधि पीने योग्य पानी बनाने के लिए है?",
+          "choices": [
+            "चिरना",
+            "जलाना",
+            "जमाना",
+            "वाष्पीकरण"
+          ],
+          "solution": "चिरना विधि है जो पानी से अशुद्धियों और अवांछनीय पदार्थों को हटाती है, जिससे पानी पीने योग्य बन जाता है। जलाना, जमाना और वाष्पीकरण पानी को पीने योग्य बनाने में असमर्थ हैं। चिरना भौतिक रूप से कणों को अलग करता है, जबकि अन्य विधियां पानी की सुरक्षा के संबंध में इस प्रकार नहीं कार्य करती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पाणी घेण्यास अनुमती देण्यासाठी एक पद्धत आहे?",
+          "choices": [
+            "विसर्जन",
+            "जाळणे",
+            "ठिसूर करणे",
+            "वाफ बनवणे"
+          ],
+          "solution": "विसर्जन ही पाणी अशुद्धी आणि अशुद्धता काढून टाकते, जेणेकरून ते पिण्यास योग्य होते. जाळणे, ठिसूर करणे आणि वाफ बनवणे ही अवांछित पदार्थ काढून टाकत नाहीत किंवा पाणी पिण्यास योग्य करत नाहीत. विसर्जन शारीरिकरित्या कण विभाजित करते, तर इतर पद्धती पाणी सुरक्षित करण्याच्या बाबतीत त्यापेक्षा वेगळ्या पद्धतीने कार्य करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for water purification methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes burning water makes it safe\",\"Thinks freezing is a method of purification\",\"Confuses evaporation with purification\",\"Correct answer, no misconception\"]}]}}",
+        "Believes freezing water removes impurities and makes it safe to drink",
+        "Believes evaporation purifies water by removing impurities, not realizing it leaves them behind"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Filtering). The author's solution is sound, and the misconceptions listed for the distractors are plausible and relevant to common student misunderstandings.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 9,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 10,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 11,
+          "pageStart": 24,
+          "pageEnd": 26,
+          "headingPath": [
+            "1. Treasure of Nature"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:01:26.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

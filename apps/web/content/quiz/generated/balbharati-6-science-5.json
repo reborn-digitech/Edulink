@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T17:11:39.263Z",
+  "generatedAt": "2026-11-07T05:48:22.469Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3201,6 +3201,397 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T19:34:47.174Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If an earthquake's epicenter is on the ocean floor, what disaster can occur?",
+      "choices": [
+        "Tsunami",
+        "Cloudburst",
+        "River flood",
+        "Forest fire"
+      ],
+      "answerIndex": 0,
+      "solution": "An earthquake on the ocean floor can displace a large volume of water, creating powerful waves that travel across the ocean, known as a tsunami. Cloudbursts, river floods, and forest fires are not directly caused by underwater earthquakes. Tsunami is the only disaster directly linked to such an event through the movement of water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि भूकंप का अपसारी बिंदु महासागर के तल पर है, तो कौन सा आपदा हो सकती है?",
+          "choices": [
+            "सुनामी",
+            "बादल फूटना",
+            "नदी के बाढ़",
+            "जंगल की आग"
+          ],
+          "solution": "महासागर के तल पर भूकंप जल के बड़े आयतन को विस्थापित कर सकता है, जिससे महासागर में शक्तिशाली लहरें बनती हैं, जिन्हें सुनामी कहा जाता है। बादल फूटना, नदी के बाढ़ और जंगल की आग जल आधारित भूकंप से सीधे रूप से उत्पन्न नहीं होते हैं। सुनामी ऐसी घटना के साथ सीधा संबंधित आपदा है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are in standard Hindi usage.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर भूकंपाचा अक्षांश समुद्राच्या तळावर असेल, तर कोणता विनाश होऊ शकतो?",
+          "choices": [
+            "सुनामी",
+            "मेघावृष्टी",
+            "नदीचा पूर",
+            "जंगलातील आग"
+          ],
+          "solution": "समुद्राच्या तळावरील भूकंपामुळे मोठ्या प्रमाणात पाणी हलवले जाऊ शकते, जे समुद्रावरून जाणारी शक्तिशाली लाटा तयार करते, ज्याला सुनामी म्हणतात. मेघावृष्टी, नदीचा पूर आणि जंगलातील आग अंतर्गत भूकंपामुळे दूरस्थरित्या घडत नाहीत. सुनामी हा एकमेव विनाश आहे जो अशा घटनेशी पाण्याच्या गतीमुळे संबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for natural disasters.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a sudden heavy rainfall event with a disaster caused by an underwater earthquake",
+        "Confuses earthquake effects with heavy rainfall-induced flooding",
+        "Confuses earthquake-induced disasters with fire-related events"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution correctly identifies 'Tsunami' as the correct answer. The distractors are plausible but incorrect, and the author's reasoning for each is based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 43,
+          "pageStart": 54,
+          "pageEnd": 54,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 44,
+          "pageStart": 55,
+          "pageEnd": 55,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 45,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:48:22.469Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason for the occurrence of man-made disasters?",
+      "choices": [
+        "Natural causes",
+        "Human errors and negligence",
+        "Unpredictable weather",
+        "Lack of technology"
+      ],
+      "answerIndex": 1,
+      "solution": "Man-made disasters occur due to human errors, negligence, or the excessive use of technology. The other options are not the primary reasons for man-made disasters.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानव-निर्मित आपदाओं के उत्पादन का मुख्य कारण क्या है?",
+          "choices": [
+            "प्राकृतिक कारण",
+            "मानव त्रुटियाँ और लापरवाही",
+            "अनुमानित मौसम",
+            "तकनीकी की कमी"
+          ],
+          "solution": "मानव-निर्मित आपदाएँ मानव त्रुटियों, लापरवाही या तकनीक के अत्यधिक उपयोग के कारण होती हैं। अन्य विकल्प मानव-निर्मित आपदाओं के प्रमुख कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवी कारणामुळे अपत्ती घडून येण्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "प्राकृतिक कारणे",
+            "मानवी चूका आणि लक्षणशून्यता",
+            "अनिश्चित हवामान",
+            "तंत्रज्ञानाची कमतरता"
+          ],
+          "solution": "मानवी कारणामुळे अपत्ती मानवी चूका, लक्षणशून्यता किंवा तंत्रज्ञानाचा अतिरिक्त वापर कारण घडतात. इतर विकल्प मानवी कारणामुळे अपत्तीचे प्रमुख कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for technical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that all disasters, including man-made ones, are caused by natural phenomena",
+        null,
+        "Believing that natural events like storms are entirely unpredictable and not influenced by human factors",
+        "Confuses technology with disaster causes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as man-made disasters are primarily caused by human actions. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 46,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 47,
+          "pageStart": 58,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 48,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:48:22.469Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason for keeping the windows of air-conditioned buses and trains closed?",
+      "choices": [
+        "To prevent the spread of germs",
+        "To maintain the temperature inside the bus",
+        "To prevent passengers from falling out",
+        "To avoid the risk of glass breaking"
+      ],
+      "answerIndex": 1,
+      "solution": "The main reason is to maintain the temperature inside the bus. While other reasons might be related, the primary purpose is temperature control. Keeping the windows closed helps maintain the desired internal climate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एयर कंडीशन्ड बस और ट्रेन के खिड़कियों को बंद रखने का मुख्य कारण क्या है?",
+          "choices": [
+            "जीरों के फैलाव को रोकने के लिए",
+            "बस के अंदर तापमान को बनाए रखने के लिए",
+            "यात्रियों के बाहर गिरने के खतरे को रोकने के लिए",
+            "कांच टूटने के खतरे को बचाने के लिए"
+          ],
+          "solution": "मुख्य कारण बस के अंदर तापमान को बनाए रखना है। अन्य कारणों के संबंध में भी हो सकता है, लेकिन मुख्य उद्देश्य तापमान नियंत्रण है। खिड़कियां बंद रखने से अंदर के जलवायु को बनाए रखा जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All options are correctly translated and maintain their original intent. The correct answer remains in the same position (option 2), and the solution aligns perfectly with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एयर कंडिशन केलेल्या बस आणि ट्रेनच्या खिडक्या बंद ठेवण्याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "जीर्ण फैलावल्याचा प्रतिबंध करणे",
+            "बसमधील तापमान ठेवणे",
+            "प्रवासी बाहेर पडण्याचा प्रतिबंध करणे",
+            "काच फुटण्याच्या धोक्याचा प्रतिबंध करणे"
+          ],
+          "solution": "मुख्य कारण बसमधील तापमान ठेवणे आहे. इतर कारणे जुळत असली तरी, मुख्य उद्देश तापमान नियंत्रण आहे. खिडक्या बंद ठेवणे आतील हवामान ठेवण्यास मदत होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that closing windows reduces exposure to outside germs, not considering that poor ventilation can actually increase germ spread indoors",
+        null,
+        "Students may think that open windows could lead to passengers accidentally falling out of the vehicle",
+        "Students might think that cold air can cause glass to crack or break"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as maintaining internal temperature is the primary function of closed windows in air-conditioned vehicles. The other options represent plausible but incorrect misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 49,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 50,
+          "pageStart": 60,
+          "pageEnd": 62,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 51,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "5. Disaster Management",
+            "Exercises"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 52,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "5. Disaster Management",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:48:22.469Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What can be done to prevent industrial accidents?",
+      "choices": [
+        "Ignore safety regulations",
+        "Use faulty machinery",
+        "Provide safety training to workers",
+        "Store chemicals in locked cabinets"
+      ],
+      "answerIndex": 2,
+      "solution": "To prevent industrial accidents, it is important to provide safety training to workers. The other options increase the risk of accidents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "औद्योगिक दुर्घटनाओं से बचाव कैसे किया जा सकता है?",
+          "choices": [
+            "सुरक्षा नियमों की अवहेलना करें",
+            "खराब मशीनरी का उपयोग करें",
+            "कर्मचारियों को सुरक्षा प्रशिक्षण दें",
+            "रासायनिक पदार्थों को बंद करके रखें"
+          ],
+          "solution": "औद्योगिक दुर्घटनाओं से बचाव के लिए कर्मचारियों को सुरक्षा प्रशिक्षण देना महत्वपूर्ण है। अन्य विकल्प दुर्घटना के जोखिम को बढ़ाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "औद्योगिक दुर्घटना टाळण्यासाठी काय करता येईल?",
+          "choices": [
+            "सुरक्षा नियम अवहेलना करा",
+            "खराब मशीनरी वापरा",
+            "कर्मचाऱ्यांना सुरक्षा शिक्षण द्या",
+            "रासायनिक पदार्थ बंद बॉक्समध्ये ठेवा"
+          ],
+          "solution": "औद्योगिक दुर्घटना टाळण्यासाठी कर्मचाऱ्यांना सुरक्षा शिक्षण देणे आवश्यक आहे. इतर विकल्प दुर्घटनांच्या जोखमी वाढवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for safety training and industrial safety concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Encourages unsafe practices",
+        "Increases risk of accidents",
+        null,
+        "Believes storing chemicals in any container is safe, not understanding the need for proper labeling and ventilation."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as safety training is a proven method to prevent industrial accidents. The other options are clearly unsafe and increase risk. The author's reasoning for the wrong options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 46,
+          "pageStart": 57,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 47,
+          "pageStart": 58,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        },
+        {
+          "document": "balbharati/6/science/603050012.pdf",
+          "ordinal": 48,
+          "pageStart": 58,
+          "pageEnd": 59,
+          "headingPath": [
+            "5. Disaster Management"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T05:48:22.469Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

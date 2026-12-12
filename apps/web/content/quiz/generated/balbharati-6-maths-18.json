@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T14:34:50.009Z",
+  "generatedAt": "2026-11-07T03:21:55.669Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1480,6 +1480,485 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T16:22:58.794Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the purpose of using a frequency table?",
+      "choices": [
+        "To present information in a complex manner",
+        "To make the data easy to understand",
+        "To count the number of students who got the same score",
+        "To reduce the number of students"
+      ],
+      "answerIndex": 1,
+      "solution": "A frequency table organizes data by showing how often each value occurs, which simplifies the interpretation of large datasets. The correct option, 'To make the data easy to understand,' reflects this purpose. 'To present information in a complex manner' contradicts the goal of clarity, 'To count the number of students who got the same score' is a function of the table but not its main purpose, and 'To reduce the number of students' is irrelevant to the use of a frequency table.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आवृत्ति सारणी के उपयोग का उद्देश्य क्या है?",
+          "choices": [
+            "जानकारी को जटिल तरीके से प्रस्तुत करना",
+            "डेटा को समझने में आसान बनाना",
+            "उसी अंक प्राप्त करने वाले छात्रों की संख्या गिनना",
+            "छात्रों की संख्या कम करना"
+          ],
+          "solution": "एक आवृत्ति सारणी डेटा को दर्शाकर जो आमतौर पर प्रत्येक मान की घटना के रूप में व्यवस्थित करती है, जो बड़े डेटा सेट के अर्थ को सरल बनाती है। सही विकल्प, 'डेटा को समझने में आसान बनाना,' इस उद्देश्य को प्रतिबिंबित करता है। 'जानकारी को जटिल तरीके से प्रस्तुत करना' स्पष्टता के लक्ष्य के विपरीत है, 'उसी अंक प्राप्त करने वाले छात्रों की संख्या गिनना' सारणी का कार्य है लेकिन इसका मुख्य उद्देश्य नहीं है, और 'छात्रों की संख्या कम करना' आवृत्ति सारणी के उपयोग के लिए असंबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आवृत्ती टेबल वापरण्याचा उद्देश काय आहे?",
+          "choices": [
+            "माहिती जटिल प्रकारे प्रस्तुत करणे",
+            "माहिती समजून घेणे सोपे करणे",
+            "समान गुण मिळालेल्या विद्यार्थ्यांची संख्या गणणे",
+            "विद्यार्थ्यांची संख्या कमी करणे"
+          ],
+          "solution": "आवृत्ती टेबल डेटा तयार करतो जेणेकरून प्रत्येक मूल्याच्या घटना दर्शवल्या जातात, जे मोठ्या डेटासेटच्या अर्थघटनेस सोपे करते. बरोबर विकल्प, 'माहिती समजून घेणे सोपे करणे,' हा या उद्देशाचा प्रतिनिधित्व करतो. 'माहिती जटिल प्रकारे प्रस्तुत करणे' हा स्पष्टतेच्या उद्देशाच्या विरुद्ध आहे, 'समान गुण मिळालेल्या विद्यार्थ्यांची संख्या गणणे' हे टेबलचे कार्य आहे परंतु त्याचा मुख्य उद्देश नाही, आणि 'विद्यार्थ्यांची संख्या कमी करणे' हा आवृत्ती टेबलच्या वापराशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as used in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of a frequency table",
+        null,
+        "A student might think frequency tables are used to count individual students rather than summarize data",
+        "Incorrectly assumes the table changes the number of observations"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as frequency tables are used to simplify and organize data for easier understanding. The author's reasoning aligns with standard mathematical understanding.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 94,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 95,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 96,
+          "pageStart": 153,
+          "pageEnd": 155,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:21:55.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the term 'frequency' mean in the context of data representation?",
+      "choices": [
+        "The number of times a score occurs",
+        "The height of a bar in a graph",
+        "The type of graph used",
+        "The scale of the graph"
+      ],
+      "answerIndex": 0,
+      "solution": "Frequency refers to how often a particular score or value occurs in a dataset. The other options describe elements of graphs but do not define frequency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "डेटा प्रस्तुतिकरण के संदर्भ में 'आवृत्ति' शब्द का क्या अर्थ है?",
+          "choices": [
+            "एक स्कोर के बार-बार होने की संख्या",
+            "ग्राफ में एक बार की ऊंचाई",
+            "उपयोग किए गए ग्राफ के प्रकार",
+            "ग्राफ के पैमाने"
+          ],
+          "solution": "आवृत्ति का अर्थ होता है कि किसी विशेष स्कोर या मान की डेटा सेट में कितनी बार घटना होती है। अन्य विकल्प ग्राफ के तत्वों का वर्णन करते हैं लेकिन आवृत्ति की परिभाषा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "डेटा प्रतिमानाच्या संदर्भात 'बारमासी' शब्दाचा अर्थ काय आहे?",
+          "choices": [
+            "एका गुणाच्या वारंवारतेची संख्या",
+            "ग्राफमध्ये बारची उंची",
+            "वापरल्या जाणार्‍या ग्राफचा प्रकार",
+            "ग्राफचा पैलू"
+          ],
+          "solution": "बारमासी डेटासेटमध्ये खास गुणाच्या किंवा मूल्याच्या वारंवारतेचा संदर्भ दर्शवते. इतर विकल्प ग्राफच्या घटकांना वर्णन करतात पण बारमासीचे निर्वचन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately conveys the meaning of the English question and options. Technical terms like 'बारमासी' (frequency) and 'ग्राफ' (graph) are appropriately used, and the structure matches the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses frequency with bar height",
+        "Misunderstands the definition of frequency",
+        "Misinterprets the term 'frequency'"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as frequency refers to the number of times a score occurs. The other options are common misconceptions about graph elements.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 97,
+          "pageStart": 155,
+          "pageEnd": 157,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 98,
+          "pageStart": 157,
+          "pageEnd": 159,
+          "headingPath": [
+            "18. Data Representation",
+            "Peaks in Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 99,
+          "pageStart": 159,
+          "pageEnd": 159,
+          "headingPath": [
+            "18. Data Representation",
+            "Peaks in Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:21:55.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an infographic?",
+      "choices": [
+        "A table of numbers",
+        "A map of a city",
+        "A bar graph showing mountain heights",
+        "A list of names"
+      ],
+      "answerIndex": 2,
+      "solution": "An infographic is a visual representation of information, and a bar graph showing mountain heights is an example of this. A table, a map, and a list are not considered infographics.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक आंकड़ा-संकेत (इन्फोग्राफिक) का उदाहरण है?",
+          "choices": [
+            "संख्याओं की एक सारणी",
+            "एक शहर का मानचित्र",
+            "पर्वतों की ऊंचाइयों को दर्शाने वाला बार ग्राफ",
+            "नामों की सूची"
+          ],
+          "solution": "एक आंकड़ा-संकेत जानकारी का दृश्य प्रतिनिधित्व होता है, और पर्वतों की ऊंचाइयों को दर्शाने वाला बार ग्राफ इसका एक उदाहरण है। एक सारणी, एक मानचित्र और एक सूची आंकड़ा-संकेत नहीं माने जाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, options, and solution. Technical terms like 'आंकड़ा-संकेत' (infographic) are correctly used as per Hindi educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक आयनफॉर्मेशनचे उदाहरण आहे?",
+          "choices": [
+            "संख्यांची टेबल",
+            "एका शहराचे नकाशा",
+            "पर्वतांच्या उंची दर्शविणारा बार ग्राफ",
+            "नावांची यादी"
+          ],
+          "solution": "एक आयनफॉर्मेशन ही माहितीचे दृश्य प्रतिनिधित्व आहे, आणि पर्वतांच्या उंची दर्शविणारा बार ग्राफ हे त्याचे उदाहरण आहे. टेबल, नकाशा आणि यादी आयनफॉर्मेशन मानली जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately preserves the meaning, structure, and technical terminology of the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks a table is an infographic",
+        "Confuses a map with an infographic",
+        null,
+        "Misunderstands the purpose of a list"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies a bar graph as an infographic, and the reasons for the other options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 97,
+          "pageStart": 155,
+          "pageEnd": 157,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 98,
+          "pageStart": 157,
+          "pageEnd": 159,
+          "headingPath": [
+            "18. Data Representation",
+            "Peaks in Maharashtra"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 99,
+          "pageStart": 159,
+          "pageEnd": 159,
+          "headingPath": [
+            "18. Data Representation",
+            "Peaks in Maharashtra"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:21:55.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a frequency table has 5 scores and the total number of observations is 20, what is the average frequency per score?",
+      "choices": [
+        "4",
+        "5",
+        "10",
+        "20"
+      ],
+      "answerIndex": 0,
+      "solution": "The total number of observations is given as 20, and there are 5 scores. The average frequency is calculated by dividing 20 by 5, which gives 4. The other options are incorrect because they do not represent the average frequency.",
+      "checkExpr": "20/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बारंबारता सारणी में 5 अंक हैं और अवलोकनों की कुल संख्या 20 है, तो प्रति अंक औसत बारंबारता क्या है?",
+          "choices": [
+            "4",
+            "5",
+            "10",
+            "20"
+          ],
+          "solution": "अवलोकनों की कुल संख्या 20 दी गई है, और 5 अंक हैं। औसत बारंबारता की गणना 20 को 5 से भाग देकर की जाती है, जो 4 देता है। अन्य विकल्प गलत हैं क्योंकि वे औसत बारंबारता का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बारंबारता टेबलमध्ये 5 गुण असतील आणि एकूण नोंदीची संख्या 20 असेल, तर प्रति गुण औसत बारंबारता किती असेल?",
+          "choices": [
+            "4",
+            "5",
+            "10",
+            "20"
+          ],
+          "solution": "एकूण नोंदीची संख्या 20 दिली गेली आहे आणि 5 गुण आहेत. औसत बारंबारता 20 ला 5 ने भागल्याने मिळते, जे 4 आहे. इतर विकल्प चुकीचे आहेत कारण ते औसत बारंबारता प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the number of scores to the total observations instead of dividing.",
+        "Multiplies the number of scores by the total observations instead of dividing.",
+        "Uses the total observations as the average frequency without dividing."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The average frequency is calculated by dividing the total number of observations (20) by the number of scores (5), resulting in 4. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 94,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 95,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 96,
+          "pageStart": 153,
+          "pageEnd": 155,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:21:55.669Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a frequency table has the following data: 3, 5, 2, 2, 5, 3, 4, 4, 5, 2, what is the frequency of the score 2?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "The score 2 appears three times in the given data. This can be determined by counting the number of times 2 is mentioned. The other options are incorrect because they do not represent the actual frequency of the score 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बारंबारता सारणी में निम्नलिखित आंकड़े हैं: 3, 5, 2, 2, 5, 3, 4, 4, 5, 2, अंक 2 की बारंबारता क्या है?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "अंक 2 दिए गए आंकड़ों में तीन बार आता है। इसे अंक 2 के उल्लेख की संख्या को गिनकर निर्धारित किया जा सकता है। अन्य विकल्प असही हैं क्योंकि वे अंक 2 की वास्तविक बारंबारता का प्रतिनिधित्व नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बारंबारता टेबलमध्ये खालील माहिती आहे: 3, 5, 2, 2, 5, 3, 4, 4, 5, 2, गुण 2 ची बारंबारता किती आहे?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "गुण 2 दिलेल्या माहितीत तीन वेळा आहे. हे गुण 2 च्या उल्लेखांची संख्या गणताना ठरविता येईल. इतर विकल्प चुकीचे आहेत कारण ते गुण 2 ची खरी बारंबारता प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for 'frequency' and 'score'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Counts the number of times 2 appears incorrectly by missing one occurrence.",
+        "Counts the number of times 2 appears incorrectly by adding an extra occurrence.",
+        "Counts the number of times 2 appears incorrectly by including other scores."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the number 2 appears three times in the data set. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 94,
+          "pageStart": 149,
+          "pageEnd": 151,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 95,
+          "pageStart": 151,
+          "pageEnd": 153,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 96,
+          "pageStart": 153,
+          "pageEnd": 155,
+          "headingPath": [
+            "18. Data Representation"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:21:55.669Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

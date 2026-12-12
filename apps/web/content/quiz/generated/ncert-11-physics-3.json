@@ -1,0 +1,1644 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 3 — Motion in a Plane",
+  "name": "Motion in a plane",
+  "slug": "physics-11-motion-in-a-plane",
+  "summary": "This chapter explains motion in two dimensions, including vectors, projectile motion, and uniform circular motion.",
+  "position": 3,
+  "source": "generated against NCERT Physics, Class 11, chapter 3 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 3 - एक तल में गति",
+      "summary": "इस अध्याय में द्वि-आयामी गति, सदिश, प्रक्षेप्य गति और समान वृत्तीय गति के बारे में समझाया गया है।"
+    },
+    "mr": {
+      "name": "अध्याय 3 - एक तलावर गती",
+      "summary": "हा अध्याय द्विआयामी गती, सदिश, प्रक्षेप्य गती आणि समान वृत्तीय गती बद्दल समज देतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Physics Part-I",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T09:43:43.952Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a scalar quantity?",
+      "choices": [
+        "Force",
+        "Velocity",
+        "Acceleration",
+        "Mass"
+      ],
+      "answerIndex": 3,
+      "solution": "Mass is a scalar quantity because it has only magnitude and no direction. Force, velocity, and acceleration are vector quantities as they have both magnitude and direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक अदिश राशि है?",
+          "choices": [
+            "बल",
+            "वेग",
+            "त्वरण",
+            "द्रव्यमान"
+          ],
+          "solution": "द्रव्यमान एक अदिश राशि है क्योंकि इसके केवल परिमाण होता है और कोई दिशा नहीं होती। बल, वेग और त्वरण सदिश राशियां हैं क्योंकि इनके परिमाण और दिशा दोनों होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अदिश राशी आहे?",
+          "choices": [
+            "बल",
+            "वेग",
+            "त्वरण",
+            "द्रव्यमान"
+          ],
+          "solution": "द्रव्यमान ही अदिश राशी आहे कारण तिला केवळ मूल्य असते आणि दिशा नसते. बल, वेग आणि त्वरण ही वेक्टर राशी आहेत कारण त्यांना मूल्य आणि दिशा दोन्ही असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses vector quantities with scalar quantities",
+        "Confuses vector quantities with scalar quantities",
+        "Confuses vector quantities with scalar quantities",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 3 (Mass), as it is the only scalar quantity among the options. The author's explanation is accurate and matches the expected misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for a vector of unit magnitude and a particular direction?",
+      "choices": [
+        "Unit vector",
+        "Null vector",
+        "Position vector",
+        "Resultant vector"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Unit vector'. A unit vector is defined as a vector with a magnitude of 1 and a specific direction, used to specify the direction of other vectors. A null vector has zero magnitude, a position vector describes the position of a point, and a resultant vector is the sum of two or more vectors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "इकाई परिमाण वाले एवं विशिष्ट दिशा वाले सदिश के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "इकाई सदिश",
+            "शून्य सदिश",
+            "स्थिति सदिश",
+            "परिणामी सदिश"
+          ],
+          "solution": "सही उत्तर 'इकाई सदिश' है। एक इकाई सदिश की परिमाण 1 होती है और इसकी एक विशिष्ट दिशा होती है, जिसका उपयोग अन्य सदिशों की दिशा निर्दिष्ट करने के लिए किया जाता है। एक शून्य सदिश की परिमाण शून्य होती है, स्थिति सदिश किसी बिंदु की स्थिति का वर्णन करता है और परिणामी सदिश दो या अधिक सदिशों के योग के रूप में होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Hindi physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकक परिमाण आणि विशिष्ट दिशा असलेल्या सदिशाचा शब्द काय आहे?",
+          "choices": [
+            "एकक सदिश",
+            "शून्य सदिश",
+            "स्थान सदिश",
+            "परिणामी सदिश"
+          ],
+          "solution": "बरोबर उत्तर 'एकक सदिश' आहे. एकक सदिश म्हणजे 1 परिमाण असलेला सदिश आणि विशिष्ट दिशा असलेला सदिश, जो इतर सदिशांच्या दिशेचे निर्देशन करण्यासाठी वापरला जातो. शून्य सदिश म्हणजे शून्य परिमाण असलेला सदिश, स्थान सदिश म्हणजे एका बिंदूच्या स्थानाचे वर्णन करणारा सदिश आणि परिणामी सदिश म्हणजे दोन किंवा अधिक सदिशांचा बेरीज असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are consistent with standard Marathi-medium physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses unit vector with a vector that has zero magnitude",
+        "Students often confuse unit vectors with position vectors, thinking both describe direction.",
+        "Confuses unit vector with the sum of vectors"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear definition and plausible distractors that reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe the change in position of a particle in a plane?",
+      "choices": [
+        "Displacement",
+        "Velocity",
+        "Acceleration",
+        "Position vector"
+      ],
+      "answerIndex": 0,
+      "solution": "The term used to describe the change in position of a particle in a plane is displacement. Displacement is defined as the vector difference between the final and initial position vectors of the particle. Velocity refers to the rate of change of displacement, acceleration refers to the rate of change of velocity, and position vector is the vector that locates the particle in space.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण के समतल में स्थिति में परिवर्तन के लिए उपयोग किए जाने वाले शब्द क्या है?",
+          "choices": [
+            "विस्थापन",
+            "वेग",
+            "त्वरण",
+            "स्थिति सदिश"
+          ],
+          "solution": "एक कण के समतल में स्थिति में परिवर्तन के लिए उपयोग किए जाने वाला शब्द विस्थापन है। विस्थापन को कण के अंतिम और प्रारंभिक स्थिति सदिशों के सदिश अंतर के रूप में परिभाषित किया जाता है। वेग विस्थापन के परिवर्तन की दर को संदर्भित करता है, त्वरण वेग के परिवर्तन की दर को संदर्भित करता है और स्थिति सदिश अंतरिक्ष में कण की स्थिति को निर्दिष्ट करने वाला सदिश है।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi physics textbooks. 'विस्थापन' for displacement, 'वेग' for velocity, 'त्वरण' for acceleration, 'स्थिति सदिश' for position vector. The translation is accurate and maintains the original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कणाच्या स्थानातील बदलाच्या वर्णनासाठी वापरल्या जाणार्‍या शब्दाचे नाव काय आहे?",
+          "choices": [
+            "खेच",
+            "वेग",
+            "त्वरण",
+            "स्थान वेक्टर"
+          ],
+          "solution": "एका कणाच्या स्थानातील बदलाच्या वर्णनासाठी वापरल्या जाणार्‍या शब्दाचे नाव खेच आहे. खेच म्हणजे कणाच्या अंतिम आणि प्रारंभिक स्थान वेक्टरमधील वेक्टर फरक आहे. वेग म्हणजे खेचाच्या बदलाचा दर आहे, त्वरण म्हणजे वेगाच्या बदलाचा दर आहे आणि स्थान वेक्टर म्हणजे अंतरावर आधारित कणाच्या स्थानाचे वेक्टर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses displacement with velocity",
+        "Confuses displacement with acceleration",
+        "Confuses displacement with position vector"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution is correct. Displacement is the correct term for the change in position of a particle. The other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following statements is true about vectors?",
+      "choices": [
+        "Two vectors can be equal even if they have different directions.",
+        "Vectors with the same magnitude but different directions are equal.",
+        "Vectors with the same magnitude and direction are equal.",
+        "Vectors with different magnitudes but same direction are equal."
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that vectors with the same magnitude and direction are equal. This is because the definition of equal vectors requires both magnitude and direction to be the same. The other options are incorrect because they contradict the definition of equal vectors: having different directions makes vectors unequal, and different magnitudes also make them unequal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन सदिशों के बारे में सत्य है?",
+          "choices": [
+            "दो सदिश अलग-अलग दिशाओं में होने पर भी बराबर हो सकते हैं।",
+            "समान परिमाण वाले लेकिन अलग-अलग दिशाओं वाले सदिश बराबर होते हैं।",
+            "समान परिमाण और दिशा वाले सदिश बराबर होते हैं।",
+            "अलग-अलग परिमाण लेकिन समान दिशा वाले सदिश बराबर होते हैं।"
+          ],
+          "solution": "सही उत्तर यह है कि समान परिमाण और दिशा वाले सदिश बराबर होते हैं। यह इसलिए है क्योंकि सदिशों के बराबर होने की परिभाषा में परिमाण और दिशा दोनों के समान होने की आवश्यकता होती है। अन्य विकल्प गलत हैं क्योंकि वे सदिशों के बराबर होने की परिभाषा के विरोधी हैं: अलग-अलग दिशाओं वाले सदिश बराबर नहीं होते हैं और अलग-अलग परिमाण भी उन्हें असमान बना देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान वेक्टरबद्दल खरा आहे?",
+          "choices": [
+            "दोन वेक्टर विविध दिशांमध्ये असल्यास देखील समान असू शकतात.",
+            "समान परिमाण असलेले पण विविध दिशांमध्ये असलेले वेक्टर समान असतात.",
+            "समान परिमाण आणि दिशा असलेले वेक्टर समान असतात.",
+            "विविध परिमाण असलेले पण समान दिशांमध्ये असलेले वेक्टर समान असतात."
+          ],
+          "solution": "समान परिमाण आणि दिशा असलेले वेक्टर समान असतात. हे त्यांच्या परिभाषेमुळे खरे आहे की समान वेक्टरच्या असण्यासाठी परिमाण आणि दिशा दोन्ही समान असणे आवश्यक आहे. इतर विकल्प खोटे आहेत कारण ते समान वेक्टरच्या परिभाषेला विरोध करतात: विविध दिशांमुळे वेक्टर समान नसतात आणि विविध परिमाणामुळे देखील ते समान नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for vectors.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of equal vectors.",
+        "Confuses the definition of equal vectors.",
+        null,
+        "- (correct option, not a distractor) -"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as vectors are equal only if they have the same magnitude and direction. The other options are incorrect because they misrepresent the definition of equal vectors.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How is a vector in a plane represented using components?",
+      "choices": [
+        "By its magnitude and direction",
+        "By its length and width",
+        "By its x and y components",
+        "By its volume and area"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'By its x and y components'. A vector in a plane can be expressed in terms of its components along the x-axis and y-axis. This method is commonly used to simplify vector operations. The magnitude and direction describe a vector, but not its components. Length and width are not standard terms for vector representation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समतल में एक सदिश को घटकों के माध्यम से कैसे निरूपित किया जाता है?",
+          "choices": [
+            "उसके परिमाण और दिशा द्वारा",
+            "उसके लंबाई और चौड़ाई द्वारा",
+            "उसके x और y घटक द्वारा",
+            "उसके आयतन और क्षेत्रफल द्वारा"
+          ],
+          "solution": "सही उत्तर 'उसके x और y घटक द्वारा' है। एक समतल में एक सदिश को x-अक्ष और y-अक्ष के अनुदिश घटकों के रूप में व्यक्त किया जा सकता है। इस विधि का आमतौर पर सदिश संक्रियाओं को सरल बनाने के लिए उपयोग किया जाता है। परिमाण और दिशा सदिश का वर्णन करते हैं, लेकिन घटकों का नहीं। लंबाई और चौड़ाई सदिश प्रस्तुतिकरण के लिए मानक शब्द नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका समतलातील एका वेक्टरचे घटकांच्या आधारे प्रतिनिधित्व कसे केले जाते?",
+          "choices": [
+            "त्याच्या परिमाण आणि दिशेने",
+            "त्याच्या लांबी आणि रुंदीने",
+            "त्याच्या x आणि y घटकांनी",
+            "त्याच्या आयतक्षेत्र आणि क्षेत्रफळाने"
+          ],
+          "solution": "सही उत्तर 'त्याच्या x आणि y घटकांनी' आहे. एका समतलातील वेक्टरला x-अक्ष आणि y-अक्षांच्या दिशेने त्याच्या घटकांमध्ये व्यक्त केले जाऊ शकते. हा पद्धति सामान्यतः वेक्टर क्रियांचे सोपे करण्यासाठी वापरली जाते. परिमाण आणि दिशा एका वेक्टरचे वर्णन करतात, परंतु त्याचे घटक नाहीत. लांबी आणि रुंदी हे वेक्टर प्रतिनिधित्वासाठी मानक शब्द नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for vectors and components.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to magnitude and direction instead of components",
+        "Uses incorrect terminology for vector representation",
+        null,
+        "Refers to length and width, which are not vector components"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A vector in a plane is indeed represented using its x and y components, which is the standard method in physics. The other options either refer to magnitude/direction, incorrect terminology, or unrelated properties.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A particle moves from point P to point P'. Which of the following describes the displacement vector?",
+      "choices": [
+        "The path length from P to P'",
+        "The straight line joining P and P'",
+        "The average speed during the motion",
+        "The time taken to move from P to P'"
+      ],
+      "answerIndex": 1,
+      "solution": "The displacement vector is the straight line joining the initial and final positions. It does not depend on the actual path taken by the object between the two points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण बिंदु P से P' तक गतिशील होता है। निम्नलिखित में से कौन-सा विस्थापन सदिश का वर्णन करता है?",
+          "choices": [
+            "P से P' तक पथ की लंबाई",
+            "P तथा P' को जोड़ने वाली सीधी रेखा",
+            "गति के दौरान औसत चाल",
+            "P से P' तक गति करने में लिया गया समय"
+          ],
+          "solution": "विस्थापन सदिश प्रारंभिक तथा अंतिम स्थिति को जोड़ने वाली सीधी रेखा होती है। यह वस्तु द्वारा दोनों बिंदुओं के बीच लिए गए वास्तविक पथ पर निर्भर नहीं करती।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण P बिंदूपासून P' बिंदूवर जातो. खालीलपैकी कोणते विस्थापन वेक्टरचे वर्णन करते?",
+          "choices": [
+            "P ते P' पर्यंत मार्गाची लांबी",
+            "P आणि P' जोडणारा सरळ रेषा",
+            "गतीदरम्यान ओसाड वेग",
+            "P ते P' वर जाण्यास लागणारा वेळ"
+          ],
+          "solution": "विस्थापन वेक्टर हा प्रारंभिक आणि अंतिम स्थिती जोडणारा सरळ रेषा आहे. त्याचा वस्तूने दोन बिंदूंमध्ये घेतलेल्या खर्या मार्गावर अवलंबून नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses displacement with path length",
+        null,
+        "Confuses displacement with average speed",
+        "Confuses displacement with time taken"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as displacement is defined as the straight-line vector from the initial to the final position. The other options represent common misconceptions: path length, average speed, and time, which are all distinct from displacement.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a vector A is multiplied by a negative number, what happens to the direction of the vector?",
+      "choices": [
+        "It remains the same.",
+        "It becomes perpendicular to the original direction.",
+        "It becomes opposite to the original direction.",
+        "It becomes twice the original direction."
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the direction becomes opposite to the original direction. When a vector is multiplied by a negative number, its direction is reversed while its magnitude is scaled by the absolute value of the number. The other options are incorrect because they do not match the effect of multiplying a vector by a negative number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सदिश A को एक ऋणात्मक संख्या से गुणा किया जाता है, तो सदिश की दिशा पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "इसकी दिशा समान रहती है।",
+            "इसकी दिशा मूल दिशा के लंबवत हो जाती है।",
+            "इसकी दिशा मूल दिशा के विपरीत हो जाती है।",
+            "इसकी दिशा मूल दिशा के दोगुनी हो जाती है।"
+          ],
+          "solution": "सही उत्तर यह है कि दिशा मूल दिशा के विपरीत हो जाती है। जब एक सदिश को ऋणात्मक संख्या से गुणा किया जाता है, तो इसकी दिशा उलट जाती है जबकि इसका परिमाण उस संख्या के निरपेक्ष मान द्वारा बढ़ जाता है। अन्य विकल्प गलत हैं क्योंकि वे ऋणात्मक संख्या से सदिश के गुणा के प्रभाव के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for vectors.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक वेक्टर A ला ऋणात्मक संख्येने गुणले जाते, तर वेक्टरच्या दिशेवर काय परिणाम होतो?",
+          "choices": [
+            "ती तीच राहते.",
+            "ती मूळ दिशेला लंब बनते.",
+            "ती मूळ दिशेच्या विरुद्ध बनते.",
+            "ती मूळ दिशेच्या दुप्पट होते."
+          ],
+          "solution": "बरोबर उत्तर म्हणजे दिशा मूळ दिशेच्या विरुद्ध होते. जेव्हा वेक्टर ऋणात्मक संख्येने गुणला जातो, तेव्हा त्याची दिशा उलट होते आणि महत्त्वाची मूल्ये त्या संख्येच्या निरपेक्ष मूल्याने बदलते. इतर उत्तरे चुकीची आहेत कारण ते ऋणात्मक संख्येने वेक्टर गुणल्याच्या परिणामाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the direction remains the same.",
+        "Incorrectly assumes a perpendicular direction.",
+        null,
+        "- (correct option, not a distractor) -"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. Multiplying a vector by a negative number reverses its direction, which is accurately captured by option 2.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Two vectors A and B are said to be equal if they have the same magnitude and direction. Which of the following statements is true?",
+      "choices": [
+        "They must be at the same location.",
+        "They can be at different locations.",
+        "They must have different magnitudes.",
+        "They must have different directions."
+      ],
+      "answerIndex": 1,
+      "solution": "Vectors do not have fixed locations. So displacing a vector parallel to itself leaves the vector unchanged. Hence, they can be at different locations and still be equal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो सदिश A और B कहलाते हैं बराबर यदि वे समान परिमाण और दिशा रखते हैं। निम्नलिखित में से कौन-सा कथन सत्य है?",
+          "choices": [
+            "उन्हें एक ही स्थान पर होना आवश्यक है।",
+            "उन्हें अलग-अलग स्थान पर हो सकते हैं।",
+            "उन्हें अलग-अलग परिमाण होना आवश्यक है।",
+            "उन्हें अलग-अलग दिशा होना आवश्यक है।"
+          ],
+          "solution": "सदिशों के स्थान निश्चित नहीं होते हैं। इसलिए एक सदिश को अपनी समानांतर दिशा में स्थानांतरित करने से सदिश अपरिवर्तित रहता है। अतः वे अलग-अलग स्थान पर हो सकते हैं और फिर भी बराबर हो सकते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन सदिश A आणि B एकसारखे मानले जातात जर त्यांचे तीक्ष्णता आणि दिशा समान असेल. खालीलपैकी कोणता विधान खरा आहे?",
+          "choices": [
+            "त्यांना एकाच जागी असणे आवश्यक आहे.",
+            "त्यांना वेगवेगळ्या जागी असू शकते.",
+            "त्यांना वेगवेगळ्या तीक्ष्णता असणे आवश्यक आहे.",
+            "त्यांना वेगवेगळ्या दिशा असणे आवश्यक आहे."
+          ],
+          "solution": "सदिशांना निश्चित जागा नसते. त्यामुळे सदिशाला त्याच्या समांतर जागेवर खेचल्यास सदिश अपरिवर्तित राहतो. म्हणून ते वेगवेगळ्या जागी असू शकतात आणि अजूनही एकसारखे राहू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for vectors, magnitude, and direction.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes vectors must be at the same location to be equal",
+        null,
+        "Confuses the concept of equality of vectors",
+        "Confuses the concept of equality of vectors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that vectors are defined by magnitude and direction, not position, and that they can be translated without changing their identity. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A particle moves in the x-y plane such that its x-coordinate is given by x = 5t and y-coordinate by y = 3t^2, where t is time. What is the path of the particle?",
+      "choices": [
+        "Straight line",
+        "Parabola",
+        "Circle",
+        "Ellipse"
+      ],
+      "answerIndex": 1,
+      "solution": "The path of the particle is a parabola because the y-coordinate depends on the square of time, while the x-coordinate is directly proportional to time. This results in a parabolic trajectory. A straight line would require both coordinates to be linear in time, a circle would require a constant radius, and an ellipse would involve more complex relationships.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण x-y तल में इस प्रकार गति करता है कि इसका x-निर्देशांक x = 5t द्वारा दिया जाता है और y-निर्देशांक y = 3t^2 द्वारा दिया जाता है, जहां t समय है। कण का पथ क्या है?",
+          "choices": [
+            "सीधी रेखा",
+            "परवलय",
+            "वृत्त",
+            "दीर्घवृत्त"
+          ],
+          "solution": "कण का पथ परवलय है क्योंकि y-निर्देशांक समय के वर्ग पर निर्भर करता है, जबकि x-निर्देशांक समय के सीधे आनुपातिक होता है। इससे एक परवलयाकार पथ प्राप्त होता है। एक सीधी रेखा के लिए दोनों निर्देशांक समय के रैखिक होने चाहिए, एक वृत्त के लिए त्रिज्या नियत होनी चाहिए और एक दीर्घवृत्त के लिए अधिक जटिल संबंध होने चाहिए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण x-y तलावर असे गतिमान आहे की त्याचा x-निर्देशांक x = 5t आहे आणि y-निर्देशांक y = 3t^2 आहे, जेथे t वेळ आहे. कणाचा मार्ग काय आहे?",
+          "choices": [
+            "सरळ रेषा",
+            "पराबोला",
+            "वर्तुळ",
+            "अण्डाकृती"
+          ],
+          "solution": "कणाचा मार्ग पराबोला आहे कारण y-निर्देशांक वेळेच्या वर्गावर अवलंबून आहे, तर x-निर्देशांक वेळेशी थेट प्रमाणात आहे. हे एक पराबोलीय मार्ग निर्माण करते. सरळ रेषा असण्यासाठी दोन्ही निर्देशांक वेळेशी रेषीय असावेत, वर्तुळ असण्यासाठी त्रिज्या अचूक असावी आणि अण्डाकृती असण्यासाठी अधिक जटिल संबंध असावेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes linear relationship between x and y",
+        null,
+        "Misunderstands the relationship between x and y",
+        "Misunderstands the relationship between x and y"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. By eliminating time from the equations, we find that y = (3/25)x², which is a parabola. The reasoning for the incorrect options is valid as they reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 18,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A particle moves in a plane with constant acceleration. Its initial velocity is v and its velocity at time t is v'. What is the average velocity of the particle over this time interval?",
+      "choices": [
+        "(v + v')/2",
+        "v + a t",
+        "v' - v",
+        "v t"
+      ],
+      "answerIndex": 0,
+      "solution": "The average velocity of a particle moving with constant acceleration is given by the average of its initial and final velocities. This is because the acceleration is constant, and the velocity changes linearly with time. The other options are incorrect because they represent different physical quantities: v + a t is the final velocity, v' - v is the change in velocity, and v t is the displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण एक समतल में नियत त्वरण के साथ गति करता है। इसका प्रारंभिक वेग v है और समय t पर इसका वेग v' है। इस समय अंतराल के दौरान कण का औसत वेग क्या है?",
+          "choices": [
+            "(v + v')/2",
+            "v + a t",
+            "v' - v",
+            "v t"
+          ],
+          "solution": "नियत त्वरण के साथ गति करते हुए कण का औसत वेग इसके प्रारंभिक और अंतिम वेगों के औसत के बराबर होता है। ऐसा इसलिए है क्योंकि त्वरण नियत है और वेग समय के साथ रैखिक रूप से बदलता है। अन्य विकल्प गलत हैं क्योंकि वे अलग-अलग भौतिक राशियां प्रस्तुत करते हैं: v + a t अंतिम वेग है, v' - v वेग में परिवर्तन है, और v t विस्थापन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण समान त्वरणाने एका प्लेनमध्ये चालत आहे. त्याची प्रारंभिक वेग v आहे आणि t वेळानंतर त्याचा वेग v' आहे. हा वेळागत अंतरात कणाचा सरासरी वेग किती आहे?",
+          "choices": [
+            "(v + v')/2",
+            "v + a t",
+            "v' - v",
+            "v t"
+          ],
+          "solution": "समान त्वरणाने चालणाऱ्या कणाचा सरासरी वेग त्याच्या प्रारंभिक आणि अंतिम वेगांच्या सरासरी द्वारे दिला जातो. हे त्यामुळे आहे कारण त्वरण स्थिर आहे आणि वेग वेळानुसार रेषीयपणे बदलतो. इतर विकल्प चुकीचे आहेत कारण ते वेगळ्या भौतिक राशी दर्शवतात: v + a t अंतिम वेग आहे, v' - v वेगातील बदल आहे आणि v t विस्थापन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi physics terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses average velocity with final velocity",
+        "Confuses average velocity with change in velocity",
+        "Confuses average velocity with displacement"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. For constant acceleration, average velocity is indeed (v + v')/2. The reasoning for the wrong options is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A particle moves in a plane with constant acceleration. Which of the following is true about its velocity?",
+      "choices": [
+        "It remains constant.",
+        "It changes with time.",
+        "It is always zero.",
+        "It is independent of acceleration."
+      ],
+      "answerIndex": 1,
+      "solution": "In motion with constant acceleration, the velocity of the particle changes with time. This is because acceleration is the rate of change of velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण एक समतल में नियत त्वरण के साथ गति करता है। इसके वेग के बारे में निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "यह नियत रहता है।",
+            "यह समय के साथ बदलता है।",
+            "यह हमेशा शून्य होता है।",
+            "यह त्वरण से स्वतंत्र होता है।"
+          ],
+          "solution": "नियत त्वरण के साथ गति में कण का वेग समय के साथ बदलता है। यह त्वरण वेग के परिवर्तन की दर होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण समान त्वरणाने एका माध्यमात चालत आहे. त्याच्या वेगाबद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "तो स्थिर राहतो.",
+            "तो वेळानुसार बदलतो.",
+            "तो नेहमी शून्य असतो.",
+            "तो त्वरणापासून स्वतंत्र असतो."
+          ],
+          "solution": "समान त्वरणाने चालत असलेल्या गतीत, कणाचा वेग वेळानुसार बदलतो. हे त्वरण वेगाच्या बदलाच्या दराचे मापन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes velocity remains constant under acceleration",
+        null,
+        "Confuses the concept of constant velocity and constant acceleration",
+        "Misunderstands the relationship between velocity and acceleration"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Constant acceleration implies that velocity changes with time, making option 1 the only valid choice. The distractors reflect common misconceptions about the relationship between acceleration and velocity.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A projectile is launched at an angle θ with the horizontal. If the horizontal and vertical components of its velocity are equal at a certain point, what is the angle θ?",
+      "choices": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "solution": "At the point where the horizontal and vertical components of the velocity are equal, the angle θ must be 45°. This is because the horizontal and vertical components of velocity are given by v cos θ and v sin θ, respectively. For them to be equal, cos θ = sin θ, which is true at 45°. 30° and 60° would result in unequal components, and 90° would mean no horizontal component.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रक्षेप्य क्षैतिज के साथ कोण θ पर फेंका जाता है। यदि इसके वेग के क्षैतिज और ऊर्ध्वाधर घटक किसी बिंदु पर समान होते हैं, तो कोण θ क्या होगा?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "जिस बिंदु पर वेग के क्षैतिज और ऊर्ध्वाधर घटक समान होते हैं, उस स्थिति में कोण θ 45° होना चाहिए। इसके लिए वेग के क्षैतिज और ऊर्ध्वाधर घटक क्रमशः v cos θ और v sin θ होते हैं। इन्हें समान होने के लिए cos θ = sin θ होना चाहिए, जो 45° पर सत्य होता है। 30° और 60° के लिए घटक असमान होंगे और 90° के लिए क्षैतिज घटक शून्य होगा।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वस्तु अर्धवृत्ताकार जमीनावर एका कोनाने फेकली जाते. जेव्हा तिच्या वेगाच्या अर्धवृत्ताकार आणि उर्ध्व घटकांचे मूल्य समान होते, तेव्हा कोन θ किती असेल?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "जेव्हा वेगाच्या अर्धवृत्ताकार आणि उर्ध्व घटकांचे मूल्य समान असते, तेव्हा कोन θ 45° असतो. हे कारण असे आहे की वेगाच्या अर्धवृत्ताकार आणि उर्ध्व घटक अनुक्रमे v cos θ आणि v sin θ असतात. त्यांच्या समान होण्यासाठी, cos θ = sin θ हे खात्री करावे लागते, जे 45° वर खरे असते. 30° आणि 60° वर घटक समान होत नाहीत, आणि 90° वर अर्धवृत्ताकार घटक नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for projectile motion.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the angle with a different trigonometric value",
+        null,
+        "Incorrectly assumes equality without solving the equation",
+        "Misunderstands the relationship between angle and velocity components"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that for the horizontal and vertical components of velocity to be equal, cos θ must equal sin θ, which occurs at 45°. The reasoning is sound and matches the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 18,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A particle moves in the x-y plane with x = 2t and y = 3t². What is the direction of its acceleration relative to the x-axis?",
+      "choices": [
+        "0°",
+        "45°",
+        "90°",
+        "60°"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is '90°'. The acceleration components are found by differentiating the position equations twice. The x-component of acceleration is 0, and the y-component is constant, so the acceleration vector is vertical, making an angle of 90° with the x-axis. The other options incorrectly interpret the direction of acceleration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण x-y तल में x = 2t और y = 3t² के अनुसार गति करता है। इसके त्वरण की दिशा x-अक्ष के सापेक्ष क्या है?",
+          "choices": [
+            "0°",
+            "45°",
+            "90°",
+            "60°"
+          ],
+          "solution": "सही उत्तर '90°' है। त्वरण के घटक वेग के समीकरणों के द्वितीय अवकलज लेकर प्राप्त किए जाते हैं। x-अक्ष के अनुदिश त्वरण का घटक शून्य है और y-अक्ष के अनुदिश त्वरण नियत है, अतः त्वरण सदिश लंबवत होता है, जो x-अक्ष के साथ 90° का कोण बनाता है। अन्य विकल्प त्वरण की दिशा के गलत अर्थ को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (3) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कणाचा गती x-y तलावर x = 2t आणि y = 3t² असा होतो. त्याच्या त्वरणाची दिशा x-अक्षाशी किती कोन बनवते?",
+          "choices": [
+            "0°",
+            "45°",
+            "90°",
+            "60°"
+          ],
+          "solution": "सही उत्तर '90°' आहे. त्वरणाचे घटक विस्थापन समीकरणांचे दुसरे विकलन करून मिळतात. x-घटक त्वरण 0 असतो आणि y-घटक अचल असतो, म्हणून त्वरण वेक्टर उर्ध्व असतो, x-अक्षाशी 90° कोन बनवतो. इतर उत्तरे त्वरणाच्या दिशेच्या चुकीच्या व्याख्येमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses acceleration with velocity",
+        "Misinterprets the acceleration direction",
+        null,
+        "Incorrectly applies trigonometric ratios"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Differentiating the position equations twice gives acceleration components ax = 0 and ay = 6, so the acceleration vector is vertical, making 90° with the x-axis.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of a free vector?",
+      "choices": [
+        "A force applied at a specific point",
+        "A velocity vector of a moving object",
+        "A displacement vector between two points",
+        "A vector representing the weight of an object"
+      ],
+      "answerIndex": 1,
+      "solution": "A velocity vector of a moving object is a free vector because it does not have a fixed location. It can be moved parallel to itself without changing its meaning.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक स्वतंत्र सदिश का उदाहरण है?",
+          "choices": [
+            "एक विशिष्ट बिंदु पर लगाया गया बल",
+            "गतिमान वस्तु का वेग सदिश",
+            "दो बिंदुओं के बीच विस्थापन सदिश",
+            "वस्तु के भार का प्रतिनिधि सदिश"
+          ],
+          "solution": "गतिमान वस्तु का वेग सदिश एक स्वतंत्र सदिश है क्योंकि इसके पास कोई निश्चित स्थान नहीं होता है। इसके अर्थ में कोई परिवर्तन नहीं होता जब इसे अपने समानांतर गति कराई जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and correct answer position. The solution correctly identifies option (2) as the correct answer, and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता मुक्त सदिशाचा उदाहरण आहे?",
+          "choices": [
+            "एका विशिष्ट बिंदूवर लागू केलेला बल",
+            "गतिमान वस्तूचा वेग सदिश",
+            "दोन बिंदूंमधील विस्थापन सदिश",
+            "वस्तूच्या वजनाचा सदिश दर्शविणारा सदिश"
+          ],
+          "solution": "गतिमान वस्तूचा वेग सदिश हा मुक्त सदिश आहे कारण त्याला फक्त स्थान नाही. त्याचा अर्थ बदलल्याशिवाय त्याला त्याच्या समांतर वर खेचता येते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for vectors and physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses localised vectors with free vectors",
+        null,
+        "Believes displacement vectors are free vectors",
+        "Confuses weight with free vectors"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a velocity vector is a free vector that can be moved without changing its meaning. The author's reasoning aligns with standard physics definitions and the misconceptions listed are valid.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A particle is moving in a circular path of radius r with constant speed v. What is the direction of its acceleration?",
+      "choices": [
+        "Along the tangent to the circle",
+        "Along the radius away from the center",
+        "Along the radius towards the center",
+        "In the direction of motion"
+      ],
+      "answerIndex": 2,
+      "solution": "The acceleration of a particle moving in a circular path with constant speed is always directed towards the center of the circle. This is known as centripetal acceleration. The direction along the tangent or in the direction of motion would correspond to velocity, not acceleration. A radial direction away from the center is incorrect as the acceleration is centripetal, not centrifugal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण त्रिज्या r के वृत्ताकार पथ पर नियत चाल v से गति कर रहा है। इसके त्वरण की दिशा क्या है?",
+          "choices": [
+            "वृत्त के स्पर्श रेखा के अनुदिश",
+            "त्रिज्या के अनुदिश केंद्र से बाहर की ओर",
+            "त्रिज्या के अनुदिश केंद्र की ओर",
+            "गति की दिशा में"
+          ],
+          "solution": "एक कण जो नियत चाल से वृत्ताकार पथ पर गति कर रहा है, उसका त्वरण हमेशा वृत्त के केंद्र की ओर दिष्ट होता है। इसे अभिकेंद्र त्वरण कहते हैं। स्पर्श रेखा के अनुदिश या गति की दिशा में दिष्ट होना वेग के लिए होता है, न कि त्वरण के लिए। केंद्र से बाहर की ओर त्रिज्या के अनुदिश दिष्ट होना गलत है क्योंकि त्वरण अभिकेंद्र होता है, न कि अपकेंद्र।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण त्रिज्या r असलेल्या वर्तुळाकार मार्गावर अचल वेगाने चालत आहे. त्याच्या त्वरणाची दिशा काय आहे?",
+          "choices": [
+            "वर्तुळाच्या स्पर्शमार्गावर",
+            "केंद्रापासून बाहेर त्रिज्येच्या दिशेने",
+            "केंद्राकडे त्रिज्येच्या दिशेने",
+            "गतीच्या दिशेने"
+          ],
+          "solution": "एका वर्तुळाकार मार्गावर अचल वेगाने चालणाऱ्या कणाचे त्वरण नेहमी वर्तुळाच्या केंद्राकडे दिशेने असते. हे अभिकेंद्रीय त्वरण म्हणतात. स्पर्शमार्गावर किंवा गतीच्या दिशेने असलेली दिशा वेगाची असते, त्वरणाची नव्हे. केंद्रापासून बाहेर त्रिज्येच्या दिशेने असलेली दिशा चुकीची आहे कारण त्वरण अभिकेंद्रीय असते, नाही केंद्रापासून बाहेर जाणारे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'अभिकेंद्रीय त्वरण' for 'centripetal acceleration'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses velocity with acceleration",
+        "Misunderstands the nature of circular motion",
+        null,
+        "Misunderstands the direction of centripetal acceleration"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as centripetal acceleration is directed toward the center of the circle. The author's solution and reasoning are accurate and align with the physics of uniform circular motion.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 18,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 19,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 20,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A vector A is resolved into two components along non-orthogonal vectors a and b. What can be said about the relationship between the components?",
+      "choices": [
+        "They are independent of each other",
+        "They are always perpendicular",
+        "They depend on the angle between a and b",
+        "They are equal in magnitude"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'They depend on the angle between a and b'. When resolving a vector into components along non-orthogonal vectors, the components are not independent and are influenced by the angle between the chosen directions. The other options are incorrect because they assume orthogonality or equal magnitude.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सदिश A को दो अक्षुत सदिशों a और b के अनुदिश घटकों में विभाजित किया जाता है। घटकों के बीच संबंध के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे एक दूसरे से स्वतंत्र हैं",
+            "वे हमेशा लंबवत हैं",
+            "वे a और b के बीच के कोण पर निर्भर करते हैं",
+            "वे समान परिमाण में हैं"
+          ],
+          "solution": "सही उत्तर 'वे a और b के बीच के कोण पर निर्भर करते हैं' है। जब किसी सदिश को अक्षुत सदिशों के अनुदिश घटकों में विभाजित किया जाता है, तो घटक एक दूसरे से स्वतंत्र नहीं होते और चुने गए दिशाओं के बीच के कोण पर प्रभावित होते हैं। अन्य विकल्प गलत हैं क्योंकि वे लंबवतता या समान परिमाण की धारणा करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सदिश A ला दोन अक्षांवर विभागले जाते जे लंब नाहीत. घटकांमध्ये काय संबंध असू शकतो?",
+          "choices": [
+            "ते एकमेकांशी स्वतंत्र असतात",
+            "ते नेहमी लंब असतात",
+            "ते a आणि b च्या कोनावर अवलंबून असतात",
+            "ते समान परिमाणाचे असतात"
+          ],
+          "solution": "सही उत्तर 'ते a आणि b च्या कोनावर अवलंबून असतात' आहे. नॉन-ओर्थोगोनल वेक्टर्स वर वेक्टर विभागल्यास घटक स्वतंत्र नसतात आणि निवडलेल्या दिशांमधील कोनावर अवलंबून असतात. इतर विकल्प अयोग्य आहेत कारण ते ओर्थोगोनलिटी किंवा समान परिमाणाच्या असण्याचा अंदाज घेतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes independence of components",
+        "Assumes orthogonality of the vectors",
+        null,
+        "Incorrectly assumes equal magnitude"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the components depend on the angle between the non-orthogonal vectors. The reasoning aligns with the physical understanding of vector resolution in non-orthogonal bases.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A particle moves in a plane such that its velocity vector is always tangent to its path. What can be said about the direction of acceleration relative to the velocity vector?",
+      "choices": [
+        "It can be at any angle",
+        "It is perpendicular to the velocity",
+        "It is in the same direction as the velocity",
+        "It is in the opposite direction to the velocity"
+      ],
+      "answerIndex": 0,
+      "solution": "The direction of acceleration can vary relative to the velocity vector because acceleration can affect both the speed and direction of motion. If the speed changes, acceleration is not perpendicular, and if the direction changes, acceleration is not purely in the same or opposite direction. Therefore, acceleration can be at any angle relative to velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण एक तल में इस प्रकार गति करता है कि इसका वेग सदिश हमेशा इसके पथ के स्पर्शरेखा होता है। वेग सदिश के सापेक्ष त्वरण की दिशा के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह किसी भी कोण पर हो सकता है",
+            "यह वेग के लंबवत होता है",
+            "यह वेग की समान दिशा में होता है",
+            "यह वेग की विपरीत दिशा में होता है"
+          ],
+          "solution": "त्वरण की दिशा वेग सदिश के सापेक्ष बदल सकती है क्योंकि त्वरण गति की चाल और दिशा दोनों को प्रभावित कर सकता है। यदि चाल बदलती है तो त्वरण लंबवत नहीं होता है और यदि दिशा बदलती है तो त्वरण शुद्ध रूप से वेग की समान या विपरीत दिशा में नहीं होता है। इसलिए त्वरण वेग के सापेक्ष किसी भी कोण पर हो सकता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण समतलात गतिमान असतो जेणेकरून त्याचा वेग वेग वेग नेहमी त्याच्या मार्गाला स्पर्श असतो. वेग वेक्टरच्या संदर्भात त्वरणाची दिशा काय म्हणता येऊ शकते?",
+          "choices": [
+            "ते कोणत्याही कोनावर असू शकते",
+            "ते वेगाला लंब असते",
+            "ते वेगाच्या त्याच्या दिशेत असते",
+            "ते वेगाच्या विरुद्ध दिशेत असते"
+          ],
+          "solution": "त्वरणाची दिशा वेग वेक्टरच्या संदर्भात बदलू शकते कारण त्वरण गती आणि गतीच्या दिशेवर प्रभाव टाकू शकते. जर गती बदलत असेल तर त्वरण लंब नसते, आणि जर दिशा बदलत असेल तर त्वरण फक्त एकाच किंवा विरुद्ध दिशेत नसते. त्यामुळे, त्वरण वेगाच्या संदर्भात कोणत्याही कोनावर असू शकते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes acceleration is always perpendicular to velocity",
+        "Assumes acceleration is always in the same direction as velocity",
+        "Assumes acceleration is always in the opposite direction to velocity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that acceleration can have any angle relative to velocity in two or three dimensions, as it can affect both magnitude and direction. The reasoning for the distractors is valid, as they represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph103.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Motion in a plane"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:43:43.952Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -1046,6 +1046,1114 @@
       "generatedAt": "2026-10-28T11:37:13.332Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following trends is observed in the periodic table for atomic radii?",
+      "choices": [
+        "Decreases from left to right in a period",
+        "Increases from left to right in a period",
+        "Remains constant across a period",
+        "Varies unpredictably across a period"
+      ],
+      "answerIndex": 0,
+      "solution": "Atomic radii decrease from left to right in a period. This is because the effective nuclear charge increases, pulling the electrons closer to the nucleus. The trend of increasing nuclear charge across a period leads to a decrease in atomic size. The other options are incorrect because atomic radii do not increase or remain constant across a period, and they do not vary unpredictably—there is a clear trend.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्रवृत्ति आवर्त सारणी में परमाणु त्रिज्या के लिए देखी जाती है?",
+          "choices": [
+            "एक आवर्त में बाएं से दाएं घटता है",
+            "एक आवर्त में बाएं से दाएं बढ़ता है",
+            "एक आवर्त में स्थिर रहता है",
+            "एक आवर्त में अनियमित रूप से बदलता है"
+          ],
+          "solution": "परमाणु त्रिज्या एक आवर्त में बाएं से दाएं घटती है। इसका कारण द्रव्यमान केंद्र के प्रभावी आवेश में वृद्धि है, जो इलेक्ट्रॉनों को परमाणु के केंद्र के निकट खींच लेता है। आवर्त में द्रव्यमान केंद्र के आवेश में वृद्धि के कारण परमाणु का आकार घट जाता है। अन्य विकल्प गलत हैं क्योंकि परमाणु त्रिज्या एक आवर्त में बढ़ नहीं सकती या स्थिर नहीं रहती है, और वे अनियमित रूप से बदलती नहीं हैं- एक स्पष्ट प्रवृत्ति होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता ट्रेंड आवर्त सारणीमध्ये परमाणू त्रिज्या बद्दल नोंदवला जातो?",
+          "choices": [
+            "एका आवर्तात डावीकडून उजवीकडे घटतो",
+            "एका आवर्तात डावीकडून उजवीकडे वाढतो",
+            "एका आवर्तात स्थिर राहतो",
+            "एका आवर्तात अनिश्चितरित्या बदलतो"
+          ],
+          "solution": "परमाणू त्रिज्या एका आवर्तात डावीकडून उजवीकडे घटतात. हे कारण असे आहे की प्रभावी न्यूक्लियर चार्ज वाढतो, जो इलेक्ट्रॉन्सला न्यूक्लियसकडे खेचतो. आवर्तात वाढत्या न्यूक्लियर चार्जचा ट्रेंड परमाणू आकारात घट होण्यास कारणीभूत ठरतो. इतर विकल्प अयोग्य आहेत कारण परमाणू त्रिज्या आवर्तात वाढत नाहीत किंवा स्थिर राहत नाहीत आणि ते अनिश्चितरित्या बदलत नाहीत - एक स्पष्ट ट्रेंड आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the trend of atomic radii with that of ionization enthalpy",
+        "mistakenly believes that atomic radii increase with increasing atomic number in a period",
+        "assumes that atomic radii do not follow a specific trend across a period, ignoring the periodicity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as atomic radii decrease from left to right in a period due to increasing effective nuclear charge. The author's solution is accurate, and the reasons for the incorrect options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 31,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the Modern Periodic Table, what determines the period number of an element?",
+      "choices": [
+        "The number of electrons in the outermost shell",
+        "The number of protons in the nucleus",
+        "The highest principal quantum number (n) of the element",
+        "The atomic weight of the element"
+      ],
+      "answerIndex": 2,
+      "solution": "The period number corresponds to the highest principal quantum number (n) of the element. The number of electrons in the outermost shell determines the group, the number of protons determines the atomic number, and atomic weight is not the basis for the period number.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आधुनिक आवर्त सारणी में, किस तत्व की आवर्त संख्या निर्धारित करती है?",
+          "choices": [
+            "बाह्यतम कोश में इलेक्ट्रॉनों की संख्या",
+            "नाभिक में प्रोटॉनों की संख्या",
+            "तत्व के उच्चतम मुख्य क्वांटम संख्या (n)",
+            "तत्व का परमाणु भार"
+          ],
+          "solution": "आवर्त संख्या तत्व के उच्चतम मुख्य क्वांटम संख्या (n) के बराबर होती है। बाह्यतम कोश में इलेक्ट्रॉनों की संख्या समूह निर्धारित करती है, प्रोटॉनों की संख्या परमाणु संख्या निर्धारित करती है, और परमाणु भार आवर्त संख्या के आधार के रूप में उपयोग नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आधुनिक आवर्त सारणीत, एका घटकाच्या आवर्त क्रमांकाचे निर्धारण करते?",
+          "choices": [
+            "बाह्यतम कक्षातील इलेक्ट्रॉनची संख्या",
+            "नाभिकातील प्रोटॉनची संख्या",
+            "घटकाचा उच्चतम मुख्य क्वांटम संख्या (n)",
+            "घटकाचे परमाणु वजन"
+          ],
+          "solution": "आवर्त क्रमांक घटकाच्या उच्चतम मुख्य क्वांटम संख्या (n) ला अनुरूप असतो. बाह्यतम कक्षातील इलेक्ट्रॉनची संख्या गट निर्धारित करते, प्रोटॉनची संख्या परमाणु क्रमांक निर्धारित करते आणि परमाणु वजन आवर्त क्रमांकाच्या आधारावर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses group with period",
+        "Confuses atomic number with period",
+        null,
+        "Incorrectly assumes that period is determined by atomic weight"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the period number corresponds to the highest principal quantum number (n). The other options represent common misconceptions about periodic table organization.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a property that Mendeleev used to classify elements?",
+      "choices": [
+        "The number of electrons in the outermost shell",
+        "The type of compounds formed",
+        "The melting point",
+        "The atomic weight"
+      ],
+      "answerIndex": 3,
+      "solution": "Mendeleev used atomic weight as the basis for arranging elements in his table. He also considered the properties of compounds formed by elements, but the primary factor was atomic weight. The number of electrons and melting point are not the primary factors in his classification.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गुण मेंडेलीव द्वारा तत्वों के वर्गीकरण के लिए उपयोग किया गया था?",
+          "choices": [
+            "बाह्यतम कोश में इलेक्ट्रॉनों की संख्या",
+            "बनाए गए यौगिकों के प्रकार",
+            "गलनांक",
+            "परमाणु भार"
+          ],
+          "solution": "मेंडेलीव ने तत्वों के वर्गीकरण के लिए परमाणु भार के आधार पर व्यवस्थित किया। उन्होंने तत्वों द्वारा बनाए गए यौगिकों के गुणों की भी विचार की, लेकिन मुख्य कारक परमाणु भार था। इलेक्ट्रॉनों की संख्या और गलनांक उनके वर्गीकरण में मुख्य कारक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता गुणधर्म मेंडेलीवने घटकांची वर्गीकरण करण्यासाठी वापरला?",
+          "choices": [
+            "बाह्यतम कक्षातील इलेक्ट्रॉनची संख्या",
+            "तयार होणाऱ्या यौगिकांचा प्रकार",
+            "गलनांक",
+            "अणुवजन"
+          ],
+          "solution": "मेंडेलीवने आवर्त सारणीत घटकांची व्यवस्था करण्यासाठी अणुवजनाचा आधार घेतला. त्याने घटकांद्वारे तयार होणाऱ्या गुणधर्मांचा विचार केला, परंतु प्रमुख घटक अणुवजन होता. इलेक्ट्रॉनची संख्या आणि गलनांक हे मेंडेलीवच्या वर्गीकरणात प्रमुख घटक नव्हते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses group with period",
+        "Confuses other properties with atomic weight",
+        "Confuses other properties with atomic weight",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly supported by historical knowledge of Mendeleev's periodic table. The distractors are plausible but incorrect, and the reasons provided by the author align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the formula of the compound formed between silicon and bromine?",
+      "choices": [
+        "SiBr",
+        "SiBr₂",
+        "SiBr₄",
+        "SiBr₃"
+      ],
+      "answerIndex": 2,
+      "solution": "Silicon is in group 14 and has a valence of 4, while bromine is in group 17 and has a valence of 1. To form a neutral compound, four bromine atoms are needed for one silicon atom. Therefore, the formula is SiBr₄. The other options do not match the valences of the elements.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सिलिकॉन और ब्रोमीन के बीच बने यौगिक का सूत्र क्या है?",
+          "choices": [
+            "SiBr",
+            "SiBr₂",
+            "SiBr₄",
+            "SiBr₃"
+          ],
+          "solution": "सिलिकॉन समूह 14 में है और इसकी संयोजकता 4 है, जबकि ब्रोमीन समूह 17 में है और इसकी संयोजकता 1 है। एक उदासीन यौगिक बनाने के लिए, एक सिलिकॉन परमाणु के लिए चार ब्रोमीन परमाणु आवश्यक हैं। इसलिए, सूत्र SiBr₄ है। अन्य विकल्प तत्वों की संयोजकता के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms (संयोजकता, यौगिक, सूत्र) are standard in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सिलिकॉन आणि ब्रोमीनमध्ये बनलेल्या यौगिकाचे सूत्र काय आहे?",
+          "choices": [
+            "SiBr",
+            "SiBr₂",
+            "SiBr₄",
+            "SiBr₃"
+          ],
+          "solution": "सिलिकॉन गट 14 मध्ये आहे आणि त्याचे वैधता 4 आहे, तर ब्रोमीन गट 17 मध्ये आहे आणि त्याचे वैधता 1 आहे. एका सिलिकॉन अणूसाठी चार ब्रोमीन अणू आवश्यक असतात. त्यामुळे सूत्र SiBr₄ असते. इतर विकल्प घटकांच्या वैधतेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks valence of silicon is 1",
+        "Thinks valence of silicon is 2",
+        null,
+        "Thinks valence of silicon is 3"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the valency of silicon (4) and bromine (1), leading to the formula SiBr₄. The reasoning for the distractors aligns with common misconceptions about silicon's valency.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 25,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 26,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 27,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following elements is a transition metal?",
+      "choices": [
+        "Sodium",
+        "Chlorine",
+        "Zinc",
+        "Oxygen"
+      ],
+      "answerIndex": 2,
+      "solution": "Zinc is a transition metal. Transition metals are found in the d-block of the periodic table, and zinc is part of the 3d series. Sodium and chlorine are main group elements, while oxygen is a non-metal. The other options are not transition metals.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तत्व एक संक्रमण धातु है?",
+          "choices": [
+            "सोडियम",
+            "क्लोरीन",
+            "जिंक",
+            "ऑक्सीजन"
+          ],
+          "solution": "जिंक एक संक्रमण धातु है। संक्रमण धातुएं आवर्त सारणी के d-ब्लॉक में पाई जाती हैं, और जिंक 3d श्रेणी का हिस्सा है। सोडियम और क्लोरीन मुख्य समूह के तत्व हैं, जबकि ऑक्सीजन एक अधातु है। अन्य विकल्प संक्रमण धातुएं नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटक अंतर्गत धातू आहे?",
+          "choices": [
+            "सोडियम",
+            "क्लोरीन",
+            "जिंक",
+            "ऑक्सीजन"
+          ],
+          "solution": "जिंक अंतर्गत धातू आहे. अंतर्गत धातू आवर्त सारणीच्या d-ब्लॉकमध्ये आढळतात आणि जिंक हा 3d श्रेणीचा भाग आहे. सोडियम आणि क्लोरीन मुख्य गटाचे घटक आहेत, तर ऑक्सीजन अधातू आहे. इतर विकल्प अंतर्गत धातू नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly classifies sodium as a transition metal",
+        "confuses chlorine with a transition metal due to its position in the periodic table",
+        null,
+        "incorrectly thinks oxygen is a transition metal"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Zinc is a transition metal located in the d-block, while sodium, chlorine, and oxygen are main group elements or non-metals. The misconceptions listed for the wrong options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 31,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Based on the given data, which element is likely to be the most reactive non-metal?",
+      "choices": [
+        "Fluorine",
+        "Chlorine",
+        "Bromine",
+        "Iodine"
+      ],
+      "answerIndex": 0,
+      "solution": "Fluorine is the most reactive non-metal because it has the highest electronegativity and the highest electron gain enthalpy, making it highly likely to gain electrons. The other elements are less reactive than fluorine due to their lower electronegativity and electron gain enthalpy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए आंकड़ों के आधार पर, कौन सा तत्व सबसे अधिक प्रतिक्रियाशील अधातु होने की संभावना है?",
+          "choices": [
+            "फ्लुओरिन",
+            "क्लोरीन",
+            "ब्रोमीन",
+            "आयोडीन"
+          ],
+          "solution": "फ्लुओरिन सबसे अधिक प्रतिक्रियाशील अधातु है क्योंकि इसकी उच्चतम विद्युत ऋणात्मकता और उच्चतम इलेक्ट्रॉन ग्रहण एन्थैल्पी होती है, जिसके कारण इसके इलेक्ट्रॉन ग्रहण करने की संभावना अधिक होती है। अन्य तत्व फ्लुओरिन की तुलना में कम प्रतिक्रियाशील होते हैं क्योंकि इनकी विद्युत ऋणात्मकता और इलेक्ट्रॉन ग्रहण एन्थैल्पी कम होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या डेटावर आधारित, कोणता घटक असंभाव्य रीतीने सर्वात जास्त प्रतिक्रियाशील अधातु असेल?",
+          "choices": [
+            "फ्लोरिन",
+            "क्लोरिन",
+            "ब्रोमिन",
+            "आयोडिन"
+          ],
+          "solution": "फ्लोरिन सर्वात जास्त प्रतिक्रियाशील अधातु असतो कारण त्याची उच्च विद्युत ऋणता आणि उच्च इलेक्ट्रॉन जनन एन्थॅल्पी असते, ज्यामुळे इलेक्ट्रॉन घेण्याची खूप शक्यता असते. इतर घटक फ्लोरिन पेक्षा कमी विद्युत ऋणता आणि इलेक्ट्रॉन जनन एन्थॅल्पीमुळे कमी प्रतिक्रियाशील असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the reactivity of halogens with their atomic size",
+        "Misinterprets the relationship between electron gain enthalpy and reactivity",
+        "Assumes reactivity is directly proportional to atomic size"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the known periodic trends. Fluorine is indeed the most reactive non-metal due to its high electronegativity and electron gain enthalpy.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 32,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 33,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 34,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 35,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "An element 'X' has an atomic number of 114. In which period and group is it located?",
+      "choices": [
+        "Period 7, Group 14",
+        "Period 6, Group 14",
+        "Period 7, Group 16",
+        "Period 6, Group 16"
+      ],
+      "answerIndex": 0,
+      "solution": "Element X with atomic number 114 is located in Period 7 and Group 14. This is because the sixth period ends at atomic number 86, and the seventh period starts from 87. The 14th group elements include carbon, silicon, germanium, tin, and lead, with the 114th element being flerovium. The other options are incorrect because 114 is not in the sixth period and not in Group 16.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तत्व 'X' की परमाणु संख्या 114 है। इसकी अवधि और समूह में स्थिति क्या है?",
+          "choices": [
+            "अवधि 7, समूह 14",
+            "अवधि 6, समूह 14",
+            "अवधि 7, समूह 16",
+            "अवधि 6, समूह 16"
+          ],
+          "solution": "परमाणु संख्या 114 के साथ तत्व 'X' अवधि 7 और समूह 14 में स्थित है। इसका कारण यह है कि छठी अवधि परमाणु संख्या 86 तक समाप्त होती है, और सातवीं अवधि 87 से शुरू होती है। समूह 14 के तत्व कार्बन, सिलिकॉन, जर्मेनियम, टिन और लेड शामिल हैं, जिसमें परमाणु संख्या 114 वाला तत्व फ्लेरोवियम है। अन्य विकल्प गलत हैं क्योंकि 114 छठी अवधि में नहीं है और समूह 16 में भी नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for periodic table concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घटक 'X' चा परमाणु क्रमांक 114 आहे. तो कोणत्या आवर्त आणि समूहात आहे?",
+          "choices": [
+            "आवर्त 7, समूह 14",
+            "आवर्त 6, समूह 14",
+            "आवर्त 7, समूह 16",
+            "आवर्त 6, समूह 16"
+          ],
+          "solution": "114 परमाणु क्रमांक असलेला घटक 'X' आवर्त 7 आणि समूह 14 मध्ये आहे. हे कारण असे आहे की छठ्या आवर्ताचा अंत 86 परमाणु क्रमांकावर होतो आणि सातव्या आवर्ताची सुरुवात 87 पासून होते. समूह 14 मध्ये कार्बन, सिलिकॉन, जर्मेनियम, टिन आणि लेड यांचा समावेश होतो, आणि 114 व्या घटकाला फ्लेरोवियम म्हणतात. इतर विकल्प अयोग्य आहेत कारण 114 हा छठ्या आवर्तात नाही आणि समूह 16 मध्ये नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for periodic table concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly places 114 in the sixth period, not accounting for the 32 elements in the seventh period",
+        "confuses the group of 114 with Group 16, which includes elements like oxygen and sulfur",
+        "mistakenly assigns 114 to Period 6 and Group 16, ignoring the placement of elements in the seventh period"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Atomic number 114 corresponds to flerovium, which is in Period 7 and Group 14. The reasoning correctly explains why the other options are incorrect.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 31,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does lithium show different chemical behaviour compared to other alkali metals?",
+      "choices": [
+        "Due to its small size and high electronegativity",
+        "Due to its large size and low electronegativity",
+        "Due to its ability to form ionic compounds",
+        "Due to its ability to form covalent compounds"
+      ],
+      "answerIndex": 0,
+      "solution": "Lithium shows different chemical behaviour because of its small size and high electronegativity, which make it more covalent in character compared to other alkali metals. Other options are incorrect because they do not explain the anomalous properties of lithium.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लिथियम अन्य अल्कली धातुओं की तुलना में अलग रासायनिक व्यवहार दर्शाता क्यों है?",
+          "choices": [
+            "इसके छोटे आकार और उच्च विद्युत ऋणात्मकता के कारण",
+            "इसके बड़े आकार और कम विद्युत ऋणात्मकता के कारण",
+            "आयनिक यौगिक बनाने की क्षमता के कारण",
+            "सहसंयोजक यौगिक बनाने की क्षमता के कारण"
+          ],
+          "solution": "लिथियम अपने छोटे आकार और उच्च विद्युत ऋणात्मकता के कारण अन्य अल्कली धातुओं की तुलना में अलग रासायनिक व्यवहार दर्शाता है, जो इसे अन्य अल्कली धातुओं की तुलना में अधिक सहसंयोजक प्रकृति वाला बनाता है। अन्य विकल्प गलत हैं क्योंकि वे लिथियम के असामान्य गुणों की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लिथियम इतर अल्कॅली धातूंपेक्षा वेगळे रासायनिक वर्तन का दर्शवतो?",
+          "choices": [
+            "त्याच्या लहान आकारामुळे आणि उच्च विद्युत ऋणात्मकतेमुळे",
+            "त्याच्या मोठ्या आकारामुळे आणि निम्न विद्युत ऋणात्मकतेमुळे",
+            "आयनिक संयुगे तयार करण्याच्या त्याच्या क्षमतेमुळे",
+            "सहसंयोजक संयुगे तयार करण्याच्या त्याच्या क्षमतेमुळे"
+          ],
+          "solution": "लिथियम इतर अल्कॅली धातूंपेक्षा वेगळे रासायनिक वर्तन दर्शवतो कारण त्याचा लहान आकार आणि उच्च विद्युत ऋणात्मकता असतो, ज्यामुळे तो इतर अल्कॅली धातूंपेक्षा अधिक सहसंयोजक वर्तन दर्शवतो. इतर विकल्प अयोग्य आहेत कारण ते लिथियमच्या विचित्र गुणांचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses lithium with other alkali metals",
+        "Thinks lithium forms ionic compounds like other alkali metals",
+        "Thinks lithium forms covalent compounds like other alkali metals"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as lithium's small size and high electronegativity lead to more covalent character, distinguishing it from other alkali metals. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 25,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 26,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 27,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements is correct about the periodic trends of electron gain enthalpy?",
+      "choices": [
+        "It generally becomes more negative across a period",
+        "It is the same for all elements in a group",
+        "It increases down a group",
+        "It is always positive for all elements"
+      ],
+      "answerIndex": 0,
+      "solution": "Electron gain enthalpy generally becomes more negative across a period. This is because the effective nuclear charge increases, making it easier for atoms to gain an electron. The other options are incorrect because electron gain enthalpy varies within a group, it does not always increase down a group, and it is not always positive—some elements have negative values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन इलेक्ट्रॉन ग्रहण एन्थैल्पी के आवर्ती परिवर्तनों के बारे में सही है?",
+          "choices": [
+            "यह आवर्त में अधिक ऋणात्मक हो जाता है",
+            "समूह में सभी तत्वों के लिए यह समान होता है",
+            "यह समूह में बढ़ जाता है",
+            "यह सभी तत्वों के लिए हमेशा धनात्मक होता है"
+          ],
+          "solution": "इलेक्ट्रॉन ग्रहण एन्थैल्पी आम तौर पर आवर्त में अधिक ऋणात्मक हो जाती है। इसका कारण यह है कि प्रभावी नाभिकीय आवेश बढ़ता है, जिससे परमाणुओं के एक इलेक्ट्रॉन ग्रहण करना आसान हो जाता है। अन्य विकल्प गलत हैं क्योंकि समूह में इलेक्ट्रॉन ग्रहण एन्थैल्पी भिन्न होती है, यह हमेशा समूह में बढ़ जाती है नहीं, और यह हमेशा धनात्मक नहीं होती—कुछ तत्वों के लिए यह ऋणात्मक होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान इलेक्ट्रॉन जनन एन्थॅल्पीच्या आवर्ती प्रवृत्तीबद्दल बरोबर आहे?",
+          "choices": [
+            "ते सामान्यतः एका आवर्तात अधिक ऋणात्मक होते",
+            "ते एका गटातील सर्व घटकांसाठी समान असते",
+            "ते गटात खाली जाऊन वाढते",
+            "ते सर्व घटकांसाठी निश्चितपणे धनात्मक असते"
+          ],
+          "solution": "इलेक्ट्रॉन जनन एन्थॅल्पी सामान्यतः एका आवर्तात अधिक ऋणात्मक होते. हे असे कारण आहे की प्रभावी न्यूक्लियर चार्ज वाढतो, ज्यामुळे परमाणूंना इलेक्ट्रॉन घेणे सोपे होते. इतर विकल्प चुकीचे आहेत कारण इलेक्ट्रॉन जनन एन्थॅल्पी गटात बदलते, ते नेहमी गटात खाली जाऊन वाढत नाही, आणि ते नेहमी धनात्मक नसते - काही घटकांसाठी ते ऋणात्मक असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for chemistry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "incorrectly assumes that electron gain enthalpy is the same for all elements in a group",
+        "confuses the trend of electron gain enthalpy with that of atomic radii, thinking it increases down a group",
+        "believes that electron gain enthalpy is always positive, not understanding that some elements have negative values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 0, as electron gain enthalpy generally becomes more negative across a period due to increasing effective nuclear charge. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 31,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why was the Modern Periodic Law considered a significant advancement over Mendeleev’s original law?",
+      "choices": [
+        "It included more elements",
+        "It was based on atomic weight",
+        "It was based on atomic number",
+        "It was easier to memorize"
+      ],
+      "answerIndex": 2,
+      "solution": "The Modern Periodic Law is based on atomic number, which is a more fundamental property than atomic weight. This allowed for a more accurate and consistent arrangement of elements. The original law was based on atomic weight, which had exceptions and inaccuracies.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आधुनिक आवर्त नियम को मेंडेलीव के मूल नियम की तुलना में महत्वपूर्ण प्रगति माना गया क्यों?",
+          "choices": [
+            "इसमें अधिक तत्व शामिल किए गए",
+            "इसके आधार पर परमाणु भार था",
+            "इसके आधार पर परमाणु संख्या थी",
+            "इसे याद रखना आसान था"
+          ],
+          "solution": "आधुनिक आवर्त नियम परमाणु संख्या पर आधारित है, जो परमाणु भार की तुलना में एक अधिक मूलभूत गुण है। इससे तत्वों की अधिक सटीक और संगत व्यवस्था संभव हुई। मूल नियम परमाणु भार पर आधारित था, जिसमें अपवाद और अनिश्चितताएं थीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and terminology of the original English question. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आधुनिक आवर्त नियम मेंडेलीवच्या मूळ नियमापेक्षा महत्वपूर्ण उन्नती मानला गेला कारण काय?",
+          "choices": [
+            "त्यामध्ये जास्त घटक समाविष्ट होते",
+            "तो परमाणु वजनावर आधारित होता",
+            "तो परमाणु क्रमांकावर आधारित होता",
+            "तो आठवण्यास सोपा होता"
+          ],
+          "solution": "आधुनिक आवर्त नियम परमाणु क्रमांकावर आधारित आहे, जो परमाणु वजनापेक्षा अधिक मूलभूत गुणधर्म आहे. यामुळे घटकांच्या अधिक शुद्ध आणि संगत व्यवस्थापनास सामोरे जाण्याची क्षमता आली. मूळ नियम परमाणु वजनावर आधारित होता, ज्यामध्ये अपवाद आणि अनिश्चितता होती.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may think that the main improvement was simply adding more elements rather than changing the basis of classification",
+        "Confuses the original law with the modern one",
+        null,
+        "Confuses the reason for advancement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the Modern Periodic Law is based on atomic number, which is a more fundamental property than atomic weight. The author's solution is accurate and aligns with the correct reasoning.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following factors is most responsible for the size difference in isoelectronic species like F-, Ne, and Na+?",
+      "choices": [
+        "Nuclear charge",
+        "Valence principal quantum number",
+        "Electron-electron interaction",
+        "None of the factors"
+      ],
+      "answerIndex": 0,
+      "solution": "Nuclear charge is the most responsible factor for the size difference in isoelectronic species. A higher nuclear charge pulls the electrons more tightly, reducing the size of the species. The other options do not fully explain the size difference in isoelectronic species.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कारक आइसोइलेक्ट्रॉनिक स्पीशीज जैसे F-, Ne और Na+ के आकार में अंतर के लिए सबसे अधिक उत्तरदायी है?",
+          "choices": [
+            "नाभिकीय आवेश",
+            "संयोजी मुख्य क्वांटम संख्या",
+            "इलेक्ट्रॉन-इलेक्ट्रॉन अंतःक्रिया",
+            "इनमें से कोई भी कारक नहीं"
+          ],
+          "solution": "नाभिकीय आवेश आइसोइलेक्ट्रॉनिक स्पीशीज में आकार के अंतर के लिए सबसे अधिक उत्तरदायी कारक है। उच्च नाभिकीय आवेश इलेक्ट्रॉनों को अधिक कसकर खींचता है, जिससे स्पीशीज का आकार कम हो जाता है। अन्य विकल्प आइसोइलेक्ट्रॉनिक स्पीशीज में आकार के अंतर की पूरी तरह से व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terminology as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटक F⁻, Ne आणि Na+ या समइलेक्ट्रॉनिक प्रजातींमधील आकार फरकासाठी सर्वात जास्त जबाबदार आहे?",
+          "choices": [
+            "नाभिकीय आवेश",
+            "मुख्य क्वांटम संख्या",
+            "इलेक्ट्रॉन-इलेक्ट्रॉन अंतर्क्रिया",
+            "यापैकी कोणताही घटक नाही"
+          ],
+          "solution": "समइलेक्ट्रॉनिक प्रजातींमधील आकार फरकासाठी नाभिकीय आवेश सर्वात जास्त जबाबदार घटक आहे. जास्त नाभिकीय आवेश इलेक्ट्रॉन्सला अधिक जास्त आकर्षित करते, ज्यामुळे प्रजातीचा आकार घटतो. इतर विकल्प या समइलेक्ट्रॉनिक प्रजातींमधील आकार फरकाचे पूर्णपणे स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Overlooks the effect of nuclear charge on atomic size",
+        "Misunderstands the role of valence principal quantum number in determining size",
+        "Incorrectly assumes that all isoelectronic species are the same size"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies nuclear charge as the primary factor affecting the size of isoelectronic species. The reasoning aligns with the expected understanding of periodic trends and is consistent with the author's key.",
+      "sources": [
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 32,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 33,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 34,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        },
+        {
+          "document": "ncert/11/chemistry/kech103.pdf",
+          "ordinal": 35,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 3: Classifi Cation of El Ements and Periodicity in Properties"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T18:44:23.491Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

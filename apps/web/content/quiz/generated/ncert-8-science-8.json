@@ -3225,6 +3225,107 @@
       "generatedAt": "2026-10-19T12:29:51.145Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of a chemical change?",
+      "choices": [
+        "Melting of ice",
+        "Dissolving sugar in water",
+        "Heating sugar to form charcoal",
+        "Breaking a glass"
+      ],
+      "answerIndex": 2,
+      "solution": "Heating sugar to form charcoal is a chemical change because it involves the formation of new substances through a chemical reaction. Melting ice and dissolving sugar are physical changes as they do not produce new substances. Breaking a glass is also a physical change because the material's chemical structure remains the same.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन रासायनिक परिवर्तन का उदाहरण है?",
+          "choices": [
+            "बर्फ का पिघलना",
+            "पानी में चीनी का घुलना",
+            "चीनी को गर्म करके अंगूर का बनाना",
+            "कांच का टूट जाना"
+          ],
+          "solution": "चीनी को गर्म करके अंगूर का बनाना एक रासायनिक परिवर्तन है क्योंकि इसमें रासायनिक अभिक्रिया के माध्यम से नए पदार्थों का निर्माण होता है। बर्फ का पिघलना और चीनी का पानी में घुलना भौतिक परिवर्तन हैं क्योंकि इनमें नए पदार्थ नहीं बनते हैं। कांच का टूट जाना भी एक भौतिक परिवर्तन है क्योंकि सामग्री की रासायनिक संरचना बदल नहीं जाती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi scientific terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रासायनिक बदलाचे उदाहरण आहे?",
+          "choices": [
+            "हिमाचे घनीभवन",
+            "पाण्यात चावल विरघळणे",
+            "चूर्ण चावल गरम करून कोळसा तयार करणे",
+            "काच तुटणे"
+          ],
+          "solution": "चूर्ण चावल गरम करून कोळसा तयार करणे हा रासायनिक बदल आहे कारण रासायनिक अभिक्रियेमुळे नवीन पदार्थ तयार होतात. हिमाचे घनीभवन आणि चावल विरघळणे हे भौतिक बदल आहेत कारण त्यांमध्ये नवीन पदार्थ तयार होत नाहीत. काच तुटणे हे भौतिक बदल असतो कारण पदार्थाची रासायनिक रचना बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a physical change",
+        "Describes a physical change",
+        null,
+        "Confuses the process of breaking down a substance with a physical change"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as heating sugar to form charcoal involves the formation of new substances, which is a chemical change. The other options are physical changes, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu108.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: — Nature of Matter: Elements, Compounds, and Mixtures",
+            "8.3 What Are the Types of Pure Substances?",
+            "Activity 8.3: Let us experiment (Demonstration activity)"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu108.pdf",
+          "ordinal": 8,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: — Nature of Matter: Elements, Compounds, and Mixtures",
+            "8.3 What Are the Types of Pure Substances?",
+            "Activity 8.4: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu108.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: — Nature of Matter: Elements, Compounds, and Mixtures",
+            "8.3 What Are the Types of Pure Substances?",
+            "Activity 8.5: Let us experiment (Demonstration activity)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:19:52.859Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

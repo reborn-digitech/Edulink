@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T16:18:01.707Z",
+  "generatedAt": "2026-11-07T05:15:34.878Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4001,6 +4001,315 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-11T10:48:45.941Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is an example of a negative integer?",
+      "choices": [
+        "100",
+        "0",
+        "50",
+        "-25"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is -25 because negative integers are numbers less than zero. 100 and 50 are positive integers, and 0 is neither positive nor negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक ऋणात्मक पूर्णांक का उदाहरण है?",
+          "choices": [
+            "100",
+            "0",
+            "50",
+            "-25"
+          ],
+          "solution": "सही उत्तर -25 है क्योंकि ऋणात्मक पूर्णांक शून्य से कम संख्याएँ होती हैं। 100 और 50 धनात्मक पूर्णांक हैं, और 0 न तो धनात्मक है न ही ऋणात्मक।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ऋण पूर्णांकाचे उदाहरण आहे?",
+          "choices": [
+            "100",
+            "0",
+            "50",
+            "-25"
+          ],
+          "solution": "सही उत्तर -25 आहे कारण ऋण पूर्णांक शून्यपेक्षा कमी असतात. 100 आणि 50 धन पूर्णांक आहेत, आणि 0 धन आहे किंवा ऋण नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses positive with negative numbers",
+        "Does not understand the concept of zero",
+        "Thinks all numbers are positive",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguously -25. The reasoning provided by the author is accurate and matches the misconceptions students might have.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.3 Integers in Other Places"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 13,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.4 Explorations with Integers"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.4 Explorations with Integers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T05:15:34.878Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If you start at Floor +2 and press -3, where will you reach?",
+      "choices": [
+        "Floor +5",
+        "Floor -1",
+        "Floor +1",
+        "Floor -5"
+      ],
+      "answerIndex": 1,
+      "solution": "Starting at Floor +2 and moving down 3 floors means you subtract 3 from +2. (+2) + (-3) = -1. So, you will reach Floor -1. The other options are incorrect because they do not reflect the correct calculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आप फ्लोर +2 से शुरू करते हैं और -3 दबाते हैं, तो आप किस फ्लोर पर पहुंचेंगे?",
+          "choices": [
+            "फ्लोर +5",
+            "फ्लोर -1",
+            "फ्लोर +1",
+            "फ्लोर -5"
+          ],
+          "solution": "फ्लोर +2 से शुरू करके 3 फ्लोर नीचे जाना मतलब है कि आप +2 में से 3 घटाते हैं। (+2) + (-3) = -1। इसलिए, आप फ्लोर -1 पर पहुंचेंगे। अन्य विकल्प गलत हैं क्योंकि वे सही गणना का प्रतिनिधित्व नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 2) and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तुम्ही फ्लोर +2 वरून सुरुवात करता आणि -3 दाबता, तर तुम्ही कोणत्या फ्लोरवर पोहोचाल?",
+          "choices": [
+            "फ्लोर +5",
+            "फ्लोर -1",
+            "फ्लोर +1",
+            "फ्लोर -5"
+          ],
+          "solution": "फ्लोर +2 वरून सुरुवात करून 3 फ्लोर खाली जाणे म्हणजे +2 मधून 3 वजा करणे. (+2) + (-3) = -1. म्हणून, तुम्ही फ्लोर -1 वर पोहोचाल. इतर विकल्प चुकीचे आहेत कारण ते योग्य गणना प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for floors and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the numbers instead of subtracting",
+        null,
+        "Confuses the result with a different operation",
+        "Misinterprets the movement as forward instead of backward"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates +2 - 3 = -1, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.5 A Pinch of History",
+            "Integers: Snakes and Ladders"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 19,
+          "pageStart": 32,
+          "pageEnd": 45,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "FracTion Wall",
+            "Notes"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 20,
+          "pageStart": 45,
+          "pageEnd": 48,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "FracTion Wall",
+            "Notes"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 21,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "FracTion Wall",
+            "Notes"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T05:15:34.878Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person is at Floor +3 and moves to Floor -2, which of the following expressions correctly represents the movement?",
+      "choices": [
+        "(+3) + (-5)",
+        "(+3) + (+5)",
+        "(+3) + (-2)",
+        "(+3) + (+2)"
+      ],
+      "answerIndex": 0,
+      "solution": "To move from Floor +3 to Floor -2, the person must move down 5 floors. This is represented as (+3) + (-5). The other options either do not result in the correct final floor or incorrectly represent the movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति फ्लोर +3 पर है और फ्लोर -2 पर जाता है, तो निम्नलिखित में से कौन-सा व्यंजक गति को सही ढंग से दर्शाता है?",
+          "choices": [
+            "(+3) + (-5)",
+            "(+3) + (+5)",
+            "(+3) + (-2)",
+            "(+3) + (+2)"
+          ],
+          "solution": "फ्लोर +3 से फ्लोर -2 तक जाने के लिए, व्यक्ति को 5 फ्लोर नीचे जाना होगा। इसे (+3) + (-5) द्वारा दर्शाया जाता है। अन्य विकल्प या तो सही अंतिम फ्लोर नहीं देते हैं या गति को गलत ढंग से दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्ती फ्लोर +3 वर आहे आणि फ्लोर -2 वर जाते, खालीलपैकी कोणते व्यंजक गतीचे योग्य प्रतिनिधित्व करते?",
+          "choices": [
+            "(+3) + (-5)",
+            "(+3) + (+5)",
+            "(+3) + (-2)",
+            "(+3) + (+2)"
+          ],
+          "solution": "फ्लोर +3 वरून फ्लोर -2 वर जाण्यासाठी, व्यक्तीला 5 फ्लोर खाली जावे लागते. हे (+3) + (-5) ने दर्शविले जाते. इतर विकल्प कमीत कमी योग्य अंतिम फ्लोर मिळत नाहीत किंवा गतीचे चुकीचे प्रतिनिधित्व करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds instead of subtracts",
+        "uses the wrong final floor",
+        "confuses the direction of movement"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as moving from +3 to -2 requires a net movement of -5, which is correctly represented by (+3) + (-5). The author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "ZERO",
+            "Integers"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.1 Bela’s Building of Fun"
+          ]
+        },
+        {
+          "document": "ncert/6/mathematics/fegp110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: The Other Side of Zero",
+            "10.1 Bela’s Building of Fun"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T05:15:34.878Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

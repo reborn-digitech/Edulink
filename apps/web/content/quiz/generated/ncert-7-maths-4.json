@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T01:11:33.522Z",
+  "generatedAt": "2026-11-07T11:07:20.547Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2412,6 +2412,722 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T03:35:15.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the simplified form of 2(2x – 3) + 8x + 12?",
+      "choices": [
+        "12x + 6",
+        "10x + 9",
+        "11x + 5",
+        "9x + 7"
+      ],
+      "answerIndex": 0,
+      "solution": "Expanding 2(2x – 3) gives 4x – 6. Adding 8x + 12 results in 4x + 8x = 12x, and –6 + 12 = 6. The simplified form is 12x + 6. The other options incorrectly combine terms or miscalculate the constants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2(2x – 3) + 8x + 12 का सरलीकृत रूप क्या है?",
+          "choices": [
+            "12x + 6",
+            "10x + 9",
+            "11x + 5",
+            "9x + 7"
+          ],
+          "solution": "2(2x – 3) को विस्तारित करने पर 4x – 6 प्राप्त होता है। 8x + 12 जोड़ने पर 4x + 8x = 12x और –6 + 12 = 6 प्राप्त होता है। सरलीकृत रूप 12x + 6 है। अन्य विकल्प गलत रूप से पदों को जोड़ते हैं या अचर पदों की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2(2x – 3) + 8x + 12 चा सरलीकृत रूप काय आहे?",
+          "choices": [
+            "12x + 6",
+            "10x + 9",
+            "11x + 5",
+            "9x + 7"
+          ],
+          "solution": "2(2x – 3) चे विस्तार करणे देते 4x – 6. 8x + 12 ची जोडणी करणे 4x + 8x = 12x, आणि –6 + 12 = 6 देते. सरलीकृत रूप 12x + 6 आहे. इतर विकल्प चुकीच्या पदांची बेरीज करतात किंवा स्थिरांकांची चूक करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "correctly combines x terms but miscalculates constants",
+        "incorrectly expands the expression",
+        "incorrectly adds the constants"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 22,
+          "pageStart": 36,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 24,
+          "pageStart": 41,
+          "pageEnd": 41,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the simplified form of 2p + 3q + 3q + 2p?",
+      "choices": [
+        "4p + 6q",
+        "4p + 3q",
+        "2p + 3q",
+        "4p + 4q"
+      ],
+      "answerIndex": 0,
+      "solution": "The expression 2p + 3q + 3q + 2p has like terms 2p and 2p, which add to 4p, and 3q and 3q, which add to 6q. So the simplified form is 4p + 6q. The option 4p + 3q incorrectly adds only one 3q. The option 2p + 6q incorrectly adds only one 2p. The option 6p + 4q incorrectly adds both terms twice.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन 2p + 3q + 3q + 2p के सरलीकृत रूप है?",
+          "choices": [
+            "4p + 6q",
+            "4p + 3q",
+            "2p + 3q",
+            "4p + 4q"
+          ],
+          "solution": "अभिव्यक्ति 2p + 3q + 3q + 2p में समान पद 2p और 2p हैं, जो 4p में जोड़ते हैं, और 3q और 3q हैं, जो 6q में जोड़ते हैं। इसलिए सरलीकृत रूप 4p + 6q है। विकल्प 4p + 3q केवल एक 3q को जोड़ देता है। विकल्प 2p + 6q केवल एक 2p को जोड़ देता है। विकल्प 6p + 4q दोनों पदों को दो बार जोड़ देता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Hindi terminology for algebraic expressions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते 2p + 3q + 3q + 2p चे सरलीकृत रूप आहे?",
+          "choices": [
+            "4p + 6q",
+            "4p + 3q",
+            "2p + 3q",
+            "4p + 4q"
+          ],
+          "solution": "अभिव्यक्ती 2p + 3q + 3q + 2p मध्ये समान पद 2p आणि 2p आहेत, जे 4p मध्ये जमतात आणि 3q आणि 3q, जे 6q मध्ये जमतात. म्हणून सरलीकृत रूप 4p + 6q आहे. 4p + 3q अपूर्ण 3q जोडल्यामुळे चूक आहे. 2p + 6q अपूर्ण 2p जोडल्यामुळे चूक आहे. 6p + 4q दोन्ही पदांच्या दुप्पट जोडल्यामुळे चूक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the coefficients of like terms, adding only one of the 3q terms instead of both.",
+        "Confuses combining like terms with only one instance of each variable",
+        "Mistakenly adds coefficients without properly combining like terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the author's key. All distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 19,
+          "pageStart": 30,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 20,
+          "pageStart": 32,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number machine takes in two numbers and uses the formula 'three times the first number plus the second number', what would be the result when the inputs are 4 and 5?",
+      "choices": [
+        "12",
+        "15",
+        "17",
+        "20"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct result is 17 because 3 × 4 + 5 = 12 + 5 = 17. 12 is the result of 3 × 4 only, which ignores the second number. 15 is the result of 3 × 5, which uses the second number as the first. 20 is the result of 4 × 5, which is incorrect because the formula is not multiplication.",
+      "checkExpr": "3*4+5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या मशीन दो संख्याएँ लेती है और सूत्र 'पहली संख्या के तीन गुने में दूसरी संख्या जोड़ी जाती है', तो जब इनपुट 4 और 5 हों तो परिणाम क्या होगा?",
+          "choices": [
+            "12",
+            "15",
+            "17",
+            "20"
+          ],
+          "solution": "सही परिणाम 17 है क्योंकि 3 × 4 + 5 = 12 + 5 = 17। 12 केवल 3 × 4 के परिणाम है, जो दूसरी संख्या को अनदेखा करता है। 15 दूसरी संख्या के रूप में पहली संख्या के रूप में 3 × 5 के परिणाम है। 20 4 × 5 के परिणाम है, जो गलत है क्योंकि सूत्र गुणन नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या मशीन दोन संख्या घेत असेल आणि सूत्र 'पहिल्या संख्येच्या तीन पटांच्या बरोबर दुसरी संख्या' वापरत असेल, तर 4 आणि 5 च्या इनपुटसाठी निकाल काय असेल?",
+          "choices": [
+            "12",
+            "15",
+            "17",
+            "20"
+          ],
+          "solution": "सही निकाल 17 आहे कारण 3 × 4 + 5 = 12 + 5 = 17. 12 हा 3 × 4 चा निकाल आहे, जो दुसरी संख्या नजरअंदाज करतो. 15 हा 3 × 5 चा निकाल आहे, जो दुसरी संख्या पहिल्या म्हणून वापरतो. 20 हा 4 × 5 चा निकाल आहे, जो चुकीचा आहे कारण सूत्र गुणाकार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses the first number only",
+        "uses the second number only",
+        null,
+        "incorrectly multiplies the two numbers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.4 Simplification of Algebraic Expressions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the simplified form of the expression (40x + 75y) – (6x + 10y)?",
+      "choices": [
+        "34x + 65y",
+        "46x + 85y",
+        "34x + 85y",
+        "46x + 65y"
+      ],
+      "answerIndex": 0,
+      "solution": "To simplify the expression (40x + 75y) – (6x + 10y), subtract the terms inside the brackets. This gives 40x – 6x = 34x and 75y – 10y = 65y. The simplified form is 34x + 65y. The option 34x + 65y is correct. The option 46x + 85y incorrectly adds the coefficients instead of subtracting. The option 34x + 85y incorrectly subtracts 10y from 75y as 85y. The option 46x + 65y incorrectly adds 40x and 6x instead of subtracting.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति (40x + 75y) – (6x + 10y) का सरलीकृत रूप क्या है?",
+          "choices": [
+            "34x + 65y",
+            "46x + 85y",
+            "34x + 85y",
+            "46x + 65y"
+          ],
+          "solution": "अभिव्यक्ति (40x + 75y) – (6x + 10y) को सरल करने के लिए, कोष्ठक के भीतर के पदों को घटाएं। इससे 40x – 6x = 34x और 75y – 10y = 65y प्राप्त होता है। सरलीकृत रूप 34x + 65y है। विकल्प 34x + 65y सही है। विकल्प 46x + 85y गलत रूप से गुणांकों को जोड़ देता है। विकल्प 34x + 85y गलत रूप से 10y को 75y में घटाकर 85y कर देता है। विकल्प 46x + 65y गलत रूप से 40x और 6x को जोड़ देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभिव्यक्ती (40x + 75y) – (6x + 10y) चा सरलीकृत रूप काय आहे?",
+          "choices": [
+            "34x + 65y",
+            "46x + 85y",
+            "34x + 85y",
+            "46x + 65y"
+          ],
+          "solution": "अभिव्यक्ती (40x + 75y) – (6x + 10y) च्या सरलीकरणासाठी, ब्रॅकेटमधील अकरण वजा करावे लागतात. हे 40x – 6x = 34x आणि 75y – 10y = 65y देते. सरलीकृत रूप 34x + 65y आहे. 34x + 65y चा विकल्प बरोबर आहे. 46x + 85y चा विकल्प गळती असतो कारण तो गुणक जोडतो बरोबर वजा करत नाही. 34x + 85y चा विकल्प गळती असतो कारण 10y चा 75y मधून 85y म्हणून वजा करतो. 46x + 65y चा विकल्प गळती असतो कारण 40x आणि 6x चा जोड देतो बरोबर वजा करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds the coefficients instead of subtracting",
+        "incorrectly calculates 75y – 10y as 85y",
+        "incorrectly calculates 40x – 6x as 46x"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 34x + 65y, as the author correctly subtracts the coefficients of like terms. The explanations for the distractors are valid misconceptions that students might make.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.4 Simplification of Algebraic Expressions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.4 Simplification of Algebraic Expressions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.4 Simplification of Algebraic Expressions"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A factory makes 15 chairs every day. If the factory works for j days, it will make 15 × j chairs. But 2 chairs break daily for k days. How many good chairs remain after j days and k days breakages?",
+      "choices": [
+        "15j - 2k",
+        "15j + 2k",
+        "15j - 2k + j",
+        "15j + 2 - k"
+      ],
+      "answerIndex": 0,
+      "solution": "The total number of chairs made is 15j, and the number of broken chairs is 2k. The number of good chairs is 15j - 2k. The other options incorrectly add instead of subtract or misrepresent the relationship between the variables.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कारखाना प्रतिदिन 15 कुर्सियां बनाता है। यदि कारखाना j दिनों तक काम करता है, तो यह 15 × j कुर्सियां बनाएगा। लेकिन k दिनों तक प्रतिदिन 2 कुर्सियां टूट जाती हैं। j दिनों और k दिनों के टूटने के बाद कितनी अच्छी कुर्सियां बचेंगी?",
+          "choices": [
+            "15j - 2k",
+            "15j + 2k",
+            "15j - 2k + j",
+            "15j + 2 - k"
+          ],
+          "solution": "बनी हुई कुर्सियों की कुल संख्या 15j है, और टूटी हुई कुर्सियों की संख्या 2k है। अच्छी कुर्सियों की संख्या 15j - 2k है। अन्य विकल्प गलत रूप से जोड़ के बजाय घटा रहे हैं या चर के बीच संबंध को गलत तरीके से दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कारखान्याने दररोज 15 कुर्सी बनवते. जर कारखाना j दिवस काम करत असेल, तर तो 15 × j कुर्सी बनवेल. परंतु k दिवस दररोज 2 कुर्सी बिघडतात. j दिवस आणि k दिवस बिघडलेल्या कुर्सींनंतर किती चांगल्या कुर्सी उरतील?",
+          "choices": [
+            "15j - 2k",
+            "15j + 2k",
+            "15j - 2k + j",
+            "15j + 2 - k"
+          ],
+          "solution": "एकूण बनलेल्या कुर्सींची संख्या 15j आहे, आणि बिघडलेल्या कुर्सींची संख्या 2k आहे. चांगल्या कुर्सींची संख्या 15j - 2k आहे. इतर विकल्प बरोबर नाहीत कारण ते बरोबर बेरीज करतात किंवा चलकांमधील संबंध चुकीचा दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the subtraction of broken chairs with addition due to misunderstanding the effect of losses",
+        "Confuses the total number of chairs with an added term for days worked",
+        "Confuses the multiplication of chairs with a simple addition and subtraction of variables"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 15j - 2k, as the factory makes 15 chairs per day for j days and 2 chairs break per day for k days. The solution correctly subtracts the broken chairs from the total. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 18,
+          "pageStart": 27,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the expression for the perimeter of a square is 4 × q, where q is the side length, and the perimeter of the square is 28 cm, what is the value of q?",
+      "choices": [
+        "4 cm",
+        "7 cm",
+        "14 cm",
+        "28 cm"
+      ],
+      "answerIndex": 1,
+      "solution": "The perimeter of a square is calculated as 4 times the side length, so 4 × q = 28. Solving for q gives q = 28 ÷ 4 = 7. The option 7 cm correctly satisfies this equation. The other options do not result from dividing 28 by 4 and therefore do not match the relationship between perimeter and side length.",
+      "checkExpr": "28/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक वर्ग के परिमाप के व्यंजक को 4 × q के रूप में व्यक्त किया गया है, जहां q भुजा की लंबाई है, और वर्ग का परिमाप 28 सेमी है, तो q का मान क्या है?",
+          "choices": [
+            "4 सेमी",
+            "7 सेमी",
+            "14 सेमी",
+            "28 सेमी"
+          ],
+          "solution": "एक वर्ग का परिमाप 4 गुना भुजा की लंबाई होता है, अतः 4 × q = 28। q के लिए हल करने पर q = 28 ÷ 4 = 7 प्राप्त होता है। 7 सेमी विकल्प इस समीकरण को सही ढंग से पूरा करता है। अन्य विकल्प 28 को 4 से विभाजित करने पर प्राप्त नहीं होते हैं और इसलिए परिमाप और भुजा की लंबाई के बीच संबंध के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौरसाच्या परिमाणाचे व्यंजक 4 × q असेल, जेथे q बाजूची लांबी आहे, आणि चौरसाचे परिमाण 28 सेमी असेल, तर q ची किंमत काय असेल?",
+          "choices": [
+            "4 सेमी",
+            "7 सेमी",
+            "14 सेमी",
+            "28 सेमी"
+          ],
+          "solution": "चौरसाचे परिमाण 4 ने बाजूच्या लांबीचा गुणाकार असतो, म्हणून 4 × q = 28. q ची किंमत शोधण्यासाठी q = 28 ÷ 4 = 7 मिळते. 7 सेमी या विकल्पाने या समीकरणाची खात्री करते. इतर विकल्प 28 ला 4 ने भागल्याने मिळत नाहीत आणि म्हणून ते परिमाण आणि बाजूच्या लांबीच्या संबंधाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student divides the perimeter by 7 instead of 4, thinking 28 ÷ 7 = 4",
+        null,
+        "Confuses the perimeter with the side length",
+        "Multiplies the perimeter by 2 instead of dividing it by 4"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and logically follows from the given equation. The correct answer is 7 cm, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.1 The Notion of Letter-Numbers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.1 The Notion of Letter-Numbers"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.1 The Notion of Letter-Numbers"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the expression for the total amount Krithika has, if she has x notes of ₹100, y notes of ₹20, and z notes of ₹5?",
+      "choices": [
+        "100x + 20y + 5z",
+        "100 + 20 + 5",
+        "x + y + z",
+        "100x + 20 + 5"
+      ],
+      "answerIndex": 0,
+      "solution": "The total amount is calculated by multiplying the number of each type of note by its value and adding them together. So, the expression is 100x + 20y + 5z. The other options do not account for the number of notes or their respective values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कृतिका के पास x नोट ₹100, y नोट ₹20 और z नोट ₹5 हैं, तो उसके पास कुल राशि के लिए व्यंजक क्या है?",
+          "choices": [
+            "100x + 20y + 5z",
+            "100 + 20 + 5",
+            "x + y + z",
+            "100x + 20 + 5"
+          ],
+          "solution": "कुल राशि की गणना उन नोटों की संख्या को उनके मूल्य से गुणा करके और उन्हें जोड़कर की जाती है। इसलिए, व्यंजक 100x + 20y + 5z है। अन्य विकल्प नोटों की संख्या या उनके संबंधित मूल्यों को ध्यान में नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for currency and mathematical expressions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कृतिकाच्या असलेल्या ₹100 च्या x नोटा, ₹20 च्या y नोटा आणि ₹5 च्या z नोटा यांच्या एकूण रकमेचे व्यंजक काय आहे?",
+          "choices": [
+            "100x + 20y + 5z",
+            "100 + 20 + 5",
+            "x + y + z",
+            "100x + 20 + 5"
+          ],
+          "solution": "एकूण रकम नोटांच्या संख्येला त्यांच्या किंमतीने गुणून आणि त्यांना जोडून काढली जाते. म्हणून, व्यंजक 100x + 20y + 5z असेल. इतर विकल्पांमध्ये नोटांच्या संख्या किंवा त्यांच्या संबंधित किंमती लक्षात घेतल्या गेलेल्या नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for currency and mathematical expressions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly adds the values without multiplying by the number of notes",
+        "Incorrectly adds the values without multiplying by the number of notes",
+        "Incorrectly adds the number of notes without considering their values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is clear and the correct answer is logically derived. The distractors reflect common misconceptions about how to form algebraic expressions for monetary values.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 16,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 17,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp104.pdf",
+          "ordinal": 18,
+          "pageStart": 27,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 4: Expressions Using Letter-Numbers",
+            "4.5 Pick Patterns and Reveal Relationships",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T11:07:20.547Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

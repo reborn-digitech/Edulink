@@ -612,6 +612,300 @@
       "generatedAt": "2026-10-22T18:27:49.379Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many tangents can a circle have?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Infinite"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Infinite' because a tangent line touches a circle at exactly one point, and there are infinitely many points on a circle's circumference. Each of these points can have its own unique tangent line. A common misconception might suggest there are only a few tangents, but geometrically, every point on the circle allows for a distinct tangent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त कितने स्पर्श रेखाएँ हो सकती हैं?",
+          "choices": [
+            "एक",
+            "दो",
+            "तीन",
+            "अनंत"
+          ],
+          "solution": "सही उत्तर 'अनंत' है क्योंकि एक स्पर्श रेखा वृत्त को ठीक एक बिंदु पर स्पर्श करती है, और वृत्त की परिधि पर अनंत बिंदु होते हैं। इनमें से प्रत्येक बिंदु के लिए एक अद्वितीय स्पर्श रेखा हो सकती है। एक सामान्य भ्रांति यह हो सकती है कि केवल कुछ स्पर्श रेखाएँ होती हैं, लेकिन ज्यामितीय रूप से, वृत्त के प्रत्येक बिंदु के लिए एक अलग-अलग स्पर्श रेखा हो सकती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वर्तुळाला किती स्पर्श रेषा असू शकतात?",
+          "choices": [
+            "एक",
+            "दोन",
+            "तीन",
+            "अनंत"
+          ],
+          "solution": "बरोबर उत्तर 'अनंत' आहे कारण स्पर्श रेषा वर्तुळाला ठीक एका बिंदूवर स्पर्श करते, आणि वर्तुळाच्या परिघावर अनंत बिंदू असतात. या प्रत्येक बिंदूला त्याची विशिष्ट स्पर्श रेषा असू शकते. एक सामान्य चूक असे वाटू शकते की केवळ काही स्पर्श रेषा असतात, परंतु भूमितीमध्ये प्रत्येक बिंदूला विशिष्ट स्पर्श रेषा असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the number of points on a circle with the number of tangents",
+        "Thinks there are only two tangents due to a misunderstanding of the circle's symmetry",
+        "Believes there is a fixed number of tangents based on a limited example",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is correct. The answer 'Infinite' is accurate, and the author's reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:27:03.746Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the name of the segment that connects an external point to the point of contact on a circle?",
+      "choices": [
+        "Radius",
+        "Diameter",
+        "Tangent",
+        "Chord"
+      ],
+      "answerIndex": 2,
+      "solution": "The segment that connects an external point to the point of contact on a circle is called a tangent because it touches the circle at exactly one point. A radius connects the center to the circumference, a diameter is a line through the center, and a chord is a line connecting two points on the circle, none of which fit the definition of a tangent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बाह्य बिंदु को वृत्त पर स्पर्श बिंदु से जोड़ने वाले खंड का नाम क्या है?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "स्पर्श रेखा",
+            "जीवा"
+          ],
+          "solution": "एक बाह्य बिंदु को वृत्त पर स्पर्श बिंदु से जोड़ने वाले खंड को स्पर्श रेखा कहते हैं क्योंकि यह वृत्त के केवल एक बिंदु पर स्पर्श करती है। त्रिज्या केंद्र को परिधि से जोड़ती है, व्यास केंद्र से गुजरने वाली रेखा है और जीवा वृत्त के दो बिंदुओं को जोड़ती है, जिनमें से कोई भी स्पर्श रेखा के परिभाषा के अनुरूप नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळावरील स्पर्शबिंदूला बाह्य बिंदूशी जोडणाऱ्या अंतराचे नाव काय आहे?",
+          "choices": [
+            "त्रिज्या",
+            "व्यास",
+            "स्पर्शक",
+            "जीवा"
+          ],
+          "solution": "वर्तुळावरील स्पर्शबिंदूला बाह्य बिंदूशी जोडणाऱ्या अंतराला स्पर्शक म्हणतात कारण ते वर्तुळाला ठीक एका बिंदूवर स्पर्श करते. त्रिज्या केंद्राला परिघाशी जोडते, व्यास केंद्रामार्गे जाणारा रेखा आहे आणि जीवा वर्तुळावरील दोन बिंदूंना जोडणारा रेखा आहे, जे स्पर्शकाच्या व्याख्येसाठी योग्य नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the definition of a radius with that of a tangent",
+        "Confuses tangent segment with a line passing through the center",
+        null,
+        "confuses the definition of a chord with that of a tangent"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed, and the correct answer is 'Tangent'. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:27:03.746Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The common point of a tangent to a circle and the circle is called a",
+      "choices": [
+        "Point of intersection",
+        "Point of contact",
+        "Point of tangency",
+        "Point of origin"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Point of contact' because it is the specific term used to describe where a tangent touches a circle. 'Point of intersection' is a general term for where two lines meet, and 'point of tangency' is a less common alternative term. 'Point of origin' refers to a starting point, which is unrelated to tangents.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वृत्त की स्पर्श रेखा और वृत्त के सामान्य बिंदु को कहा जाता है",
+          "choices": [
+            "प्रतिच्छेद बिंदु",
+            "स्पर्श बिंदु",
+            "स्पर्श बिंदु के स्थान",
+            "मूल बिंदु"
+          ],
+          "solution": "सही उत्तर 'स्पर्श बिंदु' है क्योंकि यह वह विशिष्ट शब्द है जिसका उपयोग एक स्पर्श रेखा द्वारा वृत्त को छूने के स्थान के लिए किया जाता है। 'प्रतिच्छेद बिंदु' दो रेखाओं के मिलने के स्थान के लिए एक सामान्य शब्द है, और 'स्पर्श बिंदु के स्थान' एक कम आम विकल्प है। 'मूल बिंदु' एक प्रारंभिक बिंदु के लिए संदर्भित करता है, जो स्पर्श रेखा से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वर्तुळाच्या स्पर्श रेखेचा वर्तुळाशी सामाईक बिंदू ओळखला जातो तो एक",
+          "choices": [
+            "छेदनबिंदू",
+            "स्पर्शबिंदू",
+            "स्पर्शविंदू",
+            "उद्गमबिंदू"
+          ],
+          "solution": "सही उत्तर 'स्पर्शबिंदू' आहे कारण हे विशिष्ट शब्द वर्तुळाला स्पर्श करणाऱ्या स्पर्श रेखेच्या बिंदूचे वर्णन करण्यासाठी वापरला जातो. 'छेदनबिंदू' हा दोन रेषांनी भेटलेल्या बिंदूचा सामान्य शब्द आहे आणि 'स्पर्शविंदू' हा कमी सामान्य विकल्प शब्द आहे. 'उद्गमबिंदू' हा सुरुवातीच्या बिंदूचा शब्द आहे, जो स्पर्श रेखांशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses a general term instead of the specific term",
+        null,
+        "Confuses 'point of contact' with a less common term",
+        "Thinks the term is 'point of origin'"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 'Point of contact' as it is the standard term for the point where a tangent touches a circle. The other options are either general terms, less common terms, or irrelevant.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Circles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:27:03.746Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

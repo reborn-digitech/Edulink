@@ -220,6 +220,677 @@
       "generatedAt": "2026-11-02T09:26:04.359Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the theorem that states that in a right triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides?",
+      "choices": [
+        "Baudhāyana-Pythagoras Theorem",
+        "Brahmagupta Theorem",
+        "Euclid Theorem",
+        "Heron's Theorem"
+      ],
+      "answerIndex": 0,
+      "solution": "The theorem that states the relationship between the sides of a right triangle is known as the Baudhāyana-Pythagoras Theorem. This theorem is fundamental in geometry and describes that the square of the hypotenuse equals the sum of the squares of the other two sides. The other options refer to different mathematical concepts and are not related to this specific relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में कर्ण के वर्ग के बराबर अन्य दो भुजाओं के वर्गों के योग के बराबर होता है, इस प्रमेय का नाम क्या है?",
+          "choices": [
+            "बौधायन-पाइथागोरस प्रमेय",
+            "ब्रह्मगुप्त प्रमेय",
+            "यूक्लिड प्रमेय",
+            "हीरोन का प्रमेय"
+          ],
+          "solution": "एक समकोण त्रिभुज की भुजाओं के बीच संबंध को बताने वाला प्रमेय बौधायन-पाइथागोरस प्रमेय के रूप में जाना जाता है। यह प्रमेय ज्यामिति में मूलभूत है और यह बताता है कि कर्ण का वर्ग अन्य दो भुजाओं के वर्गों के योग के बराबर होता है। अन्य विकल्प अलग-अलग गणितीय अवधारणाओं को संदर्भित करते हैं और इस विशिष्ट संबंध से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology commonly found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, कर्णाचा वर्ग उर्वरित दोन बाजूंच्या वर्गांच्या बेरजेइतका असतो, असा नियम कोणत्या थिअरमचा आहे?",
+          "choices": [
+            "बौधायन-पायथागोरस थिअरम",
+            "ब्रह्मगुप्ता थिअरम",
+            "युक्लिड थिअरम",
+            "हेरॉनचा थिअरम"
+          ],
+          "solution": "समकोन त्रिकोणाच्या बाजूंमधील संबंध दर्शविणारा थिअरम म्हणजे बौधायन-पायथागोरस थिअरम. हा थिअरम ज्यामितीत आधारभूत आहे आणि कर्णाचा वर्ग उर्वरित दोन बाजूंच्या वर्गांच्या बेरजेइतका असतो, असे दर्शवितो. इतर विकल्पांमध्ये वेगवेगळ्या गणितीय संकल्पना असतात आणि या विशिष्ट संबंधाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. The technical terms used (e.g., 'बौधायन-पायथागोरस थिअरम') are standard in Marathi mathematics education and not direct transliterations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the theorem with another named after a mathematician",
+        "Misremember the theorem's name",
+        "Thinks the theorem is named after a different mathematician"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of the theorem's name. The correct answer is clearly stated in the stem, and the distractors are plausible but incorrect. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.5 Right–Triangles Having Integer Sidelengths",
+            ") a Baudhāyana triple? Check this"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.6 A Long-Standing Open Problem"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.7 Further Applications of the Baudhāyana-",
+            "Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the square constructed on the diagonal of another square?",
+      "choices": [
+        "It has half the area of the original square.",
+        "It has double the area of the original square.",
+        "It has the same area as the original square.",
+        "It has four times the area of the original square."
+      ],
+      "answerIndex": 1,
+      "solution": "The square constructed on the diagonal of another square has double the area of the original square because the diagonal of a square is longer than its side, and the area of a square depends on the square of its side length. The other options are incorrect because a square with half the area would have a shorter diagonal, a square with the same area would have the same side length, and a square with four times the area would have a diagonal twice as long.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक वर्ग के विकर्ण पर निर्मित वर्ग के बारे में सही है?",
+          "choices": [
+            "इसका क्षेत्रफल मूल वर्ग के आधे के बराबर है।",
+            "इसका क्षेत्रफल मूल वर्ग के दुगुने के बराबर है।",
+            "इसका क्षेत्रफल मूल वर्ग के बराबर है।",
+            "इसका क्षेत्रफल मूल वर्ग के चार गुने के बराबर है।"
+          ],
+          "solution": "एक वर्ग के विकर्ण पर निर्मित वर्ग का क्षेत्रफल मूल वर्ग के दुगुने के बराबर होता है क्योंकि वर्ग का विकर्ण इसकी भुजा से लंबा होता है और वर्ग का क्षेत्रफल इसकी भुजा के वर्ग पर निर्भर करता है। अन्य विकल्प गलत हैं क्योंकि आधे क्षेत्रफल वाले वर्ग का विकर्ण छोटा होता, समान क्षेत्रफल वाले वर्ग की भुजा समान होती और चार गुना क्षेत्रफल वाले वर्ग का विकर्ण दुगुना होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एका चौरसाच्या विकर्णावर बांधलेल्या चौरसाबद्दल खरे आहे?",
+          "choices": [
+            "त्याचे क्षेत्रफळ मूळ चौरसाच्या अर्ध्या क्षेत्रफळाएवढे आहे.",
+            "त्याचे क्षेत्रफळ मूळ चौरसाच्या दुप्पट क्षेत्रफळाएवढे आहे.",
+            "त्याचे क्षेत्रफळ मूळ चौरसाच्या क्षेत्रफळाएवढे आहे.",
+            "त्याचे क्षेत्रफळ मूळ चौरसाच्या चार पट क्षेत्रफळाएवढे आहे."
+          ],
+          "solution": "एका चौरसाच्या विकर्णावर बांधलेल्या चौरसाचे क्षेत्रफळ मूळ चौरसाच्या दुप्पट असते कारण चौरसाचा विकर्ण त्याच्या बाजूपेक्षा लांब असतो आणि चौरसाचे क्षेत्रफळ त्याच्या बाजूच्या लांबीच्या वर्गावर अवलंबून असते. इतर विकल्प खोटे आहेत कारण अर्धे क्षेत्रफळ असलेल्या चौरसाचा विकर्ण लहान असेल, समान क्षेत्रफळ असलेल्या चौरसाची बाजू समान असेल आणि चार पट क्षेत्रफळ असलेल्या चौरसाचा विकर्ण दुप्पट लांब असेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between the diagonal and the area of the square.",
+        null,
+        "Incorrectly assumes the area of the square is the same as the original square.",
+        "Confuses the relationship between the diagonal and the area of the square."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the square on the diagonal of another square has double the area. The reasoning in the solution is sound and matches the mathematical reality.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.1 Doubling a Square"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.2 Halving a Square"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.3 Hypotenuse of an Isosceles Right Triangle"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "How is the sum of the first n odd numbers expressed algebraically?",
+      "choices": [
+        "n + 1",
+        "n + (n - 1)",
+        "n²",
+        "2n - 1"
+      ],
+      "answerIndex": 2,
+      "solution": "The sum of the first n odd numbers is n squared because adding consecutive odd numbers results in perfect squares. For example, 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3², and so on. The other options do not consistently produce the correct sum for all values of n.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रथम n विषम संख्याओं का योग बीजगणितीय रूप से कैसे व्यक्त किया जाता है?",
+          "choices": [
+            "n + 1",
+            "n + (n - 1)",
+            "n²",
+            "2n - 1"
+          ],
+          "solution": "प्रथम n विषम संख्याओं का योग n वर्ग होता है क्योंकि क्रमागत विषम संख्याओं को जोड़ने पर पूर्ण वर्ग प्राप्त होता है। उदाहरण के लिए, 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3², आदि। अन्य विकल्प सभी मानों के लिए सही योग नियमित रूप से उत्पन्न नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पहिल्या n विषम संख्यांच्या बेरजेचे बीजगणितीय व्यक्तीकरण कसे असते?",
+          "choices": [
+            "n + 1",
+            "n + (n - 1)",
+            "n²",
+            "2n - 1"
+          ],
+          "solution": "पहिल्या n विषम संख्यांची बेरीज n च्या वर्गाच्या बरोबर असते कारण अनुक्रमिक विषम संख्यांची बेरीज पूर्ण वर्ग बनतात. उदाहरणार्थ, 1 = 1², 1 + 3 = 2², 1 + 3 + 5 = 3², आणि अशाप्रकारे चालू राहते. इतर विकल्प n च्या सर्व मूल्यांसाठी योग्य बेरीज नियमितपणे उत्पन्न करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the sum of odd numbers with a linear function instead of a quadratic one",
+        "Confuses the sum of odd numbers with adding n and n-1",
+        null,
+        "Mentions the nth odd number, not the sum"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is n², as the sum of the first n odd numbers is indeed a well-known mathematical identity. The author's reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.5 Right–Triangles Having Integer Sidelengths",
+            ") a Baudhāyana triple? Check this"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.6 A Long-Standing Open Problem"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.7 Further Applications of the Baudhāyana-",
+            "Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a right triangle, the lengths of the two perpendicular sides are 3 units and 4 units. What is the length of the hypotenuse?",
+      "choices": [
+        "5 units",
+        "6 units",
+        "7 units",
+        "8 units"
+      ],
+      "answerIndex": 0,
+      "solution": "In a right triangle, the Pythagorean theorem states that $ \text{hypotenuse}^2 = \text{side1}^2 + \text{side2}^2 $. For sides 3 and 4, $ \text{hypotenuse}^2 = 3^2 + 4^2 = 9 + 16 = 25 $, so the hypotenuse is $ \text{sqrt}(25) = 5 $ units. The other options are incorrect because they do not apply the Pythagorean theorem correctly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, दो लंब भुजाओं की लंबाई 3 इकाई और 4 इकाई है। कर्ण की लंबाई क्या है?",
+          "choices": [
+            "5 इकाई",
+            "6 इकाई",
+            "7 इकाई",
+            "8 इकाई"
+          ],
+          "solution": "एक समकोण त्रिभुज में, पाइथागोरस प्रमेय कहता है कि कर्ण² = भुजा1² + भुजा2²। 3 और 4 भुजाओं के लिए, कर्ण² = 3² + 4² = 9 + 16 = 25, इसलिए कर्ण √25 = 5 इकाई है। अन्य विकल्प गलत हैं क्योंकि वे पाइथागोरस प्रमेय का सही ढंग से उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, uses appropriate technical terms (e.g., 'कर्ण' for hypotenuse, 'पाइथागोरस प्रमेय' for Pythagorean theorem), and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, दोन लंब बाजूंच्या लांबी 3 एकके आणि 4 एकके आहेत. कर्णाची लांबी किती आहे?",
+          "choices": [
+            "5 एकके",
+            "6 एकके",
+            "7 एकके",
+            "8 एकके"
+          ],
+          "solution": "समकोन त्रिकोणात, पायथागोरसच्या प्रमेयानुसार $  ext{कर्ण}^2 =  ext{बाजू1}^2 +  ext{बाजू2}^2 $ आहे. 3 आणि 4 बाजूंसाठी, $  ext{कर्ण}^2 = 3^2 + 4^2 = 9 + 16 = 25 $, म्हणून कर्ण $  ext{sqrt}(25) = 5 $ एकके आहे. इतर विकल्प चुकीचे आहेत कारण ते पायथागोरसच्या प्रमेयाचा चुकीचा वापर करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the side lengths instead of using the Pythagorean theorem",
+        "Uses the wrong formula for the hypotenuse",
+        "Fails to compute the square root correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the Pythagorean theorem and arrives at the correct answer. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.3 Hypotenuse of an Isosceles Right Triangle"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.3 Hypotenuse of an Isosceles Right Triangle"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.4 Combining Two Different Squares"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a Baudhāyana-Pythagoras triple?",
+      "choices": [
+        "2, 3, 4",
+        "3, 4, 5",
+        "4, 5, 6",
+        "5, 6, 7"
+      ],
+      "answerIndex": 1,
+      "solution": "A Baudhāyana-Pythagoras triple is a set of three positive integers that satisfy the equation a^2 + b^2 = c^2. (3, 4, 5) is such a triple. The other options do not satisfy the equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन बौधायन-पाइथागोरस त्रिक है?",
+          "choices": [
+            "2, 3, 4",
+            "3, 4, 5",
+            "4, 5, 6",
+            "5, 6, 7"
+          ],
+          "solution": "बौधायन-पाइथागोरस त्रिक तीन धनात्मक पूर्णांकों का समूह होता है जो समीकरण a^2 + b^2 = c^2 को संतुष्ट करता है। (3, 4, 5) ऐसा त्रिक है। अन्य विकल्प समीकरण को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बौधायन-पिथागोरस त्रिक आहे?",
+          "choices": [
+            "2, 3, 4",
+            "3, 4, 5",
+            "4, 5, 6",
+            "5, 6, 7"
+          ],
+          "solution": "बौधायन-पिथागोरस त्रिक हे तीन धनात्मक पूर्णांकांचे समूह आहे जे समीकरण a^2 + b^2 = c^2 च्या अटी शांत करतात. (3, 4, 5) हे अशा त्रिकाचे उदाहरण आहे. इतर विकल्प समीकरण शांत करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the triple with a sequence of consecutive integers",
+        null,
+        "Confuses the Pythagorean triple condition with consecutive integers",
+        "Confuses the triple with a sequence of consecutive integers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (3, 4, 5), which satisfies the Pythagorean theorem. The other options are consecutive integers but do not satisfy a^2 + b^2 = c^2. The author's reasoning for the distractors is valid as it reflects a common misconception.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.7 Further Applications of the Baudhāyana-",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following statements about Baudhāyana triples is true?",
+      "choices": [
+        "All Baudhāyana triples are primitive.",
+        "Any multiple of a Baudhāyana triple is also a Baudhāyana triple.",
+        "A Baudhāyana triple cannot be scaled by a factor.",
+        "All Baudhāyana triples have a common factor of 2."
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'Any multiple of a Baudhāyana triple is also a Baudhāyana triple' because multiplying each element of a Baudhāyana triple by a positive integer preserves the property that the square of the largest number equals the sum of the squares of the other two. The other options are false because not all Baudhāyana triples are primitive, they can be scaled by a factor, and not all have a common factor of 2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन बौधायन त्रिक के बारे में सत्य है?",
+          "choices": [
+            "सभी बौधायन त्रिक प्राथमिक होते हैं।",
+            "किसी भी बौधायन त्रिक के गुणज भी एक बौधायन त्रिक होते हैं।",
+            "एक बौधायन त्रिक को किसी गुणक द्वारा बड़ा नहीं किया जा सकता।",
+            "सभी बौधायन त्रिक के एक सामान्य गुणक 2 होता है।"
+          ],
+          "solution": "सही उत्तर 'किसी भी बौधायन त्रिक के गुणज भी एक बौधायन त्रिक होते हैं' है क्योंकि एक बौधायन त्रिक के प्रत्येक अवयव को एक धनात्मक पूर्णांक से गुणा करने से यह गुणधर्म बरकरार रहता है कि सबसे बड़ी संख्या का वर्ग अन्य दो संख्याओं के वर्गों के योग के बराबर होता है। अन्य विकल्प असत्य हैं क्योंकि सभी बौधायन त्रिक प्राथमिक नहीं होते, उन्हें किसी गुणक द्वारा बड़ा किया जा सकता है, और सभी में एक सामान्य गुणक 2 नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बौधायन त्रिकांबद्दल खालील विधानांपैकी कोणते खरे आहे?",
+          "choices": [
+            "सर्व बौधायन त्रिक प्राथमिक आहेत.",
+            "एका बौधायन त्रिकचा कोणताही गुणाकार देखील बौधायन त्रिक आहे.",
+            "एका बौधायन त्रिकला एका घटकाने विभाजित करता येऊ शकत नाही.",
+            "सर्व बौधायन त्रिकांमध्ये 2 चा सामाईक घटक असतो."
+          ],
+          "solution": "बरोबर उत्तर 'एका बौधायन त्रिकचा कोणताही गुणाकार देखील बौधायन त्रिक आहे.' असे आहे कारण बौधायन त्रिकच्या प्रत्येक घटकाला धनात्मक पूर्णांकाने गुणिल्यास त्याचे गुणधर्म टिकून राहते की मोठ्या संख्येचा वर्ग इतर दोन संख्यांच्या वर्गांच्या बेरजेइतका असतो. इतर विधाने खोटी आहेत कारण सर्व बौधायन त्रिक प्राथमिक नाहीत, त्यांना घटकाने विभाजित करता येऊ शकते आणि सर्व बौधायन त्रिकांमध्ये 2 चा सामाईक घटक असत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the definition of primitive triples.",
+        null,
+        "Confuses the concept of scaling with the idea of primitive triples.",
+        "Incorrectly assumes all triples have a common factor."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly identifies option 1 as the correct answer. The reasoning aligns with the mathematical property that scaling a Pythagorean triple by an integer results in another Pythagorean triple, which is what the question refers to as a Baudhāyana triple.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.4 Combining Two Different Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.4 Combining Two Different Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.5 Right–Triangles Having Integer Sidelengths"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If (a, b, c) is a Baudhāyana triple, then which of the following is also a Baudhāyana triple?",
+      "choices": [
+        "(2a, 2b, 2c)",
+        "(a+1, b+1, c+1)",
+        "(a-1, b-1, c-1)",
+        "(a, b, c)"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is (2a, 2b, 2c). If (a, b, c) satisfies the equation a² + b² = c², then scaling each term by 2 results in (2a)² + (2b)² = (2c)², which is also true. The other options do not preserve the relationship because adding or subtracting 1 changes the balance of the equation, and (a, b, c) is the original triple, not a new one.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि (a, b, c) एक बौधायन त्रिक है, तो निम्नलिखित में से कौन-सा भी एक बौधायन त्रिक है?",
+          "choices": [
+            "(2a, 2b, 2c)",
+            "(a+1, b+1, c+1)",
+            "(a-1, b-1, c-1)",
+            "(a, b, c)"
+          ],
+          "solution": "सही उत्तर (2a, 2b, 2c) है। यदि (a, b, c) समीकरण a² + b² = c² को संतुष्ट करता है, तो प्रत्येक पद को 2 से गुणा करने पर (2a)² + (2b)² = (2c)² प्राप्त होता है, जो भी सत्य है। अन्य विकल्प समीकरण के संतुलन को बरकरार नहीं रखते क्योंकि 1 जोड़ने या घटाने से संबंध बदल जाता है, और (a, b, c) मूल त्रिक है, एक नया नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर (a, b, c) हे बौधायन त्रिक असेल, तर खालीलपैकी कोणते बौधायन त्रिक असेल?",
+          "choices": [
+            "(2a, 2b, 2c)",
+            "(a+1, b+1, c+1)",
+            "(a-1, b-1, c-1)",
+            "(a, b, c)"
+          ],
+          "solution": "बरोबर उत्तर (2a, 2b, 2c) आहे. जर (a, b, c) समीकरण a² + b² = c² च्या अटीला अनुरूप असेल, तर प्रत्येक घटकाला 2 ने गुणून (2a)² + (2b)² = (2c)² मिळते, जे देखील खरे असते. इतर विकल्प समीकरणाच्या संतुलनाला बदलतात कारण 1 जोडल्याने किंवा 1 वजा केल्याने संबंध बदलतो, आणि (a, b, c) मूळ त्रिक आहे, नवीन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for 'Baudhāyana triple' and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes only the original triple is valid",
+        "Adds 1 to each side",
+        "Subtracts 1 from each side"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that scaling a Baudhāyana triple by a constant factor results in another Baudhāyana triple. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.4 Combining Two Different Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 7,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.4 Combining Two Different Squares"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp202.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 2: The Baudhāyana-Pythagoras Theorem",
+            "2.5 Right–Triangles Having Integer Sidelengths"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T21:26:37.658Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

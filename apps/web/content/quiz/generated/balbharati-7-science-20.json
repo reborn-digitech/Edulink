@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T05:02:33.383Z",
+  "generatedAt": "2026-11-07T16:15:13.665Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2309,6 +2309,501 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T19:53:22.439Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a component of a galaxy?",
+      "choices": [
+        "Nebula",
+        "Bulb",
+        "Battery",
+        "Switch"
+      ],
+      "answerIndex": 0,
+      "solution": "A nebula is a component of a galaxy because it is a cloud of gas and dust found within galaxies. A bulb, battery, and switch are not naturally occurring components of a galaxy and are instead man-made objects.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक गैलेक्सी का घटक है?",
+          "choices": [
+            "नेबुला",
+            "बल्ब",
+            "बैटरी",
+            "स्विच"
+          ],
+          "solution": "एक नेबुला एक गैलेक्सी का घटक है क्योंकि यह गैलेक्सी के भीतर पाए जाने वाला गैस और धूल का बादल है। बल्ब, बैटरी और स्विच एक गैलेक्सी के प्राकृतिक घटक नहीं हैं और बल्कि मनुष्य द्वारा बनाए गए वस्तुएं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता गॅलक्सीचा घटक आहे?",
+          "choices": [
+            "नेबुला",
+            "बल्ब",
+            "बॅटरी",
+            "स्विच"
+          ],
+          "solution": "नेबुला गॅलक्सीचा घटक आहे कारण तो गॅलक्सींमध्ये आढळणारा वायू आणि धूल चमकणारा ढग आहे. बल्ब, बॅटरी आणि स्विच गॅलक्सीचे प्राकृतिक घटक नाहीत आणि ते मानव तयार केलेल्या वस्तू आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a nebula with a bulb, which is an electrical component.",
+        "Confuses a nebula with a battery, which is a power source.",
+        "Confuses a nebula with a switch, which is a control device."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 'Nebula,' and the distractors are common everyday objects that students might confuse with astronomical terms. The reasoning provided by the author aligns with typical misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 144,
+          "pageStart": 141,
+          "pageEnd": 141,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 145,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 146,
+          "pageStart": 142,
+          "pageEnd": 143,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:15:13.665Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many constellations have been identified by western observers?",
+      "choices": [
+        "12",
+        "27",
+        "360",
+        "88"
+      ],
+      "answerIndex": 3,
+      "solution": "Western observers have identified 88 constellations based on historical astronomical classifications. The other options are incorrect because 12 refers to zodiac signs, 27 relates to Indian nakshatras, and 360 is the number of degrees in a circle, none of which represent the number of constellations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पश्चिमी निरीक्षकों द्वारा कितने तारामंडल पहचाने गए हैं?",
+          "choices": [
+            "12",
+            "27",
+            "360",
+            "88"
+          ],
+          "solution": "पश्चिमी निरीक्षकों द्वारा ऐतिहासिक खगोलीय वर्गीकरण के आधार पर 88 तारामंडल पहचाने गए हैं। अन्य विकल्प गलत हैं क्योंकि 12 राशि चक्र के संकेतों को दर्शाता है, 27 भारतीय नक्षत्रों से संबंधित है, और 360 एक वृत्त में डिग्री की संख्या है, जो कोई भी तारामंडल की संख्या का प्रतिनिधित्व नहीं करता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for astronomical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पश्चिमी निरीक्षकांनी किती राशिचित्रे ओळखली आहेत?",
+          "choices": [
+            "12",
+            "27",
+            "360",
+            "88"
+          ],
+          "solution": "पश्चिमी निरीक्षकांनी ऐतिहासिक खगोलीय वर्गीकरणावर आधारित 88 राशिचित्रे ओळखली आहेत. इतर विकल्प अयोग्य आहेत कारण 12 हे राशिचक्राचे संख्या आहेत, 27 हे भारतीय नक्षत्रांशी संबंधित आहेत आणि 360 हे एका वर्तुळातील अंशांची संख्या आहे, जे कोणत्याही राशिचित्रांची संख्या नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "refers to zodiac signs",
+        "refers to nakshatras",
+        "refers to degrees in a circle",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 88, as recognized by the International Astronomical Union. The distractors refer to zodiac signs, nakshatras, and degrees, which are plausible but incorrect for the question.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 147,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 148,
+          "pageStart": 144,
+          "pageEnd": 145,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 149,
+          "pageStart": 145,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 150,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:15:13.665Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason for dividing the celestial sphere into 88 constellations?",
+      "choices": [
+        "To mark the changing of seasons",
+        "To help in navigation by following the movement of the moon",
+        "To name the stars after the seasons and weather patterns",
+        "To create a system for identifying the position of the stars"
+      ],
+      "answerIndex": 3,
+      "solution": "The main reason for dividing the celestial sphere into 88 constellations is to create a system for identifying the position of the stars, which allows astronomers to locate and track celestial objects consistently. The other options are incorrect because they relate to seasonal changes, navigation using the moon, or naming stars based on weather, none of which are the primary purpose of the constellation system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "खगोलीय गोले को 88 तारामंडलों में विभाजित करने का मुख्य कारण क्या है?",
+          "choices": [
+            "मौसम के परिवर्तन को चिह्नित करने के लिए",
+            "चंद्रमा के गति का अनुसरण करके नौसंचालन में सहायता करने के लिए",
+            "मौसम और वायुमंडलीय पैटर्न के अनुसार तारों के नाम रखने के लिए",
+            "तारों की स्थिति की पहचान करने के लिए एक प्रणाली बनाने के लिए"
+          ],
+          "solution": "खगोलीय गोले को 88 तारामंडलों में विभाजित करने का मुख्य कारण तारों की स्थिति की पहचान करने के लिए एक प्रणाली बनाना है, जो खगोलविदों को निरंतर खगोलीय वस्तुओं की स्थिति ढूंढने और ट्रैक करने में सक्षम बनाता है। अन्य विकल्प गलत हैं क्योंकि वे मौसम के परिवर्तन, चंद्रमा के गति का उपयोग करके नौसंचालन या मौसम के अनुसार तारों के नाम रखने से संबंधित हैं, जो तारामंडल प्रणाली का मुख्य उद्देश्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option 3. The distractors remain incorrect as in the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खगोलीय गोलाचे 88 नक्षत्रमंडलांमध्ये विभागण्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "हिंमत बदलण्याचे चिन्ह ठरवण्यासाठी",
+            "चंद्राच्या गतीचा अनुसरण करून नेव्हिगेशनमध्ये मदत करण्यासाठी",
+            "हिंमत आणि हवामान पॅटर्ननुसार तारांचे नाव ठेवण्यासाठी",
+            "तारांच्या स्थितीची ओळख करण्यासाठी एक प्रणाली तयार करण्यासाठी"
+          ],
+          "solution": "खगोलीय गोलाचे 88 नक्षत्रमंडलांमध्ये विभागण्याचे मुख्य कारण तारांच्या स्थितीची ओळख करण्यासाठी एक प्रणाली तयार करणे आहे, ज्यामुळे खगोलविदांना खगोलीय वस्तूंची ओळख आणि ट्रॅक करणे शक्य होते. इतर विकल्प अयोग्य आहेत कारण ते हिंमत बदलण्याशी, चंद्राच्या गतीचा अनुसरण करून नेव्हिगेशन किंवा हवामानानुसार तारांचे नाव ठेवण्याशी संबंधित आहेत, जे नक्षत्रमंडल प्रणालीचे प्राथमिक उद्दिष्ट नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes constellations were primarily used to track seasonal changes rather than for positioning or navigation",
+        "Confuses the purpose of constellations with that of the nakshatras and their use in lunar navigation",
+        "Confuses constellations with weather-related symbols or seasonal markers",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the main purpose of dividing the celestial sphere into 88 constellations is to create a system for identifying the position of stars. The other options reflect common misconceptions about the purpose of constellations.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 147,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 148,
+          "pageStart": 144,
+          "pageEnd": 145,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 149,
+          "pageStart": 145,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 150,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:15:13.665Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the brightest star in a nakshatra?",
+      "choices": [
+        "Yogatara",
+        "Zodiac sign",
+        "Raashi",
+        "Ecliptic"
+      ],
+      "answerIndex": 0,
+      "solution": "The brightest star in a nakshatra is called the yogatara, as it serves as the defining star for that nakshatra. The other options—zodiac sign, raashi, and ecliptic—are related concepts in astronomy but do not refer to the brightest star in a nakshatra.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक नक्षत्र में सबसे चमकीले तारे का नाम क्या है?",
+          "choices": [
+            "योगतारा",
+            "राशि चिन्ह",
+            "राशि",
+            "अक्षांश वृत्त"
+          ],
+          "solution": "एक नक्षत्र में सबसे चमकीले तारे को योगतारा कहा जाता है, क्योंकि यह उस नक्षत्र के लिए निर्धारक तारा होता है। अन्य विकल्प—राशि चिन्ह, राशि और अक्षांश वृत्त—खगोल विज्ञान में संबंधित अवधारणाएं हैं लेकिन नक्षत्र में सबसे चमकीले तारे को नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका नक्षत्रातील सर्वात तीव्र ताराचे नाव काय आहे?",
+          "choices": [
+            "योगतारा",
+            "झोडियाक साइन",
+            "राशी",
+            "अक्षवृत्त"
+          ],
+          "solution": "एका नक्षत्रातील सर्वात तीव्र तारा योगतारा म्हणून ओळखली जाते, कारण ती त्या नक्षत्राची निर्धारक तारा म्हणून काम करते. इतर विकल्प - झोडियाक साइन, राशी आणि अक्षवृत्त - खगोलशास्त्रातील संबंधित संकल्पना आहेत परंतु नक्षत्रातील सर्वात तीव्र ताराचे नाव दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses zodiac sign with the name of the brightest star in a nakshatra",
+        "Confuses nakshatra with zodiac sign, thinking the brightest star is called raashi",
+        "Confuses the term for the path of the sun with the name of the brightest star in a nakshatra"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed with a clear correct answer and plausible distractors that reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 147,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 148,
+          "pageStart": 144,
+          "pageEnd": 145,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 149,
+          "pageStart": 145,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 150,
+          "pageStart": 146,
+          "pageEnd": 146,
+          "headingPath": [
+            "20. In the World of Stars"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:15:13.665Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the rising of the sun in the east and its setting in the west?",
+      "choices": [
+        "Apparent",
+        "Celestial",
+        "Ecliptic",
+        "Meridian"
+      ],
+      "answerIndex": 0,
+      "solution": "The term for the rising of the sun in the east and its setting in the west is 'apparent' because it describes how the sun's movement appears from Earth's perspective. 'Celestial' refers to objects or phenomena in the sky in general. 'Ecliptic' is the path the sun appears to take across the sky over the year. 'Meridian' is an imaginary line that divides the sky into east and west.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सूर्य के पूर्व में उदय होने और पश्चिम में अस्त होने के लिए शब्द क्या है?",
+          "choices": [
+            "आभासी",
+            "आकाशीय",
+            "अतिवृत्त",
+            "मेरिडियन"
+          ],
+          "solution": "सूर्य के पूर्व में उदय होने और पश्चिम में अस्त होने के लिए शब्द 'आभासी' है क्योंकि यह पृथ्वी के दृष्टिकोण से सूर्य के गति के रूप में वर्णित करता है। 'आकाशीय' आकाश में सामान्य वस्तुओं या घटनाओं के लिए आता है। 'अतिवृत्त' वह पथ है जो सूर्य वर्ष भर में आकाश में दिखाई देता है। 'मेरिडियन' आकाश को पूर्व और पश्चिम में विभाजित करने वाली कल्पनात्मक रेखा है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi technical terms used. The meaning of each option and the explanation align perfectly with the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सूर्याच्या पूर्वेत उगमाच्या आणि पश्चिमेत अस्ताच्या गतीचा शब्द काय आहे?",
+          "choices": [
+            "काल्पनिक",
+            "आकाशीय",
+            "अक्षांश",
+            "मेरिडियन"
+          ],
+          "solution": "सूर्याच्या पूर्वेत उगमाच्या आणि पश्चिमेत अस्ताच्या गतीचा शब्द 'काल्पनिक' आहे कारण तो पृथ्वीच्या दृष्टिकोनातून सूर्याच्या गतीचे वर्णन करतो. 'आकाशीय' हा शब्द सामान्यपणे आकाशातील वस्तू किंवा घटनांचा संदर्भ दर्शवतो. 'अक्षांश' हा शब्द वर्षातून सूर्याच्या आकाशातील मार्गाचा संदर्भ दर्शवतो. 'मेरिडियन' हा आभासी रेषा आहे जी आकाशाला पूर्व आणि पश्चिममध्ये विभागते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in a Marathi educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 'apparent' with a term for celestial motion",
+        "Uses a general term for 'celestial' without specific reference",
+        "Confuses 'ecliptic' with the motion of the sun"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 'Apparent' as it refers to the perceived motion of the sun. The other options are related to astronomical terms but do not describe the perceived motion.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 151,
+          "pageStart": 146,
+          "pageEnd": 147,
+          "headingPath": [
+            "20. In the World of Stars",
+            "t t t"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 152,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "20. In the World of Stars",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T16:15:13.665Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

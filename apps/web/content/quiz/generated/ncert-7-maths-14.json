@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash-II",
   "edition": "2025 edition (the site's Last-Modified)",
-  "generatedAt": "2026-11-02T02:54:59.106Z",
+  "generatedAt": "2026-11-07T13:10:50.250Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2734,6 +2734,767 @@
       ],
       "edition": "2025 edition (the site's Last-Modified)",
       "generatedAt": "2026-10-31T15:19:19.943Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the line that divides a line segment into two equal parts and is perpendicular to it?",
+      "choices": [
+        "Median",
+        "Angle bisector",
+        "Perpendicular line",
+        "Perpendicular bisector"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Perpendicular bisector' because it is a line that divides a segment into two equal parts and forms a right angle with it. A median connects a vertex to the midpoint of a side but is not necessarily perpendicular. An angle bisector splits an angle into two equal parts, not a line segment. A perpendicular line is simply at a right angle to another line but does not necessarily divide it into two equal parts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रेखा खंड को दो समान भागों में विभाजित करने वाली रेखा का नाम क्या है जो इसके लंबवत है?",
+          "choices": [
+            "माध्यिका",
+            "कोण द्विभाजक",
+            "लंब रेखा",
+            "लंब द्विभाजक"
+          ],
+          "solution": "सही उत्तर 'लंब द्विभाजक' है क्योंकि यह एक रेखा है जो एक खंड को दो समान भागों में विभाजित करती है और इसके साथ एक समकोण बनाती है। माध्यिका एक शीर्ष को एक भुजा के मध्य बिंदु से जोड़ती है लेकिन आवश्यक नहीं है कि यह लंबवत हो। कोण द्विभाजक एक कोण को दो समान भागों में विभाजित करता है, न कि एक रेखा खंड को। लंब रेखा एक अन्य रेखा के लंबवत होती है लेकिन आवश्यक नहीं है कि यह इसे दो समान भागों में विभाजित करे।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रेखाखंडाला दोन समान भागांमध्ये विभागणारी आणि त्याला लंब असणारी रेषेचे नाव काय आहे?",
+          "choices": [
+            "मध्य रेषा",
+            "कोन दुभाजक",
+            "लंब रेषा",
+            "लंब दुभाजक"
+          ],
+          "solution": "बरोबर उत्तर 'लंब दुभाजक' आहे कारण ही रेषा एका रेखाखंडाला दोन समान भागांमध्ये विभागते आणि त्याला समकोन बनवते. मध्य रेषा एका शिरोबिंदूला बाजूच्या मध्यबिंदूशी जोडते परंतु ती आवश्यकतेनुसार लंब असेल असे नाही. कोन दुभाजक कोनाला दोन समान भागांमध्ये विभागतो, रेखाखंड नाही. लंब रेषा दुसरी रेषेला समकोन असते परंतु ती आवश्यकतेनुसार तिला दोन समान भागांमध्ये विभागत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi mathematics education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses median with perpendicular bisector",
+        "Confuses angle bisector with perpendicular bisector",
+        "Confuses perpendicular line with perpendicular bisector",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 'Perpendicular bisector,' and the author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the construction method used to create a 90° angle at a given point on a line?",
+      "choices": [
+        "Perpendicular bisector method",
+        "Angle trisection method",
+        "Arc intersection method",
+        "Triangle construction method"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Perpendicular bisector method' because this technique involves drawing arcs from a point on a line and connecting their intersections to form a 90° angle. The other options are incorrect because angle trisection is a different geometric problem, arc intersection is a step within the process, and triangle construction does not specifically create a 90° angle at a given point.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रेखा पर दिए गए बिंदु पर 90° कोण बनाने के लिए प्रयुक्त निर्माण विधि का नाम क्या है?",
+          "choices": [
+            "लंब समद्विभाजक विधि",
+            "कोण त्रिभाजन विधि",
+            "चाप प्रतिच्छेदन विधि",
+            "त्रिभुज निर्माण विधि"
+          ],
+          "solution": "सही उत्तर 'लंब समद्विभाजक विधि' है क्योंकि इस तकनीक में एक रेखा पर बिंदु से चाप खींचे जाते हैं और उनके प्रतिच्छेदन बिंदुओं को जोड़कर 90° कोण बनाया जाता है। अन्य विकल्प गलत हैं क्योंकि कोण त्रिभाजन एक अलग ज्यामितीय समस्या है, चाप प्रतिच्छेदन एक प्रक्रिया के भीतर एक चरण है, और त्रिभुज निर्माण दिए गए बिंदु पर विशेष रूप से 90° कोण नहीं बनाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium geometry textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रेषेवर दिलेल्या बिंदूवर 90° कोन तयार करण्यासाठी वापरल्या जाणार्‍या रचना पद्धतीचे नाव काय आहे?",
+          "choices": [
+            "लंब द्विभाजक पद्धती",
+            "कोन त्रिभाजन पद्धती",
+            "चाप छेदन पद्धती",
+            "त्रिकोण रचना पद्धती"
+          ],
+          "solution": "बरोबर उत्तर 'लंब द्विभाजक पद्धती' आहे कारण ही तंत्रिका रेषेवर एका बिंदूपासून चाप काढणे आणि त्यांच्या छेदनबिंदूंना जोडून 90° कोन तयार करणे यावर आधारित आहे. इतर विकल्प चुकीचे आहेत कारण कोन त्रिभाजन हा वेगळा भूमितीय समस्या आहे, चाप छेदन हा प्रक्रियेतील एक टप्पा आहे आणि त्रिकोण रचना हा विशिष्ट रूपाने 90° कोन तयार करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses perpendicular bisector method with other methods",
+        "Confuses arc intersection with the main method",
+        "Confuses triangle construction with the main method"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the perpendicular bisector method is the standard construction for creating a 90° angle at a given point on a line. The other options are either incorrect or misrepresent the method described.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the perpendicular bisector of a line segment?",
+      "choices": [
+        "It always passes through the midpoint of the segment",
+        "It is the same as the median of the segment",
+        "It is parallel to the segment",
+        "It is not affected by the radius used in the construction"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'It always passes through the midpoint of the segment' because a perpendicular bisector, by definition, intersects the line segment at a 90-degree angle and divides it into two equal parts, which means it must pass through the midpoint. The other options are incorrect because a median refers to a line from a vertex to the midpoint of a side in a triangle, not a general line segment; a perpendicular bisector is not parallel to the segment it bisects; and the radius used in construction affects the arcs drawn but not the final orientation of the bisector.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक रेखा खंड के लंब समद्विभाजक के बारे में सही है?",
+          "choices": [
+            "यह हमेशा खंड के मध्य बिंदु से गुजरता है",
+            "यह खंड के माध्यिका के समान होता है",
+            "यह खंड के समांतर होता है",
+            "यह निर्माण में उपयोग किए गए त्रिज्या से प्रभावित नहीं होता है"
+          ],
+          "solution": "सही उत्तर 'यह हमेशा खंड के मध्य बिंदु से गुजरता है' है क्योंकि लंब समद्विभाजक की परिभाषा के अनुसार यह रेखा खंड को 90 डिग्री के कोण पर काटता है और इसे दो समान भागों में विभाजित करता है, जिसका अर्थ है कि यह मध्य बिंदु से गुजरता है। अन्य विकल्प गलत हैं क्योंकि माध्यिका एक त्रिभुज में एक शीर्ष से एक भुजा के मध्य बिंदु तक एक रेखा होती है, एक सामान्य रेखा खंड के लिए नहीं; लंब समद्विभाजक खंड के समांतर नहीं होता है; और निर्माण में उपयोग किए गए त्रिज्या खंड के अंतिम अभिमुख को प्रभावित नहीं करता है बल्कि अर्धवृत्तों को प्रभावित करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते रेषाखंडाच्या लंब समद्विभाजकाबद्दल खरे आहे?",
+          "choices": [
+            "ते रेषाखंडाच्या मध्यबिंदूमार्गे जाते",
+            "ते रेषाखंडाच्या मध्यगतीसारखे आहे",
+            "ते रेषाखंडाला समांतर आहे",
+            "त्याच्या रचनेमध्ये वापरलेल्या त्रिज्येमुळे त्याचा तारतम्य बदलत नाही"
+          ],
+          "solution": "बरोबर उत्तर 'ते रेषाखंडाच्या मध्यबिंदूमार्गे जाते' आहे कारण लंब समद्विभाजक विशिष्टपणे रेषाखंडाला 90 अंशाच्या कोनात छेदतो आणि त्याला दोन समान भागांमध्ये विभागतो, जे अर्थात ते मध्यबिंदूमार्गे जाते. इतर विकल्प खोटे आहेत कारण मध्यगती म्हणजे त्रिकोणाच्या बाजूच्या मध्यबिंदूपासून शिरोबिंदूला जोडणारी रेषा आहे, रेषाखंडासाठी नाही; लंब समद्विभाजक रेषाखंडाला समांतर नसतो; आणि रचनेमध्ये वापरलेल्या त्रिज्येमुळे तयार होणारे चाप बदलतात पण अंतिम लंब समद्विभाजकाचा दिशाभूमी बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses median with perpendicular bisector",
+        "Confuses parallel line with perpendicular bisector",
+        "Misunderstands the role of radius in construction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as the perpendicular bisector by definition passes through the midpoint of the segment. The other options reflect common misconceptions about medians, parallel lines, and the role of radius in construction.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "How can a 60° angle be constructed using a ruler and a compass?",
+      "choices": [
+        "By drawing a straight line",
+        "By constructing a square",
+        "By constructing an equilateral triangle",
+        "By drawing a circle"
+      ],
+      "answerIndex": 2,
+      "solution": "A 60° angle can be constructed by creating an equilateral triangle. This is because all the angles in an equilateral triangle are 60°, and the construction method involves drawing arcs that intersect to form this angle. Drawing a straight line or a circle does not directly create a 60° angle, and constructing a square would result in 90° angles, not 60°.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक 60° कोण का एक रूलर और एक परकार के उपयोग से निर्माण कैसे किया जा सकता है?",
+          "choices": [
+            "एक सीधी रेखा खींचकर",
+            "एक वर्ग का निर्माण करके",
+            "एक समबाहु त्रिभुज का निर्माण करके",
+            "एक वृत्त खींचकर"
+          ],
+          "solution": "एक 60° कोण का निर्माण समबाहु त्रिभुज के निर्माण द्वारा किया जा सकता है। इसके लिए चाप खींचे जाते हैं जो इस कोण को बनाने के लिए प्रतिच्छेद करते हैं। एक सीधी रेखा या वृत्त खींचने से सीधे 60° कोण नहीं बनता है और एक वर्ग के निर्माण से 90° कोण प्राप्त होता है, न कि 60° कोण।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriate for Hindi curriculum, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "60° कोन कशाच्या मदतीने रेखाटता येईल?",
+          "choices": [
+            "सरळ रेषा रेखाटणे",
+            "चौरस रचणे",
+            "समभुज त्रिकोण रचणे",
+            "वर्तुळ रेखाटणे"
+          ],
+          "solution": "60° कोन समभुज त्रिकोण बनवून रेखाटता येतो. कारण समभुज त्रिकोणातील सर्व कोन 60° असतात आणि या रचनेच्या पद्धतीमध्ये या कोनाची निर्मिती करण्यासाठी छेद करणारे चाप रेखाटले जातात. सरळ रेषा किंवा वर्तुळ रेखाटणे 60° कोन तयार करत नाहीत आणि चौरस बनवल्यास 90° कोन तयार होतात, 60° नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A straight line does not create an angle.",
+        "A square has 90° angles, not 60°.",
+        null,
+        "The correct method involves an equilateral triangle."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct method is constructing an equilateral triangle, as all its angles are 60°. The other options are incorrect because a straight line does not form an angle, a square forms 90° angles, and a circle alone does not create a 60° angle.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 8,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the construction of the perpendicular bisector of a line segment XY, which of the following is true about the points A and B that are the intersections of the arcs drawn from X and Y?",
+      "choices": [
+        "They are equidistant from X but not from Y.",
+        "They are equidistant from X and Y.",
+        "They lie on the line XY.",
+        "They are not related to the perpendicular bisector."
+      ],
+      "answerIndex": 1,
+      "solution": "The points A and B are equidistant from X and Y. This is because the arcs are drawn with the same radius from X and Y, ensuring that A and B are at the same distance from both X and Y. The other options are incorrect as they contradict the properties of the perpendicular bisector.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक रेखा खंड XY के लंब समद्विभाजक के निर्माण में, बिंदु A और B के बारे में निम्नलिखित में से कौन सा सत्य है, जो कि X और Y से खींचे गए चापों के प्रतिच्छेदन बिंदु हैं?",
+          "choices": [
+            "वे X से समान दूरी पर हैं लेकिन Y से नहीं।",
+            "वे X और Y दोनों से समान दूरी पर हैं।",
+            "वे रेखा XY पर स्थित हैं।",
+            "वे लंब समद्विभाजक से संबंधित नहीं हैं।"
+          ],
+          "solution": "बिंदु A और B, X और Y दोनों से समान दूरी पर हैं। इसका कारण यह है कि चाप X और Y से समान त्रिज्या के साथ खींचे गए हैं, जिससे यह सुनिश्चित हो जाता है कि A और B दोनों X और Y से समान दूरी पर हैं। अन्य विकल्प लंब समद्विभाजक के गुणों के विरोधी हैं।",
+          "imageAlt": "एक रेखा खंड XY जिस पर A और B ऊपर और नीचे हैं, जिन्हें रेखा AB द्वारा जोड़ा गया है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेखा खंड XY च्या लंब समद्विभाजक बांधणीत, X आणि Y पासून चापांच्या छेदनबिंदूंमध्ये A आणि B बद्दल खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "ते X पासून समदूर आहेत पण Y पासून नाही.",
+            "ते X आणि Y पासून समदूर आहेत.",
+            "ते रेखा XY वर आहेत.",
+            "ते लंब समद्विभाजकशी संबंधित नाहीत."
+          ],
+          "solution": "बिंदू A आणि B X आणि Y पासून समदूर आहेत. हे त्यामुळे आहे कारण चाप X आणि Y पासून समान त्रिज्येने काढले जातात, ज्यामुळे A आणि B दोन्ही X आणि Y पासून एकसारख्या अंतरावर असतात. इतर विकल्प लंब समद्विभाजकाच्या गुणधर्मांच्या विरोधात आहेत.",
+          "imageAlt": "रेखा खंड XY ज्यावर A आणि B वर आणि खाली आहेत, AB ने जोडलेले.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi geometry terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A line segment XY with points A and B above and below it, connected by a line AB.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": -5,
+            "xMax": 5,
+            "yMin": -5,
+            "yMax": 5,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "X",
+              "x": -2,
+              "y": 0,
+              "label": "X"
+            },
+            {
+              "id": "Y",
+              "x": 2,
+              "y": 0,
+              "label": "Y"
+            },
+            {
+              "id": "A",
+              "x": 0,
+              "y": 2,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "y": -2,
+              "label": "B"
+            }
+          ],
+          "segments": [
+            {
+              "from": "X",
+              "to": "Y",
+              "kind": "segment",
+              "label": "XY"
+            },
+            {
+              "from": "A",
+              "to": "B",
+              "kind": "segment",
+              "label": "AB"
+            }
+          ]
+        },
+        "labels": {
+          "X": {
+            "en": "X"
+          },
+          "Y": {
+            "en": "Y"
+          },
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "XY": {
+            "en": "XY",
+            "hi": "XY",
+            "mr": "XY"
+          },
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Student thinks only one distance is preserved, not both.",
+        null,
+        "This is incorrect because A and B do not lie on the line XY.",
+        "This is incorrect because A and B are directly related to the perpendicular bisector."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, as points A and B, being intersections of arcs with equal radii from X and Y, are equidistant from both X and Y. The reasoning provided by the author is accurate and aligns with the geometric construction of a perpendicular bisector.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a craftsman uses regular octagons, squares, and triangles to make a floor tessellation, which of the following properties must be true for the tessellation to be valid?",
+      "choices": [
+        "The shapes must all have the same side length.",
+        "The shapes must be arranged without overlapping and without gaps.",
+        "The shapes must all be of the same type.",
+        "The shapes must be arranged in a circular pattern."
+      ],
+      "answerIndex": 1,
+      "solution": "For a tessellation to be valid, the shapes must be arranged without overlapping and without gaps. This is the fundamental property of a tessellation. The other options are not necessary conditions for a valid tessellation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कलाकार फर्श टेसेलेशन बनाने के लिए नियमित अष्टभुज, वर्ग और त्रिभुज का उपयोग करता है, तो टेसेलेशन मान्य होने के लिए निम्नलिखित में से कौन सा गुण आवश्यक होना चाहिए?",
+          "choices": [
+            "आकृतियां सभी समान भुजा लंबाई की होनी चाहिए।",
+            "आकृतियां बिना अतिव्यापन और बिना अंतर के व्यवस्थित की जानी चाहिए।",
+            "आकृतियां सभी समान प्रकार की होनी चाहिए।",
+            "आकृतियां एक वृत्ताकार पैटर्न में व्यवस्थित की जानी चाहिए।"
+          ],
+          "solution": "टेसेलेशन मान्य होने के लिए, आकृतियां बिना अतिव्यापन और बिना अंतर के व्यवस्थित की जानी चाहिए। यह टेसेलेशन का मूल गुण है। अन्य विकल्प एक मान्य टेसेलेशन के लिए आवश्यक शर्तें नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कलाकाराने नियमित अष्टभुज, चौरस आणि त्रिकोण वापरून फ्लोर टेसेलेशन बनवला, तर खालीलपैकी कोणती गुणधर्म टेसेलेशन वैध असण्यासाठी आवश्यक असेल?",
+          "choices": [
+            "आकृतींच्या सर्व बाजूंची लांबी समान असावी.",
+            "आकृतींना ओव्हरलॅप करून आणि खालील जागा न राखता ठेवले पाहिजे.",
+            "आकृती सर्व समान प्रकारच्या असाव्यात.",
+            "आकृतींना वृत्ताकार पॅटर्नमध्ये ठेवले पाहिजे."
+          ],
+          "solution": "टेसेलेशन वैध असण्यासाठी, आकृतींना ओव्हरलॅप करून आणि खालील जागा न राखता ठेवले पाहिजे. हे टेसेलेशनचे मूलभूत गुणधर्म आहे. इतर विकल्प वैध टेसेलेशनसाठी आवश्यक असलेले अटी नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This is not a requirement for tessellation; shapes can have different side lengths as long as they fit together.",
+        null,
+        "This is the correct answer, so it is not a distractor.",
+        "This is not a requirement; tessellations can use different types of shapes as long as they fit together without gaps or overlaps."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as tessellations must be arranged without overlapping and without gaps. The other options are incorrect: different side lengths are allowed, different shapes can be used, and tessellations do not need to be circular.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the construction of a 45° angle using a ruler and compass, what is the key step that ensures the angle is bisected correctly?",
+      "choices": [
+        "Drawing arcs of different radii from points A and B",
+        "Choosing a radius that is too small for the arcs",
+        "Drawing arcs of equal radius from points A and B and marking their intersection",
+        "Using a protractor to measure the angle after construction"
+      ],
+      "answerIndex": 2,
+      "solution": "The key step is drawing arcs of equal radius from points A and B and marking their intersection, which ensures the angle is bisected correctly by creating congruent triangles. Using different radii would not produce equal angles, a small radius might not intersect properly, and using a protractor is not necessary for the geometric construction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक 45° के कोण के निर्माण में एक छात्र और पटरी के उपयोग से, कोण के समद्विभाजन को सही ढंग से सुनिश्चित करने वाला मुख्य चरण क्या है?",
+          "choices": [
+            "बिंदुओं A और B से असमान त्रिज्या के चाप खींचना",
+            "चाप के लिए बहुत छोटी त्रिज्या चुनना",
+            "बिंदुओं A और B से समान त्रिज्या के चाप खींचना और उनके प्रतिच्छेदन को चिह्नित करना",
+            "निर्माण के बाद कोण को मापने के लिए डिग्रीमापी का उपयोग करना"
+          ],
+          "solution": "बिंदुओं A और B से समान त्रिज्या के चाप खींचना और उनके प्रतिच्छेदन को चिह्नित करना, जो कोण के समद्विभाजन को सही ढंग से सुनिश्चित करता है, क्योंकि यह सर्वांगसम त्रिभुज बनाता है। असमान त्रिज्या के चाप समान कोण नहीं बनाएंगे, छोटी त्रिज्या उचित प्रतिच्छेदन नहीं कर सकती है, और डिग्रीमापी का उपयोग ज्यामितीय निर्माण के लिए आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रूलर आणि कंपास वापरून 45° कोन बनविण्याच्या निर्मितीत, कोन योग्यरीत्या दुभागला गेला आहे की नाही याची खात्री करणारा मुख्य टप्पा काय आहे?",
+          "choices": [
+            "बिंदू A आणि B वरून वेगवेगळ्या त्रिज्या असलेल्या चापांची रेखाटन",
+            "चापांसाठी खूप लहान त्रिज्या निवडणे",
+            "बिंदू A आणि B वरून समान त्रिज्या असलेल्या चापांची रेखाटन आणि त्यांच्या छेदनबिंदूंची नोंद करणे",
+            "निर्मितीनंतर कोन मोजण्यासाठी प्रोट्रॅक्टर वापरणे"
+          ],
+          "solution": "बिंदू A आणि B वरून समान त्रिज्या असलेल्या चापांची रेखाटन आणि त्यांच्या छेदनबिंदूंची नोंद करणे हा मुख्य टप्पा आहे, जो कोन योग्यरीत्या दुभागला गेला आहे याची खात्री करते. वेगवेगळ्या त्रिज्या वापरल्यास समान कोन मिळत नाहीत, लहान त्रिज्या छेदनबिंदू निर्माण करू शकत नाहीत आणि कोन मोजण्यासाठी प्रोट्रॅक्टर वापरणे भौमितिक निर्मितीसाठी आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometric construction.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the importance of equal radii in angle bisection",
+        "Incorrectly assumes a smaller radius is more effective",
+        null,
+        "Believes a protractor is needed for the construction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as equal radii ensure congruent arcs and a proper angle bisector. The other options represent common misconceptions or incorrect methods.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp206.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Constructions and Tilings",
+            "6.1 Geometric Constructions"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:10:50.250Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

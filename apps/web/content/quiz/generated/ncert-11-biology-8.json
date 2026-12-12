@@ -830,6 +830,1311 @@
       "generatedAt": "2026-10-28T13:47:11.457Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "According to the cell theory, what is the origin of new cells?",
+      "choices": [
+        "They arise from non-living matter",
+        "They arise from pre-existing cells",
+        "They arise from the nucleus",
+        "They arise from the cytoplasm"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the cell theory, new cells arise from pre-existing cells because all living things are made of cells, and cells only come from other cells. The idea that cells arise from non-living matter is incorrect because cells cannot form from non-living material. The nucleus and cytoplasm are parts of a cell, not sources of new cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका सिद्धांत के अनुसार नए कोशिकाओं की उत्पत्ति क्या है?",
+          "choices": [
+            "वे अजैविक पदार्थ से उत्पन्न होते हैं",
+            "वे पूर्व-अस्तित्व में रहे कोशिकाओं से उत्पन्न होते हैं",
+            "वे केंद्रक से उत्पन्न होते हैं",
+            "वे साइटोप्लाज्म से उत्पन्न होते हैं"
+          ],
+          "solution": "कोशिका सिद्धांत के अनुसार नए कोशिकाएं पूर्व-अस्तित्व में रहे कोशिकाओं से उत्पन्न होती हैं क्योंकि सभी जीव ऊतकों से बने होते हैं और कोशिकाएं केवल अन्य कोशिकाओं से ही उत्पन्न हो सकती हैं। यह विचार कि कोशिकाएं अजैविक पदार्थ से उत्पन्न होती हैं, गलत है क्योंकि कोशिकाएं अजैविक सामग्री से नहीं बन सकतीं। केंद्रक और साइटोप्लाज्म एक कोशिका के भाग हैं, नए कोशिकाओं के स्रोत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard biological terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिका सिद्धांतानुसार, नवीन कोशिकांची उत्पत्ती कुठून होते?",
+          "choices": [
+            "ते अजीव पदार्थापासून उत्पन्न होतात",
+            "ते आधीच्या कोशिकांपासून उत्पन्न होतात",
+            "ते न्यूक्लियसपासून उत्पन्न होतात",
+            "ते सायटोप्लाझमपासून उत्पन्न होतात"
+          ],
+          "solution": "कोशिका सिद्धांतानुसार, नवीन कोशिका आधीच्या कोशिकांपासून उत्पन्न होतात, कारण सर्व जीव जीवित कोशिकांमधून बनलेले असतात आणि कोशिका केवळ इतर कोशिकांपासून उत्पन्न होतात. जीवन नसलेल्या पदार्थापासून कोशिका तयार होऊ शकत नाहीत, हा विचार अयोग्य आहे. न्यूक्लियस आणि सायटोप्लाझम कोशिकेचे भाग आहेत, जे नवीन कोशिकांचे स्रोत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes in spontaneous generation",
+        null,
+        "Confuses the origin of cells with the nucleus",
+        "Confuses the origin of cells with the cytoplasm"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as cell theory states that all cells come from pre-existing cells. The other options represent common misconceptions, such as spontaneous generation or misunderstanding the role of the nucleus and cytoplasm.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main component of the plasma membrane?",
+      "choices": [
+        "Protein",
+        "Carbohydrate",
+        "Lipid",
+        "Nucleic acid"
+      ],
+      "answerIndex": 2,
+      "solution": "The main component of the plasma membrane is lipid, specifically phospholipids, which form the bilayer. While proteins and carbohydrates are also present, lipids are the primary structural component. Nucleic acids are not a main component of the membrane.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्लाज्मा झिल्ली का मुख्य घटक क्या है?",
+          "choices": [
+            "प्रोटीन",
+            "कार्बोहाइड्रेट",
+            "लिपिड",
+            "न्यूक्लिक एसिड"
+          ],
+          "solution": "प्लाज्मा झिल्ली का मुख्य घटक लिपिड है, विशेष रूप से फॉस्फोलिपिड, जो बिलेयर बनाते हैं। यद्यपि प्रोटीन और कार्बोहाइड्रेट भी उपस्थित होते हैं, लेकिन लिपिड बुनियादी संरचनात्मक घटक हैं। न्यूक्लिक एसिड झिल्ली के मुख्य घटक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are correctly used in Hindi, and the answer remains consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "प्लाझमा झिल्लीचा मुख्य घटक काय आहे?",
+          "choices": [
+            "प्रोटीन",
+            "कार्बोहायड्रेट",
+            "लिपिड",
+            "न्यूक्लिक अॅसिड"
+          ],
+          "solution": "प्लाझमा झिल्लीचा मुख्य घटक लिपिड आहे, विशेषतः फॉस्फोलिपिड, जे बिलेयर तयार करतात. प्रोटीन आणि कार्बोहायड्रेट देखील उपस्थित असतात, परंतु लिपिड हा झिल्लीचा मुख्य संरचनात्मक घटक आहे. न्यूक्लिक अॅसिड झिल्लीचा मुख्य घटक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses proteins with the main component",
+        "Confuses carbohydrates with the main component",
+        null,
+        "Confuses nucleic acids with the main component"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is lipid, as the plasma membrane is primarily composed of a phospholipid bilayer. The distractors reflect common misconceptions about the components of the cell membrane.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct statement about the cell theory?",
+      "choices": [
+        "It explains how cells divide",
+        "It states that all living organisms are composed of cells",
+        "It states that all cells are identical",
+        "It states that cells can exist independently of other cells"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct statement is that it states that all living organisms are composed of cells, which is a fundamental principle of cell theory. The other options are incorrect because cell theory does not claim all cells are identical or that cells can exist independently of other cells.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका स теорी के बारे में निम्नलिखित में से कौन-सा सही कथन है?",
+          "choices": [
+            "यह कोशिकाओं के विभाजन की व्याख्या करती है",
+            "यह कहती है कि सभी जीवित जीव कोशिकाओं से बने होते हैं",
+            "यह कहती है कि सभी कोशिकाएं समान होती हैं",
+            "यह कहती है कि कोशिकाएं अन्य कोशिकाओं के बिना अस्तित्व में रह सकती हैं"
+          ],
+          "solution": "सही कथन यह है कि यह कहती है कि सभी जीवित जीव कोशिकाओं से बने होते हैं, जो कोशिका स теорी का आधारभूत सिद्धांत है। अन्य विकल्प गलत हैं क्योंकि कोशिका स теरी सभी कोशिकाओं के समान होने या कोशिकाओं के अन्य कोशिकाओं के बिना अस्तित्व में रह सकने का दावा नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता कोशिका सिद्धांत बद्दल योग्य विधान आहे?",
+          "choices": [
+            "तो कोशिकांच्या विभाजनाचे विवरण देतो",
+            "तो सांगतो की सर्व जीवित जीव एकक कोशिकांनी बनलेले आहेत",
+            "तो सांगतो की सर्व कोशिका एकरूप आहेत",
+            "तो सांगतो की कोशिका इतर कोशिकांशिवाय स्वतंत्रपणे असू शकतात"
+          ],
+          "solution": "योग्य विधान म्हणजे तो सांगतो की सर्व जीवित जीव एकक कोशिकांनी बनलेले आहेत, जो कोशिका सिद्धांताचा मूलभूत तत्व आहे. इतर विधाने खोटी आहेत कारण कोशिका सिद्धांत सर्व कोशिका एकरूप आहेत किंवा कोशिका इतर कोशिकांशिवाय स्वतंत्रपणे असू शकतात असे म्हणत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the scope of the cell theory",
+        null,
+        "Believes all cells are the same",
+        "Misunderstands the concept of cell independence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, which aligns with the core principle of the cell theory. The other options represent common misconceptions about the scope and content of the theory.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a scientist observes a single-celled organism, what can they conclude about its ability to perform life processes?",
+      "choices": [
+        "It cannot perform life processes",
+        "It can perform life processes independently",
+        "It can only perform life processes when joined with other cells",
+        "It cannot exist without a nucleus"
+      ],
+      "answerIndex": 1,
+      "solution": "A single-celled organism is capable of performing all necessary life processes on its own, as it contains all the structures needed to carry out functions like growth, reproduction, and metabolism. The other options are incorrect because they suggest dependence on other cells or a nucleus, which is not required for basic life processes in such organisms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वैज्ञानिक एक कोशिका वाले जीव को देखता है, तो वे इसके जीवन प्रक्रियाओं के करने की क्षमता के बारे में क्या निष्कर्ष निकाल सकते हैं?",
+          "choices": [
+            "यह जीवन प्रक्रियाएँ नहीं कर सकता",
+            "यह अकेले जीवन प्रक्रियाएँ कर सकता है",
+            "यह अन्य कोशिकाओं के साथ जुड़कर ही जीवन प्रक्रियाएँ कर सकता है",
+            "यह न्यूक्लियस के बिना जीवित नहीं रह सकता"
+          ],
+          "solution": "एक कोशिका वाला जीव अपने आप में आवश्यक जीवन प्रक्रियाएँ करने की क्षमता रखता है क्योंकि इसमें वृद्धि, प्रजनन और एंजाइम अभिक्रियाओं जैसे कार्य करने के लिए आवश्यक सभी संरचनाएँ होती हैं। अन्य विकल्प गलत हैं क्योंकि वे अन्य कोशिकाओं या एक न्यूक्लियस पर निर्भरता का सुझाव देते हैं, जो ऐसे जीवों के लिए आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कोशिका असलेल्या जीवाचा एक वैज्ञानिक अवलोकन करतो, तर त्याला त्याच्या जीवन प्रक्रियांच्या क्षमतेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते जीवन प्रक्रिया करू शकत नाही",
+            "ते जीवन प्रक्रिया स्वतंत्रपणे करू शकते",
+            "ते इतर कोशिकांसह जोडल्यावरच जीवन प्रक्रिया करू शकते",
+            "ते न्यूक्लियस शिवाय असू शकत नाही"
+          ],
+          "solution": "एक कोशिका असलेल्या जीवाला आपल्यावरच आवश्यक जीवन प्रक्रिया करण्याची क्षमता असते, कारण त्यात वृद्धी, प्रजोत्पादन आणि मेटाबॉलिझम यासारख्या कार्य करण्यासाठी आवश्यक सर्व संरचना असतात. इतर विकल्प चुकीचे आहेत कारण ते इतर कोशिकांवर किंवा न्यूक्लियसवर अवलंबून असल्याचे सूचित करतात, जे अशा जीवांसाठी आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes unicellular organisms cannot function independently",
+        null,
+        "Believes that single-celled organisms need other cells to function, not understanding that they are independent life forms",
+        "Believes unicellular organisms need other cells to function"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, and the correct answer (1) aligns with biological understanding. The distractors reflect common misconceptions about unicellular organisms.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a cell, the centromere is described as a primary constriction. What is the main function of the centromere?",
+      "choices": [
+        "To store genetic material",
+        "To facilitate cell division",
+        "To produce energy for the cell",
+        "To control cell growth"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'To facilitate cell division' because the centromere is responsible for holding the two sister chromatids together and ensuring their proper separation during cell division. Storing genetic material is the role of DNA, producing energy is the function of mitochondria, and controlling cell growth involves multiple cellular processes, not just the centromere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका में केंद्रोमियर को प्राथमिक संकुचन के रूप में वर्णित किया जाता है। केंद्रोमियर का मुख्य कार्य क्या है?",
+          "choices": [
+            "आनुवंशिक सामग्री को संग्रहीत करना",
+            "कोशिका विभाजन को सुविधाजनक बनाना",
+            "कोशिका के लिए ऊर्जा उत्पादित करना",
+            "कोशिका वृद्धि को नियंत्रित करना"
+          ],
+          "solution": "सही उत्तर 'कोशिका विभाजन को सुविधाजनक बनाना' है क्योंकि केंद्रोमियर दो सहेली गुणसूत्रों को एक साथ रखता है और कोशिका विभाजन के दौरान उनके सही विभाजन की गारंटी देता है। आनुवंशिक सामग्री को संग्रहीत करना डीएनए का कार्य है, ऊर्जा उत्पादन माइटोकॉन्ड्रिया का कार्य है, और कोशिका वृद्धि को नियंत्रित करना कई कोशिकीय प्रक्रियाओं के लिए जिम्मेदार है, केवल केंद्रोमियर नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिकेत, केंद्रबिंदू एक प्राथमिक अवरोध म्हणून वर्णिला जातो. केंद्रबिंदूची मुख्य कार्ये काय आहे?",
+          "choices": [
+            "आनुवंशिक द्रव्य जमा करणे",
+            "कोशिका विभाजन सुलभ करणे",
+            "कोशिकेला ऊर्जा तयार करणे",
+            "कोशिका वाढ नियंत्रित करणे"
+          ],
+          "solution": "सही उत्तर 'कोशिका विभाजन सुलभ करणे' आहे कारण केंद्रबिंदू दोन बंधू गुणसूत्रांना एकत्र ठेवतो आणि कोशिका विभाजनादरम्यान त्यांच्या योग्य विभाजनाची खात्री करतो. आनुवंशिक द्रव्य जमा करणे ही DNA ची भूमिका आहे, ऊर्जा तयार करणे ही माइटोकॉंड्रियांचे कार्य आहे आणि कोशिका वाढ नियंत्रित करणे हे कोशिकेच्या अनेक प्रक्रियांचा भाग आहे, केंद्रबिंदूच्या एकट्याच नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of DNA with that of the centromere",
+        null,
+        "Confuses the function of the centromere with that of mitochondria",
+        "Believing that the centromere regulates the cell cycle rather than participating in chromosome segregation during division"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the centromere's main function is to facilitate cell division by holding sister chromatids together. The author's reasoning is sound and aligns with standard biological knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 16,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 17,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a cell is placed in a hypotonic solution, what will happen to the cell?",
+      "choices": [
+        "It will shrink",
+        "It will swell and possibly burst",
+        "It will remain the same size",
+        "It will become rigid"
+      ],
+      "answerIndex": 1,
+      "solution": "In a hypotonic solution, the concentration of solutes is lower outside the cell than inside. This causes water to move into the cell, making it swell. If the cell cannot handle the increased volume, it may burst. The other options are incorrect: shrinking happens in a hypertonic solution, remaining the same size happens in an isotonic solution, and rigidity is not a typical response to a hypotonic solution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी कोशिका को एक हाइपोटोनिक घोल में रखा जाता है, तो कोशिका पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह सिकुड़ जाएगी",
+            "यह फूल जाएगी और संभवतः फट जाएगी",
+            "यह वही आकार बनाए रखेगी",
+            "यह कठोर हो जाएगी"
+          ],
+          "solution": "हाइपोटोनिक घोल में, बाहरी तरल में विलेय की सांद्रता कोशिका के अंदर की तुलना में कम होती है। इससे पानी कोशिका में प्रवेश कर जाता है, जिससे कोशिका फूल जाती है। यदि कोशिका बढ़े हुए आयतन को संभाल नहीं पाती है, तो यह फट सकती है। अन्य विकल्प गलत हैं: सिकुड़ना हाइपरटोनिक घोल में होता है, वही आकार बनाए रखना आइसोटोनिक घोल में होता है, और कठोरता हाइपोटोनिक घोल के लिए एक सामान्य प्रतिक्रिया नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कोशिकेला हायपोटॉनिक द्रावणात ठेवल्यास कोशिकेवर काय परिणाम होईल?",
+          "choices": [
+            "ती खुंटेल",
+            "ती फुगेल आणि बर्‍याच वेळा फुटू शकेल",
+            "ती तितकीच मोठी राहील",
+            "ती खुली झाली जाईल"
+          ],
+          "solution": "हायपोटॉनिक द्रावणात, कोशिकेबाहेरील घनत्व कोशिकेअंतर्गत घनत्वापेक्षा कमी असतो. हे पाणी कोशिकेतून बाहेर जाण्याऐवजी कोशिकेत जाण्यास कारणीभूत होते, ज्यामुळे कोशिका फुगते. जर कोशिका वाढलेल्या आयतनाचा सामना करू शकत नसेल तर ती फुटू शकते. इतर विकल्प चूकीचे आहेत: खुंटणे हायपरटॉनिक द्रावणात होते, तितकीच मोठी राहणे हे आइसोटॉनिक द्रावणात होते, आणि खुली जाणे हा हायपोटॉनिक द्रावणाचा सामान्य प्रतिक्रिया नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses hypotonic with hypertonic solutions",
+        null,
+        "None of the above (incorrectly assumes the cell remains unchanged)",
+        "Confuses rigidity with cell swelling"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that in a hypotonic solution, water moves into the cell, causing it to swell and possibly burst. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the Golgi apparatus is disrupted in a cell, what would be the most immediate effect?",
+      "choices": [
+        "Decreased protein synthesis",
+        "Inability to package and transport materials",
+        "Loss of cellular energy production",
+        "Failure to produce lipids"
+      ],
+      "answerIndex": 1,
+      "solution": "The Golgi apparatus is responsible for packaging and transporting materials. If it is disrupted, the cell would not be able to properly package and deliver proteins and lipids. The other options are not directly related to the Golgi's primary function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोशिका में गॉल्गी उपकरण बर्बाद हो जाता है, तो सबसे आम परिणाम क्या होगा?",
+          "choices": [
+            "प्रोटीन संश्लेषण में कमी",
+            "सामग्री को पैक करने और परिवहन करने में अक्षमता",
+            "कोशिकीय ऊर्जा उत्पादन की हानि",
+            "लिपिड उत्पादन के असफल होने की संभावना"
+          ],
+          "solution": "गॉल्गी उपकरण का कार्य पदार्थों को पैक करना और परिवहन करना होता है। यदि इसे बर्बाद कर दिया जाता है, तो कोशिका प्रोटीन और लिपिड को सही ढंग से पैक और वितरित नहीं कर पाएगी। अन्य विकल्प गॉल्गी के मुख्य कार्य से सीधे संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोशिकेतील गॉल्जी अपारेटस नष्ट झाला, तर सर्वात आधी काय परिणाम होईल?",
+          "choices": [
+            "प्रोटीन संश्लेषण कमी होईल",
+            "सामग्री बांधण्यास आणि परिवहन करण्यास अक्षमता",
+            "कोशिकेच्या ऊर्जा उत्पादनाचा गमावा",
+            "लिपिड्स तयार करण्याची अक्षमता"
+          ],
+          "solution": "गॉल्जी अपारेटस सामग्री बांधण्यास आणि परिवहन करण्यास जबाबदार आहे. जर तो नष्ट झाला, तर कोशिकेला प्रोटीन आणि लिपिड्स योग्यरित्या बांधून आणि पाठवू शकत नाही. इतर विकल्प गॉल्जीच्या मुख्य कार्याशी सीधा संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of ER with Golgi",
+        null,
+        "Believes the Golgi apparatus is involved in energy production, confusing it with mitochondria",
+        "Refers to mitochondria's function, not Golgi"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the primary function of the Golgi apparatus as packaging and transporting materials. The other options are correctly dismissed as being associated with other organelles (ER, mitochondria).",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following organelles is responsible for packaging and modifying proteins before they are secreted?",
+      "choices": [
+        "Nucleus",
+        "Mitochondria",
+        "Golgi apparatus",
+        "Endoplasmic reticulum"
+      ],
+      "answerIndex": 2,
+      "solution": "The Golgi apparatus is responsible for modifying and packaging proteins for transport, which is a key step in the secretory pathway. The endoplasmic reticulum synthesizes proteins but does not perform the modification and packaging. The nucleus stores genetic material, and mitochondria produce energy, neither of which is involved in protein secretion. Therefore, the correct answer is the Golgi apparatus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अंगक प्रोटीन के संश्लेषण और संशोधन के बाद उन्हें स्रावित करने के लिए उत्तरदायी है?",
+          "choices": [
+            "न्यूक्लियस",
+            "माइटोकॉन्ड्रिया",
+            "गॉल्गी एपैरेटस",
+            "एंडोप्लाज्मिक रेटिकुलम"
+          ],
+          "solution": "गॉल्गी एपैरेटस प्रोटीन के संशोधन और पैकेजिंग के लिए उत्तरदायी है, जो स्रावी पथ में एक महत्वपूर्ण चरण है। एंडोप्लाज्मिक रेटिकुलम प्रोटीन का संश्लेषण करता है लेकिन संशोधन और पैकेजिंग नहीं करता है। न्यूक्लियस आनुवंशिक सामग्री को संग्रहीत करता है, और माइटोकॉन्ड्रिया ऊर्जा उत्पादित करता है, जिनमें से कोई भी प्रोटीन स्राव में शामिल नहीं है। इसलिए, सही उत्तर गॉल्गी एपैरेटस है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अंगाणे प्रोटीनच्या पॅकेजिंग आणि त्यांच्या बाह्य निर्मितीपूर्वी त्यांच्या संशोधनासाठी जबाबदार आहे?",
+          "choices": [
+            "न्यूक्लियस",
+            "माइटोकॉन्ड्रिया",
+            "गॉल्गी अपरेटस",
+            "अंतर्गत रेटिकुलम"
+          ],
+          "solution": "गॉल्गी अपरेटस प्रोटीनच्या बदलण्यासाठी आणि पॅकेजिंगसाठी जबाबदार आहे, जे स्क्रीनिंग मार्गातील महत्वाचा टप्पा आहे. अंतर्गत रेटिकुलम प्रोटीनचे संश्लेषण करते परंतु बदल आणि पॅकेजिंग करत नाही. न्यूक्लियस जीनेटिक सामग्री जमा करतो आणि माइटोकॉन्ड्रिया ऊर्जा तयार करतात, जे दोन्ही प्रोटीन निर्मितीशी संबंधित नाहीत. त्यामुळे योग्य उत्तर गॉल्गी अपरेटस आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and answer are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of the nucleus with that of the Golgi apparatus",
+        "Misattributes the function of mitochondria to the Golgi apparatus",
+        null,
+        "Overlooks the role of the Golgi in protein modification"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the Golgi apparatus as the organelle responsible for packaging and modifying proteins. The reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes a cell under a microscope and finds that it has a nucleus. Which of the following can be inferred about this cell?",
+      "choices": [
+        "It is a prokaryotic cell",
+        "It is a eukaryotic cell",
+        "It is a plant cell",
+        "It is an animal cell"
+      ],
+      "answerIndex": 1,
+      "solution": "The presence of a nucleus is a defining characteristic of eukaryotic cells, which distinguishes them from prokaryotic cells. Plant and animal cells are both types of eukaryotic cells, but the presence of a nucleus alone does not specify which type of eukaryotic cell it is. Prokaryotic cells lack a nucleus, so this option is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र माइक्रोस्कोप के नीचे एक कोशिका का अवलोकन करता है और पाता है कि इसमें एक केंद्रक है। इस कोशिका के बारे में निम्नलिखित में से क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक प्रोकैरियोटिक कोशिका है",
+            "यह एक यूकैरियोटिक कोशिका है",
+            "यह एक पौधा कोशिका है",
+            "यह एक जंतु कोशिका है"
+          ],
+          "solution": "केंद्रक की उपस्थिति यूकैरियोटिक कोशिकाओं की एक परिभाषात्मक विशेषता है, जो इन्हें प्रोकैरियोटिक कोशिकाओं से अलग करती है। पौधा और जंतु कोशिकाएं दोनों यूकैरियोटिक कोशिकाओं के प्रकार हैं, लेकिन केंद्रक की उपस्थिति अकेले यह निर्धारित नहीं कर सकती कि यह किस प्रकार की यूकैरियोटिक कोशिका है। प्रोकैरियोटिक कोशिकाएं केंद्रक के बिना होती हैं, इसलिए इस विकल्प को गलत माना जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने मायक्रोस्कोपमध्ये एका कोशिकेचा अवलोकन केला आणि तिच्यामध्ये एक न्यूक्लियस आहे असे आढळले. खालीलपैकी कोणते याबद्दल निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती प्रोकॅरियोटिक कोशिका आहे",
+            "ती यूकॅरियोटिक कोशिका आहे",
+            "ती वनस्पती कोशिका आहे",
+            "ती प्राणी कोशिका आहे"
+          ],
+          "solution": "न्यूक्लियस असणे हे यूकॅरियोटिक कोशिकांचे वैशिष्ट्य आहे, जे प्रोकॅरियोटिक कोशिकांपासून भिन्न असते. वनस्पती आणि प्राणी कोशिका दोन्ही यूकॅरियोटिक कोशिकांच्या प्रकार आहेत, परंतु न्यूक्लियस असणे फक्त यूकॅरियोटिक कोशिकेचा प्रकार निर्दिष्ट करत नाही. प्रोकॅरियोटिक कोशिकांमध्ये न्यूक्लियस असत नाही, म्हणून ही निवड चूक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prokaryotic and eukaryotic cells",
+        null,
+        "Assumes plant cell based on nucleus presence",
+        "Assumes animal cell based on nucleus presence"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The presence of a nucleus is a defining feature of eukaryotic cells, making option 1 correct. Options 0, 2, and 3 are incorrect because prokaryotic cells lack a nucleus, and the presence of a nucleus alone does not distinguish between plant and animal cells.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observes a cell under a microscope and notes that it has a cell wall, chloroplasts, and a large central vacuole. Based on this, what type of cell is it most likely to be?",
+      "choices": [
+        "Animal cell",
+        "Bacterial cell",
+        "Plant cell",
+        "Fungal cell"
+      ],
+      "answerIndex": 2,
+      "solution": "Plant cells typically have a cell wall, chloroplasts, and a large central vacuole. These features are not commonly found in animal, bacterial, or fungal cells. Animal cells lack a cell wall and chloroplasts, bacterial cells lack a nucleus and membrane-bound organelles, and fungal cells have a cell wall but lack chloroplasts.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र माइक्रोस्कोप के तहत एक कोशिका का अवलोकन करता है और नोट करता है कि इसमें कोशिका भित्ति, क्लोरोप्लास्ट और एक बड़ा केंद्रीय वैक्यूओल है। इसके आधार पर, यह कोशिका अधिक संभावना किस प्रकार की कोशिका होगी?",
+          "choices": [
+            "जंतु कोशिका",
+            "जीवाणु कोशिका",
+            "पौधा कोशिका",
+            "कवक कोशिका"
+          ],
+          "solution": "पौधा कोशिकाएं आमतौर पर कोशिका भित्ति, क्लोरोप्लास्ट और एक बड़ा केंद्रीय वैक्यूओल रखती हैं। इन विशेषताओं की कमी जंतु, जीवाणु या कवक कोशिकाओं में पाई जाती है। जंतु कोशिकाओं में कोशिका भित्ति और क्लोरोप्लास्ट की कमी होती है, जीवाणु कोशिकाओं में न्यूक्लियस और झिल्ली-सीमित अंगकों की कमी होती है, और कवक कोशिकाओं में कोशिका भित्ति होती है लेकिन क्लोरोप्लास्ट नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard biological terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने मायक्रोस्कोप वर एका कोशिकेचा अवलोकन केला आणि नोंद केली की तिला कोशिका भिंत, क्लोरोप्लास्ट आणि मोठा मध्य रिकामा असलेला असतो. यावरून, ती कोशिका असण्याची शक्यता सर्वात जास्त कोणत्या प्रकारची असेल?",
+          "choices": [
+            "प्राणी कोशिका",
+            "बॅक्टेरियल कोशिका",
+            "वनस्पती कोशिका",
+            "कवक कोशिका"
+          ],
+          "solution": "वनस्पती कोशिका सामान्यतः कोशिका भिंत, क्लोरोप्लास्ट आणि मोठा मध्य रिकामा असतो. हे लक्षणे प्राणी, बॅक्टेरियल किंवा कवक कोशिकांमध्ये सामान्यतः आढळू शकत नाहीत. प्राणी कोशिकांमध्ये कोशिका भिंत आणि क्लोरोप्लास्ट असत नाहीत, बॅक्टेरियल कोशिकांमध्ये न्यूक्लियस आणि आवरणाने घेवून ठेवलेले अंगांचा अभाव असतो, आणि कवक कोशिकांमध्ये कोशिका भिंत असते परंतु क्लोरोप्लास्ट नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses animal cells with plant cells",
+        "Confuses bacterial cells with plant cells",
+        null,
+        "Confuses fungal cells with plant cells"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the correct answer. The reasoning clearly explains why plant cells have the features mentioned, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A researcher finds a cell with a large number of smooth endoplasmic reticulum but very few ribosomes. What is the most likely function of this cell?",
+      "choices": [
+        "Producing large amounts of protein",
+        "Synthesizing lipids",
+        "Storing energy in the form of glycogen",
+        "Breaking down waste materials"
+      ],
+      "answerIndex": 1,
+      "solution": "The smooth endoplasmic reticulum is the site of lipid synthesis. The absence of ribosomes suggests that the cell is not actively making proteins. The other options are not primarily associated with the smooth ER.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अनुसंधानकर्ता को एक कोशिका मिलती है जिसमें बहुत अधिक स्मूथ एंडोप्लाज्मिक रेटिकुलम होता है लेकिन बहुत कम राइबोसोम होते हैं। इस कोशिका के संभावित कार्य क्या हो सकता है?",
+          "choices": [
+            "बड़ी मात्रा में प्रोटीन बनाना",
+            "लिपिड का संश्लेषण करना",
+            "ग्लाइकोजन के रूप में ऊर्जा संग्रहित करना",
+            "अपशिष्ट सामग्री के विघटन करना"
+          ],
+          "solution": "स्मूथ एंडोप्लाज्मिक रेटिकुलम लिपिड के संश्लेषण के स्थान होते हैं। राइबोसोम की अनुपस्थिति संकेत देती है कि कोशिका प्रोटीन के निर्माण में सक्रिय नहीं है। अन्य विकल्प मुख्य रूप से स्मूथ एंडोप्लाज्मिक रेटिकुलम से जुड़े नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, technical terms are appropriately translated, and the correct answer remains option (2) in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शास्त्रज्ञाला एका कोशिका शोधून आली ज्यामध्ये मोठ्या प्रमाणात स्मूथ एंडोप्लाझ्मिक रेटिक्युलम आहे पण खूप कमी राइबोसोम आहेत. या कोशिकेच्या असण्याची सर्वात शक्यतो वापर काय असू शकतो?",
+          "choices": [
+            "मोठ्या प्रमाणात प्रोटीन तयार करणे",
+            "लिपिड तयार करणे",
+            "ग्लायकोजनच्या रूपात ऊर्जा भंडारण",
+            "अपशिष्ट सामग्रीचे विघटन करणे"
+          ],
+          "solution": "स्मूथ एंडोप्लाझ्मिक रेटिक्युलम हे लिपिड तयार करण्याचे स्थान आहे. राइबोसोमच्या अनुपस्थितीमुळे असे सूचित होते की कोशिका प्रोटीन तयार करत नाही. इतर विकल्प मूळतः स्मूथ एन्डोप्लाझ्मिक रेटिक्युलमशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Associates ribosomes with lipid production",
+        null,
+        "Confusing the function of smooth ER with that of the liver cell's glycogen storage",
+        "Refers to other organelles like vacuoles or mitochondria"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that smooth ER is involved in lipid synthesis and that the absence of ribosomes rules out protein production. The reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a cell has a mesosome and lacks a nucleus, what can be inferred about the cell?",
+      "choices": [
+        "It is a eukaryotic cell with a nucleus",
+        "It is a prokaryotic cell",
+        "It is a plant cell",
+        "It is a virus"
+      ],
+      "answerIndex": 1,
+      "solution": "Prokaryotic cells lack a membrane-bound nucleus and often have mesosomes, which are infoldings of the plasma membrane. Eukaryotic cells have a nucleus, plant cells have a cell wall, and viruses are not cells at all. Therefore, the presence of a mesosome and absence of a nucleus indicate the cell is prokaryotic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कोशिका मेसोसोम रखती है और केंद्रक की कमी है, तो कोशिका के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक यूकैरियोटिक कोशिका है जिसमें केंद्रक होता है",
+            "यह एक प्रोकैरियोटिक कोशिका है",
+            "यह एक पौधा कोशिका है",
+            "यह एक विषाणु है"
+          ],
+          "solution": "प्रोकैरियोटिक कोशिकाएं केंद्रक के झिल्ली से घिरे हुए नहीं होती हैं और अक्सर मेसोसोम रखती हैं, जो प्लाज्मा झिल्ली के बाहर उभरे हुए होते हैं। यूकैरियोटिक कोशिकाएं केंद्रक रखती हैं, पौधा कोशिकाएं कोशिका भित्ति रखती हैं, और विषाणु कोशिकाएं नहीं होती हैं। इसलिए, मेसोसोम की उपस्थिति और केंद्रक की अनुपस्थिति के कारण कोशिका प्रोकैरियोटिक होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कोशिकेत मेसोसोम असून न्यूक्लियस नसेल, तर कोशिकेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती एक कोशिकाकेंद्रीय कोशिका आहे आणि न्यूक्लियस असतो",
+            "ती एक अकोशिकाकेंद्रीय कोशिका आहे",
+            "ती एक वनस्पती कोशिका आहे",
+            "ती एक विषाणू आहे"
+          ],
+          "solution": "अकोशिकाकेंद्रीय कोशिकांमध्ये कोशिकाकेंद्र नसतो आणि त्यांना मेसोसोम असतात, जे प्लाझमा झिल्लीच्या मुडद्यांचे आहेत. कोशिकाकेंद्रीय कोशिकांमध्ये न्यूक्लियस असतो, वनस्पती कोशिकांमध्ये कोशिका भिंत असते आणि विषाणू कोशिका नसतात. म्हणूनच, मेसोसोम असल्यामुळे आणि न्यूक्लियस नसल्यामुळे कोशिका अकोशिकाकेंद्रीय असल्याचा निष्कर्ष काढता येतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses prokaryotic and eukaryotic features",
+        null,
+        "Mistakes plant cell features for prokaryotic ones",
+        "Viruses are not cellular, so this is incorrect"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the presence of a mesosome and absence of a nucleus are characteristics of prokaryotic cells. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a cell is unable to form lysosomes, what would be the most likely consequence?",
+      "choices": [
+        "Protein synthesis would stop",
+        "The cell would be unable to produce ATP",
+        "The cell would not be able to break down cellular waste",
+        "The cell would not be able to perform photosynthesis"
+      ],
+      "answerIndex": 2,
+      "solution": "Lysosomes contain hydrolytic enzymes that break down cellular waste, such as damaged organelles, macromolecules, and foreign particles. If a cell cannot form lysosomes, it would lose the ability to digest and recycle these materials. Protein synthesis is carried out by ribosomes, ATP production by mitochondria, and photosynthesis by chloroplasts. Therefore, the correct answer is that the cell would not be able to break down cellular waste. The other options are functions of different organelles and would not be directly affected by the absence of lysosomes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोशिका लाइसोसोम बनाने में असमर्थ है, तो सबसे संभावित परिणाम क्या होगा?",
+          "choices": [
+            "प्रोटीन संश्लेषण बंद हो जाएगा",
+            "कोशिका एटीपी उत्पादन नहीं कर पाएगी",
+            "कोशिका कोशिकीय अपशिष्ट के विघटन में असमर्थ होगी",
+            "कोशिका प्रकाश संश्लेषण नहीं कर पाएगी"
+          ],
+          "solution": "लाइसोसोम में हाइड्रोलिटिक एंजाइम होते हैं जो कोशिकीय अपशिष्ट, जैसे कि क्षतिग्रस्त ऑर्गेनेल्स, मैक्रोमॉलिक्यूल्स और विदेशी कणों के विघटन में सहायता करते हैं। यदि कोशिका लाइसोसोम नहीं बना सकती है, तो इन सामग्रियों के पाचन और पुनर्चक्रण की क्षमता खो देगी। प्रोटीन संश्लेषण राइबोसोम द्वारा किया जाता है, एटीपी उत्पादन माइटोकॉन्ड्रिया द्वारा किया जाता है और प्रकाश संश्लेषण क्लोरोप्लास्ट द्वारा किया जाता है। इसलिए, सही उत्तर यह है कि कोशिका कोशिकीय अपशिष्ट के विघटन में असमर्थ होगी। अन्य विकल्प अलग-अलग ऑर्गेनेल्स के कार्य हैं और लाइसोसोम की अनुपस्थिति से सीधे प्रभावित नहीं होंगे।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोशिका लाइसोसोम तयार करू शकत नाही, तर त्याचा सर्वात शक्य परिणाम काय असेल?",
+          "choices": [
+            "प्रोटीन संश्लेषण थांबेल",
+            "कोशिका एटीपी तयार करू शकणार नाही",
+            "कोशिका कोशिकीय अपशिष्ट तोडू शकणार नाही",
+            "कोशिका प्रकाशसंश्लेषण करू शकणार नाही"
+          ],
+          "solution": "लाइसोसोममध्ये हाइड्रोलिटिक एन्झाइम असतात जे कोशिकीय अपशिष्ट, जसे की नुकसान झालेले अर्गेल, मॅक्रोमॉलेक्यूल आणि विदेशी कण तोडतात. जर कोशिका लाइसोसोम तयार करू शकत नाही, तर तिला या सामग्रीचे पाचन आणि पुनर्वापर करण्याची क्षमता गमवावी लागेल. प्रोटीन संश्लेषण राइबोसोमद्वारे होते, एटीपी उत्पादन माइटोकॉन्ड्रियाद्वारे होते आणि प्रकाशसंश्लेषण क्लोरोप्लास्टद्वारे होते. म्हणून, योग्य उत्तर असेल की कोशिका कोशिकीय अपशिष्ट तोडू शकणार नाही. इतर विकल्प वेगळ्या अर्गेलचे कार्य असतात आणि लाइसोसोमच्या अनुपस्थितीमुळे त्यांचा थेट परिणाम होणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of ribosomes with that of lysosomes",
+        "Mistakenly links ATP production to lysosomes",
+        null,
+        "Misunderstands the role of chloroplasts in photosynthesis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the role of lysosomes in breaking down cellular waste and correctly eliminates the other options. The reasoning aligns with standard biology knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 9,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo108.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Nit of",
+            "CELL: STRUCTURE AND FUNCTIONS",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T02:56:53.176Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

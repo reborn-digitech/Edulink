@@ -633,6 +633,267 @@
       "generatedAt": "2026-10-22T21:51:01.682Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following numbers is an even number?",
+      "choices": [
+        "13",
+        "15",
+        "17",
+        "18"
+      ],
+      "answerIndex": 3,
+      "solution": "The number 18 is an even number because it can be divided into two equal groups. The other options, 13, 15, and 17, are odd numbers because they cannot be divided into two equal groups.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी संख्या एक सम संख्या है?",
+          "choices": [
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "solution": "संख्या 18 एक सम संख्या है क्योंकि इसे दो समान समूहों में विभाजित किया जा सकता है। अन्य विकल्प, 13, 15 और 17, विषम संख्याएं हैं क्योंकि इन्हें दो समान समूहों में विभाजित नहीं किया जा सकता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता संख्या सम संख्या आहे?",
+          "choices": [
+            "13",
+            "15",
+            "17",
+            "18"
+          ],
+          "solution": "18 ही सम संख्या आहे कारण ती दोन समान गटांमध्ये विभाजित केली जाऊ शकते. उरलेल्या विकल्पांमध्ये 13, 15 आणि 17 ही विषम संख्या आहेत कारण त्यांना दोन समान गटांमध्ये विभाजित करता येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses an odd number",
+        "Chooses an odd number",
+        "Chooses an odd number",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 18, which is even. The other options are odd. The author's reasoning is accurate and matches the correct solution.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us",
+            "Crayons Arrangement"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:55:36.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a number is even, what can be said about the numbers before and after it?",
+      "choices": [
+        "They are both odd",
+        "They are both even",
+        "One is odd and one is even",
+        "They are not numbers"
+      ],
+      "answerIndex": 0,
+      "solution": "An even number is divisible by 2, so the number before it is one less, making it odd, and the number after it is one more, also making it odd. Therefore, both numbers adjacent to an even number are odd. The other options are incorrect because even numbers are not surrounded by even numbers, nor is there a mix of odd and even, and all numbers are valid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या सम है, तो उसके पहले और बाद की संख्याओं के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे दोनों विषम हैं",
+            "वे दोनों सम हैं",
+            "एक विषम और एक सम है",
+            "वे संख्याएँ नहीं हैं"
+          ],
+          "solution": "एक सम संख्या 2 से विभाज्य होती है, इसलिए उसके पहले की संख्या एक कम होती है, जो विषम बन जाती है, और उसके बाद की संख्या एक अधिक होती है, जो भी विषम बन जाती है। इसलिए, एक सम संख्या के आसपास की दोनों संख्याएँ विषम होती हैं। अन्य विकल्प गलत हैं क्योंकि सम संख्याएँ दूसरी सम संख्याओं से घिरी हुई नहीं होती हैं, न ही विषम और सम का मिश्रण होता है, और सभी संख्याएँ वैध होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या सम असेल, तर तिच्या आधीच्या आणि नंतरच्या संख्यांबद्दल काय म्हणता येईल?",
+          "choices": [
+            "त्या दोन्ही असम असतात",
+            "त्या दोन्ही सम असतात",
+            "एक असम आणि एक सम असतो",
+            "त्या संख्या नसतात"
+          ],
+          "solution": "सम संख्या 2 ने भागली जाऊ शकते, म्हणून तिच्या आधीची संख्या एक निम्मी कमी असते, जी असम बनते आणि तिच्या नंतरची संख्या एक निम्मी जास्त असते, जी असम बनते. म्हणूनच, एका सम संख्येच्या आजूबाजूच्या दोन संख्या असम असतात. इतर विकल्प अयोग्य आहेत कारण सम संख्यांच्या आजूबाजूला सम संख्या नसतात, आणि असम आणि सम चा मिश्रण नसतो, आणि सर्व संख्या वैध असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A pupil might think that even numbers are surrounded by other even numbers, not recognizing the alternating pattern of odd and even numbers.",
+        "Chooses the opposite pattern",
+        "Confuses the pattern of even and odd numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Even numbers are always between two odd numbers, so the correct answer is that the numbers before and after an even number are both odd. The author's reasoning aligns with this.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us",
+            "Crayons Arrangement"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:55:36.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Shirley makes 2-digit numbers using the digits 1 and 6. Which of the following is an even number?",
+      "choices": [
+        "16",
+        "61",
+        "11",
+        "66"
+      ],
+      "answerIndex": 0,
+      "solution": "An even number ends with an even digit. Among the given options, 16 ends with 6, which is even. The other options either end with an odd digit or repeat the same digit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शिरली अंक 1 और 6 का प्रयोग करके द्विअंकीय संख्याएँ बनाती है। निम्नलिखित में से कौन-सी एक सम संख्या है?",
+          "choices": [
+            "16",
+            "61",
+            "11",
+            "66"
+          ],
+          "solution": "एक सम संख्या एक सम अंक पर समाप्त होती है। दिए गए विकल्पों में, 16 छः पर समाप्त होती है जो सम है। अन्य विकल्प या तो एक विषम अंक पर समाप्त होते हैं या समान अंक दोहराते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शिर्ली 1 आणि 6 अंकांचा वापर करून द्विअंकी संख्या तयार करते. खालीलपैकी कोणती सम संख्या आहे?",
+          "choices": [
+            "16",
+            "61",
+            "11",
+            "66"
+          ],
+          "solution": "सम संख्या एका अंकावर संपते. दिलेल्या विकल्पांमध्ये, 16 चा एका अंकावर 6 आहे, जो सम आहे. इतर विकल्प किंवा विषम अंकावर संपतात किंवा एकाच अंकाची पुनरावृत्ती करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses a number ending with an odd digit",
+        "Chooses a number ending with an odd digit",
+        "Chooses a number with repeated digits only"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The only even number among the options is 16, as it ends in 6, an even digit. The other options either end in odd digits or are repeated digits, which is not the criterion for evenness.",
+      "sources": [
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us"
+          ]
+        },
+        {
+          "document": "ncert/4/mathematics/demm103.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Patterns Around Us",
+            "Crayons Arrangement"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T16:55:36.092Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

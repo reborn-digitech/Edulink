@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T06:00:31.601Z",
+  "generatedAt": "2026-11-07T17:22:04.042Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4451,6 +4451,588 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T05:20:36.948Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why are light-coloured clothes more comfortable to wear in summers?",
+      "choices": [
+        "They absorb more heat",
+        "They reflect more heat",
+        "They trap more heat",
+        "They are cooler in texture"
+      ],
+      "answerIndex": 1,
+      "solution": "Light-coloured clothes reflect more heat, which reduces the amount of heat absorbed by the body, making them more comfortable in summers. They do not absorb more heat, as darker colours tend to do. They also do not trap more heat, and the idea that they are cooler in texture is not a scientifically valid explanation for their comfort.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गर्मियों में हल्के रंग के कपड़े अधिक आरामदायक क्यों होते हैं?",
+          "choices": [
+            "वे अधिक गर्मी अवशोषित करते हैं",
+            "वे अधिक गर्मी परावर्तित करते हैं",
+            "वे अधिक गर्मी बंद कर लेते हैं",
+            "उनकी टेक्स्चर अधिक ठंडी होती है"
+          ],
+          "solution": "हल्के रंग के कपड़े अधिक गर्मी परावर्तित करते हैं, जो शरीर द्वारा अवशोषित गर्मी की मात्रा को कम कर देता है, जिससे गर्मियों में आरामदायक महसूस होता है। वे अधिक गर्मी अवशोषित नहीं करते, जैसा कि गहरे रंग करते हैं। वे अधिक गर्मी बंद नहीं करते, और उनकी टेक्स्चर ठंडी होने का विचार उनकी आरामदायकता के लिए वैज्ञानिक रूप से वैध स्पष्टीकरण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उन्हाळ्यात प्रकाशरंगी कपडे अधिक आरामदायक का असतात?",
+          "choices": [
+            "ते अधिक उष्णता शोषतात",
+            "ते अधिक उष्णता परावर्तित करतात",
+            "ते अधिक उष्णता अडकवतात",
+            "ते तापमानात थंड असतात"
+          ],
+          "solution": "प्रकाशरंगी कपडे अधिक उष्णता परावर्तित करतात, ज्यामुळे शरीराद्वारे शोषली जाणारी उष्णतेची प्रमाण कमी होते, ज्यामुळे उन्हाळ्यात ते आरामदायक असतात. ते अधिक उष्णता शोषत नाहीत, कारण गडद रंग अधिक उष्णता शोषतात. ते अधिक उष्णता अडकवत नाहीत, आणि ते तापमानात थंड असतात या विचाराचा वैज्ञानिक आधार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of light colours on heat",
+        null,
+        "Confuses absorption with reflection",
+        "Incorrectly assumes texture affects temperature"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as light-colored clothes reflect more heat, making them more comfortable in summer. The reasoning in the author's solution is accurate and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why are hollow bricks used to construct the outer walls of houses in hot regions?",
+      "choices": [
+        "They are lighter in weight",
+        "They are stronger than solid bricks",
+        "They reduce heat transfer through the walls",
+        "They are cheaper to produce"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'They reduce heat transfer through the walls.' Hollow bricks contain air pockets, which are poor conductors of heat, thereby reducing heat transfer. The other options are incorrect because they do not explain the primary reason for using hollow bricks in hot regions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गर्म क्षेत्रों में घरों की बाहरी दीवारों के निर्माण के लिए खोखली ईंटें क्यों उपयोग की जाती हैं?",
+          "choices": [
+            "वे भार में हल्की होती हैं",
+            "वे ठोस ईंटों की तुलना में मजबूत होती हैं",
+            "वे दीवारों द्वारा ऊष्मा संचरण को कम करती हैं",
+            "वे उत्पादन में सस्ती होती हैं"
+          ],
+          "solution": "सही उत्तर 'वे दीवारों द्वारा ऊष्मा संचरण को कम करती हैं' है। खोखली ईंटों में हवा के बुलबुले होते हैं, जो ऊष्मा के खराब संवाहक होते हैं, जिससे ऊष्मा संचरण कम हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे गर्म क्षेत्रों में खोखली ईंटों के उपयोग के मुख्य कारण की व्याख्या नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms like 'ऊष्मा संचरण' (heat transfer) and 'खोखली ईंटें' (hollow bricks) that are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उष्ण क्षेत्रांमध्ये घरांच्या बाह्य भिंती बांधण्यासाठी खोल इमारती वापरल्या जातात का?",
+          "choices": [
+            "त्या वजनाने हलक्या असतात",
+            "त्या घन इमारतींपेक्षा जास्त दृढ असतात",
+            "त्या भिंतींमार्फत उष्णता प्रसार घटवतात",
+            "त्यांचे उत्पादन कमी खर्चिक असते"
+          ],
+          "solution": "बरोबर उत्तर 'त्या भिंतींमार्फत उष्णता प्रसार घटवतात.' खोल इमारतीमध्ये हवा असते, जी उष्णतेची खराब वाहक असते, ज्यामुळे उष्णता प्रसार घटतो. इतर विकल्प अयोग्य आहेत कारण ते उष्ण क्षेत्रांमध्ये खोल इमारती वापरण्याच्या प्राथमिक कारणाचे विवरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms (e.g., 'खोल इमारती' for 'hollow bricks', 'उष्णता प्रसार' for 'heat transfer').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students often confuse physical properties like weight with thermal properties",
+        "Students often confuse the structural properties of materials with their thermal properties",
+        null,
+        "Students might think cost is the main reason for using hollow bricks instead of understanding their thermal properties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as hollow bricks reduce heat transfer due to air pockets acting as insulators. The other options are common misconceptions about weight, strength, and cost, which are not the primary reasons for their use in hot regions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How do large water bodies prevent extreme temperatures in areas around them?",
+      "choices": [
+        "By absorbing all the sunlight",
+        "By absorbing heat from the surrounding air",
+        "By releasing heat slowly during the night",
+        "By creating strong winds"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'By releasing heat slowly during the night.' Water has a high specific heat capacity, so it absorbs and retains heat during the day and releases it slowly at night, preventing extreme temperature changes. The other options are incorrect because they do not accurately explain the role of water bodies in temperature regulation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बड़े जल निकाय किस प्रकार उनके आसपास के क्षेत्रों में चरम तापमान को रोकते हैं?",
+          "choices": [
+            "सभी सूर्य प्रकाश को अवशोषित करके",
+            "आसपास के वायु से ऊष्मा को अवशोषित करके",
+            "रात में ऊष्मा को धीरे-धीरे छोड़कर",
+            "मजबूत हवाएं बनाकर"
+          ],
+          "solution": "सही उत्तर 'रात में ऊष्मा को धीरे-धीरे छोड़कर' है। पानी की उच्च विशिष्ट ऊष्मा क्षमता होती है, इसलिए यह दिन में ऊष्मा अवशोषित करता है और रात में धीरे-धीरे छोड़ता है, जिससे चरम तापमान परिवर्तन रोके जाते हैं। अन्य विकल्प गलत हैं क्योंकि वे पानी के निकायों के तापमान नियमन में भूमिका को सही ढंग से समझाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मोठी जलसमूह कशा प्रकारे त्यांच्या आजूबाजूच्या भागांमध्ये चरम तापमानांचा अंतर रोखतात?",
+          "choices": [
+            "सर्व उपसूर्य किरण शोषून घेणे",
+            "आजूबाजूच्या हवेपासून ऊष्मा शोषून घेणे",
+            "रात्री ऊष्मा धीम्या प्रकारे सोडणे",
+            "जोरदार हवाहवास तयार करणे"
+          ],
+          "solution": "योग्य उत्तर 'रात्री ऊष्मा धीम्या प्रकारे सोडणे' आहे. पाणी उच्च विशिष्ट उष्मा क्षमता असल्यामुळे, ते दिवसात ऊष्मा शोषून घेते आणि रात्री त्याचा धीम्या प्रकारे त्याचा वापर करते, जेणेकरून चरम तापमानांचा बदल रोखला जातो. इतर विकल्प अयोग्य आहेत कारण ते पाणी समूहाच्या तापमान नियंत्रणाच्या भूमिकेचे अचूक स्पष्टीकरण देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student believes water absorbs all sunlight and prevents temperature changes",
+        "students confuse heat absorption with heat retention",
+        null,
+        "Student thinks water bodies cause wind to moderate temperature"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that water's high specific heat capacity allows it to absorb and release heat slowly, which is the key to the correct answer. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 15,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following situations is conduction the main method of heat transfer?",
+      "choices": [
+        "A kettle boiling water",
+        "A person feeling warm near a fire",
+        "A metal rod getting hot when one end is heated",
+        "A room being warmed by a heater"
+      ],
+      "answerIndex": 2,
+      "solution": "Conduction is the transfer of heat through a material without the movement of particles. In a metal rod, heat is transferred from the hot end to the cold end through the vibration of particles, which is conduction. In contrast, boiling water involves convection, feeling warm near a fire involves radiation, and a room warmed by a heater involves convection. Therefore, the correct answer is a metal rod getting hot when one end is heated.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस स्थिति में ऊष्मा संचरण की मुख्य विधि चालन है?",
+          "choices": [
+            "एक चाय बनाने वाले बर्तन में पानी उबल रहा है",
+            "आग के पास एक व्यक्ति गर्म महसूस कर रहा है",
+            "एक धातु की छड़ जब एक सिरा गर्म किया जाता है तो गर्म हो जाती है",
+            "एक हीटर द्वारा कमरा गर्म किया जा रहा है"
+          ],
+          "solution": "चालन एक पदार्थ के माध्यम से ऊष्मा के संचरण की विधि है जिसमें कणों के गति के बिना ऊष्मा संचरित होती है। धातु की छड़ में, ऊष्मा गर्म सिरे से ठंडे सिरे तक कणों के कंपन द्वारा संचरित होती है, जो चालन है। दूसरी ओर, पानी के उबलने में संवहन होता है, आग के पास गर्म महसूस करना विकिरण के कारण होता है, और हीटर द्वारा कमरा गर्म करना संवहन के कारण होता है। इसलिए, सही उत्तर एक धातु की छड़ जब एक सिरा गर्म किया जाता है तो गर्म हो जाती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या स्थितीत उष्णता हस्तांतरित होण्याची मुख्य पद्धत अवकलन आहे?",
+          "choices": [
+            "एका केल्ल्यात पाणी उकळत आहे",
+            "आगीजवळ एखाद्या व्यक्तीला उष्णता वाटत आहे",
+            "एका छिद्राने उकळलेल्या एका धातूच्या छडीचा एक छिद्र उकळत आहे",
+            "एका हीटरने एका खोलीचे उष्णता वाढत आहे"
+          ],
+          "solution": "अवकलन हा उष्णता एखाद्या द्रव्यामार्फत हस्तांतरित होण्याचा एक प्रकार आहे जेथे कणांचा गती नसते. धातूच्या छडीत, उष्णता उकळलेल्या छिद्रापासून उकळलेल्या छिद्रापर्यंत कणांच्या कंपनाद्वारे हस्तांतरित होते, जे अवकलन आहे. उलट, पाणी उकळत असताना वायुमार्ग हस्तांतरण असते, आगीजवळ उष्णता वाटत असताना विकिरण असते आणि हीटरने खोली उकळत असताना वायुमार्ग हस्तांतरण असते. म्हणून, योग्य उत्तर एका धातूच्या छडीचा एक छिद्र उकळत असल्याचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used (e.g., 'अवकलन' for conduction, 'वायुमार्ग' for convection, 'विकिरण' for radiation). The correct answer (option 3) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks boiling water involves conduction, not understanding that it is convection.",
+        "Believes warmth near a fire is due to conduction, not realizing it is radiation.",
+        null,
+        "Assumes a room being warmed by a heater involves conduction, not knowing it is convection."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies conduction as the transfer of heat through a material without particle movement, and correctly explains that the metal rod scenario is the only one involving conduction. The other options are correctly attributed to convection and radiation.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Earth"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "Earth"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 13,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle",
+            "7.4.1 Seepage of water beneath the",
+            "In a Nutshell"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student places a metal container and a plastic container of the same size in the sun. After some time, the metal container feels hotter. Why?",
+      "choices": [
+        "Metal is a better conductor of heat",
+        "Plastic is a better conductor of heat",
+        "Metal absorbs more heat",
+        "Plastic reflects more heat"
+      ],
+      "answerIndex": 0,
+      "solution": "Metal is a better conductor of heat, so it transfers heat more efficiently, making it feel hotter. Plastic is a poor conductor, so it does not transfer heat as effectively. The option 'Plastic is a better conductor of heat' is incorrect because plastic does not conduct heat well. 'Metal absorbs more heat' is misleading because conductivity, not absorption, explains the temperature difference. 'Plastic reflects more heat' is not supported by the physical properties of plastic.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक धातु के बर्तन और एक प्लास्टिक के बर्तन को एक ही आकार के रखता है। कुछ समय बाद, धातु के बर्तन के अनुभव में गर्म होता है। क्यों?",
+          "choices": [
+            "धातु ऊष्मा का बेहतर चालक है",
+            "प्लास्टिक ऊष्मा का बेहतर चालक है",
+            "धातु अधिक ऊष्मा अवशोषित करता है",
+            "प्लास्टिक अधिक ऊष्मा परावर्तित करता है"
+          ],
+          "solution": "धातु ऊष्मा का बेहतर चालक है, इसलिए यह ऊष्मा के संचरण के लिए अधिक कुशल है, जिसके कारण यह गर्म महसूस होता है। प्लास्टिक एक खराब चालक है, इसलिए यह ऊष्मा के संचरण के लिए कम कुशल है। विकल्प 'प्लास्टिक ऊष्मा का बेहतर चालक है' गलत है क्योंकि प्लास्टिक ऊष्मा के अच्छा चालक नहीं है। 'धातु अधिक ऊष्मा अवशोषित करता है' गलत विचार है क्योंकि तापमान के अंतर की व्याख्या अवशोषण के बजाय चालकता द्वारा की जाती है। 'प्लास्टिक अधिक ऊष्मा परावर्तित करता है' भौतिक गुणों के अनुसार समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक विद्यार्थी समान आकाराच्या धातूच्या बरखाखरात आणि प्लास्टिकच्या बरखाखरात सूर्यात ठेवतो. काही वेळानंतर, धातूचा बरखाखरा जास्त गरम वाटतो. का?",
+          "choices": [
+            "धातू उष्मा चांगला वाहक आहे",
+            "प्लास्टिक उष्मा चांगला वाहक आहे",
+            "धातू जास्त उष्मा शोषतो",
+            "प्लास्टिक जास्त उष्मा परावर्तित करतो"
+          ],
+          "solution": "धातू उष्मा चांगला वाहक आहे, म्हणून तो उष्मा अधिक व्यवहारात आणतो, ज्यामुळे तो जास्त गरम वाटतो. प्लास्टिक खराब वाहक आहे, म्हणून तो उष्मा अशा प्रकारे वाहवत नाही. 'प्लास्टिक उष्मा चांगला वाहक आहे' हा विकल्प चुकीचा आहे कारण प्लास्टिक उष्मा चांगला वाहवत नाही. 'धातू जास्त उष्मा शोषतो' हा गैरसमज आहे कारण तापमानातील फरक वाहकता निर्धारित करते, नाही की शोषण. 'प्लास्टिक जास्त उष्मा परावर्तित करतो' हा विकल्प प्लास्टिकच्या भौतिक गुणधर्मांनी समर्थित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses conductivity with heat absorption",
+        "Incorrectly assumes plastic is a better conductor",
+        "Incorrectly assumes plastic reflects more heat"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as metal is a better conductor of heat and thus feels hotter. The solution is sound and aligns with the key. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A scientist places a metal cup and a ceramic cup in the same environment. The metal cup cools faster than the ceramic cup. What could be the reason?",
+      "choices": [
+        "Metal is a better conductor of heat",
+        "Ceramic is a better conductor of heat",
+        "Metal has a higher specific heat",
+        "Ceramic is more reflective"
+      ],
+      "answerIndex": 0,
+      "solution": "Metal is a better conductor of heat, so it transfers heat away more quickly, causing it to cool faster. Ceramic is a poor conductor, so it retains heat longer. 'Ceramic is a better conductor of heat' is incorrect because ceramic is an insulator. 'Metal has a higher specific heat' is incorrect because specific heat is not the main factor here. 'Ceramic is more reflective' is not relevant to cooling in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वैज्ञानिक एक धातु के कप और एक मिट्टी के कप को एक ही वातावरण में रखता है। धातु का कप अधिक तेजी से ठंडा हो जाता है। कारण क्या हो सकता है?",
+          "choices": [
+            "धातु ऊष्मा का बेहतर चालक है",
+            "मिट्टी ऊष्मा का बेहतर चालक है",
+            "धातु में अधिक विशिष्ट ऊष्मा होती है",
+            "मिट्टी अधिक परावर्तक होती है"
+          ],
+          "solution": "धातु ऊष्मा का बेहतर चालक है, इसलिए यह ऊष्मा को अधिक तेजी से स्थानांतरित कर देता है, जिसके कारण यह अधिक तेजी से ठंडा हो जाता है। मिट्टी एक खराब चालक है, इसलिए यह ऊष्मा को अधिक समय तक बरकरार रखती है। 'मिट्टी ऊष्मा का बेहतर चालक है' गलत है क्योंकि मिट्टी एक विद्युत रोधक है। 'धातु में अधिक विशिष्ट ऊष्मा होती है' गलत है क्योंकि विशिष्ट ऊष्मा यहां मुख्य कारक नहीं है। 'मिट्टी अधिक परावर्तक होती है' इस परिस्थिति में ठंडा होने के लिए संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वैज्ञानिकाने धातूचा कप आणि खामीरीचा कप एकाच वातावरणात ठेवला. धातूचा कप खामीरीच्या कपपेक्षा जास्त वेगाने थंड होतो. त्याचे कारण काय असू शकते?",
+          "choices": [
+            "धातू उष्मा चालक आहे",
+            "खामीरी उष्मा चालक आहे",
+            "धातूचे उष्माक्षमता जास्त आहे",
+            "खामीरी अधिक प्रतिबिंबित करते"
+          ],
+          "solution": "धातू उष्मा चालक आहे, म्हणून तो उष्मा लवकर दूर करतो, ज्यामुळे तो जास्त वेगाने थंड होतो. खामीरी एक अचालक आहे, म्हणून ती उष्मा जास्त काळ टिकवून ठेवते. 'खामीरी उष्मा चालक आहे' असे चूक आहे कारण खामीरी अचालक आहे. 'धातूचे उष्माक्षमता जास्त आहे' हे चूक आहे कारण उष्माक्षमता हा मुख्य कारक नाही. 'खामीरी अधिक प्रतिबिंबित करते' हे या संदर्भात असंबंधित आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses thermal conductivity with heat retention, thinking better conductors retain heat longer",
+        "Incorrectly assumes ceramic is a better conductor",
+        "Incorrectly assumes reflectivity affects cooling"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as metal is a better conductor of heat and thus cools faster. The author's reasoning is sound and aligns with the correct scientific principle. All distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 8,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 9,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.3 Radiation"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu107.pdf",
+          "ordinal": 10,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Heat Transfer in Nature",
+            "7.4 Water Cycle"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:22:04.042Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

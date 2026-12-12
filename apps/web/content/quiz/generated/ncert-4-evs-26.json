@@ -1168,6 +1168,214 @@
       "generatedAt": "2026-10-22T23:50:45.336Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What would happen if a naval doctor failed to keep the ship clean and free of rats?",
+      "choices": [
+        "The doctor would be blamed for the ship's poor reputation",
+        "The ship would be attacked by pirates",
+        "Diseases could spread among the crew",
+        "The doctor would be punished for not following hygiene rules"
+      ],
+      "answerIndex": 2,
+      "solution": "If a naval doctor failed to keep the ship clean and free of rats, diseases could spread among the crew because rats and unsanitary conditions are known carriers of illness. The other options, such as being blamed for the ship's reputation or facing punishment, are not directly related to the immediate health risks posed by poor hygiene. The idea of pirate attacks is unrelated to the doctor's responsibilities. The most scientifically accurate consequence is the spread of diseases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक नौसैनिक चिकित्सक जहाज की साफ-सफाई और चूहों से मुक्त रखने में असफल रहे तो क्या होगा?",
+          "choices": [
+            "चिकित्सक को जहाज के खराब विज्ञापन के लिए दोषी ठहराया जाएगा",
+            "जहाज पर डाकू हमला करेंगे",
+            "कर्मचारियों में बीमारियां फैल सकती हैं",
+            "चिकित्सक को हाइजीन नियमों का उल्लंघन करने के लिए दंडित किया जाएगा"
+          ],
+          "solution": "यदि एक नौसैनिक चिकित्सक जहाज की साफ-सफाई और चूहों से मुक्त रखने में असफल रहे तो कर्मचारियों में बीमारियां फैल सकती हैं क्योंकि चूहे और अस्वच्छता बीमारी के ज्ञात वाहक हैं। अन्य विकल्पों, जैसे कि जहाज के खराब विज्ञापन के लिए दोषी ठहराना या दंडित करना, गंभीर स्वास्थ्य जोखिमों से सीधा संबंधित नहीं हैं। डाकू हमले की अवधारणा चिकित्सक की जिम्मेदारियों से असंबंधित है। सबसे वैज्ञानिक रूप से सटीक परिणाम बीमारियों का फैलना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर नौसेना डॉक्टरांनी जहाजाची स्वच्छता आणि खरगोळा न ठेवल्यास काय होईल?",
+          "choices": [
+            "डॉक्टरांना जहाजाच्या खराब व्यापारासाठी दोषी ठरवले जाईल",
+            "जहाजाला डॉक्टरांनी चोरांनी हल्ला केला जाईल",
+            "कर्मचारी वर्गात रोग पसरू शकतात",
+            "डॉक्टरांना हायजीनच्या नियमांचे पालन करण्यासाठी दोषी ठरवले जाईल"
+          ],
+          "solution": "जर नौसेना डॉक्टरांनी जहाजाची स्वच्छता आणि खरगोळा न ठेवल्यास, रोग कर्मचारी वर्गात पसरू शकतात, कारण खरगोळा आणि अस्वच्छता आजारांच्या वाहक म्हणून ओळखले जातात. जहाजाच्या प्रतिमेसाठी दोषी ठरवले जाणे किंवा दंड देणे या विषयाशी तात्काळ आरोग्य धोका नाही. चोरांच्या हल्ल्याचा विचार डॉक्टरांच्या जबाबदाऱ्याशी संबंधित नाही. सर्वात वैज्ञानिकदृष्ट्या योग्य परिणाम रोगांचा पसार होणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for medical and naval contexts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A student might think that a doctor's main role is to maintain the ship's image rather than health",
+        "A student might confuse health-related consequences with external threats like piracy",
+        null,
+        "Believes the consequence is a direct punishment rather than a health-related outcome"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly links the naval doctor's responsibility to prevent disease through cleanliness and rat control. The other options are either unrelated or based on misconceptions about the doctor's role.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:58:04.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a naval ship is at sea for three to four months, what would a naval doctor most likely do?",
+      "choices": [
+        "Stay on shore and not go on the ship",
+        "Ensure that no diseases spread on the ship",
+        "Only treat the sailors when they are sick",
+        "Leave the ship after a few days"
+      ],
+      "answerIndex": 1,
+      "solution": "The naval doctor's primary responsibility is to prevent illness among the crew, as disease can spread quickly in confined spaces. Ensuring that no diseases spread aligns with this duty. The other options suggest the doctor is not actively preventing illness, which is not a realistic or effective approach for a long voyage.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक नौसेना के जहाज को समुद्र में तीन से चार महीने तक रहना पड़े तो एक नौसेना चिकित्सक सबसे अधिक संभावना क्या करेगा?",
+          "choices": [
+            "किनारे पर रहें और जहाज पर न जाएं",
+            "जहाज पर कोई बीमारी फैलने न दें",
+            "केवल जब सैनिक बीमार हों तब उनका इलाज करें",
+            "कुछ दिनों के बाद जहाज छोड़ दें"
+          ],
+          "solution": "नौसेना चिकित्सक की मुख्य जिम्मेदारी चालक दल में बीमारी फैलने से रोकना होता है क्योंकि सीमित स्थानों में बीमारी तेजी से फैल सकती है। जहाज पर कोई बीमारी फैलने न देना इस जिम्मेदारी के अनुरूप है। अन्य विकल्प इंगित करते हैं कि चिकित्सक बीमारी रोकने में सक्रिय नहीं है, जो लंबी यात्रा के लिए वास्तविक या प्रभावी दृष्टिकोण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the same meaning, structure, and intent. Technical terms like 'naval doctor' and 'diseases' are appropriately translated using standard Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक नौसेना जहाज समुद्रात तीन ते चार महिने असेल, तर नौसेना डॉक्टर सर्वात जास्त काय करेल?",
+          "choices": [
+            "कायद्याच्या बाजूला राहून जहाजावर जाणार नाही",
+            "जहाजावर कोणत्याही आजारांचा पसरणे टाळणे",
+            "जेव्हा नाविक आजारी असतात तेव्हा फक्त त्यांचा उपचार करणे",
+            "काही दिवसांनंतर जहाज सोडून देणे"
+          ],
+          "solution": "नौसेना डॉक्टरची प्राथमिक जबाबदारी अंतर्गत जागेत आजारांचे प्रसार रोखणे आहे. जहाजावर कोणत्याही आजारांचा पसरणे टाळणे ही त्याच्या कर्तव्याशी जुळते. इतर विकल्प डॉक्टरच्या आजारांच्या रोखीच्या कार्यावर विश्वास न ठेवण्याचे दर्शवतात, जे लांब यात्रेसाठी वास्तविक आणि प्रभावी उपाय नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for naval and medical contexts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that naval doctors do not need to be on the ship and can work from land",
+        null,
+        "Focuses only on treating illness, not prevention",
+        "Implies the doctor does not stay for the full duration"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the passage emphasizes the naval doctor's role in disease prevention. The other options are clearly incorrect based on the passage's content.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap126.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 26"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:58:04.275Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

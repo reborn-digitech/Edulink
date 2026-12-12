@@ -1734,6 +1734,481 @@
       "generatedAt": "2026-10-21T07:13:50.592Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a feature of the marine west coast climate (Cfb)?",
+      "choices": [
+        "It has a dry winter and a wet summer",
+        "It has no dry season and a hot winter",
+        "It has a dry season and a hot summer",
+        "It has a mild winter and a wet summer"
+      ],
+      "answerIndex": 3,
+      "solution": "The marine west coast climate (Cfb) is characterized by mild winters and wet summers due to its location near large bodies of water that moderate temperature and increase precipitation during the warmer months. The other options describe climates with dry seasons or hot winters, which are not consistent with the Cfb climate's typical weather patterns.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी महासागरीय पश्चिमी किनारा जलवायु (Cfb) की विशेषता है?",
+          "choices": [
+            "इसके शीत ऋतु में शुष्क और ग्रीष्म ऋतु में आर्द्र होता है",
+            "इसमें कोई शुष्क मौसम नहीं होता और गर्म शीत ऋतु होती है",
+            "इसमें शुष्क मौसम होता है और गर्म ग्रीष्म ऋतु होती है",
+            "इसमें मध्यम शीत ऋतु और आर्द्र ग्रीष्म ऋतु होती है"
+          ],
+          "solution": "महासागरीय पश्चिमी किनारा जलवायु (Cfb) की विशेषता मध्यम शीत ऋतु और आर्द्र ग्रीष्म ऋतु होती है क्योंकि इसकी स्थिति बड़े जल निकायों के पास होती है जो तापमान को समायोजित करते हैं और गर्म महीनों में वर्षा बढ़ाते हैं। अन्य विकल्प ऐसी जलवायु के वर्णन करते हैं जिनमें शुष्क मौसम या गर्म शीत ऋतु होती है, जो Cfb जलवायु के पारंपरिक जलवायु पैटर्न के साथ संगत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology for climate types.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक समुद्रकिनारा पश्चिम क्लायमेट (Cfb) चे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्याचे शीतकाळ शुष्क आहे आणि उन्हाळा निर्जल आहे",
+            "त्याला शुष्क काळ नाही आणि उन्हाळा उष्ण आहे",
+            "त्याचे शुष्क काळ आहे आणि उष्ण उन्हाळा आहे",
+            "त्याचे उष्ण उन्हाळा आहे आणि उन्हाळा निर्जल आहे"
+          ],
+          "solution": "समुद्रकिनारा पश्चिम क्लायमेट (Cfb) ची विशिष्टता उष्ण उन्हाळा आणि निर्जल उन्हाळा असते कारण त्याची स्थिती मोठ्या पाणीस्रोतांच्या जवळ असते जे तापमानाचे समतोल करतात आणि उष्ण महिन्यांमध्ये वर्षांतरे वाढते. इतर विकल्पांमध्ये शुष्क काळ किंवा उष्ण उन्हाळा असतो, जे Cfb क्लायमेटच्या सामान्य हवामानाच्या पैटर्नशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation has a critical error in the options: option (4) is incorrectly translated as 'त्याचे उष्ण उन्हाळा आहे आणि उन्हाळा निर्जल आहे' (which is redundant and nonsensical, repeating 'उन्हाळा' twice). This makes option (4) invalid and changes the meaning of the options, leading to incorrect answer mapping.",
+          "flag": "translation critique: not one answer at the same position; a distractor no longer wrong"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses marine west coast with subtropical climates due to misreading 'wet summer' as a key feature",
+        "Confuses the temperature characteristics of the marine west coast climate with those of a tropical climate",
+        "Confuses the marine west coast climate (Cfb) with the humid subtropical climate (Cfa) and incorrectly states it has a dry season and a hot summer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the marine west coast climate (Cfb) is characterized by mild winters and wet summers. The author's reasoning for the distractors aligns with common misconceptions about climate types.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:36:10.640Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following regions is most likely to have a marine west coast climate (Cfb)?",
+      "choices": [
+        "Central California",
+        "Southwestern Australia",
+        "Northwestern Europe",
+        "Southern China"
+      ],
+      "answerIndex": 2,
+      "solution": "Northwestern Europe is most likely to have a marine west coast climate because it experiences cool, moist air from the ocean, leading to mild temperatures and consistent precipitation throughout the year. Central California has a Mediterranean climate with dry summers and wet winters, Southwestern Australia has a similar Mediterranean climate, and Southern China has a humid subtropical climate with hot, wet summers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित क्षेत्रों में से कौन-सा सबसे अधिक संभावना है कि समुद्रतटीय पश्चिमी मौसम क्षेत्र (Cfb) होगा?",
+          "choices": [
+            "केंद्रीय कैलिफोर्निया",
+            "दक्षिणी-पश्चिमी ऑस्ट्रेलिया",
+            "उत्तर-पश्चिमी यूरोप",
+            "दक्षिणी चीन"
+          ],
+          "solution": "उत्तर-पश्चिमी यूरोप सबसे अधिक संभावना है कि समुद्रतटीय पश्चिमी मौसम क्षेत्र (Cfb) होगा क्योंकि यह समुद्र से ठंडी नम हवा का अनुभव करता है, जिसके कारण वर्ष भर में मध्यम तापमान और नियमित वर्षा होती है। केंद्रीय कैलिफोर्निया के पास मध्यसागरीय मौसम होता है जिसमें गर्मियों में शुष्क और सर्दियों में बरसात होती है, दक्षिणी-पश्चिमी ऑस्ट्रेलिया के पास एक समान मध्यसागरीय मौसम होता है, और दक्षिणी चीन के पास गर्म और आर्द्र गर्मियों वाला आर्द्र उपोष्णकटिबंधीय मौसम होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate regional terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता प्रदेश सर्वाधिक शक्यतो समुद्रकिनारा पश्चिम क्लायमेट (Cfb) असेल?",
+          "choices": [
+            "मध्यवर्ती कॅलिफोर्निया",
+            "दक्षिणपूर्व ऑस्ट्रेलिया",
+            "उत्तरपूर्व युरोप",
+            "दक्षिण चीन"
+          ],
+          "solution": "उत्तरपूर्व युरोप सर्वाधिक शक्यतो समुद्रकिनारा पश्चिम क्लायमेट असेल कारण तेथे समुद्राकडून थंड, आर्द्र हवा असते, ज्यामुळे उबदार तापमान आणि वर्षभर नियत पाऊस होतो. मध्यवर्ती कॅलिफोर्नियाला मेडिटरेनियन क्लायमेट असतो ज्यामध्ये उन्हाळ्यात शुष्क आणि हिवाळ्यात ओले असते, दक्षिणपूर्व ऑस्ट्रेलियाला असाच मेडिटरेनियन क्लायमेट असतो, आणि दक्षिण चीनला आर्द्र उष्णकटिबंधीय क्लायमेट असतो ज्यामध्ये उन्हाळ्यात उबदार आणि ओले असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for climate types. The correct answer (3) is in the same position as in the English version. The distractors are correctly translated and remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a region with a Mediterranean climate (Cs)",
+        "Describes a region with a subtropical steppe (BSh) climate",
+        null,
+        "Incorrectly associates the marine west coast climate (Cfb) with a different region that has a different climate type"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Northwestern Europe), which is a well-known region with a marine west coast climate (Cfb). The author's reasoning aligns with standard climatic classifications and the provided explanation is accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:36:10.640Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a terrestrial cause of climate change?",
+      "choices": [
+        "Changes in Earth's orbit",
+        "Sunspot activities",
+        "Volcanic eruptions",
+        "Variations in solar output"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'Volcanic eruptions' because they release large amounts of gases and particles into the atmosphere, which can affect global temperatures. Changes in Earth's orbit and variations in solar output are external factors related to the Sun and Earth's position in space. Sunspot activities also influence solar radiation, making them astronomical rather than terrestrial causes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जलवायु परिवर्तन का भूमिगत कारण है?",
+          "choices": [
+            "पृथ्वी के कक्ष में परिवर्तन",
+            "सूर्य के धब्बों की गतिविधि",
+            "ज्वालामुखी विस्फोट",
+            "सूर्य के उत्सर्जन में भिन्नता"
+          ],
+          "solution": "सही उत्तर 'ज्वालामुखी विस्फोट' है क्योंकि वे वायुमंडल में बड़ी मात्रा में गैसों और कणों को छोड़ते हैं, जो वैश्विक तापमान को प्रभावित कर सकते हैं। पृथ्वी के कक्ष में परिवर्तन और सूर्य के उत्सर्जन में भिन्नता सूर्य और पृथ्वी की स्थिति के साथ संबंधित बाहरी कारक हैं। सूर्य के धब्बों की गतिविधि सौर विकिरण को प्रभावित करती है, जिसके कारण ये खगोलीय बजाय भूमिगत कारक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जलवायू बदलाचे भूमिगत कारण आहे?",
+          "choices": [
+            "भूमीच्या मार्गात बदल",
+            "सूर्य धब्ब्यांची गतिविधी",
+            "ज्वालामुखींचे उद्रेक",
+            "सूर्य उत्सर्जनात बदल"
+          ],
+          "solution": "बरोबर उत्तर 'ज्वालामुखींचे उद्रेक' आहे कारण ते वातावरणात मोठ्या प्रमाणात गॅस आणि कण विकिरण करतात, जे जागतिक तापमानावर प्रभाव टाकू शकतात. भूमीच्या मार्गात बदल आणि सूर्य उत्सर्जनात बदल हे बाह्य कारक आहेत जे सूर्य आणि भूमीच्या अंतराच्या संबंधात आहेत. सूर्य धब्ब्यांची गतिविधी सूर्य प्रकाशावर प्रभाव टाकतात, ज्यामुळे ते खगोलीय तर भूमिगत कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses astronomical causes with terrestrial causes",
+        "Confuses astronomical causes with terrestrial causes",
+        null,
+        "Confuses astronomical causes with terrestrial ones"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Volcanic eruptions are indeed a terrestrial cause of climate change, while the other options are astronomical. The author's reasoning is accurate and aligns with the scientific understanding of climate change causes.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:36:10.640Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason for the increase in the concentration of carbon dioxide in the atmosphere?",
+      "choices": [
+        "Deforestation",
+        "Natural processes",
+        "Volcanic eruptions",
+        "Ozone depletion"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Deforestation because cutting down trees reduces the number of plants that absorb carbon dioxide from the atmosphere, leading to higher concentrations of the gas. Natural processes and volcanic eruptions can release carbon dioxide, but they are not the main cause of the recent increase. Ozone depletion affects the layer of the atmosphere that blocks ultraviolet radiation, not the concentration of carbon dioxide.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वातावरण में कार्बन डाइऑक्साइड के सांद्रण में वृद्धि का मुख्य कारण क्या है?",
+          "choices": [
+            "वनोन्मूलन",
+            "प्राकृतिक प्रक्रियाएं",
+            "ज्वालामुखी विस्फोट",
+            "ओजोन क्षरण"
+          ],
+          "solution": "सही उत्तर वनोन्मूलन है क्योंकि वृक्षों के काटने से वातावरण से कार्बन डाइऑक्साइड अवशोषित करने वाले पौधों की संख्या कम हो जाती है, जिसके कारण गैस के सांद्रण में वृद्धि होती है। प्राकृतिक प्रक्रियाएं और ज्वालामुखी विस्फोट कार्बन डाइऑक्साइड उत्सर्जित कर सकते हैं, लेकिन वे हाल के वृद्धि के मुख्य कारण नहीं हैं। ओजोन क्षरण अल्ट्रावायलेट विकिरण को अवशोषित करने वाली वातावरण की परत को प्रभावित करता है, न कि कार्बन डाइऑक्साइड के सांद्रण को।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वातावरणातील कार्बन डायऑक्साइडच्या एकाग्रतेत वाढ होण्याचे मुख्य कारण काय आहे?",
+          "choices": [
+            "वाळवंटीकरण",
+            "स्वाभाविक प्रक्रिया",
+            "ज्वालामुखी उफाळ",
+            "ओझोन विनाश"
+          ],
+          "solution": "बरोबर उत्तर वाळवंटीकरण आहे कारण वृक्ष कापल्याने वातावरणातून कार्बन डायऑक्साइड शोषून घेणाऱ्या वनस्पतींची संख्या कमी होते, ज्यामुळे वायूची एकाग्रता वाढते. स्वाभाविक प्रक्रिया आणि ज्वालामुखी उफाळ कार्बन डायऑक्साइड जास्तीत जास्त निर्माण करू शकतात, परंतु ते नुकत्या वाढीचे मुख्य कारण नाहीत. ओझोन विनाश अतिनील किरणांना अडवणाऱ्या वातावरणाच्या परत नाही तर कार्बन डायऑक्साइडच्या एकाग्रतेवर परिणाम करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for environmental concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cause of CO increase with volcanic eruptions",
+        "Confuses the cause of CO increase with natural processes",
+        "Confuses the cause of CO increase with ozone depletion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Deforestation). The author's solution is sound, as deforestation is a well-documented cause of increased CO2 levels. The other options represent common misconceptions, such as confusing natural processes or volcanic eruptions with the primary cause of CO2 increase, or conflating CO2 with ozone depletion.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:36:10.640Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A region has a climate with no dry season and high rainfall throughout the year. It is found near the equator. Which climate type does this describe?",
+      "choices": [
+        "Tropical monsoon climate",
+        "Tropical wet and dry climate",
+        "Tropical wet climate",
+        "Subtropical desert climate"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is tropical wet climate, which is characterized by no dry season and consistently high rainfall throughout the year, typically found near the equator. Tropical monsoon climate has a short dry season, tropical wet and dry climate has a distinct dry season, and subtropical desert climate has very low rainfall and no significant wet season.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक क्षेत्र में एक जलवायु है जिसमें कोई शुष्क मौसम नहीं है और वर्ष भर उच्च वर्षा होती है। यह भूमध्य रेखा के पास पाया जाता है। यह कौन सी जलवायु प्रकार का वर्णन करता है?",
+          "choices": [
+            "उष्णकटिबंधीय मानसून जलवायु",
+            "उष्णकटिबंधीय आर्द्र एवं शुष्क जलवायु",
+            "उष्णकटिबंधीय आर्द्र जलवायु",
+            "उपोष्णकटिबंधीय रेगिस्तान जलवायु"
+          ],
+          "solution": "सही विकल्प उष्णकटिबंधीय आर्द्र जलवायु है, जिसकी विशेषता शुष्क मौसम के बिना वर्ष भर लगातार उच्च वर्षा होना है, जो आमतौर पर भूमध्य रेखा के पास पाई जाती है। उष्णकटिबंधीय मानसून जलवायु में एक छोटा शुष्क मौसम होता है, उष्णकटिबंधीय आर्द्र एवं शुष्क जलवायु में एक स्पष्ट शुष्क मौसम होता है और उपोष्णकटिबंधीय रेगिस्तान जलवायु में बहुत कम वर्षा होती है और कोई महत्वपूर्ण आर्द्र मौसम नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for climate types.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रदेशाचा जलवायुमध्ये कोणताही शुष्क हंगाम नाही आणि वर्षभर उच्च पाऊस पडतो. ही जलवायू भूमध्यरेखेजवळ आढळून येते. हा जलवायू प्रकार कोणता आहे?",
+          "choices": [
+            "उष्णकटिबंधीय मान्सून जलवायू",
+            "उष्णकटिबंधीय आर्द्र आणि शुष्क जलवायू",
+            "उष्णकटिबंधीय आर्द्र जलवायू",
+            "उपोष्णकटिबंधीय रेगिस्तान जलवायू"
+          ],
+          "solution": "योग्य पर्याय उष्णकटिबंधीय आर्द्र जलवायू आहे, जो कोणताही शुष्क हंगाम नसलेल्या आणि वर्षभर सतत उच्च पाऊस पडणाऱ्या जलवायूची वैशिष्ट्ये असतात, जे भूमध्यरेखेजवळ आढळून येतात. उष्णकटिबंधीय मान्सून जलवायूला लहान शुष्क हंगाम असतो, उष्णकटिबंधीय आर्द्र आणि शुष्क जलवायूला विशिष्ट शुष्क हंगाम असतो आणि उपोष्णकटिबंधीय रेगिस्तान जलवायूला खूप कमी पाऊस आणि निर्णायक आर्द्र हंगाम नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for climate types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a climate with a short dry season, which is not the case for this region",
+        "Describes a climate with a dry winter, which is not the case for this region",
+        null,
+        "Confuses the characteristics of subtropical desert climate, which has very low rainfall and no significant wet season, not high rainfall throughout the year as described in the question."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2 (Tropical wet climate), as it matches the description of no dry season and high rainfall throughout the year near the equator. The author's reasoning for the other options is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy211.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 11: World Climate and Climate Change"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:36:10.640Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

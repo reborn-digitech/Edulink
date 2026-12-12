@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T05:25:32.663Z",
+  "generatedAt": "2026-11-07T16:39:30.051Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -5529,6 +5529,1711 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T04:44:16.982Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is an example of an insulator?",
+      "choices": [
+        "Copper wire",
+        "Rubber",
+        "Aluminium",
+        "Silver"
+      ],
+      "answerIndex": 1,
+      "solution": "Rubber is an insulator because it does not allow electric current to pass through it easily. Copper, aluminium, and silver are all conductors of electricity, meaning they allow current to flow through them. A student who confuses the properties of conductors and insulators might incorrectly choose copper, aluminium, or silver. A student who doesn't know the difference between conductors and insulators might choose silver, thinking it is an insulator.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक विद्युत अचालक का उदाहरण है?",
+          "choices": [
+            "तांबे का तार",
+            "रबर",
+            "एल्यूमीनियम",
+            "चांदी"
+          ],
+          "solution": "रबर एक विद्युत अचालक है क्योंकि यह विद्युत धारा के प्रवाह को आसानी से अनुमति नहीं देता है। तांबा, एल्यूमीनियम और चांदी विद्युत के सुचालक हैं, जिनका अर्थ है कि वे धारा के प्रवाह की अनुमति देते हैं। जो छात्र चालक और अचालक के गुणों को गलती से समझ लेते हैं, वे तांबा, एल्यूमीनियम या चांदी का गलत चयन कर सकते हैं। जो छात्र चालक और अचालक के बीच अंतर नहीं जानते हैं, वे चांदी को अचालक समझकर चुन सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terminology for electrical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक अवाहकाचे उदाहरण आहे?",
+          "choices": [
+            "तांब्याचा तार",
+            "रबर",
+            "अल्युमिनियम",
+            "चांदी"
+          ],
+          "solution": "रबर अवाहक आहे कारण ते विद्युत प्रवाहाला त्वरित पार करू शकत नाही. तांबा, अल्युमिनियम आणि चांदी विद्युतच्या चालक आहेत, म्हणजेच ते प्रवाहाला पार करतात. चालक आणि अवाहक च्या गुणधर्मांच्या चूक केल्यास एखादा विद्यार्थी तांबा, अल्युमिनियम किंवा चांदी निवडू शकतो. चालक आणि अवाहक च्या फरकाचे ज्ञान नसल्यास एखादा विद्यार्थी चांदी निवडू शकतो, ज्याचा अर्थ ते अवाहक आहे असे वाटते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for 'insulator' and 'conductor'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses conductors with insulators",
+        null,
+        "does not know the difference between conductors and insulators",
+        "does not know the difference between conductors and insulators"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Rubber), as it is an insulator. The author's solution is accurate, and the reasons for the wrong options align with common misconceptions about conductors and insulators.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the filament in an incandescent lamp?",
+      "choices": [
+        "It is a thick wire that connects to the metal tip of the lamp",
+        "It is a thin wire that glows when current passes through it",
+        "It is a part of the insulator that supports the lamp",
+        "It is a part of the glass bulb that holds the lamp"
+      ],
+      "answerIndex": 1,
+      "solution": "The filament in an incandescent lamp is a thin wire that glows when current passes through it. This is because the filament, typically made of tungsten, heats up to a high temperature due to electrical resistance, causing it to emit light. The other options are incorrect because the filament is not thick, not part of the insulator, and not part of the glass bulb.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक बल्ब में फिलामेंट के बारे में सही है?",
+          "choices": [
+            "यह एक मोटा तार है जो बल्ब के धातु टिप से जुड़ा होता है",
+            "यह एक पतला तार है जो विद्युत धारा पार करने पर चमकता है",
+            "यह एक विद्युतरोधी का हिस्सा है जो बल्ब का समर्थन करता है",
+            "यह एक ग्लास बल्ब का हिस्सा है जो बल्ब को धारण करता है"
+          ],
+          "solution": "एक बल्ब में फिलामेंट एक पतला तार होता है जो विद्युत धारा पार करने पर चमकता है। ऐसा इसलिए होता है क्योंकि फिलामेंट, आमतौर पर टंगस्टन से बना होता है, जो विद्युत प्रतिरोध के कारण उच्च तापमान तक गर्म हो जाता है, जिससे यह प्रकाश उत्सर्जित करता है। अन्य विकल्प गलत हैं क्योंकि फिलामेंट मोटा नहीं होता, विद्युतरोधी का हिस्सा नहीं होता और ग्लास बल्ब का हिस्सा भी नहीं होता।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains option (2) as in the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बल्बमधील फिलामेंटबद्दल खरे आहे?",
+          "choices": [
+            "ते बल्बच्या धातूच्या टिपला जोडलेले जास्त मोठे तार आहे",
+            "ते विद्युत प्रवाह वाहत असताना जळणारे थोडे तार आहे",
+            "ते इसोलेटरचा भाग आहे जो बल्बला समर्थन देतो",
+            "ते काचेच्या बल्बचा भाग आहे जो बल्ब ठेवतो"
+          ],
+          "solution": "खालीलपैकी कोणते बल्बमधील फिलामेंटबद्दल खरे आहे? बल्बमधील फिलामेंट हा विद्युत प्रवाह वाहत असताना जळणारे थोडे तार आहे. हे त्यामुळे कारण फिलामेंट, सामान्यतः टंगस्टन बनलेला, विद्युत प्रतिरोधामुळे उच्च तापमानापर्यंत गरम होतो, ज्यामुळे तो प्रकाश उत्सर्जित करतो. इतर विकल्प खोटे आहेत कारण फिलामेंट जास्त मोठा नाही, इसोलेटरचा भाग नाही आणि काचेच्या बल्बचा भाग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the filament with the thick wires that support it",
+        null,
+        "Incorrectly assumes the filament is part of the insulator",
+        "Misunderstands the structure of the lamp's glass bulb"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the filament is indeed a thin wire that glows when current passes through it. The other options represent common misconceptions about the structure of an incandescent lamp.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.3 Electric lamp"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.4 Making an electric lamp glow using an",
+            "electric cell or battery"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following components can be used to control the flow of current in an electrical circuit?",
+      "choices": [
+        "Electric cell",
+        "Electric lamp",
+        "Switch",
+        "Wire"
+      ],
+      "answerIndex": 2,
+      "solution": "A switch is used to control the flow of current in an electrical circuit. It can either complete or break the circuit. The other options are components that allow current to flow but do not control it. An electric cell provides power, an electric lamp glows when current flows, and a wire allows current to pass through but does not control it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा घटक विद्युत परिपथ में धारा के प्रवाह को नियंत्रित करने के लिए प्रयोग किया जा सकता है?",
+          "choices": [
+            "विद्युत सेल",
+            "विद्युत बल्ब",
+            "स्विच",
+            "तार"
+          ],
+          "solution": "एक स्विच का उपयोग विद्युत परिपथ में धारा के प्रवाह को नियंत्रित करने के लिए किया जाता है। यह परिपथ को पूरा कर सकता है या तोड़ सकता है। अन्य विकल्प परिपथ में धारा के प्रवाह को अनुमति देते हैं लेकिन इसे नियंत्रित नहीं करते हैं। एक विद्युत सेल ऊर्जा प्रदान करता है, एक विद्युत बल्ब जब धारा प्रवाहित होती है तो चमकता है, और एक तार धारा के पारित होने की अनुमति देता है लेकिन इसे नियंत्रित नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता घटक विद्युत परिपथात विद्युत प्रवाहाच्या प्रवाहाचे नियंत्रण करण्यासाठी वापरता येतो?",
+          "choices": [
+            "विद्युत सेल",
+            "विद्युत बल्ब",
+            "स्विच",
+            "तार"
+          ],
+          "solution": "स्विच विद्युत परिपथात विद्युत प्रवाहाच्या प्रवाहाचे नियंत्रण करण्यासाठी वापरतात. ते परिपथ पूर्ण करू शकते किंवा तो तोडू शकते. इतर विकल्प हे विद्युत प्रवाहाला परवानगी देणारे घटक आहेत परंतु ते त्याचे नियंत्रण करत नाहीत. विद्युत सेल ऊर्जा पुरवतो, विद्युत बल्ब विद्युत प्रवाह असताना जळतो आणि तार विद्युत प्रवाहाला पार करते परंतु त्याचे नियंत्रण करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Provides power to the circuit",
+        "Glows when current flows",
+        null,
+        "Allows current to pass through but does not control it"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer (switch) and reasonable distractors that reflect common misconceptions about circuit components.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.6 Electric switch"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.3 Circuit Diagrams"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student uses a plastic ruler to complete a circuit, what will happen?",
+      "choices": [
+        "The lamp will glow brightly",
+        "The lamp will glow dimly",
+        "The lamp will not glow",
+        "The lamp will glow only for a short time"
+      ],
+      "answerIndex": 2,
+      "solution": "The lamp will not glow because a plastic ruler is an insulator and does not allow electric current to pass through it. A student who thinks that all materials can conduct electricity might choose 'the lamp will glow brightly'. A student who believes that insulators can sometimes conduct electricity might choose 'the lamp will glow dimly'. A student who misunderstands the role of insulators might think the lamp will glow for a short time.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र विद्युत परिपथ पूरा करने के लिए प्लास्टिक के छात्रावली का उपयोग करता है, तो क्या होगा?",
+          "choices": [
+            "लैंप तेजी से जलेगा",
+            "लैंप कमजोरी से जलेगा",
+            "लैंप नहीं जलेगा",
+            "लैंप केवल थोड़ी देर के लिए जलेगा"
+          ],
+          "solution": "लैंप नहीं जलेगा क्योंकि प्लास्टिक की छात्रावली एक विद्युत अवरोधक है और इसमें विद्युत धारा पार नहीं होती। एक छात्र जो सोचता है कि सभी सामग्री विद्युत के चालक होते हैं, 'लैंप तेजी से जलेगा' का चयन कर सकता है। एक छात्र जो विद्युत अवरोधक की भूमिका को गलत समझता है, 'लैंप कमजोरी से जलेगा' का चयन कर सकता है। एक छात्र जो विद्युत अवरोधक के कार्य को गलत समझता है, वह सोच सकता है कि लैंप केवल थोड़ी देर के लिए जलेगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate technical terms like 'विद्युत अवरोधक' (insulator) used as in standard Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने प्लास्टिकचा रूळ वर्तुळ पूर्ण करण्यासाठी वापरला, तर काय होईल?",
+          "choices": [
+            "दिवा जास्त जाळेल",
+            "दिवा थोडा जाळेल",
+            "दिवा जाळणार नाही",
+            "दिवा थोड्या काळासाठी जाळेल"
+          ],
+          "solution": "दिवा जाळणार नाही कारण प्लास्टिकचा रूळ एक अवाहक आहे आणि विद्युत प्रवाहाच्या मार्गात आलेला नाही. जो विद्यार्थी समजतो की सर्व पदार्थ विद्युत वाहू शकतात तो 'दिवा जास्त जाळेल' निवडेल. जो विद्यार्थी समजतो की अवाहक वेळोवेळी विद्युत वाहू शकतात तो 'दिवा थोडा जाळेल' निवडेल. जो विद्यार्थी अवाहकाच्या भूमिकेचे चुकीचे समज ठेवतो तो 'दिवा थोड्या काळासाठी जाळेल' निवडेल.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for 'insulator' and 'electric current'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks all materials conduct electricity",
+        "thinks insulators can sometimes conduct electricity",
+        null,
+        "thinks insulators can conduct electricity for a short time"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. Plastic is an insulator, so the circuit will not be completed, and the lamp will not glow.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In which of the following situations would the incandescent lamp glow?",
+      "choices": [
+        "When the terminals of the lamp are connected to the same terminal of the cell",
+        "When the filament is broken and the circuit is incomplete",
+        "When one terminal of the lamp is connected to one terminal of the cell and the other to the other terminal",
+        "When the wires are not properly attached to the lamp holder"
+      ],
+      "answerIndex": 2,
+      "solution": "The incandescent lamp will glow when one terminal of the lamp is connected to one terminal of the cell and the other terminal of the lamp to the other terminal of the cell. This creates a complete electrical circuit, allowing current to flow through the filament and produce light. If the terminals are connected to the same terminal of the cell, the circuit is incomplete, and if the filament is broken or wires are not properly attached, current cannot flow.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित स्थितियों में किस स्थिति में एक बल्ब जलेगा?",
+          "choices": [
+            "जब बल्ब के टर्मिनल किसी सेल के एक ही टर्मिनल से जुड़े हों",
+            "जब फिलामेंट टूट गया हो और परिपथ अपूर्ण हो",
+            "जब बल्ब के एक टर्मिनल को सेल के एक टर्मिनल से जोड़ा जाए और दूसरे टर्मिनल को दूसरे टर्मिनल से जोड़ा जाए",
+            "जब बल्ब होल्डर में तार ठीक से जुड़े न हों"
+          ],
+          "solution": "जब बल्ब के एक टर्मिनल को सेल के एक टर्मिनल से और बल्ब के दूसरे टर्मिनल को सेल के दूसरे टर्मिनल से जोड़ा जाता है तो बल्ब जलता है। इससे पूर्ण विद्युत परिपथ बनता है, जिससे धारा फिलामेंट से होकर बहती है और प्रकाश उत्पन्न होता है। यदि टर्मिनल सेल के एक ही टर्मिनल से जुड़े होते हैं, तो परिपथ अपूर्ण होता है, और यदि फिलामेंट टूट गया है या तार बल्ब होल्डर में ठीक से जुड़े नहीं हैं, तो धारा प्रवाहित नहीं होती।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या स्थितीत तापमान बल्ब तापलेला असेल?",
+          "choices": [
+            "जेव्हा बल्बचे टर्मिनल्स बॅटरीच्या एकाच टर्मिनलशी जोडले जातात",
+            "जेव्हा फिलामेंट तुटलेला असतो आणि परिपथ अपूर्ण असतो",
+            "जेव्हा बल्बचे एक टर्मिनल बॅटरीच्या एका टर्मिनलशी आणि दुसरे टर्मिनल बॅटरीच्या दुसर्‍या टर्मिनलशी जोडले जाते",
+            "जेव्हा तारा बल्ब होल्डरला योग्यरित्या जोडल्या जात नाहीत"
+          ],
+          "solution": "तापमान बल्ब तापलेला असेल जेव्हा बल्बचे एक टर्मिनल बॅटरीच्या एका टर्मिनलशी आणि दुसरे टर्मिनल बॅटरीच्या दुसर्‍या टर्मिनलशी जोडले जाते. हे पूर्ण विद्युत परिपथ तयार करते, ज्यामुळे फिलामेंटमधून विद्युत प्रवाह होतो आणि प्रकाश तयार होतो. जेव्हा टर्मिनल्स बॅटरीच्या एकाच टर्मिनलशी जोडले जातात, तेव्हा परिपथ अपूर्ण असतो, आणि जेव्हा फिलामेंट तुटलेला असतो किंवा तारा योग्यरित्या जोडल्या जात नाहीत, तेव्हा विद्युत प्रवाह होऊ शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'बॅटरी' (battery) and 'फिलामेंट' (filament).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the same terminal connection can complete the circuit",
+        "Assumes a broken filament can still allow the lamp to glow",
+        null,
+        "Believes the wires need not be properly attached to the lamp holder"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as it describes a complete circuit. The other options describe incomplete circuits or faulty components, which prevent the lamp from glowing. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.3 Electric lamp"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.4 Making an electric lamp glow using an",
+            "electric cell or battery"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In an electrical circuit, when will an incandescent lamp glow?",
+      "choices": [
+        "When the circuit is broken",
+        "When the filament is broken",
+        "When the circuit is complete",
+        "When the battery is removed"
+      ],
+      "answerIndex": 2,
+      "solution": "An incandescent lamp will glow when the circuit is complete, allowing current to flow through the filament. A broken circuit or a broken filament will not allow the lamp to glow.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत परिपथ में, एक बल्ब कब जलेगा?",
+          "choices": [
+            "जब परिपथ टूटा हो",
+            "जब फिलामेंट टूटा हो",
+            "जब परिपथ पूर्ण हो",
+            "जब बैटरी हटा दी जाए"
+          ],
+          "solution": "एक एंगो बल्ब पूर्ण परिपथ में जलेगा, जिससे धारा फिलामेंट से गुजर सके। टूटा परिपथ या टूटा फिलामेंट बल्ब को जलने नहीं देगा।",
+          "imageAlt": "एक सरल विद्युत परिपथ जिसमें एक बल्ब, तार और एक ऊर्जा स्रोत होता है। बल्ब को चिह्नित किया गया है।",
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत परिपथात, एक अश्मान दिवा कधी जळेल?",
+          "choices": [
+            "जेव्हा परिपथ तुटलेला असेल",
+            "जेव्हा फिलामेंट तुटलेला असेल",
+            "जेव्हा परिपथ पूर्ण असेल",
+            "जेव्हा बॅटरी काढली गेली असेल"
+          ],
+          "solution": "एक अश्मान दिवा पूर्ण परिपथामुळे जळेल, जेणेकरून धारा फिलामेंटमधून वाहू शकेल. तुटलेला परिपथ किंवा तुटलेला फिलामेंट दिव्याला जळू देणार नाही.",
+          "imageAlt": "एक साधा विद्युत परिपथ ज्यात अश्मान दिवा, तार आणि ऊर्जा स्रोत आहे. दिवा निर्दिष्ट केलेला आहे.",
+          "critique": "The translation is accurate and maintains the technical terms used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A simple electrical circuit with an incandescent lamp, a wire, and a power source. The lamp is labeled.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 6,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "bulb",
+              "from": "n1",
+              "to": "n2",
+              "label": "bulb",
+              "value": {
+                "value": 120,
+                "unit": "V"
+              }
+            },
+            {
+              "type": "wire",
+              "from": "n2",
+              "to": "n1"
+            }
+          ]
+        },
+        "labels": {
+          "bulb": {
+            "en": "incandescent lamp",
+            "hi": "एंगो बल्ब",
+            "mr": "अश्मान दिवा"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "thinks the lamp glows when the circuit is broken",
+        "confuses a broken filament with a complete circuit",
+        null,
+        "refers to the battery as the only factor"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is clearly 2, and the reasoning in the solution is accurate. The distractors reflect common misconceptions about circuit completion and lamp operation.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.3 Electric lamp"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.4 Making an electric lamp glow using an",
+            "electric cell or battery"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a circuit, what is the function of a switch in the 'OFF' position?",
+      "choices": [
+        "It completes the circuit",
+        "It allows current to flow",
+        "It breaks the circuit",
+        "It increases the current"
+      ],
+      "answerIndex": 2,
+      "solution": "In the 'OFF' position, a switch breaks the circuit, preventing current from flowing. In the 'ON' position, it completes the circuit. The other options describe the function of a switch in the 'ON' position or are incorrect. A switch does not increase current; it only controls the flow of current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिपथ में, 'OFF' स्थिति में स्विच का कार्य क्या होता है?",
+          "choices": [
+            "यह परिपथ को पूरा करता है",
+            "यह धारा के प्रवाह की अनुमति देता है",
+            "यह परिपथ को तोड़ता है",
+            "यह धारा को बढ़ाता है"
+          ],
+          "solution": "स्विच के 'OFF' स्थिति में, परिपथ को तोड़ दिया जाता है, जिससे धारा के प्रवाह को रोक दिया जाता है। 'ON' स्थिति में, यह परिपथ को पूरा करता है। अन्य विकल्प 'ON' स्थिति में स्विच के कार्य का वर्णन करते हैं या असत्य हैं। स्विच धारा को बढ़ाता नहीं है; यह केवल धारा के प्रवाह को नियंत्रित करता है।",
+          "imageAlt": "एक परिपथ आरेख जिसमें 'OFF' स्थिति में एक स्विच दिखाया गया है, जो दो नोड्स के बीच खुले स्विच के रूप में दर्शाया गया है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्किटमध्ये 'OFF' अवस्थेत स्विचचे कार्य काय आहे?",
+          "choices": [
+            "ते सर्किट पूर्ण करते",
+            "ते विद्युतप्रवाह अनुमती देते",
+            "ते सर्किट तोडते",
+            "ते विद्युतप्रवाह वाढवते"
+          ],
+          "solution": "स्विचचे 'OFF' अवस्थेत, सर्किट तोडते, विद्युतप्रवाह रोखते. 'ON' अवस्थेत, ते सर्किट पूर्ण करते. इतर विकल्प स्विचच्या 'ON' अवस्थेचे कार्य वर्णन करतात किंवा अयोग्य आहेत. स्विच विद्युतप्रवाह वाढवत नाही, तर तो विद्युतप्रवाहाच्या प्रवाहाचे नियंत्रण करतो.",
+          "imageAlt": "एक सर्किट डायग्राम ज्यात स्विच 'OFF' अवस्थेत दाखवले गेले आहे, जे दोन नोडमध्ये खुला स्विच दर्शवते.",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circuit diagram showing a switch in the 'OFF' position, represented as an open switch between two nodes.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 6,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "switchOpen",
+              "from": "n1",
+              "to": "n2",
+              "label": "switch"
+            }
+          ]
+        },
+        "labels": {
+          "switch": {
+            "en": "switch",
+            "hi": "स्विच",
+            "mr": "स्विच"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Describes the function of a switch in the 'ON' position",
+        "Describes the function of a switch in the 'ON' position",
+        null,
+        "Incorrectly assumes that a switch increases current"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a switch in the 'OFF' position breaks the circuit. The reasoning matches the correct understanding of switch function and the misconceptions are valid.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.6 Electric switch"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.3 Circuit Diagrams"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a circuit, if the positive terminal of the battery is connected to the negative terminal of an LED, will the LED glow?",
+      "choices": [
+        "Yes, it will glow",
+        "No, it will not glow",
+        "It depends on the battery type",
+        "It depends on the wire material"
+      ],
+      "answerIndex": 1,
+      "solution": "The LED will not glow if the positive terminal of the battery is connected to the negative terminal of the LED. LEDs allow current to flow in only one direction, so the connection must be correct for them to function.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सर्किट में, यदि बैटरी के धनात्मक टर्मिनल को एलईडी के ऋणात्मक टर्मिनल से जोड़ा जाता है, तो क्या एलईडी जलेगा?",
+          "choices": [
+            "हाँ, यह जलेगा",
+            "नहीं, यह नहीं जलेगा",
+            "यह बैटरी के प्रकार पर निर्भर करता है",
+            "यह तार के सामग्री पर निर्भर करता है"
+          ],
+          "solution": "यदि बैटरी के धनात्मक टर्मिनल को एलईडी के ऋणात्मक टर्मिनल से जोड़ा जाता है, तो एलईडी नहीं जलेगा। एलईडी केवल एक दिशा में धारा प्रवाहित होने की अनुमति देती है, इसलिए उनके कार्य करने के लिए सही जुड़ाव आवश्यक है।",
+          "imageAlt": "एक सर्किट जिसमें बैटरी और एक तार जिसे एलईडी के रूप में चिह्नित किया गया है, विपरीत दिशा में जुड़ा हुआ है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्किटमध्ये, बॅटरीच्या धनात्मक टर्मिनलला एलईडीच्या ऋणात्मक टर्मिनलशी जोडले गेल्यास, एलईडी जळेल का?",
+          "choices": [
+            "होय, तो जळेल",
+            "नाही, तो जळणार नाही",
+            "ते बॅटरीच्या प्रकारावर अवलंबून असते",
+            "ते तारेच्या सामग्रीवर अवलंबून असते"
+          ],
+          "solution": "जेव्हा बॅटरीच्या धनात्मक टर्मिनलला एलईडीच्या ऋणात्मक टर्मिनलशी जोडले जाते, तेव्हा एलईडी जळणार नाही. एलईडीमध्ये विद्युत प्रवाह केवळ एका दिशेने वाहू शकतो, म्हणून त्यांच्या कार्यासाठी जोडणी योग्य असणे आवश्यक आहे.",
+          "imageAlt": "एक सर्किट ज्यामध्ये बॅटरी आणि तार जोडलेली आहे जी एलईडी दर्शवते, जी उलट जोडलेली आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electrical components.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circuit with a battery and a wire labeled as LED, connected in reverse.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 6,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "battery",
+              "from": "n1",
+              "to": "n2",
+              "label": "B",
+              "value": {
+                "value": 1.5,
+                "unit": "V"
+              }
+            },
+            {
+              "type": "wire",
+              "from": "n2",
+              "to": "n1",
+              "label": "LED"
+            }
+          ]
+        },
+        "labels": {
+          "B": {
+            "en": "Battery"
+          },
+          "LED": {
+            "en": "LED",
+            "hi": "एलईडी",
+            "mr": "एलईडी"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Believes LEDs work in both directions",
+        null,
+        "Thinks the battery type affects the LED's glow",
+        "Thinks the wire material is the main factor"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 1, as LEDs are unidirectional devices and will not conduct current if connected in reverse.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a circuit, if the wires are covered with plastic, what is the main purpose of the plastic?",
+      "choices": [
+        "To increase the current flow",
+        "To make the wires look good",
+        "To prevent electric shocks",
+        "To reduce the resistance of the wires"
+      ],
+      "answerIndex": 2,
+      "solution": "The main purpose of the plastic covering is to prevent electric shocks by acting as an insulator. A student who misunderstands the function of insulators might think it increases current flow. A student who is focused on appearance might choose the option about making the wires look good. A student who thinks insulators reduce resistance might choose the last option.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक सर्किट में, यदि तारों को प्लास्टिक से ढक दिया जाए, तो प्लास्टिक का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "धारा के प्रवाह को बढ़ाना",
+            "तारों को अच्छा दिखाना",
+            "विद्युत झटका रोकना",
+            "तारों के प्रतिरोध को कम करना"
+          ],
+          "solution": "प्लास्टिक के आवरण का मुख्य उद्देश्य विद्युत झटका रोकना होता है क्योंकि यह एक विद्युत रोधक के रूप में कार्य करता है। एक छात्र जो विद्युत रोधक के कार्य को गलत समझता है, वह धारा के प्रवाह को बढ़ाने के विकल्प को चुन सकता है। एक छात्र जो बाहरी दिखावे पर ध्यान केंद्रित करता है, तारों को अच्छा दिखाने के विकल्प को चुन सकता है। एक छात्र जो सोचता है कि विद्युत रोधक प्रतिरोध कम करता है, वह अंतिम विकल्प को चुन सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms like 'विद्युत रोधक' (insulator) are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सर्किटमध्ये, जर तारांच्या वर बिल्ला असेल, तर बिल्ल्याचा मुख्य उद्देश काय असतो?",
+          "choices": [
+            "विद्युत प्रवाह वाढवणे",
+            "तारांना चांगले दिसणे",
+            "विद्युत झटके टाळणे",
+            "तारांचा प्रतिरोध कमी करणे"
+          ],
+          "solution": "बिल्ल्याचा मुख्य उद्देश विद्युत झटके टाळणे आहे, जेणेकरून तो विद्युत अवाहक म्हणून कार्य करतो. अवाहकांच्या कार्याची चुकीची समज असलेला विद्यार्थी तो प्रवाह वाढवतो असे समजू शकतो. बाह्य दृश्यावर लक्ष केंद्रित करणारा विद्यार्थी तारांना चांगले दिसण्याच्या पर्यायाला निवडू शकतो. अवाहकांचा प्रतिरोध कमी करतात असे वाटणारा विद्यार्थी शेवटच्या पर्यायाला निवडू शकतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'अवाहक' for 'insulator'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks insulators increase current flow",
+        "thinks insulators are for appearance",
+        null,
+        "thinks insulators reduce resistance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible misconceptions as distractors. The reasoning aligns with standard science concepts about insulation.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A circuit is set up with a battery, a switch, and a lamp. When the switch is closed, the lamp glows. What happens if the switch is opened?",
+      "choices": [
+        "The lamp continues to glow",
+        "The lamp glows brighter",
+        "The lamp stops glowing",
+        "The lamp flickers"
+      ],
+      "answerIndex": 2,
+      "solution": "When the switch is opened, the circuit is broken, and current stops flowing, so the lamp stops glowing. The other options are incorrect. The lamp does not continue to glow if the circuit is broken, it does not glow brighter, and it does not flicker without a specific reason like fluctuating current.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिपथ में बैटरी, स्विच और एक लैंप को लगाया गया है। जब स्विच बंद किया जाता है, तो लैंप जलता है। यदि स्विच खोला जाता है, तो क्या होता है?",
+          "choices": [
+            "लैंप जलता रहता है",
+            "लैंप अधिक तेज जलता है",
+            "लैंप बुझ जाता है",
+            "लैंप झिलमिलाता है"
+          ],
+          "solution": "जब स्विच खोला जाता है, तो परिपथ टूट जाता है और धारा बंद हो जाती है, इसलिए लैंप बुझ जाता है। अन्य विकल्प गलत हैं। परिपथ टूटे होने पर लैंप जलता नहीं रहता है, यह अधिक तेज नहीं जलता है और धारा में उतार-चढ़ाव के कारण बिना किसी विशिष्ट कारण के झिलमिलाता नहीं है।",
+          "imageAlt": "एक परिपथ में बैटरी, बंद स्विच और एक लैंप एक लूप में जुड़े हुए हैं।",
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक विद्युत परिपथ बॅटरी, स्विच आणि एका दिव्यासह तयार केला गेला आहे. जेव्हा स्विच बंद केला जातो तेव्हा दिवा जळतो. जेव्हा स्विच खाली घेतला जातो तेव्हा काय होते?",
+          "choices": [
+            "दिवा सतत जळत राहतो",
+            "दिवा जास्त जळतो",
+            "दिवा जळणे बंद करतो",
+            "दिवा झपाटा मारतो"
+          ],
+          "solution": "जेव्हा स्विच खाली घेतला जातो तेव्हा परिपथ तुटतो आणि विद्युत प्रवाह थांबतो, म्हणून दिवा जळणे बंद करतो. इतर विकल्प चुकीचे आहेत. परिपथ तुटल्यास दिवा सतत जळत राहत नाही, तो जास्त जळत नाही आणि विशिष्ट कारणामुळे विद्युत प्रवाहात अस्थिरता नसल्यास दिवा झपाटा मारत नाही.",
+          "imageAlt": "एक परिपथ ज्यात बॅटरी, बंद स्विच आणि एका दिव्याचा संलग्नन एका वृत्ताकार मार्गात आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electrical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circuit with a battery, a closed switch, and a lamp connected in a loop.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 1,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 4,
+              "y": 4
+            },
+            {
+              "id": "n3",
+              "x": 7,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "battery",
+              "from": "n1",
+              "to": "n2",
+              "label": "battery",
+              "value": {
+                "value": 9,
+                "unit": "V"
+              }
+            },
+            {
+              "type": "switchClosed",
+              "from": "n2",
+              "to": "n3",
+              "label": "switch",
+              "value": {
+                "value": 0,
+                "unit": "ohm"
+              }
+            },
+            {
+              "type": "bulb",
+              "from": "n3",
+              "to": "n1",
+              "label": "lamp",
+              "value": {
+                "value": 60,
+                "unit": "W"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "battery": {
+            "en": "battery",
+            "hi": "बैटरी",
+            "mr": "बॅटरी"
+          },
+          "switch": {
+            "en": "switch",
+            "hi": "स्विच",
+            "mr": "स्विच"
+          },
+          "lamp": {
+            "en": "lamp",
+            "hi": "लैंप",
+            "mr": "दिवा"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Incorrectly assumes the circuit remains closed",
+        "Incorrectly assumes the lamp is affected by the switch in a way that increases brightness",
+        null,
+        "Incorrectly assumes the lamp is affected by the switch in a way that causes flickering"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and realistic misconceptions for the distractors. The solution correctly explains that opening the switch breaks the circuit, stopping current flow and the lamp's glow.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.6 Electric switch"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.3 Circuit Diagrams"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to connect cells in the correct order in a torchlight?",
+      "choices": [
+        "To ensure the circuit is complete",
+        "To increase the temperature of the lamp",
+        "To increase the current",
+        "To ensure the battery is not drained quickly"
+      ],
+      "answerIndex": 0,
+      "solution": "To ensure the circuit is complete, the cells must be connected in the correct order so that electric current can flow continuously through the torchlight. Increasing temperature, current, or preventing battery drainage are not direct results of the correct cell order in a circuit.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "टॉर्चलाइट में सेलों को सही क्रम में क्यों जोड़ना आवश्यक है?",
+          "choices": [
+            "सर्किट पूरा हो जाए",
+            "लैंप के तापमान में वृद्धि करें",
+            "धारा में वृद्धि करें",
+            "सुनिश्चित करें कि बैटरी जल्दी खराब न हो"
+          ],
+          "solution": "सर्किट पूरा हो जाए, सेलों को सही क्रम में जोड़ा जाना चाहिए ताकि टॉर्चलाइट में बिजली की धारा लगातार प्रवाहित हो सके। लैंप के तापमान में वृद्धि, धारा में वृद्धि या बैटरी के जल्दी खराब होने से रोकना सर्किट में सेलों के सही क्रम के सीधे परिणाम नहीं हैं।",
+          "imageAlt": "एक टॉर्चलाइट का सर्किट आरेख जिसमें बैटरी, स्विच और लैंप एक बंद लूप में जुड़े हुए हैं।",
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "टॉर्चलाइटमध्ये सेल्स योग्य क्रमाने जोडले जाणे का महत्वाचे आहे?",
+          "choices": [
+            "सर्किट पूर्ण करण्यासाठी",
+            "लॅम्पची तापमान वाढवण्यासाठी",
+            "विद्युत प्रवाह वाढवण्यासाठी",
+            "बॅटरी जलद खाली पडू नये यासाठी"
+          ],
+          "solution": "सर्किट पूर्ण करण्यासाठी, सेल्स योग्य क्रमाने जोडले जातात जेणेकरून टॉर्चलाइटमध्ये विद्युत प्रवाह अविच्छिन्न वाहू शकेल. लॅम्पचे तापमान वाढवणे, प्रवाह वाढवणे किंवा बॅटरी जलद खाली पडू नये हे सर्किटमध्ये सेल्स योग्य क्रमाने जोडल्यामुळे थेट परिणाम नाहीत.",
+          "imageAlt": "टॉर्चलाइटचे एक सर्किट आरेखन ज्यामध्ये बॅटरी, स्विच आणि लॅम्प एका बंद लूपमध्ये जोडले आहेत.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for electrical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circuit diagram of a torchlight with a battery, switch, and lamp connected in a closed loop.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 6,
+              "y": 4
+            },
+            {
+              "id": "n3",
+              "x": 10,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "battery",
+              "from": "n1",
+              "to": "n2",
+              "label": "battery"
+            },
+            {
+              "type": "switchClosed",
+              "from": "n2",
+              "to": "n3",
+              "label": "switch"
+            },
+            {
+              "type": "bulb",
+              "from": "n3",
+              "to": "n1",
+              "label": "lamp"
+            }
+          ]
+        },
+        "labels": {
+          "battery": {
+            "en": "battery",
+            "hi": "बैटरी",
+            "mr": "बॅटरी"
+          },
+          "switch": {
+            "en": "switch",
+            "hi": "स्विच",
+            "mr": "स्विच"
+          },
+          "lamp": {
+            "en": "lamp",
+            "hi": "लैंप",
+            "mr": "लॅम्प"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Believes that correct order affects lamp temperature rather than circuit continuity",
+        "A student might think that correct order affects current strength instead of circuit completion",
+        "students may think incorrect wiring affects battery life instead of circuit completion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the primary purpose of connecting cells in the correct order is to ensure the circuit is complete. The other options reflect common misconceptions about the effects of cell orientation on temperature, current, and battery life, which are not supported by the context.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.1 A Torchlight"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.1 Electric cell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.2 Battery"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a copper wire and a nichrome wire of the same length and thickness are connected in a circuit, which wire will cause more heat to be produced?",
+      "choices": [
+        "Copper wire",
+        "Nichrome wire",
+        "Both will produce the same heat",
+        "Cannot be determined"
+      ],
+      "answerIndex": 1,
+      "solution": "Nichrome wire will produce more heat because it has a higher resistance than copper. Higher resistance leads to more energy being converted into heat when current flows through the wire. Copper, having lower resistance, will produce less heat under the same conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक तांबे के तार और निक्रोम के तार, जिनकी लंबाई और मोटाई समान है, एक परिपथ में जुड़े हुए हैं, तो कौन-सा तार अधिक गर्मी उत्पन्न करेगा?",
+          "choices": [
+            "तांबे का तार",
+            "निक्रोम का तार",
+            "दोनों एक ही गर्मी उत्पन्न करेंगे",
+            "निर्धारित नहीं किया जा सकता"
+          ],
+          "solution": "निक्रोम का तार अधिक गर्मी उत्पन्न करेगा क्योंकि इसका प्रतिरोध तांबे की तुलना में अधिक होता है। जब धारा तार के माध्यम से प्रवाहित होती है, तो अधिक प्रतिरोध के कारण अधिक ऊर्जा गर्मी में परिवर्तित हो जाती है। तांबे का प्रतिरोध कम होने के कारण इसके द्वारा उत्पन्न गर्मी कम होगी।",
+          "imageAlt": "एक परिपथ में बैटरी और दो तार, जिनमें एक 'तांबे का तार' और दूसरा 'निक्रोम का तार' लेबल किया गया है, दोनों समांतर में जुड़े हुए हैं।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कॉपरचा तार आणि निक्रोमचा तार जास्तीत जास्त लांबी आणि मोठेपणाचा एकसारखा असेल, तर त्यांना एका परिपथात जोडल्यास, कोणता तार जास्त उष्णता उत्पन्न करेल?",
+          "choices": [
+            "कॉपर तार",
+            "निक्रोम तार",
+            "दोन्ही एकसारखी उष्णता उत्पन्न करतील",
+            "निश्चित करता येणार नाही"
+          ],
+          "solution": "निक्रोम तार जास्त उष्णता उत्पन्न करेल कारण त्याचा प्रतिरोध कॉपरपेक्षा जास्त असतो. विद्युत प्रवाह तारामार्गे वाहत असताना जास्त प्रतिरोध उष्णतेमध्ये अधिक ऊर्जा रूपांतरित करतो. एकसारख्या परिस्थितीत कॉपर जास्त प्रतिरोध नसल्यामुळे त्याने कमी उष्णता उत्पन्न करेल.",
+          "imageAlt": "एक परिपथ ज्यामध्ये बॅटरी आणि दोन तार आहेत, ज्यापैकी एक 'कॉपर तार' आणि दुसरा 'निक्रोम तार' असा ओळखला गेला आहे, दोन्ही समांतररूपाने जोडलेले आहेत.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'प्रतिरोध' (resistance) which are standard in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A circuit with a battery and two wires, one labeled 'Copper wire' and the other labeled 'Nichrome wire', both connected in parallel.",
+      "figure": {
+        "kind": "circuit",
+        "spec": {
+          "nodes": [
+            {
+              "id": "n1",
+              "x": 2,
+              "y": 4
+            },
+            {
+              "id": "n2",
+              "x": 6,
+              "y": 4
+            }
+          ],
+          "parts": [
+            {
+              "type": "battery",
+              "from": "n1",
+              "to": "n2",
+              "label": "B",
+              "value": {
+                "value": 9,
+                "unit": "V"
+              }
+            },
+            {
+              "type": "wire",
+              "from": "n2",
+              "to": "n1",
+              "label": "Copper",
+              "value": {
+                "value": 0.1,
+                "unit": "ohm"
+              }
+            },
+            {
+              "type": "wire",
+              "from": "n2",
+              "to": "n1",
+              "label": "Nichrome",
+              "value": {
+                "value": 1.1,
+                "unit": "ohm"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "Copper": {
+            "en": "Copper wire",
+            "hi": "तांबे का तार",
+            "mr": "कॉपर तार"
+          },
+          "Nichrome": {
+            "en": "Nichrome wire",
+            "hi": "निक्रोम का तार",
+            "mr": "निक्रोम तार"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Thinks copper has higher resistance",
+        null,
+        "Believes resistance does not affect heat production",
+        "Thinks the material has no impact on heat"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound as it correctly identifies that higher resistance leads to more heat production. The reasoning aligns with the physics of electrical resistance and power dissipation.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 11,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 12,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 13,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.4 Electrical Conductors and Insulators",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If an incandescent lamp is connected in a circuit with a single cell, and it glows, what can be concluded about the circuit?",
+      "choices": [
+        "The circuit is incomplete",
+        "The circuit is complete and allows current to flow",
+        "The circuit has a broken filament",
+        "The circuit has a short circuit"
+      ],
+      "answerIndex": 1,
+      "solution": "If the incandescent lamp glows, it indicates that the circuit is complete and current is flowing through the filament, causing it to emit light. An incomplete circuit or a broken filament would prevent current from flowing, so the lamp would not glow. A short circuit would bypass the lamp, also preventing it from glowing.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बल्ब एक सेल के साथ एक परिपथ में जुड़ा हुआ है और यह चमकता है, तो परिपथ के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "परिपथ अपूर्ण है",
+            "परिपथ पूर्ण है और धारा के प्रवाह की अनुमति देता है",
+            "परिपथ में तंतु टूट गया है",
+            "परिपथ में लघुपथ है"
+          ],
+          "solution": "यदि बल्ब चमकता है, तो यह दर्शाता है कि परिपथ पूर्ण है और धारा तंतु से होकर प्रवाहित हो रही है, जिससे यह प्रकाश उत्पन्न करता है। अपूर्ण परिपथ या टूटा तंतु धारा के प्रवाह को रोक देगा, इसलिए बल्ब चमकेगा नहीं। लघुपथ बल्ब को बाईपास कर देगा, इसलिए बल्ब चमकेगा नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका सेलसह एका अप्पाच्या दिव्याला संपर्क केला जातो आणि तो जळतो, तर विद्युत परिपथाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "परिपथ अपूर्ण आहे",
+            "परिपथ पूर्ण आहे आणि विद्युत प्रवाह देत आहे",
+            "परिपथात तापलेला तार तुटलेला आहे",
+            "परिपथात लघुपरिपथ आहे"
+          ],
+          "solution": "जर अप्पाच्या दिव्याला जळत असेल तर त्याचा अर्थ असा आहे की परिपथ पूर्ण आहे आणि विद्युत प्रवाह तारामधून वाहत आहे, ज्यामुळे तो जळतो. अपूर्ण परिपथ किंवा तापलेला तार तुटलेला असल्यास विद्युत प्रवाह रोखला जाईल, म्हणून दिवा जळणार नाही. लघुपरिपथ दिव्याला टाळून जाईल, ज्यामुळे दिवा जळणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the lamp glows even in an incomplete circuit",
+        null,
+        "Confuses a broken filament with a glowing lamp",
+        "Assumes a short circuit would allow the lamp to glow"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a glowing lamp indicates a complete circuit allowing current to flow. The other options describe conditions where the lamp would not glow, and the author's reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.3 Electric lamp"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.4 Making an electric lamp glow using an",
+            "electric cell or battery"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu103.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Electricity: Circuits and their Components",
+            "3.2 A Simple Electrical Circuit",
+            "3.2.5 An electrical circuit"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T16:39:30.051Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

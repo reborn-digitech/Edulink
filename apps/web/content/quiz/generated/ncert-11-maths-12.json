@@ -1232,6 +1232,748 @@
       "generatedAt": "2026-10-23T03:55:41.865Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the derivative of the function f(x) = 6x^3 - x^2 + x?",
+      "choices": [
+        "18x^2 - 2x + 1",
+        "18x^2 - x + 1",
+        "6x^2 - 2x + 1",
+        "18x^2 - 2x + x"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of 6x^3 is 18x^2, the derivative of -x^2 is -2x, and the derivative of x is 1. Adding these together gives 18x^2 - 2x + 1. The option '18x^2 - 2x + 1' is correct. The other options incorrectly combine terms, such as adding x instead of 1, or not correctly calculating the coefficients.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = 6x^3 - x^2 + x का अवकलज क्या है?",
+          "choices": [
+            "18x^2 - 2x + 1",
+            "18x^2 - x + 1",
+            "6x^2 - 2x + 1",
+            "18x^2 - 2x + x"
+          ],
+          "solution": "6x^3 का अवकलज 18x^2 है, -x^2 का अवकलज -2x है, और x का अवकलज 1 है। इन्हें जोड़ने पर 18x^2 - 2x + 1 प्राप्त होता है। विकल्प '18x^2 - 2x + 1' सही है। अन्य विकल्प गलत रूप से टर्म को जोड़ते हैं, जैसे x के स्थान पर 1 को जोड़ते हैं, या गुणांक सही से निकालते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = 6x^3 - x^2 + x चा व्युत्पन्न किती आहे?",
+          "choices": [
+            "18x^2 - 2x + 1",
+            "18x^2 - x + 1",
+            "6x^2 - 2x + 1",
+            "18x^2 - 2x + x"
+          ],
+          "solution": "6x^3 चा व्युत्पन्न 18x^2 आहे, -x^2 चा व्युत्पन्न -2x आहे आणि x चा व्युत्पन्न 1 आहे. यांना एकत्र केल्यास 18x^2 - 2x + 1 मिळतो. '18x^2 - 2x + 1' या विकल्पाचा उत्तर बरोबर आहे. इतर विकल्पांमध्ये अशी चूक आहे की x च्या जागी 1 जोडले गेले आहे, किंवा सहगुणक चुकीचे गणले गेले आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the derivative of x with x",
+        "Confuses the coefficient of x^2 with -1",
+        "Confuses the derivative of x with x"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the author's key. The correct derivative is 18x^2 - 2x + 1, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 15,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 16,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 17,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the derivative of the function f(x) = x + x^2 + x^3 + ... + x^50 at x = 1?",
+      "choices": [
+        "1250",
+        "1275",
+        "1200",
+        "1300"
+      ],
+      "answerIndex": 1,
+      "solution": "The derivative of f(x) is 1 + 2x + 3x^2 + ... + 50x^49. At x = 1, this becomes 1 + 2 + 3 + ... + 50. The sum of the first 50 natural numbers is (50 × 51)/2 = 1275. The correct answer is 1275. The option '1250' is incorrect because it uses the wrong formula. The option '1200' and '1300' are also incorrect because they do not match the correct sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = x + x^2 + x^3 + ... + x^50 का x = 1 पर अवकलज क्या है?",
+          "choices": [
+            "1250",
+            "1275",
+            "1200",
+            "1300"
+          ],
+          "solution": "f(x) का अवकलज 1 + 2x + 3x^2 + ... + 50x^49 है। x = 1 पर, यह 1 + 2 + 3 + ... + 50 बन जाता है। पहले 50 प्राकृत संख्याओं का योग (50 × 51)/2 = 1275 है। सही उत्तर 1275 है। विकल्प '1250' गलत सूत्र का उपयोग करता है। '1200' और '1300' विकल्प भी गलत हैं क्योंकि वे सही योग के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = x + x^2 + x^3 + ... + x^50 चा x = 1 वर अवकलज किती आहे?",
+          "choices": [
+            "1250",
+            "1275",
+            "1200",
+            "1300"
+          ],
+          "solution": "f(x) चा अवकलज 1 + 2x + 3x^2 + ... + 50x^49 आहे. x = 1 वर, हे 1 + 2 + 3 + ... + 50 असते. पहिल्या 50 प्राकृतिक संख्यांची बेरीज (50 × 51)/2 = 1275 आहे. योग्य उत्तर 1275 आहे. '1250' अयोग्य आहे कारण त्यात चुकीचा सूत्र वापरला गेला आहे. '1200' आणि '1300' देखील अयोग्य आहेत कारण ते योग्य बेरीज नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for calculus concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates the sum as 50 × 25",
+        null,
+        "Calculates the sum as 50 × 24",
+        "Calculates the sum as 50 × 26"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly computes the derivative and evaluates it at x = 1, then computes the sum of the first 50 natural numbers using the correct formula. The reasoning for the distractors is based on plausible arithmetic errors.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 15,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 16,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 17,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the derivative of the function f(x) = cos(x + a)?",
+      "choices": [
+        "-sin(x + a)",
+        "sin(x + a)",
+        "cos(x + a)",
+        "-cos(x + a)"
+      ],
+      "answerIndex": 0,
+      "solution": "The derivative of cos(x + a) with respect to x is -sin(x + a), using the chain rule. The first option is correct. The second option is incorrect because the derivative of cosine is negative sine. The third option is incorrect because it is the original function. The fourth option is incorrect because it is the negative of the correct answer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "फलन f(x) = cos(x + a) का अवकलज क्या है?",
+          "choices": [
+            "-sin(x + a)",
+            "sin(x + a)",
+            "cos(x + a)",
+            "-cos(x + a)"
+          ],
+          "solution": "cos(x + a) का x के सापेक्ष अवकलज -sin(x + a) होता है, जिसमें शृंखला नियम का उपयोग किया गया है। पहला विकल्प सही है। दूसरा विकल्प गलत है क्योंकि कोसाइन का अवकलज ऋणात्मक साइन होता है। तीसरा विकल्प गलत है क्योंकि यह मूल फलन है। चौथा विकल्प गलत है क्योंकि यह सही उत्तर के ऋणात्मक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "फंक्शन f(x) = cos(x + a) चा व्युत्पन्न किती आहे?",
+          "choices": [
+            "-sin(x + a)",
+            "sin(x + a)",
+            "cos(x + a)",
+            "-cos(x + a)"
+          ],
+          "solution": "x च्या संदर्भात cos(x + a) चा व्युत्पन्न -sin(x + a) आहे, चेन नियम वापरून. पहिला विकल्प बरोबर आहे. दुसरा विकल्प चुकीचा आहे कारण कोसाईनचा व्युत्पन्न नकारात्मक साईन असतो. तिसरा विकल्प चुकीचा आहे कारण तो मूळ फंक्शन आहे. चौथा विकल्प चुकीचा आहे कारण तो योग्य उत्तराचा नकार आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the derivative of sine and cosine",
+        "Fails to apply the chain rule",
+        "Fails to apply the derivative of cosine correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is -sin(x + a), and the author's solution is accurate. The reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 18,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 19,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the case of a rational function, what happens if the denominator is zero at a point?",
+      "choices": [
+        "The limit is undefined",
+        "The limit is the value of the denominator",
+        "The limit is zero",
+        "The limit is infinity"
+      ],
+      "answerIndex": 0,
+      "solution": "If the denominator of a rational function is zero at a point and the numerator is not zero, the function is undefined there, making the limit undefined. The limit being infinity is not always true because it depends on the behavior from both sides. The other options do not reflect the mathematical reality of division by zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परिमेय फलन के मामले में, एक बिंदु पर हर शून्य होने पर क्या होता है?",
+          "choices": [
+            "सीमा अपरिभाषित होती है",
+            "सीमा हर के मान के बराबर होती है",
+            "सीमा शून्य होती है",
+            "सीमा अनंत होती है"
+          ],
+          "solution": "यदि एक परिमेय फलन के हर एक बिंदु पर शून्य होता है और अंश शून्य नहीं होता है, तो फलन वहां अपरिभाषित होता है, जिसके कारण सीमा अपरिभाषित होती है। सीमा के अनंत होने का अर्थ हमेशा सही नहीं होता क्योंकि यह दोनों ओर के व्यवहार पर निर्भर करता है। अन्य विकल्प शून्य से विभाजन के गणितीय वास्तविकता को प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options and the solution are correctly translated and maintain their mathematical validity.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अपरिमेय फलनाच्या बाबतीत, एखाद्या बिंदूवर छेदक शून्य असल्यास काय होते?",
+          "choices": [
+            "सीमा अअनिश्चित आहे",
+            "सीमा छेदकाचा मूल्य आहे",
+            "सीमा शून्य आहे",
+            "सीमा अनंत आहे"
+          ],
+          "solution": "जर अपरिमेय फलनाचा छेदक एखाद्या बिंदूवर शून्य असेल आणि अंश शून्य नसेल तर फलन त्या बिंदूवर अअनिश्चित असते, ज्यामुळे सीमा अअनिश्चित असते. सीमा अनंत असणे नेहमी खरे नसते कारण ते दोन्ही बाजूंच्या वर्तनावर अवलंबून असते. इतर विकल्प संख्याशास्त्रातील शून्याने भागण्याच्या वास्तवाला प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for 'rational function' and 'limit'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students sometimes confuse the roles of numerator and denominator in limit evaluation",
+        "Confuses the case where the numerator is zero.",
+        "Incorrectly assumes the limit is zero in all cases.', "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the limit is undefined when the denominator is zero and the numerator is non-zero. The author's solution and reasoning are accurate, and the misconceptions listed for the wrong options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the limit of a function at a point is not equal to the function value at that point, what can be concluded?",
+      "choices": [
+        "The function is discontinuous at that point",
+        "The function is continuous at that point",
+        "The function is not differentiable at that point",
+        "The function has a vertical asymptote at that point"
+      ],
+      "answerIndex": 0,
+      "solution": "If the limit of a function at a point is not equal to the function's value at that point, the function cannot be continuous there, as continuity requires the limit and function value to be equal. The other options are not necessarily true, as a function can be differentiable at a point even if it has a removable discontinuity, and a vertical asymptote is unrelated to this specific condition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी फलन का एक बिंदु पर सीमा उस बिंदु पर फलन के मान के बराबर नहीं है, तो क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "फलन उस बिंदु पर असंतत है",
+            "फलन उस बिंदु पर संतत है",
+            "फलन उस बिंदु पर अवकलनीय नहीं है",
+            "फलन के उस बिंदु पर लंब असीमांत है"
+          ],
+          "solution": "यदि किसी फलन की एक बिंदु पर सीमा उस बिंदु पर फलन के मान के बराबर नहीं है, तो फलन उस बिंदु पर संतत नहीं हो सकता है, क्योंकि संततता के लिए सीमा और फलन के मान के बराबर होना आवश्यक है। अन्य विकल्प आवश्यक रूप से सत्य नहीं हैं, क्योंकि किसी फलन के एक बिंदु पर अवकलनीय हो सकता है भले ही उसके पास एक दूर की असंततता हो, और एक लंब असीमांत इस विशिष्ट स्थिति से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are standard in Hindi math textbooks, and the correct answer remains option (1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बिंदूवर एका फलनाचा सीमा त्या बिंदूवरील फलन मूल्यास समान नसल्यास काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "फलन त्या बिंदूवर असंतत आहे",
+            "फलन त्या बिंदूवर संतत आहे",
+            "फलन त्या बिंदूवर अवकलनीय नाही",
+            "फलन त्या बिंदूवर उर्ध्वाधर समांतर आहे"
+          ],
+          "solution": "जर एका बिंदूवर एका फलनाची सीमा त्या बिंदूवरील फलन मूल्यास समान नसेल तर फलन त्या बिंदूवर संतत असू शकत नाही, कारण संतततेची आवश्यकता आहे की सीमा आणि फलन मूल्य समान असावे. इतर विकल्प आवश्यक नाहीत, कारण एका बिंदूवर फलन अवकलनीय असू शकतो जर त्याची दूर करता येणारी असंततता असेल, आणि उर्ध्वाधर समांतर हा विशिष्ट परिस्थितीशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of continuity with the existence of a limit",
+        "Students often confuse continuity with differentiability, thinking that if a function is not continuous, it cannot be differentiable.",
+        "Student mistakes the presence of a limit mismatch for a vertical asymptote"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly identifies that a mismatch between the limit and the function value at a point implies discontinuity. The author's reasoning aligns with standard calculus principles, and the misconceptions listed for the distractors are common among students.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 8,
+          "pageStart": 13,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the physical meaning of the limit of the average velocity as the time interval approaches zero?",
+      "choices": [
+        "The total distance covered",
+        "The average velocity between two points",
+        "The instantaneous velocity at a point",
+        "The rate of change of distance"
+      ],
+      "answerIndex": 2,
+      "solution": "The limit of the average velocity as the time interval approaches zero represents the velocity at a specific moment, which is defined as instantaneous velocity. Total distance covered refers to displacement over time, not velocity itself. Average velocity is calculated over a finite interval, not as the interval approaches zero. The rate of change of distance is not directly related to this concept.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समय अंतराल शून्य की ओर अग्रसर होते हुए औसत वेग के सीमा का भौतिक अर्थ क्या है?",
+          "choices": [
+            "कुल दूरी तय करना",
+            "दो बिंदुओं के बीच औसत वेग",
+            "एक बिंदु पर तात्कालिक वेग",
+            "दूरी के परिवर्तन की दर"
+          ],
+          "solution": "समय अंतराल शून्य की ओर अग्रसर होते हुए औसत वेग की सीमा एक विशिष्ट क्षण पर वेग के रूप में परिभाषित की जाती है, जिसे तात्कालिक वेग कहा जाता है। कुल दूरी तय करना विस्थापन के समय के अनुपात को संदर्भित करता है, वेग के सीधे रूप से नहीं। औसत वेग की गणना एक सीमित अंतराल पर की जाती है, जबकि अंतराल शून्य की ओर अग्रसर होता है। दूरी के परिवर्तन की दर इस अवधारणा से सीधे संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as per standard Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समय अंतराल शून्यकडे जात असताना सरासरी वेगाच्या सीमेचा भौतिक अर्थ काय आहे?",
+          "choices": [
+            "एकूण अंतर झालेले",
+            "दोन बिंदूंमधील सरासरी वेग",
+            "एका बिंदूवरील तात्काळ वेग",
+            "अंतराच्या बदलाचा दर"
+          ],
+          "solution": "समय अंतराल शून्यकडे जात असताना सरासरी वेगाच्या सीमेमुळे एका विशिष्ट क्षणावरील वेग दर्शवला जातो, ज्याला तात्काळ वेग म्हणतात. एकूण अंतर झालेले विस्थापनाच्या वेळेने विभाजित करून मिळते, वेगाचे नाही. सरासरी वेग एका मर्यादित अंतरावर गणित केला जातो, जेव्हा अंतराल शून्यकडे जात असतो तेव्हा नाही. अंतराच्या बदलाचा दर हा या संकल्पनेशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "This refers to the total distance, not the instantaneous velocity.",
+        "This refers to average velocity, not the instantaneous velocity.",
+        null,
+        "Confuses velocity with the rate of change of distance rather than displacement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the limit of average velocity as the time interval approaches zero is the instantaneous velocity at a point. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the derivative of a function f(x) is given as f'(x) = 2x + 3, what is the function f(x)?",
+      "choices": [
+        "x² + 3x + C",
+        "x² + 3x",
+        "x + 3x²",
+        "x² + 3x + 5"
+      ],
+      "answerIndex": 0,
+      "solution": "To find f(x), we integrate f'(x) = 2x + 3. The integral of 2x is x², and the integral of 3 is 3x. So, f(x) = x² + 3x + C, where C is the constant of integration. The first option includes the constant C and is correct. The second option is missing the constant. The third option is incorrect because the terms are reversed. The fourth option is incorrect because it adds an arbitrary constant instead of using C.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फलन f(x) का अवकलज f'(x) = 2x + 3 दिया गया है, तो फलन f(x) क्या है?",
+          "choices": [
+            "x² + 3x + C",
+            "x² + 3x",
+            "x + 3x²",
+            "x² + 3x + 5"
+          ],
+          "solution": "f(x) ज्ञात करने के लिए, हम f'(x) = 2x + 3 का समाकलन करते हैं। 2x का समाकलन x² होता है, और 3 का समाकलन 3x होता है। अतः f(x) = x² + 3x + C, जहाँ C समाकलन का अचर है। पहला विकल्प अचर C को शामिल करता है और सही है। दूसरा विकल्प अचर को छोड़ देता है। तीसरा विकल्प गलत है क्योंकि पदों के क्रम उलट गए हैं। चौथा विकल्प अचर C के स्थान पर एक अर्हत अचर जोड़ देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका फंक्शन f(x) चा व्युत्पन्न f'(x) = 2x + 3 असेल, तर फंक्शन f(x) काय आहे?",
+          "choices": [
+            "x² + 3x + C",
+            "x² + 3x",
+            "x + 3x²",
+            "x² + 3x + 5"
+          ],
+          "solution": "f(x) शोधण्यासाठी, आम्ही f'(x) = 2x + 3 चा समाकलन करतो. 2x चा समाकलन x² असतो, आणि 3 चा समाकलन 3x असतो. म्हणून, f(x) = x² + 3x + C, जेथे C समाकलनाचा स्थिरांक आहे. पहिला विकल्प स्थिरांक C सह असून बरोबर आहे. दुसरा विकल्प स्थिरांक विसरलेला आहे. तिसरा विकल्प अयोग्य आहे कारण विषय उलटले आहेत. चौथा विकल्प अयोग्य आहे कारण तो C च्या बदल्यात एखादा अनियमित स्थिरांक जोडतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Forgets the constant of integration",
+        "Fails to integrate correctly",
+        "Confuses the order of terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The integral of 2x + 3 is x² + 3x + C, making option 0 the correct answer. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 18,
+          "pageStart": 37,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 19,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the slope of a tangent to a curve at any point (x, y) is three times the slope of a line connecting the point to the origin, what is the differential equation of the curve?",
+      "choices": [
+        "dy/dx = 3x/y",
+        "dy/dx = y/x",
+        "dy/dx = 3y/x",
+        "dy/dx = 3x"
+      ],
+      "answerIndex": 2,
+      "solution": "The slope of a line connecting a point (x, y) to the origin is calculated as y divided by x. Since the tangent's slope is three times this, the differential equation becomes dy/dx = 3y/x. The option dy/dx = 3x/y incorrectly reverses the ratio of x and y. The option dy/dx = y/x represents the slope of the line to the origin, not the tangent. The option dy/dx = 3x omits the y-component entirely.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी बिंदु (x, y) पर एक वक्र के स्पर्श रेखा की ढाल मूल बिंदु से जुड़े बिंदु की रेखा की ढाल के तीन गुना है, वक्र का अवकल समीकरण क्या है?",
+          "choices": [
+            "dy/dx = 3x/y",
+            "dy/dx = y/x",
+            "dy/dx = 3y/x",
+            "dy/dx = 3x"
+          ],
+          "solution": "मूल बिंदु से जुड़े बिंदु (x, y) की रेखा की ढाल y/x के रूप में गणना की जाती है। चूंकि स्पर्श रेखा की ढाल इसके तीन गुना है, अवकल समीकरण dy/dx = 3y/x बन जाता है। विकल्प dy/dx = 3x/y में x और y के अनुपात को उलट दिया गया है। विकल्प dy/dx = y/x मूल बिंदु से जुड़ी रेखा की ढाल को दर्शाता है, न कि स्पर्श रेखा की। विकल्प dy/dx = 3x में y घटक पूरी तरह से छोड़ दिया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्याही बिंदू (x, y) वर वक्राच्या स्पर्श रेषेचा ढाल हा मूळबिंदूला जोडणाऱ्या रेषेच्या ढालाच्या तिप्पट आहे, तर वक्राचे अवकल समीकरण काय असेल?",
+          "choices": [
+            "dy/dx = 3x/y",
+            "dy/dx = y/x",
+            "dy/dx = 3y/x",
+            "dy/dx = 3x"
+          ],
+          "solution": "मूळबिंदूला जोडणाऱ्या रेषेचा ढाल y भागिले x असतो. स्पर्श रेषेचा ढाल हा त्याच्या तिप्पट असल्याने, अवकल समीकरण dy/dx = 3y/x होते. dy/dx = 3x/y हा विकल्प x आणि y च्या गुणोत्तराचा उलटा करतो. dy/dx = y/x हा विकल्प मूळबिंदूला जोडणाऱ्या रेषेचा ढाल दर्शवतो, स्पर्श रेषेचा नाही. dy/dx = 3x हा विकल्प पूर्णपणे y घटक नकारतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Reverses the ratio of x and y in the slope",
+        "Chooses the slope of the line connecting to the origin",
+        null,
+        "Ignores the y-component in the slope calculation"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the slope of the line from the origin as y/x and multiplies it by 3 to get dy/dx = 3y/x. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 9,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh112.pdf",
+          "ordinal": 11,
+          "pageStart": 22,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 12: Limits and Derivatives"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:34:41.221Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

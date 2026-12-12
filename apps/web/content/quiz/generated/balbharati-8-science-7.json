@@ -1938,6 +1938,1059 @@
       "generatedAt": "2026-10-19T09:10:45.675Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main reason for keeping sodium metal in kerosene?",
+      "choices": [
+        "To prevent it from reacting with air",
+        "To prevent it from rusting",
+        "To prevent it from reacting with moisture",
+        "To prevent it from becoming too soft"
+      ],
+      "answerIndex": 0,
+      "solution": "Sodium is a highly reactive metal that can react violently with air and moisture. Keeping it in kerosene prevents these reactions by creating a barrier. Rusting is a process that affects iron, not sodium, and kerosene does not make sodium softer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सोडियम धातु को केरोसीन में क्यों रखा जाता है?",
+          "choices": [
+            "इसके हवा के साथ प्रतिक्रिया करने से रोकने के लिए",
+            "इसके जंग लगने से रोकने के लिए",
+            "इसके नमी के साथ प्रतिक्रिया करने से रोकने के लिए",
+            "इसके बहुत नरम हो जाने से रोकने के लिए"
+          ],
+          "solution": "सोडियम एक अत्यधिक अभिक्रियाशील धातु है जो हवा और नमी के साथ तीव्र रूप से प्रतिक्रिया कर सकती है। इसके बाहरी परत के रूप में केरोसीन के उपयोग से इन प्रतिक्रियाओं को रोका जाता है। जंग लगना लोहे के लिए एक प्रक्रिया है, सोडियम के लिए नहीं, और केरोसीन सोडियम को नरम नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोडियम धातू खनिज तेलात का ठेवला जातो?",
+          "choices": [
+            "त्याला हवेशी प्रतिक्रिया होऊ देऊ नये",
+            "त्याला जंग लागू देऊ नये",
+            "त्याला आर्द्रतेशी प्रतिक्रिया होऊ देऊ नये",
+            "त्याला खूप मऊ होऊ देऊ नये"
+          ],
+          "solution": "सोडियम एक उच्च प्रतिक्रियाशील धातू आहे जी हवेशी आणि आर्द्रतेशी जोरदार प्रतिक्रिया करू शकते. खनिज तेलात ठेवल्याने ह्या प्रतिक्रिया रोखल्या जातात. जंग हे लोहावर घडते, सोडियमवर नाही, आणि खनिज तेल सोडियमला मऊ करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student confuses sodium's reactivity with iron's oxidation process",
+        "A student might confuse the role of kerosene with preventing moisture exposure, not realizing that sodium reacts with oxygen and water in air, not just moisture.",
+        "students may think that sodium's reactivity is related to its physical hardness rather than its chemical reactivity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as sodium reacts vigorously with air, not just moisture or rust. The reasoning in the author's solution is sound, and the misconceptions described for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A metal that can be easily cut with a knife is",
+      "choices": [
+        "Gold",
+        "Copper",
+        "Iron",
+        "Sodium"
+      ],
+      "answerIndex": 3,
+      "solution": "Sodium is a soft metal that can be easily cut with a knife, unlike gold, copper, and iron, which are harder. This is an exception to the general property of metals being hard.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक धातु जिसे चाकू से आसानी से काटा जा सकता है",
+          "choices": [
+            "सोना",
+            "तांबा",
+            "लोहा",
+            "सोडियम"
+          ],
+          "solution": "सोडियम एक नरम धातु है जिसे चाकू से आसानी से काटा जा सकता है, जबकि सोना, तांबा और लोहा कठोर होते हैं। यह धातुओं के सामान्य गुण कठोर होने के अपवाद है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक धातू जी एका चाकूने सहज कापता येते ती आहे",
+          "choices": [
+            "सोने",
+            "तांबे",
+            "लोह",
+            "सोडियम"
+          ],
+          "solution": "सोडियम एक नरम धातू आहे जी एका चाकूने सहज कापता येते, जे सोने, तांबे आणि लोहांसारख्या धातूंच्या सामान्य गुणधर्मांचा अपवाद आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes gold is soft",
+        "Confuses copper's properties with sodium's",
+        "Mistakes iron's hardness for softness",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. Sodium is indeed a soft metal that can be cut with a knife, while gold, copper, and iron are harder.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 69,
+          "pageStart": 59,
+          "pageEnd": 59,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 70,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 71,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following metals reacts with dilute acids to produce a colourless gas?",
+      "choices": [
+        "Copper",
+        "Silver",
+        "Sodium",
+        "Iron"
+      ],
+      "answerIndex": 2,
+      "solution": "Sodium is a highly reactive metal that reacts vigorously with dilute acids to produce hydrogen gas, which is colourless. Copper and silver are less reactive and do not react with dilute acids, while iron reacts but produces a less vigorous reaction and may not be as clearly colourless. The reactivity of metals determines their ability to displace hydrogen from acids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा धातु तनु अम्लों के साथ अभिक्रिया करके रंगहीन गैस उत्पन्न करता है?",
+          "choices": [
+            "तांबा",
+            "चांदी",
+            "सोडियम",
+            "लोहा"
+          ],
+          "solution": "सोडियम एक अत्यधिक क्रियाशील धातु है जो तनु अम्लों के साथ तीव्र अभिक्रिया करके हाइड्रोजन गैस उत्पन्न करता है जो रंगहीन होती है। तांबा और चांदी कम क्रियाशील होते हैं और तनु अम्लों के साथ अभिक्रिया नहीं करते, जबकि लोहा अभिक्रिया करता है लेकिन कम तीव्रता के साथ और गैस रंगहीन नहीं हो सकती। धातुओं की क्रियाशीलता अम्लों से हाइड्रोजन के विस्थापन क्षमता को निर्धारित करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता धातू दुर्बल अम्लांशी प्रतिक्रिया करून रंगहीन वायू तयार करतो?",
+          "choices": [
+            "तांबे",
+            "रूपे",
+            "सोडियम",
+            "लोह"
+          ],
+          "solution": "सोडियम हा उच्च अभिक्रियाशील धातू असून दुर्बल अम्लांशी जोरदार प्रतिक्रिया करून हायड्रोजन वायू तयार करतो, जो रंगहीन असतो. तांबे आणि रूपे अल्प अभिक्रियाशील असून दुर्बल अम्लांशी प्रतिक्रिया करत नाहीत, तर लोह प्रतिक्रिया करतो परंतु जोरदार प्रतिक्रिया न करता आणि रंगहीन वायू असल्याचे निश्चित नसते. धातूंच्या अभिक्रियाशीलतेमुळे अम्लांमधून हायड्रोजन विस्थापित करण्याची त्यांची क्षमता ठरते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reactivity of metals with nonmetals",
+        "Ignores the reactivity of sodium with acids",
+        null,
+        "Does not know the reaction of sodium with acids"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Sodium is a highly reactive metal that reacts vigorously with dilute acids to produce hydrogen gas, which is colorless. Copper and silver are less reactive and do not react with dilute acids, while iron reacts but less vigorously. The reasoning aligns with standard chemistry knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to iron when it is exposed to air and moisture?",
+      "choices": [
+        "It turns green",
+        "It becomes shiny",
+        "It forms a reddish deposit",
+        "It becomes lighter"
+      ],
+      "answerIndex": 2,
+      "solution": "Iron reacts with oxygen and moisture in the air to form a reddish deposit, which is a common form of rusting. This chemical reaction results in a flaky, iron oxide layer on the surface. The other options do not match the chemical behavior of iron under these conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लोहा हवा और नमी के संपर्क में आने पर क्या होता है?",
+          "choices": [
+            "यह हरा हो जाता है",
+            "यह चमकदार हो जाता है",
+            "यह लाल रंग का जमाव बनाता है",
+            "यह हल्का हो जाता है"
+          ],
+          "solution": "लोहा हवा और नमी के साथ अभिक्रिया करके लाल रंग का जमाव बनाता है, जो कि जंग लगने का एक सामान्य रूप है। यह रासायनिक अभिक्रिया सतह पर एक झुलसा हुआ लोहा ऑक्साइड की परत बनाती है। अन्य विकल्प इन स्थितियों में लोहे के रासायनिक व्यवहार के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लोह वायू आणि नमतेशी संपर्कात आले तर काय होते?",
+          "choices": [
+            "ते हिरवे होते",
+            "ते चमकदार होते",
+            "ते लालसर जमाव बनते",
+            "ते हलके होते"
+          ],
+          "solution": "लोह वायू आणि नमतेशी रासायनिक प्रतिक्रिया करून लालसर जमाव बनते, जो एक सामान्य रूस्टिंगचा रूप आहे. ही रासायनिक प्रतिक्रिया त्याच्या सतहावर चकचकीत लोह ऑक्साइडचा परत तयार करते. इतर विकल्प या परिस्थितीत लोहच्या रासायनिक वर्तनाशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'लालसर जमाव' (reddish deposit) and 'रूस्टिंग' (rusting), which are commonly used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the reaction of iron with copper",
+        "Ignores the effect of moisture on iron",
+        null,
+        "Does not know the product of iron corrosion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as iron forms a reddish deposit (rust) when exposed to air and moisture. The author's reasoning is accurate and matches the scientific understanding of iron corrosion.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following metals would react with dilute acids?",
+      "choices": [
+        "Gold",
+        "Silver",
+        "Iron",
+        "Copper"
+      ],
+      "answerIndex": 2,
+      "solution": "Iron is a reactive metal that can displace hydrogen from dilute acids, leading to a reaction. Gold and silver are noble metals and do not react with dilute acids under normal conditions. Copper is less reactive than iron and does not react with dilute acids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा धातु तनु अम्लों के साथ अभिक्रिया करेगा?",
+          "choices": [
+            "सोना",
+            "चांदी",
+            "लोहा",
+            "तांबा"
+          ],
+          "solution": "लोहा एक क्रियाशील धातु है जो तनु अम्लों से हाइड्रोजन को विस्थापित कर सकता है, जिसके कारण अभिक्रिया होती है। सोना और चांदी आभूषण धातुएं हैं और सामान्य परिस्थितियों में तनु अम्लों के साथ अभिक्रिया नहीं करती हैं। तांबा लोहे की तुलना में कम क्रियाशील होता है और तनु अम्लों के साथ अभिक्रिया नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता धातू दुर्बल अम्लांशी प्रतिक्रिया करेल?",
+          "choices": [
+            "सोने",
+            "रुपया",
+            "लोह",
+            "तांबे"
+          ],
+          "solution": "लोह हा प्रतिक्रियाशील धातू आहे जो दुर्बल अम्लांमधून हायड्रोजन विस्थापित करू शकतो, ज्यामुळे प्रतिक्रिया होते. सोने आणि रुपया हे नॉबल धातू आहेत आणि सामान्य परिस्थितीत दुर्बल अम्लांशी प्रतिक्रिया करत नाहीत. तांबे लोहापेक्षा कमी प्रतिक्रियाशील आहे आणि दुर्बल अम्लांशी प्रतिक्रिया करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for metals and chemical concepts. 'रुपया' is correctly used for 'silver' and 'तांबे' for 'copper'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Noble metals do not react with dilute acids",
+        "Noble metals do not react with dilute acids",
+        null,
+        "Confuses nonmetals with metals in terms of reactivity with acids"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies iron as the metal that reacts with dilute acids, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following statements is true about the reaction of metals with acids?",
+      "choices": [
+        "They do not react with acids",
+        "They produce hydrogen gas",
+        "They form basic oxides",
+        "They are not good conductors of electricity"
+      ],
+      "answerIndex": 1,
+      "solution": "Most metals react with dilute acids to produce hydrogen gas and a salt. This is a general property of metals, unlike nonmetals which do not typically react with acids in this way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन धातुओं के अम्लों के साथ अभिक्रिया के बारे में सही है?",
+          "choices": [
+            "वे अम्लों के साथ अभिक्रिया नहीं करते हैं",
+            "वे हाइड्रोजन गैस उत्पन्न करते हैं",
+            "वे क्षारीय ऑक्साइड बनाते हैं",
+            "वे विद्युत के खराब चालक होते हैं"
+          ],
+          "solution": "अधिकांश धातुएं तनु अम्लों के साथ अभिक्रिया करके हाइड्रोजन गैस और लवण उत्पन्न करती हैं। यह धातुओं का एक सामान्य गुण है, जबकि अधातुएं आमतौर पर इस प्रकार अम्लों के साथ अभिक्रिया नहीं करती हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विधान धातूंच्या अम्लांशीच्या अभिक्रियेबद्दल खरा आहे?",
+          "choices": [
+            "ते अम्लांशी अभिक्रिया करत नाहीत",
+            "ते हायड्रोजन वायू तयार करतात",
+            "ते अम्लीय ऑक्साइड तयार करतात",
+            "ते विद्युत चांगले वाहक नाहीत"
+          ],
+          "solution": "अधिकांश धातू तीव्र अम्लांशी अभिक्रिया करून हायड्रोजन वायू आणि लवण तयार करतात. हे धातूंचे सामान्य गुणधर्म आहे, जे अधातूंच्या अम्लांशी अभिक्रिया करण्याच्या प्रकारापेक्षा वेगळे असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes metals do not react with acids",
+        null,
+        "Confuses properties of nonmetals with metals",
+        "Misunderstands the nature of metal oxides"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as most metals react with acids to produce hydrogen gas. The reasoning in the author's solution is sound, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 69,
+          "pageStart": 59,
+          "pageEnd": 59,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 70,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 71,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a method to prevent corrosion of metals?",
+      "choices": [
+        "Painting the surface",
+        "Adding more oxygen",
+        "Increasing temperature",
+        "Exposing to air"
+      ],
+      "answerIndex": 0,
+      "solution": "Painting the surface prevents corrosion by forming a protective layer that blocks contact with oxygen and water, which are necessary for the chemical reactions that cause rust. Adding more oxygen would accelerate corrosion, increasing the rate of oxidation. Increasing temperature generally speeds up chemical reactions, including those that lead to corrosion. Exposing metal to air allows it to come into contact with oxygen and moisture, promoting corrosion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी धातुओं के जंग लगने से रोकने की विधि है?",
+          "choices": [
+            "सतह पर पेंट करना",
+            "अधिक ऑक्सीजन जोड़ना",
+            "तापमान बढ़ाना",
+            "हवा में छोड़ देना"
+          ],
+          "solution": "सतह पर पेंट करना जंग लगने से रोकता है क्योंकि यह सुरक्षात्मक परत बनाता है जो ऑक्सीजन और पानी के संपर्क को रोकता है, जो जंग के कारण रासायनिक अभिक्रियाओं के लिए आवश्यक हैं। अधिक ऑक्सीजन जोड़ना जंग को तेज कर देता है, ऑक्सीकरण की दर बढ़ा देता है। तापमान बढ़ाना आमतौर पर रासायनिक अभिक्रियाओं को तेज करता है, जिनमें जंग लगने की प्रक्रिया भी शामिल है। हवा में धातु को छोड़ देना इसे ऑक्सीजन और नमी के संपर्क में ला देता है, जो जंग लगने को बढ़ावा देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता धातूंच्या अपघटनाच्या रोखण्याचा विधी आहे?",
+          "choices": [
+            "पृष्ठभागावर रंग लावणे",
+            "अधिक ऑक्सीजन जोडणे",
+            "तापमान वाढवणे",
+            "हवेत उघडा ठेवणे"
+          ],
+          "solution": "पृष्ठभागावर रंग लावणे धातूंच्या अपघटनाच्या रोखण्यासाठी एक प्रकार आहे, कारण ते ऑक्सीजन आणि पाणी यांच्याशी संपर्क रोखण्यासाठी एक रक्षक परत बनवते, जे जंतू बनवण्यासाठी आवश्यक रासायनिक प्रतिक्रिया आहेत. अधिक ऑक्सीजन जोडणे अपघटन वाढवते, ऑक्सीकरणाच्या दरात वाढ होते. तापमान वाढवणे सामान्यतः रासायनिक प्रतिक्रिया वेगवान करते, ज्यामुळे अपघटन होऊ शकते. हवेत धातू उघडा ठेवणे त्याला ऑक्सीजन आणि आर्द्रतेशी संपर्क देते, जे अपघटनाला प्रोत्साहन देते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for corrosion and related concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cause of corrosion with its prevention",
+        "Ignores the effect of oxygen on corrosion",
+        "Does not understand the role of temperature in corrosion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0 (Painting the surface), as it creates a barrier against air and moisture, which are necessary for corrosion. The other options are incorrect: adding oxygen (1) would accelerate corrosion, increasing temperature (2) can speed up the reaction, and exposing to air (3) directly causes corrosion.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following metals is used in making medals and has antibacterial properties?",
+      "choices": [
+        "Copper",
+        "Silver",
+        "Gold",
+        "Iron"
+      ],
+      "answerIndex": 1,
+      "solution": "Silver is used in making medals and has antibacterial properties because it can kill bacteria and is commonly used in medical and decorative applications. Copper and iron do not have significant antibacterial effects, and gold, while used in medals, does not possess antibacterial properties.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित धातुओं में से कौन-सी धातु बर्डी बनाने में प्रयोग की जाती है और एंटीबैक्टीरियल गुण रखती है?",
+          "choices": [
+            "तांबा",
+            "चांदी",
+            "सोना",
+            "लोहा"
+          ],
+          "solution": "चांदी बर्डी बनाने में प्रयोग की जाती है और एंटीबैक्टीरियल गुण रखती है क्योंकि यह बैक्टीरिया को मार सकती है और चिकित्सा और सजावटी उपयोगों में सामान्य रूप से इसका उपयोग किया जाता है। तांबा और लोहा के पास महत्वपूर्ण एंटीबैक्टीरियल प्रभाव नहीं होते हैं और सोना, जिसका उपयोग बर्डी में किया जाता है, के पास एंटीबैक्टीरियल गुण नहीं होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used for metals and antibacterial properties.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील धातूपैकी कोणती धातू बेड़ी बनविण्यासाठी वापरली जाते आणि एंटीबॅक्टेरियल गुणधर्म असतात?",
+          "choices": [
+            "तांबे",
+            "चांदी",
+            "सोने",
+            "लोह"
+          ],
+          "solution": "चांदी बेड़ी बनविण्यासाठी वापरली जाते आणि एंटीबॅक्टेरियल गुणधर्म असतात कारण ती बॅक्टेरिया मारू शकते आणि ती चिकित्सा आणि सजावटी अनुप्रयोगांमध्ये सामान्यतः वापरली जाते. तांबे आणि लोह एंटीबॅक्टेरियल प्रभाव नाहीत, आणि सोने, बेड़ी बनविण्यासाठी वापरले जाते, परंतु एंटीबॅक्टेरियल गुणधर्म नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for metals and antibacterial properties.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the use of silver with copper",
+        null,
+        "Does not recall the antibacterial property of silver",
+        "Ignores the specific use of gold in medals"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is Silver (option 1), as it is used in making medals and has antibacterial properties. The author's reasoning is sound and aligns with scientific knowledge.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a noble metal that is used in making electronic devices?",
+      "choices": [
+        "Silver",
+        "Iron",
+        "Copper",
+        "Zinc"
+      ],
+      "answerIndex": 0,
+      "solution": "Silver is a noble metal known for its high electrical conductivity and resistance to corrosion, making it suitable for use in electronic devices. Iron, copper, and zinc are not considered noble metals and are less commonly used in such applications due to their reactivity and lower conductivity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक अक्रिय धातु है जिसका इलेक्ट्रॉनिक उपकरणों के निर्माण में उपयोग किया जाता है?",
+          "choices": [
+            "चांदी",
+            "लौह",
+            "तांबा",
+            "जिंक"
+          ],
+          "solution": "चांदी एक अक्रिय धातु है जिसकी उच्च विद्युत चालकता और अम्लों से प्रतिरोध के कारण इसका उपयोग इलेक्ट्रॉनिक उपकरणों में किया जाता है। लौह, तांबा और जिंक अक्रिय धातुओं के रूप में विचारित नहीं किए जाते हैं और इनकी अभिक्रियाशीलता और कम चालकता के कारण इनका इन अनुप्रयोगों में कम उपयोग किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi technical terms used for metals and concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता एक नॉबल धातू आहे जो इलेक्ट्रॉनिक उपकरणांच्या तयारीसाठी वापरला जातो?",
+          "choices": [
+            "चांदी",
+            "लोह",
+            "तांबे",
+            "जिंक"
+          ],
+          "solution": "चांदी हा नॉबल धातू आहे जो त्याच्या उच्च विद्युत वाहकता आणि अपघटनाच्या प्रतिकारासाठी ओळखला जातो, ज्यामुळे त्याचा इलेक्ट्रॉनिक उपकरणांमध्ये वापर केला जातो. लोह, तांबे आणि जिंक हे नॉबल धातू मानले जात नाहीत आणि त्यांच्या अभिक्रियाशीलतेमुळे आणि कमी वाहकतेमुळे अशा अनुप्रयोगांमध्ये कमी वापरले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for metals and their properties.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses noble metals with common metals",
+        "Ignores the specific use of silver in electronics",
+        "Does not recognize the properties of noble metals"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is Silver (0), as it is a noble metal used in electronics. The other options are common metals, not noble metals, and are not typically used in the same way. The author's reasoning aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following nonmetals is a good conductor of electricity?",
+      "choices": [
+        "Sulphur",
+        "Phosphorus",
+        "Nitrogen",
+        "Graphite"
+      ],
+      "answerIndex": 3,
+      "solution": "Graphite, an allotrope of carbon, is a nonmetal that is a good conductor of electricity. Sulphur, phosphorus, and nitrogen are not good conductors.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अधातु विद्युत का अच्छा चालक है?",
+          "choices": [
+            "सल्फर",
+            "फॉस्फोरस",
+            "नाइट्रोजन",
+            "ग्रेफाइट"
+          ],
+          "solution": "ग्रेफाइट, कार्बन का एक अपरूप है, एक अधातु है जो विद्युत का अच्छा चालक है। सल्फर, फॉस्फोरस और नाइट्रोजन विद्युत के अच्छे चालक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता अधातू विद्युतचालक आहे?",
+          "choices": [
+            "गंधक",
+            "फॉस्फरस",
+            "नायट्रोजन",
+            "ग्रेफाइट"
+          ],
+          "solution": "ग्रेफाइट, कार्बनचा एक अपरूप आहे, जो अधातू आहे आणि विद्युतचालक आहे. गंधक, फॉस्फरस आणि नायट्रोजन विद्युतचालक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for chemical elements and concepts. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses general properties of nonmetals with graphite",
+        "Incorrectly assumes phosphorus conducts electricity",
+        "Mistakes nitrogen's properties for conductivity",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies graphite as a good conductor of electricity among nonmetals. The reasoning for the distractors aligns with common misconceptions about nonmetals.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 69,
+          "pageStart": 59,
+          "pageEnd": 59,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 70,
+          "pageStart": 59,
+          "pageEnd": 60,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 71,
+          "pageStart": 60,
+          "pageEnd": 61,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is an alloy used for making the iron pillar in Delhi?",
+      "choices": [
+        "To make it more durable",
+        "To make it more lustrous",
+        "To prevent it from corroding",
+        "To make it more conductive"
+      ],
+      "answerIndex": 2,
+      "solution": "Alloys are resistant to corrosion because they contain elements that form a protective layer on the surface. The iron pillar in Delhi has remained intact for centuries, which suggests that the alloy used helped prevent rusting. The other options, such as making it more durable or lustrous, are not the primary reason for using an alloy in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिल्ली में लोहे के स्तंभ के निर्माण के लिए मिश्र धातु का उपयोग क्यों किया गया?",
+          "choices": [
+            "इसे अधिक टिकाऊ बनाने के लिए",
+            "इसे अधिक चमकदार बनाने के लिए",
+            "इसके जंग लगने से रोकने के लिए",
+            "इसे अधिक विद्युत चालक बनाने के लिए"
+          ],
+          "solution": "मिश्र धातुएं जंग से प्रतिरोधी होती हैं क्योंकि उनमें ऐसे तत्व होते हैं जो सतह पर एक सुरक्षात्मक परत बनाते हैं। दिल्ली में स्थित लोहे के स्तंभ के लंबे समय तक अखंड रहने से यह संकेत मिलता है कि उपयोग की गई मिश्र धातु जंग लगने से रोकने में सहायता करती है। अन्य विकल्प, जैसे इसे अधिक टिकाऊ या चमकदार बनाना, इस मामले में मिश्र धातु के उपयोग का मुख्य कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुंबई बदले दिल्ली येथे असलेल्या लोहाच्या खंडासाठी अॅलॉय वापरला जातो कारण?",
+          "choices": [
+            "त्याची अधिक टिकाऊ करण्यासाठी",
+            "त्याची अधिक चमकदार करण्यासाठी",
+            "त्याच्या खुरंपणाला रोखण्यासाठी",
+            "त्याची अधिक वाहक करण्यासाठी"
+          ],
+          "solution": "अॅलॉय खुरंपणाला प्रतिरोधक असतात कारण त्यांमध्ये त्वचेवर रक्षक परत बनविणारे घटक असतात. दिल्ली येथे असलेल्या लोहाच्या खंडाने शतके टिकून राहिले आहे, जे अॅलॉय वापरल्यामुळे खुरंपणाला रोखले गेल्याचे सूचित करते. उरलेल्या विकल्पांमध्ये, त्याची अधिक टिकाऊ किंवा चमकदार करणे, या अॅलॉय वापरल्याचे मुख्य कारण नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may confuse durability with resistance to corrosion, thinking that alloys are used primarily for strength rather than for preventing chemical reactions.",
+        "Students may think that the main purpose of alloys is to improve appearance rather than durability or corrosion resistance",
+        null,
+        "Students may think alloys are used to improve conductivity, not realizing they are used for durability or corrosion resistance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the primary purpose of using an alloy in the iron pillar is to prevent corrosion. The reasoning aligns with the author's explanation and the scientific understanding of alloys.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 72,
+          "pageStart": 61,
+          "pageEnd": 62,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 73,
+          "pageStart": 62,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 74,
+          "pageStart": 63,
+          "pageEnd": 63,
+          "headingPath": [
+            "7. Metals and Nonmetals",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T23:11:48.699Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

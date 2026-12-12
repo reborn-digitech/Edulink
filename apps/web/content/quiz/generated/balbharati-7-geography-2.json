@@ -1,0 +1,124 @@
+{
+  "subject": "GEOGRAPHY",
+  "classLevel": 7,
+  "chapter": "Chapter 2 — The Sun, the Moon and the Earth",
+  "name": "The Sun, the Moon and the Earth",
+  "slug": "balbharati-geography-7-the-sun-the-moon-and-the-earth",
+  "summary": "The chapter explains the positions and movements of the Sun, Moon, and Earth and their effects on day and night, seasons, and tides.",
+  "position": 2,
+  "source": "generated against Balbharati Geography, Class 7, chapter 2 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "सूर्य, चंद्र और पृथ्वी",
+      "summary": "इस अध्याय में सूर्य, चंद्र और पृथ्वी के स्थान और गति के बारे में बताया गया है और दिन और रात, मौसम और ज्वार-भाटा पर इनके प्रभाव के बारे में बताया गया है।"
+    },
+    "mr": {
+      "name": "सूर्य, चंद्र आणि पृथ्वी",
+      "summary": "हा अध्याय सूर्य, चंद्र आणि पृथ्वी च्या ठिकाण आणि गती आणि दिवस आणि रात्री, हंगाम आणि ज्वारी वर परिणामांचा अभ्यास करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "७ वी भूगोल इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-13T09:32:45.728Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 3,
+      "stem": "What happens during a total lunar eclipse?",
+      "choices": [
+        "Only a part of the moon is in the earth's shadow",
+        "The moon completely disappears from view",
+        "The moon is entirely in the earth's shadow",
+        "The moon is not visible due to the sun's light"
+      ],
+      "answerIndex": 2,
+      "solution": "During a total lunar eclipse, the moon is entirely in the earth's shadow. This is why it appears dark or reddish. The other options are incorrect because they describe partial eclipses or other conditions not relevant to a total lunar eclipse.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कुल चंद्र ग्रहण के दौरान क्या होता है?",
+          "choices": [
+            "चंद्रमा का केवल एक हिस्सा पृथ्वी की छाया में होता है",
+            "चंद्रमा दृष्टिगत रूप से लुप्त हो जाता है",
+            "चंद्रमा पूरी तरह से पृथ्वी की छाया में होता है",
+            "सूर्य के प्रकाश के कारण चंद्रमा दृष्टिगत नहीं होता है"
+          ],
+          "solution": "एक कुल चंद्र ग्रहण के दौरान चंद्रमा पूरी तरह से पृथ्वी की छाया में होता है। इसी कारण यह अंधेरा या लाल दिखाई देता है। अन्य विकल्प गलत हैं क्योंकि वे आंशिक ग्रहण का वर्णन करते हैं या अन्य स्थितियों का जो कुल चंद्र ग्रहण के संबंध में उपयुक्त नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एकूण चंद्रग्रहणादरम्यान काय होते?",
+          "choices": [
+            "चंद्राचा केवळ एक भाग पृथ्वीच्या छायेत असतो",
+            "चंद्र दृष्टीने अदृश्य होतो",
+            "चंद्र पूर्णपणे पृथ्वीच्या छायेत असतो",
+            "सूर्याच्या प्रकाशामुळे चंद्र दृश्यमान नसतो"
+          ],
+          "solution": "एकूण चंद्रग्रहणादरम्यान, चंद्र पूर्णपणे पृथ्वीच्या छायेत असतो. त्यामुळे तो काळा किंवा लाल दिसतो. इतर विकल्प चुकीचे असतात कारण ते भागशः ग्रहणाचे वर्णन करतात किंवा एकूण चंद्रग्रहणाशी संबंधित नसलेल्या इतर परिस्थितींचे वर्णन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Describes a partial eclipse",
+        "Incorrectly states the moon disappears",
+        null,
+        "Incorrectly states the moon is not visible due to sunlight"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as a total lunar eclipse occurs when the moon is entirely within Earth's shadow. The other options describe partial eclipses, incorrect visibility claims, or misunderstandings about the cause of eclipse visibility.",
+      "sources": [
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 12,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "2. The Sun, the Moon and the Earth"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 13,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "2. The Sun, the Moon and the Earth"
+          ]
+        },
+        {
+          "document": "balbharati/7/geography/703020011.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "2. The Sun, the Moon and the Earth"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-13T09:32:45.728Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -3754,6 +3754,622 @@
       "generatedAt": "2026-10-19T13:11:47.832Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the calendar that combines elements from both solar and lunar calendars?",
+      "choices": [
+        "Gregorian calendar",
+        "Lunar calendar",
+        "Luni-solar calendar",
+        "Indian National Calendar"
+      ],
+      "answerIndex": 2,
+      "solution": "A luni-solar calendar combines both solar and lunar elements, making it the correct answer. The Gregorian calendar is based solely on the solar year, the Lunar calendar follows only the moon's cycles, and the Indian National Calendar is primarily solar with some lunar influences but not a true combination.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सौर और चांदीय कैलेंडर के तत्वों को जोड़ने वाले कैलेंडर का नाम क्या है?",
+          "choices": [
+            "ग्रेगोरियन कैलेंडर",
+            "चांदीय कैलेंडर",
+            "लुनि-सौर कैलेंडर",
+            "भारतीय राष्ट्रीय कैलेंडर"
+          ],
+          "solution": "एक लुनि-सौर कैलेंडर सौर और चांदीय तत्वों को जोड़ता है, जिसके कारण यह सही उत्तर है। ग्रेगोरियन कैलेंडर केवल सौर वर्ष पर आधारित है, चांदीय कैलेंडर केवल चांद के चक्रों का अनुसरण करता है, और भारतीय राष्ट्रीय कैलेंडर मुख्य रूप से सौर है लेकिन कुछ चांदीय प्रभावों के साथ है लेकिन एक वास्तविक संयोजन नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for calendar systems.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सौर आणि चंद्र वर्षांच्या घटकांचा संयोजन करणारा गणिताचा नाव काय आहे?",
+          "choices": [
+            "ग्रेगोरियन कॅलेंडर",
+            "चंद्र कॅलेंडर",
+            "चंद्र-सौर कॅलेंडर",
+            "भारतीय राष्ट्रीय कॅलेंडर"
+          ],
+          "solution": "चंद्र-सौर कॅलेंडर सौर आणि चंद्र घटकांचा संयोजन करतो, ज्यामुळे तो योग्य उत्तर ठरतो. ग्रेगोरियन कॅलेंडर सौर वर्षावर आधारित आहे, चंद्र कॅलेंडर चंद्र चक्रांवर आधारित आहे आणि भारतीय राष्ट्रीय कॅलेंडर मुख्यतः सौर आहे आणि काही चंद्र प्रभावांचा अंश असतो परंतु खरा संयोजन नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for calendar systems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the Gregorian calendar with a luni-solar one",
+        "Refers to a calendar based solely on the Moon's phases",
+        null,
+        "Refers to a solar calendar used for official purposes in India"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the explanation. The distractors reflect common misconceptions about different calendar systems.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.3 Are Festivals Related to Astronomical",
+            "Phenomena?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a festival that follows a solar sidereal calendar?",
+      "choices": [
+        "Makar Sankranti",
+        "Diwali",
+        "Holi",
+        "Eid"
+      ],
+      "answerIndex": 0,
+      "solution": "Makar Sankranti is a festival that follows a solar sidereal calendar because it is based on the sun's position relative to the fixed stars. Diwali, Holi, and Eid are based on lunar or combined lunar-solar calendars, not the solar sidereal system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक त्यौहार है जो एक सौर सिदेरियल कैलेंडर के अनुसार होता है?",
+          "choices": [
+            "मकर संक्रांति",
+            "दीवाली",
+            "होली",
+            "ईद"
+          ],
+          "solution": "मकर संक्रांति एक त्यौहार है जो एक सौर सिदेरियल कैलेंडर के अनुसार होता है क्योंकि यह सूर्य की स्थिति के आधार पर होता है जो नक्षत्रों के सापेक्ष होती है। दीवाली, होली और ईद चांद या मिश्रित चांद-सूर्य कैलेंडर पर आधारित होते हैं, सौर सिदेरियल प्रणाली पर नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian educational contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता उत्सव सूर्यीय सिदेरियल कॅलेंडर अनुसरतो?",
+          "choices": [
+            "मकर संक्रांती",
+            "दीपावली",
+            "होळी",
+            "ईद"
+          ],
+          "solution": "मकर संक्रांती हा उत्सव सूर्यीय सिदेरियल कॅलेंडर अनुसरतो कारण तो सूर्याच्या स्थिर तारांच्या संबंधातील स्थितीवर आधारित आहे. दीपावली, होळी आणि ईद हे चंद्रीय किंवा चंद्रीय-सूर्यीय कॅलेंडर वर आधारित आहेत, सूर्यीय सिदेरियल पद्धती नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for astronomical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses a solar sidereal calendar with a lunar calendar",
+        "Confuses a solar sidereal calendar with a religious festival",
+        "Confuses a solar sidereal calendar with a different type of festival"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Makar Sankranti, which follows a solar sidereal calendar. The other options are incorrectly associated with different calendar systems. The author's reasoning aligns with the correct understanding of the festivals and their calendar systems.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.3 Are Festivals Related to Astronomical",
+            "Phenomena?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 14,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.4 Why Do We Launch Artificial Satellites",
+            "in Space?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 15,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.4 Why Do We Launch Artificial Satellites",
+            "Activity 11.4: Let us identify"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why do some festivals in India fall on different dates each year?",
+      "choices": [
+        "Because they are based on the Gregorian calendar",
+        "Because they are based on the solar calendar",
+        "Because they are based on the lunar or luni-solar calendar",
+        "Because they are based on the Surya Siddhanta"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is because they are based on the lunar or luni-solar calendar, which aligns with the Moon's phases, causing dates to shift each year. The Gregorian calendar is solar-based and does not cause such shifts. The solar calendar also does not account for lunar variations, and the Surya Siddhanta is an ancient text, not a calendar system that explains date changes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारत में कुछ त्योहार हर साल अलग-अलग तारीख पर क्यों पड़ते हैं?",
+          "choices": [
+            "क्योंकि वे ग्रेगोरियन कैलेंडर पर आधारित हैं",
+            "क्योंकि वे सौर कैलेंडर पर आधारित हैं",
+            "क्योंकि वे चांदी कैलेंडर या चांद-सूर्य कैलेंडर पर आधारित हैं",
+            "क्योंकि वे सूर्य सिद्धांत पर आधारित हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे चांदी या चांद-सूर्य कैलेंडर पर आधारित हैं, जो चांद के चरणों के साथ मेल खाता है, जिसके कारण हर साल तारीख बदल जाती है। ग्रेगोरियन कैलेंडर सौर-आधारित है और ऐसे बदलाव का कारण नहीं होता है। सौर कैलेंडर भी चांदी भिन्नताओं की गणना नहीं करता है, और सूर्य सिद्धांत एक प्राचीन पाठ है, जो तारीख परिवर्तन की व्याख्या नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and logical structure of the original question. 'चांदी कैलेंडर' is an appropriate translation for 'lunar calendar' and 'चांद-सूर्य कैलेंडर' for 'luni-solar calendar'. The solution correctly identifies option 3 as the answer, and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारतातील काही उत्सव वर्षानुवर्षी वेगवेगळ्या तारखेला का पडतात?",
+          "choices": [
+            "कारण ते ग्रेगोरियन कॅलेंडरवर आधारित आहेत",
+            "कारण ते सौर कॅलेंडरवर आधारित आहेत",
+            "कारण ते चंद्रीय किंवा चंद्र-सौर कॅलेंडरवर आधारित आहेत",
+            "कारण ते सूर्य सिद्धांतवर आधारित आहेत"
+          ],
+          "solution": "सही उत्तर हे चंद्रीय किंवा चंद्र-सौर कॅलेंडरवर आधारित असतात, जे चंद्राच्या चक्रांशी जुळते, ज्यामुळे तारखा वर्षानुवर्षी बदलतात. ग्रेगोरियन कॅलेंडर सौर-आधारित आहे आणि अशा बदलांची शक्यता नाही. सौर कॅलेंडरही चंद्रीय बदलांचा विचार करत नाही, आणि सूर्य सिद्धांत एक जुना ग्रंथ आहे, जो तारखा बदलण्याच्या समजाच्या विवरणासाठी एक कॅलेंडर प्रणाली नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for calendar systems.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes festivals are based only on the Gregorian calendar, which is not the case for lunar-based festivals",
+        "Believes festivals are based only on the solar calendar, which is not the case for lunar-based festivals",
+        null,
+        "Confuses the reason for the shifting dates of festivals, thinking they are based on the Surya Siddhanta, which is a reference to an ancient text, not the reason for shifting dates"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as festivals based on lunar or luni-solar calendars do indeed shift dates each year due to the Moon's phases. The other options are incorrect for the reasons stated by the author.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.3 Are Festivals Related to Astronomical",
+            "Phenomena?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a calendar is based on the Moon's phases, what would happen after a few years due to the difference between the lunar and solar year?",
+      "choices": [
+        "The calendar would need an extra day",
+        "The calendar would need an extra month",
+        "The calendar would need a new name",
+        "The calendar would need to be discarded"
+      ],
+      "answerIndex": 1,
+      "solution": "A lunar year is shorter than a solar year, so over time, the months would drift out of sync with the seasons. To correct this, an extra month is added to the calendar. Adding a day would not sufficiently align the cycles, renaming or discarding the calendar would not address the underlying astronomical discrepancy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कैलेंडर चंद्र के चरणों पर आधारित है, तो कुछ वर्षों के बाद चंद्र वर्ष और सौर वर्ष के अंतर के कारण क्या होगा?",
+          "choices": [
+            "कैलेंडर में एक अतिरिक्त दिन की आवश्यकता होगी",
+            "कैलेंडर में एक अतिरिक्त महीने की आवश्यकता होगी",
+            "कैलेंडर का नाम बदलना होगा",
+            "कैलेंडर को फेंक देना होगा"
+          ],
+          "solution": "एक चंद्र वर्ष सौर वर्ष के मुकाबले छोटा होता है, इसलिए समय के साथ महीने ऋतुओं से विचलित हो जाएंगे। इस समस्या को सुधारने के लिए कैलेंडर में एक अतिरिक्त महीना जोड़ा जाता है। एक दिन जोड़ने से इन चक्रों को संरेखित करने में पर्याप्त सुधार नहीं होता, नाम बदलना या कैलेंडर को फेंक देना आकाशीय अंतर को हल नहीं करेगा।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for astronomical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक वर्षाचा गणवेश चंद्राच्या फेसेसवर आधारित असेल, तर थोड्या वर्षांनंतर चंद्रीय आणि सौर वर्षामधील फरकामुळे काय होईल?",
+          "choices": [
+            "गणवेशाला एक अतिरिक्त दिवस आवश्यक असेल",
+            "गणवेशाला एक अतिरिक्त महिना आवश्यक असेल",
+            "गणवेशाला नवीन नाव आवश्यक असेल",
+            "गणवेशाला फेकून द्यावे लागेल"
+          ],
+          "solution": "चंद्रीय वर्ष सौर वर्षापेक्षा लहान असते, म्हणून वेळेनुसार महिने वर्षांच्या तुलनेत बदलत जातात. याची दुरुस्ती करण्यासाठी गणवेशाला अतिरिक्त महिना जोडला जातो. दिवस जोडणे चक्रांच्या समायोजनासाठी पुरेसा नसतो, गणवेशाचे नाव बदलणे किंवा तो फेकून देणे वैज्ञानिक असंगतीला निराकरण करणार नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believing that the lunar and solar year difference is small enough to only require a single day adjustment",
+        null,
+        "A student might think that a calendar with a growing discrepancy would need to be renamed to reflect its inaccuracy",
+        "Belief that small discrepancies cannot be corrected and require starting over"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as adding an extra month is a known method to reconcile lunar and solar calendars. The author's reasoning aligns with this, and the misconceptions listed for the other options are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "भाानैोमामकरेसा सां्ङ््क्राान् ते षण्माासाा उत्त रेायणेमा् । कर्क्‍का कामदाेस्‍तु तथैैव स्‍यात् षण्माासाा दादि णेायनैमा् ।।9।।"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.3 Are Festivals Related to Astronomical",
+            "Phenomena?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the Moon is overhead today, when will it be overhead again?",
+      "choices": [
+        "About 50 minutes later",
+        "About 24 hours later",
+        "About 29.5 days later",
+        "About 365 days later"
+      ],
+      "answerIndex": 0,
+      "solution": "The Moon takes about 50 minutes longer than a full day to return to the same position in the sky because it orbits the Earth in the same direction that the Earth rotates. This means that the next time it is overhead, it will be about 50 minutes later than the previous time. The other options refer to longer time periods that do not account for the Moon's orbital motion relative to the Earth's rotation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि आज चाँद ऊपर है, तो अगली बार वह कब ऊपर होगा?",
+          "choices": [
+            "लगभग 50 मिनट बाद",
+            "लगभग 24 घंटे बाद",
+            "लगभग 29.5 दिन बाद",
+            "लगभग 365 दिन बाद"
+          ],
+          "solution": "चाँद के एक पूर्ण दिन के मुकाबले लगभग 50 मिनट अधिक समय लगता है कि वह आकाश में उसी स्थिति में वापस आ जाए क्योंकि यह पृथ्वी के चारों ओर उसी दिशा में घूमता है जिस दिशा में पृथ्वी घूमती है। इसका अर्थ है कि अगली बार जब वह ऊपर होगा, तो वह पिछली बार के मुकाबले लगभग 50 मिनट बाद होगा। अन्य विकल्प लंबे समय के अवधि के हैं जो पृथ्वी के घूर्णन के सापेक्ष चाँद की कक्षीय गति को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर आज चंद्र ऊपर असेल, तर तो पुन्हा ऊपर कधी असेल?",
+          "choices": [
+            "लगभग 50 मिनिटांनंतर",
+            "लगभग 24 तासांनंतर",
+            "लगभग 29.5 दिवसांनंतर",
+            "लगभग 365 दिवसांनंतर"
+          ],
+          "solution": "चंद्र एका दिवसापेक्षा लगभग 50 मिनिटांनी जास्त वेळ लावतो कारण तो पृथ्वीच्या फिरत्या दिशेने फिरतो. हे असे आहे की जेव्हा तो पुन्हा ऊपर येईल तेव्हा तो आधीच्या वेळेपेक्षा लगभग 50 मिनिटांनी नंतर असेल. इतर विकल्पांमध्ये लांब वेळेच्या अवधींचा उल्लेख आहे जे चंद्राच्या फिरत्या गतीच्या तुलनेत पृथ्वीच्या फिरत्या गतीचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. The technical terms like 'चंद्र' (Moon), 'पृथ्वी' (Earth), and time units are correctly used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the Moon's position in the sky repeats every 24 hours like the Sun",
+        "Confuses the time for a day with the time for the Moon to return",
+        "Confuses the time for a month with the time for the Moon to return"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the Moon takes about 50 minutes longer than a day to return to the same position in the sky due to its orbital motion. The solution is sound and matches the reasoning provided.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.1 How Does the Moon’s Appearance",
+            "Activity 11.2: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "Activity 11.3: Let us measure a day!"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.2 How Did Calendars Come into Existence?",
+            "Activity 11.3: Let us measure a day!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a scenario where a student observes the Moon on two consecutive days, the time of moonrise changes by about 50 minutes each day. What is the most likely reason for this change in moonrise time?",
+      "choices": [
+        "The Earth rotates faster each day",
+        "The Moon orbits the Earth in a different direction each day",
+        "The Moon orbits the Earth and moves ahead in its orbit each day",
+        "The Earth's rotation axis tilts slightly over time"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the Moon orbits the Earth and moves ahead in its orbit each day. This is because the Moon takes about 27.3 days to complete one orbit around the Earth, so each day it moves slightly ahead, causing the moonrise time to shift by about 50 minutes. The other options are incorrect because the Earth does not rotate faster each day, the Moon does not orbit in a different direction, and the Earth's rotation axis tilt does not affect the daily moonrise time significantly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ऐसे परिदृश्य में जहां एक छात्र दो क्रमागत दिनों में चांद को देखता है, चांद के उदय के समय में लगभग 50 मिनट का परिवर्तन होता है। चांद के उदय के समय में इस परिवर्तन के लिए सबसे संभावित कारण क्या है?",
+          "choices": [
+            "पृथ्वी प्रतिदिन अधिक तेजी से घूमती है",
+            "पृथ्वी के चारों ओर चांद प्रतिदिन अलग दिशा में कक्षा में घूमता है",
+            "पृथ्वी के चारों ओर चांद कक्षा में घूमता है और प्रतिदिन अपनी कक्षा में आगे बढ़ता है",
+            "पृथ्वी के घूर्णन अक्ष के धीरे-धीरे झुकाव होता है"
+          ],
+          "solution": "सही उत्तर यह है कि चांद पृथ्वी के चारों ओर घूमता है और प्रतिदिन अपनी कक्षा में आगे बढ़ता है। ऐसा इसलिए है क्योंकि चांद के पृथ्वी के चारों ओर एक चक्कर लगाने में लगभग 27.3 दिन लगते हैं, इसलिए प्रतिदिन यह थोड़ा आगे बढ़ जाता है, जिसके कारण चांद के उदय के समय में लगभग 50 मिनट का परिवर्तन होता है। अन्य विकल्प गलत हैं क्योंकि पृथ्वी प्रतिदिन अधिक तेजी से घूमती नहीं है, चांद प्रतिदिन अलग दिशा में कक्षा में घूमता नहीं है, और पृथ्वी के घूर्णन अक्ष के झुकाव का दैनिक चांद के उदय समय पर कोई महत्वपूर्ण प्रभाव नहीं पड़ता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने दोन लागोपाठ दिवसांमध्ये चंद्राचा अवलोकन केला, तेव्हा चंद्राच्या उदयाचा वेळ दररोज जवळपास 50 मिनिटे बदलतो. हा बदल चंद्राच्या उदयाच्या वेळेमध्ये घडण्याचा सर्वात शक्य कारण काय आहे?",
+          "choices": [
+            "भूमी दररोज जास्त वेगाने फिरते",
+            "भूमीच्या भोवती चंद्र दररोज वेगळ्या दिशेने फिरतो",
+            "भूमीच्या भोवती चंद्र फिरत असतो आणि दररोज आपल्या ओर्बिटमध्ये पुढे जातो",
+            "भूमीच्या फिरत्या अक्षाचा वेळेनुसार थोडा झुकाव होतो"
+          ],
+          "solution": "योग्य उत्तर हे आहे की चंद्र भूमीच्या भोवती फिरत असतो आणि दररोज आपल्या ओर्बिटमध्ये पुढे जातो. हे कारण असे आहे की चंद्र भूमीच्या भोवती एक पूर्ण फिरत असतो ज्याला 27.3 दिवस लागतात, त्यामुळे प्रत्येक दिवस तो थोडा पुढे जातो, ज्यामुळे चंद्राच्या उदयाचा वेळ जवळपास 50 मिनिटे बदलतो. इतर विकल्प अयोग्य आहेत कारण भूमी दररोज जास्त वेगाने फिरत नाही, चंद्र दररोज वेगळ्या दिशेने फिरत नाही, आणि भूमीच्या फिरत्या अक्षाचा झुकाव दैनिक चंद्राच्या उदयाच्या वेळेवर महत्त्वपूर्ण परिणाम होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the Earth's rotation speed changes daily, which is not true",
+        "Misunderstands the direction of the Moon's orbit, thinking it changes direction each day, which is not the case",
+        null,
+        "Thinks the Earth's tilt affects the moonrise time, but the tilt is constant and not the main reason for the daily change in moonrise time"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the Moon's orbital motion around the Earth causes the change in moonrise time. The reasoning aligns with the scientific explanation and the author's key.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.1 How Does the Moon’s Appearance",
+            "Activity 11.1: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.1 How Does the Moon’s Appearance",
+            "Activity 11.2: Let us explore"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu111.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 11: — Keeping Time with the Skies",
+            "11.1 How Does the Moon’s Appearance",
+            "Activity 11.2: Let us explore"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:55:41.481Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

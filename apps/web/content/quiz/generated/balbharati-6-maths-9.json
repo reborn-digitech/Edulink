@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:33:29.288Z",
+  "generatedAt": "2026-12-07T12:58:44.710Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1565,6 +1565,1146 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T14:23:48.987Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the definition of an expression in mathematics?",
+      "choices": [
+        "A mathematical operation involving only one number",
+        "An arrangement of mathematical operations involving two or more numbers",
+        "A number written in words",
+        "A symbol used to represent an unknown value"
+      ],
+      "answerIndex": 1,
+      "solution": "An expression is an arrangement of mathematical operations involving two or more numbers. The other options are incorrect because they describe a single number, a word form of a number, or a symbol for an unknown value, none of which fully capture the concept of an expression.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणित में एक अभिव्यक्ति की परिभाषा क्या है?",
+          "choices": [
+            "केवल एक संख्या के साथ गणितीय संक्रिया",
+            "दो या अधिक संख्याओं के साथ गणितीय संक्रियाओं का व्यवस्थित रूप",
+            "शब्दों में लिखी गई एक संख्या",
+            "अज्ञात मान का प्रतिनिधित्व करने वाला चिह्न"
+          ],
+          "solution": "एक अभिव्यक्ति दो या अधिक संख्याओं के साथ गणितीय संक्रियाओं का व्यवस्थित रूप होती है। अन्य विकल्प गलत हैं क्योंकि वे केवल एक संख्या, एक संख्या के शब्द रूप या अज्ञात मान के लिए चिह्न का वर्णन करते हैं, जो अभिव्यक्ति की अवधारणा को पूर्ण रूप से नहीं दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'अभिव्यक्ति' (expression), 'गणितीय संक्रियाएँ' (mathematical operations), and 'अज्ञात मान' (unknown value) are appropriate for a Hindi-medium math curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितात एका व्यंजकाची व्याख्या काय आहे?",
+          "choices": [
+            "केवळ एका संख्येशी संबंधित गणितीय क्रिया",
+            "दोन किंवा अधिक संख्यांच्या गणितीय क्रियांची व्यवस्थित व्यवस्था",
+            "शब्दांमध्ये लिहिलेली संख्या",
+            "अज्ञात मूल्याचे प्रतिनिधित्व करणारा प्रतीक"
+          ],
+          "solution": "एक व्यंजक ही दोन किंवा अधिक संख्यांच्या गणितीय क्रियांची व्यवस्थित व्यवस्था आहे. इतर विकल्प चुकीचे आहेत कारण ते केवळ एका संख्येचे, संख्येच्या शब्दरूपाचे किंवा अज्ञात मूल्याचे प्रतिनिधित्व करणारा प्रतीक वर्णन करतात, जे व्यंजकाच्या संकल्पनेचे पूर्णपणे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students may think that an expression must involve only one number, not realizing that expressions can include multiple numbers and operations.",
+        null,
+        "Students confuse expressions with verbal representations of numbers.",
+        "Confuses expression with variable"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, which accurately defines an expression as an arrangement of mathematical operations involving two or more numbers. The other options represent common misconceptions about expressions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:45:51.538Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which rule is applied first when solving an expression?",
+      "choices": [
+        "Multiplication and division from left to right",
+        "Addition and subtraction from left to right",
+        "Operations inside brackets",
+        "Exponents and roots"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct rule applied first when solving an expression is to handle operations inside brackets. This is because brackets indicate that the enclosed operations must be performed before any others. Multiplication and division, as well as addition and subtraction, come later in the order of operations, and exponents and roots are also addressed after bracketed expressions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक अभिव्यक्ति हल करते समय पहले कौन-सा नियम लागू किया जाता है?",
+          "choices": [
+            "बाएं से दाएं गुणा और भाग",
+            "बाएं से दाएं जोड़ और घटाव",
+            "कोष्ठकों के भीतर संक्रियाएं",
+            "घातांक और मूल"
+          ],
+          "solution": "एक अभिव्यक्ति हल करते समय पहले कोष्ठकों के भीतर संक्रियाओं को हल किया जाता है। कोष्ठक इंगित करते हैं कि निहित संक्रियाओं को किसी अन्य क्रिया से पहले किया जाना चाहिए। गुणा और भाग, साथ ही जोड़ और घटाव, क्रमशः बाद में आते हैं और घातांक और मूल को भी कोष्ठक वाले अभिव्यक्तियों के बाद हल किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या व्यंजकाचे उपाय करताना कोणता नियम सर्वात प्रथम लागू केला जातो?",
+          "choices": [
+            "बाजूने बरोबर गुणाकार आणि भागाकार",
+            "बाजूने बरोबर बेरीज आणि बरोबर वजाबाकी",
+            "कोष्टकांमधील क्रियांचे करणे",
+            "घातांक आणि मूळ"
+          ],
+          "solution": "एखाद्या व्यंजकाचे उपाय करताना सर्वात प्रथम कोष्टकांमधील क्रियांचे करणे हा योग्य नियम असतो. कारण कोष्टकांनी घेतलेल्या क्रियांना इतर कोणत्याही क्रियांपेक्षा प्रथम करावे लागते. गुणाकार आणि भागाकार, सहसा बेरीज आणि वजाबाकी नंतर योग्य क्रमाने केले जातात, आणि घातांक आणि मूळ देखील कोष्टकांमधील व्यंजकांनंतर विचारात घेतले जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the order of multiplication and division with the first step",
+        "Confuses the order of addition and subtraction with the first step",
+        null,
+        "Incorrectly assumes that operations in brackets are not prioritized\",\"Misunderstands the role of exponents in the order of operations"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as operations inside brackets are indeed the first step in the order of operations. The author's reasoning aligns with standard mathematical conventions, and the distractors reflect common misconceptions about the order of operations.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:45:51.538Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the meaning of an 'expression' in mathematics?",
+      "choices": [
+        "A group of numbers and symbols that represents a calculation",
+        "A type of equation with only addition and subtraction",
+        "A set of numbers that can be added together",
+        "A mathematical rule for solving problems"
+      ],
+      "answerIndex": 0,
+      "solution": "An expression in mathematics is a group of numbers and symbols that represents a calculation. This definition aligns with how expressions are used to show operations like addition, subtraction, multiplication, or division. The other options are incorrect because they either restrict the definition to only certain operations or confuse expressions with equations or rules.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणित में 'अभिव्यक्ति' का क्या अर्थ है?",
+          "choices": [
+            "गणना का प्रतिनिधित्व करने वाले संख्याओं और प्रतीकों का एक समूह",
+            "केवल जोड़ और घटाव वाला समीकरण का एक प्रकार",
+            "जोड़े जा सकने वाली संख्याओं का एक सेट",
+            "समस्याओं को हल करने के लिए गणितीय नियम"
+          ],
+          "solution": "गणित में एक अभिव्यक्ति एक गणना का प्रतिनिधित्व करने वाले संख्याओं और प्रतीकों का एक समूह होती है। यह परिभाषा विशेष रूप से जोड़, घटाव, गुणा या भाग जैसे संचालन को दर्शाने के लिए अभिव्यक्तियों के उपयोग के साथ मेल खाती है। अन्य विकल्प गलत हैं क्योंकि वे अभिव्यक्ति के परिभाषा को केवल कुछ ऑपरेशनों तक सीमित कर देते हैं या अभिव्यक्तियों के स्थान पर समीकरणों या नियमों के साथ भ्रमित कर देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितात एका 'अभिव्यक्ती' चा अर्थ काय आहे?",
+          "choices": [
+            "गणितीय क्रिया दर्शविणारी संख्या आणि प्रतीकांची गट",
+            "केवळ जोडणी आणि वजाबाकी असलेला समीकरणाचा प्रकार",
+            "जोडल्या जाऊ शकणार्या संख्यांचा संच",
+            "समस्यांचे उत्तर शोधण्यासाठी गणितीय नियम"
+          ],
+          "solution": "गणितात अभिव्यक्ती म्हणजे गणितीय क्रिया दर्शविणारी संख्या आणि प्रतीकांची गट आहे. या व्याख्येने जोडणी, वजाबाकी, गुणाकार किंवा भागाकार यासारख्या क्रियांचे दर्शन होते. इतर विकल्प चुकीचे आहेत कारण ते केवळ काही ऑपरेशनांवर मर्यादित करतात किंवा अभिव्यक्तींच्या जागी समीकरणां किंवा नियमांच्या व्याख्येला चुकीचे मानतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses an expression with a specific type of calculation",
+        "Misunderstands the definition of an expression",
+        "Misinterprets the term 'expression' as a set of numbers only, not a calculation involving symbols and numbers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as an expression is indeed a group of numbers and symbols that represents a calculation. The other options reflect common misconceptions about the term 'expression.'",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:45:51.538Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the correct value of the expression 8 + 4 × 2 - 6?",
+      "choices": [
+        "10",
+        "12",
+        "16",
+        "18"
+      ],
+      "answerIndex": 0,
+      "solution": "Multiplication is performed before addition and subtraction. So, 4 × 2 = 8, and then 8 + 8 - 6 = 10. The other options are incorrect because they do not follow the proper order of operations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति 8 + 4 × 2 - 6 का सही मान क्या है?",
+          "choices": [
+            "10",
+            "12",
+            "16",
+            "18"
+          ],
+          "solution": "गुणन, जोड़ और घटाव से पहले किया जाता है। अतः 4 × 2 = 8, फिर 8 + 8 - 6 = 10। अन्य विकल्प गलत हैं क्योंकि वे क्रमशः संक्रिया के सही क्रम का पालन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology and correct order of operations explained.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभिव्यक्ती 8 + 4 × 2 - 6 ची योग्य किंमत काय आहे?",
+          "choices": [
+            "10",
+            "12",
+            "16",
+            "18"
+          ],
+          "solution": "गुणाकार बेरजा आणि बादबाकी पूर्वी केला जातो. म्हणून, 4 × 2 = 8, आणि नंतर 8 + 8 - 6 = 10. इतर विकल्प अयोग्य आहेत कारण ते योग्य क्रमानुसार कार्यक्रमाचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the numbers in the order they appear without following the correct order of operations",
+        "Adds 8 + 4 first, ignoring the multiplication rule",
+        "Subtracts 6 before performing the multiplication, leading to an incorrect result"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 10, following the order of operations (multiplication before addition and subtraction). The author's solution and reasoning are accurate, and the distractors reflect common misconceptions about order of operations.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:45:51.538Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 7x = 14, what is the value of x?",
+      "choices": [
+        "7",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 1,
+      "solution": "To solve 7x = 14, divide both sides by 7, which gives x = 2. The value 7 is too large because 7 times 7 is 49, not 14. The values 3 and 4 are also too large because 7 times either is more than 14. Therefore, 2 is the correct answer.",
+      "checkExpr": "14/7",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 7x = 14, तो x का मान क्या है?",
+          "choices": [
+            "7",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "7x = 14 को हल करने के लिए दोनों ओर 7 से भाग देते हैं, जिससे x = 2 प्राप्त होता है। मान 7 बहुत बड़ा है क्योंकि 7 गुना 7 14 के बजाय 49 होता है। 3 और 4 के मान भी बड़े हैं क्योंकि 7 गुना किसी भी एक के बराबर 14 से अधिक होता है। इसलिए, 2 सही उत्तर है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, structure, and intent of the question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "7x = 14 असल्यास x ची किंमत काय आहे?",
+          "choices": [
+            "7",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "7x = 14 ही समीकरण सोडवण्यासाठी दोन्ही बाजूंना 7 ने भागले पाहिजे, जे x = 2 देते. 7 ही किंमत खूप मोठी आहे कारण 7 चा 7 ने गुणाकार 49 असतो, 14 नाही. 3 आणि 4 ही किंमतही खूप मोठ्या आहेत कारण 7 चा 3 किंवा 4 ने गुणाकार 14 पेक्षा जास्त असतो. म्हणून, 2 ही योग्य उत्तर आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student believes the variable should be multiplied by the coefficient instead of divided",
+        null,
+        "Confuses the operation of division with multiplication",
+        "Incorrect multiplication"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Dividing both sides of the equation by 7 gives x = 2, which is option 1. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 55,
+          "pageStart": 83,
+          "pageEnd": 85,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 56,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 57,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T21:45:51.538Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is an arrangement of mathematical operations involving two or more numbers called?",
+      "choices": [
+        "Expression",
+        "Equation",
+        "Inequality",
+        "Formula"
+      ],
+      "answerIndex": 0,
+      "solution": "An arrangement of mathematical operations involving two or more numbers is called an expression. An equation includes an equals sign, an inequality includes comparison symbols like greater than or less than, and a formula is a specific type of equation that shows a relationship between variables.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गणितीय संक्रियाओं की व्यवस्था जिसमें दो या अधिक संख्याएं शामिल होती हैं, क्या कहलाती है?",
+          "choices": [
+            "अभिव्यक्ति",
+            "समीकरण",
+            "असमानता",
+            "सूत्र"
+          ],
+          "solution": "दो या अधिक संख्याओं के साथ गणितीय संक्रियाओं की व्यवस्था को अभिव्यक्ति कहा जाता है। समीकरण में बराबर का चिह्न होता है, असमानता में बराबर न होने वाले चिह्न जैसे अधिक या कम होते हैं, और सूत्र एक विशिष्ट प्रकार का समीकरण होता है जो चर के बीच संबंध दर्शाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'अभिव्यक्ति' (expression), 'समीकरण' (equation), 'असमानता' (inequality), and 'सूत्र' (formula) are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "गणितीय क्रियांची अटलकरण जी दोन किंवा अधिक संख्यांमध्ये असते तिला काय म्हणतात?",
+          "choices": [
+            "अभिव्यक्ती",
+            "समीकरण",
+            "असमानता",
+            "सूत्र"
+          ],
+          "solution": "गणितीय क्रियांची अटलकरण जी दोन किंवा अधिक संख्यांमध्ये असते तिला अभिव्यक्ती म्हणतात. समीकरणात समान चिन्ह असते, असमानतेत जास्त किंवा कमी असलेले चिन्ह असते आणि सूत्र हे चलांमधील संबंध दर्शविणारे विशिष्ट प्रकारचे समीकरण असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses expression with equation, which involves an equals sign.",
+        "Confuses expression with inequality, which involves comparison signs.",
+        "Confuses expression with formula, which is a rule expressed in symbols."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed, and the correct answer is 'Expression'. The author's reasoning for the distractors aligns with common misconceptions students might have.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:10:30.680Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Evaluate the expression [18 + 5(7 - 3)] + 64 and choose the correct answer.",
+      "choices": [
+        "38",
+        "72",
+        "102",
+        "120"
+      ],
+      "answerIndex": 2,
+      "solution": "First, solve the expression inside the parentheses: 7 - 3 = 4. Then multiply by 5: 5 × 4 = 20. Add 18 to get 38, and then add 64 to reach 102. The correct answer is 102. 38 is incorrect because it stops after adding 18 and 20. 72 is incorrect because it does not properly follow the order of operations. 120 is incorrect because it adds 18 and 64 first, which violates the correct sequence.",
+      "checkExpr": "18+5*(7-3)+64",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति [18 + 5(7 - 3)] + 64 का मूल्यांकन करें और सही उत्तर चुनें।",
+          "choices": [
+            "38",
+            "72",
+            "102",
+            "120"
+          ],
+          "solution": "सबसे पहले कोष्ठक के भीतर के व्यंजक को हल करें: 7 - 3 = 4। फिर 5 से गुणा करें: 5 × 4 = 20। 18 जोड़ने पर 38 प्राप्त होता है, फिर 64 जोड़कर 102 प्राप्त होता है। सही उत्तर 102 है। 38 गलत है क्योंकि यह 18 और 20 को जोड़ने के बाद रुक जाता है। 72 गलत है क्योंकि यह क्रम के नियमों का सही ढंग से अनुसरण नहीं करता है। 120 गलत है क्योंकि यह 18 और 64 को पहले जोड़ देता है, जो सही क्रम के विरुद्ध है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "व्यंजक [18 + 5(7 - 3)] + 64 चे मूल्यांकन करा आणि बरोबर उत्तर निवडा.",
+          "choices": [
+            "38",
+            "72",
+            "102",
+            "120"
+          ],
+          "solution": "सर्वप्रथम, अवगाहनातील व्यंजक सोडवा: 7 - 3 = 4. नंतर 5 ने गुणा: 5 × 4 = 20. 18 जोडा आणि 38 मिळतो, नंतर 64 जोडा आणि 102 मिळतो. बरोबर उत्तर 102 आहे. 38 चुकीचे आहे कारण ते 18 आणि 20 जोडल्यानंतर थांबते. 72 चुकीचे आहे कारण ते क्रमानुसार कार्यक्रमाचे अनुसरण करत नाही. 120 चुकीचे आहे कारण 18 आणि 64 जोडल्यानंतर ते चुकीच्या क्रमाने कार्य करते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to solve the bracket first",
+        "Fails to multiply 5 by 4",
+        null,
+        "Adds 18 + 5 first instead of solving the bracket"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, and the reasoning aligns with common student misconceptions. The correct answer is 102.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:10:30.680Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the equation is 3x = 75, what is the value of x?",
+      "choices": [
+        "25",
+        "35",
+        "15",
+        "50"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the value of x, divide both sides of the equation by 3. 75 divided by 3 is 25. The other options are incorrect because they do not result from dividing 75 by 3.",
+      "checkExpr": "75/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि समीकरण 3x = 75 है, तो x का मान क्या है?",
+          "choices": [
+            "25",
+            "35",
+            "15",
+            "50"
+          ],
+          "solution": "x का मान ज्ञात करने के लिए समीकरण के दोनों पक्षों को 3 से विभाजित करें। 75 को 3 से विभाजित करने पर 25 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे 75 को 3 से विभाजित करने पर प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण 3x = 75 असल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "25",
+            "35",
+            "15",
+            "50"
+          ],
+          "solution": "x ची किंमत शोधण्यासाठी समीकरणाच्या दोन्ही बाजूंना 3 ने भागा. 75 ला 3 ने भागल्यास 25 मिळतो. इतर विकल्प अयोग्य आहेत कारण ते 75 ला 3 ने भागल्याने मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student divides 75 by 2 instead of 3",
+        "Confuses division by 3 with division by 2.5",
+        "Confuses division by 3 with division by 5 and multiplication by 3, respectively"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and the key is accurate. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 55,
+          "pageStart": 83,
+          "pageEnd": 85,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 56,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 57,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:10:30.680Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a shirt costs Rs. x and a pant is Rs. 250 more than the shirt, and together they cost Rs. 1250, what is the cost of the shirt?",
+      "choices": [
+        "Rs. 500",
+        "Rs. 750",
+        "Rs. 1000",
+        "Rs. 1250"
+      ],
+      "answerIndex": 0,
+      "solution": "Let the cost of the shirt be x. The pant costs 250 more, so it is x + 250. Together, they cost 1250, so x + (x + 250) = 1250. Solving this equation gives x = 500. The other options do not satisfy the condition that the total cost is 1250.",
+      "checkExpr": "(1250-250)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक शर्ट की कीमत रु. x है और एक पैंट शर्ट की तुलना में रु. 250 अधिक महंगा है, और एक साथ वे रु. 1250 की कीमत देते हैं, तो शर्ट की कीमत क्या है?",
+          "choices": [
+            "रु. 500",
+            "रु. 750",
+            "रु. 1000",
+            "रु. 1250"
+          ],
+          "solution": "मान लीजिए शर्ट की कीमत x है। पैंट की कीमत 250 अधिक है, इसलिए यह x + 250 है। एक साथ वे 1250 की कीमत देते हैं, इसलिए x + (x + 250) = 1250। इस समीकरण को हल करने पर x = 500 प्राप्त होता है। अन्य विकल्प इस शर्त को पूरा नहीं करते कि कुल कीमत 1250 है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate local terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका शर्टची किंमत रु. x आहे आणि एका लेव्हाची किंमत शर्टपेक्षा रु. 250 ने जास्त आहे, आणि एकत्रितपणे त्यांची किंमत रु. 1250 आहे, तर शर्टची किंमत किती आहे?",
+          "choices": [
+            "रु. 500",
+            "रु. 750",
+            "रु. 1000",
+            "रु. 1250"
+          ],
+          "solution": "मानू शर्टची किंमत x आहे. लेव्हची किंमत 250 ने जास्त असल्याने ती x + 250 आहे. एकत्रितपणे त्यांची किंमत 1250 आहे, म्हणून x + (x + 250) = 1250. हा समीकरण सोडवल्यास x = 500 मिळते. इतर विकल्प एकत्रित किंमत 1250 असण्याच्या अटीला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical logic, and uses appropriate Marathi terms for 'shirt' and 'pant'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the pant is Rs. 250 more than the shirt, so adds 250 to the shirt price and assumes that is the total",
+        "Chooses a value that is too high for the shirt's cost.",
+        "Chooses the total price instead of the shirt's cost."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically leads to the answer Rs. 500. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 55,
+          "pageStart": 83,
+          "pageEnd": 85,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 56,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 57,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:58:44.710Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Evaluate the expression 8 + 4 × 2 – 6 using the correct order of operations.",
+      "choices": [
+        "6",
+        "10",
+        "12",
+        "18"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct evaluation is 8 + 4 × 2 – 6 = 8 + 8 – 6 = 16 – 6 = 10. The other options result from incorrect application of the order of operations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिव्यक्ति 8 + 4 × 2 – 6 का मान निकालें सही क्रम के अनुसार कार्य करके।",
+          "choices": [
+            "6",
+            "10",
+            "12",
+            "18"
+          ],
+          "solution": "सही मान 8 + 4 × 2 – 6 = 8 + 8 – 6 = 16 – 6 = 10 है। अन्य विकल्प असही क्रम के अनुसार कार्य करने से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अभिव्यक्ती 8 + 4 × 2 – 6 चे योग्य क्रमानुसार आकलन करा.",
+          "choices": [
+            "6",
+            "10",
+            "12",
+            "18"
+          ],
+          "solution": "योग्य आकलन 8 + 4 × 2 – 6 = 8 + 8 – 6 = 16 – 6 = 10 आहे. इतर विकल्प क्रमानुसार अपूर्ण अनुज्ञा वापरून मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question, with appropriate mathematical terminology and correct structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds before multiplying",
+        null,
+        "Adds and subtracts from left to right without considering multiplication",
+        "Subtracts before multiplying"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the order of operations (multiplication before addition and subtraction), leading to the correct answer of 10. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:58:44.710Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the equation is x + 5 = 12, what is the value of x?",
+      "choices": [
+        "5",
+        "7",
+        "12",
+        "17"
+      ],
+      "answerIndex": 1,
+      "solution": "To solve x + 5 = 12, subtract 5 from both sides of the equation, which gives x = 7. This value satisfies the equation because 7 + 5 equals 12. The other options do not result in a true statement when substituted for x.",
+      "checkExpr": "12-5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि समीकरण x + 5 = 12 है, तो x का मान क्या है?",
+          "choices": [
+            "5",
+            "7",
+            "12",
+            "17"
+          ],
+          "solution": "x + 5 = 12 को हल करने के लिए, समीकरण के दोनों पक्षों में से 5 घटाएं, जिससे x = 7 प्राप्त होता है। यह मान समीकरण को संतुष्ट करता है क्योंकि 7 + 5 बराबर 12 है। अन्य विकल्प x के लिए सबस्टीट्यूट करने पर सत्य कथन प्राप्त नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण x + 5 = 12 असल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "5",
+            "7",
+            "12",
+            "17"
+          ],
+          "solution": "x + 5 = 12 हे समीकरण सोडवण्यासाठी, दोन्ही बाजूंमधून 5 वजा करावे लागते, जे x = 7 देते. ही किंमत समीकरणाला अनुरूप असते कारण 7 + 5 हे 12 च्या बरोबर असते. x च्या बरोबर इतर विकल्पांची ठिकाणी ठेवल्यास समीकरण खोटे ठरते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses the number added to x",
+        null,
+        "The student adds 5 to 12 instead of subtracting.",
+        "Chooses the total value on the right side of the equation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly subtracts 5 from both sides to find x = 7. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 55,
+          "pageStart": 83,
+          "pageEnd": 85,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 56,
+          "pageStart": 85,
+          "pageEnd": 86,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 57,
+          "pageStart": 86,
+          "pageEnd": 87,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:58:44.710Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 5 + x = 10, what is the value of x?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answerIndex": 2,
+      "solution": "To find x, subtract 5 from both sides: x = 10 - 5 = 5. The other options result from incorrect subtraction or addition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 5 + x = 10, तो x का मान क्या है?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "x का मान ज्ञात करने के लिए दोनों ओर से 5 घटाएं: x = 10 - 5 = 5। अन्य विकल्प गलत घटाव या जोड़ के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 + x = 10 असल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "solution": "x शोधण्यासाठी दोन्ही बाजूंमधून 5 वजा करा: x = 10 - 5 = 5. इतर विकल्प चुकीच्या वजा किंवा बेरीजमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for arithmetic operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 5 + 3 = 8",
+        "Adds 5 + 4 = 9",
+        null,
+        "Adds 5 + 6 = 11"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is based on common addition errors, which are plausible misconceptions for students.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 52,
+          "pageStart": 79,
+          "pageEnd": 80,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 53,
+          "pageStart": 80,
+          "pageEnd": 82,
+          "headingPath": [
+            "9. Equations"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 54,
+          "pageStart": 82,
+          "pageEnd": 83,
+          "headingPath": [
+            "9. Equations"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T12:58:44.710Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

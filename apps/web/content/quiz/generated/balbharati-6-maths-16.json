@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-10-31T01:49:12.159Z",
+  "generatedAt": "2026-12-07T13:39:06.289Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -328,6 +328,318 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T16:12:14.394Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the name of the side opposite the right angle in a right-angled triangle?",
+      "choices": [
+        "Hypotenuse",
+        "Base",
+        "Perpendicular",
+        "Altitude"
+      ],
+      "answerIndex": 0,
+      "solution": "The side opposite the right angle in a right-angled triangle is called the hypotenuse. This is the standard geometric term for that specific side. The base and perpendicular are the other two sides that form the right angle, while the altitude is a line segment from a vertex perpendicular to the opposite side, not necessarily the side opposite the right angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लंब कोण वाले त्रिभुज में लंब कोण के सम्मुख भुजा का नाम क्या है?",
+          "choices": [
+            "कर्ण",
+            "आधार",
+            "लंब",
+            "ऊंचाई"
+          ],
+          "solution": "लंब कोण वाले त्रिभुज में लंब कोण के सम्मुख भुजा कर्ण कहलाती है। यह उस विशिष्ट भुजा के लिए मानक ज्यामितीय शब्द है। आधार और लंब लंब कोण बनाने वाली अन्य दो भुजाएं हैं, जबकि ऊंचाई एक शीर्ष से विपरीत भुजा पर लंब रेखा खंड है, जो आवश्यक रूप से लंब कोण के सम्मुख भुजा नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate geometric terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काटकोन त्रिकोणात लंब कोनाच्या समोरील बाजूचे नाव काय आहे?",
+          "choices": [
+            "पाया",
+            "लंब",
+            "ऊंची",
+            "कर्ण"
+          ],
+          "solution": "काटकोन त्रिकोणात लंब कोनाच्या समोरील बाजूला कर्ण म्हणतात. हे त्या विशिष्ट बाजूसाठी मानक भौमितिक शब्द आहे. पाया आणि लंब ही लंब कोन तयार करणारी इतर दोन बाजू आहेत, तर ऊंची ही एका शिरोबिंदूपासून विरुद्ध बाजूला लंब असलेला रेखाखंड आहे, जो नेहमी लंब कोनाच्या समोरील बाजू असेल असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the hypotenuse with the base",
+        "Confuses the hypotenuse with the perpendicular",
+        "Confuses the hypotenuse with the altitude"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests a basic definition. The correct answer is clearly 'Hypotenuse' and the other options are common terms that refer to other sides or parts of a triangle, not the side opposite the right angle.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 85,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 86,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 87,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 88,
+          "pageStart": 140,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:54:26.190Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The sides of a triangle are 6 cm, 8 cm, and 10 cm. Is this a right-angled triangle?",
+      "choices": [
+        "Yes",
+        "No",
+        "Cannot be determined",
+        "Not enough information"
+      ],
+      "answerIndex": 0,
+      "solution": "To determine if a triangle is right-angled, we check if the square of the longest side is equal to the sum of the squares of the other two sides. Here, (10)^2 = (6)^2 + (8)^2. This simplifies to 100 = 36 + 64, which is true. Therefore, the triangle is right-angled. The other options are incorrect because they do not correctly apply the theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज की भुजाएं 6 सेमी, 8 सेमी और 10 सेमी हैं। क्या यह एक समकोण त्रिभुज है?",
+          "choices": [
+            "हाँ",
+            "नहीं",
+            "निर्धारित नहीं किया जा सकता",
+            "आवश्यक जानकारी नहीं है"
+          ],
+          "solution": "एक त्रिभुज समकोणीय होता है यह जांचने के लिए हम देखते हैं कि सबसे लंबी भुजा का वर्ग अन्य दो भुजाओं के वर्गों के योग के बराबर है या नहीं। यहां, (10)^2 = (6)^2 + (8)^2। यह 100 = 36 + 64 के रूप में सरल होता है, जो सत्य है। इसलिए, त्रिभुज समकोणीय है। अन्य विकल्प गलत हैं क्योंकि वे इस प्रमेय का सही ढंग से उपयोग नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणाच्या बाजू 6 सेमी, 8 सेमी आणि 10 सेमी आहेत. हा एक समकोन त्रिकोण आहे का?",
+          "choices": [
+            "होय",
+            "नाही",
+            "निश्चित करता येत नाही",
+            "अपुरक माहिती"
+          ],
+          "solution": "एका त्रिकोणाला समकोन असेल की नाही ते ठरवण्यासाठी, आम्ही लांबतम बाजूच्या वर्गाची इतर दोन बाजूंच्या वर्गांच्या बेरजेशी तुलना करतो. इथे, (10)^2 = (6)^2 + (8)^2. हे 100 = 36 + 64 असे सोपे केले जाते, जे खरे आहे. म्हणून, त्रिकोण समकोन आहे. इतर विकल्प चूक आहेत कारण ते थ्योरम च्या चुकीच्या अनुप्रयोगामुळे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Fails to check if the triangle satisfies the theorem",
+        "Assumes all triangles with integer sides are right-angled",
+        "Does not consider the given side lengths"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the Pythagorean theorem and identifies the triangle as right-angled. All distractors are reasonable misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 85,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 86,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 87,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 88,
+          "pageStart": 140,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:54:26.190Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the sides of a triangle are 3 cm, 4 cm, and 5 cm, is it a right-angled triangle?",
+      "choices": [
+        "Yes",
+        "No, because 3 + 4 is not equal to 5",
+        "Cannot be determined",
+        "Only if the sides are in order"
+      ],
+      "answerIndex": 0,
+      "solution": "Yes, it is a right-angled triangle because 3² + 4² = 5² (9 + 16 = 25). This matches the Baudhayana-Pythagoras theorem. The other options are incorrect because the theorem clearly states that if the square of the largest side is equal to the sum of the squares of the other two sides, the triangle is right-angled.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज की भुजाएं 3 सेमी, 4 सेमी, और 5 सेमी हैं, तो क्या यह एक समकोण त्रिभुज है?",
+          "choices": [
+            "हाँ",
+            "नहीं, क्योंकि 3 + 4, 5 के बराबर नहीं है",
+            "निर्धारित नहीं किया जा सकता",
+            "केवल यदि भुजाएं क्रम में हों"
+          ],
+          "solution": "हाँ, यह एक समकोण त्रिभुज है क्योंकि 3² + 4² = 5² (9 + 16 = 25)। यह बौधायन-पाइथागोरस प्रमेय के अनुरूप है। अन्य विकल्प गलत हैं क्योंकि प्रमेय स्पष्ट रूप से कहता है कि यदि सबसे बड़ी भुजा का वर्ग अन्य दो भुजाओं के वर्गों के योग के बराबर हो, तो त्रिभुज समकोण होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintaining the mathematical meaning, technical terms, and logical structure of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर त्रिकोणाच्या बाजू 3 सेमी, 4 सेमी आणि 5 सेमी असतील, तर तो समकोनी त्रिकोण असतो का?",
+          "choices": [
+            "होय",
+            "नाही, कारण 3 + 4 हा 5 बरोबर नाही",
+            "निश्चित करता येत नाही",
+            "केवळ जर बाजू विचित्र क्रमाने असतील"
+          ],
+          "solution": "होय, तो समकोनी त्रिकोण आहे कारण 3² + 4² = 5² (9 + 16 = 25). हे बौधायन-पिथागोरस प्रमेयाशी जुळते. इतर विकल्प चुकीचे आहेत कारण प्रमेय स्पष्टपणे सांगतो की, जर सर्वात मोठ्या बाजूचा वर्ग इतर दोन बाजूंच्या वर्गांच्या बेरजेसोबत जुळत असेल तर त्रिकोण समकोनी असतो.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstanding that the sum of the sides must equal the hypotenuse instead of the sum of their squares",
+        "Confuses the condition for a right-angled triangle",
+        "Incorrectly assumes that the order of the sides matters"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the Pythagorean theorem and identifies the correct answer. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 85,
+          "pageStart": 136,
+          "pageEnd": 137,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 86,
+          "pageStart": 138,
+          "pageEnd": 139,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 87,
+          "pageStart": 139,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 88,
+          "pageStart": 140,
+          "pageEnd": 140,
+          "headingPath": [
+            "16. Baudhayana-Pythagoras Theorem"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:39:06.289Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

@@ -309,6 +309,793 @@
       "generatedAt": "2026-10-23T04:46:05.604Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the mode of heat transfer that involves the actual motion of matter?",
+      "choices": [
+        "Conduction",
+        "Radiation",
+        "Convection",
+        "Reflection"
+      ],
+      "answerIndex": 2,
+      "solution": "Convection is the mode of heat transfer that involves the actual motion of matter. It is possible only in fluids. Conduction involves transfer of heat without motion of matter, while radiation does not require a medium. Reflection is not a mode of heat transfer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ताप स्थानांतरण की विधि क्या है जिसमें पदार्थ के वास्तविक गति के साथ ताप स्थानांतरण होता है?",
+          "choices": [
+            "चालन",
+            "विकिरण",
+            "संवहन",
+            "परावर्तन"
+          ],
+          "solution": "संवहन वह ताप स्थानांतरण की विधि है जिसमें पदार्थ के वास्तविक गति के साथ ताप स्थानांतरण होता है। यह केवल द्रवों में संभव है। चालन में पदार्थ के बिना ताप स्थानांतरण होता है, जबकि विकिरण के लिए माध्यम की आवश्यकता नहीं होती। परावर्तन ताप स्थानांतरण की विधि नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उष्मा वाहकतेचा कोणता प्रकार पदार्थाच्या खरोखरच गतीशी संबंधित आहे?",
+          "choices": [
+            "वाहकता",
+            "विकिरण",
+            "संवाहकता",
+            "परावर्तन"
+          ],
+          "solution": "संवाहकता हा उष्मा वाहकतेचा प्रकार आहे जो पदार्थाच्या खरोखरच गतीशी संबंधित आहे. ही द्रव्यांमध्ये शक्य आहे. वाहकतेमध्ये पदार्थाच्या गतीशिवाय उष्मा वाहतो, तर विकिरणला माध्यमाची आवश्यकता नसते. परावर्तन उष्मा वाहकतेचा प्रकार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi technical terms used for heat transfer methods. The answer is correctly positioned and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses conduction with convection",
+        "Refers to heat transfer without a medium",
+        null,
+        "Incorrectly identifies a different process"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies convection as the mode of heat transfer involving the actual motion of matter. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 20,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 22,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the law that relates the wavelength of maximum energy emission to the temperature of a blackbody?",
+      "choices": [
+        "Stefan-Boltzmann Law",
+        "Wien’s Displacement Law",
+        "Newton’s Law of Cooling",
+        "Planck’s Law"
+      ],
+      "answerIndex": 1,
+      "solution": "Wien’s Displacement Law specifically describes the inverse relationship between the wavelength of maximum energy emission and the temperature of a blackbody. The Stefan-Boltzmann Law relates total energy radiated to temperature, Newton’s Law of Cooling deals with the rate of heat loss, and Planck’s Law describes the spectral distribution of blackbody radiation, not the wavelength of maximum emission.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कृष्णिका के तापमान के साथ अधिकतम ऊर्जा उत्सर्जन की तरंगदैर्ध्य के बीच संबंध बताने वाले नियम का नाम क्या है?",
+          "choices": [
+            "स्टीफन-बोल्ट्जमैन नियम",
+            "वीन का विस्थापन नियम",
+            "न्यूटन का शीतलन नियम",
+            "प्लैंक का नियम"
+          ],
+          "solution": "वीन का विस्थापन नियम विशेष रूप से कृष्णिका के तापमान और अधिकतम ऊर्जा उत्सर्जन की तरंगदैर्ध्य के बीच व्युत्क्रम संबंध का वर्णन करता है। स्टीफन-बोल्ट्जमैन नियम कुल उत्सर्जित ऊर्जा और तापमान के बीच संबंध बताता है, न्यूटन का शीतलन नियम ऊष्मा हानि की दर के साथ संबंधित है, और प्लैंक का नियम कृष्णिका विकिरण के आवृत्ति वितरण का वर्णन करता है, अधिकतम उत्सर्जन तरंगदैर्ध्य के बजाय।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard physics terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काळया वस्तूच्या तापमानाशी जोडलेल्या उच्चतम ऊर्जा उत्सर्जनाच्या तरंगलांबीचे नाव काय आहे?",
+          "choices": [
+            "स्टीफन-बोल्ट्झमॅन कायदा",
+            "विनच्या विस्थापन कायदा",
+            "न्यूटनचा शीतलन कायदा",
+            "प्लॅंकचा कायदा"
+          ],
+          "solution": "विनच्या विस्थापन कायदा हा काळया वस्तूच्या तापमानाशी उच्चतम ऊर्जा उत्सर्जनाच्या तरंगलांबीच्या व्यस्त संबंधाचे वर्णन करतो. स्टीफन-बोल्ट्झमॅन कायदा हा एकूण ऊर्जा उत्सर्जनाचा तापमानाशी संबंध दर्शवतो, न्यूटनचा शीतलन कायदा हा ऊष्मा हरणाच्या दराशी संबंधित आहे, आणि प्लॅंकचा कायदा हा काळया वस्तूच्या वर्णपटाच्या वितरणाचे वर्णन करतो, उच्चतम ऊर्जा उत्सर्जनाच्या तरंगलांबीचे नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses with the law related to total energy emission",
+        null,
+        "Thinks it is the law related to cooling of objects",
+        "Misattributes the law to Planck"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Wien’s Displacement Law, which directly relates the wavelength of maximum energy emission to the temperature of a blackbody. The other options are correctly dismissed as unrelated to this specific relationship.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 23,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 24,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 25,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic of thermal radiation?",
+      "choices": [
+        "It requires a medium for transfer",
+        "It is emitted only by hot objects",
+        "It has a fixed wavelength",
+        "It is a continuous spectrum of wavelengths"
+      ],
+      "answerIndex": 3,
+      "solution": "Thermal radiation is a continuous spectrum of wavelengths because it emits energy across a range of wavelengths, not just a single one. It does not require a medium for transfer, as it can travel through a vacuum. It is not emitted only by hot objects, as even warm objects emit some thermal radiation. It does not have a fixed wavelength, as the spectrum varies depending on the temperature of the object.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा तापीय विकिरण का गुण है?",
+          "choices": [
+            "इसके लिए एक माध्यम की आवश्यकता होती है",
+            "यह केवल गर्म वस्तुओं द्वारा उत्सर्जित होता है",
+            "इसकी एक निश्चित तरंगदैर्घ्य होती है",
+            "यह तरंगदैर्घ्य के एक निरंतर स्पेक्ट्रम होता है"
+          ],
+          "solution": "तापीय विकिरण एक निरंतर तरंगदैर्घ्य स्पेक्ट्रम होता है क्योंकि यह एक तरंगदैर्घ्य के बजाय विस्तार में ऊर्जा उत्सर्जित करता है। इसके लिए माध्यम की आवश्यकता नहीं होती, क्योंकि यह निर्वात में यात्रा कर सकता है। यह केवल गर्म वस्तुओं द्वारा उत्सर्जित नहीं होता, क्योंकि गर्म वस्तुएं भी कुछ तापीय विकिरण उत्सर्जित करती हैं। इसकी एक निश्चित तरंगदैर्घ्य नहीं होती, क्योंकि स्पेक्ट्रम वस्तु के तापमान पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते उष्णता विकिरणाचे वैशिष्ट्य आहे?",
+          "choices": [
+            "त्याला पारगम्य माध्यमाची आवश्यकता असते",
+            "ते फक्त उष्ण वस्तूंमार्फत उत्सर्जित होते",
+            "त्याचा निश्चित तरंगलांबी असतो",
+            "ते वेगवेगळ्या तरंगलांबींचा सतत वर्णपट आहे"
+          ],
+          "solution": "उष्णता विकिरण हा सतत तरंगलांबींचा वर्णपट आहे कारण तो एका तरंगलांबीवरून जास्तीत जास्त ऊर्जा उत्सर्जित करत नाही. त्याला पारगम्य माध्यमाची आवश्यकता नसते, कारण ते निर्वातातही पसरू शकते. ते फक्त उष्ण वस्तूंमार्फत उत्सर्जित होत नाही, कारण उष्ण वस्तूंच्या जागी तापलेल्या वस्तूंमार्फतही उत्सर्जित होते. त्याचा निश्चित तरंगलांबी नसतो, कारण वस्तूच्या तापमानावर अवलंबून त्याचा वर्णपट बदलतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses radiation with conduction or convection",
+        "Misunderstands that only hot objects emit radiation",
+        "Thinks radiation has one specific wavelength",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as thermal radiation is indeed a continuous spectrum of wavelengths. The solution correctly eliminates the other options based on physical principles.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 23,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 24,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 25,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the relationship between the coefficient of volume expansion (α) and the coefficient of linear expansion (α)?",
+      "choices": [
+        "α = 3α",
+        "α = 2α",
+        "α = 1.5α",
+        "α = 4α"
+      ],
+      "answerIndex": 0,
+      "solution": "The coefficient of volume expansion is three times the coefficient of linear expansion because volume expansion involves expansion in three dimensions. The option α = 3α correctly reflects this relationship. The option α = 2α refers to area expansion, not volume. The option α = 1.5α is not a valid relationship for volume expansion. The option α = 4α overestimates the actual relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गुणांक आयतन प्रसार (α) और रेखीय प्रसार के गुणांक (α) के बीच संबंध क्या है?",
+          "choices": [
+            "α = 3α",
+            "α = 2α",
+            "α = 1.5α",
+            "α = 4α"
+          ],
+          "solution": "आयतन प्रसार का गुणांक रेखीय प्रसार के गुणांक के तीन गुना होता है क्योंकि आयतन प्रसार तीन आयामों में प्रसार को दर्शाता है। विकल्प α = 3α इस संबंध को सही ढंग से प्रतिबिंबित करता है। विकल्प α = 2α क्षेत्र प्रसार को दर्शाता है, आयतन प्रसार नहीं। विकल्प α = 1.5α आयतन प्रसार के लिए एक वैध संबंध नहीं है। विकल्प α = 4α वास्तविक संबंध के अतिरिक्त अनुमान लगाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "आयतकृत विस्ताराचा गुणांक (α) आणि रेषीय विस्ताराचा गुणांक (α) चा संबंध काय आहे?",
+          "choices": [
+            "α = 3α",
+            "α = 2α",
+            "α = 1.5α",
+            "α = 4α"
+          ],
+          "solution": "आयतकृत विस्ताराचा गुणांक रेषीय विस्ताराच्या गुणांकाच्या तीन पट आहे कारण आयतकृत विस्तारामध्ये तीन दिशांमध्ये विस्तार होतो. विकल्प α = 3α हा या संबंधाचे योग्य दर्शन करतो. विकल्प α = 2α हा क्षेत्रफळ विस्ताराच्या संबंधाचा दर्शक आहे, आयतकृत विस्ताराचा नाही. विकल्प α = 1.5α हा आयतकृत विस्ताराच्या संबंधासाठी वैध नाही. विकल्प α = 4α हा खर्या संबंधाच्या तुलनेत अतिशय वाढलेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "refers to area expansion",
+        "Confuses volume expansion with area expansion, thinking it's 1.5 times instead of 3 times linear expansion.",
+        "overestimates the relationship"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is flawed due to a typographical error in the options (α is used for both coefficients). The correct relationship is that the coefficient of volume expansion is three times the coefficient of linear expansion, which matches option 0. However, the question is confusing due to the identical symbols for both coefficients.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a glass of ice-cold water is left on a table on a hot summer day, what will happen?",
+      "choices": [
+        "It will become colder",
+        "It will remain the same",
+        "It will warm up",
+        "It will freeze"
+      ],
+      "answerIndex": 2,
+      "solution": "The ice-cold water will absorb heat from the surrounding air, which is warmer, causing the water to warm up. Heat naturally moves from warmer areas to cooler ones until equilibrium is reached. The other options are incorrect because the water cannot become colder or remain the same when exposed to a hotter environment, and it would not freeze unless the temperature drops below freezing, which does not happen in a hot summer day.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बर्फीले पानी का ग्लास गर्म गर्मी वाले एक गर्म गर्मी वाले दिन में एक मेज पर छोड़ दिया जाए तो क्या होगा?",
+          "choices": [
+            "यह और ठंडा हो जाएगा",
+            "यह वैसा ही रहेगा",
+            "यह गर्म हो जाएगा",
+            "यह जम जाएगा"
+          ],
+          "solution": "बर्फीले पानी में वातावरण के गर्म हवा से ऊष्मा अवशोषित होगी, जो गर्म होती है, जिसके कारण पानी गर्म हो जाएगा। ऊष्मा स्वाभाविक रूप से गर्म क्षेत्रों से ठंडे क्षेत्रों में गति करती है जब तक कि साम्यावस्था नहीं हो जाती। अन्य विकल्प गलत हैं क्योंकि गर्म वातावरण में उपस्थित पानी ठंडा नहीं हो सकता या वैसा ही रह सकता है, और यह जम जाएगा केवल यदि तापमान हिमांक से नीचे गिर जाए, जो गर्म गर्मी वाले दिन में नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बारीक पाणी असलेला ग्लास उन्हाळ्यातील एका उष्ण दिवसाला मेजावर ठेवला जाईल, तर काय होईल?",
+          "choices": [
+            "ते अधिक थंड होईल",
+            "ते एकसारखे राहील",
+            "ते उबलेल",
+            "ते थांबेल"
+          ],
+          "solution": "ठिणगीचे पाणी आजूबाजूच्या हवेपासून उष्णता शोषून घेईल, जी उष्ण असते, ज्यामुळे पाणी उबलेल. उष्णता स्वाभाविकपणे उष्ण क्षेत्रातून थंड क्षेत्रात जाते, ज्यामुळे संतुलन साधले जाते. इतर विकल्प चुकीचे आहेत कारण पाणी उष्ण वातावरणात थंड होऊ शकत नाही किंवा एकसारखे राहू शकत नाही, आणि ते थांबेल जर तापमान हिमांकाखाली जाईल, जे उन्हाळ्यात होत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology common in Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes heat transfer only occurs from cold to hot objects",
+        "A pupil might think that the temperature of the water will not change because it is in a closed system or because they confuse heat transfer with something that doesn't occur naturally",
+        null,
+        "Believes that cold objects will get colder in a warm environment due to a misunderstanding of heat transfer direction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the principle of heat transfer from a hotter environment to a colder object, leading to the conclusion that the water will warm up. The author's key is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A calorimeter is used to measure heat. Which of the following best describes its purpose?",
+      "choices": [
+        "To increase the temperature of a substance",
+        "To prevent heat exchange between the system and surroundings",
+        "To measure the heat transferred between objects",
+        "To change the state of a substance"
+      ],
+      "answerIndex": 2,
+      "solution": "A calorimeter is designed to quantify the amount of heat transferred between objects during a reaction or process. The correct option reflects this function, as measuring heat transfer is its primary role. The other options describe effects or processes that are not the main purpose of a calorimeter.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कैलोरीमीटर का उपयोग ऊष्मा के मापन के लिए किया जाता है। निम्नलिखित में से कौन-सा इसके उद्देश्य का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "किसी पदार्थ के तापमान को बढ़ाना",
+            "प्रणाली और आसपास के बीच ऊष्मा के आदान-प्रदान को रोकना",
+            "वस्तुओं के बीच स्थानांतरित ऊष्मा को मापना",
+            "किसी पदार्थ के अवस्था को बदलना"
+          ],
+          "solution": "एक कैलोरीमीटर को अभिक्रिया या प्रक्रिया के दौरान वस्तुओं के बीच स्थानांतरित ऊष्मा की मात्रा को मापने के लिए डिज़ाइन किया गया है। सही विकल्प इस कार्य को प्रतिबिंबित करता है, क्योंकि ऊष्मा के स्थानांतरण को मापना इसका मुख्य उद्देश्य है। अन्य विकल्प ऐसे प्रभाव या प्रक्रियाओं का वर्णन करते हैं जो कैलोरीमीटर के मुख्य उद्देश्य नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कॅलोरीमीटरचा उष्णता मोजण्यासाठी वापर केला जातो. खालीलपैकी कोणते त्याच्या उद्देशाचे सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "एका पदार्थाची तापमान वाढवणे",
+            "प्रणाली आणि वेढ्यातील उष्णता विनिमय रोखणे",
+            "वस्तूंमध्ये होणारा उष्णता हस्तांतरण मोजणे",
+            "एका पदार्थाच्या अवस्थेत बदल करणे"
+          ],
+          "solution": "एका कॅलोरीमीटरची रचना प्रतिक्रिया किंवा प्रक्रियेदरम्यान वस्तूंमध्ये होणारा उष्णता हस्तांतरणाची मात्रा मोजण्यासाठी केली जाते. योग्य पर्याय हा फंक्शनचा अनुकूल वर्णन करतो, कारण उष्णता हस्तांतरण मोजणे हे त्याचा मुख्य उद्देश आहे. इतर पर्याय उष्णता हस्तांतरणाच्या असलेल्या परिणामांचे वर्णन करतात आणि ते कॅलोरीमीटरचा मुख्य उद्देश नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the purpose of a calorimeter with heating",
+        "Misunderstands the concept of an isolated system",
+        null,
+        "Misinterprets the function of a calorimeter as changing the state of a substance"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as a calorimeter's primary purpose is to measure heat transfer. The other options represent common misconceptions about the function of a calorimeter.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In an experiment, a 0.047 kg aluminium sphere at 100°C is placed in a 0.14 kg copper calorimeter containing 0.25 kg of water at 20°C. The final temperature of the mixture is 23°C. What is the heat lost by the aluminium sphere?",
+      "choices": [
+        "0.047 × 77 × s",
+        "0.047 × 3 × s",
+        "0.25 × 77 × s",
+        "0.14 × 3 × s"
+      ],
+      "answerIndex": 0,
+      "solution": "The heat lost by the aluminium sphere is calculated using the formula: mass × specific heat capacity × change in temperature. The change in temperature for the aluminium sphere is 100°C - 23°C = 77°C. Therefore, the correct expression is 0.047 × 77 × s. The other options incorrectly use the temperature change of the water or the calorimeter, or misapply the formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, 0.047 किग्रा एल्यूमीनियम के गोले को 100°C पर एक 0.14 किग्रा ताँबे के कैलोरीमीटर में 0.25 किग्रा पानी के साथ 20°C पर रखा जाता है। मिश्रण का अंतिम तापमान 23°C है। एल्यूमीनियम गोले द्वारा हानि हुई ऊष्मा क्या है?",
+          "choices": [
+            "0.047 × 77 × s",
+            "0.047 × 3 × s",
+            "0.25 × 77 × s",
+            "0.14 × 3 × s"
+          ],
+          "solution": "एल्यूमीनियम गोले द्वारा हानि हुई ऊष्मा सूत्र: द्रव्यमान × विशिष्ट ऊष्मा क्षमता × तापमान में परिवर्तन के द्वारा गणना की जाती है। एल्यूमीनियम गोले के लिए तापमान में परिवर्तन 100°C - 23°C = 77°C है। अतः सही अभिव्यक्ति 0.047 × 77 × s है। अन्य विकल्प गलती से पानी या कैलोरीमीटर के तापमान में परिवर्तन का उपयोग करते हैं या सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi technical terms for heat, specific heat capacity, and calorimeter.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, 0.047 किग्रा अल्युमिनियम गोला 100°C तापमानावर आहे, जो 0.14 किग्रा तांब्याच्या कॅलोरीमीटरमध्ये 0.25 किग्रा पाणी 20°C तापमानावर असलेल्या ठिकाणी ठेवला जातो. मिश्रणाचे अंतिम तापमान 23°C आहे. अल्युमिनियम गोल्याचे ऊष्मा किती गमावले जाते?",
+          "choices": [
+            "0.047 × 77 × s",
+            "0.047 × 3 × s",
+            "0.25 × 77 × s",
+            "0.14 × 3 × s"
+          ],
+          "solution": "अल्युमिनियम गोल्याचे ऊष्मा गमावले जाते ते सूत्रानुसार गणना केले जाते: द्रव्यमान × विशिष्ट ऊष्मा धारकता × तापमानातील बदल. अल्युमिनियम गोल्याच्या तापमानातील बदल 100°C - 23°C = 77°C आहे. म्हणूनच, योग्य व्यंजक 0.047 × 77 × s आहे. इतर विकल्पांमध्ये पाण्याच्या किंवा कॅलोरीमीटरच्या तापमानातील बदल चुकीच्या प्रकारे वापरले गेले आहेत किंवा सूत्राचा चुकीचा अवलंब केला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the temperature change of the water instead of the sphere",
+        "Uses the temperature change of the calorimeter instead of the sphere",
+        "Confuses the mass of the water with the mass of the sphere"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 0, as it correctly uses the mass of the aluminium sphere and its temperature change. The other options incorrectly apply the temperature change or mass of other components.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In an experiment, a liquid is heated on a hot plate, and its temperature is recorded over time. After 24 minutes, no liquid remains. The graph of mass versus time shows a decrease in mass. What could be the reason for the decrease in mass?",
+      "choices": [
+        "The liquid is boiling and evaporating",
+        "The hot plate is losing heat",
+        "The liquid is freezing",
+        "The thermometer is malfunctioning"
+      ],
+      "answerIndex": 0,
+      "solution": "The liquid is boiling and evaporating, which causes it to turn into vapor and escape, leading to a decrease in mass. The hot plate losing heat would not directly affect the mass of the liquid. Freezing would increase mass if water were turning into ice, and a malfunctioning thermometer would not cause a loss of mass.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक द्रव को गर्म प्लेट पर गर्म किया जाता है, और इसका तापमान समय के साथ रिकॉर्ड किया जाता है। 24 मिनट बाद, कोई द्रव शेष नहीं रहता। द्रव्यमान और समय के ग्राफ में द्रव्यमान में कमी देखी जाती है। द्रव्यमान में कमी के कारण क्या हो सकता है?",
+          "choices": [
+            "द्रव उबल रहा है और वाष्पीकृत हो रहा है",
+            "गर्म प्लेट ऊष्मा खो रही है",
+            "द्रव जम रहा है",
+            "थर्मामीटर खराब हो गया है"
+          ],
+          "solution": "द्रव उबल रहा है और वाष्पीकृत हो रहा है, जिसके कारण यह वाष्प में बदल जाता है और बाहर निकल जाता है, जिसके कारण द्रव्यमान में कमी होती है। गर्म प्लेट ऊष्मा खोने से द्रव के द्रव्यमान पर सीधा प्रभाव नहीं पड़ता। जमने से यदि पानी बर्फ में बदल रहा हो तो द्रव्यमान बढ़ जाएगा, और खराब थर्मामीटर द्रव्यमान के नुकसान के कारण नहीं होगा।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका तरल पदार्थाला हॉट प्लेटवर गरम केले जाते आणि त्याचे तापमान वेळाच्या बरोबरीने नोंदवले जाते. 24 मिनिटांनंतर तरल पदार्थाचा कोणताही अवशेष राहत नाही. द्रव्यमान आणि वेळ यांच्या आलेखात द्रव्यमानाचा घट दिसतो. द्रव्यमानाच्या घटाचे कारण काय असू शकते?",
+          "choices": [
+            "तरल पदार्थ उकळत आहे आणि वाफ बनत आहे",
+            "हॉट प्लेट ऊष्मा गमावत आहे",
+            "तरल पदार्थ थांबत आहे",
+            "तापमापक बिघडला आहे"
+          ],
+          "solution": "तरल पदार्थ उकळत आहे आणि वाफ बनत आहे, ज्यामुळे तो वाफ म्हणून बाहेर पडतो आणि द्रव्यमानाचा घट होतो. हॉट प्लेट ऊष्मा गमावल्यामुळे तरल पदार्थाचे द्रव्यमान थेट प्रभावित होणार नाही. जमने असे झाल्यास जर जल बर्फात बदलले असते तर द्रव्यमान वाढले असते आणि तापमापक बिघडल्यामुळे द्रव्यमान गमावला जाणार नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Misunderstands the process of evaporation as a loss of heat",
+        "Confuses freezing with evaporation",
+        "Assumes the thermometer is the cause of mass change"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the decrease in mass is due to evaporation during boiling. The other options represent common misconceptions or irrelevant factors.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph203.pdf",
+          "ordinal": 12,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 3: Thermal Properties of Matter"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T11:40:34.539Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

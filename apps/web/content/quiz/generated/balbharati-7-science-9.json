@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:59:02.149Z",
+  "generatedAt": "2026-11-07T14:43:53.914Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2337,6 +2337,488 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T16:49:21.729Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why do the pins on the copper bar fall first in the conduction experiment?",
+      "choices": [
+        "Copper is heavier than other metals",
+        "Copper is a better conductor of heat",
+        "Copper is more dense",
+        "Copper is more colorful"
+      ],
+      "answerIndex": 1,
+      "solution": "Copper is a better conductor of heat, which is why the pins on the copper bar fall first. This shows that heat is transferred more quickly through copper than through other metals like steel. The other options are irrelevant to the property of heat conduction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों पारा के ताम्र छड़ पर पिन पहले गिरते हैं चालन प्रयोग में?",
+          "choices": [
+            "ताम्र अन्य धातुओं की तुलना में भारी होता है",
+            "ताम्र ऊष्मा का बेहतर चालक होता है",
+            "ताम्र अधिक घनत्व वाला होता है",
+            "ताम्र अधिक रंगीन होता है"
+          ],
+          "solution": "ताम्र ऊष्मा का बेहतर चालक होता है, जिसके कारण ताम्र छड़ पर पिन पहले गिरते हैं। यह दर्शाता है कि ऊष्मा अन्य धातुओं जैसे इस्पात की तुलना में ताम्र में अधिक तेजी से संचरित होती है। अन्य विकल्प ऊष्मा चालन के गुण से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "काय कारण आहे की कॉपर बार वरील पिन्स सांद्रता प्रयोगात प्रथम पडतात?",
+          "choices": [
+            "कॉपर इतर धातूंपेक्षा भारी असतो",
+            "कॉपर उष्मा चांगला वाहक असतो",
+            "कॉपर अधिक घन असतो",
+            "कॉपर अधिक रंगीत असतो"
+          ],
+          "solution": "कॉपर उष्मा चांगला वाहक असतो, ज्यामुळे कॉपर बार वरील पिन्स प्रथम पडतात. हे दर्शवते की उष्मा कॉपर माध्यमातून इतर धातूंच्या तुलनेत जलद वाहत असते. इतर विकल्प उष्मा संवाहकतेच्या गुणधर्माशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'उष्मा चांगला वाहक' for 'better conductor of heat'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses weight with thermal conductivity",
+        null,
+        "students often confuse density with thermal conductivity",
+        "Misunderstands the properties of copper"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as copper's superior thermal conductivity explains why the pins fall first. The author's reasoning for the wrong options aligns with common misconceptions about weight, density, and color being related to heat conduction.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 67,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 68,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 69,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "9. Heat"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:43:53.914Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following substances is a good conductor of heat?",
+      "choices": [
+        "Wooden spoon",
+        "Plastic ruler",
+        "Copper strip",
+        "Glass tumbler"
+      ],
+      "answerIndex": 2,
+      "solution": "Copper is a good conductor of heat because it has free electrons that can transfer thermal energy efficiently. Wood, plastic, and glass are poor conductors because their molecular structures do not allow for easy movement of heat. A student might incorrectly assume that all solid materials conduct heat well, but this is not the case for non-metallic substances.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित पदार्थों में से कौन ऊष्मा का अच्छा चालक है?",
+          "choices": [
+            "लकड़ी की चाकू",
+            "प्लास्टिक की छड़",
+            "तांबे की पट्टी",
+            "कांच का गिलास"
+          ],
+          "solution": "तांबा ऊष्मा का अच्छा चालक है क्योंकि इसमें स्वतंत्र इलेक्ट्रॉन होते हैं जो ऊष्मा ऊर्जा के प्रभावी रूप से संचारण में सक्षम होते हैं। लकड़ी, प्लास्टिक और कांच खराब चालक हैं क्योंकि इनकी अणु संरचना ऊष्मा के सरल गति की अनुमति नहीं देती है। एक छात्र गलत तरीके से अनुमान लगा सकता है कि सभी ठोस पदार्थ ऊष्मा के अच्छे चालक होते हैं, लेकिन यह गैर धातु पदार्थों के लिए सही नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता पदार्थ उष्णतेचा चांगला वाहक आहे?",
+          "choices": [
+            "लाकडी चमचा",
+            "प्लास्टिकचा रुळ",
+            "तांब्याचा फटा",
+            "काचेचा ग्लास"
+          ],
+          "solution": "तांबा उष्णतेचा चांगला वाहक आहे कारण त्यामध्ये मुक्त इलेक्ट्रॉन असतात जे उष्णता ऊर्जेचा प्रसार जलदपणे करू शकतात. लाकड, प्लास्टिक आणि काच खालचे वाहक आहेत कारण त्यांच्या अणू संरचना उष्णतेच्या सोयीने गती करू शकत नाहीत. एका विद्यार्थीने चुकून सर्व घन पदार्थ उष्णता चांगला वाहक असतील असे विचार करू शकतो, परंतु धातू नसलेल्या पदार्थांसाठी हे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the properties of materials",
+        "Mistakenly thinks plastic is a good conductor",
+        null,
+        "Does not know the properties of copper as a conductor of heat"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Copper strip), as copper is a well-known good conductor of heat. The other options are poor conductors, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 70,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 71,
+          "pageStart": 71,
+          "pageEnd": 72,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 72,
+          "pageStart": 72,
+          "pageEnd": 73,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 73,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "9. Heat",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:43:53.914Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Why do we use white clothes in summer and dark or black clothes in winter?",
+      "choices": [
+        "White clothes absorb more heat",
+        "Dark clothes reflect more heat",
+        "White clothes reflect more heat",
+        "Dark clothes absorb less heat"
+      ],
+      "answerIndex": 2,
+      "solution": "White clothes reflect more heat, which is why they are worn in summer. Dark clothes absorb more heat, which is why they are worn in winter. A student might think that dark clothes reflect heat instead of absorbing it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "गर्मी में हम सफेद कपड़े क्यों पहनते हैं और सर्दी में काले या गहरे रंग के कपड़े क्यों पहनते हैं?",
+          "choices": [
+            "सफेद कपड़े अधिक गर्मी अवशोषित करते हैं",
+            "गहरे रंग के कपड़े अधिक गर्मी परावर्तित करते हैं",
+            "सफेद कपड़े अधिक गर्मी परावर्तित करते हैं",
+            "गहरे रंग के कपड़े कम गर्मी अवशोषित करते हैं"
+          ],
+          "solution": "सफेद कपड़े अधिक गर्मी परावर्तित करते हैं, इसलिए गर्मी में पहने जाते हैं। गहरे रंग के कपड़े अधिक गर्मी अवशोषित करते हैं, इसलिए सर्दी में पहने जाते हैं। एक छात्र गहरे रंग के कपड़ों को गर्मी परावर्तित करते हुए सोच सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उन्हात काळ्या किंवा गडद कपडे कशासाठी वापरले जातात आणि हिवाळ्यात पांढरे कपडे कशासाठी वापरले जातात?",
+          "choices": [
+            "पांढरे कपडे अधिक उष्णता शोषतात",
+            "गडद कपडे अधिक उष्णता परावर्तित करतात",
+            "पांढरे कपडे अधिक उष्णता परावर्तित करतात",
+            "गडद कपडे कमी उष्णता शोषतात"
+          ],
+          "solution": "पांढरे कपडे अधिक उष्णता परावर्तित करतात, ज्यामुळे उन्हात त्यांचा वापर केला जातो. गडद कपडे अधिक उष्णता शोषतात, ज्यामुळे हिवाळ्यात त्यांचा वापर केला जातो. एका विद्यार्थ्याला गडद कपडे उष्णता परावर्तित करतात असे वाटू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for heat absorption and reflection.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of color on heat absorption",
+        "Confuses reflection and absorption of heat",
+        null,
+        "Thinks dark clothes reflect more heat"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as white clothes reflect more heat, which is why they are worn in summer. The author's solution is accurate and matches the correct reasoning. All distractors represent common misconceptions about heat absorption and reflection.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 70,
+          "pageStart": 70,
+          "pageEnd": 71,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 71,
+          "pageStart": 71,
+          "pageEnd": 72,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 72,
+          "pageStart": 72,
+          "pageEnd": 73,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 73,
+          "pageStart": 73,
+          "pageEnd": 73,
+          "headingPath": [
+            "9. Heat",
+            "t t t"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:43:53.914Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What happens to the water in the beaker when it is heated and potassium permanganate is added?",
+      "choices": [
+        "The water becomes colder and the potassium permanganate dissolves",
+        "The water starts to move in streams due to convection",
+        "The water turns into ice and the potassium permanganate sinks to the bottom",
+        "The water remains still and the potassium permanganate settles at the bottom"
+      ],
+      "answerIndex": 1,
+      "solution": "When the water is heated, it forms convection currents, which cause the water to move in streams. The potassium permanganate helps visualize these currents. The other options do not match the observed phenomenon in the experiment.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब पानी को गर्म किया जाता है और पोटैशियम परमैंगनेट मिलाया जाता है तो बीकर में पानी क्या होता है?",
+          "choices": [
+            "पानी ठंडा हो जाता है और पोटैशियम परमैंगनेट घुल जाता है",
+            "पानी ऊर्ध्वाधर धाराओं में गति करने लगता है क्योंकि संवहन होता है",
+            "पानी बर्फ में बदल जाता है और पोटैशियम परमैंगनेट तल पर बैठ जाता है",
+            "पानी अचेत रहता है और पोटैशियम परमैंगनेट तल पर बैठ जाता है"
+          ],
+          "solution": "जब पानी को गर्म किया जाता है तो यह संवहन धाराएं बनाता है, जो पानी के गति करने के कारण होती हैं। पोटैशियम परमैंगनेट इन धाराओं को दृश्य बनाने में मदद करता है। अन्य विकल्प प्रयोग में देखे गए परिणाम के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बरेकरमधील पाणी काय होते जेव्हा ते गरम केले जाते आणि पोटॅशियम परमॅंगनेट जोडले जाते?",
+          "choices": [
+            "पाणी थंड होते आणि पोटॅशियम परमॅंगनेट विरघळते",
+            "पाणी उष्मागतीमुळे वाहत असते",
+            "पाणी हिमांकित होते आणि पोटॅशियम परमॅंगनेट तळाशी जाते",
+            "पाणी गतिशील राहते आणि पोटॅशियम परमॅंगनेट तळाशी बसते"
+          ],
+          "solution": "जेव्हा पाणी गरम केले जाते, तेव्हा उष्मागतीमुळे पाणी वाहत असते. पोटॅशियम परमॅंगनेट या उष्मागतींचे दर्शन करून देते. इतर विकल्प प्रयोगात नोंदवलेल्या घटनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology, and preserves the logic of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of heating on water",
+        null,
+        "Student thinks heating water causes it to freeze and assumes potassium permanganate always sinks",
+        "Confuses the effect of cooling with heating"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as heating water creates convection currents, which cause the water to move. The potassium permanganate helps visualize these currents. The other options reflect common misconceptions about heating and dissolution.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 67,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 68,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 69,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "9. Heat"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:43:53.914Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Why does the piece of ice at the bottom of the test tube not melt even after the water above starts boiling?",
+      "choices": [
+        "The ice is too cold to melt",
+        "The heat is not transferred to the bottom due to lack of convection",
+        "The ice is insulated by the boiling water above",
+        "The water at the top is not hot enough"
+      ],
+      "answerIndex": 1,
+      "solution": "The heat is not transferred to the bottom because convection currents do not form. When the upper part is heated, the water becomes less dense and remains at the top, preventing the heat from reaching the bottom. The other options do not explain the physical reason behind the observation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "परीक्षण नली के नीचे का बर्फ का टुकड़ा तब भी पिघलता क्यों नहीं है जबकि ऊपर के पानी के उबलने लगते हैं?",
+          "choices": [
+            "बर्फ बहुत ठंडा है जिससे पिघल नहीं सकता",
+            "ऊपरी भाग से नीचे तक ऊष्मा के संवहन के कारण संचरित नहीं होती",
+            "ऊपर के उबलते पानी द्वारा बर्फ का ऊष्मारोध किया जाता है",
+            "ऊपर का पानी पर्याप्त गर्म नहीं है"
+          ],
+          "solution": "ऊष्मा नीचे तक नहीं पहुंचती क्योंकि संवहन धाराएं नहीं बनतीं। जब ऊपरी भाग को गर्म किया जाता है, पानी कम घनत्व वाला हो जाता है और ऊपर रहता है, जिससे ऊष्मा नीचे तक नहीं पहुंच पाती। अन्य विकल्प अवलोकन के भौतिक कारण को स्पष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of heat transfer",
+        null,
+        "Student thinks that boiling water acts as an insulator for the ice below",
+        "Confuses the properties of ice with other materials"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the explanation about convection currents not forming is accurate. The other options reflect common misconceptions, which the author correctly identifies.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 67,
+          "pageStart": 68,
+          "pageEnd": 68,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 68,
+          "pageStart": 69,
+          "pageEnd": 69,
+          "headingPath": [
+            "9. Heat"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 69,
+          "pageStart": 69,
+          "pageEnd": 70,
+          "headingPath": [
+            "9. Heat"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:43:53.914Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

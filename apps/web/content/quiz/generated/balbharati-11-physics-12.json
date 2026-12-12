@@ -1,0 +1,1135 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 12 — Magnetism",
+  "name": "Magnetism",
+  "slug": "balbharati-physics-11-magnetism",
+  "summary": "This chapter explains the properties of magnets, magnetic fields, and the Earth's magnetic field.",
+  "position": 12,
+  "source": "generated against Balbharati Physics, Class 11, chapter 12 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 12 - चुंबकत्व",
+      "summary": "इस अध्याय में चुंबकों के गुण, चुंबकीय क्षेत्र और पृथ्वी के चुंबकीय क्षेत्र की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "अध्याय 12 - चुंबकत्व",
+      "summary": "हा अध्याय चुंबकांच्या गुण, चुंबकीय क्षेत्र आणि पृथ्वीच्या चुंबकीय क्षेत्राची समज देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी भौतिकशास्त्र इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-14T08:13:07.318Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of magnetic lines of force?",
+      "choices": [
+        "They originate from the south pole and end at the north pole",
+        "They intersect each other at a point",
+        "They form closed loops",
+        "They are always parallel to each other"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that magnetic lines of force form closed loops. This is a fundamental property of magnetic fields, as they must loop back from the north to the south pole and continue through the magnet. Magnetic lines originate from the north pole and end at the south pole, do not intersect each other, and are not always parallel because they curve around the magnet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चुंबकीय रेखाओं का गुण है?",
+          "choices": [
+            "वे दक्षिण ध्रुव से उत्पन्न होती हैं और उत्तर ध्रुव पर समाप्त होती हैं",
+            "वे एक बिंदु पर एक दूसरे को काटती हैं",
+            "वे बंद लूप बनाती हैं",
+            "वे हमेशा एक दूसरे के समांतर होती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि चुंबकीय रेखाएं बंद लूप बनाती हैं। यह चुंबकीय क्षेत्र का एक मूलभूत गुण है, क्योंकि वे उत्तर ध्रुव से दक्षिण ध्रुव तक जाकर चुंबक के माध्यम से वापस लौटने के लिए बंद होने चाहिए। चुंबकीय रेखाएं उत्तर ध्रुव से उत्पन्न होती हैं और दक्षिण ध्रुव पर समाप्त होती हैं, एक दूसरे को नहीं काटती हैं और हमेशा समांतर नहीं होती क्योंकि वे चुंबक के चारों ओर वक्र होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते चुंबकीय रेषांचे गुणधर्म आहे?",
+          "choices": [
+            "त्या दक्षिण ध्रुवापासून प्रारंभ होतात आणि उत्तर ध्रुवावर संपतात",
+            "त्या एका बिंदूवर एकमेकांना छेदतात",
+            "त्या बंद वलयांचा अंगभूत भाग आहेत",
+            "त्या हमी एकमेकांना समांतर असतात"
+          ],
+          "solution": "चुंबकीय रेषांचे बंद वलय बनवणे हे योग्य उत्तर आहे. हे चुंबकीय क्षेत्राचे मूलभूत गुणधर्म आहे, कारण ते उत्तर ध्रुवापासून दक्षिण ध्रुवावर पोहोचल्यानंतर चुंबकाच्या आतून परत येतात. चुंबकीय रेषा उत्तर ध्रुवापासून प्रारंभ होतात आणि दक्षिण ध्रुवावर संपतात, एकमेकांना छेदत नाहीत आणि हमी समांतर असत नाहीत कारण ते चुंबकाच्या आजूबाजू वाकलेल्या असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of magnetic lines of force",
+        "Believes magnetic lines of force can intersect",
+        null,
+        "Does not understand the concept of closed loops in magnetic fields"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as magnetic field lines form closed loops. The other options reflect common misconceptions about the direction, intersection, and parallelism of magnetic field lines.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 304,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 305,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 306,
+          "pageStart": 231,
+          "pageEnd": 232,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 307,
+          "pageStart": 232,
+          "pageEnd": 233,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a correct symbol used for magnetic field in the chapter?",
+      "choices": [
+        "B",
+        "H",
+        "M",
+        "I"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct symbol for magnetic field is B. In physics, B represents the magnetic field, while H is the magnetic field strength and M is the magnetization. I is the symbol for electric current, not magnetic field.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चुंबकीय क्षेत्र के लिए अध्याय में प्रयुक्त सही प्रतीक है?",
+          "choices": [
+            "B",
+            "H",
+            "M",
+            "I"
+          ],
+          "solution": "चुंबकीय क्षेत्र का सही प्रतीक B है। भौतिकी में, B चुंबकीय क्षेत्र को दर्शाता है, जबकि H चुंबकीय क्षेत्र की तीव्रता है और M चुंबकीय आवेशन है। I विद्युत धारा का प्रतीक है, चुंबकीय क्षेत्र का नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता चुकीचा चुंबकीय क्षेत्राचा प्रतीक असतो?",
+          "choices": [
+            "B",
+            "H",
+            "M",
+            "I"
+          ],
+          "solution": "चुंबकीय क्षेत्राचा योग्य प्रतीक B आहे. भौतिकशास्त्रात B चुंबकीय क्षेत्र दर्शवतो, तर H चुंबकीय क्षेत्राची तीव्रता आहे आणि M चुंबकीय ध्रुवीकरण आहे. I विद्युत प्रवाहाचा प्रतीक आहे, चुंबकीय क्षेत्र नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses magnetic field symbol with magnetic field strength (H) instead of magnetic flux density (B)",
+        "H is used for magnetic field strength, not magnetic field",
+        "M is used for magnetization, not magnetic field"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is B, as the chapter explicitly states that B is the symbol for magnetic field. The other options are correctly identified as incorrect with valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 311,
+          "pageStart": 236,
+          "pageEnd": 236,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 312,
+          "pageStart": 236,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 313,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 314,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a bar magnet is broken into two pieces, what happens to each piece?",
+      "choices": [
+        "It becomes a monopole",
+        "It behaves like an independent magnet",
+        "It loses all magnetic properties",
+        "It becomes a stronger magnet"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that each piece behaves like an independent magnet. Breaking a magnet does not eliminate its magnetic properties, and each piece retains its own north and south poles. Monopoles do not exist in nature, and the pieces do not become stronger, but rather weaker, in terms of magnetic strength.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छड़ चुंबक को दो टुकड़ों में तोड़ दिया जाए, तो प्रत्येक टुकड़ा क्या हो जाता है?",
+          "choices": [
+            "यह एक एकध्रुव बन जाता है",
+            "यह स्वतंत्र चुंबक के रूप में व्यवहार करता है",
+            "यह सभी चुंबकीय गुण खो देता है",
+            "यह एक मजबूत चुंबक बन जाता है"
+          ],
+          "solution": "सही उत्तर यह है कि प्रत्येक टुकड़ा स्वतंत्र चुंबक के रूप में व्यवहार करता है। चुंबक को तोड़ने से इसके चुंबकीय गुण नहीं खत्म होते, और प्रत्येक टुकड़ा अपने उत्तर और दक्षिण ध्रुव बनाए रखता है। एकध्रुव प्रकृति में अस्तित्व में नहीं हैं, और टुकड़े चुंबकीय शक्ति के संदर्भ में मजबूत नहीं होते, बल्कि कमजोर हो जाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक बार चुंबक दोन भागांमध्ये तुटला तर प्रत्येक भागावर काय परिणाम होतो?",
+          "choices": [
+            "तो मोनोपोल बनतो",
+            "तो स्वतंत्र चुंबकाप्रमाणे वागतो",
+            "त्याच्या सर्व चुंबकीय गुणांचा नाश होतो",
+            "तो जास्त शक्तिशाली चुंबक बनतो"
+          ],
+          "solution": "हे बरोबर उत्तर असे आहे की प्रत्येक भाग स्वतंत्र चुंबकाप्रमाणे वागतो. चुंबक तुटल्याने त्याच्या चुंबकीय गुणांचा नाश होत नाही, आणि प्रत्येक भाग आपल्या उत्तर आणि दक्षिण ध्रुवांसह राहतो. मोनोपोल प्रकृतीत अस्तित्वात नाहीत, आणि भाग जास्त शक्तिशाली होत नाहीत, तर चुंबकीय शक्तीमध्ये कमी होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes magnetic monopoles can exist",
+        null,
+        "Does not understand the concept of magnetic dipoles",
+        "Misconceives the effect of breaking a magnet"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1. The solution is sound and aligns with the physical understanding that breaking a magnet results in two smaller magnets, each with its own north and south pole. The reasons given for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 304,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 305,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 306,
+          "pageStart": 231,
+          "pageEnd": 232,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 307,
+          "pageStart": 232,
+          "pageEnd": 233,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the magnetic field lines of a bar magnet?",
+      "choices": [
+        "They are always parallel",
+        "They form closed loops",
+        "They start from the south pole and end at the north pole",
+        "They are straight lines"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that magnetic field lines form closed loops. This is because magnetic field lines always loop back on themselves, representing the continuous nature of magnetic fields. The other options are incorrect because field lines are not always parallel, they do not originate from the south pole and terminate at the north pole, and they are not straight lines in all cases.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक छड़ चुंबक के चुंबकीय क्षेत्र रेखाओं के बारे में सही है?",
+          "choices": [
+            "वे हमेशा समांतर होती हैं",
+            "वे बंद लूप बनाती हैं",
+            "वे दक्षिण ध्रुव से शुरू होकर उत्तर ध्रुव पर समाप्त होती हैं",
+            "वे सीधी रेखाएं होती हैं"
+          ],
+          "solution": "सही उत्तर यह है कि चुंबकीय क्षेत्र रेखाएं बंद लूप बनाती हैं। ऐसा इसलिए है क्योंकि चुंबकीय क्षेत्र रेखाएं हमेशा अपने आप पर वापस लौटती हैं, जो चुंबकीय क्षेत्रों के लगातार प्रकृति को दर्शाता है। अन्य विकल्प गलत हैं क्योंकि क्षेत्र रेखाएं हमेशा समांतर नहीं होतीं, वे दक्षिण ध्रुव से शुरू नहीं होतीं और उत्तर ध्रुव पर समाप्त नहीं होतीं, और वे सभी मामलों में सीधी रेखाएं नहीं होतीं।",
+          "imageAlt": "एक छड़ चुंबक जिसके उत्तर और दक्षिण ध्रुव चिह्नित हैं। चुंबकीय क्षेत्र रेखाएं उत्तर ध्रुव से शुरू होकर दक्षिण ध्रुव पर समाप्त होती हैं।",
+          "critique": "Translation accurately preserves the scientific meaning and terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बार चुंबकाच्या चुंबकीय क्षेत्र रेषांबद्दल खरे आहे?",
+          "choices": [
+            "ते नेहमी समांतर असतात",
+            "ते बंद फेरी बनवतात",
+            "ते दक्षिण ध्रुवापासून सुरू होऊन उत्तर ध्रुवावर संपतात",
+            "ते सरळ रेषा आहेत"
+          ],
+          "solution": "सही उत्तर असे आहे की चुंबकीय क्षेत्र रेषा बंद फेरी बनवतात. हे कारण असे आहे की चुंबकीय क्षेत्र रेषा नेहमी आपल्यापासून परत फिरतात, चुंबकीय क्षेत्राच्या निरंतर प्रकृतीचे प्रतिनिधित्व करतात. इतर विकल्प चुकीचे आहेत कारण रेषा नेहमी समांतर नसतात, ते दक्षिण ध्रुवापासून सुरू होऊन उत्तर ध्रुवावर संपत नाहीत, आणि ते सर्व वेळा सरळ रेषा नसतात.",
+          "imageAlt": "एक बार चुंबक ज्याच्या उत्तर आणि दक्षिण ध्रुवांचे नाव दिले आहे. चुंबकीय क्षेत्र रेषा उत्तर ध्रुवापासून सुरू होऊन दक्षिण ध्रुवावर संपतात.",
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Marathi-medium curriculum, and the structure matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A bar magnet with north and south poles labeled. Magnetic field lines are shown starting from the north pole and ending at the south pole.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 31.25,
+              "size": 30,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {
+                "north": "N",
+                "south": "S"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                31.25
+              ],
+              "to": [
+                60,
+                31.25
+              ],
+              "label": "N",
+              "curved": false
+            },
+            {
+              "from": [
+                60,
+                31.25
+              ],
+              "to": [
+                40,
+                31.25
+              ],
+              "label": "S",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Believes field lines are parallel, not recognizing their closed-loop nature",
+        null,
+        "Confuses the direction of magnetic field lines",
+        "Thinks field lines are straight, not curved"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as magnetic field lines of a bar magnet form closed loops. The other options reflect common misconceptions about the nature of magnetic field lines.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 308,
+          "pageStart": 233,
+          "pageEnd": 234,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 309,
+          "pageStart": 234,
+          "pageEnd": 235,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 310,
+          "pageStart": 235,
+          "pageEnd": 235,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A bar magnet is placed in a uniform magnetic field. What will happen to the magnet?",
+      "choices": [
+        "It will rotate to align with the field",
+        "It will be attracted to the field",
+        "It will be repelled by the field",
+        "It will remain in its original position"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is that the magnet will rotate to align with the field. A bar magnet experiences a torque in a magnetic field, causing it to align with the field lines. The other options are incorrect because a uniform magnetic field does not cause attraction or repulsion, and the magnet will not remain in its original position due to the torque acting on it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छड़ चुंबक को एक समान चुंबकीय क्षेत्र में रखा जाता है। चुंबक पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह क्षेत्र के साथ संरेखित हो जाएगा",
+            "यह क्षेत्र से आकर्षित हो जाएगा",
+            "यह क्षेत्र से प्रतिकर्षित हो जाएगा",
+            "यह अपनी मूल स्थिति में रहेगा"
+          ],
+          "solution": "सही उत्तर यह है कि चुंबक क्षेत्र के साथ संरेखित हो जाएगा। एक छड़ चुंबक के चुंबकीय क्षेत्र में बल आघूर्ण कार्य करता है, जिसके कारण यह क्षेत्र रेखाओं के साथ संरेखित हो जाता है। अन्य विकल्प गलत हैं क्योंकि समान चुंबकीय क्षेत्र आकर्षण या प्रतिकर्षण उत्पन्न नहीं करता है, और चुंबक मूल स्थिति में नहीं रहेगा क्योंकि बल आघूर्ण इस पर कार्य करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. The correct answer remains option (1), and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक छडी चुंबक एका एकरूप चुंबकीय क्षेत्रात ठेवला गेला आहे. चुंबकाचा काय फायदा होईल?",
+          "choices": [
+            "तो क्षेत्राशी जुळलेला असेल",
+            "तो क्षेत्राकडे आकर्षिला जाईल",
+            "तो क्षेत्रापासून प्रतिकर्षित होईल",
+            "तो आपल्या मूळ स्थितीत राहील"
+          ],
+          "solution": "योग्य उत्तर हे असे आहे की चुंबक क्षेत्राशी जुळलेला असेल. एका चुंबकीय क्षेत्रात छडी चुंबक टॉर्क अनुभवतो, ज्यामुळे तो क्षेत्र रेषांशी जुळतो. उरलेल्या विकल्पांमध्ये चुकीचे आहे कारण एकरूप चुंबकीय क्षेत्र आकर्षण किंवा प्रतिकर्षण घडवून आणत नाही, आणि चुंबक मूळ स्थितीत राहणार नाही कारण क्षेत्रामुळे त्यावर टॉर्क कार्य करतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the behavior of a magnet in a field with attraction or repulsion",
+        "Does not understand the concept of alignment in a magnetic field",
+        "Misconceives the effect of a uniform magnetic field"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies option 0 as the correct answer. The reasoning aligns with the physics of a bar magnet in a uniform magnetic field, where it tends to align with the field direction.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 304,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 305,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 306,
+          "pageStart": 231,
+          "pageEnd": 232,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 307,
+          "pageStart": 232,
+          "pageEnd": 233,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A bar magnet is placed horizontally in the East-West direction. Neutral points P and Q are located at equal distances from the centre of the magnet. If the horizontal component of Earth's magnetic field is B, what is the angle between the position vectors of P and Q with the direction of the magnet?",
+      "choices": [
+        "30°",
+        "90°",
+        "180°",
+        "270°"
+      ],
+      "answerIndex": 1,
+      "solution": "The neutral points P and Q are located such that the magnetic field due to the bar magnet is opposite in direction to the Earth's horizontal magnetic field. At point P, the angle is 90°, and at point Q, it is 270°. The angle between the position vectors of P and Q with the direction of the magnet is 180°.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छड़ चुंबक को पूर्व-पश्चिम दिशा में क्षैतिज रूप से रखा जाता है। उदासीन बिंदु P और Q क्रमशः चुंबक के केंद्र से समान दूरी पर स्थित हैं। यदि पृथ्वी के चुंबकीय क्षेत्र के क्षैतिज घटक का मान B है, तो P और Q के स्थिति सदिशों और चुंबक की दिशा के बीच कोण क्या है?",
+          "choices": [
+            "30°",
+            "90°",
+            "180°",
+            "270°"
+          ],
+          "solution": "उदासीन बिंदु P और Q इस प्रकार स्थित हैं कि छड़ चुंबक के कारण चुंबकीय क्षेत्र पृथ्वी के क्षैतिज चुंबकीय क्षेत्र के विपरीत दिशा में होता है। बिंदु P पर कोण 90° है, और बिंदु Q पर 270° है। P और Q के स्थिति सदिशों और चुंबक की दिशा के बीच कोण 180° है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक छडी चुंबक ईशान्य-पश्चिम दिशेत उर्ध्वाधर ठेवली गेली आहे. चुंबकाच्या केंद्रापासून समान अंतरावर न्यूट्रल बिंदू P आणि Q असतात. जर पृथ्वीच्या चुंबकीय क्षेत्राचा अनुदैर्घ्य घटक B असेल, तर P आणि Q च्या स्थिती वेक्टरमध्ये चुंबकाच्या दिशेशी असलेला कोन किती असेल?",
+          "choices": [
+            "30°",
+            "90°",
+            "180°",
+            "270°"
+          ],
+          "solution": "न्यूट्रल बिंदू P आणि Q असे ठेवले जातात की छडी चुंबकामुळे असलेले चुंबकीय क्षेत्र पृथ्वीच्या अनुदैर्घ्य चुंबकीय क्षेत्राच्या विरुद्ध दिशेत असते. बिंदू P वर कोन 90° असतो, आणि Q वर 270° असतो. P आणि Q च्या स्थिती वेक्टरमध्ये चुंबकाच्या दिशेशी असलेला कोन 180° असतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the angle at P with the total angle",
+        null,
+        "Assumes the points are aligned in the same direction",
+        "Mistakenly thinks the points are at the same angle from the magnet's axis"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 90°, as the neutral points lie perpendicular to the magnet's axis. The author's solution is sound, and the reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 311,
+          "pageStart": 236,
+          "pageEnd": 236,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 312,
+          "pageStart": 236,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 313,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 314,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A bar magnet is placed horizontally in the East-West direction. A point P is located at a distance r from the centre of the magnet along its axis. What is the direction of the magnetic field at P?",
+      "choices": [
+        "North-South",
+        "East-West",
+        "Upward",
+        "Downward"
+      ],
+      "answerIndex": 1,
+      "solution": "The magnetic field due to a bar magnet along its axis is directed along the axis of the magnet. Since the magnet is placed horizontally in the East-West direction, the magnetic field at point P is also along the East-West direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छड़ चुंबक को पूर्व-पश्चिम दिशा में क्षैतिज रूप से रखा गया है। बिंदु P, चुंबक के केंद्र से अक्ष पर दूरी r पर स्थित है। P पर चुंबकीय क्षेत्र की दिशा क्या है?",
+          "choices": [
+            "उत्तर-दक्षिण",
+            "पूर्व-पश्चिम",
+            "ऊपर की ओर",
+            "नीचे की ओर"
+          ],
+          "solution": "छड़ चुंबक के अक्ष के साथ चुंबकीय क्षेत्र की दिशा चुंबक के अक्ष के साथ होती है। चूंकि चुंबक को क्षैतिज रूप से पूर्व-पश्चिम दिशा में रखा गया है, इसलिए बिंदु P पर चुंबकीय क्षेत्र भी पूर्व-पश्चिम दिशा में होता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक छडी चुंबक ईशान्य-पश्चिम दिशेत आडवे ठेवली गेली आहे. छडी चुंबकाच्या अक्षावर छडी चुंबकाच्या केंद्रापासून अंतर r असलेल्या बिंदू P वर चुंबकीय क्षेत्राची दिशा काय असेल?",
+          "choices": [
+            "उत्तर-दक्षिण",
+            "ईशान्य-पश्चिम",
+            "उपरि",
+            "खाली"
+          ],
+          "solution": "छडी चुंबकाच्या अक्षावर असलेल्या चुंबकीय क्षेत्राची दिशा छडी चुंबकाच्या अक्षावर असते. कारण छडी चुंबक ईशान्य-पश्चिम दिशेत आडवे ठेवली गेली आहे, तर बिंदू P वर चुंबकीय क्षेत्र ईशान्य-पश्चिम दिशेत असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning, with appropriate Marathi terminology for magnetic fields and directions.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the direction of the magnetic field with the direction of the Earth's magnetic field lines",
+        null,
+        "Assumes the field is vertical",
+        "Mistakenly thinks the field is in the North-South direction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (East-West). The magnetic field along the axis of a bar magnet is indeed aligned with the magnet's axis. The author's reasoning is sound and matches the physics of the situation.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 311,
+          "pageStart": 236,
+          "pageEnd": 236,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 312,
+          "pageStart": 236,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 313,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 314,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the vertical component of Earth's magnetic field is zero at a place, what is the angle of dip at that place?",
+      "choices": [
+        "0°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 0,
+      "solution": "The angle of dip is the angle between the Earth's magnetic field and the horizontal. If the vertical component is zero, the field is entirely horizontal, so the angle of dip is 0°. At 90°, the field is vertical, and the horizontal component would be zero. At 45° or 60°, both components would be non-zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी स्थान पर पृथ्वी के चुंबकीय क्षेत्र के ऊर्ध्वाधर घटक शून्य है, तो उस स्थान पर डिप कोण क्या है?",
+          "choices": [
+            "0°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "डिप कोण पृथ्वी के चुंबकीय क्षेत्र तथा क्षैतिज रेखा के बीच का कोण होता है। यदि ऊर्ध्वाधर घटक शून्य है, तो क्षेत्र पूरी तरह क्षैतिज होता है, अतः डिप कोण 0° होता है। 90° पर क्षेत्र लंबवत होता है, तथा क्षैतिज घटक शून्य होता है। 45° या 60° पर दोनों घटक अशून्य होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Hindi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमितीच्या चुंबकीय क्षेत्राचा उर्ध्व घटक एका ठिकाणी शून्य असेल, तर त्या ठिकाणी ध्रुव खुंटीचा कोन किती असेल?",
+          "choices": [
+            "0°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "ध्रुव खुंटी हा भूमितीच्या चुंबकीय क्षेत्र आणि क्षैतिज दरम्यानचा कोन आहे. जर उर्ध्व घटक शून्य असेल, तर क्षेत्र पूर्णपणे क्षैतिज असेल, म्हणून ध्रुव खुंटीचा कोन 0° असेल. 90° वर, क्षेत्र उर्ध्व असेल आणि क्षैतिज घटक शून्य असेल. 45° किंवा 60° वर, दोन्ही घटक शून्य नसतील.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the technical terms used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the angle of dip with a common angle in vector problems, thinking that when one component is zero, the angle must be 45°",
+        "Confuses the angle of dip with a common trigonometric angle, assuming a 60° dip when vertical component is zero",
+        "Confuses the angle of dip with the direction of the magnetic field lines at the poles"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and logically explains why the angle of dip is 0° when the vertical component is zero. The distractors reflect common misconceptions about the relationship between components and angles.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 311,
+          "pageStart": 236,
+          "pageEnd": 236,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 312,
+          "pageStart": 236,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 313,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 314,
+          "pageStart": 238,
+          "pageEnd": 238,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A magnet is dropped through a solenoid. What happens to the induced emf in the solenoid?",
+      "choices": [
+        "It increases as the magnet falls",
+        "It decreases as the magnet falls",
+        "It increases then decreases",
+        "It opposes the motion of the magnet"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is that the induced emf opposes the motion of the magnet. This is due to Lenz's law, which states that the direction of the induced emf will always oppose the change in magnetic flux that caused it. The other options are incorrect because the emf does not steadily increase or decrease, and it is not constant throughout the motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चुंबक एक कुंडली में गिराया जाता है। कुंडली में प्रेरित विद्युत वाहक बल क्या होता है?",
+          "choices": [
+            "चुंबक गिरते समय यह बढ़ता है",
+            "चुंबक गिरते समय यह घटता है",
+            "यह पहले बढ़ता है फिर घटता है",
+            "यह चुंबक के गति का विरोध करता है"
+          ],
+          "solution": "सही उत्तर यह है कि प्रेरित विद्युत वाहक बल चुंबक की गति का विरोध करता है। यह लेंज के नियम के कारण होता है, जो कहता है कि प्रेरित विद्युत वाहक बल की दिशा हमेशा उस परिवर्तन के विरोध में होती है जिसके कारण चुंबकीय फ्लक्स में परिवर्तन हुआ। अन्य विकल्प गलत हैं क्योंकि विद्युत वाहक बल लगातार बढ़ता या घटता नहीं है, और यह गति के दौरान स्थिर नहीं रहता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक चुंबक सोलेनॉइडमधून खाली फेकला जातो. सोलेनॉइडमध्ये प्रेरित ईएमएफ काय होतो?",
+          "choices": [
+            "चुंबक खाली जात असताना ते वाढते",
+            "चुंबक खाली जात असताना ते कमी होते",
+            "ते वाढते नंतर कमी होते",
+            "ते चुंबकाच्या गतीला विरोध करते"
+          ],
+          "solution": "बरोबर उत्तर हे आहे की, प्रेरित ईएमएफ चुंबकाच्या गतीला विरोध करते. हे लेन्झच्या नियमामुळे होते, जो सांगतो की प्रेरित ईएमएफची दिशा त्या बदलाच्या विरोधात असते जो त्यामुळे चुंबकीय फ्लक्समध्ये बदल झाला आहे. इतर विकल्प चुकीचे आहेत कारण ईएमएफ स्थिरपणे वाढत नाही किंवा कमी होत नाही, आणि ते गतीदरम्यान स्थिर राहत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that faster motion increases emf due to more rapid change in magnetic field, not considering the actual dependence on rate of change of flux",
+        "Believes that emf decreases as the magnet moves through the solenoid due to a misunderstanding of Faraday's law and the role of relative motion",
+        "Student believes emf changes dynamically due to motion without understanding the relationship with rate of change of flux",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as the induced emf opposes the motion of the magnet according to Lenz's law. The other options reflect common misconceptions about the relationship between motion and induced emf.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 304,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 305,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 306,
+          "pageStart": 231,
+          "pageEnd": 232,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 307,
+          "pageStart": 232,
+          "pageEnd": 233,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A bar magnet is suspended freely in a horizontal plane. In which direction will it align?",
+      "choices": [
+        "East-West",
+        "North-South",
+        "Vertical",
+        "Random"
+      ],
+      "answerIndex": 1,
+      "solution": "A bar magnet aligns itself with Earth's magnetic field, which causes it to point in the North-South direction. This happens because the magnet's poles are attracted to the opposite poles of Earth's magnetic field. The other options are incorrect because the magnet does not align randomly, vertically, or in an East-West direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छड़ चुंबक को क्षैतिज तल में मुक्त रूप से लटकाया जाता है। यह किस दिशा में संरेखित होगा?",
+          "choices": [
+            "पूर्व-पश्चिम",
+            "उत्तर-दक्षिण",
+            "ऊर्ध्वाधर",
+            "यादृच्छिक"
+          ],
+          "solution": "एक छड़ चुंबक पृथ्वी के चुंबकीय क्षेत्र के साथ अपने आप को संरेखित कर लेता है, जिसके कारण यह उत्तर-दक्षिण दिशा की ओर इंगित करता है। यह इसलिए होता है क्योंकि चुंबक के ध्रुव पृथ्वी के चुंबकीय क्षेत्र के विपरीत ध्रुवों के आकर्षित होते हैं। अन्य विकल्प गलत हैं क्योंकि चुंबक यादृच्छिक, ऊर्ध्वाधर या पूर्व-पश्चिम दिशा में संरेखित नहीं होता है।",
+          "imageAlt": "एक छड़ चुंबक क्षैतिज तल में मुक्त रूप से लटकाया गया है, जो उत्तर-दक्षिण दिशा में संरेखित हो रहा है।",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक छडी चुंबक आकाशात आडव्या दिशेत बसलेला आहे. तो कोणत्या दिशेत असेल?",
+          "choices": [
+            "पूर्व-पश्चिम",
+            "उत्तर-दक्षिण",
+            "उर्ध्व",
+            "अयोग्य"
+          ],
+          "solution": "एक छडी चुंबक खालील चुंबकीय क्षेत्राशी जुळतो, ज्यामुळे तो उत्तर-दक्षिण दिशेत दाखवतो. हे घडते कारण चुंबकाचे ध्रुव खालील चुंबकीय क्षेत्राच्या विरुद्ध ध्रुवांच्या आकर्षणामुळे असतात. इतर विकल्प अयोग्य आहेत कारण चुंबक अयोग्य, उर्ध्व किंवा पूर्व-पश्चिम दिशेत जुळत नाही.",
+          "imageAlt": "एक छडी चुंबक आकाशात आडव्या दिशेत बसलेला आहे, उत्तर-दक्षिण दिशेत असलेला.",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 2) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A bar magnet suspended freely in a horizontal plane, aligning in the North-South direction.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {
+                "north": "N",
+                "south": "S"
+              }
+            }
+          ]
+        },
+        "labels": {
+          "N": {
+            "en": "North Pole"
+          },
+          "S": {
+            "en": "South Pole"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the direction of Earth's magnetic field",
+        null,
+        "Does not understand the effect of Earth's magnetic field on a magnet",
+        "Assumes the magnet will not align with Earth's magnetic field"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution is correct. The bar magnet aligns with Earth's magnetic field, which is roughly North-South. The distractors reflect common misconceptions about magnetic alignment.",
+      "sources": [
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 304,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 305,
+          "pageStart": 231,
+          "pageEnd": 231,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 306,
+          "pageStart": 231,
+          "pageEnd": 232,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/11/physics/1103020415.pdf",
+          "ordinal": 307,
+          "pageStart": 232,
+          "pageEnd": 233,
+          "headingPath": [
+            "12. Magnetism"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-14T08:13:07.318Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

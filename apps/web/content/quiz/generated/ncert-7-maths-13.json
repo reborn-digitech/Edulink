@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash-II",
   "edition": "2025 edition (the site's Last-Modified)",
-  "generatedAt": "2026-11-02T02:46:09.766Z",
+  "generatedAt": "2026-11-07T12:58:55.151Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2353,6 +2353,665 @@
       ],
       "edition": "2025 edition (the site's Last-Modified)",
       "generatedAt": "2026-10-31T15:06:24.134Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is the correct way to find the median of a data set with an even number of values?",
+      "choices": [
+        "Take the average of the two middle numbers.",
+        "Take the smaller of the two middle numbers.",
+        "Take the larger of the two middle numbers.",
+        "Take the sum of the two middle numbers."
+      ],
+      "answerIndex": 0,
+      "solution": "The median of a data set with an even number of values is found by taking the average of the two middle numbers, as this represents the central value of the data set. Taking only the smaller or larger of the two middle numbers would not account for the full range of the middle values. Adding the two middle numbers instead of averaging them would give a value that is not representative of the central tendency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक सम संख्या के मान वाले डेटा सेट के माध्यक को ज्ञात करने का सही तरीका है?",
+          "choices": [
+            "दो मध्य संख्याओं के औसत को लें।",
+            "दो मध्य संख्याओं में से छोटी संख्या लें।",
+            "दो मध्य संख्याओं में से बड़ी संख्या लें।",
+            "दो मध्य संख्याओं के योग को लें।"
+          ],
+          "solution": "सम संख्या के मान वाले डेटा सेट का माध्यक दो मध्य संख्याओं के औसत को लेकर ज्ञात किया जाता है, क्योंकि यह डेटा सेट के केंद्रीय मान का प्रतिनिधित्व करता है। दो मध्य संख्याओं में से केवल छोटी या बड़ी संख्या को लेना मध्य मानों के पूर्ण विस्तार को ध्यान में रखने के लिए उचित नहीं होता। दो मध्य संख्याओं के योग को औसत के बजाय लेना एक ऐसा मान देता है जो केंद्रीय प्रवृत्ति का प्रतिनिधित्व नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated and maintain their original intent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता माहितीच्या डेटा सेटमध्ये समान संख्येच्या मूल्यांच्या मध्यमानाच्या शोधण्याच्या योग्य पद्धती आहे?",
+          "choices": [
+            "दोन मध्यम संख्यांचा सरासरी घ्या.",
+            "दोन मध्यम संख्यांमधील लहान संख्या घ्या.",
+            "दोन मध्यम संख्यांमधील मोठी संख्या घ्या.",
+            "दोन मध्यम संख्यांचा बेरीज घ्या."
+          ],
+          "solution": "सम संख्येच्या मूल्यांच्या डेटा सेटचा मध्यमान दोन मध्यम संख्यांचा सरासरी घेऊन शोधला जातो, कारण हे डेटा सेटच्या केंद्रीय मूल्याचे प्रतिनिधित्व करते. दोन मध्यम संख्यांमधील लहान किंवा मोठी संख्या फक्त घेणे मध्यम मूल्यांच्या पूर्ण श्रेणीचा विचार करत नाही. दोन मध्यम संख्यांची बेरीज घेऊन त्यांचा सरासरी घेणे बरोबर नाही, ज्यामुळे केंद्रीय प्रवृत्तीचे प्रतिनिधित्व होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the smaller of the two middle numbers.",
+        "Chooses the larger of the two middle numbers.",
+        "Chooses the sum of the two middle numbers."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct method for finding the median of a data set with an even number of values is to take the average of the two middle numbers. The other options represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 22,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a cricket match, the team's total score is 407/10, and the median runs scored by a player is 0. What does this imply about the number of players who scored 0 runs?",
+      "choices": [
+        "All players scored 0 runs",
+        "At least one player scored 0 runs",
+        "No player scored 0 runs",
+        "Only the captain scored 0 runs"
+      ],
+      "answerIndex": 1,
+      "solution": "The median being 0 means that at least half of the players scored 0 runs, which implies that at least one player scored 0. The option 'All players scored 0 runs' is incorrect because the total score is 407, which is not possible if all scored 0. 'No player scored 0 runs' contradicts the median value. 'Only the captain scored 0 runs' is not supported by the information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक क्रिकेट मैच में, टीम का कुल स्कोर 407/10 है, और एक खिलाड़ी द्वारा बनाए गए रनों का माध्यक 0 है। इसका क्या अर्थ होता है कि कितने खिलाड़ियों ने 0 रन बनाए?",
+          "choices": [
+            "सभी खिलाड़ियों ने 0 रन बनाए",
+            "कम से कम एक खिलाड़ी ने 0 रन बनाए",
+            "कोई खिलाड़ी ने 0 रन नहीं बनाए",
+            "केवल कैप्टन ने 0 रन बनाए"
+          ],
+          "solution": "माध्यक 0 होना अर्थात कम से कम आधे खिलाड़ियों ने 0 रन बनाए, जिसका अर्थ है कि कम से कम एक खिलाड़ी ने 0 रन बनाए। 'सभी खिलाड़ियों ने 0 रन बनाए' गलत है क्योंकि कुल स्कोर 407 है, जो सभी खिलाड़ियों ने 0 रन बनाए होने पर संभव नहीं है। 'कोई खिलाड़ी ने 0 रन नहीं बनाए' माध्यक मान के विरोधी है। 'केवल कैप्टन ने 0 रन बनाए' जानकारी द्वारा समर्थित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and maintains the original meaning. However, the correct answer in the Hindi version is (2), not (1) as stated in the key. This is a discrepancy between the original English key and the Hindi version.",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "क्रिकेट खेळात, टीमचा एकूण धावसंख्या 407/10 आहे, आणि खेळाडूने बरोबर धावसंख्या 0 आहे. हे खेळाडूंच्या संख्येबद्दल काय सूचित करते ज्यांनी 0 धावा केल्या?",
+          "choices": [
+            "सर्व खेळाडूंनी 0 धावा केल्या",
+            "कमीत कमी एक खेळाडूने 0 धावा केल्या",
+            "कोणीही खेळाडूने 0 धावा केल्या नाहीत",
+            "केवळ कॅप्टनने 0 धावा केल्या"
+          ],
+          "solution": "मध्यमान 0 असल्यामुळे, कमीत कमी अर्ध्या खेळाडूंनी 0 धावा केल्या असाव्यात, जे कमीत कमी एक खेळाडूने 0 धावा केल्याचा अर्थ आहे. 'सर्व खेळाडूंनी 0 धावा केल्या' हा विकल्प चुकीचा आहे कारण एकूण धावसंख्या 407 आहे, जे सर्वांनी 0 धावा केल्यास शक्य नाही. 'कोणीही खेळाडूने 0 धावा केल्या नाहीत' हा मध्यमान मूल्याशी विरोधाभास आहे. 'केवळ कॅप्टनने 0 धावा केल्या' हा विकल्प माहितीशी समर्थित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for statistical concepts like 'median' (मध्यमान).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes all players scored 0 to explain the median",
+        null,
+        "fails to understand that median is a central value, not the only value",
+        "misunderstands the meaning of median in the context of the data"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The median being 0 implies that at least one player scored 0, and the reasoning about the other options is valid.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.3 Visualising Data"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is the best way to compare the heights of students and their family members?",
+      "choices": [
+        "A dot plot showing the heights of just the students.",
+        "A double-bar graph showing each student's height next to their family's mean height.",
+        "A bar graph showing the number of students whose family members are taller than them.",
+        "A pie chart showing the proportion of students' heights and family members' heights."
+      ],
+      "answerIndex": 1,
+      "solution": "A double-bar graph is the best choice because it allows for a direct comparison between each student's height and the average height of their family members. Other options, like a dot plot or pie chart, do not effectively show the relationship between individual student heights and their family's average heights.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा छात्रों और उनके परिवार के सदस्यों की ऊंचाइयों की तुलना करने का सबसे अच्छा तरीका है?",
+          "choices": [
+            "केवल छात्रों की ऊंचाइयों वाला डॉट प्लॉट।",
+            "प्रत्येक छात्र की ऊंचाई के साथ उनके परिवार की औसत ऊंचाई दर्शाने वाला डबल-बार ग्राफ।",
+            "छात्रों की संख्या दर्शाने वाला बार ग्राफ जिनके परिवार के सदस्य उनसे ऊंचे हैं।",
+            "छात्रों की ऊंचाइयों और परिवार के सदस्यों की ऊंचाइयों के अनुपात को दर्शाने वाला पाई चार्ट।"
+          ],
+          "solution": "डबल-बार ग्राफ सबसे अच्छा विकल्प है क्योंकि यह प्रत्येक छात्र की ऊंचाई और उनके परिवार की औसत ऊंचाई के बीच सीधी तुलना की अनुमति देता है। अन्य विकल्प, जैसे डॉट प्लॉट या पाई चार्ट, व्यक्तिगत छात्रों की ऊंचाइयों और उनके परिवार की औसत ऊंचाइयों के बीच संबंध को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for statistical graphs.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता विद्यार्थी आणि त्यांच्या कुटुंबांच्या उंचींच्या तुलनेसाठी सर्वात चांगला प्रकार आहे?",
+          "choices": [
+            "मात्र विद्यार्थी उंची दर्शविणारा डॉट प्लॉट.",
+            "प्रत्येक विद्यार्थीच्या उंचीला त्यांच्या कुटुंबाच्या सरासरी उंचीसोबत दर्शविणारा डबल-बार ग्राफ.",
+            "विद्यार्थी उंची आणि त्यांच्या कुटुंबांच्या उंची दर्शविणारा पाय चार्ट.",
+            "विद्यार्थी आणि त्यांच्या कुटुंबांच्या उंचींच्या प्रमाणाचा पाय चार्ट."
+          ],
+          "solution": "डबल-बार ग्राफ हा सर्वात चांगला निवड आहे कारण तो प्रत्येक विद्यार्थीच्या उंची आणि त्यांच्या कुटुंबाच्या सरासरी उंची दरम्यान सीधा तुलना करण्याची परवानगी देतो. डॉट प्लॉट किंवा पाय चार्ट सारख्या इतर निवडा व्यक्तिगत विद्यार्थी उंची आणि त्यांच्या कुटुंबाच्या सरासरी उंची दरम्यान संबंध दर्शविण्यासाठी अचूक नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 2) is in the same position as in the English version. All distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Students might think comparing only their own heights is sufficient without considering family members.",
+        null,
+        "Students may confuse comparing individual heights with comparing counts of height relationships.",
+        "Confuses comparing individual heights with comparing categories of data."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as a double-bar graph allows direct comparison between each student's height and their family's mean height. The other options fail to provide a direct comparison between students and their family members.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 22,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is the best way to describe the variability of data using a dot plot?",
+      "choices": [
+        "By noting the number of data points.",
+        "By noting the range and how the data is clustered or spread out.",
+        "By noting the average value of the data.",
+        "By noting the total of all the values in the data."
+      ],
+      "answerIndex": 1,
+      "solution": "The best way to describe variability in a dot plot is by noting the range and how the data is clustered or spread out, as this shows the spread and distribution of the data points. The number of data points only indicates the sample size, not the variability. The average value shows central tendency, not spread, and the total of all values is not related to variability.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा डॉट प्लॉट का उपयोग करके डेटा की भिन्नता का सबसे अच्छा वर्णन है?",
+          "choices": [
+            "डेटा बिंदुओं की संख्या ध्यान में रखकर।",
+            "रेंज और डेटा के समूहित या फैले हुए होने की बात ध्यान में रखकर।",
+            "डेटा के औसत मान की बात ध्यान में रखकर।",
+            "डेटा में सभी मानों के योग की बात ध्यान में रखकर।"
+          ],
+          "solution": "डॉट प्लॉट में भिन्नता का सबसे अच्छा वर्णन रेंज और डेटा के समूहित या फैले हुए होने की बात ध्यान में रखकर किया जाता है, क्योंकि यह डेटा बिंदुओं के फैलाव और वितरण को दर्शाता है। डेटा बिंदुओं की संख्या केवल सैंपल आकार को दर्शाती है, भिन्नता को नहीं। औसत मान केंद्रीय प्रवृत्ति को दर्शाता है, न कि फैलाव और सभी मानों का योग भिन्नता से संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate statistical terminology commonly found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता डॉट प्लॉट वापरून डेटाच्या बदलाचे सर्वोत्तम वर्णन आहे?",
+          "choices": [
+            "डेटा बिंदूंची संख्या लक्षात ठेवून.",
+            "डेटाचा श्रेणी आणि डेटा कसा एकत्रित किंवा विस्तारलेला आहे याचे लक्षात ठेवून.",
+            "डेटाचे सरासरी मूल्य लक्षात ठेवून.",
+            "डेटामधील सर्व मूल्यांचा एकूण जोडणे लक्षात ठेवून."
+          ],
+          "solution": "डॉट प्लॉटमध्ये बदलाचे सर्वोत्तम वर्णन श्रेणी आणि डेटा कसा एकत्रित किंवा विस्तारलेला आहे याचे लक्षात ठेवून केले जाते, कारण हे डेटा बिंदूंच्या विस्तार आणि वितरणाचे दर्शन करते. डेटा बिंदूंची संख्या केवळ नमुना आकार दर्शवते, बदल नाही. सरासरी मूल्य केंद्रीय प्रवृत्ती दर्शवते, बदल नाही आणि सर्व मूल्यांचा एकूण जोडणे बदलाशी संबंधित नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi statistical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on the number of data points, which does not describe variability.",
+        null,
+        "Focuses on the average, which does not describe variability.",
+        "Focuses on the total, which does not describe variability."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as variability in a dot plot is best described by the range and the clustering or spread of data. The other options focus on count, average, and total, which do not capture variability.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 22,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 23,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the time Aditi took to solve Sudoku puzzles decreased from Week 1 to Week 2, what can be inferred about her performance?",
+      "choices": [
+        "Her performance improved.",
+        "Her performance stayed the same.",
+        "Her performance worsened.",
+        "There is no way to tell."
+      ],
+      "answerIndex": 0,
+      "solution": "A decrease in the time taken to solve puzzles suggests improvement in performance. The other options do not align with the data provided.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर अदिति द्वारा सुडोकू पहेलियाँ हल करने में लिया गया समय सप्ताह 1 से सप्ताह 2 तक कम हो गया, तो उसके प्रदर्शन के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "उसका प्रदर्शन सुधर गया।",
+            "उसका प्रदर्शन वही रहा।",
+            "उसका प्रदर्शन बिगड़ गया।",
+            "कोई तरीका नहीं है।"
+          ],
+          "solution": "पहेलियाँ हल करने में लिया गया समय कम होना प्रदर्शन में सुधार के संकेत है। अन्य विकल्प दी गई डेटा के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology commonly found in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अदितीने सुडोकू पहाटांचे उत्तर शोधण्यासाठी आठवडा 1 ते आठवडा 2 दरम्यान वेळ कमी केली, तर तिच्या कार्यक्षमतेबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तिच्या कार्यक्षमतेत सुधारणा झाली.",
+            "तिच्या कार्यक्षमतेत बदल झाला नाही.",
+            "तिच्या कार्यक्षमतेत खालाबर्ती झाली.",
+            "काहीही निष्कर्ष काढता येत नाही."
+          ],
+          "solution": "पहाटांचे उत्तर शोधण्यासाठी वेळ कमी होणे हे कार्यक्षमतेत सुधारणेचा संकेत आहे. उरलेल्या विकल्पांमध्ये दिलेल्या माहितीचा अनुरोध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'performance' and 'sudoku puzzles'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Assumes no change without evidence.",
+        "Assumes a decline without evidence.",
+        "Overlooks the implication of time reduction."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is sound and correctly infers that a decrease in time implies improvement. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 20,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 21,
+          "pageStart": 34,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.4 Data Detective"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the family height example, why is the average height of Poovizhi’s family not a good representation of the data?",
+      "choices": [
+        "Because one member is much shorter than the others",
+        "Because the average is not calculated correctly",
+        "Because the data has too many values",
+        "Because the average is not a useful measure of central tendency"
+      ],
+      "answerIndex": 0,
+      "solution": "The average height of Poovizhi’s family is less than the heights of 4 out of 5 members because one child is much younger and not as tall as the rest. This makes the average not a good representation of the data. The option 'Because the average is not calculated correctly' is incorrect because the average is calculated correctly. The option 'Because the data has too many values' is incorrect because the data has only 5 values. The option 'Because the average is not a useful measure of central tendency' is incorrect because the average is a useful measure, but in this case, it is skewed by an outlier.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पूविजी के परिवार के ऊंचाई उदाहरण में, परिवार की औसत ऊंचाई डेटा के अच्छे प्रतिनिधित्व क्यों नहीं है?",
+          "choices": [
+            "क्योंकि एक सदस्य अन्यों की तुलना में बहुत छोटा है",
+            "क्योंकि औसत सही तरीके से गणना नहीं की गई है",
+            "क्योंकि डेटा में बहुत सारे मान हैं",
+            "क्योंकि औसत केंद्रीय प्रवृत्ति का उपयोगी माप नहीं है"
+          ],
+          "solution": "पूविजी के परिवार की औसत ऊंचाई लगभग 5 सदस्यों में से 4 की ऊंचाई से कम है क्योंकि एक बच्चा बहुत छोटा है और बाकी के मुकाबले लंबा नहीं है। इससे औसत डेटा के अच्छे प्रतिनिधित्व के रूप में अनुचित हो जाता है। 'क्योंकि औसत सही तरीके से गणना नहीं की गई है' विकल्प गलत है क्योंकि औसत सही तरीके से गणना की गई है। 'क्योंकि डेटा में बहुत सारे मान हैं' विकल्प गलत है क्योंकि डेटा में केवल 5 मान हैं। 'क्योंकि औसत केंद्रीय प्रवृत्ति का उपयोगी माप नहीं है' विकल्प गलत है क्योंकि औसत उपयोगी माप है, लेकिन इस मामले में एक बाहरी मान द्वारा विकृत हो गया है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for statistical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पूविझहीच्या कुटुंबाच्या उंचीच्या उदाहरणात, पूविझहीच्या कुटुंबाची सरासरी उंची डेटाचे चांगले प्रतिनिधित्व का नाही?",
+          "choices": [
+            "कारण एक सदस्य इतरांपेकी खूप लहान आहे",
+            "कारण सरासरी चुकीची गणना केली गेली आहे",
+            "कारण डेटामध्ये खूप बरे मूल्य आहेत",
+            "कारण सरासरी माध्यमाच्या परिमाणाच्या उपयुक्त मापदंड नाही"
+          ],
+          "solution": "पूविझहीच्या कुटुंबाची सरासरी उंची इतर 5 सदस्यांपैकी 4 च्या उंचीपेक्षा कमी आहे कारण एक मुलगा खूप लहान आहे आणि उरलेल्यांपेकी जास्त उंच नाही. हे सरासरी डेटाचे चांगले प्रतिनिधित्व न करता असते. 'सरासरी चुकीची गणना केली गेली आहे' हा विकल्प अयोग्य आहे कारण सरासरी योग्यरित्या गणली गेली आहे. 'डेटामध्ये खूप बरे मूल्य आहेत' हा विकल्प अयोग्य आहे कारण डेटामध्ये केवळ 5 मूल्य आहेत. 'सरासरी माध्यमाच्या परिमाणाच्या उपयुक्त मापदंड नाही' हा विकल्प अयोग्य आहे कारण सरासरी उपयुक्त मापदंड आहे, परंतु या बाबतीत एक बाहेरील मूल्यामुळे ती विकृत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the reason for the average being misleading",
+        "assumes the calculation is wrong",
+        "overestimates the data size"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the average is skewed by an outlier. The solution is sound and correctly explains why the other options are wrong.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the given data for Poovizhi’s family, the mean is 160.2 and the median is 170. What does this imply about the data?",
+      "choices": [
+        "The data is skewed to the left",
+        "There is an outlier on the higher end",
+        "The median is more affected by the outlier than the mean",
+        "There is an outlier on the lower end"
+      ],
+      "answerIndex": 3,
+      "solution": "The mean being lower than the median suggests that there are values pulling the mean downward, which indicates an outlier on the lower end. The median is less affected by extreme values, so it remains higher. Outliers on the higher end would raise the mean, not lower it. The median is not more affected by outliers than the mean in this case.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दिए गए पूविजी के परिवार के आंकड़ों में माध्य 160.2 और माध्यिका 170 है। इसका आंकड़ों के बारे में क्या अर्थ है?",
+          "choices": [
+            "आंकड़े बाईं ओर झुके हुए हैं",
+            "उच्च छोर पर एक असामान्य मान है",
+            "माध्यिका असामान्य मान द्वारा माध्य की तुलना में अधिक प्रभावित होती है",
+            "निम्न छोर पर एक असामान्य मान है"
+          ],
+          "solution": "माध्य माध्यिका के नीचे होना इस बात का संकेत है कि कुछ मान माध्य को नीचे खींच रहे हैं, जो निम्न छोर पर एक असामान्य मान के संकेत हैं। माध्यिका चरम मानों द्वारा कम प्रभावित होती है, इसलिए यह ऊपर रहती है। उच्च छोर पर असामान्य मान माध्य को बढ़ाएगा, न कि कम करेगा। इस मामले में माध्यिका असामान्य मान द्वारा माध्य की तुलना में अधिक प्रभावित नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate statistical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दिलेल्या पूविझी वाड्याच्या डेटामध्ये मध्यक (मीन) 160.2 आहे आणि मध्य (मीडियन) 170 आहे. हे डेटाबद्दल काय सूचित करते?",
+          "choices": [
+            "डेटा डाव्या बाजूला विस्तारलेला आहे",
+            "उच्च बाजूला एक असामान्य मूल्य आहे",
+            "मध्य असामान्य मूल्यामुळे मीनपेक्षा जास्त प्रभावित होते",
+            "निम्न बाजूला एक असामान्य मूल्य आहे"
+          ],
+          "solution": "मीन मध्यपेक्षा कमी असल्याने मीन खालच्या बाजूला खेचला जात असल्याचे सूचित होते, जे निम्न बाजूला असामान्य मूल्य असल्याचे सूचित करते. मध्य असामान्य मूल्यांमुळे कमी प्रभावित होते, त्यामुळे ते उच्च राहते. उच्च बाजूला असामान्य मूल्य असल्याने मीन वाढेल, नाहीतर कमी होईल. या उदाहरणात मध्य असामान्य मूल्यामुळे मीनपेक्षा जास्त प्रभावित होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for statistical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "A student might confuse the direction of skew based on the relationship between mean and median",
+        "Believes there is an outlier on the higher end",
+        "Thinks the median is more affected by the outlier",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a lower outlier would pull the mean down below the median, which matches the given data (mean = 160.2, median = 170). The reasoning is sound and aligns with statistical principles.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp205.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Connecting the Dots…",
+            "5.2 Representative Values"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T12:58:55.151Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

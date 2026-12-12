@@ -3046,6 +3046,732 @@
       "generatedAt": "2026-10-19T17:06:53.481Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the maximum number of electrons that can be accommodated in the M-shell?",
+      "choices": [
+        "8",
+        "18",
+        "32",
+        "2"
+      ],
+      "answerIndex": 1,
+      "solution": "The maximum number of electrons in a shell is given by the formula 2n², where n is the shell number. For the M-shell, n = 3, so 2 × 3² = 18. The other options represent the electron capacities of different shells, not the M-shell.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "M-खोल में अधिकतम कितने इलेक्ट्रॉन समाविष्ट किए जा सकते हैं?",
+          "choices": [
+            "8",
+            "18",
+            "32",
+            "2"
+          ],
+          "solution": "किसी खोल में अधिकतम इलेक्ट्रॉनों की संख्या सूत्र 2n² द्वारा दी जाती है, जहां n खोल की संख्या है। M-खोल के लिए n = 3, अतः 2 × 3² = 18। अन्य विकल्प विभिन्न खोलों की इलेक्ट्रॉन क्षमताओं का प्रतिनिधित्व करते हैं, M-खोल के नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as per Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "M-शेलमध्ये जास्तीत जास्त इलेक्ट्रॉन किती बसू शकतात?",
+          "choices": [
+            "8",
+            "18",
+            "32",
+            "2"
+          ],
+          "solution": "एखाद्या शेलमध्ये जास्तीत जास्त इलेक्ट्रॉनची संख्या 2n² या सूत्राने दिली जाते, जेथे n शेलचा क्रमांक आहे. M-शेलसाठी, n = 3, म्हणून 2 × 3² = 18. इतर विकल्पांमध्ये वेगवेगळ्या शेलची इलेक्ट्रॉन क्षमता दर्शवली जाते, M-शेलची नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for atomic structure.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for the L-shell (2 × 2² = 8)",
+        null,
+        "Confuses the M-shell with the maximum electrons in a subshell or the total electrons in all shells up to n=3",
+        "Chooses the number of electrons in the K-shell (2)"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula 2n² for the M-shell (n=3), yielding 18. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 16,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.7 How Are Electrons Distributed in Different",
+            "Energy Levels?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 17,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.7 How Are Electrons Distributed in Different",
+            "Energy Levels?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.8 Combining Capacity of an Atom: Valency"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 19,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.8 Combining Capacity of an Atom: Valency"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What are atoms with the same atomic number but different mass numbers called?",
+      "choices": [
+        "Isotopes",
+        "Isobars",
+        "Isomers",
+        "Isotones"
+      ],
+      "answerIndex": 0,
+      "solution": "Isotopes are atoms of the same element that have the same number of protons (atomic number) but different numbers of neutrons, leading to different mass numbers. Isobars have the same mass number but different atomic numbers. Isomers are molecules with the same molecular formula but different structures. Isotones are atoms with the same number of neutrons but different numbers of protons.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "परमाणुओं के समान परमाणु संख्या लेकिन अलग-अलग द्रव्यमान संख्या के क्या कहते हैं?",
+          "choices": [
+            "समस्थानिक",
+            "समबार",
+            "समावयवी",
+            "समन्यूट्रॉनिक"
+          ],
+          "solution": "समस्थानिक एक ही तत्व के परमाणु होते हैं जिनकी प्रोटॉन की संख्या (परमाणु संख्या) समान होती है लेकिन न्यूट्रॉन की संख्या अलग-अलग होती है, जिसके कारण द्रव्यमान संख्या अलग होती है। समबार के समान द्रव्यमान संख्या होती है लेकिन अलग-अलग परमाणु संख्या होती है। समावयवी एक ही अणु सूत्र वाले अणु होते हैं लेकिन अलग-अलग संरचना होती है। समन्यूट्रॉनिक एक ही न्यूट्रॉन की संख्या वाले परमाणु होते हैं लेकिन अलग-अलग प्रोटॉन की संख्या होती है।",
+          "imageAlt": null,
+          "critique": "All technical terms are standard in Hindi science textbooks, and the meaning is preserved accurately.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समान परमाणु क्रमांक असलेल्या पण वेगवेगळ्या द्रव्यमान क्रमांकाच्या परमाणूंना किंवा काय म्हणतात?",
+          "choices": [
+            "आइसोटोप",
+            "आइसोबार",
+            "आइसोमर",
+            "आइसोटोन"
+          ],
+          "solution": "आइसोटोप म्हणजे एकाच घटकाचे परमाणू जे समान प्रोटॉन संख्या (परमाणु क्रमांक) असतात पण वेगवेगळ्या न्यूट्रॉन संख्या असतात, ज्यामुळे वेगवेगळ्या द्रव्यमान क्रमांक असतात. आइसोबार असे परमाणू असतात ज्यांचा द्रव्यमान क्रमांक समान असतो पण परमाणु क्रमांक वेगळा असतो. आइसोमर म्हणजे समान अणुसूत्र असलेले अणू जे वेगळ्या संरचनेने असतात. आइसोटोन म्हणजे समान न्यूट्रॉन संख्या असलेले परमाणू जे वेगळ्या प्रोटॉन संख्या असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses isotopes with isobars.",
+        "Confuses isotopes with isomers.",
+        "Confuses isotopes with isotones."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is isotopes, and the author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 20,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.9 A Deeper Look into Atomic Structure",
+            "8.9.1 Isotopes"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.9 A Deeper Look into Atomic Structure",
+            "8.9.1 Isotopes",
+            "A. Average atomic mass"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 22,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.9 A Deeper Look into Atomic Structure",
+            "8.9.2 Isobars"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "According to Bohr's model, how are electrons arranged around the nucleus?",
+      "choices": [
+        "Electrons move randomly in all directions",
+        "Electrons move in fixed circular paths called shells",
+        "Electrons are distributed uniformly in a cloud",
+        "Electrons move in straight lines towards the nucleus"
+      ],
+      "answerIndex": 1,
+      "solution": "According to Bohr's model, electrons move in fixed circular paths called shells, which represent specific energy levels around the nucleus. This arrangement explains the stability of atoms and the discrete energy levels observed in atomic spectra. The other options describe models that do not align with Bohr's theory, such as random motion, uniform distribution, or straight-line movement, which are inconsistent with the quantized nature of electron orbits.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बोर के मॉडल के अनुसार, नाभिक के चारों ओर इलेक्ट्रॉन कैसे व्यवस्थित होते हैं?",
+          "choices": [
+            "इलेक्ट्रॉन चारों ओर यादृच्छिक रूप से गति करते हैं",
+            "इलेक्ट्रॉन निश्चित वृत्ताकार पथों में गति करते हैं जिन्हें कक्षाएं कहा जाता है",
+            "इलेक्ट्रॉन एक बादल में समान रूप से वितरित होते हैं",
+            "इलेक्ट्रॉन नाभिक की ओर सीधी रेखा में गति करते हैं"
+          ],
+          "solution": "बोर के मॉडल के अनुसार, इलेक्ट्रॉन निश्चित वृत्ताकार पथों में गति करते हैं जिन्हें कक्षाएं कहा जाता है, जो नाभिक के चारों ओर विशिष्ट ऊर्जा स्तरों का प्रतिनिधित्व करती हैं। इस व्यवस्था ने परमाणुओं की स्थिरता और परमाणु स्पेक्ट्रा में दृश्यमान अलग-अलग ऊर्जा स्तरों की व्याख्या की है। अन्य विकल्प बोर के सिद्धांत के अनुरूप नहीं हैं, जैसे कि यादृच्छिक गति, समान वितरण या सीधी रेखा में गति, जो इलेक्ट्रॉन कक्षाओं के क्वांटीकृत प्रकृति के असंगत हैं।",
+          "imageAlt": "एक आकृति जिसमें नाभिक के चारों ओर कक्षाओं में इलेक्ट्रॉन दिखाए गए हैं, जिन्हें एक बार चुंबक के क्षेत्र रेखाओं द्वारा दर्शाया गया है।",
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the correct answer remains option (2). The distractors are still incorrect and maintain their original meaning. Technical terms like 'कक्षाएं' (shells) are appropriate for a Hindi-medium textbook.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बोहरच्या मॉडेलनुसार, न्यूक्लियस चार वर इलेक्ट्रॉन कसे व्यवस्थित केले जातात?",
+          "choices": [
+            "इलेक्ट्रॉन सर्व दिशांमध्ये अयोग्य रूपाने चालतात",
+            "इलेक्ट्रॉन फिक्स कृती वर्तुळाकार मार्गावर चालतात ज्याला शेल म्हणतात",
+            "इलेक्ट्रॉन एका क्लाउडमध्ये समान रूपाने वितरित केले जातात",
+            "इलेक्ट्रॉन न्यूक्लियसकडे सरळ रेषेत चालतात"
+          ],
+          "solution": "बोहरच्या मॉडेलनुसार, इलेक्ट्रॉन फिक्स कृती वर्तुळाकार मार्गावर चालतात ज्याला शेल म्हणतात, जे न्यूक्लियस चार वर विशिष्ट ऊर्जा स्तरांचे प्रतिनिधित्व करतात. ही व्यवस्था परमाणूंच्या स्थिरतेचे आणि परमाणू वर्णनात अवलोकित केलेल्या विच्छिन्न ऊर्जा स्तरांचे व्याख्यान करते. इतर विकल्प बोहरच्या सिद्धांताशी जुळत नाहीत, जसे की अयोग्य गती, समान वितरण किंवा सरळ रेषेत गती, जी इलेक्ट्रॉनच्या वर्तुळाकार मार्गांच्या विच्छिन्न स्वरूपाशी असंगत आहेत.",
+          "imageAlt": "एक आकृती जी न्यूक्लियस चार वर शेलमध्ये इलेक्ट्रॉन दर्शवते, जी बार मॅग्नेट च्या फील्ड लाइन्स द्वारे इलेक्ट्रॉन शेल दर्शवते.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing an atom with electrons in shells around the nucleus, represented by a bar magnet with field lines indicating electron shells.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 50,
+              "y": 30,
+              "size": 40,
+              "labels": [
+                "north",
+                "south",
+                "fieldLine"
+              ],
+              "text": {
+                "north": "nucleus",
+                "south": "electron",
+                "fieldLine": "shell"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                30
+              ],
+              "to": [
+                60,
+                30
+              ],
+              "label": "shell",
+              "curved": true
+            }
+          ]
+        },
+        "labels": {
+          "nucleus": {
+            "en": "nucleus",
+            "hi": "नाभिक",
+            "mr": "न्यूक्लियस"
+          },
+          "electron": {
+            "en": "electron",
+            "hi": "इलेक्ट्रॉन",
+            "mr": "इलेक्ट्रॉन"
+          },
+          "shell": {
+            "en": "shell",
+            "hi": "कक्षा",
+            "mr": "शेल"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses Bohr's model with a random motion model",
+        null,
+        "describes a later quantum mechanical model",
+        "misunderstands the structure of the atom"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that Bohr's model describes electrons moving in fixed circular paths, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "Mass of an Atom?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If all the electrons in an atom are replaced with hypothetical particles that have the same charge as electrons but are 500 times heavier, what will happen to the overall charge of the atom?",
+      "choices": [
+        "It will become positive",
+        "It will become negative",
+        "It will remain neutral",
+        "It will become zero"
+      ],
+      "answerIndex": 2,
+      "solution": "The overall charge of an atom is determined by the balance between the number of protons (positive) and electrons (negative). Since the hypothetical particles have the same charge as electrons, replacing them will not change the overall charge of the atom. The option 'It will become positive' assumes the new particles are positively charged, 'It will become negative' assumes they are negatively charged, and 'It will become zero' is a misinterpretation of neutrality.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी परमाणु में सभी इलेक्ट्रॉनों को काल्पनिक कणों से बदल दिया जाए जो इलेक्ट्रॉनों के समान आवेश रखते हैं लेकिन 500 गुना भारी हैं, तो परमाणु का समग्र आवेश क्या हो जाएगा?",
+          "choices": [
+            "यह धनात्मक हो जाएगा",
+            "यह ऋणात्मक हो जाएगा",
+            "यह उदासीन रहेगा",
+            "यह शून्य हो जाएगा"
+          ],
+          "solution": "किसी परमाणु का समग्र आवेश प्रोटॉनों (धनात्मक) और इलेक्ट्रॉनों (ऋणात्मक) की संख्या के संतुलन पर निर्भर करता है। काल्पनिक कणों के इलेक्ट्रॉनों के समान आवेश होने के कारण, इनके बदल जाने से परमाणु का समग्र आवेश नहीं बदलेगा। विकल्प 'यह धनात्मक हो जाएगा' नए कणों के धनात्मक होने की गलत धारणा पर आधारित है, 'यह ऋणात्मक हो जाएगा' नए कणों के ऋणात्मक होने की गलत धारणा पर आधारित है, और 'यह शून्य हो जाएगा' उदासीनता के गलत अर्थ के कारण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या परमाणूमधील सर्व इलेक्ट्रॉन्स एका अस्तित्वात असलेल्या कणांनी बदलले जातील ज्यांचा आवेश इलेक्ट्रॉन्ससारखाच असेल पण ते 500 पट भारी असतील, तर परमाणूचा समग्र आवेश काय होईल?",
+          "choices": [
+            "तो धनात्मक होईल",
+            "तो ऋणात्मक होईल",
+            "तो न्यूट्रल राहील",
+            "तो शून्य होईल"
+          ],
+          "solution": "परमाणूचा समग्र आवेश प्रोटॉन (धनात्मक) आणि इलेक्ट्रॉन (ऋणात्मक) च्या संख्येच्या संतुलनावर अवलंबून असतो. कारण अस्तित्वात असलेल्या कणांचा आवेश इलेक्ट्रॉन्ससारखाच असेल, तर त्यांच्या बदलामुळे परमाणूचा समग्र आवेश बदलणार नाही. 'तो धनात्मक होईल' ही विकल्प पुढील अस्तित्वात असलेल्या कणांचा आवेश धनात्मक असल्याचा अंदाज घेतो, 'तो ऋणात्मक होईल' हा विकल्प त्यांचा आवेश ऋणात्मक असल्याचा अंदाज घेतो आणि 'तो शून्य होईल' हा विकल्प न्यूट्रलिटीच्या चुकीच्या अटलक्षणाचा अंदाज घेतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes the new particles are positively charged",
+        "assumes the new particles are negatively charged",
+        null,
+        "misinterprets neutrality as zero charge"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that charge depends on the number of protons and electrons, not their mass. The author's reasoning aligns with this, and the misconceptions listed for the wrong options are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 26,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.9 A Deeper Look into Atomic Structure",
+            "8.9.2 Isobars",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 27,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.9 A Deeper Look into Atomic Structure",
+            "8.9.2 Isobars",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main reason that heavier atoms need more neutrons in their nuclei?",
+      "choices": [
+        "To increase the mass of the atom",
+        "To reduce repulsion between protons",
+        "To make the atom more reactive",
+        "To increase the number of electrons"
+      ],
+      "answerIndex": 1,
+      "solution": "Heavier atoms need more neutrons to reduce repulsion between protons, as neutrons help increase the distance between them, stabilizing the nucleus. Adding neutrons does not increase the atom's mass significantly, nor does it make the atom more reactive or affect the number of electrons directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "भारी परमाणुओं में अपने नाभिक में अधिक न्यूट्रॉन की आवश्यकता क्यों होती है?",
+          "choices": [
+            "परमाणु के द्रव्यमान में वृद्धि करने के लिए",
+            "प्रोटॉनों के बीच प्रतिकर्षण कम करने के लिए",
+            "परमाणु को अधिक अभिक्रियाशील बनाने के लिए",
+            "इलेक्ट्रॉनों की संख्या बढ़ाने के लिए"
+          ],
+          "solution": "भारी परमाणुओं में प्रोटॉनों के बीच प्रतिकर्षण कम करने के लिए अधिक न्यूट्रॉन की आवश्यकता होती है, क्योंकि न्यूट्रॉन प्रोटॉनों के बीच की दूरी बढ़ाते हैं, जो नाभिक को स्थायी बनाता है। न्यूट्रॉन जोड़ने से परमाणु के द्रव्यमान में अधिक वृद्धि नहीं होती है, न ही परमाणु को अधिक अभिक्रियाशील बनाता है और इलेक्ट्रॉनों की संख्या पर सीधा प्रभाव नहीं डालता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भारी परमाणूंमध्ये त्यांच्या नाभिकात अधिक न्यूट्रॉन्स आवश्यक असतात याचा मुख्य कारण काय आहे?",
+          "choices": [
+            "परमाणूचा द्रव्यमान वाढविण्यासाठी",
+            "प्रोटॉनमध्ये प्रतिकर्षण कमी करण्यासाठी",
+            "परमाणूला अधिक अभिक्रियाशील बनविण्यासाठी",
+            "इलेक्ट्रॉनची संख्या वाढविण्यासाठी"
+          ],
+          "solution": "भारी परमाणूंमध्ये प्रोटॉनमध्ये प्रतिकर्षण कमी करण्यासाठी अधिक न्यूट्रॉन्स आवश्यक असतात, कारण न्यूट्रॉन्स प्रोटॉनमध्ये अंतर वाढवतात आणि नाभिकाचे स्थिरीकरण करतात. न्यूट्रॉन्स जोडल्याने परमाणूचा द्रव्यमान जास्त वाढत नाही, आणि परमाणूला अधिक अभिक्रियाशील बनवत नाही किंवा इलेक्ट्रॉनची संख्या बदलत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses mass with the function of neutrons",
+        null,
+        "misunderstands the purpose of neutrons in the nucleus",
+        "mixes up the roles of electrons and neutrons"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as neutrons reduce repulsion between protons in heavier atoms. The other options reflect common misconceptions about the role of neutrons.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "Mass of an Atom?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If an atom has 10 protons and 12 neutrons, what is the total number of subatomic particles in the nucleus?",
+      "choices": [
+        "10",
+        "12",
+        "22",
+        "24"
+      ],
+      "answerIndex": 2,
+      "solution": "The nucleus contains protons and neutrons. The atom has 10 protons and 12 neutrons, so the total is 10 + 12 = 22. Other options do not account for both protons and neutrons correctly.",
+      "checkExpr": "10+12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक परमाणु में 10 प्रोटॉन और 12 न्यूट्रॉन हैं, तो नाभिक में उपस्थित उप-परमाण्विक कणों की कुल संख्या क्या है?",
+          "choices": [
+            "10",
+            "12",
+            "22",
+            "24"
+          ],
+          "solution": "नाभिक में प्रोटॉन और न्यूट्रॉन होते हैं। परमाणु में 10 प्रोटॉन और 12 न्यूट्रॉन हैं, अतः कुल संख्या 10 + 12 = 22 है। अन्य विकल्प गलत हैं क्योंकि वे प्रोटॉन और न्यूट्रॉन दोनों की गणना सही तरीके से नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका परमाणूमध्ये 10 प्रोटॉन आणि 12 न्यूट्रॉन असतील, तर कोशाच्या आतील उपाणू कणांची एकूण संख्या किती असेल?",
+          "choices": [
+            "10",
+            "12",
+            "22",
+            "24"
+          ],
+          "solution": "कोशामध्ये प्रोटॉन आणि न्यूट्रॉन असतात. या परमाणूमध्ये 10 प्रोटॉन आणि 12 न्यूट्रॉन असल्यामुळे एकूण 10 + 12 = 22 असेल. इतर विकल्प प्रोटॉन आणि न्यूट्रॉन दोन्हींचा योग्यपणे गणना करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "only counts protons",
+        "only counts neutrons",
+        null,
+        "adds the number of protons and neutrons but doubles the total"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The nucleus contains protons and neutrons, and their sum is 22. The distractors reflect common misconceptions: counting only protons, only neutrons, or incorrectly doubling the total.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.2 A Short Historical Journey Through Atomic Models",
+            "8.2.3 Bohr’s model of the atom"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "Mass of an Atom?"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc108.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8: Journey Inside the Atom",
+            "8.3 What Components Contribute to the",
+            "8.3.1 Discovery of the Neutron"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T21:02:51.732Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

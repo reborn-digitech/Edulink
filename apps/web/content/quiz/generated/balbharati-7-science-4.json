@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी सामान्य विज्ञान इंग्रजी",
   "edition": "First Edition 2017",
-  "generatedAt": "2026-11-02T03:32:31.507Z",
+  "generatedAt": "2026-11-07T14:09:53.714Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1886,6 +1886,861 @@
       ],
       "edition": "First Edition 2017",
       "generatedAt": "2026-10-31T16:06:08.947Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a function of food in living organisms?",
+      "choices": [
+        "To provide energy for work",
+        "To remove waste from the body",
+        "To produce oxygen for respiration",
+        "To absorb sunlight for photosynthesis"
+      ],
+      "answerIndex": 0,
+      "solution": "Food provides energy for work, which is essential for all living organisms to carry out their activities. Removing waste is a function of the excretory system, not food. Producing oxygen is a function of plants during photosynthesis, not food. Absorbing sunlight is also a function of plants, not food.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा भोजन का कार्य जीवित जीवों में है?",
+          "choices": [
+            "कार्य के लिए ऊर्जा प्रदान करना",
+            "शरीर से अपशिष्ट को हटाना",
+            "श्वसन के लिए ऑक्सीजन उत्पादित करना",
+            "प्रकाश संश्लेषण के लिए सूर्य के प्रकाश को अवशोषित करना"
+          ],
+          "solution": "भोजन कार्य के लिए ऊर्जा प्रदान करता है, जो सभी जीवित जीवों के अपनी गतिविधियाँ करने के लिए आवश्यक है। अपशिष्ट को हटाना उत्सर्जन प्रणाली का कार्य है, भोजन का नहीं। ऑक्सीजन उत्पादित करना पौधों के प्रकाश संश्लेषण के दौरान एक कार्य है, भोजन का नहीं। सूर्य के प्रकाश को अवशोषित करना भी पौधों का कार्य है, भोजन का नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी जीव जीवनात खाद्याचे कार्य आहे?",
+          "choices": [
+            "कामासाठी ऊर्जा पुरविणे",
+            "शरीरातून अपशिष्ट काढणे",
+            "श्वसनासाठी ऑक्सिजन तयार करणे",
+            "फोटोसिंथेसिससाठी सूर्यप्रकाश शोषणे"
+          ],
+          "solution": "खाद्य ऊर्जा पुरविण्यासाठी असते, जी जीवांना त्यांचे कार्य करण्यासाठी आवश्यक असते. अपशिष्ट काढणे हे उत्सर्जन प्रणालीचे कार्य असते, खाद्याचे नव्हे. ऑक्सिजन तयार करणे हे वनस्पतींचे फोटोसिंथेसिस दरम्यानचे कार्य असते, खाद्याचे नव्हे. सूर्यप्रकाश शोषणे हे वनस्पतींचे कार्य असते, खाद्याचे नव्हे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with school-level biology textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses excretory function with nutritional function",
+        "thinks waste removal is a function of food",
+        "confuses the role of food with that of photosynthesis in plants"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as food provides energy for work. The other options are incorrect: option 1 refers to excretion, not nutrition; option 2 incorrectly attributes oxygen production to food; and option 3 confuses food with photosynthesis.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 34,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 35,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 36,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the role of nitrogen in plants?",
+      "choices": [
+        "Production of chlorophyll",
+        "Production of hormones",
+        "Conversion of light energy into chemical energy",
+        "Retarded growth"
+      ],
+      "answerIndex": 0,
+      "solution": "Nitrogen is an important component of proteins, chlorophyll, and cytoplasm in plants. It plays a key role in the production of chlorophyll. The other options describe different functions of other nutrients. Hence, the correct answer is Production of chlorophyll.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधों में नाइट्रोजन की भूमिका क्या है?",
+          "choices": [
+            "क्लोरोफिल का उत्पादन",
+            "हॉर्मोन का उत्पादन",
+            "प्रकाश ऊर्जा का रासायनिक ऊर्जा में रूपांतरण",
+            "मंद वृद्धि"
+          ],
+          "solution": "नाइट्रोजन पौधों में प्रोटीन, क्लोरोफिल एवं साइटोप्लाज्म का महत्वपूर्ण घटक होता है। यह क्लोरोफिल के उत्पादन में मुख्य भूमिका निभाता है। अन्य विकल्प अन्य पोषक तत्वों के विभिन्न कार्यों का वर्णन करते हैं। अतः सही उत्तर क्लोरोफिल का उत्पादन है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वनस्पतींमध्ये नायट्रोजनची भूमिका काय आहे?",
+          "choices": [
+            "क्लोरोफिल तयार करणे",
+            "हॉर्मोन तयार करणे",
+            "प्रकाश ऊर्जेचे रासायनिक ऊर्जेमध्ये रूपांतर करणे",
+            "मंद वाढ"
+          ],
+          "solution": "नायट्रोजन हा प्रोटीन, क्लोरोफिल आणि साइटोप्लाझममधील महत्वपूर्ण घटक आहे. त्याची क्लोरोफिल तयार करण्यामध्ये महत्वपूर्ण भूमिका आहे. इतर विकल्पांमध्ये इतर पोषक तत्वांच्या विविध कार्यांचे वर्णन आहे. त्यामुळे योग्य उत्तर क्लोरोफिल तयार करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Students often confuse nitrogen's role in plant hormone production with its actual role in chlorophyll synthesis.",
+        "Confuses nitrogen with other nutrients",
+        "Confuses phosphorus with nitrogen"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the correct answer. Nitrogen is indeed essential for chlorophyll production. The distractors are plausible misconceptions, as students may confuse nitrogen with other nutrients or their roles.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 37,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 38,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a plant does not have chlorophyll, which process will it not be able to perform?",
+      "choices": [
+        "Photosynthesis",
+        "Respiration",
+        "Transpiration",
+        "Absorption"
+      ],
+      "answerIndex": 0,
+      "solution": "Photosynthesis requires chlorophyll to capture light energy and convert it into chemical energy. Without chlorophyll, a plant cannot perform this process. Respiration, transpiration, and absorption do not rely on chlorophyll.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधे में क्लोरोफिल नहीं होता, तो वह कौन सी प्रक्रिया करने में असमर्थ होगा?",
+          "choices": [
+            "प्रकाश संश्लेषण",
+            "श्वसन",
+            "वाष्पोत्सर्जन",
+            "अवशोषण"
+          ],
+          "solution": "प्रकाश संश्लेषण में क्लोरोफिल की आवश्यकता होती है जो प्रकाश ऊर्जा को रासायनिक ऊर्जा में बदलता है। क्लोरोफिल के बिना, एक पौधा इस प्रक्रिया को करने में असमर्थ होगा। श्वसन, वाष्पोत्सर्जन और अवशोषण क्लोरोफिल पर निर्भर नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard biological terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला क्लोरोफिल नसेल, तर ती कोणती प्रक्रिया करू शकणार नाही?",
+          "choices": [
+            "फोटोसिंथेसिस",
+            "श्वसन",
+            "वाष्पीभवन",
+            "अवशोषण"
+          ],
+          "solution": "फोटोसिंथेसिसमध्ये क्लोरोफिल जास्तीत जास्त प्रकाश ऊर्जा शोषून ती रासायनिक ऊर्जेमध्ये बदलते. क्लोरोफिल नसल्यास वनस्पती या प्रक्रियेला अडथळा आणू शकत नाही. श्वसन, वाष्पीभवन आणि अवशोषण ह्या प्रक्रियांमध्ये क्लोरोफिलची आवश्यकता नसते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate technical terms and maintains the same meaning and structure as the English original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes plants only perform respiration in the presence of chlorophyll",
+        "Believes transpiration is dependent on chlorophyll, not recognizing it is a physical process involving water movement",
+        "Believes chlorophyll is needed for water and nutrient uptake from the soil"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Chlorophyll is essential for photosynthesis, and the other processes (respiration, transpiration, and absorption) do not require chlorophyll.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 34,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 35,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 36,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of nutrition do plants use to make their own food?",
+      "choices": [
+        "Heterotrophic",
+        "Symbiotic",
+        "Parasitic",
+        "Autotrophic"
+      ],
+      "answerIndex": 3,
+      "solution": "Autotrophic nutrition refers to the process by which organisms, like plants, produce their own food using sunlight, water, and carbon dioxide. Heterotrophic organisms rely on consuming other organisms for energy, symbiotic relationships involve mutual benefit between different species, and parasitic organisms harm their host while benefiting. Therefore, autotrophic is the correct term for how plants make their own food.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पौधे अपना भोजन किस प्रकार के पोषण का उपयोग करके बनाते हैं?",
+          "choices": [
+            "अस्वांतोत्रक",
+            "सहजीवी",
+            "अपनाशी",
+            "स्वांतोत्रक"
+          ],
+          "solution": "स्वांतोत्रक पोषण उस प्रक्रिया के लिए प्रयुक्त होता है जिसमें जीव, जैसे पौधे, सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड के उपयोग से अपना भोजन बनाते हैं। अस्वांतोत्रक जीव अन्य जीवों के खाने पर निर्भर रहते हैं, सहजीवी संबंध विभिन्न प्रजातियों के बीच पारस्परिक लाभ के साथ होते हैं, और अपनाशी जीव अपने मेजबान को नुकसान पहुंचाते हैं लेकिन लाभ उठाते हैं। इसलिए, पौधे अपना भोजन बनाने के लिए स्वांतोत्रक शब्द सही है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पानांनी आपले खाद्य तयार करण्यासाठी कोणत्या प्रकारचे पोषण वापरतात?",
+          "choices": [
+            "हेटेरोट्रॉफिक",
+            "सहजीवन",
+            "परजीवी",
+            "ऑटोट्रॉफिक"
+          ],
+          "solution": "ऑटोट्रॉफिक पोषण हे एक प्रक्रिया आहे ज्यामध्ये सजीव, जसे की वनस्पती, सूर्यप्रकाश, पाणी आणि कार्बन डायऑक्साइड वापरून आपले खाद्य तयार करतात. हेटेरोट्रॉफिक सजीव ऊर्जा मिळवण्यासाठी इतर सजीवांचा वापर करतात, सहजीवन संबंधात विविध प्रजातींमध्ये परस्पर फायदा असतो आणि परजीवी सजीव आपल्या मेजवानीच्या नुकसानाच्या बदल्यात फायदा घेतात. त्यामुळे, वनस्पती आपले खाद्य तयार करण्याच्या प्रकारासाठी ऑटोट्रॉफिक हा योग्य शब्द आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses heterotrophic with autotrophic",
+        "Confuses symbiotic with autotrophic",
+        "Confuses parasitic with autotrophic",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The solution correctly identifies the definition of autotrophic nutrition.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 34,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 35,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 36,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which step of nutrition involves the conversion of food into simple soluble forms?",
+      "choices": [
+        "Ingestion",
+        "Digestion",
+        "Absorption",
+        "Assimilation"
+      ],
+      "answerIndex": 1,
+      "solution": "Digestion is the step that involves the conversion of food into simple soluble forms. Ingestion is the intake of food, absorption is the transfer of soluble food into the blood, and assimilation is the utilization of absorbed food by the body.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पोषण की कौन सी अवस्था भोजन के सरल घुलनशील रूप में बदलने के लिए होती है?",
+          "choices": [
+            "ग्रहण",
+            "पाचन",
+            "अवशोषण",
+            "अपचय"
+          ],
+          "solution": "पाचन वह अवस्था है जिसमें भोजन के सरल घुलनशील रूप में बदलने का कार्य होता है। ग्रहण भोजन के लेने की प्रक्रिया है, अवशोषण घुलनशील भोजन के रक्त में प्रवेश करने की प्रक्रिया है और अपचय शरीर द्वारा अवशोषित भोजन के उपयोग की प्रक्रिया है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used in the options and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पोषणाच्या कोणत्या टप्प्यात खाद्य पदार्थाचे सोपे विरल रूपात रूपांतर होते?",
+          "choices": [
+            "ग्राह्यकरण",
+            "पाचन",
+            "शोषण",
+            "अस्थायीकरण"
+          ],
+          "solution": "पाचन हा टप्पा आहे ज्यात खाद्य पदार्थाचे सोपे विरल रूपात रूपांतर होते. ग्राह्यकरण हा खाद्य पदार्थाचा अंगात घेण्याचा टप्पा आहे, शोषण हा विरल खाद्य पदार्थाचा रक्तात जाण्याचा टप्पा आहे आणि अस्थायीकरण हा शोषलेल्या खाद्य पदार्थाचा शरीराच्या वापराचा टप्पा आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ingestion with digestion",
+        null,
+        "Confuses absorption with digestion",
+        "Confuses assimilation with digestion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is digestion, and the author's explanations for the distractors are valid misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 37,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 38,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following organisms can produce their own food using light energy?",
+      "choices": [
+        "Mushroom",
+        "Cuscuta",
+        "Loranthus",
+        "Green algae"
+      ],
+      "answerIndex": 3,
+      "solution": "Green algae are capable of autotrophic nutrition, using light energy to produce their food through photosynthesis. Mushrooms, Cuscuta, and Loranthus are heterotrophic, meaning they rely on other organisms for food.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जीव रोशनी ऊर्जा का उपयोग करके अपना भोजन बना सकता है?",
+          "choices": [
+            "कांटा",
+            "कुसकुता",
+            "लोरैंथस",
+            "हरी शैवाल"
+          ],
+          "solution": "हरी शैवाल स्वपोषी पोषण क्षमता रखते हैं, जो प्रकाश संश्लेषण द्वारा रोशनी ऊर्जा का उपयोग करके अपना भोजन बनाते हैं। कांटा, कुसकुता और लोरैंथस परपोषी होते हैं, जिनके भोजन के लिए अन्य जीवों पर निर्भर रहना पड़ता है।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi biological terms used in textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीव ज्यूर्ल ऊर्जेच्या वापराने आपले खाद्य तयार करू शकतात?",
+          "choices": [
+            "कॅप्टन",
+            "कस्टूटा",
+            "लॉरॅंथस",
+            "हिरवे शैवाल"
+          ],
+          "solution": "हिरवे शैवाल हे स्वपोषणाच्या पद्धतीने ज्यूर्ल ऊर्जेच्या वापराने आपले खाद्य तयार करू शकतात. कॅप्टन, कस्टूटा आणि लॉरॅंथस हे परपोषी असतात, जे खाद्यासाठी इतर जीवांवर अवलंबून असतात.",
+          "imageAlt": null,
+          "critique": "All terms are correctly translated and match standard Marathi biology terminology. The structure and meaning are preserved accurately.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fungi with autotrophs",
+        "Confuses parasitic plants with autotrophs",
+        "Confuses parasitic plants with autotrophs",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 3 (Green algae), as they are autotrophs that perform photosynthesis. The distractors are common misconceptions: mushrooms are fungi (not autotrophs), and Cuscuta and Loranthus are parasitic plants (also not autotrophs).",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 34,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 35,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 36,
+          "pageStart": 38,
+          "pageEnd": 39,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of endoparasitic nutrition?",
+      "choices": [
+        "Louse",
+        "Tapeworm",
+        "Frog",
+        "Cockroach"
+      ],
+      "answerIndex": 1,
+      "solution": "Endoparasites live inside the body of their host and obtain food from them. Tapeworm is an example of endoparasitic nutrition. Louse is an ectoparasite, while frog and cockroach are examples of holozoic nutrition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन आंतरिक परजीवी पोषण का उदाहरण है?",
+          "choices": [
+            "क्लेम",
+            "टेपवॉर्म",
+            "मेंढक",
+            "कॉकरोच"
+          ],
+          "solution": "आंतरिक परजीवी अपने मेजबान के शरीर के अंदर रहते हैं और उनसे भोजन प्राप्त करते हैं। टेपवॉर्म आंतरिक परजीवी पोषण का उदाहरण है। क्लेम बाह्य परजीवी है, जबकि मेंढक और कॉकरोच होलोजोइक पोषण के उदाहरण हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi biology terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अंतर्परजीवी पोषणाचे उदाहरण आहे?",
+          "choices": [
+            "केंडा",
+            "टॅपवॉर्म",
+            "मांजर",
+            "कॉकरोच"
+          ],
+          "solution": "अंतर्परजीव आपल्या माध्यमात रहातात आणि त्यांच्यापासून खाद्य मिळवतात. टॅपवॉर्म हे अंतर्परजीवी पोषणाचे उदाहरण आहे. केंडा बाह्य परजीवी आहे, तर मांजर आणि कॉकरोच होलोजोइक पोषणाचे उदाहरण आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ectoparasite with endoparasite",
+        null,
+        "Confuses holozoic with endoparasite",
+        "Confuses holozoic with endoparasite"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies tapeworm as an endoparasite, and the misconceptions listed for the other options are valid and commonly held by students.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 37,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 38,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a decomposer?",
+      "choices": [
+        "Frog",
+        "Cockroach",
+        "Yeast",
+        "Lion"
+      ],
+      "answerIndex": 2,
+      "solution": "Yeast is a decomposer as it breaks down dead and decaying matter. Frog and cockroach are examples of holozoic nutrition, while lion is a carnivore.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक अपघटक है?",
+          "choices": [
+            "मेंढक",
+            "कैक्रोच",
+            "खमीर",
+            "सिंह"
+          ],
+          "solution": "खमीर एक अपघटक है क्योंकि यह मृत एवं अपघटित पदार्थ को तोड़ देता है। मेंढक एवं कैक्रोच होलोजोइक पोषण के उदाहरण हैं, जबकि सिंह एक मांसाहारी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated, and the solution aligns with the original. The term 'अपघटक' (decomposer) is appropriately used, and the technical terms like 'होलोजोइक पोषण' (holozoic nutrition) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोण विघटक आहे?",
+          "choices": [
+            "मांजर",
+            "कॅक्रोच",
+            "खमीर",
+            "सिंह"
+          ],
+          "solution": "खमीर हा विघटक आहे कारण तो मृत आणि विघटित पदार्थ विघटित करतो. मांजर आणि कॅक्रोच हे होलोजोइक पोषणाचे उदाहरण आहेत, तर सिंह मांसाहारी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses holozoic with decomposer",
+        "Confuses holozoic with decomposer",
+        null,
+        "Confuses carnivore with decomposer"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Yeast is a decomposer, while frogs, cockroaches, and lions are all consumers, not decomposers. The misconceptions listed are valid for students who confuse different types of nutrition.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 37,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 38,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a plant shows yellowing of leaves and stunted growth, which nutrient is likely deficient?",
+      "choices": [
+        "Nitrogen",
+        "Phosphorus",
+        "Potassium",
+        "Iron"
+      ],
+      "answerIndex": 0,
+      "solution": "Yellowing of leaves and stunted growth are symptoms of nitrogen deficiency. Nitrogen is an important component of proteins, chlorophyll, and cytoplasm. Phosphorus deficiency causes early leaf-fall and slow root growth, while potassium deficiency leads to weak stems and wilting. Iron deficiency causes yellowing of leaves but not stunted growth.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक पौधा पत्तियों के पीले होने और स्टंटेड वृद्धि के लक्षण दिखाता है, तो कौन सा पोषक तत्व कमी के कारण हो सकता है?",
+          "choices": [
+            "नाइट्रोजन",
+            "फॉस्फोरस",
+            "पोटैशियम",
+            "आयरन"
+          ],
+          "solution": "पत्तियों के पीले होने और स्टंटेड वृद्धि नाइट्रोजन की कमी के लक्षण हैं। नाइट्रोजन प्रोटीन, क्लोरोफिल और साइटोप्लाज्म का महत्वपूर्ण घटक है। फॉस्फोरस की कमी से पहले पत्तियां झड़ जाती हैं और जड़ों की वृद्धि धीमी हो जाती है, जबकि पोटैशियम की कमी से कमजोर तने और झुके हुए पौधे होते हैं। आयरन की कमी से पत्तियां पीली हो जाती हैं लेकिन वृद्धि स्टंटेड नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका वनस्पतीला पानांचा पिवळा होणे आणि अवरोधित वाढ होत असेल, तर कोणता पोषक द्रव्य अभावात असावा?",
+          "choices": [
+            "नाइट्रोजन",
+            "फॉस्फरस",
+            "पोटॅशियम",
+            "लोह"
+          ],
+          "solution": "पानांचा पिवळा होणे आणि अवरोधित वाढ हे नाइट्रोजनच्या अभावाचे लक्षण आहेत. नाइट्रोजन प्रोटीन, क्लोरोफिल आणि साइटोप्लाझमचा महत्वपूर्ण घटक आहे. फॉस्फरसच्या अभावामुळे पानांचे लहान पानांचे झाडून टाकणे आणि जड जड वाढ झाल्यास झाडून टाकणे होते, तर पोटॅशियमच्या अभावामुळे दुर्बल तंतू आणि विकृती होते. लोहच्या अभावामुळे पानांचा पिवळा होतो परंतु अवरोधित वाढ होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for plant nutrients.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses nitrogen deficiency with phosphorus deficiency",
+        "Confuses potassium deficiency with yellowing leaves, thinking it causes similar symptoms as nitrogen deficiency",
+        "Confuses iron deficiency with chlorophyll deficiency, thinking iron is directly responsible for leaf color"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies nitrogen deficiency as the cause of yellowing leaves and stunted growth. The reasoning for the distractors aligns with common misconceptions about nutrient deficiencies.",
+      "sources": [
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 37,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 38,
+          "pageStart": 40,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        },
+        {
+          "document": "balbharati/7/science/703020012.pdf",
+          "ordinal": 39,
+          "pageStart": 42,
+          "pageEnd": 42,
+          "headingPath": [
+            "4. Nutrition in Living Organisms"
+          ]
+        }
+      ],
+      "edition": "First Edition 2017",
+      "generatedAt": "2026-11-07T14:09:53.714Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

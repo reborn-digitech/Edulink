@@ -1337,6 +1337,746 @@
       "generatedAt": "2026-10-21T06:49:08.701Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which gas is responsible for the greenhouse effect in the atmosphere?",
+      "choices": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Hydrogen"
+      ],
+      "answerIndex": 2,
+      "solution": "Carbon dioxide is responsible for the greenhouse effect because it absorbs and emits infrared radiation, trapping heat in the atmosphere. Oxygen and nitrogen do not significantly absorb infrared radiation, and hydrogen is present in very small amounts and does not contribute substantially to the greenhouse effect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वातावरण में ग्रीनहाउस प्रभाव के लिए कौन सी गैस उत्तरदायी है?",
+          "choices": [
+            "ऑक्सीजन",
+            "नाइट्रोजन",
+            "कार्बन डाइऑक्साइड",
+            "हाइड्रोजन"
+          ],
+          "solution": "कार्बन डाइऑक्साइड ग्रीनहाउस प्रभाव के लिए उत्तरदायी है क्योंकि यह अवरक्त विकिरण को अवशोषित करती है और उत्सर्जित करती है, जिससे वातावरण में ऊष्मा बंद हो जाती है। ऑक्सीजन और नाइट्रोजन अवरक्त विकिरण को न्यूनतम रूप से अवशोषित करती हैं, और हाइड्रोजन बहुत कम मात्रा में उपस्थित होती है और ग्रीनहाउस प्रभाव के लिए लगभग अमान्य होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वातावरणातील ग्रीनहाउस प्रभावासाठी कोणता वायू जबाबदार आहे?",
+          "choices": [
+            "ऑक्सीजन",
+            "नाइट्रोजन",
+            "कार्बन डायऑक्साइड",
+            "हायड्रोजन"
+          ],
+          "solution": "कार्बन डायऑक्साइड ग्रीनहाउस प्रभावासाठी जबाबदार आहे कारण तो अतिनील प्रकाश शोषून घेतो आणि उत्सर्जित करतो, जेणेकरून वातावरणात उष्णता बंद राहते. ऑक्सीजन आणि नाइट्रोजन अतिनील प्रकाश शोषून घेत नाहीत, आणि हायड्रोजन खूप लहान प्रमाणात असतो आणि ग्रीनहाउस प्रभावासाठी योगदान देत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses oxygen with a greenhouse gas",
+        "mistakenly identifies the most abundant gas as the cause of the greenhouse effect",
+        null,
+        "incorrectly assumes hydrogen is a major component of the atmosphere"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is accurate and aligns with scientific understanding. Carbon dioxide is the primary greenhouse gas responsible for the greenhouse effect. The distractors reflect common misconceptions about atmospheric composition and greenhouse gas roles.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which atmospheric layer is important for human beings?",
+      "choices": [
+        "Stratosphere",
+        "Mesosphere",
+        "Troposphere",
+        "Ionosphere"
+      ],
+      "answerIndex": 2,
+      "solution": "The troposphere is the lowest layer of the atmosphere and contains the majority of Earth's atmospheric gases, including oxygen, which is essential for human survival. It is where weather phenomena occur, making it directly relevant to human life. The stratosphere is mainly known for containing the ozone layer, the mesosphere is where meteors burn up, and the ionosphere is involved in radio wave reflection, none of which are as directly critical to human beings as the troposphere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मनुष्य के लिए महत्वपूर्ण वायुमंडलीय परत कौन-सी है?",
+          "choices": [
+            "स्ट्रैटोस्फीयर",
+            "मेसोस्फीयर",
+            "ट्रॉपोस्फीयर",
+            "आयनमंडल"
+          ],
+          "solution": "ट्रॉपोस्फीयर पृथ्वी की वायुमंडल की सबसे निचली परत है और पृथ्वी के अधिकांश वायुमंडलीय गैसों, जैसे कि ऑक्सीजन को समाहित करती है जो मनुष्य के जीवन के लिए आवश्यक है। यह वायुमंडलीय घटनाओं के स्थान है, जो मनुष्य के जीवन के लिए सीधे संबंधित है। स्ट्रैटोस्फीयर के लिए ओजोन परत ज्ञात है, मेसोस्फीयर में उल्काओं के जलने के कारण होता है और आयनमंडल रेडियो तरंग परावर्तन में शामिल है, जो मनुष्य के लिए ट्रॉपोस्फीयर की तुलना में अधिक सीधे आवश्यक नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately conveys the meaning of the English question and options, maintains the correct answer position, keeps the distractors incorrect, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवांसाठी महत्वाचा वातावरणाचा पर्याय कोणता आहे?",
+          "choices": [
+            "स्ट्रॅटोस्फिअर",
+            "मेसोस्फिअर",
+            "ट्रॉपोस्फिअर",
+            "आयनोस्फिअर"
+          ],
+          "solution": "ट्रॉपोस्फिअर हा वातावरणाचा सर्वात खालचा पर्याय आहे आणि त्यामध्ये बृहत भूमितीय वायूंचा जास्तीत जास्त भाग आहे, ज्यामध्ये ऑक्सीजन आहे, जो मानव जीवनासाठी आवश्यक आहे. हे वातावरण जेथे हवामान घटना घडतात, ज्यामुळे ते मानव जीवनाशी सीधा संबंध ठेवते. स्ट्रॅटोस्फिअर ओझोन पर्त असलेला आहे, मेसोस्फिअर मेटिओर्स जाळतात आणि आयनोस्फिअर रेडिओ तरंग परावर्तित करतो, जे मानवांसाठी ट्रॉपोस्फिअर पेक्षा जास्त तात्काळ आवश्यक नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used for atmospheric layers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of stratosphere",
+        "not aware of the layers of the atmosphere",
+        null,
+        "confuses the role of ionosphere"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the troposphere, as it is the layer where all weather and biological activity occur. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is associated with dust particles?",
+      "choices": [
+        "Gases",
+        "Dust particles",
+        "Water vapour",
+        "Meteors"
+      ],
+      "answerIndex": 1,
+      "solution": "Dust particles are directly associated with themselves, as they are a type of particulate matter found in the atmosphere. Gases are separate from dust particles, as they are composed of molecules rather than solid or liquid particles. Water vapour is a gas and not a particulate, while meteors are small celestial objects that enter Earth's atmosphere, not a component of dust particles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन धूल के कणों से संबंधित है?",
+          "choices": [
+            "गैसें",
+            "धूल के कण",
+            "जल वाष्प",
+            "मीटियर"
+          ],
+          "solution": "धूल के कण खुद के साथ सीधे संबंधित होते हैं, क्योंकि वे वातावरण में पाए जाने वाले कणीय पदार्थ के एक प्रकार होते हैं। गैसें धूल के कणों से अलग होती हैं, क्योंकि वे अणुओं से बनी होती हैं न कि ठोस या द्रव कणों से। जल वाष्प एक गैस है और कणीय नहीं है, जबकि मीटियर पृथ्वी के वातावरण में प्रवेश करने वाले छोटे खगोलीय वस्तुएं होती हैं, धूल के कणों का घटक नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते धूल कणांशी संबंधित आहे?",
+          "choices": [
+            "गॅस",
+            "धूल कण",
+            "जल वाफ",
+            "मीटिओर"
+          ],
+          "solution": "धूल कण त्यांच्याशी सीधा संबंधित आहेत, कारण ते वातावरणात आढळणारे कणीय पदार्थाचे एक प्रकार आहेत. गॅस धूल कणांपासून वेगळे आहेत, कारण ते अणूंपासून बनलेले आहेत, नकारात्मक किंवा द्रव कणांपेक्षा. जल वाफ एक गॅस आहे आणि कणीय नाही, तर मीटिओर हे धूल कणांचा घटक नाहीत, तर पृथ्वीच्या वातावरणात प्रवेश करणारे लहान खगोलीय वस्तू आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the components of the atmosphere",
+        null,
+        "misunderstands the composition of the troposphere",
+        "confuses meteors with dust particles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer (dust particles) and plausible distractors based on common misconceptions about atmospheric composition.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why is the troposphere the most important layer of the atmosphere?",
+      "choices": [
+        "It contains the ozone layer",
+        "It is the thinnest layer",
+        "It contains all the weather phenomena",
+        "It is the lowest layer"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that it contains all the weather phenomena because weather, such as clouds, rain, and wind, occurs in this layer due to the presence of water vapor and temperature variations. The other options are incorrect because the ozone layer is in the stratosphere, the troposphere is not the thinnest layer, and while it is the lowest layer, that alone does not make it the most important.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ट्रॉपोस्फीयर वातावरण की सबसे महत्वपूर्ण परत क्यों है?",
+          "choices": [
+            "इसमें ओज़ोन परत होती है",
+            "यह सबसे पतली परत है",
+            "इसमें सभी मौसमी घटनाएं होती हैं",
+            "यह सबसे निचली परत है"
+          ],
+          "solution": "सही उत्तर यह है कि इसमें सभी मौसमी घटनाएं होती हैं क्योंकि जल वाष्प और तापमान में भिन्नता के कारण इस परत में बादल, बरसात और हवा के झोंके जैसी घटनाएं होती हैं। अन्य विकल्प गलत हैं क्योंकि ओज़ोन परत स्ट्रैटोस्फीयर में होती है, ट्रॉपोस्फीयर सबसे पतली परत नहीं है, और यह सबसे निचली परत है, लेकिन यह अकेले इसे सबसे महत्वपूर्ण नहीं बनाता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for atmospheric layers.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रॉपोस्फियर वातावरणाचा सर्वात महत्वाचा पर्पटी का आहे?",
+          "choices": [
+            "त्यामध्ये ओझोन पर्पटी आहे",
+            "तो सर्वात थरा पर्पटी आहे",
+            "त्यामध्ये सर्व वातावरणीय घटना आहेत",
+            "तो सर्वात खालचा पर्पटी आहे"
+          ],
+          "solution": "बरोबर उत्तर त्यामध्ये सर्व वातावरणीय घटना आहेत कारण जल वाफ आणि तापमान बदलांमुळे या पर्पटीत वातावरण, जसे की ढग, पाऊस आणि हवा घडते. इतर विकल्प चुकीचे आहेत कारण ओझोन पर्पटी ट्रॉपोस्फियरमध्ये नसते, ट्रॉपोस्फियर सर्वात थरा पर्पटी नसतो, आणि तो सर्वात खालचा पर्पटी असल्याने तो सर्वात महत्वाचा नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for atmospheric layers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the ozone layer with the troposphere",
+        "Incorrectly identifies the thinnest layer",
+        null,
+        "students often confuse the troposphere's position relative to other layers"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 because the troposphere is where all weather phenomena occur, which aligns with the author's solution. The other options are common misconceptions about the atmosphere.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why is the troposphere the most important layer for all biological activity?",
+      "choices": [
+        "It is the highest layer of the atmosphere.",
+        "It contains the ozone layer.",
+        "It contains dust particles and water vapour.",
+        "It is the layer where all weather changes occur."
+      ],
+      "answerIndex": 3,
+      "solution": "The troposphere is the layer where all weather changes occur, making it crucial for biological activity because it directly affects the environment where living organisms exist. The first option is incorrect because the troposphere is not the highest layer; the mesosphere is. The second option is incorrect because the ozone layer is located in the stratosphere. The third option is partially true but not the primary reason for its importance to biological activity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ट्रॉपोस्फीयर सभी जैविक गतिविधि के लिए सबसे महत्वपूर्ण परत क्यों है?",
+          "choices": [
+            "यह वातावरण की सबसे ऊंची परत है।",
+            "इसमें ओजोन परत होती है।",
+            "इसमें धूल के कण और जल वाष्प होते हैं।",
+            "यह परत जहां सभी मौसम परिवर्तन होते हैं।"
+          ],
+          "solution": "ट्रॉपोस्फीयर वह परत है जहां सभी मौसम परिवर्तन होते हैं, जिसके कारण यह जैविक गतिविधि के लिए महत्वपूर्ण है क्योंकि यह सीधे जीवित जीवों के वातावरण पर प्रभाव डालता है। पहला विकल्प गलत है क्योंकि ट्रॉपोस्फीयर सबसे ऊंची परत नहीं है; मेसोस्फीयर सबसे ऊंची परत है। दूसरा विकल्प गलत है क्योंकि ओजोन परत स्ट्रैटोस्फीयर में स्थित है। तीसरा विकल्प आंशिक रूप से सही है लेकिन इसके जैविक गतिविधि के लिए महत्वपूर्ण होने का प्राथमिक कारण नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रोपोस्फिअर का जैविक क्रियाकलाप के लिए सबसे महत्वपूर्ण परत क्यों है?",
+          "choices": [
+            "यह वायुमंडल की सबसे ऊंची परत है.",
+            "इसमें ओजोन परत होती है.",
+            "इसमें धूल के कण और जल वाष्प होते हैं.",
+            "यह परत जहां सभी मौसम परिवर्तन होते हैं."
+          ],
+          "solution": "त्रोपोस्फिअर वह परत है जहां सभी मौसम परिवर्तन होते हैं, जिसके कारण यह जैविक क्रियाकलाप के लिए महत्वपूर्ण है क्योंकि यह सीधे जीवित जीवों के वातावरण पर प्रभाव डालता है. पहला विकल्प गलत है क्योंकि त्रोपोस्फिअर सबसे ऊंची परत नहीं है; मेसोस्फिअर सबसे ऊंची परत है. दूसरा विकल्प गलत है क्योंकि ओजोन परत स्ट्रैटोस्फिअर में स्थित है. तीसरा विकल्प आंशिक रूप से सही है लेकिन इसके जैविक क्रियाकलाप के लिए महत्वपूर्ण होने का प्राथमिक कारण नहीं है.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for atmospheric layers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the height of layers",
+        "not aware of the ozone layer",
+        "not familiar with the layer's content",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the troposphere is where all weather changes occur, making it essential for biological activity. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which layer of the atmosphere contains the ozone layer?",
+      "choices": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "answerIndex": 1,
+      "solution": "The stratosphere is the layer of the atmosphere where the ozone layer is located, as it contains the majority of the Earth's ozone. The troposphere is the lowest layer and does not contain significant amounts of ozone. The mesosphere and thermosphere are higher layers and do not house the ozone layer.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वायुमंडल की कौन सी परत में ओजोन परत होती है?",
+          "choices": [
+            "ट्रॉपोस्फीयर",
+            "स्ट्रैटोस्फीयर",
+            "मेसोस्फीयर",
+            "थर्मोस्फीयर"
+          ],
+          "solution": "स्ट्रैटोस्फीयर वायुमंडल की वह परत है जिसमें ओजोन परत स्थित होती है, क्योंकि यह पृथ्वी के ओजोन के अधिकांश हिस्से को समाहित करती है। ट्रॉपोस्फीयर निम्नतम परत है और इसमें ओजोन की मात्रा नगण्य होती है। मेसोस्फीयर और थर्मोस्फीयर उच्च परतें हैं और ओजोन परत इनमें नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content with appropriate scientific terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वातावरणाचा कोणता पर्पटी ओझोन पर्पटी आहे?",
+          "choices": [
+            "ट्रॉपोस्फिअर",
+            "स्ट्रॅटोस्फिअर",
+            "मेसोस्फिअर",
+            "थर्मोस्फिअर"
+          ],
+          "solution": "स्ट्रॅटोस्फिअर हा वातावरणाचा पर्पटी आहे ज्यामध्ये ओझोन पर्पटी असते, कारण त्यामध्ये पृथ्वीच्या ओझोनचा जास्तीत जास्त भाग असतो. ट्रॉपोस्फिअर हा खालचा पर्पटी असून त्यामध्ये ओझोनचे निर्णायक प्रमाण नसते. मेसोस्फिअर आणि थर्मोस्फिअर हे उंच पर्पटी असून त्यामध्ये ओझोन पर्पटी नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for atmospheric layers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the troposphere with the layer containing the ozone",
+        null,
+        "mistakenly identifies the mesosphere as the layer with the ozone",
+        "incorrectly assumes the thermosphere contains the ozone"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear and correct answer. The distractors reflect common misconceptions about atmospheric layers.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is true about the atmosphere's composition?",
+      "choices": [
+        "Oxygen makes up the majority of the atmosphere",
+        "The proportion of gases remains constant throughout the atmosphere",
+        "Carbon dioxide is found only up to 90 km from the earth's surface",
+        "Dust particles are most concentrated in polar regions"
+      ],
+      "answerIndex": 2,
+      "solution": "Carbon dioxide is primarily found in the lower layers of the atmosphere, up to about 90 km from Earth's surface, due to its limited vertical distribution. Oxygen is the most abundant gas, but it does not make up the majority in terms of volume; nitrogen does. The composition of the atmosphere varies with altitude, and dust particles are more common in areas with more land and less precipitation, such as subtropical regions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वायुमंडल के संघटन के बारे में सही है?",
+          "choices": [
+            "ऑक्सीजन वायुमंडल के अधिकांश का बनाता है",
+            "गैसों का अनुपात वायुमंडल में स्थिर रहता है",
+            "कार्बन डाइऑक्साइड केवल पृथ्वी की सतह से 90 किमी तक पाया जाता है",
+            "धूल के कण ध्रुवीय क्षेत्रों में सबसे अधिक संकेंद्रित होते हैं"
+          ],
+          "solution": "कार्बन डाइऑक्साइड मुख्य रूप से वायुमंडल की निचली परतों में, पृथ्वी की सतह से लगभग 90 किमी तक पाया जाता है, इसके सीमित ऊर्ध्वाधर वितरण के कारण। ऑक्सीजन सबसे अधिक मात्रा में गैस है, लेकिन इसका आयतन के संदर्भ में अधिकांश नहीं होता; नाइट्रोजन ही अधिकांश होता है। वायुमंडल का संघटन ऊंचाई के साथ बदलता रहता है, और धूल के कण अधिक भूमि और कम वर्षा वाले क्षेत्रों, जैसे उपोष्णकटिबंधीय क्षेत्रों में अधिक सामान्य होते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी वातावरणाच्या घटनांबद्दल खरे आहे?",
+          "choices": [
+            "ऑक्सीजन वातावरणाच्या अधिकांश भागाचे बनवतो",
+            "वातावरणात वायूंचे प्रमाण स्थिर राहते",
+            "कार्बन डायऑक्साइड फक्त पृथ्वीच्या सतहापासून 90 किमी पर्यंत आढळतो",
+            "धूल अणू पोलार प्रदेशांमध्ये सर्वाधिक घन असतात"
+          ],
+          "solution": "कार्बन डायऑक्साइड वातावरणाच्या खालच्या थरांमध्ये आढळतो, जे पृथ्वीच्या सतहापासून जवळजवळ 90 किमी अंतरापर्यंत जाते, त्याच्या सीमित उल्वीय वितरणामुळे. ऑक्सीजन सर्वाधिक संख्येने वायू आहे, परंतु ते आयतेच्या आकारात अधिकांश नाही; नाइट्रोजन आहे. वातावरणाची घटना उंचीच्या बरोबरीने बदलते आणि धूल अणू अधिक जमीन आणि कमी पाऊस असलेल्या भागांमध्ये जास्त असतात, जसे की उष्णकटिबंधीय प्रदेश.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes oxygen is the most abundant gas",
+        "mistakenly believes the gas composition is uniform in the atmosphere",
+        null,
+        "confuses the concentration of dust particles in polar regions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 2, as carbon dioxide and water vapor are indeed limited to the lower atmosphere, up to about 90 km. The other options reflect common misconceptions about atmospheric composition.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the atmosphere described as a 'blanket' around the earth?",
+      "choices": [
+        "Because it reflects solar radiation",
+        "Because it absorbs and retains heat",
+        "Because it contains the ozone layer",
+        "Because it prevents wind from reaching the surface"
+      ],
+      "answerIndex": 1,
+      "solution": "The atmosphere acts like a blanket by absorbing and retaining heat, which helps maintain Earth's temperature. Other options do not explain how the atmosphere functions as a protective layer that regulates heat. The ozone layer and wind prevention are not the primary reasons for the 'blanket' analogy. Reflecting solar radiation is not the main function of the atmosphere in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी के चारों ओर वातावरण को 'कंबल' क्यों कहा जाता है?",
+          "choices": [
+            "क्योंकि यह सौर विकिरण को परावर्तित करता है",
+            "क्योंकि यह ऊष्मा को अवशोषित एवं धारित करता है",
+            "क्योंकि यह ओजोन पर्त रखता है",
+            "क्योंकि यह हवा को सतह तक पहुंचने से रोकता है"
+          ],
+          "solution": "वातावरण ऊष्मा को अवशोषित एवं धारित करके पृथ्वी के तापमान को बनाए रखता है, जिसके कारण इसे कंबल कहा जाता है। अन्य विकल्प वातावरण के रक्षात्मक परत के रूप में कार्य करने की व्याख्या नहीं करते। ओजोन पर्त एवं हवा के रोकने के कारण वातावरण के 'कंबल' अनुमान के मुख्य कारण नहीं हैं। सौर विकिरण को परावर्तित करना इस संदर्भ में वातावरण का मुख्य कार्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, maintaining the same meaning, correct answer position, and technical terminology used in Indian textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमी च्या आवरणाला 'कंबल' म्हणून का वर्णिले जाते?",
+          "choices": [
+            "कारण ते सौर विकिरण परावर्तित करते",
+            "कारण ते उष्णता शोषून ठेवते",
+            "कारण त्यामध्ये ओझोन परत असते",
+            "कारण ते हवाच ताबडतोब पृष्ठभागापर्यंत पोहोचू देत नाही"
+          ],
+          "solution": "वातावरण उष्णता शोषून ठेवून भूमी च्या तापमानाचे नियमन करते, ज्यामुळे ते कंबलासारखे वर्णिले जाते. इतर विकल्प वातावरणाच्या उष्णता नियमनाच्या कार्याचे वर्णन करत नाहीत. ओझोन परत आणि हवाच रोखणे हे 'कंबल' अनुमानाचे मुख्य कारण नाहीत. सौर विकिरण परावर्तित करणे हा वातावरणाचा ह्या संदर्भात मुख्य कार्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of the atmosphere with reflection of solar radiation",
+        null,
+        "mistakenly attributes the 'blanket' effect to the ozone layer",
+        "incorrectly assumes wind is prevented from reaching the surface"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the atmosphere's role in absorbing and retaining heat is the primary reason it is described as a 'blanket.' The other options represent common misconceptions about the atmosphere's function.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy207.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: NIT LIMATE",
+            "OMPOSITION AND TRUCTURE TMOSPHERE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T12:59:14.677Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

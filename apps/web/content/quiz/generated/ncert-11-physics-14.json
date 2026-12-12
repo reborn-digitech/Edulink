@@ -444,6 +444,1144 @@
       "generatedAt": "2026-10-28T11:06:47.976Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the lowest possible natural frequency of a system?",
+      "choices": [
+        "Harmonic",
+        "Overtone",
+        "Fundamental frequency",
+        "Resonant frequency"
+      ],
+      "answerIndex": 2,
+      "solution": "The fundamental frequency is the lowest natural frequency at which a system can vibrate. Harmonics are integer multiples of the fundamental frequency, overtones refer to frequencies higher than the fundamental, and resonant frequency is the frequency at which a system oscillates with maximum amplitude, not necessarily the lowest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रणाली के न्यूनतम स्वाभाविक आवृत्ति के लिए शब्द क्या है?",
+          "choices": [
+            "हार्मोनिक",
+            "ओवरटोन",
+            "मूल आवृत्ति",
+            "अनुनादी आवृत्ति"
+          ],
+          "solution": "मूल आवृत्ति वह न्यूनतम स्वाभाविक आवृत्ति है जिस पर किसी प्रणाली के कंपन की जा सकती है। हार्मोनिक मूल आवृत्ति के पूर्णांक गुणज होते हैं, ओवरटोन मूल आवृत्ति से उच्च आवृत्तियों को संदर्भित करते हैं, और अनुनादी आवृत्ति वह आवृत्ति है जिस पर प्रणाली अधिकतम आयाम के साथ दोलन करती है, जरूरी नहीं कि यह न्यूनतम हो।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terminology used in Hindi physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रणालीच्या नैसर्गिक वाजनाच्या निम्नतम वाजनाच्या नावाचा शब्द काय आहे?",
+          "choices": [
+            "हार्मोनिक",
+            "ओव्हरटोन",
+            "मूलभूत वाजन",
+            "अनुनादी वाजन"
+          ],
+          "solution": "मूलभूत वाजन हे एखाद्या प्रणालीचे नैसर्गिक वाजनाचे निम्नतम वाजन आहे. हार्मोनिक मूलभूत वाजनाच्या पूर्णांक गुणाकार असतात, ओव्हरटोन मूलभूत वाजनापेक्षा जास्त वाजनांच्या नावाने ओळखले जातात आणि अनुनादी वाजन हे एखाद्या प्रणालीचे अधिकतम आयामाने वाजत असलेले वाजन आहे, जे निम्नतम वाजन असेल असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the term 'harmonic' with the fundamental frequency",
+        "Refers to higher harmonics as overtones",
+        null,
+        "Confuses fundamental frequency with the frequency at which resonance occurs"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Fundamental frequency', and the explanations for the distractors align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 21,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "y = y + y = 0"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 22,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "y = y + y = 0"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 23,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "y = y + y = 0"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does the term 'amplitude' refer to in a wave?",
+      "choices": [
+        "The maximum displacement of a wave",
+        "The time taken for a wave to complete one cycle",
+        "The distance between two consecutive crests of a wave",
+        "The speed at which a wave travels"
+      ],
+      "answerIndex": 0,
+      "solution": "Amplitude refers to the maximum displacement of a wave from its rest position, which is the highest point it reaches. The time taken for a wave to complete one cycle is the period, not amplitude. The distance between two consecutive crests is the wavelength, and the speed at which a wave travels is its velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तरंग में 'आयाम' शब्द क्या संदर्भित करता है?",
+          "choices": [
+            "तरंग के अधिकतम विस्थापन",
+            "तरंग के एक चक्र पूरा करने में लगा समय",
+            "तरंग के दो क्रमागत शिखरों के बीच की दूरी",
+            "तरंग के यात्रा की गति"
+          ],
+          "solution": "आयाम तरंग के अपनी आराम अवस्था से अधिकतम विस्थापन को संदर्भित करता है, जो यह है कि यह कितना ऊपर जाता है। तरंग के एक चक्र पूरा करने में लगा समय आवर्तकाल है, आयाम नहीं। दो क्रमागत शिखरों के बीच की दूरी तरंगदैर्ध्य है, और तरंग की यात्रा की गति इसका वेग है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard physics terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तरंगात 'आयाम' शब्दाचा काय अर्थ आहे?",
+          "choices": [
+            "तरंगाचा अधिकतम विस्थापन",
+            "तरंगाने एक चक्र पूर्ण करण्यास लागणारा वेळ",
+            "तरंगाच्या दोन लगतच्या शिखरांमधील अंतर",
+            "तरंगाच्या चालने वेग"
+          ],
+          "solution": "आयाम म्हणजे तरंगाचा विश्रांतीच्या स्थितीपासून अधिकतम विस्थापन आहे, जे तो पोहोचतो असलेला उच्चतम बिंदू आहे. तरंगाने एक चक्र पूर्ण करण्यास लागणारा वेळ हा त्याचा कालावधी आहे, आयाम नाही. दोन लगतच्या शिखरांमधील अंतर हा तरंगलांबी आहे, आणि तरंगाच्या चालने वेग हा त्याचा वेग आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses amplitude with period",
+        "Confuses amplitude with wavelength",
+        "Confuses amplitude with speed"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as amplitude refers to the maximum displacement of a wave. The other options correctly correspond to period, wavelength, and speed, which are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does the angular wave number k represent in a wave equation?",
+      "choices": [
+        "Number of waves per unit length",
+        "Wavelength of the wave",
+        "Frequency of the wave",
+        "Speed of the wave"
+      ],
+      "answerIndex": 0,
+      "solution": "The angular wave number k represents the number of waves per unit length because it is proportional to the spatial frequency of the wave. Wavelength is inversely related to k but not what k directly represents. Frequency is associated with angular frequency ω, not k, and speed depends on both k and ω, not just k alone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोणीय तरंग संख्या k एक तरंग समीकरण में क्या प्रस्तुत करती है?",
+          "choices": [
+            "इकाई लंबाई पर तरंगों की संख्या",
+            "तरंग की तरंगदैर्ध्य",
+            "तरंग की आवृत्ति",
+            "तरंग की गति"
+          ],
+          "solution": "कोणीय तरंग संख्या k इकाई लंबाई पर तरंगों की संख्या का प्रतिनिधित्व करती है क्योंकि यह तरंग के अंतरिक्षीय आवृत्ति के समानुपाती होती है। तरंगदैर्ध्य k के व्युत्क्रमानुपाती होती है लेकिन k सीधे प्रतिनिधित्व नहीं करती। आवृत्ति कोणीय आवृत्ति ω से संबंधित होती है, k से नहीं, और गति केवल k पर निर्भर नहीं करती बल्कि k और ω दोनों पर निर्भर करती है।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains original meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनीय तरंग संख्या k एका तरंग समीकरणात काय प्रतिनिधित्व करते?",
+          "choices": [
+            "एकक लांबीत तरंगांची संख्या",
+            "तरंगाची तरंगलांबी",
+            "तरंगाची वारंवारता",
+            "तरंगाचा वेग"
+          ],
+          "solution": "कोनीय तरंग संख्या k एका तरंग समीकरणात एकक लांबीत तरंगांची संख्या प्रतिनिधित्व करते कारण ती तरंगाच्या अंतरीय वारंवारतेशी समानुपाती आहे. तरंगलांबीला k शी व्यस्त संबंध आहे परंतु k ला सीध्या प्रतिनिधित्व करत नाही. वारंवारता ही कोनीय वारंवारतेशी जोडली जाते, जी ω आहे, k शी नाही, आणि वेग ला क आणि ω दोन्हीवर अवलंबून असतो, केवळ k वर नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses k with wavelength",
+        "Confuses k with wavelength",
+        "Confuses k with angular frequency ω or speed v"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the angular wave number k represents the number of waves per unit length. The solution is sound and aligns with the correct interpretation of k.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Why do solids and liquids have a higher speed of sound than gases?",
+      "choices": [
+        "Because they are more compressible",
+        "Because they are less compressible",
+        "Because they are more dense",
+        "Because they are less dense"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is because they are less compressible. Sound travels faster in materials that are less compressible because the particles can transmit vibrations more efficiently. Gases are more compressible, which slows down the speed of sound. Density alone does not determine the speed of sound; it is the balance between compressibility and density that matters.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ठोस और द्रव गैसों की तुलना में ध्वनि की चाल अधिक क्यों होती है?",
+          "choices": [
+            "क्योंकि वे अधिक संपीड़नीय होते हैं",
+            "क्योंकि वे कम संपीड़नीय होते हैं",
+            "क्योंकि वे अधिक घनत्व वाले होते हैं",
+            "क्योंकि वे कम घनत्व वाले होते हैं"
+          ],
+          "solution": "सही उत्तर यह है कि वे कम संपीड़नीय होते हैं। ध्वनि कम संपीड़नीय सामग्री में तेजी से यात्रा करती है क्योंकि कण दोलनों के संचरण को अधिक कुशलता से संभाल सकते हैं। गैसें अधिक संपीड़नीय होती हैं, जो ध्वनि की चाल को धीमा कर देती हैं। घनत्व अकेला ध्वनि की चाल का निर्धारण नहीं करता है; यह संपीड़नीयता और घनत्व के बीच संतुलन होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate scientific terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ठोस आणि द्रव वायूंपेक्षा अधिक वेगाने ध्वनी का वाहतात?",
+          "choices": [
+            "कारण ते अधिक दाबल्यायोग्य आहेत",
+            "कारण ते कमी दाबल्यायोग्य आहेत",
+            "कारण ते अधिक घनता असलेले आहेत",
+            "कारण ते कमी घनता असलेले आहेत"
+          ],
+          "solution": "बरोबर उत्तर की ते कमी दाबल्यायोग्य आहेत. ध्वनी अशा सामग्रीत जलद वाहतो ज्या कमी दाबल्यायोग्य आहेत कारण कण विरती अधिक दक्षतेने प्रसारित करू शकतात. वायू अधिक दाबल्यायोग्य असल्यामुळे ध्वनीचा वेग विलंबित होतो. घनता एकटी ध्वनीच्या वेगाचे निर्धारण करत नाही; त्याचे निर्धारण दाबल्यायोग्यता आणि घनतेच्या संतुलनामुळे होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'दाबल्यायोग्य' (compressible) and 'घनता' (density) as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the concept of compressibility",
+        null,
+        "confuses the role of density",
+        "confuses the role of density"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as solids and liquids are less compressible than gases, which increases the speed of sound. The author's reasoning aligns with the physics of sound propagation, and the misconceptions listed for the wrong options are valid.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 13,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 14,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 15,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 16,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx t kx t ",
+            " a 2sin cos"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A wave is represented by the equation y(x, t) = a sin(kx - ωt). What does this equation represent?",
+      "choices": [
+        "A stationary wave",
+        "A transverse wave",
+        "A longitudinal wave",
+        "A plane wave"
+      ],
+      "answerIndex": 1,
+      "solution": "The equation y(x, t) = a sin(kx - ωt) represents a travelling wave. A transverse wave is a type of travelling wave where the particles of the medium move perpendicular to the direction of wave propagation. The given equation is a standard form of a harmonic progressive wave, which describes a wave moving in one direction. A stationary wave would have a different form, such as y(x, t) = 2a sin(kx) cos(ωt). A longitudinal wave involves particles moving parallel to the direction of wave propagation, which is not indicated here. A plane wave is a type of wave where the wavefronts are flat, which is not directly stated in the equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तरंग समीकरण y(x, t) = a sin(kx - ωt) द्वारा निरूपित की जाती है। इस समीकरण क्या प्रस्तुत करता है?",
+          "choices": [
+            "एक नियत तरंग",
+            "एक अनुप्रस्थ तरंग",
+            "एक अनुदैर्ध्य तरंग",
+            "एक समतल तरंग"
+          ],
+          "solution": "समीकरण y(x, t) = a sin(kx - ωt) एक यात्री तरंग का प्रतिनिधित्व करता है। अनुप्रस्थ तरंग एक प्रकार की यात्री तरंग होती है जहां माध्यम के कण तरंग प्रसार की दिशा के लंबवत गति करते हैं। दिया गया समीकरण एक हार्मोनिक प्रगतिशील तरंग के मानक रूप का प्रतिनिधित्व करता है, जो एक दिशा में गति करने वाली तरंग का वर्णन करता है। नियत तरंग का रूप अलग होता है, जैसे y(x, t) = 2a sin(kx) cos(ωt)। अनुदैर्ध्य तरंग में कण तरंग प्रसार की दिशा के समांतर गति करते हैं, जो यहां संकेतित नहीं है। समतल तरंग एक प्रकार की तरंग होती है जहां तरंग सतहें समतल होती हैं, जो समीकरण में सीधे नहीं बताया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and structure of the original English question. All options and the solution are correctly translated and maintain their original intent and correctness.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संदर्भातील समीकरण y(x, t) = a sin(kx - ωt) एक तरंग दर्शविते. हे समीकरण काय प्रतिनिधित्व करते?",
+          "choices": [
+            "एक अचल तरंग",
+            "एक अनुप्रस्थ तरंग",
+            "एक अक्षीय तरंग",
+            "एक समतल तरंग"
+          ],
+          "solution": "समीकरण y(x, t) = a sin(kx - ωt) एक प्रवाही तरंग प्रतिनिधित्व करते. अनुप्रस्थ तरंग ही प्रवाही तरंगाच्या प्रकारात आहे जेथे माध्यमाच्या कणांचा गती तरंग प्रसाराच्या दिशेला लंब असतो. दिलेले समीकरण हार्मोनिक प्रगतिशील तरंगाच्या मानक रूपाचे वर्णन करते, जे एका दिशेने जाणारा तरंग दर्शविते. अचल तरंगाचे वेगळे रूप असते, जसे की y(x, t) = 2a sin(kx) cos(ωt). अक्षीय तरंगात कणांचा गती तरंग प्रसाराच्या दिशेला समांतर असतो, जे येथे सूचित केले जात नाही. समतल तरंग ही एक प्रकारची तरंग आहे जेथे तरंगमुख तले असतात, जे समीकरणात सीधा नमूद केले जात नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the form of a stationary wave with this equation",
+        null,
+        "Misinterprets the wave type based on the sine function",
+        "Assumes the wave is longitudinal without evidence from the equation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The equation y(x, t) = a sin(kx - ωt) is a standard form of a traveling wave. The sine function and the phase (kx - ωt) indicate a wave moving in the positive x-direction. While the equation does not explicitly state whether the wave is transverse or longitudinal, the form is consistent with a transverse wave in a medium where the displacement is perpendicular to the direction of propagation. The other options are incorrect because stationary waves have a different form, longitudinal waves are not indicated by the equation, and a plane wave is not directly implied.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A wave is described by the equation y(x, t) = 2a sin(kx) cos(ωt). What type of wave is this?",
+      "choices": [
+        "A transverse wave",
+        "A longitudinal wave",
+        "A stationary wave",
+        "A plane wave"
+      ],
+      "answerIndex": 2,
+      "solution": "The equation y(x, t) = 2a sin(kx) cos(ωt) represents a stationary wave. This form is characteristic of a standing wave, which results from the superposition of two waves traveling in opposite directions. In a stationary wave, the particles of the medium oscillate in place with varying amplitudes. A transverse wave would have a different form, such as y(x, t) = a sin(kx - ωt). A longitudinal wave involves particle motion parallel to the direction of wave propagation, which is not indicated here. A plane wave has flat wavefronts, which is not directly stated in this equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण y(x, t) = 2a sin(kx) cos(ωt) द्वारा एक तरंग का वर्णन किया गया है। यह किस प्रकार की तरंग है?",
+          "choices": [
+            "एक अनुप्रस्थ तरंग",
+            "एक अनुदैर्ध्य तरंग",
+            "एक निर्वात तरंग",
+            "एक समतल तरंग"
+          ],
+          "solution": "समीकरण y(x, t) = 2a sin(kx) cos(ωt) एक निर्वात तरंग का प्रतिनिधित्व करता है। यह रूप एक खंडित तरंग के लिए विशिष्ट है, जो विपरीत दिशाओं में यात्रा करने वाली दो तरंगों के अधिव्यापन से उत्पन्न होती है। एक निर्वात तरंग में माध्यम के कण अपने स्थान पर दोलन करते हैं जिनके आयाम भिन्न-भिन्न होते हैं। एक अनुप्रस्थ तरंग का रूप अलग होता है, जैसे y(x, t) = a sin(kx - ωt)। एक अनुदैर्ध्य तरंग में कणों की गति तरंग प्रसारण की दिशा के समानांतर होती है, जो यहां निर्दिष्ट नहीं है। एक समतल तरंग के तलीय तरंगाकृतियां होती हैं, जो इस समीकरण में सीधे निर्दिष्ट नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer remains option (2) as in the English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "y(x, t) = 2a sin(kx) cos(ωt) या समीकरणाने व्यक्त केलेला तरंग कोणत्या प्रकारचा आहे?",
+          "choices": [
+            "अनुलंब तरंग",
+            "अक्षीय तरंग",
+            "स्थिर तरंग",
+            "समतल तरंग"
+          ],
+          "solution": "y(x, t) = 2a sin(kx) cos(ωt) समीकरणाने स्थिर तरंगाचे वर्णन केले जाते. हा प्रकार स्थिर तरंगाच्या विशिष्ट स्वरूपाचा असतो, जो विरुद्ध दिशेने जाणाऱ्या दोन तरंगांच्या अधिकृत योगाने तयार होतो. स्थिर तरंगात माध्यमाचे कण जागेवर दोलन करतात आणि विविध आयामांसह असतात. अनुलंब तरंगाचे वेगळे स्वरूप असते, उदाहरणार्थ y(x, t) = a sin(kx - ωt). अक्षीय तरंगात कणांचा गती तरंग प्रसाराच्या दिशेशी समांतर असतो, जे येथे सूचित केले जात नाही. समतल तरंगाच्या तरंगमुखांचे समतल असतात, जे या समीकरणात स्पष्टपणे सांगितले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for wave types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misidentifies the wave type based on the sine and cosine terms",
+        "Incorrectly assumes the wave is longitudinal without evidence",
+        null,
+        "Confuses the wave type with a plane wave without reasoning"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the wave as a stationary (standing) wave based on the form of the equation. The equation y(x, t) = 2a sin(kx) cos(ωt) is a standard representation of a standing wave, formed by the superposition of two waves traveling in opposite directions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 28,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 29,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 30,
+          "pageStart": 22,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx −ωt",
+            "Musical Pillars"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A wave is described by the equation y(x,t) = a sin(kx - ωt). If the wave travels a distance of 2π/k in a time period T, what can be said about the wave?",
+      "choices": [
+        "0: The wave's frequency is 2π/T",
+        "1: The wave's wavelength is k/2π",
+        "The wave's speed is ω/k",
+        "The wave's amplitude is 2π/k"
+      ],
+      "answerIndex": 2,
+      "solution": "The wave's speed is ω/k because the general wave equation relates the angular frequency ω and the wave number k through the speed v = ω/k. The other options are incorrect: the frequency is 1/T, not 2π/T, the wavelength is 2π/k, not k/2π, and the amplitude is given by 'a', not 2π/k.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तरंग को समीकरण y(x,t) = a sin(kx - ωt) द्वारा वर्णित किया जाता है। यदि तरंग एक आवर्तकाल T में 2π/k की दूरी तय करती है, तो तरंग के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "तरंग की आवृत्ति 2π/T है",
+            "तरंग की तरंगदैर्घ्य k/2π है",
+            "तरंग की चाल ω/k है",
+            "तरंग की आयाम 2π/k है"
+          ],
+          "solution": "तरंग की चाल ω/k है क्योंकि सामान्य तरंग समीकरण में कोणीय आवृत्ति ω तथा तरंग संख्या k के मध्य चाल v = ω/k द्वारा संबंधित होता है। अन्य विकल्प गलत हैं: आवृत्ति 1/T है, 2π/T नहीं, तरंगदैर्घ्य 2π/k है, k/2π नहीं, तथा आयाम 'a' द्वारा दिया जाता है, 2π/k नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "y(x,t) = a sin(kx - ωt) या समीकरणाने व्यक्त केलेल्या लहरीला 2π/k अंतर  T वेळेत प्रवास करता येते, तर लहरीबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "लहरीची वारंवारता 2π/T आहे",
+            "लहरीची तरंगलांबी k/2π आहे",
+            "लहरीची वेग  ω/k आहे",
+            "लहरीची आयाम 2π/k आहे"
+          ],
+          "solution": "लहरीचा वेग  ω/k आहे कारण सामान्य लहरी समीकरणात कोनीय वारंवारता  ω आणि तरंग संख्या k च्या वेगाशी विषमता v = ω/k ने संबंध आहे. इतर विकल्प चूक आहेत: वारंवारता 1/T आहे, 2π/T नाही, तरंगलांबी 2π/k आहे, k/2π नाही, आणि आयाम 'a' आहे, 2π/k नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses angular frequency with regular frequency",
+        "Confuses the relationship between k and wavelength, thinking k is proportional to wavelength instead of inversely proportional",
+        null,
+        "Confuses wavelength with amplitude"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the wave speed is ω/k and explains why the other options are incorrect. The reasoning aligns with standard wave equations and common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a wave is traveling through a medium and the medium is disturbed, what happens to the particles of the medium?",
+      "choices": [
+        "They move with the wave and eventually reach the end of the medium",
+        "They oscillate around their equilibrium positions",
+        "They remain completely still",
+        "They move in a straight line toward the source of the wave"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'They oscillate around their equilibrium positions' because waves transfer energy without transferring matter, causing particles to vibrate in place. The other options incorrectly suggest the medium moves as a whole or in a straight line, which does not align with how wave energy is transmitted.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई तरंग एक माध्यम से यात्रा कर रही है और माध्यम विक्षुब्ध हो जाता है, तो माध्यम के कणों पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "वे तरंग के साथ चलते हैं और अंत में माध्यम के अंत तक पहुंच जाते हैं",
+            "वे अपने साम्यावस्था स्थिति के चारों ओर दोलन करते हैं",
+            "वे पूरी तरह से बराबर रहते हैं",
+            "वे तरंग के स्रोत की ओर सीधी रेखा में चलते हैं"
+          ],
+          "solution": "सही उत्तर 'वे अपने साम्यावस्था स्थिति के चारों ओर दोलन करते हैं' है क्योंकि तरंग ऊर्जा के साथ पदार्थ के संचार के बिना ऊर्जा के संचरण के कारण कण एक ही स्थिति में दोलन करते हैं। अन्य विकल्प गलत रूप से माध्यम के पूरे रूप में या सीधी रेखा में गति के बारे में कहते हैं, जो तरंग ऊर्जा के संचरण के साथ मेल नहीं खाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका माध्यमातून चालणारी लहर माध्यमाला अस्थिर करते, माध्यमाचे कण काय करतात?",
+          "choices": [
+            "ते लहरसह जातात आणि अखेर माध्यमाच्या शेवटावर पोहोचतात",
+            "ते त्यांच्या संतुलन स्थितीच्या आजूबाजूला दोलन करतात",
+            "ते पूर्णपणे थांबलेले राहतात",
+            "ते लहर स्रोताकडे सरळ रेषेत जातात"
+          ],
+          "solution": "बरोबर उत्तर 'ते त्यांच्या संतुलन स्थितीच्या आजूबाजूला दोलन करतात' आहे कारण लहरी ऊर्जा विना पदार्थाचे वाहन करतात, ज्यामुळे कणांना जागेवर दोलन करावे लागते. इतर विकल्प चुकीचे आहेत जे माध्यमाच्या पूर्णपणे चालण्याचा किंवा सरळ रेषेत चालण्याचा अंदाज देतात, जे लहरी ऊर्जेच्या प्रसाराशी संगत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes particles move with the wave",
+        null,
+        "Misunderstands the effect of a wave on the medium",
+        "Believes waves pull particles back toward the source instead of transferring energy without net movement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as particles in a wave oscillate around their equilibrium positions without moving with the wave. The other options reflect common misconceptions about wave behavior.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7: Waves"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Waves"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Waves"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A wave is described by the equation y(x,t) = a sin(kx - ωt + φ). If the wave moves from x = 0 to x = λ/2 in a time interval T/2, what can be said about the wave?",
+      "choices": [
+        "The wave's frequency is 2/T",
+        "The wave's speed is λ/T",
+        "The wave's wavelength is λ",
+        "The wave's amplitude is a"
+      ],
+      "answerIndex": 1,
+      "solution": "The wave moves a distance of λ/2 in time T/2. Therefore, the speed is (λ/2) / (T/2) = λ/T. This makes option 1 the correct choice. The other options are true but not directly supported by the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तरंग को समीकरण y(x,t) = a sin(kx - ωt + φ) द्वारा वर्णित किया जाता है। यदि तरंग T/2 समय अंतराल में x = 0 से x = λ/2 तक गति करती है, तो तरंग के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "तरंग की आवृत्ति 2/T है",
+            "तरंग की चाल λ/T है",
+            "तरंग की तरंगदैर्ध्य λ है",
+            "तरंग की आयाम a है"
+          ],
+          "solution": "तरंग T/2 समय में λ/2 दूरी तय करती है। इसलिए चाल (λ/2) / (T/2) = λ/T है। इससे विकल्प 1 सही विकल्प है। अन्य विकल्प सत्य हैं लेकिन दिए गए जानकारी से सीधे समर्थित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक तरंग समीकरण y(x,t) = a sin(kx - ωt + φ) द्वारा वर्णिला जातो. जर तरंग T/2 अवधीत x = 0 ते x = λ/2 च्या दिशेने जात असेल, तर तरंग बद्दल काय म्हणता येईल?",
+          "choices": [
+            "तरंगाची वारंवारता 2/T आहे",
+            "तरंगाची वेग लाम्बडा / T आहे",
+            "तरंगाची तरंगलांबी लाम्बडा आहे",
+            "तरंगाची आयाम a आहे"
+          ],
+          "solution": "तरंग T/2 अवधीत लाम्बडा / 2 अंतर जातो. म्हणून त्याचा वेग (लाम्बडा / 2) / (T/2) = लाम्बडा / T आहे. हे पर्याय 1 च्या बरोबरीने योग्य आहे. इतर पर्याय खरे आहेत परंतु दिलेल्या माहितीशी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses frequency with speed",
+        null,
+        "Confuses wavelength with speed",
+        "Confuses amplitude with speed"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the wave speed as λ/T, which matches option 1. The other options are not directly supported by the given information, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the significance of the principle of superposition in wave phenomena?",
+      "choices": [
+        "It describes how waves lose energy when they meet",
+        "It describes how waves combine and interfere with each other",
+        "It describes how waves travel in a medium",
+        "It describes how waves change direction when they meet"
+      ],
+      "answerIndex": 1,
+      "solution": "The principle of superposition explains that when waves meet, their displacements add together, leading to interference patterns. This is fundamental to understanding how waves interact. The other options incorrectly describe energy loss, wave propagation in a medium, or wave direction change, which are not the primary focus of the principle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तरंग घटनाओं में अध्यारोपण के सिद्धांत का क्या महत्व है?",
+          "choices": [
+            "यह तरंगों के मिलने पर ऊर्जा हानि का वर्णन करता है",
+            "यह तरंगों के संयोजन और एक दूसरे के साथ हस्तक्षेप के वर्णन करता है",
+            "यह तरंगों के माध्यम में यात्रा के वर्णन करता है",
+            "यह तरंगों के मिलने पर दिशा बदलने के वर्णन करता है"
+          ],
+          "solution": "अध्यारोपण के सिद्धांत बताता है कि जब तरंगें मिलती हैं, तो उनके विस्थापन एक साथ जुड़ जाते हैं, जिसके परिणामस्वरूप हस्तक्षेप पैटर्न बनते हैं। यह तरंगों के अंतर्क्रिया को समझने के लिए मूलभूत है। अन्य विकल्प गलत रूप से ऊर्जा हानि, माध्यम में तरंग प्रसार या तरंग दिशा बदलने का वर्णन करते हैं, जो सिद्धांत के मुख्य ध्यान के विषय नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately rendered in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तरंग घटनांमध्ये सुपरपॉजिशनच्या तत्त्वाचा काय अर्थ आहे?",
+          "choices": [
+            "ते तरंगांना भेटल्यावर ऊर्जा गमावतात याचे वर्णन करते",
+            "ते तरंगांच्या एकत्रित जोडल्याचे आणि एकमेकांना असर करण्याचे वर्णन करते",
+            "ते तरंगांच्या माध्यमातून प्रवास करण्याचे वर्णन करते",
+            "ते तरंगांना भेटल्यावर दिशा बदलतात याचे वर्णन करते"
+          ],
+          "solution": "सुपरपॉजिशनच्या तत्त्वाचे वर्णन असे करते की, जेव्हा तरंग भेटतात तेव्हा त्यांच्या विस्थापनांचे जोडले जाते, ज्यामुळे हस्तक्षेप पॅटर्न तयार होतात. हे तरंगांच्या एकमेकांशी असलेल्या अंतर्क्रियेच्या समजूतीसाठी मूलभूत आहे. इतर विकल्प ऊर्जा गमावणे, माध्यमातून तरंग प्रसारित होणे किंवा दिशा बदलणे याचे चुकीचे वर्णन करतात, जे तत्त्वाच्या मुख्य लक्षाचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for wave phenomena.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the concept of energy loss in waves",
+        null,
+        "A student might confuse the principle of superposition with the general behavior of waves in a medium.",
+        "A student might confuse superposition with refraction or diffraction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the principle of superposition refers to the combination of waves and their interference. The other options represent common misconceptions about energy loss, wave propagation, and direction change, which are not what the principle describes.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 13,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 14,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 15,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "rad m"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 16,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "kx t kx t ",
+            " a 2sin cos"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A wave is described by the equation y(x,t) = a sin(kx - ωt + φ). Which of the following statements is correct regarding the wave's behavior?",
+      "choices": [
+        "The wave travels in the negative x-direction",
+        "The wave's frequency is ω",
+        "The wave's phase velocity is k/ω",
+        "The wave's energy is independent of its amplitude"
+      ],
+      "answerIndex": 1,
+      "solution": "The wave's frequency is ω because angular frequency ω is directly related to frequency by ν = ω/(2π). The wave travels in the positive x-direction because the argument of the sine function is kx - ωt, indicating a wave moving in the positive direction. The phase velocity is ω/k, not k/ω, and the energy of a wave is proportional to the square of its amplitude, not independent of it.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तरंग को समीकरण y(x,t) = a sin(kx - ωt + φ) द्वारा वर्णित किया जाता है। तरंग के व्यवहार के संबंध में निम्नलिखित में से कौन सा कथन सही है?",
+          "choices": [
+            "तरंग ऋणात्मक x-दिशा में यात्रा करती है",
+            "तरंग की आवृत्ति ω है",
+            "तरंग का चरण वेग k/ω है",
+            "तरंग की ऊर्जा इसके आयाम से स्वतंत्र है"
+          ],
+          "solution": "तरंग की आवृत्ति ω है क्योंकि कोणीय आवृत्ति ω आवृत्ति के साथ सीधा संबंधित होती है जैसे कि ν = ω/(2π)। तरंग धनात्मक x-दिशा में यात्रा करती है क्योंकि साइन फंक्शन के अंदर व्यंजक kx - ωt है, जो धनात्मक दिशा में गति कर रही तरंग को इंगित करता है। चरण वेग ω/k है, न कि k/ω, और तरंग की ऊर्जा इसके आयाम के वर्ग के समानुपाती होती है, न कि इसके आयाम से स्वतंत्र।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "y(x,t) = a sin(kx - ωt + φ) या समीकरणाने व्यक्त केलेल्या तरंगाच्या वागण्याबद्दल खालीलपैकी कोणता विधान बरोबर आहे?",
+          "choices": [
+            "तरंग ऋणात्मक x-दिशेने जात आहे",
+            "तरंगाची वारंवारता ω आहे",
+            "तरंगाची प्रतिबिंब वेग k/ω आहे",
+            "तरंगाची ऊर्जा त्याच्या आयामावर अवलंबून नाही"
+          ],
+          "solution": "तरंगाची वारंवारता ω आहे कारण कोनीय वारंवारता ω वारंवारतेशी ν = ω/(2π) च्या संबंधाने सीधा संबंध असतो. तरंग धनात्मक x-दिशेने जात आहे कारण साईन फंक्शनचा अर्थ kx - ωt आहे, जो धनात्मक दिशेने जाणाऱ्या तरंगाचा संकेत देतो. प्रतिबिंब वेग ω/k आहे, नक्कीच k/ω नाही, आणि तरंगाची ऊर्जा त्याच्या आयामाच्या वर्गाशी संबंधित असते, नक्कीच त्यावर अवलंबून नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The correct answer remains option (1), and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses direction of wave travel",
+        null,
+        "Confuses phase velocity with speed",
+        "Confuses energy with amplitude"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The wave equation y(x,t) = a sin(kx - ωt + φ) describes a wave traveling in the positive x-direction, with frequency ν = ω/(2π), phase velocity v = ω/k, and energy proportional to the square of the amplitude.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph207.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Waves",
+            "y x t( , ) = asin(kx − ω + φt)"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:58:01.986Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

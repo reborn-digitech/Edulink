@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-01T20:33:33.092Z",
+  "generatedAt": "2026-11-07T08:34:58.097Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4044,6 +4044,697 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T02:40:52.676Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a characteristic of living beings that is also shown by plants?",
+      "choices": [
+        "Movement from one place to another",
+        "Growth in size",
+        "Breathing through lungs",
+        "Excretion of urine"
+      ],
+      "answerIndex": 1,
+      "solution": "Plants show growth in size, just like other living beings. Unlike animals, they do not move from one place to another. They do not breathe through lungs, and they do not excrete urine. Therefore, the correct answer is 'Growth in size'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी जीवित जीवों की विशेषता है जो पौधों द्वारा भी दिखाई देती है?",
+          "choices": [
+            "एक स्थान से दूसरे स्थान पर गति",
+            "आकार में वृद्धि",
+            "फेफड़ों द्वारा श्वास लेना",
+            "मूत्र का उत्सर्जन"
+          ],
+          "solution": "पौधे आकार में वृद्धि दर्शाते हैं, जैसा कि अन्य जीव भी करते हैं। जानवरों के विपरीत, वे एक स्थान से दूसरे स्थान पर गति नहीं करते। वे फेफड़ों द्वारा श्वास नहीं लेते और वे मूत्र का उत्सर्जन नहीं करते। इसलिए, सही उत्तर 'आकार में वृद्धि' है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते जीवित वस्तूंचे लक्षण आहे जे वनस्पतींद्वारे देखील दाखवले जाते?",
+          "choices": [
+            "एका जागेवरून दुसरीकडे गती",
+            "आकारात वाढ",
+            "फुफ्फुसाद्वारे श्वास घेणे",
+            "मूत्राचे निर्माण"
+          ],
+          "solution": "वनस्पती आकारात वाढतात, जे इतर जीवित वस्तूंसारखेच असते. जनावरांपेक्षा ते एका जागेवरून दुसरीकडे गती करत नाहीत. त्यांना फुफ्फुसाद्वारे श्वास घेणे नाही, आणि त्यांनी मूत्राचे निर्माण करणे नाही. म्हणूनच योग्य उत्तर 'आकारात वाढ' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses movement with growth",
+        null,
+        "Thinks all living beings breathe through lungs",
+        "Believes only animals excrete urine"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the key. The reasoning matches the misconception-based explanations provided for the wrong options.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which stage of the frog's life cycle is described as looking like a little frog but still living in water?",
+      "choices": [
+        "Stage I - Spawn",
+        "Stage II - Tadpole with tail",
+        "Stage III - Froglet",
+        "Stage IV - Adult frog"
+      ],
+      "answerIndex": 2,
+      "solution": "Stage III, the froglet, is the correct answer because it is the stage where the creature resembles a small frog but still resides in water. Stage I is the egg, Stage II is the tadpole with a tail, and Stage IV is the fully grown adult that lives on land.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मेंढक के जीवन चक्र के किस चरण का वर्णन एक छोटे मेंढक के समान दिखता है लेकिन अभी भी पानी में रहता है?",
+          "choices": [
+            "चरण I - अंडा",
+            "चरण II - पूंछ वाला टैडपोल",
+            "चरण III - मेंढक बच्चा",
+            "चरण IV - पूर्ण वयस्क मेंढक"
+          ],
+          "solution": "चरण III, मेंढक बच्चा, सही उत्तर है क्योंकि यह वह चरण है जहां जीव एक छोटे मेंढक के समान दिखता है लेकिन अभी भी पानी में रहता है। चरण I अंडा है, चरण II पूंछ वाला टैडपोल है, और चरण IV पूर्ण वयस्क है जो भूमि पर रहता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological stages.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मासेच्या जीवन चक्रातील कोणत्या टप्प्याचे वर्णन लहान मासा दिसतो परंतु अजूनही पाण्यात राहतो असे केले जाते?",
+          "choices": [
+            "टप्पा I - अंडे",
+            "टप्पा II - पाण्यात राहणारा टॅडपोल ज्याचा लालू आहे",
+            "टप्पा III - फ्रॉगलेट",
+            "टप्पा IV - पूर्ण वयाचा मासा"
+          ],
+          "solution": "टप्पा III, फ्रॉगलेट हा योग्य उत्तर आहे कारण हा टप्पा असतो जेव्हा जीव लहान मासा दिसतो परंतु अजूनही पाण्यात राहतो. टप्पा I हा अंडे असतात, टप्पा II हा पाण्यात राहणारा टॅडपोल ज्याचा लालू आहे, आणि टप्पा IV हा पूर्ण वयाचा मासा असतो जो जमीनवर राहतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology for biological stages. The structure and meaning match the English original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the egg stage with the froglet stage",
+        "Confuses the tadpole stage with the froglet stage",
+        null,
+        "Incorrectly identifies the adult stage as the froglet stage"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Stage III - Froglet, which matches the description of looking like a little frog but still living in water. The author's reasoning for the wrong options aligns with common misconceptions about the frog life cycle.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 13,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 14,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals",
+            "Let us enhance our learning"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 15,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals",
+            "Let us enhance our learning"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student observes that a plant's leaves open in the morning and close at night. What can be concluded about the plant?",
+      "choices": [
+        "It is non-living because it does not move from place to place",
+        "It is living because it shows movement",
+        "It is non-living because it does not breathe",
+        "It is living because it does not grow"
+      ],
+      "answerIndex": 1,
+      "solution": "The plant is living because it shows movement, such as opening and closing its leaves, which is a characteristic of living organisms. The option stating it is non-living because it does not move from place to place is incorrect because movement in plants can be localized and not necessarily locomotion. The option about not breathing is also wrong because plants do exchange gases through respiration and photosynthesis. The claim that it is living because it does not grow is incorrect because growth is a key feature of living things.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र देखता है कि एक पौधे के पत्ते सुबह में खुलते हैं और रात में बंद हो जाते हैं। पौधे के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह अजीव है क्योंकि यह किसी स्थान से दूसरे स्थान पर नहीं गतिशील होता है",
+            "यह जीव है क्योंकि यह गतिशीलता दर्शाता है",
+            "यह अजीव है क्योंकि यह सांस नहीं लेता है",
+            "यह जीव है क्योंकि यह बढ़ता नहीं है"
+          ],
+          "solution": "पौधा जीव है क्योंकि यह गतिशीलता दर्शाता है, जैसे कि पत्तियों के खुलने और बंद होने के साथ-साथ जीवित जीवों की विशेषता है। यह विकल्प कि यह अजीव है क्योंकि यह किसी स्थान से दूसरे स्थान पर नहीं गतिशील होता है, गलत है क्योंकि पौधों में गतिशीलता स्थानीय हो सकती है और आवश्यक रूप से गति नहीं होती है। यह विकल्प कि यह सांस नहीं लेता है, भी गलत है क्योंकि पौधे श्वसन और प्रकाश संश्लेषण के माध्यम से गैसों का विनिमय करते हैं। यह दावा कि यह जीव है क्योंकि यह बढ़ता नहीं है, गलत है क्योंकि बढ़ना जीवित चीजों की मुख्य विशेषता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with standard biology textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने लक्षात घेतले की एका वनस्पतीचे पाने सकाळी उघडतात आणि रात्री बंद होतात. वनस्पतीबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती अजीव आहे कारण ती जागा बदलत नाही",
+            "ती जीव आहे कारण ती गती दर्शवते",
+            "ती अजीव आहे कारण ती श्वास घेत नाही",
+            "ती जीव आहे कारण ती वाढत नाही"
+          ],
+          "solution": "वनस्पती जीव आहे कारण ती गती दर्शवते, उदाहरणार्थ पाने उघडणे आणि बंद करणे, जी जीवन असलेल्या सजीवांची वैशिष्ट्ये आहेत. जागा बदलत नसल्याने ती अजीव आहे असा विकल्प चूक आहे कारण वनस्पतींमध्ये गती विस्तारित असू शकते आणि आवश्यकता नसल्यास गती नसू शकते. श्वास घेत नसल्याचा विकल्प देखील चूक आहे कारण वनस्पतींमध्ये श्वसन आणि प्रकाशसंश्लेषणाद्वारे वायूंचा विनिमय होतो. वाढत नसल्याने ती जीव आहे असा दावा चूक आहे कारण वाढ हे जीवन असलेल्यांचे मुख्य लक्षण आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize that plants can show movement",
+        null,
+        "Thinks plants cannot move at all",
+        "Misunderstands the definition of living things based on movement alone"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the plant showing movement (leaves opening and closing) is a characteristic of living things. The other options reflect common misconceptions about plant movement and the definition of life.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student observes larvae and pupae in a container of stagnant water, what should they do next?",
+      "choices": [
+        "Report it to their teacher",
+        "Ignore it and continue with the activity",
+        "Spray kerosene oil on the water",
+        "Remove the larvae and pupae and keep them as pets"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct action is to report the observation to a teacher because larvae and pupae are part of the mosquito life cycle and can develop into adult mosquitoes if left unchecked. Spraying kerosene oil might kill them but is not the appropriate first step. Keeping them as pets is unsafe and unhygienic. Ignoring them could allow the population to grow, which is not responsible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक खाली पानी के बर्तन में लार्वा और प्यूपा के अवलोकन करता है, अगला क्या करना चाहिए?",
+          "choices": [
+            "अपने शिक्षक को रिपोर्ट करें",
+            "अनदेखा करें और गतिविधि जारी रखें",
+            "पानी पर मिट्टी के तेल का छिड़काव करें",
+            "लार्वा और प्यूपा को हटाएं और उन्हें पालतू बनाएं"
+          ],
+          "solution": "सही कार्रवाई अपने शिक्षक को अवलोकन रिपोर्ट करना है क्योंकि लार्वा और प्यूपा मच्छर के जीवन चक्र के हिस्से हैं और अगर छोड़ दिए जाएं तो वे वयस्क मच्छर बन सकते हैं। मिट्टी के तेल का छिड़काव उन्हें मार सकता है लेकिन इसके लिए उपयुक्त पहला कदम नहीं है। उन्हें पालतू बनाना असुरक्षित और अस्वच्छ है। उन्हें अनदेखा करना आबादी बढ़ा सकता है, जो जिम्मेदार नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका विद्यार्थ्याला थांबलेल्या पाण्याच्या बर्तनात लार्वा आणि प्यूपा दिसत असतील, तर त्यांनी आता काय करावे?",
+          "choices": [
+            "त्यांनी त्याचा शिक्षकाला अहवाल द्यावा",
+            "त्यांनी त्यांना अनादर करून क्रियाकलाप सुरू ठेवावा",
+            "पाण्यावर केरोसीन तेल फवारावे",
+            "लार्वा आणि प्यूपा काढून त्यांना पालकत्वात ठेवावेत"
+          ],
+          "solution": "योग्य कृत्य शिक्षकाला अहवाल देणे आहे कारण लार्वा आणि प्यूपा मासे जीवन चक्राचे भाग आहेत आणि अनियंत्रित राहिल्यास ते पूर्ण वय असलेल्या मासे बनू शकतात. केरोसीन तेल फवारणे त्यांना मारू शकते परंतु ते उपयुक्त पहिली कृत्य नाही. त्यांना पालकत्वात ठेवणे असुरक्षित आणि अस्वच्छ आहे. त्यांना अनादर करणे लोकांच्या संख्येची वाढ होऊ देऊ शकते, जे जबाबदारी नसलेले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks that the teacher should not be informed",
+        "Thinks that the larvae and pupae are harmless",
+        "Thinks that the larvae and pupae can be kept as pets"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and aligns with the correct answer. The reasoning provided by the author is valid and matches the expected student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student finds larvae and pupae in a container of water, what should be the next step to determine the correct sequence of stages in the mosquito's life cycle?",
+      "choices": [
+        "Spray kerosene oil on the water",
+        "Observe them daily for changes",
+        "Remove them from the water",
+        "Add more water"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct step is to observe them daily for changes because this allows the student to track the development of the mosquito's life stages over time. Spraying kerosene oil would harm or kill the organisms, preventing observation of their natural progression. Removing them from the water would disrupt their environment and make it impossible to study their development. Adding more water does not provide any useful information about the life cycle stages.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र के पास पानी के एक कंटेनर में लार्वा और प्यूपा पाये जाते हैं, तो मक्खी के जीवन चक्र के सही क्रम का निर्धारण करने के लिए अगला कदम क्या होना चाहिए?",
+          "choices": [
+            "पानी पर केरोसीन तेल छिड़कें",
+            "उन्हें दैनिक रूप से बदलाव के लिए देखें",
+            "उन्हें पानी से हटा दें",
+            "अधिक पानी जोड़ें"
+          ],
+          "solution": "सही कदम उन्हें दैनिक रूप से बदलाव के लिए देखना है क्योंकि यह छात्र को जीवन चक्र के चरणों के विकास का अवलोकन करने की अनुमति देता है। केरोसीन तेल छिड़कने से जीव चाहे चाहे नुकसान पहुंचाए या मार दे, जिससे उनके प्राकृतिक प्रगति का अवलोकन रोक दिया जाता है। उन्हें पानी से हटा देने से उनके वातावरण का ब्रेक हो जाता है और उनके विकास का अध्ययन असंभव हो जाता है। अधिक पानी जोड़ने से जीवन चक्र के चरणों के बारे में कोई उपयोगी जानकारी प्रदान नहीं की जाती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological stages.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीला पाण्याच्या एका बरोबरीत लार्वा आणि प्यूपा आढळल्यास, माशाच्या जीवन चक्रातील योग्य क्रम निर्धारित करण्यासाठी आगामी पाऊल काय असावे?",
+          "choices": [
+            "पाण्यावर केरोसीन तेल छिडकून",
+            "त्यांना दररोज बघून",
+            "त्यांना पाण्यापासून बाजूला काढून",
+            "अधिक पाणी घालून"
+          ],
+          "solution": "योग्य पाऊल हे दररोज बघून असते कारण हे विद्यार्थीला जात असलेल्या माशाच्या जीवन चक्रातील विकास अवलोकन करण्यास परवानगी देते. केरोसीन तेल छिडकून त्यांना नुकसान होऊ शकतो आणि त्यांच्या प्राकृतिक प्रगतीला अडथळा येऊ शकतो. त्यांना पाण्यापासून बाजूला काढून त्यांच्या वातावरणाचा बिगार करता येतो आणि त्यांच्या विकासाचा अभ्यास करणे अशक्य होते. अधिक पाणी घालणे जीवन चक्रातील टप्प्यांबद्दल कोणतीही उपयुक्त माहिती प्रदान करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological stages like 'लार्वा' (larva) and 'प्यूपा' (pupa).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a method to kill the organisms instead of observing",
+        null,
+        "Misinterprets the purpose of the activity",
+        "Focuses on changing the environment instead of observing it"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as observing the larvae and pupae daily for changes is the only logical method to determine the life cycle stages. The other options involve interference with the organisms or their environment, which would not help in identifying the sequence of stages.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 10,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 11,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 12,
+          "pageStart": 17,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.5 Life Cycle of Animals"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In an experiment, a plant is placed upright and exposed to sunlight from only one direction. What would be the most likely outcome for the plant's shoot and root after a few days?",
+      "choices": [
+        "The shoot grows towards the light and the root grows downwards.",
+        "The shoot grows away from the light and the root grows upwards.",
+        "The shoot and root both grow towards the light.",
+        "The shoot and root both grow downwards."
+      ],
+      "answerIndex": 0,
+      "solution": "The shoot grows towards the light due to phototropism, while the root grows downwards due to gravitropism. The second option is incorrect because the shoot does not grow away from light. The third and fourth options are incorrect because the root is not influenced by light but by gravity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रयोग में, एक पौधे को सीधा रखा जाता है और इसे केवल एक दिशा से सूर्य के प्रकाश में रखा जाता है। कुछ दिनों के बाद पौधे की जड़ और तने के लिए सबसे संभावित परिणाम क्या होगा?",
+          "choices": [
+            "तना प्रकाश की ओर बढ़ता है और जड़ नीचे की ओर बढ़ती है।",
+            "तना प्रकाश से दूर बढ़ता है और जड़ ऊपर की ओर बढ़ती है।",
+            "तना और जड़ दोनों प्रकाश की ओर बढ़ते हैं।",
+            "तना और जड़ दोनों नीचे की ओर बढ़ते हैं।"
+          ],
+          "solution": "तना प्रकाश की ओर प्रकाशगति के कारण बढ़ता है, जबकि जड़ गुरुत्वाकर्षण के कारण नीचे की ओर बढ़ती है। दूसरा विकल्प गलत है क्योंकि तना प्रकाश से दूर नहीं बढ़ता। तीसरा और चौथा विकल्प गलत हैं क्योंकि जड़ प्रकाश के प्रति प्रभावित नहीं होती बल्कि गुरुत्वाकर्षण के कारण होती है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning with appropriate Hindi botanical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका प्रयोगात, एका वनस्पतीला उभे ठेवले जाते आणि तिला एका दिशेने मात्र सूर्यप्रकाश दिला जातो. थोड्या दिवसांनंतर वनस्पतीच्या तंतू आणि मूळाचा सर्वात शक्य निकाल काय असेल?",
+          "choices": [
+            "तंतू प्रकाशाकडे वाढतो आणि मूळ खाली वाढते.",
+            "तंतू प्रकाशापासून दूर वाढतो आणि मूळ वर वाढते.",
+            "तंतू आणि मूळ दोन्ही प्रकाशाकडे वाढतात.",
+            "तंतू आणि मूळ दोन्ही खाली वाढतात."
+          ],
+          "solution": "तंतू प्रकाशाकडे वाढतो, कारण त्याची फोटोट्रॉपिझम आहे, तर मूळ खाली वाढते, कारण त्याची ग्रॅविट्रॉपिझम आहे. दुसरा विकल्प अयोग्य आहे कारण तंतू प्रकाशापासून दूर वाढत नाही. तिसरा आणि चौथा विकल्प अयोग्य आहेत कारण मूळ प्रकाशावर प्रभावित होत नाही तर गुरुत्वाकर्षणावर प्रभावित होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terms like 'फोटोट्रॉपिझम' (phototropism) and 'ग्रॅविट्रॉपिझम' (gravitropism).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Does not understand the effect of light on shoot growth.",
+        "Confuses the effect of light on shoot growth.",
+        "Does not understand the effect of gravity on root growth."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the shoot grows toward light (phototropism) and the root grows downward (gravitropism). The author's reasoning aligns with standard biological principles and the reasons for the wrong options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.3 Growth and Movement in Plants"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.3 Growth and Movement in Plants"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 9,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.4 Life Cycle of a Plant"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is an example of a plant showing movement without moving from one place to another?",
+      "choices": [
+        "A tree swaying in the wind",
+        "A flower opening in the morning",
+        "A vine climbing a wall",
+        "A seed germinating in soil"
+      ],
+      "answerIndex": 1,
+      "solution": "A flower opening in the morning is a type of movement shown by plants, but the plant itself does not move from one place to another. A tree swaying in the wind is also a form of movement, but it is due to external factors like wind, not the plant's own action. A vine climbing a wall and a seed germinating in soil are examples of growth, not movement. Therefore, the correct answer is 'A flower opening in the morning'.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक पौधा है जो एक स्थान से दूसरे स्थान पर न जाकर गति दिखाता है?",
+          "choices": [
+            "हवा में झूलता हुआ एक पेड़",
+            "सुबह में खुलता हुआ फूल",
+            "दीवार के साथ चढ़ता हुआ एक जामुन",
+            "मिट्टी में अंकुरित होता हुआ बीज"
+          ],
+          "solution": "सुबह में खुलता हुआ फूल पौधों द्वारा दिखाई गई एक प्रकार की गति है, लेकिन पौधा स्वयं एक स्थान से दूसरे स्थान पर नहीं जाता है। हवा में झूलता हुआ एक पेड़ भी गति के एक रूप है, लेकिन यह हवा जैसे बाहरी कारकों के कारण होता है, पौधे की स्वयं की क्रिया नहीं। एक जामुन के साथ चढ़ता हुआ एक जामुन और मिट्टी में अंकुरित होता हुआ बीज वृद्धि के उदाहरण हैं, गति नहीं। इसलिए सही उत्तर 'सुबह में खुलता हुआ फूल' है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi botanical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक वनस्पतीच्या गतीचे उदाहरण आहे, ज्यामध्ये वनस्पती एका जागेवरून दुसरीकडे गेलेली नाही?",
+          "choices": [
+            "वाऱ्यामुळे हलणारा झाड",
+            "सकाळी उघडणारा फुल",
+            "वृक्षाच्या भिंतीवर चढणारा जांभळा",
+            "मातीत फुटणारा बी"
+          ],
+          "solution": "सकाळी उघडणारा फुल हा वनस्पतींच्या गतीचा एक प्रकार आहे, परंतु वनस्पती स्वतः एका जागेवरून दुसरीकडे जात नाही. वाऱ्यामुळे हलणारा झाड ही देखील गतीची एक प्रकार आहे, परंतु ही बाह्य कारणांमुळे आहे, वनस्पतीच्या स्वतःच्या कृतीमुळे नाही. वृक्षाच्या भिंतीवर चढणारा जांभळा आणि मातीत फुटणारा बी ही वृद्धीचे उदाहरण आहेत, गतीचे नाहीत. त्यामुळे योग्य उत्तर 'सकाळी उघडणारा फुल' आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks swaying in wind is movement",
+        null,
+        "Confuses growth with movement",
+        "Believes germination is movement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a flower opening is a movement without displacement, while the other options either involve displacement (tree swaying) or are examples of growth (vine climbing, seed germinating).",
+      "sources": [
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        },
+        {
+          "document": "ncert/6/science/fecu110.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 10: Living Creatures: Exploring theirCharacteristics",
+            "10.1 What Sets the Living Apart from the",
+            "Non-living?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T08:34:58.097Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

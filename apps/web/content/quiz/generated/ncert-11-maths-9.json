@@ -1799,6 +1799,476 @@
       "generatedAt": "2026-10-23T03:27:54.058Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the condition for two non-vertical lines to be parallel?",
+      "choices": [
+        "Their slopes are equal",
+        "Their slopes are negative reciprocals",
+        "Their slopes are zero",
+        "Their slopes are undefined"
+      ],
+      "answerIndex": 0,
+      "solution": "Two non-vertical lines are parallel if their slopes are equal, as this is the fundamental property of parallel lines in coordinate geometry. Negative reciprocals would mean the lines are perpendicular, not parallel. Zero slopes indicate horizontal lines, and undefined slopes indicate vertical lines, neither of which are general conditions for parallelism between non-vertical lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो अवरोधी रेखाओं के समांतर होने की शर्त क्या है?",
+          "choices": [
+            "उनकी ढलानें समान हैं",
+            "उनकी ढलानें ऋणात्मक व्युत्क्रम हैं",
+            "उनकी ढलानें शून्य हैं",
+            "उनकी ढलानें अपरिभाषित हैं"
+          ],
+          "solution": "दो अवरोधी रेखाएं समांतर होती हैं जब उनकी ढलानें समान होती हैं, जो निर्देशांक ज्यामिति में समांतर रेखाओं का मूल गुण है। ऋणात्मक व्युत्क्रम इसका अर्थ है कि रेखाएं लंबवत हैं, न कि समांतर। शून्य ढलान बराबर रेखाओं को दर्शाता है और अपरिभाषित ढलान लंबवत रेखाओं को दर्शाता है, जो अवरोधी रेखाओं के लिए सामान्य शर्त नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terminology. All options are correctly translated and maintain their original logical relationship. The solution is also properly translated, preserving the explanation.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन अच्छादित रेषांच्या समांतर असण्याची शर्त काय आहे?",
+          "choices": [
+            "त्यांचे ढाल समान आहेत",
+            "त्यांचे ढाल ऋण व्यस्त आहेत",
+            "त्यांचे ढाल शून्य आहेत",
+            "त्यांचे ढाल अअनुमापी आहेत"
+          ],
+          "solution": "दोन अच्छादित रेषांच्या समांतर असण्याची शर्त त्यांचे ढाल समान असल्याची आहे, कारण ही निर्देशक ज्यामितीत समांतर रेषांची मूलभूत गुणधर्म आहे. ऋण व्यस्त ढाल असल्यास रेषा लंब असतात, समांतर नाहीत. शून्य ढाल असलेल्या रेषा क्षैतिज असतात आणि अअनुमापी ढाल असलेल्या रेषा उभ्या असतात, ज्यांच्यामुळे अच्छादित रेषांच्या समांतर असण्याची सामान्य शर्त नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses with the condition for perpendicular lines",
+        "Incorrectly assumes the condition for parallel lines",
+        "Fails to recognize that zero or undefined slopes are not general conditions for parallel lines"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 0, as parallel lines have equal slopes. The other options reflect common misconceptions: option 1 confuses perpendicular with parallel, and options 2 and 3 are special cases that do not apply generally.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:59:35.125Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the equation of the line that is parallel to the line 2x + 3y – 4 = 0 and passes through the point (1, 5)?",
+      "choices": [
+        "2x + 3y = 17",
+        "2x – 3y = 17",
+        "3x + 2y = 17",
+        "3x – 2y = 17"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of the given line 2x + 3y – 4 = 0 is -2/3. A parallel line will have the same slope. Using the point-slope form with point (1, 5), the equation is y - 5 = -2/3(x - 1), which simplifies to 2x + 3y = 17. The other options use the wrong slope or apply the point-slope formula incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेखा का समीकरण क्या है जो रेखा 2x + 3y – 4 = 0 के समांतर है और बिंदु (1, 5) से गुजरती है?",
+          "choices": [
+            "2x + 3y = 17",
+            "2x – 3y = 17",
+            "3x + 2y = 17",
+            "3x – 2y = 17"
+          ],
+          "solution": "दी गई रेखा 2x + 3y – 4 = 0 की ढाल -2/3 है। समांतर रेखा की ढाल समान होगी। बिंदु (1, 5) के साथ बिंदु-ढाल रूप का उपयोग करके समीकरण y - 5 = -2/3(x - 1) होता है, जो 2x + 3y = 17 में सरलीकृत हो जाता है। अन्य विकल्प गलत ढाल का उपयोग करते हैं या बिंदु-ढाल सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषा 2x + 3y – 4 = 0 ला समांतर असलेल्या रेषेचे समीकरण काय आहे आणि ती बिंदू (1, 5) मार्गे जाते?",
+          "choices": [
+            "2x + 3y = 17",
+            "2x – 3y = 17",
+            "3x + 2y = 17",
+            "3x – 2y = 17"
+          ],
+          "solution": "दिलेल्या रेषेचा ढाल -2/3 आहे. समांतर रेषेला तोच ढाल असतो. बिंदू (1, 5) मार्गे जाणाऱ्या रेषेचे समीकरण बिंदू-ढाल स्वरूपाने y - 5 = -2/3(x - 1) असते, जे 2x + 3y = 17 वर आणते. इतर विकल्प चुकीचा ढाल वापरतात किंवा बिंदू-ढाल सूत्राचा चुकीचा अवलंब करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for slope ('ढाल') and point-slope form ('बिंदू-ढाल स्वरूप').",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the negative of the slope",
+        "Uses the reciprocal of the slope",
+        "Uses the negative reciprocal of the slope"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the slope of the given line, uses the point-slope form, and simplifies to the correct equation. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 12,
+          "pageStart": 21,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 13,
+          "pageStart": 23,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 14,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 15,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:59:35.125Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the angle between the x-axis and the line joining the points (3,–1) and (4,–2)?",
+      "choices": [
+        "45°",
+        "60°",
+        "135°",
+        "120°"
+      ],
+      "answerIndex": 2,
+      "solution": "The slope of the line joining the points (3, –1) and (4, –2) is (–2 + 1)/(4 – 3) = –1. The angle of inclination of a line with slope –1 is 135°, because tan(135°) = –1. The option 45° is incorrect because it is the angle of a line with slope 1. The option 60° is incorrect because it corresponds to a different slope. The option 120° is incorrect because it corresponds to a different slope.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदुओं (3,–1) और (4,–2) को जोड़ने वाली रेखा और x-अक्ष के बीच कोण क्या है?",
+          "choices": [
+            "45°",
+            "60°",
+            "135°",
+            "120°"
+          ],
+          "solution": "बिंदुओं (3, –1) और (4, –2) को जोड़ने वाली रेखा की प्रवणता (–2 + 1)/(4 – 3) = –1 है। प्रवणता –1 वाली रेखा के झुकाव कोण 135° है, क्योंकि tan(135°) = –1। 45° वाला विकल्प गलत है क्योंकि यह प्रवणता 1 वाली रेखा के कोण के बराबर है। 60° वाला विकल्प गलत है क्योंकि यह अलग प्रवणता के साथ मेल खाता है। 120° वाला विकल्प गलत है क्योंकि यह अलग प्रवणता के साथ मेल खाता है।",
+          "imageAlt": "बिंदु P (3, –1) और Q (4, –2) को जोड़ने वाली एक रेखा।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x-अक्ष आणि बिंदू (3,–1) आणि (4,–2) जोडणाऱ्या रेषेमधील कोन किती आहे?",
+          "choices": [
+            "45°",
+            "60°",
+            "135°",
+            "120°"
+          ],
+          "solution": "बिंदू (3, –1) आणि (4, –2) जोडणाऱ्या रेषेचा ढाल (–2 + 1)/(4 – 3) = –1 आहे. ढाल –1 असलेल्या रेषेचा झुकलेला कोन 135° आहे, कारण tan(135°) = –1. 45° चा अंक 1 ढाल असलेल्या रेषेचा असतो. 60° चा अंक वेगळ्या ढालासाठी असतो. 120° चा अंक वेगळ्या ढालासाठी असतो.",
+          "imageAlt": "बिंदू P (3, –1) आणि Q (4, –2) जोडणारी रेषा.",
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A line joining points P (3, –1) and Q (4, –2).",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 5,
+            "yMin": -3,
+            "yMax": 2,
+            "unit": "units"
+          },
+          "grid": true,
+          "axes": true,
+          "points": [
+            {
+              "id": "A",
+              "x": 3,
+              "y": -1,
+              "label": "P"
+            },
+            {
+              "id": "B",
+              "x": 4,
+              "y": -2,
+              "label": "Q"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "PQ"
+            }
+          ]
+        },
+        "labels": {
+          "PQ": {
+            "en": "PQ",
+            "hi": "PQ",
+            "mr": "PQ"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses the slope with tan(45°)",
+        "confuses the slope with tan(60°)",
+        null,
+        "confuses the slope with tan(120°)"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The slope of the line is -1, and the angle of inclination for a line with slope -1 is 135°, as tan(135°) = -1. The other options correspond to incorrect slopes, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:59:35.125Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A line passes through the points (3, -2) and (-1, 4). What is the slope of the line?",
+      "choices": [
+        "-3/2",
+        "3/2",
+        "2/3",
+        "-2/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The slope of a line passing through two points (x1, y1) and (x2, y2) is calculated using the formula (y2 - y1)/(x2 - x1). Here, (y2 - y1) is 4 - (-2) = 6 and (x2 - x1) is -1 - 3 = -4. Therefore, the slope is 6 / -4 = -3/2. The option '3/2' is incorrect because it ignores the sign of the denominator. The option '2/3' is incorrect because it reverses the numerator and denominator. The option '-2/3' is incorrect because it uses 4 - 3 instead of 4 - (-2).",
+      "checkExpr": "-3/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदुओं (3, -2) और (-1, 4) से गुजरने वाली एक रेखा है। रेखा की ढाल क्या है?",
+          "choices": [
+            "-3/2",
+            "3/2",
+            "2/3",
+            "-2/3"
+          ],
+          "solution": "दो बिंदुओं (x1, y1) और (x2, y2) से गुजरने वाली रेखा की ढाल की गणना सूत्र (y2 - y1)/(x2 - x1) के द्वारा की जाती है। यहां, (y2 - y1) 4 - (-2) = 6 है और (x2 - x1) -1 - 3 = -4 है। इसलिए, ढाल 6 / -4 = -3/2 है। विकल्प '3/2' गलत है क्योंकि यह हर के चिह्न को अनदेखा करता है। विकल्प '2/3' गलत है क्योंकि यह अंश और हर को उलट देता है। विकल्प '-2/3' गलत है क्योंकि यह 4 - 3 के स्थान पर 4 - (-2) का उपयोग करता है।",
+          "imageAlt": "बिंदुओं (3, -2) और (-1, 4) को जोड़ने वाला रेखा खंड AB",
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बिंदू (3, -2) आणि (-1, 4) मार्गे जाणारी रेषा आहे. रेषेचा ढाल किती आहे?",
+          "choices": [
+            "-3/2",
+            "3/2",
+            "2/3",
+            "-2/3"
+          ],
+          "solution": "दोन बिंदू (x1, y1) आणि (x2, y2) मार्गे जाणारी रेषेचा ढाल फॉर्म्युला (y2 - y1)/(x2 - x1) वापरून गणला जातो. इथे (y2 - y1) हा 4 - (-2) = 6 आहे आणि (x2 - x1) हा -1 - 3 = -4 आहे. म्हणून, ढाल 6 / -4 = -3/2 आहे. '3/2' ची निवड चूक आहे कारण ते छेदकाचा चिन्ह नजरअंदाज करते. '2/3' ची निवड चूक आहे कारण ते अंश आणि छेदकाची जोडी उलट करते. '-2/3' ची निवड चूक आहे कारण ते 4 - 3 वापरते तर 4 - (-2) वापरले पाहिजे.",
+          "imageAlt": "बिंदू (3, -2) आणि (-1, 4) जोडणारी रेषाखंड AB",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A line segment AB connecting the points (3, -2) and (-1, 4)",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": -5,
+            "xMax": 5,
+            "yMin": -5,
+            "yMax": 5,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 3,
+              "y": -2,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": -1,
+              "y": 4,
+              "label": "B"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "kind": "segment",
+              "label": "AB"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "confuses the sign of the denominator",
+        "reverses the numerator and denominator",
+        "uses 4 - 3 instead of 4 - (-2)"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        3,
+        0,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is -3/2, and the author's solution is accurate. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh109.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 9: Straight Lines"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:59:35.125Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

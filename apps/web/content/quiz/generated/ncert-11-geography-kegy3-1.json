@@ -692,6 +692,822 @@
       "generatedAt": "2026-10-21T06:08:22.992Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of map shows the ownership of landed property by demarcating field boundaries?",
+      "choices": [
+        "Relief map",
+        "Climatic map",
+        "Cadastral map",
+        "Soil map"
+      ],
+      "answerIndex": 2,
+      "solution": "Cadastral maps are specifically designed to show the ownership of land by clearly marking field boundaries. Relief maps focus on the physical features of the land, climatic maps display weather patterns, and soil maps illustrate the types of soil in an area. Therefore, the correct answer is cadastral map.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार का मानचित्र खेत की सीमाओं के चिन्हन द्वारा भूमि संपत्ति के स्वामित्व को दर्शाता है?",
+          "choices": [
+            "ऊंचाई मानचित्र",
+            "जलवायु मानचित्र",
+            "कैडास्ट्रल मानचित्र",
+            "मृदा मानचित्र"
+          ],
+          "solution": "कैडास्ट्रल मानचित्र विशेष रूप से खेत की सीमाओं के चिन्हन द्वारा भूमि के स्वामित्व को दर्शाने के लिए डिज़ाइन किए गए हैं। ऊंचाई मानचित्र भूमि की भौतिक विशेषताओं पर केंद्रित होते हैं, जलवायु मानचित्र मौसम पैटर्न दिखाते हैं, और मृदा मानचित्र एक क्षेत्र में मृदा के प्रकार को दर्शाते हैं। इसलिए, सही उत्तर कैडास्ट्रल मानचित्र है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारच्या नकाशावर भूमीच्या मालकीचे निर्देशन करून शेताच्या सीमा दर्शवल्या जातात?",
+          "choices": [
+            "उंची नकाशा",
+            "वातावरण नकाशा",
+            "कॅडास्ट्रल नकाशा",
+            "माती नकाशा"
+          ],
+          "solution": "कॅडास्ट्रल नकाशे भूमीच्या मालकीचे निर्देशन करून शेताच्या सीमा स्पष्टपणे दर्शविण्यासाठी विशेषतः डिझाइन केले गेले आहेत. उंची नकाशे भूमीच्या भौगोलिक वैशिष्ट्यांवर केंद्रित असतात, वातावरण नकाशे हवामानाच्या पॅटर्न दर्शवतात आणि माती नकाशे एखाद्या भागातील मातीच्या प्रकारांचे चित्रण करतात. म्हणूनच, योग्य उत्तर कॅडास्ट्रल नकाशा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology used for geographical terms. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses relief maps with cadastral maps",
+        "Associates climatic maps with property boundaries",
+        null,
+        "Thinks soil maps show property lines"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Cadastral map), as these maps are specifically designed to show property boundaries and ownership. The other options are correctly identified as incorrect, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which type of map shows the distribution of different types of soils?",
+      "choices": [
+        "Topographical map",
+        "Climatic map",
+        "Cadastral map",
+        "Soil map"
+      ],
+      "answerIndex": 3,
+      "solution": "A soil map is designed to show the distribution of different types of soil, making it the correct choice. Topographical maps focus on landforms and elevation, climatic maps display weather patterns, and cadastral maps illustrate property lines and land ownership.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार का मानचित्र विभिन्न प्रकार की मिट्टियों के वितरण को दर्शाता है?",
+          "choices": [
+            "भू-आकृति मानचित्र",
+            "जलवायु मानचित्र",
+            "कैडास्ट्रल मानचित्र",
+            "मिट्टी मानचित्र"
+          ],
+          "solution": "मिट्टी मानचित्र को विभिन्न प्रकार की मिट्टियों के वितरण को दर्शाने के लिए डिज़ाइन किया गया है, जिसके कारण यह सही विकल्प है। भू-आकृति मानचित्र भू-आकृतियों और ऊंचाई पर केंद्रित होते हैं, जलवायु मानचित्र मौसम के पैटर्न को दर्शाते हैं, और कैडास्ट्रल मानचित्र संपत्ति रेखाओं और भूमि स्वामित्व को दर्शाते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriately rendered in Hindi as used in textbooks. The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विविध प्रकारच्या जमिनींच्या वितरणाचे दर्शन करणारा नकाशा कोणत्या प्रकारचा असतो?",
+          "choices": [
+            "भूआकृती नकाशा",
+            "जलवायु नकाशा",
+            "भूमी नकाशा",
+            "जमिनीचा नकाशा"
+          ],
+          "solution": "जमिनीचा नकाशा विविध प्रकारच्या जमिनींच्या वितरणाचे दर्शन करण्यासाठी डिझाइन केलेला असतो, ज्यामुळे तो योग्य निवड असतो. भूआकृती नकाशे भूमिकल्प आणि उंची वर लक्ष केंद्रित करतात, जलवायु नकाशे हवामान पॅटर्न दर्शवतात आणि भूमी नकाशे संपत्तीच्या रेषा आणि जमिनीच्या मालकीचे दर्शन करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with standard geography textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses topographical maps with soil maps",
+        "Associates climatic maps with soil data",
+        "Thinks cadastral maps show soil distribution",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Soil map), as it directly corresponds to the purpose of showing soil distribution. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a map is drawn at a scale of 1:5000, what does this imply about the representation of the earth's surface?",
+      "choices": [
+        "The map shows the entire earth's surface in detail",
+        "1: The map shows 5000 times the actual size of the earth's surface",
+        "The map is a reduced-scale representation of the earth's surface",
+        "The map is not drawn using any scale"
+      ],
+      "answerIndex": 2,
+      "solution": "A scale of 1:5000 means that the map is a reduced-scale representation of the earth's surface, as it shows a smaller version of the actual area. The first option is incorrect because such a scale would not include the entire earth's surface. The second option is wrong because it suggests the map is larger, not smaller, than the actual area. The fourth option is incorrect because it denies the use of any scale, which contradicts the given information.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मानचित्र 1:5000 के पैमाने पर बनाया गया है, तो इसका भूमि के सतह के प्रतिनिधित्व के बारे में क्या अर्थ है?",
+          "choices": [
+            "मानचित्र पूरे भूमि के सतह के विवरण को दर्शाता है",
+            "मानचित्र भूमि के सतह के वास्तविक आकार के 5000 गुना दर्शाता है",
+            "मानचित्र भूमि के सतह के छोटे आकार के प्रतिनिधित्व के रूप में है",
+            "मानचित्र किसी भी पैमाने का उपयोग किए बिना बनाया गया है"
+          ],
+          "solution": "1:5000 के पैमाने का अर्थ है कि मानचित्र भूमि के सतह के छोटे आकार के प्रतिनिधित्व के रूप में है, क्योंकि यह वास्तविक क्षेत्र के छोटे संस्करण को दर्शाता है। पहला विकल्प गलत है क्योंकि ऐसे पैमाने में पूरे भूमि के सतह के विवरण शामिल नहीं हो सकते। दूसरा विकल्प गलत है क्योंकि यह मानचित्र के वास्तविक क्षेत्र के बराबर या बड़ा होने का अर्थ देता है। चौथा विकल्प गलत है क्योंकि यह पैमाने के उपयोग को अस्वीकार करता है, जो दिए गए जानकारी के विरोधी है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक नकाशा 1:5000 च्या पैमान्यात आखला गेला असेल, तर ते जमिनीच्या सतहीच्या प्रतिबिंबित करण्याबद्दल काय सूचित करते?",
+          "choices": [
+            "नकाशा जमिनीच्या सतहीच्या पूर्ण विस्ताराचे विस्तृत चित्रण करतो",
+            "नकाशा जमिनीच्या सतहीच्या 5000 पट वास्तविक आकाराचे दर्शवतो",
+            "नकाशा जमिनीच्या सतहीच्या छोट्या प्रमाणात चित्रण करतो",
+            "नकाशा कोणत्याही पैमान्याचा वापर करून आखला गेलेला नाही"
+          ],
+          "solution": "1:5000 चा पैमाना असल्याने नकाशा जमिनीच्या सतहीच्या छोट्या प्रमाणात चित्रण करतो, कारण तो वास्तविक क्षेत्राचा लहान आवृत्ती दर्शवतो. पहिला विकल्प चुकीचा आहे कारण असा पैमाना पूर्ण जमिनीच्या सतहीचे चित्रण करू शकत नाही. दुसरा विकल्प चुकीचा आहे कारण तो नकाशाचे वास्तविक क्षेत्रापेक्षा मोठे असल्याचा अर्थ सूचित करतो, जे खरे नाही. चौथा विकल्प चुकीचा आहे कारण तो पैमान्याचा वापर न करण्याचा दावा करतो, जे दिलेल्या माहितीशी विरोधात आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scale and representation.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the purpose of map scale",
+        "confuses the scale ratio as a magnification rather than a reduction",
+        null,
+        "Fails to grasp the concept of reduced scale in map-making"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as a scale of 1:5000 means the map is a reduced-scale representation of the earth's surface. The other options reflect common misconceptions about map scales.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which type of map is used to show the general topography of an area such as mountains and valleys?",
+      "choices": [
+        "Climatic map",
+        "Soil map",
+        "Relief map",
+        "Political map"
+      ],
+      "answerIndex": 2,
+      "solution": "Relief maps are used to show the general topography of an area, including features like mountains and valleys. Climatic maps focus on weather patterns and temperature, soil maps display types and distribution of soil, and political maps illustrate boundaries of regions or countries.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस प्रकार के मानचित्र का उपयोग किसी क्षेत्र के सामान्य स्थलाकृति जैसे पहाड़ और घाटियाँ दिखाने के लिए किया जाता है?",
+          "choices": [
+            "जलवायु मानचित्र",
+            "मृदा मानचित्र",
+            "ऊंचाई मानचित्र",
+            "राजनीतिक मानचित्र"
+          ],
+          "solution": "ऊंचाई मानचित्र का उपयोग किसी क्षेत्र की सामान्य स्थलाकृति, जैसे पहाड़ और घाटियाँ दिखाने के लिए किया जाता है। जलवायु मानचित्र जलवायु पैटर्न और तापमान पर केंद्रित होते हैं, मृदा मानचित्र मृदा के प्रकार और वितरण को दिखाते हैं, और राजनीतिक मानचित्र क्षेत्रों या देशों की सीमाओं को दिखाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. 'ऊंचाई मानचित्र' is the appropriate term for 'relief map' in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या प्रकारचा नकाशा एखाद्या भागाच्या सामान्य भूआकृतीसाठी वापरला जातो जसे की पर्वत आणि खोऱ्यांच्या?",
+          "choices": [
+            "जलवायू नकाशा",
+            "मातीचा नकाशा",
+            "भूआकृती नकाशा",
+            "राजकीय नकाशा"
+          ],
+          "solution": "भूआकृती नकाशे एखाद्या भागाच्या सामान्य भूआकृतीसाठी वापरले जातात, ज्यामध्ये पर्वत आणि खोऱ्यांसारख्या वैशिष्ट्यांचा समावेश होतो. जलवायू नकाशे वातावरणाच्या पॅटर्न आणि तापमानावर लक्ष केंद्रित करतात, मातीचे नकाशे मातीचे प्रकार आणि वितरण दर्शवतात आणि राजकीय नकाशे क्षेत्रांच्या किंवा देशांच्या सीमा दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses climatic maps with relief maps",
+        "Associates soil maps with topography",
+        null,
+        "Thinks political maps show topography"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Relief map), as relief maps are specifically designed to show topography. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which type of map is drawn to show the distribution of rocks and minerals in Nagpur District?",
+      "choices": [
+        "Relief map",
+        "Climatic map",
+        "Soil map",
+        "Geological map"
+      ],
+      "answerIndex": 3,
+      "solution": "A geological map is used to show the distribution of rocks and minerals, as it focuses on the Earth's crust and its composition. Relief maps show elevation and landforms, climatic maps depict weather patterns, and soil maps illustrate the types and distribution of soil. Therefore, the correct answer is the geological map.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "नागपुर जिले में चट्टानों और खनिजों के वितरण को दिखाने के लिए कौन-सा प्रकार का मानचित्र बनाया जाता है?",
+          "choices": [
+            "उच्चावचन मानचित्र",
+            "जलवायु मानचित्र",
+            "मृदा मानचित्र",
+            "भूविज्ञानी मानचित्र"
+          ],
+          "solution": "एक भूविज्ञानी मानचित्र का उपयोग चट्टानों और खनिजों के वितरण को दिखाने के लिए किया जाता है, क्योंकि यह पृथ्वी के भूपटल और इसके संघटन पर केंद्रित होता है। उच्चावचन मानचित्र ऊंचाई और भू-आकृति को दिखाते हैं, जलवायु मानचित्र मौसम के पैटर्न को दर्शाते हैं, और मृदा मानचित्र मृदा के प्रकार और वितरण को दिखाते हैं। इसलिए, सही उत्तर भूविज्ञानी मानचित्र है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard geographical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "नागपूर जिल्ह्यातील खनिज आणि खडकांच्या वितरणाचे दर्शन करून देणारा नकाशा कोणत्या प्रकारचा असतो?",
+          "choices": [
+            "उंची नकाशा",
+            "जलवायू नकाशा",
+            "माती नकाशा",
+            "भूवैज्ञानिक नकाशा"
+          ],
+          "solution": "भूवैज्ञानिक नकाशा खडक आणि खनिजांच्या वितरणाचे दर्शन करून देतो, कारण तो खालच्या भूभागाच्या आणि त्याच्या रचनेवर केंद्रित असतो. उंची नकाशे उंची आणि भूआकृती दर्शवतात, जलवायू नकाशे हवामानाच्या पॅटर्न दर्शवतात आणि माती नकाशे मातीच्या प्रकार आणि वितरणाचे दर्शन करून देतात. त्यामुळे योग्य उत्तर भूवैज्ञानिक नकाशा आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'भूवैज्ञानिक नकाशा' (geological map) are correctly used as per Marathi educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses relief maps with geological maps",
+        "Associates climatic maps with rock distribution",
+        "Thinks soil maps show rock types",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3 (Geological map), as these maps specifically show rock types and geological structures. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of a small-scale map?",
+      "choices": [
+        "Village map",
+        "City plan",
+        "Atlas map",
+        "Topographical map"
+      ],
+      "answerIndex": 2,
+      "solution": "An atlas map is an example of a small-scale map because it covers a large area with less detail. Village maps and city plans show smaller areas with more detail, making them large-scale. Topographical maps also focus on detailed land features, which is characteristic of large-scale maps.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक छोटे पैमाने के मानचित्र का उदाहरण है?",
+          "choices": [
+            "गाँव का मानचित्र",
+            "शहर का योजना",
+            "एटलस का मानचित्र",
+            "भू-आकृति मानचित्र"
+          ],
+          "solution": "एक एटलस मानचित्र एक छोटे पैमाने के मानचित्र का उदाहरण है क्योंकि यह बड़े क्षेत्र को कम विवरण के साथ दर्शाता है। गाँव के मानचित्र और शहर की योजना छोटे क्षेत्र को अधिक विवरण के साथ दर्शाते हैं, जिसके कारण ये बड़े पैमाने के मानचित्र होते हैं। भू-आकृति मानचित्र भी विस्तृत भू-आकृति विवरण पर केंद्रित होते हैं, जो बड़े पैमाने के मानचित्र की विशेषता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for maps.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते लहान प्रमाणाचे नकाशाचे उदाहरण आहे?",
+          "choices": [
+            "गावाचा नकाशा",
+            "शहराचा आराखडा",
+            "अटलस नकाशा",
+            "भूवैशिष्ट्य नकाशा"
+          ],
+          "solution": "अटलस नकाशा हा लहान प्रमाणाच्या नकाशाचा उदाहरण आहे कारण तो मोठ्या भूभागाचा अविशिष्ट विवरणासह आढळतो. गावाचे नकाशे आणि शहराचे आराखडे लहान भूभागांचे अधिक विवरणासह दर्शवतात, ज्यामुळे ते मोठ्या प्रमाणाचे बनतात. भूवैशिष्ट्य नकाशेही भूमीच्या विवरणावर लक्ष केंद्रित करतात, जे मोठ्या प्रमाणाच्या नकाशांची वैशिष्ट्ये आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses village maps with small-scale maps",
+        "Associates city plans with small-scale maps",
+        null,
+        "Thinks topographical maps are small-scale"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Atlas maps are indeed small-scale, representing large areas, while village maps, city plans, and topographical maps are large-scale. The author's reasoning aligns with standard cartographic definitions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student is given a map that shows the distribution of rocks and minerals in a district. Which of the following is the most likely type of map this student is examining?",
+      "choices": [
+        "Topographical Map",
+        "Cadastral Map",
+        "Geological Map",
+        "Political Map"
+      ],
+      "answerIndex": 2,
+      "solution": "A geological map is designed to show the distribution of rocks and minerals, which matches the student's examination of such a map. Topographical maps focus on elevation and landforms, cadastral maps show property lines, and political maps display administrative boundaries, none of which relate to the distribution of geological materials.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र को एक मानचित्र दिया जाता है जो एक जिले में चट्टानों एवं खनिजों के वितरण को दर्शाता है। निम्नलिखित में से कौन-सा छात्र द्वारा अध्ययन किए जा रहे मानचित्र के सबसे संभावित प्रकार के रूप में होगा?",
+          "choices": [
+            "भू-आकृति मानचित्र",
+            "भू-सीमा मानचित्र",
+            "भू-वैज्ञानिक मानचित्र",
+            "राजनीतिक मानचित्र"
+          ],
+          "solution": "भू-वैज्ञानिक मानचित्र के रूप में चट्टानों एवं खनिजों के वितरण को दर्शाने के लिए डिज़ाइन किया गया है, जो छात्र द्वारा ऐसे मानचित्र के अध्ययन के साथ मेल खाता है। भू-आकृति मानचित्र ऊंचाई एवं भू-आकृति पर केंद्रित होते हैं, भू-सीमा मानचित्र संपत्ति रेखाओं को दर्शाते हैं, एवं राजनीतिक मानचित्र प्रशासनिक सीमाओं को दर्शाते हैं, जिनमें से कोई भी भू-वैज्ञानिक सामग्री के वितरण से संबंधित नहीं है।",
+          "imageAlt": "एक पौधे का आरेख जिसमें तीर 'चट्टानें' एवं 'खनिज' लेबल के साथ चट्टानों एवं खनिजों के वितरण को दर्शाता है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला एका जिल्ह्यातील खडकांच्या आणि खनिजांच्या वितरणाचे नकाशा दिला जातो. खालीलपैकी कोणता नकाशाचा प्रकार विद्यार्थी अभ्यास करत असल्याची शक्यता सर्वात जास्त आहे?",
+          "choices": [
+            "भूदृश्य नकाशा",
+            "अभिजात नकाशा",
+            "भूविज्ञानी नकाशा",
+            "राजकीय नकाशा"
+          ],
+          "solution": "भूविज्ञानी नकाशा हा खडकांच्या आणि खनिजांच्या वितरणाचे दर्शविण्यासाठी डिझाइन केलेला असतो, जे विद्यार्थ्याच्या अभ्यासाशी जुळते. भूदृश्य नकाशांमध्ये उंची आणि भूआकृती लक्ष दिलेली असते, अभिजात नकाशांमध्ये संपत्तीच्या रेषा दर्शविलेल्या असतात आणि राजकीय नकाशांमध्ये प्रशासकीय सीमा दर्शविलेल्या असतात, ज्यांमध्ये कोणत्याही भूविज्ञानी पदार्थांचे वितरण नसते.",
+          "imageAlt": "एका वनस्पतीचा आकृती ज्यामध्ये 'खडक' आणि 'खनिज' असे बाण दर्शविलेले आहेत जे खडकांच्या आणि खनिजांच्या वितरणाचे दर्शवितात.",
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram of a plant with arrows labeled 'Rocks' and 'Minerals' showing the distribution of rocks and minerals.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "plant",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "root",
+                "stem",
+                "leaf",
+                "flower"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                30
+              ],
+              "to": [
+                60,
+                30
+              ],
+              "label": "rocks",
+              "curved": true
+            },
+            {
+              "from": [
+                40,
+                25
+              ],
+              "to": [
+                60,
+                25
+              ],
+              "label": "minerals",
+              "curved": true
+            }
+          ]
+        },
+        "labels": {
+          "rocks": {
+            "en": "Rocks",
+            "hi": "चट्टानें",
+            "mr": "खडक"
+          },
+          "minerals": {
+            "en": "Minerals",
+            "hi": "खनिज",
+            "mr": "खनिज"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses topographical maps with geological maps",
+        "Associates cadastral maps with geological features",
+        null,
+        "Confuses political maps with geological maps"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The author's reasoning aligns with the correct interpretation of map types.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why are topographical maps considered more detailed than other types of maps?",
+      "choices": [
+        "They are drawn on a large scale",
+        "They show only political boundaries",
+        "They are drawn on a small scale",
+        "They show only climate conditions"
+      ],
+      "answerIndex": 0,
+      "solution": "Topographical maps are considered more detailed because they are drawn on a large scale, allowing for the depiction of precise natural and human-made features. Maps drawn on a small scale cover larger areas but with less detail, while those showing only political boundaries or climate conditions lack the comprehensive representation of terrain and geography.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "ऊपरी भूगोल मानचित्र क्यों अन्य प्रकार के मानचित्रों की तुलना में अधिक विस्तृत माने जाते हैं?",
+          "choices": [
+            "उन्हें बड़े पैमाने पर बनाया जाता है",
+            "वे केवल राजनीतिक सीमाओं को दर्शाते हैं",
+            "उन्हें छोटे पैमाने पर बनाया जाता है",
+            "वे केवल जलवायु की स्थिति को दर्शाते हैं"
+          ],
+          "solution": "ऊपरी भूगोल मानचित्र अधिक विस्तृत माने जाते हैं क्योंकि उन्हें बड़े पैमाने पर बनाया जाता है, जिससे प्राकृतिक एवं मानव निर्मित विशेषताओं के निरूपण की संभावना होती है। छोटे पैमाने पर बने मानचित्र बड़े क्षेत्रों को कवर करते हैं लेकिन कम विवरण के साथ, जबकि केवल राजनीतिक सीमाओं या जलवायु की स्थिति को दर्शाने वाले मानचित्र भू-आकृति एवं भूगोल के व्यापक प्रतिनिधित्व के अभाव में होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for geography.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "उच्चतर विवरणात्मक नकाशे इतर प्रकारच्या नकाशांपेक्षा अधिक विस्तृत का मानले जातात?",
+          "choices": [
+            "ते विस्तृत परिमाणावर आखले जातात",
+            "ते केवळ राजकीय सीमा दर्शवितात",
+            "ते लहान परिमाणावर आखले जातात",
+            "ते केवळ वातावरणाची स्थिती दर्शवितात"
+          ],
+          "solution": "उच्चतर विवरणात्मक नकाशे अधिक विस्तृत मानले जातात कारण ते विस्तृत परिमाणावर आखले जातात, जे अचूक प्राकृतिक आणि मानव निर्मित विशेषता दर्शविण्यास परवानगी देते. लहान परिमाणावर आखलेल्या नकाशांमध्ये मोठ्या क्षेत्राचा समावेश होतो परंतु त्यांचा विवरण कमी असतो, तर फक्त राजकीय सीमा किंवा वातावरणाची स्थिती दर्शविणारे नकाशे भूभाग आणि भूगोलाच्या संपूर्ण प्रतिमेचा अभाव असतो.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for map scales and features.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks large-scale maps are not detailed",
+        "Associates political maps with topography",
+        "Confuses small-scale maps with detailed ones"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as topographical maps are indeed drawn on a large scale to show detailed features. The other options are clearly incorrect and represent common misconceptions about map scales and purposes.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy301.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 1: Introduction to Maps"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-15T14:12:41.161Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

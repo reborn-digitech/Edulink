@@ -787,6 +787,361 @@
       "generatedAt": "2026-10-22T18:53:43.086Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A die is rolled. What is the probability of getting a number greater than 2?",
+      "choices": [
+        "1/3",
+        "2/3",
+        "1/2",
+        "1/6"
+      ],
+      "answerIndex": 1,
+      "solution": "When a die is rolled, the possible outcomes are 1, 2, 3, 4, 5, 6. The numbers greater than 2 are 3, 4, 5, 6. There are 4 favorable outcomes. The total number of outcomes is 6. Therefore, the probability is 4/6, which simplifies to 2/3. The other options are incorrect because 1/3 is the probability of getting a number less than 2, 1/2 is the probability of getting an even number, and 1/6 is the probability of getting a specific number like 3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा फेंका जाता है। 2 से बड़ी संख्या प्राप्त करने की प्रायिकता क्या है?",
+          "choices": [
+            "1/3",
+            "2/3",
+            "1/2",
+            "1/6"
+          ],
+          "solution": "जब एक पासा फेंका जाता है, तो संभावित परिणाम 1, 2, 3, 4, 5, 6 होते हैं। 2 से बड़ी संख्याएं 3, 4, 5, 6 होती हैं। 4 अनुकूल परिणाम होते हैं। कुल परिणामों की संख्या 6 होती है। इसलिए, प्रायिकता 4/6 होती है, जो 2/3 में सरलीकृत हो जाती है। अन्य विकल्प गलत हैं क्योंकि 1/3 2 से कम संख्या प्राप्त करने की प्रायिकता है, 1/2 सम संख्या प्राप्त करने की प्रायिकता है, और 1/6 एक विशिष्ट संख्या जैसे 3 प्राप्त करने की प्रायिकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses numbers less than 2 with numbers greater than 2",
+        null,
+        "Confuses even numbers with numbers greater than 2",
+        "Confuses a specific number with numbers greater than 2"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The probability of rolling a number greater than 2 on a standard die is 4/6 = 2/3, which matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T21:59:53.695Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A die is rolled. What is the probability of getting a number that is not divisible by 3?",
+      "choices": [
+        "1/3",
+        "2/3",
+        "1/2",
+        "5/6"
+      ],
+      "answerIndex": 1,
+      "solution": "When a die is rolled, the possible outcomes are 1, 2, 3, 4, 5, and 6. The numbers divisible by 3 are 3 and 6. So, the numbers not divisible by 3 are 1, 2, 4, and 5, which are 4 outcomes. The probability is 4/6, which simplifies to 2/3. Options that suggest 1/3 or 1/2 are incorrect because they do not account for all the numbers not divisible by 3. 5/6 is incorrect because it includes an extra outcome that is divisible by 3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा फेंका जाता है। 3 से विभाज्य संख्या नहीं मिलने की प्रायिकता क्या है?",
+          "choices": [
+            "1/3",
+            "2/3",
+            "1/2",
+            "5/6"
+          ],
+          "solution": "जब एक पासा फेंका जाता है, तो संभावित परिणाम 1, 2, 3, 4, 5 और 6 होते हैं। 3 से विभाज्य संख्याएँ 3 और 6 हैं। अतः 3 से विभाज्य न होने वाली संख्याएँ 1, 2, 4 और 5 हैं, जो 4 परिणाम हैं। प्रायिकता 4/6 है, जो सरलीकृत होकर 2/3 हो जाती है। 1/3 या 1/2 के विकल्प गलत हैं क्योंकि वे 3 से विभाज्य न होने वाली सभी संख्याओं को ध्यान में नहीं रखते। 5/6 गलत है क्योंकि यह 3 से विभाज्य एक अतिरिक्त परिणाम को शामिल करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Counts only one number divisible by 3",
+        null,
+        "Confuses numbers not divisible by 3 with even numbers",
+        "Includes an extra number"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The probability of rolling a number not divisible by 3 is 4/6 = 2/3. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 10,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 11,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 14: Probability",
+            "A NOTE TO THE READER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T21:59:53.695Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the probability of getting a number greater than 4 when a die is thrown once?",
+      "choices": [
+        "1/6",
+        "1/3",
+        "2: 1/2",
+        "5/6"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 1/3. When a die is thrown, the numbers greater than 4 are 5 and 6, which are 2 outcomes. Since there are 6 total outcomes, the probability is 2/6 or 1/3. The other options are incorrect because they either do not account for the correct number of favorable outcomes or simplify the fraction incorrectly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पासा एक बार फेंका जाता है, तो 4 से बड़ी संख्या पाने की प्रायिकता क्या है?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "5/6"
+          ],
+          "solution": "सही उत्तर 1/3 है। जब एक पासा फेंका जाता है, तो 4 से बड़ी संख्या 5 और 6 हैं, जो 2 परिणाम हैं। कुल 6 परिणाम होते हैं, इसलिए प्रायिकता 2/6 या 1/3 है। अन्य विकल्प गलत हैं क्योंकि वे सही संख्या में अनुकूल परिणामों की गणना नहीं करते हैं या भिन्न को गलत तरीके से सरल करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पासाच्या फेकण्याच्या वेळी 4 पेक्षा मोठ्या संख्येची शक्यता किती असेल?",
+          "choices": [
+            "1/6",
+            "1/3",
+            "1/2",
+            "5/6"
+          ],
+          "solution": "योग्य उत्तर 1/3 आहे. जेव्हा एका पासाची फेक केली जाते, तेव्हा 4 पेक्षा मोठ्या संख्या 5 आणि 6 असतात, ज्यांचे 2 निकाल असतात. 6 एकूण निकाल असल्यामुळे, शक्यता 2/6 किंवा 1/3 असते. इतर विकल्प चुकीचे आहेत कारण ते योग्य निकालांच्या संख्येचा विचार करत नाहीत किंवा अपूर्णांक चुकीच्या पद्धतीने सोपे करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly counts only one favorable outcome",
+        null,
+        "Believes that only two outcomes (greater than 4 or not) are equally likely, ignoring the actual number of possible outcomes on a die.",
+        "Confuses the number of favorable outcomes with the number of unfavorable outcomes"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1/3, as there are 2 favorable outcomes (5 and 6) out of 6 possible outcomes. The author's solution and reasoning are accurate, and the misconceptions listed for the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T21:59:53.695Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a game, a player is asked to pick a number between 1 and 100. What is the probability that the number picked is a multiple of 5?",
+      "choices": [
+        "1/5",
+        "1/10",
+        "1/20",
+        "1/25"
+      ],
+      "answerIndex": 0,
+      "solution": "There are 100 numbers between 1 and 100, and 20 of them are multiples of 5 (5, 10, 15, ..., 100). So, the probability is 20/100 = 1/5. The other options incorrectly divide the total number of numbers by a different value.",
+      "checkExpr": "20/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक खेल में, एक खिलाड़ी को 1 और 100 के बीच एक संख्या चुनने के लिए कहा जाता है। इस संख्या के 5 के गुणज होने की प्रायिकता क्या है?",
+          "choices": [
+            "1/5",
+            "1/10",
+            "1/20",
+            "1/25"
+          ],
+          "solution": "1 और 100 के बीच 100 संख्याएँ हैं, और उनमें से 20 संख्याएँ 5 के गुणज हैं (5, 10, 15, ..., 100)। इसलिए, प्रायिकता 20/100 = 1/5 है। अन्य विकल्प गलत रूप से कुल संख्याओं को एक अलग मान से विभाजित करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खेळात एका खेळाडूला 1 आणि 100 दरम्यान एक संख्या निवडायला सांगितली जाते. निवडलेली संख्या 5 चा गुणक असण्याची शक्यता किती आहे?",
+          "choices": [
+            "1/5",
+            "1/10",
+            "1/20",
+            "1/25"
+          ],
+          "solution": "1 आणि 100 दरम्यान 100 संख्या आहेत आणि त्यापैकी 20 संख्या 5 च्या गुणक आहेत (5, 10, 15, ..., 100). म्हणून, शक्यता 20/100 = 1/5 आहे. इतर विकल्प एकूण संख्या एका वेगळ्या मूल्याने भागल्या जातात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The number of multiples of 10",
+        "The number of multiples of 20",
+        "The number of multiples of 25"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. There are 20 multiples of 5 between 1 and 100, so the probability is 20/100 = 1/5. The distractors correspond to multiples of 10, 20, and 25, which are plausible but incorrect interpretations.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 6,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 7,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh114.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 14: Probability"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T21:59:53.695Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

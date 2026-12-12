@@ -3645,6 +3645,1016 @@
       "generatedAt": "2026-10-21T04:45:57.549Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of muscle is associated with the skeletal components of the body?",
+      "choices": [
+        "Skeletal muscle",
+        "Visceral muscle",
+        "Cardiac muscle",
+        "Smooth muscle"
+      ],
+      "answerIndex": 0,
+      "solution": "Skeletal muscle is directly connected to bones and is responsible for body movement. Visceral and smooth muscles are found in internal organs and do not attach to bones. Cardiac muscle is found only in the heart and is not associated with the skeletal system. Therefore, the correct answer is skeletal muscle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शरीर के स्नायु घटकों से कौन-सा मांसपेशी प्रकार जुड़ा होता है?",
+          "choices": [
+            "अस्थि मांसपेशी",
+            "आंतरिक मांसपेशी",
+            "हृदय मांसपेशी",
+            "चिकनी मांसपेशी"
+          ],
+          "solution": "अस्थि मांसपेशी हड्डियों से सीधे जुड़ी होती है और शरीर के गति के लिए जिम्मेदार होती है। आंतरिक और चिकनी मांसपेशी आंतरिक अंगों में पाई जाती हैं और हड्डियों से जुड़ी नहीं होती। हृदय मांसपेशी केवल हृदय में पाई जाती है और हड्डी प्रणाली से जुड़ी नहीं होती। इसलिए सही उत्तर अस्थि मांसपेशी है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses standard Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शरीराच्या अस्थि घटकांशी जोडलेला कोणता पेशी असतो?",
+          "choices": [
+            "अस्थिपेशी",
+            "आंतरिक पेशी",
+            "हृदयपेशी",
+            "मुळपेशी"
+          ],
+          "solution": "अस्थिपेशी अस्थिंशी सीधा जोडलेली असून शरीराच्या गतीसाठी जबाबदार असते. आंतरिक आणि मुळपेशी आंतरिक अवयवांमध्ये असतात आणि अस्थिंशी जोडलेली नसतात. हृदयपेशी मात्र हृदयामध्ये असते आणि अस्थिप्रणालीशी जोडलेली नसते. त्यामुळे योग्य उत्तर अस्थिपेशी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses skeletal muscle with visceral muscle",
+        "Confuses skeletal muscle with cardiac muscle",
+        "Confuses skeletal muscle with smooth muscle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution correctly identifies skeletal muscle as the answer. The distractors are all common misconceptions about muscle types.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the functional unit of contraction in a myofibril?",
+      "choices": [
+        "Sarcomere",
+        "Sarcolemma",
+        "Sarcoplasmic reticulum",
+        "Myofilament"
+      ],
+      "answerIndex": 0,
+      "solution": "The functional unit of contraction in a myofibril is the sarcomere, which is the segment between two Z lines where muscle contraction occurs. The sarcolemma is the cell membrane of a muscle fiber, the sarcoplasmic reticulum stores calcium ions, and myofilaments are the filaments made of actin and myosin.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मायोफाइब्रिल में संकुचन के क्रियात्मक इकाई के लिए शब्द क्या है?",
+          "choices": [
+            "सार्कोमियर",
+            "सार्कोलेमा",
+            "सार्कोप्लाज्मिक जालिका",
+            "मायोफाइब्रिल"
+          ],
+          "solution": "मायोफाइब्रिल में संकुचन की क्रियात्मक इकाई सार्कोमियर होती है, जो दो जेड लाइनों के बीच का खंड होता है जहां मांसपेशी संकुचन होता है। सार्कोलेमा मांसपेशी फाइबर की कोशिका झिल्ली होती है, सार्कोप्लाज्मिक जालिका कैल्शियम आयनों को संग्रहीत करती है, और मायोफाइब्रिल एक्टिन और मायोसिन से बने फाइबर होते हैं।",
+          "imageAlt": null,
+          "critique": "All terms are standard Hindi equivalents used in biology textbooks. The translation is accurate and maintains the original meaning and structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मायोफायब्रिलमधील खाजगी विस्ताराच्या क्रियात्मक एककाचे नाव काय आहे?",
+          "choices": [
+            "सार्कोमीर",
+            "सार्कोलेमा",
+            "सार्कोप्लाझ्मिक रेटिक्युलम",
+            "मायोफाइलमेंट"
+          ],
+          "solution": "मायोफायब्रिलमधील खाजगी विस्ताराचे क्रियात्मक एकक सार्कोमीर आहे, जे दोन झी लाईनमधील खंड आहे जेथे मांसपेशी खाजगी विस्तार करते. सार्कोलेमा मांसपेशी फाइबरचे कोशिका झिल्ली आहे, सार्कोप्लाझ्मिक रेटिक्युलम कॅल्शियम आयन संचयित करते आणि मायोफाइलमेंट एक्टिन आणि मायोसिनच्या रेशांनी बनलेले रेशे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, with appropriate technical terms used in a Marathi-medium biology context. The structure and meaning match the English original perfectly.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses sarcomere with sarcolemma",
+        "Confuses sarcomere with sarcoplasmic reticulum",
+        "Confuses sarcomere with myofilament"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Sarcomere,' and the distractors are common misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is NOT a feature of skeletal muscles?",
+      "choices": [
+        "Voluntary control",
+        "Striated appearance",
+        "Involuntary control",
+        "Attached to bones"
+      ],
+      "answerIndex": 2,
+      "solution": "Skeletal muscles are under voluntary control, have a striated appearance, and are attached to bones. Involuntary control is characteristic of other muscle types, such as smooth muscles, and not skeletal muscles. Therefore, 'involuntary control' is not a feature of skeletal muscles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा अस्थि-पेशियों का गुण नहीं है?",
+          "choices": [
+            "स्वेच्छा नियंत्रण",
+            "स्ट्राइएटेड दिखाई देना",
+            "अस्वेच्छा नियंत्रण",
+            "हड्डियों से जुड़ा होना"
+          ],
+          "solution": "अस्थि-पेशियाँ स्वेच्छा नियंत्रण में होती हैं, स्ट्राइएटेड दिखाई देती हैं और हड्डियों से जुड़ी होती हैं। अस्वेच्छा नियंत्रण अन्य पेशी प्रकारों, जैसे चिकनी पेशियों की विशेषता है, और अस्थि-पेशियों की नहीं है। इसलिए, 'अस्वेच्छा नियंत्रण' अस्थि-पेशियों का गुण नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अस्थिसंबंधी मांसपेशींचे वैशिष्ट्य नाही?",
+          "choices": [
+            "स्वतंत्र नियंत्रण",
+            "स्ट्रायेटेड दिसायला",
+            "अस्वाच्छल्य नियंत्रण",
+            "हड्ड्यांशी जोडलेले"
+          ],
+          "solution": "अस्थिसंबंधी मांसपेशींचे स्वतंत्र नियंत्रण, स्ट्रायेटेड दिसायला आणि हड्ड्यांशी जोडलेले असते. अस्वाच्छल्य नियंत्रण हे इतर मांसपेशी प्रकार, जसे की चिकण मांसपेशी, चे वैशिष्ट्य असते आणि अस्थिसंबंधी मांसपेशींचे नसते. म्हणून, 'अस्वाच्छल्य नियंत्रण' हे अस्थिसंबंधी मांसपेशींचे वैशिष्ट्य नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses voluntary with involuntary control",
+        "Confuses striated appearance with other features",
+        null,
+        "Confuses attachment to bones with other features"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 ('Involuntary control') because skeletal muscles are voluntary, not involuntary. The author's solution is accurate and aligns with biological knowledge.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What causes the binding of calcium with troponin in a muscle fibre?",
+      "choices": [
+        "ATP hydrolysis",
+        "Neurotransmitter release",
+        "Muscle relaxation",
+        "Sarcomere shortening"
+      ],
+      "answerIndex": 1,
+      "solution": "Neurotransmitter release causes the depolarization of the muscle cell membrane, which triggers the release of calcium ions from the sarcoplasmic reticulum. These calcium ions then bind to troponin, initiating muscle contraction. ATP hydrolysis provides energy for the sliding filament mechanism but does not directly cause calcium binding. Muscle relaxation and sarcomere shortening are outcomes of the process, not its cause.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मांसपेशी तंतु में कैल्शियम के ट्रोपोनिन के साथ बंधन का कारण क्या होता है?",
+          "choices": [
+            "एटीपी जलीकरण",
+            "न्यूरोट्रांसमीटर उत्सर्जन",
+            "मांसपेशी शिथिलता",
+            "सार्कोमियर संक्षेपण"
+          ],
+          "solution": "न्यूरोट्रांसमीटर उत्सर्जन मांसपेशी कोशिका झिल्ली के डिपोलराइजेशन के कारण होता है, जो सार्कोप्लाज्मिक रेटिकुलम से कैल्शियम आयनों के उत्सर्जन को उत्तेजित करता है। ये कैल्शियम आयन ट्रोपोनिन के साथ बंध जाते हैं, जिससे मांसपेशी संकुचन शुरू हो जाता है। एटीपी जलीकरण स्लाइडिंग फिलामेंट मैकेनिज्म के लिए ऊर्जा प्रदान करता है लेकिन कैल्शियम बंधन के सीधे कारण नहीं होता है। मांसपेशी शिथिलता और सार्कोमियर संक्षेपण प्रक्रिया के परिणाम हैं, न कि इसका कारण।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriately translated, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका मांसपेशी तारखेतील ट्रोपोनिनशी कॅल्शियमच्या बांधणीला कारणीभूत कोणते घटक आहे?",
+          "choices": [
+            "ATP जलीकरण",
+            "न्यूरोट्रान्समीटरचे विसर्जन",
+            "मांसपेशी शिथिलता",
+            "सार्कोमिअर छोटा होणे"
+          ],
+          "solution": "न्यूरोट्रान्समीटरचे विसर्जन मांसपेशी कोशिका झिल्लीच्या डेपोलरायझेशनला कारणीभूत होते, जे सर्कोप्लाज्मिक रेटिक्युलममधून कॅल्शियम आयनांच्या विसर्जनाला प्रेरित करते. हे कॅल्शियम आयन ट्रोपोनिनशी बांधले जातात, जे मांसपेशी संकुचनाला सुरुवात करते. ATP जलीकरण स्लाइडिंग फिलामेंट मॅकेनिझमसाठी ऊर्जा पुरवते परंतु कॅल्शियम बांधणीला थेट कारणीभूत नसते. मांसपेशी शिथिलता आणि सार्कोमिअर छोटा होणे हे प्रक्रियेचे फलित असतात, त्याचे कारण नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and options match the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of ATP in muscle contraction",
+        null,
+        "Misattributes the cause of calcium binding",
+        "Misunderstands the sequence of events in muscle contraction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the release of a neurotransmitter like acetylcholine triggers the release of calcium, which then binds to troponin. The other options represent common misconceptions about the sequence of events in muscle contraction.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A person with a broken clavicle would most likely experience difficulty in which of the following movements?",
+      "choices": [
+        "Bending the elbow",
+        "Moving the fingers",
+        "Lifting the arm",
+        "Walking"
+      ],
+      "answerIndex": 2,
+      "solution": "The clavicle is part of the pectoral girdle and helps in the articulation of the upper limb with the axial skeleton. A broken clavicle would make it difficult to lift the arm, as the shoulder joint is affected. Bending the elbow, moving the fingers, and walking are not directly affected by a broken clavicle. Hence, the correct answer is lifting the arm.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति जिसकी क्लाविकल टूट गई है, निम्नलिखित में से किस गति में कठिनाई महसूस करेगा?",
+          "choices": [
+            "हाथ के कोहनी को मोड़ना",
+            "उंगलियों को चलाना",
+            "हाथ उठाना",
+            "चलना"
+          ],
+          "solution": "क्लाविकल पेक्टोरल गिर्दन का एक हिस्सा है और ऊपरी अंग के अक्षीय स्केलेटन के साथ संयोजन में मदद करता है। टूटी हुई क्लाविकल के कारण हाथ उठाना कठिन हो सकता है, क्योंकि कंधे का जॉइंट प्रभावित होता है। कोहनी को मोड़ना, उंगलियों को चलाना और चलना टूटी हुई क्लाविकल से सीधे प्रभावित नहीं होते हैं। अतः सही उत्तर हाथ उठाना है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate medical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका तुटलेल्या क्लॅविकल असलेल्या व्यक्तीला खालीलपैकी कोणत्या गतीत अडचण येण्याची शक्यता असेल?",
+          "choices": [
+            "हाताचा बेंड करणे",
+            "अंगुल्यांचे हलवणे",
+            "हात उंचावणे",
+            "चालणे"
+          ],
+          "solution": "क्लॅविकल ही पेक्टोरल गिर्डलचा भाग आहे आणि उपरी अंगाच्या जोडी आणि अक्षीय स्केलेटनमध्ये जोडण्यास मदत करते. तुटलेल्या क्लॅविकलमुळे हात उंचावणे अशक्य होऊ शकते, कारण खांदा जॉइंट असलेल्या भागावर परिणाम होतो. हाताचा बेंड करणे, अंगुल्यांचे हलवणे आणि चालणे ही तुटलेल्या क्लॅविकलमुळे सीधा प्रभावित होत नाहीत. त्यामुळे योग्य उत्तर हात उंचावणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses elbow movement with clavicle function",
+        "Confuses finger movement with clavicle function",
+        null,
+        "Does not understand the role of the clavicle in arm movement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The clavicle is crucial for stabilizing the shoulder and enabling arm movement, so a broken clavicle would most directly affect lifting the arm.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the primary function of the sarcoplasmic reticulum in a muscle fibre?",
+      "choices": [
+        "To store and release calcium ions",
+        "To produce ATP",
+        "To synthesize actin",
+        "To store and release ATP"
+      ],
+      "answerIndex": 0,
+      "solution": "The sarcoplasmic reticulum stores and releases calcium ions, which are essential for muscle contraction. During muscle contraction, the release of calcium ions from the sarcoplasmic reticulum allows the actin and myosin filaments to interact, leading to muscle contraction. The sarcoplasmic reticulum does not produce ATP, synthesize myosin, or provide structural support directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मांसपेशी आयल के अंदर सार्कोप्लाज्मिक रेटिकुलम का प्राथमिक कार्य क्या है?",
+          "choices": [
+            "कैल्शियम आयनों को संग्रहीत करना और उत्सर्जित करना",
+            "एटीपी का उत्पादन करना",
+            "एक्टिन का संश्लेषण करना",
+            "एटीपी को संग्रहीत करना और उत्सर्जित करना"
+          ],
+          "solution": "सार्कोप्लाज्मिक रेटिकुलम कैल्शियम आयनों को संग्रहीत करता है और उत्सर्जित करता है, जो मांसपेशी संकुचन के लिए आवश्यक होते हैं। मांसपेशी संकुचन के दौरान, सार्कोप्लाज्मिक रेटिकुलम से कैल्शियम आयनों के उत्सर्जन के कारण एक्टिन और मायोसिन फाइबर एक दूसरे के साथ अंतःक्रिया करते हैं, जिसके परिणामस्वरूप मांसपेशी संकुचन होता है। सार्कोप्लाज्मिक रेटिकुलम एटीपी का उत्पादन नहीं करता है, मायोसिन का संश्लेषण नहीं करता है और सीधे संरचनात्मक समर्थन प्रदान नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मस्कल फायबरमध्ये सर्कोप्लाझ्मिक रेटिक्युलमचे प्राथमिक कार्य काय आहे?",
+          "choices": [
+            "कॅल्शियम आयन साठवून त्यांचे बाहेर काढणे",
+            "एटीपी तयार करणे",
+            "एक्टिनचे संश्लेषण करणे",
+            "एटीपी साठवून त्यांचे बाहेर काढणे"
+          ],
+          "solution": "सर्कोप्लाझ्मिक रेटिक्युलम कॅल्शियम आयन साठवून त्यांचे बाहेर काढते, जे मस्कल विस्तारासाठी आवश्यक आहे. मस्कल विस्तारादरम्यान, सर्कोप्लाझ्मिक रेटिक्युलममधून कॅल्शियम आयन बाहेर पडतात, जे एक्टिन आणि मायोसिन फाइबर्सच्या अंतरक्रियेस परवानगी देतात, ज्यामुळे मस्कल विस्तार होतो. सर्कोप्लाझ्मिक रेटिक्युलम एटीपी तयार करत नाही, मायोसिनचे संश्लेषण करत नाही किंवा संरचनात्मक समर्थन प्रदान करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the sarcoplasmic reticulum is involved in energy production rather than calcium regulation",
+        "Confuses the role of the sarcoplasmic reticulum with that of the ribosomes or the cytoplasm in protein synthesis",
+        "Confuses the sarcoplasmic reticulum with the mitochondria, which are the main sites of ATP production"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the sarcoplasmic reticulum's primary role is to store and release calcium ions, which is essential for muscle contraction. The other options reflect common misconceptions about the roles of ATP production, protein synthesis, and ATP storage.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student is studying the structure of a sarcomere and notices that the 'I' bands are reducing in length during muscle contraction. What does this indicate about the sarcomere?",
+      "choices": [
+        "The thick filaments are shortening",
+        "The thin filaments are sliding over the thick filaments",
+        "The sarcomere is completely relaxed",
+        "The myosin heads are not forming cross bridges"
+      ],
+      "answerIndex": 1,
+      "solution": "According to the sliding filament theory, the 'I' bands (which contain only thin filaments) shorten as the thin filaments slide over the thick filaments. This indicates that the sarcomere is contracting. The other options are incorrect because thick filaments do not shorten, the sarcomere is not relaxed, and cross bridge formation is necessary for contraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र सार्कोमियर की संरचना का अध्ययन कर रहा है और ध्यान देता है कि 'आई' पट्टियां संकुचन के दौरान लंबाई में कम हो रही हैं। इसका अर्थ सार्कोमियर के बारे में क्या है?",
+          "choices": [
+            "मोटी फाइलामेंट्स संक्षिप्त हो रही हैं",
+            "पतली फाइलामेंट्स मोटी फाइलामेंट्स पर फिसल रही हैं",
+            "सार्कोमियर पूरी तरह से आराम कर रहा है",
+            "मायोसिन सिरे क्रॉस ब्रिज नहीं बना रहे हैं"
+          ],
+          "solution": "स्लाइडिंग फिलामेंट सिद्धांत के अनुसार, 'आई' पट्टियां (जो केवल पतली फाइलामेंट्स में होती हैं) मोटी फाइलामेंट्स पर पतली फाइलामेंट्स के फिसलने के कारण छोटी हो जाती हैं। इसका अर्थ है कि सार्कोमियर संकुचित हो रहा है। अन्य विकल्प गलत हैं क्योंकि मोटी फाइलामेंट्स संक्षिप्त नहीं होतीं, सार्कोमियर आराम नहीं कर रहा है और क्रॉस ब्रिज बनाना संकुचन के लिए आवश्यक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology, and preserves the logical structure of the question and solution.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने सर्कोमिरच्या संरचनेचा अभ्यास केला आणि लक्षात आले की मांसपेशी संकोचनादरम्यान 'I' बंद लांबी कमी होत आहेत. हे सर्कोमिरबद्दल काय सूचित करते?",
+          "choices": [
+            "मोठ्या फाइलमेंट्स छोट्या होत आहेत",
+            "पातळ फाइलमेंट्स मोठ्या फाइलमेंट्सवर सरकत आहेत",
+            "सर्कोमिर पूर्णपणे शांत आहे",
+            "मायोसिन हेड्स क्रॉस ब्रिज तयार करत नाहीत"
+          ],
+          "solution": "स्लाइडिंग फिलामेंट सिद्धांतनुसार, 'I' बंद (जे केवळ पातळ फाइलमेंट्स बनलेले असतात) मोठ्या फाइलमेंट्सवर पातळ फाइलमेंट्स सरकत असताना लहान होतात. हे सूचित करते की सर्कोमिर संकुचित होत आहे. इतर विकल्प अयोग्य आहेत कारण मोठ्या फाइलमेंट्स छोट्या होत नाहीत, सर्कोमिर शांत नाही आहे आणि क्रॉस ब्रिज तयार करणे संकोचनासाठी आवश्यक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific terminology used in Marathi textbooks, and preserves the logical structure of the question and solution.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misinterprets the role of thick filaments in contraction",
+        null,
+        "Confuses the mechanism of contraction with relaxation",
+        "Misunderstands the role of cross bridges in contraction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the sliding filament theory, and the reasoning aligns with the correct answer. The distractors reflect common misconceptions about muscle contraction.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person experiences muscle fatigue, which of the following is most likely to be the reason?",
+      "choices": [
+        "The actin filaments are permanently shortened",
+        "The myosin filaments lose their ability to bind with actin",
+        "The release of calcium ions from the sarcoplasmic reticulum is impaired",
+        "The ATPase activity in the myosin head is completely inhibited"
+      ],
+      "answerIndex": 2,
+      "solution": "Muscle fatigue is often due to impaired release of calcium ions from the sarcoplasmic reticulum, which affects the ability of actin and myosin to form cross bridges. The other options describe mechanisms that are not directly linked to muscle fatigue.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति मांसपेशी थकान का अनुभव करता है, तो निम्नलिखित में से कौन-सा अधिक संभावित कारण हो सकता है?",
+          "choices": [
+            "एक्टिन फाइबर लंबे समय तक संकुचित हो जाते हैं",
+            "मायोसिन फाइबर एक्टिन के साथ बांधने में असमर्थ हो जाते हैं",
+            "सार्कोप्लाज्मिक रेटिकुलम से कैल्शियम आयनों के रिहाई में बाधा होती है",
+            "मायोसिन सिरे में एटीपीएज़ गतिविधि पूर्ण रूप से अवरुद्ध हो जाती है"
+          ],
+          "solution": "मांसपेशी थकान आमतौर पर सार्कोप्लाज्मिक रेटिकुलम से कैल्शियम आयनों के रिहाई में बाधा के कारण होती है, जो एक्टिन और मायोसिन के क्रॉस ब्रिज बनाने की क्षमता को प्रभावित करती है। अन्य विकल्प मांसपेशी थकान से सीधे जुड़े तंत्रों का वर्णन करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणत्याही व्यक्तीला मांसपेशी थकवा जाणवत असेल, तर खालीलपैकी कोणते त्याचे सर्वात शक्य कारण असू शकते?",
+          "choices": [
+            "एक्टिन फाइलामेंट्स अस्थायीपणे छोटे होतात",
+            "मायोसिन फाइलामेंट्स एक्टिनशी बांधण्याच्या क्षमतेचे नष्ट होते",
+            "सॅर्कोप्लाझ्मिक रेटिक्युलममधून कॅल्शियम आयनांचे बाहेर येणे अडथळा येते",
+            "मायोसिन हेडमधील एटीपीएज अॅक्टिव्हिटी पूर्णपणे अक्षम होते"
+          ],
+          "solution": "मांसपेशी थकवा सामान्यतः सॅर्कोप्लाझ्मिक रेटिक्युलममधून कॅल्शियम आयनांचे बाहेर येणे अडथळा येण्यामुळे होतो, जे एक्टिन आणि मायोसिनच्या क्रॉस ब्रिज तयार करण्याच्या क्षमतेवर प्रभाव टाकते. इतर विकल्पांमध्ये वर्णन केलेल्या यंत्रणा मांसपेशी थकव्याशी सीधा संबंध नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the role of actin filaments in fatigue",
+        "Misunderstands the role of myosin in fatigue",
+        null,
+        "Confuses the role of ATP in cross-bridge formation and detachment"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies impaired calcium release as the primary cause of muscle fatigue. The reasoning for the other options aligns with common misconceptions about actin, myosin, and ATP's role in muscle function.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 10,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 11,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 12,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why do red muscle fibers appear red and have more mitochondria compared to white muscle fibers?",
+      "choices": [
+        "Because they store more glycogen",
+        "Because they have a higher myoglobin content",
+        "Because they are used for quick movements",
+        "Because they are found in the limbs"
+      ],
+      "answerIndex": 1,
+      "solution": "Red muscle fibers contain a high amount of myoglobin, which is a red pigment that stores oxygen. This allows them to use oxygen for energy production, which is why they have more mitochondria. The other options are incorrect because glycogen is not the reason for the red color, quick movements are associated with white fibers, and both fiber types can be found in the limbs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "लाल मांसल तंतु क्यों लाल दिखाई देते हैं और श्वेत मांसल तंतुओं की तुलना में अधिक माइटोकॉन्ड्रिया रखते हैं?",
+          "choices": [
+            "क्योंकि वे अधिक ग्लाइकोजन संग्रहित करते हैं",
+            "क्योंकि उनमें मायोग्लोबिन की मात्रा अधिक होती है",
+            "क्योंकि वे तेज गतियों के लिए उपयोग किए जाते हैं",
+            "क्योंकि वे बाजू में पाए जाते हैं"
+          ],
+          "solution": "लाल मांसल तंतुओं में मायोग्लोबिन की अधिक मात्रा होती है, जो ऑक्सीजन को संग्रहित करने वाला लाल वर्णक होता है। इसके कारण वे ऑक्सीजन का उपयोग ऊर्जा उत्पादन के लिए कर सकते हैं, जिसके कारण उनमें अधिक माइटोकॉन्ड्रिया होते हैं। अन्य विकल्प गलत हैं क्योंकि ग्लाइकोजन लाल रंग के लिए कारण नहीं है, तेज गतियां श्वेत तंतुओं से जुड़ी हुई हैं, और दोनों प्रकार के तंतु बाजू में पाए जा सकते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "लाल मांसपेशी तारे का लाल दिखाई देते हैं और सफेद मांसपेशी तारों की तुलना में अधिक माइटोकॉन्ड्रिया क्यों होते हैं?",
+          "choices": [
+            "क्योंकि वे अधिक ग्लाइकोजन संग्रहीत करते हैं",
+            "क्योंकि उनमें मायोग्लोबिन की अधिक मात्रा होती है",
+            "क्योंकि वे तेज गतियों के लिए उपयोग किए जाते हैं",
+            "क्योंकि वे बाजू में पाए जाते हैं"
+          ],
+          "solution": "लाल मांसपेशी तारे में मायोग्लोबिन की अधिक मात्रा होती है, जो ऑक्सीजन को संग्रहीत करने वाला लाल वर्णक होता है. इसके कारण वे ऊर्जा उत्पादन के लिए ऑक्सीजन का उपयोग कर सकते हैं, जिसके कारण उनमें अधिक माइटोकॉन्ड्रिया होते हैं. अन्य विकल्प गलत हैं क्योंकि ग्लाइकोजन लाल रंग के लिए कारण नहीं है, तेज गतियां सफेद तारों से जुड़ी हुई हैं, और दोनों प्रकार की तारे बाजू में पाई जा सकती हैं.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of glycogen with the color of muscle fibers",
+        null,
+        "Misunderstands the role of mitochondria in energy production",
+        "Incorrectly associates red fibers with quick movements"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies myoglobin as the reason for the red color and the higher mitochondrial count in red muscle fibers. The reasoning for the other options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a person has a condition that prevents the formation of synovial fluid in the joints, which of the following would most likely occur?",
+      "choices": [
+        "Increased joint mobility",
+        "Reduced joint mobility",
+        "No effect on joint movement",
+        "Increased joint pain"
+      ],
+      "answerIndex": 1,
+      "solution": "Synovial fluid is essential for reducing friction between the articulating surfaces of synovial joints. Without it, movement becomes difficult and painful. This would reduce joint mobility, not increase it. There would be an effect on joint movement, and increased joint pain is a symptom, not the most direct result. Hence, the correct answer is reduced joint mobility.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी व्यक्ति के पास एक ऐसी स्थिति है जो संयोजी द्रव के बनने से रोकती है, तो निम्नलिखित में से कौन-सा सबसे अधिक संभावित घटित होगा?",
+          "choices": [
+            "बढ़ा हुआ संयोजी गतिशीलता",
+            "कम हुई संयोजी गतिशीलता",
+            "संयोजी गति पर कोई प्रभाव नहीं",
+            "बढ़ा हुआ संयोजी दर्द"
+          ],
+          "solution": "संयोजी द्रव संयोजी जोड़ों के संयोजी सतहों के बीच घर्षण को कम करने के लिए आवश्यक होता है। इसके बिना गति कठिन और दर्दनाक हो जाती है। इससे संयोजी गतिशीलता कम हो जाएगी, न कि बढ़ेगी। गति पर कोई प्रभाव नहीं होगा, और बढ़ा हुआ संयोजी दर्द लक्षण है, न कि सबसे सीधा परिणाम। इसलिए सही उत्तर कम हुई संयोजी गतिशीलता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोणत्याही व्यक्तीला संधिजांच्या अवयवांमध्ये सिनोवियल द्रव तयार होऊ शकत नाही, तर खालीलपैकी कोणते घडू शकते?",
+          "choices": [
+            "वाढलेली संधि गतिशीलता",
+            "कमी झालेली संधि गतिशीलता",
+            "संधि गतिशीलतेवर कोणताही परिणाम नाही",
+            "वाढलेली संधि वेदना"
+          ],
+          "solution": "सिनोवियल द्रव हे सिनोवियल संधीच्या अवयवांमधील घर्षण कमी करण्यासाठी आवश्यक आहे. त्याशिवाय, गती कठीण आणि वेदनादायक होते. हे संधि गतिशीलता कमी करेल, नाहीतर वाढवेल. संधि गतिशीलतेवर परिणाम होईल आणि वाढलेली संधि वेदना लक्षण आहे, परंतु सर्वात लक्षणीय परिणाम नाही. म्हणून, योग्य उत्तर कमी झालेली संधि गतिशीलता आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that lack of synovial fluid increases mobility",
+        null,
+        "Thinks there is no effect on joint movement",
+        "Confuses increased pain with the direct effect of lack of synovial fluid"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that synovial fluid reduces friction and that its absence leads to reduced joint mobility. The reasoning aligns with the correct answer and the misconceptions listed for the distractors.",
+      "sources": [
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        },
+        {
+          "document": "ncert/11/biology/kebo117.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 17",
+            "HAPTER"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T04:52:57.446Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1690,6 +1690,926 @@
       "generatedAt": "2026-10-21T06:53:13.585Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following defines the difference between the mean temperature of the warmest and the coldest months?",
+      "choices": [
+        "Annual range of temperature",
+        "Daily range of temperature",
+        "Monthly range of temperature",
+        "Seasonal range of temperature"
+      ],
+      "answerIndex": 0,
+      "solution": "The annual range of temperature is defined as the difference between the mean temperature of the warmest and the coldest months. The daily range refers to temperature changes within a single day, the monthly range compares temperatures across different months, and the seasonal range involves broader time periods, not specifically the warmest and coldest months.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गर्मतम और शीतलतम महीनों के औसत तापमान के बीच अंतर को परिभाषित करता है?",
+          "choices": [
+            "वार्षिक तापमान परास",
+            "दैनिक तापमान परास",
+            "मासिक तापमान परास",
+            "musim तापमान परास"
+          ],
+          "solution": "वार्षिक तापमान परास की परिभाषा गर्मतम और शीतलतम महीनों के औसत तापमान के बीच अंतर होता है। दैनिक परास एक दिन के भीतर तापमान परिवर्तन को संदर्भित करता है, मासिक परास विभिन्न महीनों के तापमान की तुलना करता है, और मौसमी परास व्यापक समय अवधि को शामिल करता है, विशेष रूप से गर्मतम और शीतलतम महीनों के बजाय।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, with correct terminology and logical structure. The only issue is a typo in option (4) where 'musim' (a Malay/Indonesian word for 'season') appears instead of the correct Hindi word 'मौसमी'. This is a minor error but affects the clarity of the option.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते उष्णतेच्या सरासरी तापमानाच्या उबदार आणि थंड वार्षिक महिन्यांमधील फरकाचे वर्णन करते?",
+          "choices": [
+            "वार्षिक तापमान विस्तार",
+            "दैनिक तापमान विस्तार",
+            "मासिक तापमान विस्तार",
+            "हंगामी तापमान विस्तार"
+          ],
+          "solution": "वार्षिक तापमान विस्तार म्हणजे उबदार आणि थंड वार्षिक महिन्यांच्या सरासरी तापमानाचा फरक आहे. दैनिक विस्तार एका दिवसातील तापमान बदलांचा संदर्भ देतो, मासिक विस्तार महिन्यांमधील तापमानाच्या तुलनेचा आणि हंगामी विस्तार विस्तृत कालावधींचा आहे, विशेषतः उबदार आणि थंड महिन्यांच्या तुलनेचा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses annual range with daily range",
+        "Confuses annual range with monthly range",
+        "Confuses annual range with seasonal range"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies the annual range of temperature as the difference between the mean temperatures of the warmest and coldest months. The distractors reflect common misconceptions about temperature ranges, and the solution is accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "The atmosphere is mainly heated by:",
+      "choices": [
+        "Short wave solar radiation",
+        "Reflected solar radiation",
+        "Long wave terrestrial radiation",
+        "Scattered solar radiation"
+      ],
+      "answerIndex": 2,
+      "solution": "Long wave terrestrial radiation is the correct answer because the Earth's surface absorbs solar radiation and then emits it as heat in the form of long wave radiation, which warms the atmosphere. Reflected solar radiation, scattered solar radiation, and short wave solar radiation do not contribute significantly to atmospheric heating as they are either reflected back into space or do not carry enough heat to warm the air effectively.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "वायुमंडल मुख्य रूप से गर्म किया जाता है:",
+          "choices": [
+            "लघु तरंग वाली सौर विकिरण",
+            "परावर्तित सौर विकिरण",
+            "दीर्घ तरंग वाली भू-विकिरण",
+            "किरण बिखरित सौर विकिरण"
+          ],
+          "solution": "दीर्घ तरंग वाली भू-विकिरण सही उत्तर है क्योंकि पृथ्वी की सतह सौर विकिरण को अवशोषित करती है और फिर इसे लंबी तरंग वाले विकिरण के रूप में गर्मी के रूप में उत्सर्जित करती है, जो वायुमंडल को गर्म करता है। परावर्तित सौर विकिरण, किरण बिखरित सौर विकिरण और लघु तरंग वाली सौर विकिरण वायुमंडल के गर्म होने में महत्वपूर्ण योगदान नहीं देते क्योंकि वे या तो अंतरिक्ष में वापस परावर्तित हो जाते हैं या वे हवा को अपर्याप्त गर्मी ले जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "हवामान खालीलपैकी कोणत्याच्या विकिरणामुळे मुख्यतः गरम होते?",
+          "choices": [
+            "टूंबक सूर्य विकिरण",
+            "परावर्तित सूर्य विकिरण",
+            "लांब तरंग भूमी विकिरण",
+            "प्रकीर्ण सूर्य विकिरण"
+          ],
+          "solution": "लांब तरंग भूमी विकिरण हे बरोबर उत्तर आहे कारण पृथ्वीच्या सतहने सूर्य विकिरण शोषून घेतल्यानंतर ती ती लांब तरंग विकिरणाच्या रूपात उष्णता म्हणून बाहेर काढते, जी हवामान गरम करते. परावर्तित सूर्य विकिरण, प्रकीर्ण सूर्य विकिरण आणि टूंबक सूर्य विकिरण हे हवामान गरम होण्यास खूप योगदान देत नाहीत कारण ते खालील वातावरणातून परावर्तित केले जातात किंवा त्यांना हवेला उष्णता देण्यासाठी पुरेसे उष्णता नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with textbook usage.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to incoming solar radiation",
+        "Incorrectly identifies reflected radiation as the main source",
+        null,
+        "Misunderstands the role of scattering in heating"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Long wave terrestrial radiation), as the atmosphere is primarily heated by radiation emitted from the Earth's surface, not by incoming solar radiation or scattering. The author's reasoning aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the process where the Earth radiates heat back into space?",
+      "choices": [
+        "The Earth absorbs heat and stores it permanently",
+        "The Earth reflects all the heat it receives",
+        "The Earth radiates heat in the form of long waves",
+        "The Earth converts heat into light energy"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the Earth radiates heat in the form of long waves. This occurs because the Earth emits infrared radiation, which is a type of long-wave electromagnetic radiation. The other options are incorrect because the Earth does not store heat permanently, does not reflect all heat, and does not convert heat into light energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा प्रक्रिया का सबसे अच्छा वर्णन करता है जहां पृथ्वी अपना ऊष्मा अंतरिक्ष में वापस विकरित करती है?",
+          "choices": [
+            "पृथ्वी ऊष्मा को अवशोषित करती है और इसे स्थायी रूप से संग्रहीत कर लेती है",
+            "पृथ्वी अपने द्वारा प्राप्त सभी ऊष्मा को परावर्तित कर देती है",
+            "पृथ्वी लंबी तरंगों के रूप में ऊष्मा विकरित करती है",
+            "पृथ्वी ऊष्मा को प्रकाश ऊर्जा में परिवर्तित कर देती है"
+          ],
+          "solution": "सही उत्तर यह है कि पृथ्वी लंबी तरंगों के रूप में ऊष्मा विकरित करती है। यह इसलिए होता है क्योंकि पृथ्वी अवरक्त विकिरण उत्सर्जित करती है, जो एक प्रकार का लंबी तरंग विद्युत चुम्बकीय विकिरण है। अन्य विकल्प गलत हैं क्योंकि पृथ्वी ऊष्मा को स्थायी रूप से संग्रहीत नहीं करती है, सभी ऊष्मा को परावर्तित नहीं करती है और ऊष्मा को प्रकाश ऊर्जा में परिवर्तित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate scientific terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वाक्य पृथ्वी अंतरिक्षात उष्णता परत प्रक्षेपित करण्याच्या प्रक्रियेचे उत्तम वर्णन करते?",
+          "choices": [
+            "पृथ्वी उष्णता शोषून ती स्थायीपणे साठवते",
+            "पृथ्वी ज्या उष्णतेचा अंतरिक्षात प्रतिबिंबित करते",
+            "पृथ्वी लांब तरंगांच्या रूपात उष्णता प्रक्षेपित करते",
+            "पृथ्वी उष्णता प्रकाश ऊर्जेमध्ये रूपांतरित करते"
+          ],
+          "solution": "पृथ्वी लांब तरंगांच्या रूपात उष्णता प्रक्षेपित करते. हे घडते कारण पृथ्वी अतिनील विकिरण उत्सर्जित करते, जे लांब-तरंग विद्युत चुंबकीय विकिरणाचा एक प्रकार आहे. इतर विकल्प अयोग्य आहेत कारण पृथ्वी उष्णता स्थायीपणे साठवत नाही, तिने सर्व उष्णतेचा प्रतिबिंबित करत नाही आणि उष्णता प्रकाश ऊर्जेमध्ये रूपांतरित करत नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 3) is in the same position as in the English version. All distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the process of heat retention with radiation",
+        "Incorrectly assumes the Earth reflects all heat",
+        null,
+        "A student might confuse heat radiation with visible light emission, thinking that heat is transformed into light rather than infrared radiation."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as the Earth radiates heat in the form of long-wave radiation. The other options represent common misconceptions about heat transfer and energy conversion.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used for the amount of solar radiation reflected by the Earth?",
+      "choices": [
+        "Albedo",
+        "Insolation",
+        "Convection",
+        "Latent heat"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is Albedo. Albedo refers to the measure of how much solar radiation is reflected by a surface, such as the Earth. Insolation is the incoming solar radiation, convection is the transfer of heat through fluids, and latent heat is the energy involved in phase changes of water.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पृथ्वी द्वारा परावर्तित सौर विकिरण की मात्रा के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "अल्बेडो",
+            "इंसोलेशन",
+            "संवहन",
+            "गुप्त ऊष्मा"
+          ],
+          "solution": "सही उत्तर अल्बेडो है। अल्बेडो किसी सतह, जैसे पृथ्वी द्वारा परावर्तित सौर विकिरण के माप को संदर्भित करता है। इंसोलेशन सौर विकिरण के आगमन को कहते हैं, संवहन तरल पदार्थों के माध्यम से ऊष्मा के स्थानांतरण को कहते हैं और गुप्त ऊष्मा जल के चरण परिवर्तन में शामिल ऊर्जा होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi equivalents for scientific terms. The structure and meaning match the original English question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "भूमीने परावर्तित केलेल्या सौर विकिरणाच्या प्रमाणासाठी वापरलेला शब्द कोणता आहे?",
+          "choices": [
+            "अल्बिडो",
+            "इन्सोलेशन",
+            "कंवेक्शन",
+            "लॅटेंट हीट"
+          ],
+          "solution": "योग्य उत्तर अल्बिडो आहे. अल्बिडो हा एखाद्या पृष्ठभागाने (जसे की भूमी) परावर्तित केलेल्या सौर विकिरणाच्या मापनासाठी वापरला जातो. इन्सोलेशन हा येणारा सौर विकिरण आहे, कंवेक्शन हा द्रव्यामधून ऊष्मा प्रसारित करण्याचा प्रकार आहे आणि लॅटेंट हीट हा पाण्याच्या फेज बदलांमध्ये संलग्न ऊर्जा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate use of Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses insolation with reflected radiation",
+        "Selects a process of heat transfer instead of reflection",
+        "Chooses a term related to evaporation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following factors is primarily responsible for the temperature variation between the equator and the poles?",
+      "choices": [
+        "Altitude",
+        "Distance from the sea",
+        "Air-mass circulation",
+        "Latitude"
+      ],
+      "answerIndex": 3,
+      "solution": "Latitude is the primary factor because areas near the equator receive more direct sunlight, leading to higher temperatures, while areas near the poles receive less direct sunlight, resulting in lower temperatures. Altitude affects temperature, but it does not explain the large-scale difference between the equator and the poles. Distance from the sea and air-mass circulation influence local weather patterns but do not account for the overall temperature gradient from the equator to the poles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कारक भूमध्य रेखा और ध्रुवों के बीच तापमान भिन्नता के लिए मुख्य रूप से उत्तरदायी है?",
+          "choices": [
+            "ऊंचाई",
+            "समुद्र से दूरी",
+            "हवा-द्रव्य चक्रण",
+            "अक्षांश"
+          ],
+          "solution": "अक्षांश मुख्य कारक है क्योंकि भूमध्य रेखा के पास के क्षेत्र अधिक सीधी सूर्य किरणों के कारण उच्च तापमान प्राप्त करते हैं, जबकि ध्रुवों के पास के क्षेत्र कम सीधी सूर्य किरणों के कारण कम तापमान प्राप्त करते हैं। ऊंचाई तापमान पर प्रभाव डालती है, लेकिन यह भूमध्य रेखा और ध्रुवों के बीच बड़े पैमाने पर अंतर की व्याख्या नहीं करती है। समुद्र से दूरी और हवा-द्रव्य चक्रण स्थानीय मौसम पैटर्न के प्रभाव में होते हैं लेकिन भूमध्य रेखा से ध्रुवों तक तापमान पर अंतर की व्याख्या नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate geographical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता कारक भूमध्यरेखेच्या आणि ध्रुवांच्या तापमान विचलनासाठी मुख्यतः जबाबदार आहे?",
+          "choices": [
+            "उंची",
+            "समुद्रापासून अंतर",
+            "हवामान-द्रव्य परिसंचरण",
+            "रेखांश"
+          ],
+          "solution": "रेखांश हा मुख्य कारक आहे कारण भूमध्यरेखेजवळच्या भागांना अधिक थर्मल प्रकाश मिळतो, ज्यामुळे उच्च तापमान असतो, तर ध्रुवांजवळच्या भागांना कमी थर्मल प्रकाश मिळतो, ज्यामुळे कमी तापमान असतो. उंची तापमानावर प्रभाव टाकते, परंतु भूमध्यरेखेच्या आणि ध्रुवांच्या मध्ये विशाल तापमान फरक स्पष्टीकरण देत नाही. समुद्रापासून अंतर आणि हवामान-द्रव्य परिसंचरण तापमानाच्या स्थानिक वातावरणावर प्रभाव टाकतात परंतु भूमध्यरेखेपासून ध्रुवांपर्यंत तापमान ग्रेडिएंटचे समग्र स्पष्टीकरण देत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses altitude with latitude",
+        "Confuses the effect of distance from the sea with the main factor",
+        "Misunderstands the role of air-mass circulation",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3 (Latitude), as the passage correctly identifies latitude as the primary factor affecting temperature variation between the equator and the poles. The other options are correctly identified as incorrect, with plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In which of the following months is the daily range of temperature likely to be the highest?",
+      "choices": [
+        "January",
+        "May",
+        "July",
+        "October"
+      ],
+      "answerIndex": 1,
+      "solution": "May is likely to have the highest daily temperature range because it typically experiences significant temperature differences between day and night due to its transitional climate. January is generally colder with less variation, July is usually hotter but with more stable temperatures, and October tends to have milder conditions with smaller temperature fluctuations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस महीने में दैनिक तापमान के अंतर की संभावना सबसे अधिक होती है?",
+          "choices": [
+            "जनवरी",
+            "मई",
+            "जुलाई",
+            "अक्टूबर"
+          ],
+          "solution": "मई के दैनिक तापमान के अंतर की संभावना सबसे अधिक होती है क्योंकि यह स्थिति तापमान में दिन और रात के बीच महत्वपूर्ण अंतर के कारण होता है। जनवरी आमतौर पर ठंडा होता है और तापमान में कम भिन्नता होती है, जून आमतौर पर गर्म होता है लेकिन तापमान में अधिक स्थिर होता है, और अक्टूबर के पास आमतौर पर मध्यम स्थिति होती है जिसमें तापमान में कम भिन्नता होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. The solution correctly identifies May as the answer, and the distractors remain incorrect. All terms used are standard in Hindi educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील वार्षिक महिन्यांपैकी कोणत्या महिन्यात दैनिक तापमानाचा फरक उच्च असण्याची शक्यता आहे?",
+          "choices": [
+            "जानेवारी",
+            "मे",
+            "जुलै",
+            "ऑक्टोबर"
+          ],
+          "solution": "मे महिन्यात दैनिक तापमानाचा फरक उच्च असण्याची शक्यता आहे कारण त्या महिन्यात दिवस आणि रात्रीत तापमानात मोठ्या फरक असतात कारण त्याचा स्थितिस्थापक जलवायू असतो. जानेवारी खूप थंड असते आणि तापमानात कमी फरक असतो, जुलै सामान्यतः उबदार असतो परंतु तापमान स्थिर असते आणि ऑक्टोबर थंड असतो आणि तापमानात लहान फरक असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for climate and temperature.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a month with lower temperature variation",
+        null,
+        "Chooses a month with average temperature variation",
+        "Chooses a month with lower temperature variation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is May (option 1), as it typically has the highest daily temperature range due to the transition from winter to summer, leading to greater diurnal temperature variation. The reasoning in the solution is sound and aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the Earth's albedo were to increase significantly, what would be the most likely effect on the planet's temperature?",
+      "choices": [
+        "It would increase the amount of heat absorbed by the Earth",
+        "It would increase the amount of heat radiated back to space",
+        "It would reduce the amount of heat absorbed by the atmosphere",
+        "It would reduce the amount of heat reflected by the Earth"
+      ],
+      "answerIndex": 1,
+      "solution": "Albedo refers to the amount of radiation reflected by the Earth. If the albedo increases, more heat would be reflected back to space, which would reduce the amount of heat absorbed by the Earth. This would likely lead to a cooling effect. The other options contradict the definition of albedo or misinterpret its effect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पृथ्वी के एल्बिडो में बहुत अधिक वृद्धि हो जाए, तो ग्रह के तापमान पर सबसे संभावित प्रभाव क्या होगा?",
+          "choices": [
+            "यह पृथ्वी द्वारा अवशोषित ऊष्मा की मात्रा बढ़ाएगा",
+            "यह अंतरिक्ष में वापस विकीर्णित ऊष्मा की मात्रा बढ़ाएगा",
+            "यह वायुमंडल द्वारा अवशोषित ऊष्मा की मात्रा कम कर देगा",
+            "यह पृथ्वी द्वारा वापस परावर्तित ऊष्मा की मात्रा कम कर देगा"
+          ],
+          "solution": "एल्बिडो का अर्थ पृथ्वी द्वारा परावर्तित विकिरण की मात्रा होती है। यदि एल्बिडो बढ़ जाता है, तो अधिक ऊष्मा अंतरिक्ष में वापस परावर्तित हो जाएगी, जो पृथ्वी द्वारा अवशोषित ऊष्मा की मात्रा कम कर देगी। इसके परिणामस्वरूप शीतलन का प्रभाव हो सकता है। अन्य विकल्प एल्बिडो की परिभाषा के विरुद्ध हैं या इसके प्रभाव की गलत व्याख्या करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पृथ्वीच्या एल्बिडो वाढल्यास, ग्रहाच्या तापमानावर सर्वात शक्य असलेला परिणाम काय असेल?",
+          "choices": [
+            "ते पृथ्वी द्वारे शोषल्या जाणार्‍या ऊष्मा चिकित्सेची रक्कम वाढवील",
+            "ते अंतरिक्षात फिरवल्या जाणार्‍या ऊष्मा चिकित्सेची रक्कम वाढवील",
+            "ते वातावरणाद्वारे शोषल्या जाणार्‍या ऊष्मा चिकित्सेची रक्कम कमी करील",
+            "ते पृथ्वीद्वारे परावर्तित ऊष्मा चिकित्सेची रक्कम कमी करील"
+          ],
+          "solution": "एल्बिडो म्हणजे पृथ्वी द्वारे परावर्तित ऊर्जेची रक्कम आहे. जर एल्बिडो वाढला, तर अधिक ऊष्मा अंतरिक्षात परावर्तित होईल, जे पृथ्वी द्वारे शोषल्या जाणार्‍या ऊष्मा चिकित्सेची रक्कम कमी करेल. हे शीतलता परिणामाकडे नेईल. इतर विकल्प एल्बिडोच्या व्याख्येला विरोधी असतात किंवा त्याच्या परिणामाचे चुकीचे अर्थ देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'एल्बिडो' (albedo) are correctly used as per Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses reflection with absorption",
+        null,
+        "Misunderstands the effect of higher albedo",
+        "Believes the atmosphere absorbs more heat with higher albedo"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that increased albedo means more solar radiation is reflected, leading to less heat absorption. The reasoning aligns with the scientific understanding of albedo and its effect on Earth's temperature.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following best describes the effect of ocean currents on temperature distribution?",
+      "choices": [
+        "They cause isotherms to bend towards the equator",
+        "They make the temperature more uniform across latitudes",
+        "They increase temperature variation in coastal areas",
+        "They have no effect on temperature distribution"
+      ],
+      "answerIndex": 1,
+      "solution": "Ocean currents redistribute heat around the globe, which helps to make temperature patterns more uniform across different latitudes. Warm currents carry heat from the equator toward the poles, while cold currents bring cooler water from the poles toward the equator. This process reduces extreme temperature differences between regions. The other options are incorrect because isotherms typically bend away from the equator near warm currents, temperature variation is generally reduced in coastal areas due to currents, and ocean currents have a significant effect on temperature distribution.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ज्वार-भाटा के तापमान वितरण पर प्रभाव का सबसे अच्छा वर्णन करता है?",
+          "choices": [
+            "वे समताप रेखाओं को भूमध्य रेखा की ओर मुड़ा देते हैं",
+            "वे अक्षांशों के आसपास तापमान को अधिक समान बना देते हैं",
+            "वे तटीय क्षेत्रों में तापमान भिन्नता को बढ़ा देते हैं",
+            "वे तापमान वितरण पर कोई प्रभाव नहीं डालते"
+          ],
+          "solution": "ज्वार-भाटा ग्लोब पर ऊष्मा के पुनर्वितरण में सहायता करते हैं, जो विभिन्न अक्षांशों पर तापमान पैटर्न को अधिक समान बनाने में मदद करता है। गर्म ज्वार-भाटा भूमध्य रेखा से ध्रुवों तक ऊष्मा ले जाते हैं, जबकि ठंडे ज्वार-भाटा ध्रुवों से भूमध्य रेखा की ओर ठंडा पानी ले जाते हैं। इस प्रक्रिया से क्षेत्रों के बीच चरम तापमान अंतर कम हो जाते हैं। अन्य विकल्प गलत हैं क्योंकि समताप रेखाएं गर्म ज्वार-भाटा के पास भूमध्य रेखा से दूर मुड़ जाती हैं, तटीय क्षेत्रों में तापमान भिन्नता आमतौर पर ज्वार-भाटा के कारण कम हो जाती है, और ज्वार-भाटा तापमान वितरण पर महत्वपूर्ण प्रभाव डालते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the English original in meaning, technical terms, and structure. The correct answer remains option (1), and all distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते उतारा वर्तमानाच्या तापमान वितरणावरील प्रभावाचे उत्तम वर्णन करते?",
+          "choices": [
+            "ते तापमान वर्तमानांच्या वाढीस जागा देतात",
+            "ते अक्षांशांमध्ये तापमान अधिक समान करतात",
+            "ते तटीय क्षेत्रांमध्ये तापमान विस्तार वाढवतात",
+            "त्यांना तापमान वितरणावर कोणताही प्रभाव नसतो"
+          ],
+          "solution": "उतारा वर्तमान जगात ऊष्मा पुन्हा वितरित करतात, जे विविध अक्षांशांवर तापमान पैटर्न अधिक समान करण्यास मदत करतात. उष्ण करंट भूमध्यरेखेपासून ध्रुवांकडे ऊष्मा वाहतात, तर थंड करंट ध्रुवांपासून भूमध्यरेखेकडे थंड पाणी वाहतात. हा प्रक्रिया क्षेत्रांमध्ये अतिशय तापमान फरक कमी करते. इतर विकल्प अयोग्य आहेत कारण उष्ण करंट जवळ तापमान वर्तमानांचे वाढीस जागा देतात, तटीय क्षेत्रांमध्ये तापमान विस्तार सामान्यतः करंटमुळे कमी होतो, आणि उतारा वर्तमान तापमान वितरणावर महत्त्वपूर्ण प्रभाव टाकतात.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi terminology for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly describes the direction of isotherm bending",
+        null,
+        "Misunderstands the role of ocean currents in temperature",
+        "Incorrectly assumes that currents increase temperature variation"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as ocean currents help distribute heat and make temperature more uniform across latitudes. The author's reasoning aligns with this, and the distractors reflect common misconceptions about the role of ocean currents.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a place has a high annual range of temperature, what can be inferred about its location?",
+      "choices": [
+        "It is located in a tropical region",
+        "It is located in a temperate region",
+        "It is located near the equator",
+        "It is located in a polar region"
+      ],
+      "answerIndex": 1,
+      "solution": "A high annual range of temperature is typically found in temperate regions, where there is a significant difference between summer and winter temperatures. The other options describe regions with lower temperature ranges, such as tropical or polar areas.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई स्थान उच्च वार्षिक तापमान परास वाला है, तो इसकी स्थिति के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह उष्णकटिबंधीय क्षेत्र में स्थित है",
+            "यह मध्य अक्षांश में स्थित है",
+            "यह भूमध्य रेखा के पास स्थित है",
+            "यह ध्रुवीय क्षेत्र में स्थित है"
+          ],
+          "solution": "उच्च वार्षिक तापमान परास आमतौर पर मध्य अक्षांश क्षेत्रों में पाया जाता है, जहां गर्मी और सर्दी के तापमान में एक महत्वपूर्ण अंतर होता है। अन्य विकल्प उष्णकटिबंधीय या ध्रुवीय क्षेत्रों को दर्शाते हैं, जहां तापमान परास कम होता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian geography textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका ठिकाणाच्या वार्षिक तापमानाच्या विस्ताराचे उच्च असल्यास, त्याच्या स्थानाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते उष्णकटिबंधीय प्रदेशात आहे",
+            "ते उपोष्णकटिबंधीय प्रदेशात आहे",
+            "ते समान्य रेखेजवळ आहे",
+            "ते ध्रुवीय प्रदेशात आहे"
+          ],
+          "solution": "उच्च वार्षिक तापमान विस्तार उपोष्णकटिबंधीय प्रदेशात सामान्यतः आढळतो, जेथे उन्हाळा आणि हिवाळा दरम्यान तापमानात मोठा फरक असतो. इतर विकल्पांमध्ये उष्णकटिबंधीय किंवा ध्रुवीय क्षेत्रांसारख्या क्षेत्रांमध्ये कमी तापमान विस्तार असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "tropical regions have low annual temperature ranges",
+        null,
+        "equatorial regions have very little seasonal variation",
+        "polar regions have low annual temperature ranges"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as temperate regions indeed experience a high annual temperature range. The author's reasoning aligns with standard geographical knowledge, and the distractors reflect common misconceptions about temperature variation in different climatic zones.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is the annual range of temperature high in the Siberian plains?",
+      "choices": [
+        "Due to the presence of warm ocean currents",
+        "Due to the high altitude of the region",
+        "Due to the lack of moderating influence from the ocean",
+        "Due to the high amount of vegetation cover"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is due to the lack of moderating influence from the ocean, which leads to extreme temperature variations between summer and winter. Warm ocean currents do not affect Siberia significantly, high altitude would not cause such a large temperature range, and dense vegetation would help moderate temperatures rather than increase them.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "साइबेरियन मैदान में वार्षिक तापमान परास अधिक क्यों होता है?",
+          "choices": [
+            "गर्म महासागरीय धाराओं की उपस्थिति के कारण",
+            "क्षेत्र की उच्च ऊंचाई के कारण",
+            "महासागर के संशोधक प्रभाव की अनुपस्थिति के कारण",
+            "उच्च मात्रा में वनस्पति के आच्छादन के कारण"
+          ],
+          "solution": "सही उत्तर महासागर के संशोधक प्रभाव की अनुपस्थिति के कारण है, जिसके कारण गर्मी और सर्दी में तापमान में चरम अंतर होता है। गर्म महासागरीय धाराएं साइबेरिया पर निर्णायक रूप से प्रभाव नहीं डालती हैं, उच्च ऊंचाई ऐसा बड़ा तापमान परास उत्पन्न नहीं कर सकती है, और घना वनस्पति आच्छादन तापमान को बढ़ाने के बजाय नियंत्रित करने में मदद करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "साइबेरियन मैदानात वार्षिक तापमान विस्तार उंच का असतो?",
+          "choices": [
+            "उष्ण समुद्र धारांच्या उपस्थितीमुळे",
+            "या प्रदेशाच्या उंचीमुळे",
+            "समुद्राच्या समतोल प्रभावाच्या अभावामुळे",
+            "उच्च पानांच्या वनस्पतीच्या विस्तारामुळे"
+          ],
+          "solution": "उत्तम उत्तर समुद्राच्या समतोल प्रभावाच्या अभावामुळे आहे, जे उन्हाळ्यात आणि हिवाळ्यात तापमानात चरम बदल घडवून आणते. उष्ण समुद्र धारांचा साइबेरियावर मोठा प्रभाव नसतो, उंची अशा मोठ्या तापमान विस्ताराच्या कारणाची नसते आणि घन वनस्पती तापमानाला समतोल करण्याच्या बरोबरीच वाढविण्याची नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for geographical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly attributes the range to ocean currents",
+        "Misunderstands the role of altitude in temperature",
+        null,
+        "Incorrectly assumes vegetation affects temperature range"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the lack of oceanic influence leads to extreme temperature variations. The other options represent common misconceptions about temperature regulation.",
+      "sources": [
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        },
+        {
+          "document": "ncert/11/geography/kegy208.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8",
+            "EAT ALANCE AND EMPERATURE"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-15T13:05:18.380Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

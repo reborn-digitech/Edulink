@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T21:08:57.679Z",
+  "generatedAt": "2026-11-07T09:09:41.124Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -852,6 +852,830 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T10:18:02.875Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for a line that divides an angle into two equal parts?",
+      "choices": [
+        "Angle bisector",
+        "Perpendicular bisector",
+        "Median",
+        "Altitude"
+      ],
+      "answerIndex": 0,
+      "solution": "An angle bisector is the term for a line that divides an angle into two equal parts. A perpendicular bisector divides a line segment into two equal parts and is perpendicular to it, a median connects a vertex of a triangle to the midpoint of the opposite side, and an altitude is a perpendicular line from a vertex to the opposite side.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोण को दो समान भागों में विभाजित करने वाली रेखा के लिए क्या शब्द है?",
+          "choices": [
+            "कोण द्विभाजक",
+            "लंब द्विभाजक",
+            "माध्यिका",
+            "ऊंचाई"
+          ],
+          "solution": "कोण द्विभाजक वह रेखा है जो कोण को दो समान भागों में विभाजित करती है। लंब द्विभाजक एक रेखा खंड को दो समान भागों में विभाजित करता है और इसके लंबवत होता है, माध्यिका त्रिभुज के एक शीर्ष को विपरीत भुजा के मध्य बिंदु से जोड़ती है, और ऊंचाई विपरीत भुजा पर शीर्ष से लंब रेखा होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All technical terms are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनाला दोन समान भागांमध्ये विभागणारा रेषा कोणत्या नावाने ओळखली जाते?",
+          "choices": [
+            "कोनाचा द्विभाजक",
+            "लंबद्विभाजक",
+            "मध्यगा",
+            "ऊंची"
+          ],
+          "solution": "कोनाचा द्विभाजक हा एखाद्या कोनाला दोन समान भागांमध्ये विभागणारा रेषेचा शब्द आहे. लंबद्विभाजक रेषा एखाद्या रेषाखंडाला दोन समान भागांमध्ये विभागते आणि त्याला लंब असते, मध्यगा त्रिकोणाच्या शिरोबिंदूला विरुद्ध बाजूच्या मध्यबिंदूला जोडते आणि ऊंची हा शिरोबिंदूपासून विरुद्ध बाजूवर लंब रेषा आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and maintains the correct terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses angle bisector with perpendicular bisector",
+        "Confuses angle bisector with median",
+        "Confuses angle bisector with altitude"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies 'angle bisector' as the correct term. The distractors are common misconceptions that students might have.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the construction of a right-angled triangle, what is the first step to be taken?",
+      "choices": [
+        "Draw the hypotenuse",
+        "Draw the base",
+        "Draw the right angle",
+        "Draw the other two sides"
+      ],
+      "answerIndex": 2,
+      "solution": "To construct a right-angled triangle, the first step is to draw the base, which is one of the sides forming the right angle. The right angle is then drawn at one end of the base. The other steps follow from this. The other options are incorrect because they represent later steps in the construction process.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज के निर्माण में, पहला कदम क्या होता है?",
+          "choices": [
+            "कर्ण खींचें",
+            "आधार खींचें",
+            "समकोण खींचें",
+            "अन्य दो भुजाएं खींचें"
+          ],
+          "solution": "एक समकोण त्रिभुज के निर्माण के लिए, पहला कदम आधार खींचना होता है, जो समकोण बनाने वाली भुजाओं में से एक होती है। आधार के एक सिरे पर समकोण खींचा जाता है। इसके बाद अन्य कदम इसी पर आधारित होते हैं। अन्य विकल्प गलत हैं क्योंकि ये निर्माण प्रक्रिया के बाद के कदम हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोण बनविण्याच्या बांधकामात, पहिला टप्पा काय असतो?",
+          "choices": [
+            "कर्ण रेखा काढा",
+            "आधार रेखा काढा",
+            "समकोन रेखा काढा",
+            "इतर दोन बाजू काढा"
+          ],
+          "solution": "समकोन त्रिकोण बनविण्यासाठी, पहिला टप्पा आधार रेखा काढणे असतो, जी समकोन बनविणाऱ्या दोन बाजूंपैकी एक असते. नंतर आधाराच्या एका छेदावर समकोन रेखा काढली जाते. नंतरचे टप्पे यावर अवलंबून असतात. इतर विकल्प चुकीचे आहेत कारण ते बांधकाम प्रक्रियेतील नंतरचे टप्पे दर्शवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the hypotenuse with the first step in the construction",
+        "Thinks that the base is the second step in the construction",
+        null,
+        "Confuses the right angle with the first step, thinking that it is drawn before the base is drawn, which is incorrect as the base is drawn first to establish the right angle later"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Draw the right angle) because constructing a right-angled triangle requires first establishing the right angle, which is formed by the base and the perpendicular. The author's reasoning is sound and aligns with standard geometric construction procedures.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a triangle, the sum of two angles is 120°. What is the measure of the third angle?",
+      "choices": [
+        "60°",
+        "90°",
+        "120°",
+        "150°"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the angles in a triangle is always 180°. If the sum of two angles is 120°, then the third angle must be 180° - 120° = 60°. The other options are incorrect because they do not match this calculation.",
+      "checkExpr": "180-120",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, दो कोणों का योग 120° है। तीसरे कोण का माप क्या है?",
+          "choices": [
+            "60°",
+            "90°",
+            "120°",
+            "150°"
+          ],
+          "solution": "एक त्रिभुज के कोणों का योग हमेशा 180° होता है। यदि दो कोणों का योग 120° है, तो तीसरा कोण 180° - 120° = 60° होना चाहिए। अन्य विकल्प गलत हैं क्योंकि ये इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात दोन कोनांची बेरीज 120° आहे. तिसरा कोन किती मापाचा असेल?",
+          "choices": [
+            "60°",
+            "90°",
+            "120°",
+            "150°"
+          ],
+          "solution": "त्रिकोणातील कोनांची बेरीज नेहमी 180° असते. जर दोन कोनांची बेरीज 120° असेल, तर तिसरा कोन 180° - 120° = 60° असेल. इतर विकल्प चुकीचे आहेत कारण ते या गणनेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the third angle must be a right angle because it's common to associate triangles with right angles",
+        "Confuses the sum of angles in a triangle with the sum of two angles given",
+        "Thinks the third angle is the same as the sum of the other two angles, which is incorrect as the total must be 180°"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and straightforward. The key is accurate, and the reasons for the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a triangle, if the angle bisectors of all three angles meet at a single point, what is this point called?",
+      "choices": [
+        "Circumcentre",
+        "Incentre",
+        "Centroid",
+        "Orthocentre"
+      ],
+      "answerIndex": 1,
+      "solution": "The point where the angle bisectors of a triangle meet is called the incentre because it is equidistant from all sides of the triangle. The circumcentre is formed by the intersection of perpendicular bisectors, the centroid by the intersection of medians, and the orthocentre by the intersection of altitudes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि तीनों कोणों के समद्विभाजक एक ही बिंदु पर मिलते हैं, तो इस बिंदु का क्या नाम है?",
+          "choices": [
+            "परिकेंद्र",
+            "अंतःकेंद्र",
+            "भारकेंद्र",
+            "लंबकेंद्र"
+          ],
+          "solution": "एक त्रिभुज के कोण समद्विभाजक जिस बिंदु पर मिलते हैं, उसे अंतःकेंद्र कहते हैं क्योंकि यह त्रिभुज के सभी भुजाओं से समान दूरी पर होता है। परिकेंद्र लंब समद्विभाजकों के प्रतिच्छेद बिंदु होता है, भारकेंद्र माध्यिकाओं के प्रतिच्छेद बिंदु होता है और लंबकेंद्र ऊंचाइयों के प्रतिच्छेद बिंदु होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Hindi technical terms used for geometric concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर तीनही कोनांच्या द्विभाजक एका बिंदूवर मिळतात, तर या बिंदूला काय म्हणतात?",
+          "choices": [
+            "परिकेंद्र",
+            "अंतर्केंद्र",
+            "गुरुत्वकेंद्र",
+            "लंबकेंद्र"
+          ],
+          "solution": "त्रिकोणाच्या कोनांच्या द्विभाजक एका बिंदूवर मिळतात त्याला अंतर्केंद्र म्हणतात कारण तो त्रिकोणाच्या सर्व बाजूंपासून समान अंतरावर असतो. परिकेंद्र हे लंबसमद्विभाजकांच्या छेदनबिंदूमुळे तयार होतो, गुरुत्वकेंद्र हे माध्यिकांच्या छेदनबिंदूमुळे तयार होतो आणि लंबकेंद्र हे लंबांच्या छेदनबिंदूमुळे तयार होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for geometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses incentre with circumcentre",
+        null,
+        "Confuses incentre with centroid",
+        "Confuses incentre with orthocentre"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is the Incentre, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In triangle ABC, if l(AB) = 5 cm, l(BC) = 6 cm, and l(AC) = 7 cm, can the triangle be constructed?",
+      "choices": [
+        "Yes, because the sum of any two sides is greater than the third",
+        "No, because the sum of any two sides is less than the third",
+        "No, because the sum of any two sides is equal to the third",
+        "No, because the data is insufficient"
+      ],
+      "answerIndex": 0,
+      "solution": "The triangle inequality theorem states that the sum of any two sides must be greater than the third side. For the given sides, 5 + 6 > 7, 6 + 7 > 5, and 5 + 7 > 6, so the triangle can be constructed. The correct answer is 'Yes, because the sum of any two sides is greater than the third'. The other options are incorrect because they either violate the triangle inequality or misinterpret the data.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिभुज ABC में, यदि l(AB) = 5 सेमी, l(BC) = 6 सेमी, और l(AC) = 7 सेमी है, तो क्या त्रिभुज का निर्माण किया जा सकता है?",
+          "choices": [
+            "हाँ, क्योंकि किन्हीं दो भुजाओं का योग तीसरी भुजा से अधिक है",
+            "नहीं, क्योंकि किन्हीं दो भुजाओं का योग तीसरी भुजा से कम है",
+            "नहीं, क्योंकि किन्हीं दो भुजाओं का योग तीसरी भुजा के बराबर है",
+            "नहीं, क्योंकि आंकड़े अपर्याप्त हैं"
+          ],
+          "solution": "त्रिभुज असमानता प्रमेय कहता है कि किन्हीं दो भुजाओं का योग तीसरी भुजा से अधिक होना चाहिए। दिए गए भुजाओं के लिए, 5 + 6 > 7, 6 + 7 > 5, और 5 + 7 > 6, इसलिए त्रिभुज का निर्माण किया जा सकता है। सही उत्तर 'हाँ, क्योंकि किन्हीं दो भुजाओं का योग तीसरी भुजा से अधिक है' है। अन्य विकल्प त्रिभुज असमानता के उल्लंघन के कारण गलत हैं या आंकड़ों के गलत अर्थ के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण ABC मध्ये, जर l(AB) = 5 सेमी, l(BC) = 6 सेमी, आणि l(AC) = 7 सेमी असेल, तर त्रिकोण बनवता येईल का?",
+          "choices": [
+            "होय, कारण कोणत्याही दोन बाजूंची बेरीज तिसरी बाजूपेक्षा जास्त आहे",
+            "नाही, कारण कोणत्याही दोन बाजूंची बेरीज तिसरी बाजूपेक्षा कमी आहे",
+            "नाही, कारण कोणत्याही दोन बाजूंची बेरीज तिसरी बाजूस बरोबर आहे",
+            "नाही, कारण डेटा अपुरा आहे"
+          ],
+          "solution": "त्रिकोणाच्या असमानता नियमानुसार, कोणत्याही दोन बाजूंची बेरीज तिसरी बाजूपेक्षा जास्त असावी. दिलेल्या बाजूंसाठी, 5 + 6 > 7, 6 + 7 > 5 आणि 5 + 7 > 6, म्हणून त्रिकोण बनवता येईल. योग्य उत्तर 'होय, कारण कोणत्याही दोन बाजूंची बेरीज तिसरी बाजूपेक्षा जास्त आहे' आहे. इतर विकल्प चुकीचे आहेत कारण ते त्रिकोणाच्या असमानता नियमाचे उल्लंघन करतात किंवा डेटाचे चुकीचे अर्थ सूचित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Thinks the sum of any two sides is less than the third",
+        "Thinks the sum of any two sides is equal to the third",
+        "Confuses the triangle inequality theorem with the concept of sufficiency of data to construct a triangle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the triangle inequality theorem and arrives at the correct answer. The reasoning for the other options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, the sum of two angles is 120°, and the third angle is 60°. Can this triangle be drawn?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only if the sides are known",
+        "Not enough information"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the angles in a triangle is always 180°. If the sum of two angles is 120°, the third angle must be 60°, which matches the given information. Therefore, the triangle can be drawn. The other options are incorrect because they do not consider the triangle angle sum property.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, दो कोणों का योग 120° है, और तीसरा कोण 60° है। क्या इस त्रिभुज को बनाया जा सकता है?",
+          "choices": [
+            "हाँ",
+            "नहीं",
+            "केवल यदि भुजाएँ ज्ञात हों",
+            "आवश्यक जानकारी पर्याप्त नहीं है"
+          ],
+          "solution": "त्रिभुज के कोणों का योग हमेशा 180° होता है। यदि दो कोणों का योग 120° है, तो तीसरा कोण आवश्यक रूप से 60° होना चाहिए, जो दिए गए जानकारी के अनुरूप है। अतः, त्रिभुज को बनाया जा सकता है। अन्य विकल्प गलत हैं क्योंकि वे त्रिभुज के कोण योग गुण को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात दोन कोनांची बेरीज 120° आहे, आणि तिसरा कोन 60° आहे. असा त्रिकोण काढता येईल का?",
+          "choices": [
+            "होय",
+            "नाही",
+            "जर बाजू ओळखल्या असतील तर",
+            "अपुरे माहिती"
+          ],
+          "solution": "त्रिकोणाच्या कोनांची बेरीज नेहमी 180° असते. जर दोन कोनांची बेरीज 120° असेल तर तिसरा कोन 60° असणे आवश्यक असते, जे दिलेल्या माहितीशी जुळते. म्हणून, त्रिकोण काढता येईल. इतर विकल्प चुकीचे आहेत कारण ते त्रिकोणाच्या कोनांच्या बेरीजच्या गुणधर्माचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the angle sum property",
+        "Assumes sides are required for construction",
+        "Incorrectly believes the angle sum is different"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the triangle angle sum property. The triangle can be drawn because the given angles (120° + 60° = 180°) satisfy the requirement for a valid triangle.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 10,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 11,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 12,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 13,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, if a point is equidistant from all three sides, which geometrical construction is used to locate this point?",
+      "choices": [
+        "Perpendicular bisector",
+        "Angle bisector",
+        "Median",
+        "Altitude"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle bisector of a triangle is the line that divides the angle into two equal parts. The point where the angle bisectors meet is equidistant from all three sides, and this point is called the incentre. The perpendicular bisector is equidistant from the endpoints of a segment, the median connects a vertex to the midpoint of the opposite side, and the altitude is perpendicular to the opposite side.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि कोई बिंदु सभी तीन भुजाओं से समान दूरी पर है, इस बिंदु को स्थान निर्धारित करने के लिए कौन-सी ज्यामितीय रचना का उपयोग किया जाता है?",
+          "choices": [
+            "लम्ब अर्धक",
+            "कोण अर्धक",
+            "माध्यिका",
+            "ऊंचाई"
+          ],
+          "solution": "एक त्रिभुज का कोण अर्धक वह रेखा होती है जो कोण को दो समान भागों में विभाजित करती है। कोण अर्धकों के मिलन बिंदु सभी तीन भुजाओं से समान दूरी पर होता है और इस बिंदु को अंतःकेंद्र कहा जाता है। लम्ब अर्धक एक खंड के अंत बिंदुओं से समान दूरी पर होता है, माध्यिका एक शीर्ष को विपरीत भुजा के मध्य बिंदु से जोड़ती है और ऊंचाई विपरीत भुजा के लंबवत होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi geometry terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर एक बिंदू तीन बाजूंपासून समान अंतरावर असेल, तर या बिंदूच्या ठिकाणाच्या निर्धारणासाठी कोणती भूमितीय रचना वापरली जाते?",
+          "choices": [
+            "लंबसमद्विभाजक",
+            "कोनसमद्विभाजक",
+            "मध्यगा",
+            "अंतर्लंब"
+          ],
+          "solution": "त्रिकोणाचा कोनसमद्विभाजक म्हणजे एक रेषा जी कोन दोन समान भागांमध्ये विभाजित करते. कोनसमद्विभाजकांच्या छेदनबिंदू तीन बाजूंपासून समान अंतरावर असतो आणि या बिंदूला अंतर्केंद्र म्हणतात. लंबसमद्विभाजक एका खंडाच्या अंतस्थ बिंदूंपासून समान अंतरावर असतो, मध्यगा एका शिरोबिंदूला विरुद्ध बाजूच्या मध्यबिंदूशी जोडते आणि अंतर्लंब विरुद्ध बाजूला लंब असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi geometry terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses angle bisector with perpendicular bisector",
+        null,
+        "Confuses angle bisector with median",
+        "Confuses angle bisector with altitude"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is the angle bisector, as the incenter (where angle bisectors meet) is equidistant from all three sides. The other options are commonly confused with the angle bisector.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a triangle, if the perpendicular bisectors of all three sides meet at a single point, what is this point called?",
+      "choices": [
+        "Incentre",
+        "Circumference",
+        "Circumcentre",
+        "Centroid"
+      ],
+      "answerIndex": 2,
+      "solution": "The point where the perpendicular bisectors of a triangle's sides meet is called the circumcentre because it is equidistant from all three vertices of the triangle. The incentre is formed by angle bisectors, the circumference refers to the perimeter of a circle, and the centroid is formed by the medians.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि सभी तीनों भुजाओं के लंब समद्विभाजक एक ही बिंदु पर मिलते हैं, तो इस बिंदु को क्या कहा जाता है?",
+          "choices": [
+            "अंतःकेंद्र",
+            "परिधि",
+            "परिकेंद्र",
+            "केंद्रक"
+          ],
+          "solution": "एक त्रिभुज की भुजाओं के लंब समद्विभाजक जिस बिंदु पर मिलते हैं, उसे परिकेंद्र कहा जाता है क्योंकि यह त्रिभुज के सभी तीन शीर्षों से समान दूरी पर होता है। अंतःकेंद्र को कोण समद्विभाजक बनाते हैं, परिधि एक वृत्त की परिमाप को संदर्भित करती है, और केंद्रक माध्यिकाओं द्वारा बनता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard geometry terms used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात, जर तीनही बाजूंच्या लंबसमद्विभाजक एका बिंदूवर मिळतात, तर या बिंदूला काय म्हणतात?",
+          "choices": [
+            "अंतर्केंद्र",
+            "वर्तुळकेंद्र",
+            "परिकेंद्र",
+            "मध्यकेंद्र"
+          ],
+          "solution": "त्रिकोणाच्या बाजूंच्या लंबसमद्विभाजकांचा एका बिंदूवर मिळणारा बिंदू परिकेंद्र म्हणतात कारण तो त्रिकोणाच्या तीनही शिरोबिंदूंपासून समान अंतरावर असतो. अंतर्केंद्र कोनाच्या समद्विभाजकांमुळे तयार होतो, वर्तुळकेंद्र वर्तुळाच्या परिधीला संदर्भित करते आणि मध्यकेंद्र मध्यगतींमुळे तयार होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi geometry terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses circumcentre with incentre",
+        "Confuses circumcentre with circumference",
+        null,
+        "Confuses circumcentre with centroid"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Circumcentre,' and the author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 7,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 8,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 9,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "1. Geometrical Constructions",
+            "Part One"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T09:09:41.124Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

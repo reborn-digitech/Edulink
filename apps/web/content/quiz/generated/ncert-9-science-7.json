@@ -2078,6 +2078,1142 @@
       "generatedAt": "2026-10-19T16:51:50.223Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of using an inclined plane as a simple machine?",
+      "choices": [
+        "To increase the force required to move an object",
+        "To decrease the distance over which the force is applied",
+        "To decrease the force required to move an object",
+        "To increase the work done on the object"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'To decrease the force required to move an object'. An inclined plane reduces the force needed to lift an object by spreading the effort over a longer distance. The other options are incorrect because the inclined plane does not increase force or work, and it does not decrease the distance over which force is applied.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक झुके हुए तल का उपयोग एक सरल यंत्र के रूप में करने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "वस्तु को गति देने के लिए आवश्यक बल बढ़ाना",
+            "जिस दूरी पर बल लगाया जाता है, उसे कम करना",
+            "वस्तु को गति देने के लिए आवश्यक बल कम करना",
+            "वस्तु पर किए गए कार्य को बढ़ाना"
+          ],
+          "solution": "सही उत्तर 'वस्तु को गति देने के लिए आवश्यक बल कम करना' है। एक झुके हुए तल एक वस्तु को उठाने के लिए आवश्यक बल को कम करता है क्योंकि यह प्रयास को लंबी दूरी पर फैला देता है। अन्य विकल्प गलत हैं क्योंकि झुके हुए तल बल या कार्य को नहीं बढ़ाता है, और यह बल लगाए जाने वाली दूरी को नहीं कम करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका साध्या मशीन म्हणून खालाबार वापरण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "वस्तू खेचण्यासाठी लागणारा बल वाढविणे",
+            "बल लागू करण्याचा अंतर कमी करणे",
+            "वस्तू खेचण्यासाठी लागणारा बल कमी करणे",
+            "वस्तूवर केलेले कार्य वाढविणे"
+          ],
+          "solution": "योग्य उत्तर 'वस्तू खेचण्यासाठी लागणारा बल कमी करणे' आहे. खालाबार एका लांब अंतरावर बलाचा वापर वितरित करून वस्तू उचलण्यासाठी लागणारा बल कमी करतो. इतर विकल्प अयोग्य आहेत कारण खालाबार बल किंवा कार्य वाढवत नाही आणि बल लागू करण्याचा अंतर कमी करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of an inclined plane with increasing force",
+        "Believes the inclined plane reduces distance",
+        null,
+        "Thinks the inclined plane increases work done"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that an inclined plane reduces the force required to move an object by increasing the distance over which the force is applied. The reasoning aligns with the correct answer and the misconceptions described.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 23,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.2 Inclined plane"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 24,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.2 Inclined plane"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 25,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.3 Lever"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the SI unit of work and energy?",
+      "choices": [
+        "Newton",
+        "Joule",
+        "Pascal",
+        "Watt"
+      ],
+      "answerIndex": 1,
+      "solution": "The SI unit of work and energy is the joule, which is defined as the work done when a force of one newton moves an object one meter. Newton is a unit of force, Pascal is a unit of pressure, and Watt is a unit of power. Therefore, the correct answer is Joule.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कार्य और ऊर्जा का एसआई मात्रक क्या है?",
+          "choices": [
+            "न्यूटन",
+            "जूल",
+            "पास्कल",
+            "वॉट"
+          ],
+          "solution": "कार्य और ऊर्जा का एसआई मात्रक जूल है, जिसकी परिभाषा एक न्यूटन बल द्वारा एक मीटर दूर वस्तु के गतिशील होने पर किए गए कार्य के रूप में है। न्यूटन बल का मात्रक है, पास्कल दबाव का मात्रक है और वॉट शक्ति का मात्रक है। इसलिए, सही उत्तर जूल है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्य आणि ऊर्जेचे आंतरराष्ट्रीय एकक काय आहे?",
+          "choices": [
+            "न्यूटन",
+            "ज्यूल",
+            "पास्कल",
+            "वॉट"
+          ],
+          "solution": "कार्य आणि ऊर्जेचे आंतरराष्ट्रीय एकक ज्यूल आहे, जे एका न्यूटन बलाने एका मीटर अंतरावर वस्तू खेचल्यास झालेले कार्य म्हणून परिभाषित केले जाते. न्यूटन बलाचे एकक आहे, पास्कल दाबाचे एकक आहे आणि वॉट शक्तीचे एकक आहे. म्हणूनच, योग्य उत्तर ज्यूल आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with proper technical terms used in Marathi (e.g., 'ज्यूल' for 'joule'). The structure and meaning match the original English text.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses force with work",
+        null,
+        "Confuses pressure with work and energy",
+        "Confuses pressure with work"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of SI units. The correct answer is Joule, and the author's reasoning is accurate. The distractors represent common misconceptions about related units.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force",
+            "7.1.2 Positive and negative work done"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force",
+            "7.1.2 Positive and negative work done"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.2 The Work-Energy Theorem"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.2 The Work-Energy Theorem"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which of the following scenarios is the potential energy of a system stored due to the relative positions of its components?",
+      "choices": [
+        "A stretched rubber band",
+        "A moving car",
+        "A ball rolling on the ground",
+        "A compressed spring"
+      ],
+      "answerIndex": 0,
+      "solution": "A stretched rubber band stores potential energy because its shape is changed from the natural state, which depends on the relative positions of its parts. A moving car and a ball rolling on the ground have kinetic energy, not potential energy from position. A compressed spring also stores potential energy, but the question specifically asks for the scenario where potential energy is due to relative positions, which is best illustrated by a stretched rubber band.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से किस परिस्थिति में एक प्रणाली की स्थितिज ऊर्जा उसके घटकों के सापेक्ष स्थितियों के कारण संचित होती है?",
+          "choices": [
+            "एक खींचा गया रबर का बैंड",
+            "एक गतिशील कार",
+            "जमीन पर लुढ़कती एक गेंद",
+            "एक संपीड़ित स्प्रिंग"
+          ],
+          "solution": "एक खींचा गया रबर का बैंड स्थितिज ऊर्जा संचित करता है क्योंकि इसका आकार प्राकृतिक अवस्था से बदल जाता है, जो इसके भागों की सापेक्ष स्थितियों पर निर्भर करता है। एक गतिशील कार और जमीन पर लुढ़कती एक गेंद के पास गतिज ऊर्जा होती है, न कि स्थिति के कारण स्थितिज ऊर्जा। एक संपीड़ित स्प्रिंग भी स्थितिज ऊर्जा संचित करता है, लेकिन प्रश्न विशेष रूप से उस परिस्थिति के बारे में पूछता है जहां स्थितिज ऊर्जा सापेक्ष स्थितियों के कारण होती है, जो एक खींचा गया रबर का बैंड द्वारा सबसे अच्छा दर्शाया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for physics concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील विचारांपैकी कोणत्या परिस्थितीत एखाद्या प्रणालीची गतिज ऊर्जा तिच्या घटकांच्या सापेक्ष स्थितीमुळे जमा होते?",
+          "choices": [
+            "ताणलेला रबरी बॅंड",
+            "चालत असलेला कार",
+            "जमिनीवर फिरत असलेला गोला",
+            "दाबलेला स्प्रिंग"
+          ],
+          "solution": "ताणलेला रबरी बॅंड गतिज ऊर्जा जमा करतो कारण त्याचा आकार प्राकृतिक अवस्थेपासून बदलला जातो, जो त्याच्या भागांच्या सापेक्ष स्थितीवर अवलंबून असतो. चालत असलेला कार आणि जमिनीवर फिरत असलेला गोला गतिज ऊर्जा असतो, परंतु स्थितीमुळे गतिज ऊर्जा नसते. दाबलेला स्प्रिंग देखील गतिज ऊर्जा जमा करतो, परंतु प्रश्न विशिष्टपणे सापेक्ष स्थितीमुळे गतिज ऊर्जा असलेल्या परिस्थितीबद्दल विचारतो, जे ताणलेल्या रबरी बॅंडद्वारे सर्वात चांगल्या प्रकारे दर्शवले जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes kinetic energy is a form of potential energy due to motion",
+        "Confuses potential energy with kinetic energy",
+        "Confuses potential energy with kinetic energy and mechanical energy in motion, not stored energy due to relative positions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is correctly answered by option 0. The author's reasoning is sound, and the misconceptions listed for the wrong options are plausible for students at this level.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.2 Potential energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 13,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.2 Potential energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 14,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.2 Potential energy",
+            "Gravitational Potential Energy"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the form of energy that allows a bulb to light up?",
+      "choices": [
+        "Chemical energy",
+        "Thermal energy",
+        "Electrical energy",
+        "Mechanical energy"
+      ],
+      "answerIndex": 2,
+      "solution": "Electrical energy is the form of energy that allows a bulb to light up because it is the energy that flows through the circuit and is converted into light. Chemical energy is stored in substances and not directly involved in lighting the bulb. Thermal energy relates to heat, and mechanical energy involves movement or position, neither of which directly causes a bulb to light.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ऊर्जा के रूप का सबसे अच्छा वर्णन करता है जो बल्ब को जलाने में सक्षम बनाता है?",
+          "choices": [
+            "रासायनिक ऊर्जा",
+            "ऊष्मीय ऊर्जा",
+            "विद्युत ऊर्जा",
+            "यांत्रिक ऊर्जा"
+          ],
+          "solution": "विद्युत ऊर्जा ऊर्जा के वह रूप है जो बल्ब को जलाने में सक्षम बनाती है क्योंकि यह परिपथ में प्रवाहित होती है और प्रकाश में परिवर्तित हो जाती है। रासायनिक ऊर्जा पदार्थों में भंडारित होती है और बल्ब को जलाने में सीधे शामिल नहीं होती। ऊष्मीय ऊर्जा गर्मी से संबंधित होती है, और यांत्रिक ऊर्जा गति या स्थिति से संबंधित होती है, जिनमें से कोई भी सीधे बल्ब को जलाने में नहीं मदद करती।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves meaning, technical terms are standard in Hindi textbooks, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते ऊर्जेच्या रूपाचे सर्वात चांगले वर्णन करते जे बल्ब जाळण्यास परवानगी देते?",
+          "choices": [
+            "रासायनिक ऊर्जा",
+            "तापीय ऊर्जा",
+            "विद्युत ऊर्जा",
+            "यांत्रिक ऊर्जा"
+          ],
+          "solution": "विद्युत ऊर्जा ही ऊर्जेच्या रूपाचे सर्वात चांगले वर्णन करते जे बल्ब जाळण्यास परवानगी देते कारण ही ऊर्जा सर्किटमधून प्रवाहित होते आणि प्रकाशामध्ये रूपांतरित होते. रासायनिक ऊर्जा द्रव्यांमध्ये संचयित असते आणि बल्ब जाळण्याशी सीधा संबंध नसतो. तापीय ऊर्जा उष्णतेशी संबंधित असते आणि यांत्रिक ऊर्जा गती किंवा स्थितीशी संबंधित असते, जे बल्ब जाळण्यासाठी सीधा संबंधित नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses energy stored in food with energy in a bulb",
+        "Associates energy with heat rather than electricity",
+        null,
+        "Does not recognize the form of energy used in a bulb"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly electrical energy. The author's reasoning aligns with scientific understanding, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.3 Forms of Energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary source of energy for muscles in the human body?",
+      "choices": [
+        "Electrical energy",
+        "Chemical energy",
+        "Thermal energy",
+        "Mechanical energy"
+      ],
+      "answerIndex": 1,
+      "solution": "The primary source of energy for muscles is chemical energy because it is stored in molecules like ATP and released during cellular respiration. Electrical energy is used for nerve signals, thermal energy is a byproduct of metabolic processes, and mechanical energy is the result of muscle activity, not the source.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानव शरीर में मांसपेशियों के लिए प्राथमिक ऊर्जा स्रोत क्या है?",
+          "choices": [
+            "विद्युत ऊर्जा",
+            "रासायनिक ऊर्जा",
+            "ऊष्मीय ऊर्जा",
+            "यांत्रिक ऊर्जा"
+          ],
+          "solution": "मांसपेशियों के लिए प्राथमिक ऊर्जा स्रोत रासायनिक ऊर्जा है क्योंकि यह एटीपी जैसे अणुओं में संग्रहीत होती है और कोशिकीय श्वसन के दौरान निकलती है। विद्युत ऊर्जा तंत्रिका संकेतों के लिए उपयोग की जाती है, ऊष्मीय ऊर्जा एक उप उत्पाद है और यांत्रिक ऊर्जा मांसपेशी गतिविधि के परिणामस्वरूप होती है, न कि स्रोत।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately translated, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानवी शरीरातील मांसपेशींसाठी प्राथमिक ऊर्जा स्रोत काय आहे?",
+          "choices": [
+            "विद्युत ऊर्जा",
+            "रासायनिक ऊर्जा",
+            "तापीय ऊर्जा",
+            "यांत्रिक ऊर्जा"
+          ],
+          "solution": "मांसपेशींसाठी प्राथमिक ऊर्जा स्रोत रासायनिक ऊर्जा आहे कारण ती एटीपी असे अणूंमध्ये भंडारली जाते आणि सेलुलर श्वसनादरम्यान बाहेर काढली जाते. विद्युत ऊर्जा तंत्रिका संकेतांसाठी वापरली जाते, तापीय ऊर्जा ही उपासमार प्रक्रियांचा उत्पादन आहे आणि यांत्रिक ऊर्जा मांसपेशी क्रियाकलापाचा परिणाम आहे, परंतु ती स्रोत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses energy used in electronic devices with muscle energy",
+        null,
+        "Associates energy with heat rather than food-based energy",
+        "Does not recognize the role of motion in energy use"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (chemical energy), as the body's muscles derive energy from the chemical bonds in food. The reasoning provided by the author is accurate and aligns with scientific understanding.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.3 Forms of Energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a car's velocity is doubled, how does its kinetic energy change?",
+      "choices": [
+        "It remains the same",
+        "It is halved",
+        "It becomes four times",
+        "It becomes twice"
+      ],
+      "answerIndex": 2,
+      "solution": "Kinetic energy is proportional to the square of velocity. If the velocity is doubled, the kinetic energy increases by a factor of four. The other options do not match the mathematical relationship between velocity and kinetic energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कार के वेग को दुगुना कर दिया जाए, तो इसकी गतिज ऊर्जा कैसे बदलती है?",
+          "choices": [
+            "यह समान रहता है",
+            "यह आधा हो जाता है",
+            "यह चार गुना हो जाता है",
+            "यह दुगुना हो जाता है"
+          ],
+          "solution": "गतिज ऊर्जा वेग के वर्ग के समानुपाती होती है। यदि वेग दुगुना कर दिया जाए, तो गतिज ऊर्जा चार गुना बढ़ जाती है। अन्य विकल्प वेग और गतिज ऊर्जा के गणितीय संबंध के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गाडीच्या वेगाचा दुप्पट केल्यास, तिच्या गतिज ऊर्जेचा काय बदल होतो?",
+          "choices": [
+            "ती त्याच राहते",
+            "ती अर्धी होते",
+            "ती चार पट होते",
+            "ती दुप्पट होते"
+          ],
+          "solution": "गतिज ऊर्जा वेगाच्या वर्गाशी आनुपातिक असते. जर वेग दुप्पट केला जातो, तर गतिज ऊर्जा चार पट वाढते. इतर विकल्प वेग आणि गतिज ऊर्जेमधील गणितीय संबंधाशी जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize the relationship between velocity and kinetic energy",
+        "Mistakenly assumes a linear relationship between velocity and kinetic energy",
+        null,
+        "Does not understand the concept of squared proportionality in kinetic energy"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for kinetic energy (KE = ½mv²), recognizing that doubling velocity leads to a fourfold increase in kinetic energy. The reasoning for all distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.3 Forms of Energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a force-displacement graph, the area under the curve represents:",
+      "choices": [
+        "Power",
+        "Energy",
+        "Work",
+        "Mass"
+      ],
+      "answerIndex": 2,
+      "solution": "The area under a force-displacement graph represents the work done. This is because work is defined as force × displacement, and the area under the curve is the product of force and displacement over the given range. The other options are incorrect because power is the rate of doing work, energy is the capacity to do work, and mass is a measure of matter.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बल-विस्थापन ग्राफ में वक्र के नीचे के क्षेत्र का प्रतिनिधित्व करता है:",
+          "choices": [
+            "शक्ति",
+            "ऊर्जा",
+            "कार्य",
+            "द्रव्यमान"
+          ],
+          "solution": "बल-विस्थापन ग्राफ के नीचे का क्षेत्र कार्य के रूप में प्रतिनिधित्व करता है। इसका कारण यह है कि कार्य को बल × विस्थापन के रूप में परिभाषित किया जाता है, और वक्र के नीचे का क्षेत्र दिए गए अंतराल में बल और विस्थापन के गुणनफल होता है। अन्य विकल्प गलत हैं क्योंकि शक्ति कार्य की दर है, ऊर्जा कार्य करने की क्षमता है, और द्रव्यमान पदार्थ का माप है।",
+          "imageAlt": "एक बल-विस्थापन ग्राफ जिसमें वक्र के नीचे एक आयताकार क्षेत्र है, जो बल के लिए y-अक्ष और विस्थापन के लिए x-अक्ष दर्शाता है।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बल-अंतर आलेखात, वक्राखालील क्षेत्र दर्शवतो:",
+          "choices": [
+            "शक्ती",
+            "ऊर्जा",
+            "कार्य",
+            "द्रव्यमान"
+          ],
+          "solution": "बल-अंतर आलेखात वक्राखालील क्षेत्र कार्याचे प्रतिनिधित्व करते. हे कार्याची व्याख्या बल × अंतर असल्यामुळे आहे आणि वक्राखालील क्षेत्र दिलेल्या परिसरात बल आणि अंतराच्या गुणाकाराचे प्रतिनिधित्व करते. इतर विकल्प अयोग्य आहेत कारण शक्ती हे कार्य करण्याच्या दराचे मापन आहे, ऊर्जा हे कार्य करण्याच्या क्षमतेचे मापन आहे आणि द्रव्यमान हे पदार्थाच्या मापनाचे मापन आहे.",
+          "imageAlt": "बल-अंतर आलेखात वक्राखालील आयताकृती क्षेत्र, ज्यात बल य-अक्षावर आणि अंतर एक्स-अक्षावर दर्शवले आहे.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A force-displacement graph with a rectangular area under the curve, showing force on the y-axis and displacement on the x-axis.",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 5,
+            "step": 1
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "step": 2
+          },
+          "grid": true,
+          "curves": [
+            {
+              "poly": [
+                0,
+                0,
+                5,
+                10
+              ],
+              "dashed": false
+            }
+          ]
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses work with power",
+        "Confuses work with energy",
+        null,
+        "Confuses work with mass"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the physics definition of work as the area under a force-displacement graph. All distractors represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force",
+            "7.1.1 When is work done equal to zero?"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In the example of the cricket ball, what is the primary form of energy the ball possesses when it is thrown?",
+      "choices": [
+        "Potential energy",
+        "Thermal energy",
+        "Sound energy",
+        "Kinetic energy"
+      ],
+      "answerIndex": 3,
+      "solution": "When the cricket ball is thrown, it is in motion, which means it primarily possesses kinetic energy, the energy of movement. Potential energy is associated with position or stored energy, thermal energy relates to heat, and sound energy comes from vibrations, none of which are the main form of energy in this situation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्रिकेट बॉल के उदाहरण में, जब बॉल फेंकी जाती है, तो बॉल के पास मुख्य रूप से कौन सा ऊर्जा का रूप होता है?",
+          "choices": [
+            "स्थितिज ऊर्जा",
+            "ऊष्मीय ऊर्जा",
+            "ध्वनि ऊर्जा",
+            "गतिज ऊर्जा"
+          ],
+          "solution": "जब क्रिकेट बॉल को फेंका जाता है, तो यह गति में होती है, जिसका अर्थ है कि इसके पास मुख्य रूप से गतिज ऊर्जा होती है, जो गति की ऊर्जा होती है। स्थितिज ऊर्जा स्थिति या संचित ऊर्जा से संबंधित होती है, ऊष्मीय ऊर्जा गर्मी से संबंधित होती है, और ध्वनि ऊर्जा विवर्तन से आती है, इनमें से कोई भी इस स्थिति में मुख्य ऊर्जा का रूप नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्रिकेट चेंडूच्या उदाहरणात, चेंडू फेकल्यावर त्याच्याकडे मुख्यपणे कोणत्या ऊर्जेचा असतो?",
+          "choices": [
+            "स्थितिज ऊर्जा",
+            "तापीय ऊर्जा",
+            "ध्वनी ऊर्जा",
+            "गतीज ऊर्जा"
+          ],
+          "solution": "जेव्हा क्रिकेट चेंडू फेकला जातो तेव्हा तो गतीमध्ये असतो, ज्यामुळे त्याकडे मुख्यपणे गतीज ऊर्जा असते, जी गतीची ऊर्जा आहे. स्थितिज ऊर्जा जागा किंवा संचयित ऊर्जेशी जोडली जाते, तापीय ऊर्जा उष्णतेशी संबंधित असते आणि ध्वनी ऊर्जा विरतींमुळे उत्पन्न होते, ज्यापैकी कोणाचीही या स्थितीत मुख्य ऊर्जा नसते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses motion with position-based energy",
+        "Associates movement with heat rather than motion-based energy",
+        "Focuses on the sound produced rather than the motion itself",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions about energy types.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 8,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.3 Forms of Energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 10,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 11,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.4 Mechanical Energy",
+            "7.4.1 Kinetic energy"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A water wheel converts potential energy into kinetic energy. If a water wheel has 5000 J of potential energy, and 2000 J is lost due to friction, how much kinetic energy does it have?",
+      "choices": [
+        "3000 J",
+        "5000 J",
+        "7000 J",
+        "2000 J"
+      ],
+      "answerIndex": 0,
+      "solution": "The kinetic energy is the potential energy minus the energy lost to friction. So, 5000 J - 2000 J = 3000 J. The energy lost to friction reduces the kinetic energy, so the answer is not 5000 J. Adding the energy lost would give an incorrect value. The energy lost is not the kinetic energy.",
+      "checkExpr": "5000-2000",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पानी के पहिया निलंबित ऊर्जा को गतिज ऊर्जा में बदलता है। यदि एक पानी के पहिये के पास 5000 जूल निलंबित ऊर्जा है, और 2000 जूल घर्षण के कारण खो जाता है, तो इसके पास कितनी गतिज ऊर्जा होगी?",
+          "choices": [
+            "3000 जूल",
+            "5000 जूल",
+            "7000 जूल",
+            "2000 जूल"
+          ],
+          "solution": "गतिज ऊर्जा निलंबित ऊर्जा में घर्षण के कारण खोई गई ऊर्जा को घटाकर प्राप्त की जाती है। अतः, 5000 जूल - 2000 जूल = 3000 जूल। घर्षण के कारण खोई गई ऊर्जा गतिज ऊर्जा को कम करती है, इसलिए उत्तर 5000 जूल नहीं है। खोई गई ऊर्जा को जोड़ने से गलत मान प्राप्त होता है। खोई गई ऊर्जा गतिज ऊर्जा नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक पाण्याचा पावला गुरुत्वीय ऊर्जेचे गतीशील ऊर्जेमध्ये रूपांतर करतो. जर पाण्याच्या पावलाला 5000 जे गुरुत्वीय ऊर्जा असेल आणि 2000 जे घर्षणामुळे गमावले जाईल, तर त्याचे गतीशील ऊर्जा किती असेल?",
+          "choices": [
+            "3000 जे",
+            "5000 जे",
+            "7000 जे",
+            "2000 जे"
+          ],
+          "solution": "गतीशील ऊर्जा गुरुत्वीय ऊर्जा आणि घर्षणामुळे गमावलेल्या ऊर्जेच्या फरकाने मिळते. म्हणून, 5000 जे - 2000 जे = 3000 जे. घर्षणामुळे गमावलेली ऊर्जा गतीशील ऊर्जेला कमी करते, म्हणून उत्तर 5000 जे नाही. गमावलेल्या ऊर्जेची बेरीज करून चुकीची किंमत मिळेल. गमावलेली ऊर्जा गतीशील ऊर्जा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for energy types.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds the energy lost to the potential energy",
+        "Assumes all potential energy is converted into kinetic energy",
+        "Chooses the energy lost as the kinetic energy"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the principle of energy conservation, subtracting the energy lost to friction from the initial potential energy. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 26,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.3 Lever"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 27,
+          "pageStart": 19,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.3 Lever"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 28,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.6 Simple Machines",
+            "7.6.3 Lever",
+            "Revise, Reflect, Refine"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A force of 10 N is applied to move an object 3 m. If the force is not constant but increases linearly from 0 to 10 N, what is the work done?",
+      "choices": [
+        "10 J",
+        "15 J",
+        "20 J",
+        "30 J"
+      ],
+      "answerIndex": 1,
+      "solution": "When the force increases linearly, the work done is the area under the force-displacement graph, which is a triangle. The area of a triangle is (base × height) / 2. Here, the base is 3 m and the height is 10 N. So, work done = (3 × 10) / 2 = 15 J. The correct answer is 15 J. The other options are incorrect because they either assume the force is constant or miscalculate the area of the triangle.",
+      "checkExpr": "(3*10)/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "10 न्यूटन का बल एक वस्तु को 3 मीटर तक गति कराने के लिए लगाया जाता है। यदि बल अचर नहीं है बल्कि 0 से 10 न्यूटन तक रैखिक रूप से बढ़ता है, तो किया गया कार्य क्या है?",
+          "choices": [
+            "10 जूल",
+            "15 जूल",
+            "20 जूल",
+            "30 जूल"
+          ],
+          "solution": "जब बल रैखिक रूप से बढ़ता है, तो किया गया कार्य बल-विस्थापन ग्राफ के नीचे के क्षेत्रफल होता है, जो एक त्रिभुज होता है। एक त्रिभुज का क्षेत्रफल (आधार × ऊंचाई) / 2 होता है। यहां, आधार 3 मीटर है और ऊंचाई 10 न्यूटन है। इसलिए, किया गया कार्य = (3 × 10) / 2 = 15 जूल। सही उत्तर 15 जूल है। अन्य विकल्प गलत हैं क्योंकि वे यह मान लेते हैं कि बल अचर है या त्रिभुज के क्षेत्रफल की गणना गलत करते हैं।",
+          "imageAlt": "बल-विस्थापन ग्राफ में वक्र के नीचे एक त्रिभुज है",
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option (2).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "10 न्यूटन बल 3 मीटर अंतर खेचण्यासाठी लागू केला जातो. जर बल अचल नसेल तर तो 0 ते 10 न्यूटन रेषीयपणे वाढेल, तर कार्य किती होईल?",
+          "choices": [
+            "10 ज्यूल",
+            "15 ज्यूल",
+            "20 ज्यूल",
+            "30 ज्यूल"
+          ],
+          "solution": "जेव्हा बल रेषीयपणे वाढतो, तेव्हा कार्य केलेले बल-खेच आलेखाच्या वर असलेल्या क्षेत्रफळाचे बरोबर असते, जे त्रिकोण असतो. त्रिकोणाचे क्षेत्रफळ (आधार × उंची) / 2 असते. येथे, आधार 3 मीटर आहे आणि उंची 10 न्यूटन आहे. म्हणून, कार्य केलेले = (3 × 10) / 2 = 15 ज्यूल. योग्य उत्तर 15 ज्यूल आहे. इतर उत्तरे चुकीची आहेत कारण ते बल अचल आहे असे वाटते किंवा त्रिकोणाचे क्षेत्रफळ चुकीचे मापतात.",
+          "imageAlt": "बल-खेच आलेखावर वक्राखाली त्रिकोणाकृती क्षेत्र",
+          "critique": "The translation is accurate and maintains the technical terms and meaning of the original question. The solution is correctly translated and the answer remains option (2).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A force-displacement graph with a triangle under the curve",
+      "figure": {
+        "kind": "graph",
+        "spec": {
+          "x": {
+            "min": 0,
+            "max": 3,
+            "step": 1
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "step": 2
+          },
+          "curves": [
+            {
+              "poly": [
+                0,
+                0,
+                3,
+                10
+              ],
+              "dashed": false
+            }
+          ],
+          "grid": true
+        },
+        "labels": {
+          "x": {
+            "en": "Displacement (m)"
+          },
+          "y": {
+            "en": "Force (N)"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Assumes constant force",
+        null,
+        "Multiplies without dividing by 2",
+        "Uses the maximum force as the result"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the area under the force-displacement graph as a triangle, using (base × height)/2. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc107.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 7: Work, Energy, and Simple Machines",
+            "7.1 Work Done by a Constant Force",
+            "7.1.1 When is work done equal to zero?"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:52:50.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

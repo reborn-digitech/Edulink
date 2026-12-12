@@ -1,0 +1,1169 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 4 — Determinants and Matrices",
+  "name": "Determinants and Matrices",
+  "slug": "balbharati-maths-11-determinants-and-matrices",
+  "summary": "This chapter introduces determinants and matrices, their properties, and their applications in solving equations.",
+  "position": 4,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 4 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 4) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 4 - सारणिक आणि मॅट्रिक्स।",
+      "summary": "हा अध्याय सारणिक आणि मॅट्रिक्स चे परिचय, त्यांच्या गुणधर्मांचे आणि समीकरणांचे उपयोग घेऊन येतो।"
+    },
+    "mr": {
+      "name": "अध्याय 4 - सारणक आणि मॅट्रिक्स.",
+      "summary": "हा अध्याय सारणक आणि मॅट्रिक्स चे परिचय, त्यांच्या गुणधर्मांचे आणि समीकरणांचे उपयोग घेऊन येतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T23:32:56.963Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the value of the determinant of a matrix if it is given that the determinant of the matrix is -1?",
+      "choices": [
+        "-1",
+        "1",
+        "0",
+        "2"
+      ],
+      "answerIndex": 0,
+      "solution": "The determinant of the matrix is explicitly provided as -1. Therefore, the correct answer is -1. The other options are incorrect because they do not match the given value of the determinant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मैट्रिक्स के सारणिक का मान क्या है यदि यह दिया गया है कि मैट्रिक्स के सारणिक का मान -1 है?",
+          "choices": [
+            "-1",
+            "1",
+            "0",
+            "2"
+          ],
+          "solution": "मैट्रिक्स के सारणिक का मान स्पष्ट रूप से -1 दिया गया है। अतः सही उत्तर -1 है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए सारणिक के मान के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मॅट्रिक्सच्या निश्चाळकाची किंमत किती आहे जर मॅट्रिक्सचा निश्चाळक -1 असल्याचे दिले आहे?",
+          "choices": [
+            "-1",
+            "1",
+            "0",
+            "2"
+          ],
+          "solution": "मॅट्रिक्सचा निश्चाळक स्पष्टपणे -1 असल्याचे दिले आहे. म्हणून योग्य उत्तर -1 आहे. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या निश्चाळक मूल्याशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The student may confuse the determinant with its absolute value.",
+        "The student may think the determinant is positive by default.",
+        "The student may think the determinant is zero if not specified clearly."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. The determinant is directly given as -1, so the correct answer is -1 (option 0). The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 51,
+          "pageStart": 79,
+          "pageEnd": 81,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 53,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of x if x is calculated as the ratio of Dx to D, where Dx is -2 and D is -1?",
+      "choices": [
+        "2",
+        "-2",
+        "1",
+        "-1"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of x is calculated as Dx/D, which is -2/-1 = 2. Therefore, the correct answer is 2. The other options are incorrect as they do not match the calculated value.",
+      "checkExpr": "-2/-1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "x का मान क्या होगा यदि x की गणना D के अनुपात Dx से की जाती है, जहाँ Dx -2 है और D -1 है?",
+          "choices": [
+            "2",
+            "-2",
+            "1",
+            "-1"
+          ],
+          "solution": "x का मान Dx/D के रूप में गणना की जाती है, जो -2/-1 = 2 है। अतः सही उत्तर 2 है। अन्य विकल्प गलत हैं क्योंकि वे गणना के मान के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x ची किंमत किती असेल जर x ची गणना D आणि Dx च्या गुणोत्तरापासून केली जाते, जेथे Dx हा -2 आहे आणि D हा -1 आहे?",
+          "choices": [
+            "2",
+            "-2",
+            "1",
+            "-1"
+          ],
+          "solution": "x ची किंमत Dx/D असे गणली जाते, जे -2/-1 = 2 आहे. म्हणून, योग्य उत्तर 2 आहे. इतर विकल्प चुकीचे आहेत कारण ते गणलेल्या किंमतीसोबत मेळ बसत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The student may consider the absolute value of the ratio.",
+        "The student may ignore the negative signs in the calculation.",
+        "The student may think the ratio is negative due to sign errors."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is mathematically correct, and the reasoning aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 51,
+          "pageStart": 79,
+          "pageEnd": 81,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 53,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of y if y is calculated as the ratio of Dy to D, where Dy is -3 and D is -1?",
+      "choices": [
+        "3",
+        "-3",
+        "1",
+        "-1"
+      ],
+      "answerIndex": 0,
+      "solution": "The value of y is calculated as Dy/D, which is -3/-1 = 3. Therefore, the correct answer is 3. The other options are incorrect as they do not match the calculated value.",
+      "checkExpr": "-3/-1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "y का मान क्या होगा यदि y की गणना D और Dy के अनुपात के रूप में की जाती है, जहां Dy -3 है और D -1 है?",
+          "choices": [
+            "3",
+            "-3",
+            "1",
+            "-1"
+          ],
+          "solution": "y का मान Dy/D के रूप में गणना की जाती है, जो -3/-1 = 3 है। अतः सही उत्तर 3 है। अन्य विकल्प गलत हैं क्योंकि वे गणना के मान के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "y ची किंमत किती असेल जर y ची गणना Dy आणि D च्या गुणोत्तराने केली जात असेल, जेथे Dy हा -3 आहे आणि D हा -1 आहे?",
+          "choices": [
+            "3",
+            "-3",
+            "1",
+            "-1"
+          ],
+          "solution": "y ची किंमत Dy/D असे गणली जाते, जे -3/-1 = 3 आहे. म्हणून, योग्य उत्तर 3 आहे. इतर विकल्प चुकीचे आहेत कारण ते गणलेल्या किंमतीशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The student may consider the absolute value of the ratio.",
+        "The student may ignore the negative signs in the calculation.",
+        "The student may think the ratio is negative due to sign errors."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The calculation of -3/-1 = 3 is accurate, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 51,
+          "pageStart": 79,
+          "pageEnd": 81,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 82,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 53,
+          "pageStart": 82,
+          "pageEnd": 84,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which property of determinants states that the value of a determinant remains unchanged when its rows and columns are interchanged?",
+      "choices": [
+        "Property 1",
+        "Property 2",
+        "Property 3",
+        "Property 4"
+      ],
+      "answerIndex": 0,
+      "solution": "The property that states the value of a determinant remains unchanged when its rows and columns are interchanged is known as Property 1. This is because swapping rows and columns does not affect the determinant's value. Property 2 refers to a sign change when rows or columns are swapped, Property 3 involves a determinant being zero if rows or columns are identical, and Property 4 involves scaling the determinant when a row or column is multiplied by a constant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निर्धारकों का कौन-सा गुण बताता है कि जब इसके पंक्तियों और स्तंभों को आपस में बदल दिया जाता है तो निर्धारक का मान अपरिवर्तित रहता है?",
+          "choices": [
+            "गुण 1",
+            "गुण 2",
+            "गुण 3",
+            "गुण 4"
+          ],
+          "solution": "जब निर्धारक की पंक्तियों और स्तंभों को आपस में बदल दिया जाता है तो निर्धारक के मान में कोई परिवर्तन नहीं होता, इस गुण को गुण 1 कहा जाता है। इसका कारण यह है कि पंक्तियों और स्तंभों को बदलने से निर्धारक के मान पर कोई प्रभाव नहीं पड़ता। गुण 2 तब होता है जब पंक्तियों या स्तंभों को बदल दिया जाता है तो निर्धारक का चिह्न बदल जाता है, गुण 3 तब होता है जब पंक्तियां या स्तंभ एक जैसे होते हैं तो निर्धारक का मान शून्य हो जाता है और गुण 4 तब होता है जब पंक्ति या स्तंभ के एक स्थिरांक से गुणा करने पर निर्धारक का मान बदल जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for determinants and their properties.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या निश्चाळकांच्या गुणधर्मामुळे निश्चाळकाची किंमत अपरिवर्तित राहते जेव्हा त्याच्या पंक्ती आणि स्तंभ अदलाबदल केल्या जातात?",
+          "choices": [
+            "गुणधर्म 1",
+            "गुणधर्म 2",
+            "गुणधर्म 3",
+            "गुणधर्म 4"
+          ],
+          "solution": "निश्चाळकाची किंमत अपरिवर्तित राहते जेव्हा त्याच्या पंक्ती आणि स्तंभ अदलाबदल केल्या जातात असा गुणधर्म गुणधर्म 1 म्हणून ओळखला जातो. हे कारण आहे की पंक्ती आणि स्तंभ बदलल्याने निश्चाळकाची किंमत प्रभावित होत नाही. गुणधर्म 2 हा पंक्ती किंवा स्तंभ बदलल्यास चिन्ह बदलण्याचा दावा करतो, गुणधर्म 3 हा पंक्ती किंवा स्तंभ समान असल्यास निश्चाळक शून्य असतो असा दावा करतो आणि गुणधर्म 4 हा एका पंक्ती किंवा स्तंभला अचूक संख्येने गुणिल्यास निश्चाळक बदलतो असा दावा करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for determinants and their properties.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses Property 1 with Property 2",
+        "Confuses Property 1 with Property 3",
+        "Confuses Property 1 with Property 4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Property 1, as it accurately describes the property that the determinant remains unchanged when rows and columns are interchanged. The other options correspond to different properties of determinants, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 48,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 49,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 50,
+          "pageStart": 77,
+          "pageEnd": 79,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term used to describe the arrangement of numbers in m rows and n columns?",
+      "choices": [
+        "Matrix",
+        "Determinant",
+        "Scalar",
+        "Vector"
+      ],
+      "answerIndex": 0,
+      "solution": "A matrix is a rectangular arrangement of numbers in m rows and n columns, which directly matches the definition provided. A determinant is a value calculated from a square matrix, not the arrangement itself. A scalar is a single numerical value, and a vector is a quantity with both magnitude and direction, not an arrangement of numbers in rows and columns.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "m पंक्तियों और n स्तंभों में संख्याओं के व्यवस्थित रूप के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "मैट्रिक्स",
+            "सारणिक",
+            "अदिश",
+            "सदिश"
+          ],
+          "solution": "मैट्रिक्स एक आयताकार व्यवस्था है जिसमें m पंक्तियों और n स्तंभों में संख्याएं होती हैं, जो प्रदत्त परिभाषा के सीधे अनुरूप है। सारणिक एक वर्ग मैट्रिक्स से गणित किया गया मान है, न कि व्यवस्था के रूप में। अदिश एक एकल संख्यात्मक मान है, और सदिश एक राशि है जिसमें परिमाण और दिशा दोनों होते हैं, न कि पंक्तियों और स्तंभों में संख्याओं की व्यवस्था।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "म ओळी आणि एन कॉलममध्ये संख्यांच्या व्यवस्थेला कोणते शब्द वापरला जातो?",
+          "choices": [
+            "मॅट्रिक्स",
+            "निर्देशक",
+            "स्कॅलर",
+            "वेक्टर"
+          ],
+          "solution": "मॅट्रिक्स हा म ओळी आणि एन कॉलममध्ये संख्यांच्या आयताकृती व्यवस्थेला संबोधित करतो, जे वर्णनाशी थेट मेळ खातो. निर्देशक हा चौरस मॅट्रिक्समधून गणित केलेला मूल्य असतो, नाहीतर व्यवस्था नसते. स्कॅलर हा एक अक्षरी मूल्य असतो आणि वेक्टर हा परिमाण आणि दिशा दोन्ही असलेला राशी असतो, म्हणून ओळी आणि कॉलममध्ये संख्यांच्या व्यवस्थेला संबोधित करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of a matrix with that of a determinant.",
+        "Confuses the definition of a matrix with that of a scalar.",
+        "Confuses the definition of a matrix with that of a vector."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The solution correctly identifies 'matrix' as the term for an arrangement of numbers in m rows and n columns, and the distractors are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 58,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 59,
+          "pageStart": 90,
+          "pageEnd": 92,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If a matrix is singular, which of the following is true?",
+      "choices": [
+        "The matrix has no inverse",
+        "The matrix has a non-zero determinant",
+        "The matrix is a square matrix",
+        "The matrix is a diagonal matrix"
+      ],
+      "answerIndex": 0,
+      "solution": "A singular matrix is one that does not have an inverse, which is the correct option. A non-zero determinant indicates a non-singular matrix, so the second option is incorrect. All square matrices are not necessarily singular, so the third option is incorrect. A diagonal matrix can be singular or non-singular, so the fourth option is also incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मैट्रिक्स विचित्र है, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "मैट्रिक्स का प्रतिलोम नहीं होता है",
+            "मैट्रिक्स का अशून्य अनिवर्त्य होता है",
+            "मैट्रिक्स एक वर्ग मैट्रिक्स होती है",
+            "मैट्रिक्स एक विकर्ण मैट्रिक्स होती है"
+          ],
+          "solution": "एक विचित्र मैट्रिक्स वह होती है जिसका प्रतिलोम नहीं होता है, जो सही विकल्प है। अशून्य अनिवर्त्य एक अविचित्र मैट्रिक्स को दर्शाता है, इसलिए दूसरा विकल्प गलत है। सभी वर्ग मैट्रिक्स आवश्यक रूप से विचित्र नहीं होती हैं, इसलिए तीसरा विकल्प गलत है। एक विकर्ण मैट्रिक्स विचित्र या अविचित्र हो सकती है, इसलिए चौथा विकल्प भी गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मॅट्रिक्स अव्युत्क्रम्य असेल, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "मॅट्रिक्सला व्युत्क्रम नाही",
+            "मॅट्रिक्सचे नॉन-शून्य निर्देशक आहे",
+            "मॅट्रिक्स एक चौरस मॅट्रिक्स आहे",
+            "मॅट्रिक्स एक विकर्ण मॅट्रिक्स आहे"
+          ],
+          "solution": "एका अव्युत्क्रम्य मॅट्रिक्स म्हणजे ज्याला व्युत्क्रम नाही, हे योग्य पर्याय आहे. नॉन-शून्य निर्देशक हा अव्युत्क्रम्य मॅट्रिक्सचा निर्देशक असतो, म्हणून दुसरा पर्याय चुकीचा आहे. सर्व चौरस मॅट्रिक्स अव्युत्क्रम्य असतील असे नाही, म्हणून तिसरा पर्याय चुकीचा आहे. विकर्ण मॅट्रिक्स अव्युत्क्रम्य किंवा अव्युत्क्रम्य असू शकते, म्हणून चौथा पर्याय देखील चुकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses singular with non-singular matrices",
+        "Misunderstands the condition for a matrix to be non-singular",
+        "Assumes all square matrices are singular without considering the determinant value\",\"Thinks diagonal matrices are always singular without considering the determinant value\"]},{"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clear, and the distractors reflect common misconceptions about singular matrices.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 60,
+          "pageStart": 92,
+          "pageEnd": 94,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 61,
+          "pageStart": 94,
+          "pageEnd": 95,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 62,
+          "pageStart": 95,
+          "pageEnd": 97,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a constant multiple of one row is added to another row in a determinant, what happens to the determinant's value?",
+      "choices": [
+        "It changes sign",
+        "It becomes zero",
+        "It remains the same",
+        "It becomes k times the original value"
+      ],
+      "answerIndex": 2,
+      "solution": "Property 6 explains that if a constant multiple of all elements of any row (or column) is added to the corresponding elements of another row (or column), the value of the new determinant remains the same as the original. The other options do not reflect this property.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी निर्धारक में एक पंक्ति के अचर गुणांक को दूसरी पंक्ति में जोड़ा जाता है, तो निर्धारक के मान पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "इसका चिह्न बदल जाता है",
+            "यह शून्य हो जाता है",
+            "इसका मान वही रहता है",
+            "इसका मान मूल मान के k गुना हो जाता है"
+          ],
+          "solution": "गुणधर्म 6 स्पष्ट करता है कि यदि किसी भी पंक्ति (या स्तंभ) के सभी अवयवों के अचर गुणांक को दूसरी पंक्ति (या स्तंभ) के संगत अवयवों में जोड़ा जाता है, तो नए निर्धारक का मान मूल के समान रहता है। अन्य विकल्प इस गुणधर्म को प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका ओळीच्या खालच्या घटकांचा एक स्थिर गुणाकार दुसर्‍या ओळीच्या संगत घटकांमध्ये जोडला जातो, तर निर्देशकाच्या मूल्यावर काय परिणाम होतो?",
+          "choices": [
+            "ते चिन्ह बदलते",
+            "ते शून्य होते",
+            "ते अचल राहते",
+            "ते मूळ मूल्याच्या k पट होते"
+          ],
+          "solution": "गुणधर्म 6 सांगतो की, कोणत्याही ओळी (किंवा स्तंभ) च्या खालच्या घटकांचा एक स्थिर गुणाकार दुसर्‍या ओळी (किंवा स्तंभ) च्या संगत घटकांमध्ये जोडला जातो, तर नवीन निर्देशकाचे मूल्य मूळ निर्देशकाच्या मूल्यासारखेच राहते. इतर विकल्प या गुणधर्माचे प्रतिबिंबित करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for determinants and matrix operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses with row interchange",
+        "Believes the determinant becomes zero",
+        null,
+        "Confuses with multiplication by a constant"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as adding a constant multiple of one row to another does not change the determinant's value. The author's reasoning aligns with standard linear algebra properties.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 48,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 49,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 50,
+          "pageStart": 77,
+          "pageEnd": 79,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the condition for three points to be collinear based on the determinant method?",
+      "choices": [
+        "Determinant is positive",
+        "Determinant is negative",
+        "Determinant is zero",
+        "Determinant is non-zero"
+      ],
+      "answerIndex": 2,
+      "solution": "The determinant being zero indicates that three points are collinear because it means the area of the triangle formed by the points is zero, which only happens when the points lie on a straight line. A positive or negative determinant implies a non-zero area, so the points are not collinear. A non-zero determinant also means the points do not lie on a straight line.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "तीन बिंदुओं के सरेख होने की शर्त निर्धारित करने के लिए निर्धारक विधि क्या है?",
+          "choices": [
+            "निर्धारक धनात्मक है",
+            "निर्धारक ऋणात्मक है",
+            "निर्धारक शून्य है",
+            "निर्धारक अशून्य है"
+          ],
+          "solution": "निर्धारक शून्य होने पर तीन बिंदु सरेख होते हैं क्योंकि इसका अर्थ है कि बिंदुओं द्वारा बने त्रिभुज का क्षेत्रफल शून्य है, जो केवल तभी होता है जब बिंदु एक सीधी रेखा पर स्थित होते हैं। धनात्मक या ऋणात्मक निर्धारक का अर्थ अशून्य क्षेत्रफल होता है, इसलिए बिंदु सरेख नहीं होते। अशून्य निर्धारक भी बताता है कि बिंदु एक सीधी रेखा पर स्थित नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीन बिंदू एकरेषीय असतील तर निर्देशक पद्धतीने कोणती अट असते?",
+          "choices": [
+            "निर्देशक धनात्मक असतो",
+            "निर्देशक ऋणात्मक असतो",
+            "निर्देशक शून्य असतो",
+            "निर्देशक शून्येतर असतो"
+          ],
+          "solution": "निर्देशक शून्य असल्यास तीन बिंदू एकरेषीय असतात कारण त्यांनी बनलेल्या त्रिकोणाचे क्षेत्रफळ शून्य असते, जे फक्त तेव्हा होते जेव्हा बिंदू एका सरळ रेषेवर असतात. धनात्मक किंवा ऋणात्मक निर्देशकामुळे क्षेत्रफळ शून्येतर असते, म्हणून बिंदू एकरेषीय नसतात. शून्येतर निर्देशक देखील बिंदू एकरेषीय नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the sign of the determinant with collinearity",
+        "Misunderstands the relationship between determinant and collinearity",
+        null,
+        "Thinks a non-zero determinant indicates collinearity"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that a zero determinant implies collinearity, as it indicates the area of the triangle formed by the points is zero. The reasoning for the distractors aligns with common misconceptions about the sign and non-zero nature of determinants.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 54,
+          "pageStart": 84,
+          "pageEnd": 85,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 55,
+          "pageStart": 85,
+          "pageEnd": 87,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 56,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If a matrix has 3 rows and 2 columns, what is its order?",
+      "choices": [
+        "3×2",
+        "2×3",
+        "3×3",
+        "2×2"
+      ],
+      "answerIndex": 0,
+      "solution": "The order of a matrix is defined as the number of rows followed by the number of columns. A matrix with 3 rows and 2 columns has an order of 3×2. The option 2×3 would represent a matrix with 2 rows and 3 columns, while 3×3 and 2×2 are orders for square matrices with equal rows and columns.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक मैट्रिक्स में 3 पंक्तियाँ और 2 स्तंभ हैं, तो इसकी कोटि क्या है?",
+          "choices": [
+            "3×2",
+            "2×3",
+            "3×3",
+            "2×2"
+          ],
+          "solution": "एक मैट्रिक्स की कोटि की परिभाषा पंक्तियों की संख्या के बाद स्तंभों की संख्या के रूप में की जाती है। 3 पंक्तियों और 2 स्तंभों वाले एक मैट्रिक्स की कोटि 3×2 होती है। 2×3 विकल्प 2 पंक्तियों और 3 स्तंभों वाले एक मैट्रिक्स का प्रतिनिधित्व करता है, जबकि 3×3 और 2×2 वर्ग मैट्रिक्स की कोटि हैं जिनमें पंक्तियों और स्तंभों की संख्या समान होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मॅट्रिक्समध्ये 3 ओळी आणि 2 स्तंभ असतील, तर तिचे क्रम काय असेल?",
+          "choices": [
+            "3×2",
+            "2×3",
+            "3×3",
+            "2×2"
+          ],
+          "solution": "मॅट्रिक्सचा क्रम ओळींची संख्या आणि स्तंभांची संख्या असे विहित केलेली असते. 3 ओळी आणि 2 स्तंभ असलेल्या मॅट्रिक्सचा क्रम 3×2 असतो. 2×3 हा ओळींची संख्या 2 आणि स्तंभांची संख्या 3 असलेल्या मॅट्रिक्सचा क्रम दर्शवितो, तर 3×3 आणि 2×2 हे वर्ग मॅट्रिक्सचे क्रम असतात ज्यांमध्ये ओळी आणि स्तंभ समान असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for matrices.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the order of the matrix by swapping rows and columns.",
+        "Incorrectly assumes the matrix is square.",
+        "Incorrectly assumes the matrix is square."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution is correct. The correct answer is 3×2, as the order of a matrix is defined as rows × columns.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 58,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 59,
+          "pageStart": 90,
+          "pageEnd": 92,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a matrix has all its elements as zero, what is it called?",
+      "choices": [
+        "Identity matrix",
+        "Null matrix",
+        "Diagonal matrix",
+        "Scalar matrix"
+      ],
+      "answerIndex": 1,
+      "solution": "A matrix with all elements as zero is called a null matrix because all its entries are zero. An identity matrix has 1s on the diagonal and 0s elsewhere, a diagonal matrix has non-zero entries only on the diagonal, and a scalar matrix has the same value on the diagonal with zeros elsewhere.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आव्यूह के सभी अवयव शून्य हैं, तो इसे क्या कहा जाता है?",
+          "choices": [
+            "इकाई आव्यूह",
+            "शून्य आव्यूह",
+            "विकर्ण आव्यूह",
+            "अदिश आव्यूह"
+          ],
+          "solution": "सभी अवयव शून्य वाले आव्यूह को शून्य आव्यूह कहा जाता है क्योंकि इसके सभी अवयव शून्य होते हैं। एक इकाई आव्यूह में विकर्ण पर 1 होते हैं और अन्य सभी अवयव शून्य होते हैं, विकर्ण आव्यूह में केवल विकर्ण पर अशून्य अवयव होते हैं और अदिश आव्यूह में विकर्ण पर एक ही मान होता है और अन्य सभी अवयव शून्य होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मॅट्रिक्समध्ये सर्व घटक शून्य असतील तर त्याला काय म्हणतात?",
+          "choices": [
+            "एकक मॅट्रिक्स",
+            "शून्य मॅट्रिक्स",
+            "विकर्ण मॅट्रिक्स",
+            "अदिश मॅट्रिक्स"
+          ],
+          "solution": "सर्व घटक शून्य असलेल्या मॅट्रिक्सला शून्य मॅट्रिक्स म्हणतात. एकक मॅट्रिक्समध्ये विकर्णावर 1 असतात आणि इतरत्र शून्य, विकर्ण मॅट्रिक्समध्ये विकर्णावर शून्येतर घटक असतात आणि अदिश मॅट्रिक्समध्ये विकर्णावर समान मूल्य असते आणि इतरत्र शून्य.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a null matrix with that of an identity matrix.",
+        null,
+        "Confuses the definition of a null matrix with that of a diagonal matrix.",
+        "Confuses the definition of a null matrix with that of a scalar matrix."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed, and the correct answer is clearly 1 (Null matrix). The author's solution and reasoning for the distractors are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 58,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 59,
+          "pageStart": 90,
+          "pageEnd": 92,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If A is a 2x2 matrix and adj(adj A) = A, which of the following is true?",
+      "choices": [
+        "|adj A| = |A|",
+        "|adj A| = |A|^2",
+        "|adj A| = |A|^3",
+        "|adj A| = |A|^4"
+      ],
+      "answerIndex": 1,
+      "solution": "The property of adjugate matrices states that for a 2x2 matrix, adj(adj A) = A, and |adj A| = |A|^2. The other options do not satisfy this relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि A एक 2x2 आव्यूह है और adj(adj A) = A, तो निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "|adj A| = |A|",
+            "|adj A| = |A|²",
+            "|adj A| = |A|³",
+            "|adj A| = |A|⁴"
+          ],
+          "solution": "adjugate आव्यूह के गुणधर्म के अनुसार 2x2 आव्यूह के लिए, adj(adj A) = A, और |adj A| = |A|²। अन्य विकल्प इस संबंध को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the mathematical meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "A हा 2x2 मॅट्रिक्स आहे आणि adj(adj A) = A, तर खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "|adj A| = |A|",
+            "|adj A| = |A|^2",
+            "|adj A| = |A|^3",
+            "|adj A| = |A|^4"
+          ],
+          "solution": "adjugate मॅट्रिक्स च्या गुणधर्माचे विधान असे आहे की 2x2 मॅट्रिक्स साठी, adj(adj A) = A, आणि |adj A| = |A|^2. इतर विकल्प या संबंधाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. The term 'adjugate' is translated as 'adj' (a standard abbreviation in Marathi math textbooks), and the mathematical expressions are correctly rendered.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes |adj A| = |A|",
+        null,
+        "Believes |adj A| = |A|^3",
+        "Believes |adj A| = |A|^4"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the property of adjugate matrices for a 2x2 matrix, where |adj A| = |A|^2. The key is correct, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 48,
+          "pageStart": 74,
+          "pageEnd": 75,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 49,
+          "pageStart": 75,
+          "pageEnd": 77,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 50,
+          "pageStart": 77,
+          "pageEnd": 79,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a matrix A is symmetric, what can be said about its transpose?",
+      "choices": [
+        "A' = A",
+        "A' = -A",
+        "A' = 0",
+        "A' = I"
+      ],
+      "answerIndex": 0,
+      "solution": "A symmetric matrix is defined as a matrix that is equal to its transpose. Therefore, the transpose of a symmetric matrix is the same as the original matrix. The option A' = -A describes a skew-symmetric matrix, A' = 0 describes a zero matrix, and A' = I describes an identity matrix, none of which apply to a symmetric matrix.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक आव्यूह A सममित है, तो इसके बद्ध के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "A' = A",
+            "A' = -A",
+            "A' = 0",
+            "A' = I"
+          ],
+          "solution": "एक सममित आव्यूह की परिभाषा एक आव्यूह है जो अपने बद्ध के बराबर होता है। अतः एक सममित आव्यूह के बद्ध को मूल आव्यूह के बराबर होता है। विकल्प A' = -A एक विषम सममित आव्यूह के लिए होता है, A' = 0 एक शून्य आव्यूह के लिए होता है और A' = I एक तत्समक आव्यूह के लिए होता है, जिनमें से कोई भी सममित आव्यूह के लिए लागू नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका मॅट्रिक्स A चा सममिती असेल, तर त्याच्या ट्रान्सपोजिटचे काय म्हणायचे?",
+          "choices": [
+            "A' = A",
+            "A' = -A",
+            "A' = 0",
+            "A' = I"
+          ],
+          "solution": "एक सममिती मॅट्रिक्स म्हणजे ती तिच्या ट्रान्सपोजिटच्या बरोबरीची असते. म्हणून, सममिती मॅट्रिक्सचा ट्रान्सपोजिट मूळ मॅट्रिक्सच्या बरोबरीचा असतो. A' = -A हा विकल्प विषमसममिती मॅट्रिक्सचा वर्णन करतो, A' = 0 हा शून्य मॅट्रिक्सचा वर्णन करतो आणि A' = I हा एकक मॅट्रिक्सचा वर्णन करतो, जे कोणत्याही सममिती मॅट्रिक्ससाठी लागू होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi mathematics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of a symmetric matrix with that of a skew-symmetric matrix.",
+        "Confuses the definition of a symmetric matrix with that of a null matrix.",
+        "Confuses the definition of a symmetric matrix with that of an identity matrix."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed and the solution is correct. The key is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 57,
+          "pageStart": 88,
+          "pageEnd": 89,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 58,
+          "pageStart": 89,
+          "pageEnd": 90,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 59,
+          "pageStart": 90,
+          "pageEnd": 92,
+          "headingPath": [
+            "4. Determinants and Matrices"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:32:56.963Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

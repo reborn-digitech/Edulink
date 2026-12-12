@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "८ वी गणित इंग्रजी",
   "edition": "First Edition 2018",
-  "generatedAt": "2026-11-02T07:18:30.929Z",
+  "generatedAt": "2026-11-07T19:02:42.629Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -212,6 +212,291 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-11-01T00:25:42.192Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the factorisation of x^2 + 9x + 18?",
+      "choices": [
+        "(x + 3)(x + 6)",
+        "(x + 2)(x + 9)",
+        "(x + 4)(x + 5)",
+        "(x + 1)(x + 18)"
+      ],
+      "answerIndex": 0,
+      "solution": "The quadratic expression x^2 + 9x + 18 can be factorised by finding two numbers that multiply to 18 and add to 9. These numbers are 3 and 6. Therefore, the factorisation is (x + 3)(x + 6). The other options either have incorrect products or sums.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा x^2 + 9x + 18 का गुणनखंडन है?",
+          "choices": [
+            "(x + 3)(x + 6)",
+            "(x + 2)(x + 9)",
+            "(x + 4)(x + 5)",
+            "(x + 1)(x + 18)"
+          ],
+          "solution": "द्विघात व्यंजक x^2 + 9x + 18 को गुणनखंडित करने के लिए दो संख्याएं ढूंढनी होती हैं जिनका गुणनफल 18 हो और जोड़ 9 हो। इन संख्याओं के 3 और 6 हैं। अतः गुणनखंडन (x + 3)(x + 6) है। अन्य विकल्प गलत गुणनफल या योग के हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते x^2 + 9x + 18 चे अपविच्छेदन आहे?",
+          "choices": [
+            "(x + 3)(x + 6)",
+            "(x + 2)(x + 9)",
+            "(x + 4)(x + 5)",
+            "(x + 1)(x + 18)"
+          ],
+          "solution": "द्विघात व्यंजक x^2 + 9x + 18 ला अपविच्छेदित करण्यासाठी दोन संख्या शोधाव्या लागतील ज्यांचा गुणाकार 18 आणि बेरीज 9 असेल. त्या संख्या 3 आणि 6 आहेत. म्हणूनच, अपविच्छेदन (x + 3)(x + 6) असेल. इतर विकल्पांमध्ये चूकीचा गुणाकार किंवा बेरीज असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the sum of the factors",
+        "confuses the product of the factors",
+        "confuses the sum of the factors"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The correct factorization is (x + 3)(x + 6), and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 24,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 25,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:02:42.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a factor of the expression 2y^2 - 4y - 30?",
+      "choices": [
+        "y - 3",
+        "y + 3",
+        "y - 5",
+        "y + 5"
+      ],
+      "answerIndex": 2,
+      "solution": "The expression 2y^2 - 4y - 30 can be factorised as 2(y - 5)(y + 3). Therefore, y - 5 is a factor. The other options do not satisfy the condition of multiplying to -30 and adding to -2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन व्यंजक 2y^2 - 4y - 30 का एक गुणनखंड है?",
+          "choices": [
+            "y - 3",
+            "y + 3",
+            "y - 5",
+            "y + 5"
+          ],
+          "solution": "व्यंजक 2y^2 - 4y - 30 को 2(y - 5)(y + 3) के रूप में गुणनखंडित किया जा सकता है। अतः y - 5 एक गुणनखंड है। अन्य विकल्प -30 के गुणनफल और -2 के योग की शर्त को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते व्यंजक 2y^2 - 4y - 30 चे अपवर्तक आहे?",
+          "choices": [
+            "y - 3",
+            "y + 3",
+            "y - 5",
+            "y + 5"
+          ],
+          "solution": "व्यंजक 2y^2 - 4y - 30 ला 2(y - 5)(y + 3) अशा प्रकारे अपवर्तित केले जाऊ शकते. म्हणून, y - 5 एक अपवर्तक आहे. उरलेल्या विकल्पांमध्ये -30 चा गुणाकार करण्याची आणि -2 ची बेरीज करण्याची शर्त पूर्ण होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student incorrectly factors the trinomial by using the wrong sign in the binomial factor.",
+        "Chooses a factor that does not add to -2",
+        null,
+        "Student incorrectly adds instead of multiplies when factoring quadratic trinomials."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The expression factors to 2(y - 5)(y + 3), making y - 5 a valid factor. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 24,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 25,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:02:42.629Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If x^3 + 8 = 0, what is the value of x?",
+      "choices": [
+        "-2",
+        "2",
+        "8",
+        "-8"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation x^3 + 8 = 0 can be written as x^3 = -8, which implies x = -2. The other options do not satisfy the equation when substituted.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x^3 + 8 = 0, तो x का मान क्या है?",
+          "choices": [
+            "-2",
+            "2",
+            "8",
+            "-8"
+          ],
+          "solution": "समीकरण x^3 + 8 = 0 को x^3 = -8 के रूप में लिखा जा सकता है, जिसका अर्थ है x = -2। अन्य विकल्प समीकरण को संतुष्ट नहीं करते जब उन्हें प्रतिस्थापित किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "x^3 + 8 = 0 असल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "-2",
+            "2",
+            "8",
+            "-8"
+          ],
+          "solution": "समीकरण x^3 + 8 = 0 ला x^3 = -8 असे लिहिता येईल, ज्यामुळे x = -2 होते. इतर पर्याय जेव्हा त्यांना समीकरणात बदलले जाते तेव्हा समीकरणाला अनुरूप नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses the positive root",
+        "Chooses the constant term",
+        "Chooses the constant term with a sign error"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and clearly explains that x^3 = -8 leads to x = -2. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 24,
+          "pageStart": 39,
+          "pageEnd": 40,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 25,
+          "pageStart": 40,
+          "pageEnd": 43,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 26,
+          "pageStart": 43,
+          "pageEnd": 44,
+          "headingPath": [
+            "6. Factorisation of Algebraic expressions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:02:42.629Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

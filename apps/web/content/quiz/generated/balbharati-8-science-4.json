@@ -2314,6 +2314,888 @@
       "generatedAt": "2026-10-19T08:43:54.665Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the component in an electric bell that strikes the bell to produce sound?",
+      "choices": [
+        "Striker",
+        "Iron strip",
+        "Contact screw",
+        "Bell"
+      ],
+      "answerIndex": 0,
+      "solution": "The component that strikes the bell to produce sound is called the striker. It is designed to hit the bell directly, creating the audible ringing sound. The other options refer to different parts of the mechanism that do not directly produce the sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बिजली के घंटे में ध्वनि उत्पन्न करने के लिए घंटे को बजाने वाले घटक का नाम क्या है?",
+          "choices": [
+            "स्ट्राइकर",
+            "लोहे की पट्टी",
+            "संपर्क स्क्रू",
+            "घंटा"
+          ],
+          "solution": "ध्वनि उत्पन्न करने के लिए घंटे को बजाने वाला घटक स्ट्राइकर कहलाता है। इसे घंटे को सीधे बजाने के लिए डिज़ाइन किया गया है, जिससे श्रोता ध्वनि सुन सके। अन्य विकल्प यांत्रिकी के अन्य भागों को संदर्भित करते हैं जो सीधे ध्वनि उत्पन्न नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत घंट्यात घंटा वाजविण्यासाठी घंटा ठोकणाऱ्या घटकाचे नाव काय आहे?",
+          "choices": [
+            "ठोकणारा",
+            "लोह फलक",
+            "संपर्क घुमटा",
+            "घंटा"
+          ],
+          "solution": "घंटा वाजविण्यासाठी घंटा ठोकणारा घटक ठोकणारा म्हणून ओळखला जातो. त्याला घंट्याला सीधा ठोकण्यासाठी डिझाइन केले जाते, ज्यामुळे ऐकता येणारा घंटानाद होतो. इतर विकल्पांमध्ये घंट्याच्या यंत्रणेच्या इतर भागांचा संदर्भ आहे जे सीधा आवाज उत्पन्न करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the striker with the iron strip that moves under the electromagnet.",
+        "Confuses the contact screw, which is part of the circuit, with the sound-producing component.",
+        "Confuses the bell itself with the component that strikes it."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Striker,' and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 42,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the main function of an electric cell in an electrical circuit?",
+      "choices": [
+        "To produce heat",
+        "To maintain a constant potential difference",
+        "To store mechanical energy",
+        "To emit light"
+      ],
+      "answerIndex": 1,
+      "solution": "The main function of an electric cell is to maintain a constant potential difference between its two terminals. This allows electric current to flow through the circuit. The other options are incorrect because an electric cell does not produce heat, store mechanical energy, or emit light directly.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत सेल का मुख्य कार्य विद्युत परिपथ में क्या होता है?",
+          "choices": [
+            "ऊष्मा उत्पन्न करना",
+            "एक स्थिर विभवान्तर बनाए रखना",
+            "यांत्रिक ऊर्जा संग्रहित करना",
+            "प्रकाश उत्सर्जित करना"
+          ],
+          "solution": "एक विद्युत सेल का मुख्य कार्य इसके दोनों टर्मिनलों के बीच एक स्थिर विभवान्तर बनाए रखना होता है। इससे परिपथ में विद्युत धारा प्रवाहित होती है। अन्य विकल्प गलत हैं क्योंकि विद्युत सेल ऊष्मा उत्पन्न नहीं करता, यांत्रिक ऊर्जा संग्रहित नहीं करता और सीधे प्रकाश उत्सर्जित नहीं करता।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत परिपथात विद्युत सेलचे मुख्य कार्य काय आहे?",
+          "choices": [
+            "ऊष्मा तयार करणे",
+            "दोन टर्मिनलमध्ये नियत विद्युत विभव बनविणे",
+            "मॅकेनिकल ऊर्जा साठविणे",
+            "प्रकाश उत्सर्जित करणे"
+          ],
+          "solution": "विद्युत सेलचे मुख्य कार्य त्याच्या दोन टर्मिनलमध्ये नियत विद्युत विभव बनविणे आहे. हे विद्युत परिपथात विद्युत प्रवाह वाहून जाण्यास परवानगी देते. इतर विकल्प चुकीचे आहेत कारण विद्युत सेल ऊष्मा तयार करत नाही, मॅकेनिकल ऊर्जा साठवत नाही किंवा प्रकाश उत्सर्जित करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the function of an electric cell with that of a bulb",
+        null,
+        "Misunderstands the role of electric cells in circuits",
+        "Thinks electric cells are used for energy storage in mechanical form"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the main function of an electric cell is to maintain a potential difference. The author's reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 36,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 37,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 38,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the unit of electric current in the SI system?",
+      "choices": [
+        "Ohm",
+        "Volt",
+        "Ampere",
+        "Joule"
+      ],
+      "answerIndex": 2,
+      "solution": "The unit of electric current in the SI system is Ampere. The other options are incorrect because Ohm is the unit of resistance, Volt is the unit of potential difference, and Joule is the unit of energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एसआई प्रणाली में विद्युत धारा की इकाई क्या है?",
+          "choices": [
+            "ओम",
+            "वोल्ट",
+            "एम्पियर",
+            "जूल"
+          ],
+          "solution": "एसआई प्रणाली में विद्युत धारा की इकाई एम्पियर है। अन्य विकल्प गलत हैं क्योंकि ओम प्रतिरोध की इकाई है, वोल्ट विभवांतर की इकाई है और जूल ऊर्जा की इकाई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ईलेक्ट्रिक करंटचे एसआय प्रणालीमधील एकक कोणते आहे?",
+          "choices": [
+            "ओम",
+            "व्हॉल्ट",
+            "अम्पिअर",
+            "ज्युल"
+          ],
+          "solution": "ईलेक्ट्रिक करंटचे एसआय प्रणालीमधील एकक अम्पिअर आहे. इतर विकल्प अयोग्य आहेत कारण ओम हा प्रतिरोधाचे एकक आहे, व्हॉल्ट हा विद्युत विभवाचे एकक आहे आणि ज्युल हा ऊर्जेचे एकक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi equivalents for scientific terms. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses resistance unit with current",
+        "Mixes up potential difference with current",
+        null,
+        "Thinks energy unit is for current"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning for the distractors are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 36,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 37,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 38,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is true about the magnetic field produced by a current-carrying wire?",
+      "choices": [
+        "It is always in the same direction as the current",
+        "It is strongest at the ends of the wire",
+        "It forms concentric circles around the wire",
+        "It is not affected by the amount of current"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the magnetic field forms concentric circles around the wire. This is a well-known property of the magnetic field created by a current-carrying wire. The other options are incorrect as they do not accurately describe the behavior of the magnetic field.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा धारावाही तार द्वारा उत्पन्न चुंबकीय क्षेत्र के बारे में सही है?",
+          "choices": [
+            "यह धारा की दिशा के समान हमेशा होता है",
+            "यह तार के सिरों पर सबसे मजबूत होता है",
+            "यह तार के चारों ओर संकेंद्रित वृत्त बनाता है",
+            "यह धारा की मात्रा से प्रभावित नहीं होता"
+          ],
+          "solution": "सही उत्तर यह है कि चुंबकीय क्षेत्र तार के चारों ओर संकेंद्रित वृत्त बनाता है। यह धारावाही तार द्वारा उत्पन्न चुंबकीय क्षेत्र के एक ज्ञात गुण है। अन्य विकल्प गलत हैं क्योंकि वे चुंबकीय क्षेत्र के व्यवहार को सही ढंग से वर्णित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विधान करंट वाहून गेलेल्या तारामुळे तयार होणाऱ्या चुंबकीय क्षेत्राबद्दल खरे आहे?",
+          "choices": [
+            "ते करंटच्या दिशेत असते",
+            "ते ताराच्या टोकावर सर्वात जास्त असते",
+            "ते ताराभोवती एकरूप वर्तुळ बनवते",
+            "ते करंटच्या प्रमाणावर प्रभावित होत नाही"
+          ],
+          "solution": "सही उत्तर हे आहे की चुंबकीय क्षेत्र ताराभोवती एकरूप वर्तुळ बनवते. हे एक ओळखलेले गुणधर्म आहे जो करंट वाहून गेलेल्या तारामुळे तयार होणाऱ्या चुंबकीय क्षेत्राबद्दल आहे. इतर विकल्प चुकीचे आहेत कारण ते चुंबकीय क्षेत्राच्या वर्तनाचे योग्य वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the magnetic field direction is same as current",
+        "Believes the magnetic field is strongest at ends",
+        null,
+        "Assumes the field is not affected by current strength"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 2, as the magnetic field around a current-carrying wire forms concentric circles. The other options reflect common misconceptions about the direction, strength, and dependence of the magnetic field on current.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 39,
+          "pageStart": 35,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 40,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 41,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In an electric bell, what happens to the iron strip when the current in the electromagnet stops flowing?",
+      "choices": [
+        "It moves away from the electromagnet",
+        "It remains in the same position",
+        "It becomes a permanent magnet",
+        "It attracts the striker"
+      ],
+      "answerIndex": 0,
+      "solution": "When the current in the electromagnet stops, the magnetism of the electromagnet vanishes. This causes the iron strip to move back to its original position. The other options are incorrect because the iron strip does not remain in the same position, does not become a permanent magnet, and does not attract the striker when the current stops.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक बिजली के घंटे में, जब विद्युत चुम्बक में धारा बंद हो जाती है, तो लौह पट्टी क्या होता है?",
+          "choices": [
+            "यह विद्युत चुम्बक से दूर हो जाता है",
+            "यह वही स्थिति में रहता है",
+            "यह एक स्थायी चुम्बक बन जाता है",
+            "यह स्ट्राइकर को आकर्षित करता है"
+          ],
+          "solution": "जब विद्युत चुम्बक में धारा बंद हो जाती है, तो विद्युत चुम्बक की चुम्बकत्व लुप्त हो जाता है। इससे लौह पट्टी अपनी मूल स्थिति में वापस आ जाता है। अन्य विकल्प गलत हैं क्योंकि लौह पट्टी वही स्थिति में नहीं रहता, स्थायी चुम्बक नहीं बनता, और धारा बंद होने पर स्ट्राइकर को आकर्षित नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत घंटीमध्ये, विद्युत चुंबकामध्ये प्रवाह थांबल्यास लोह फटीचा काय फेरफटका होतो?",
+          "choices": [
+            "तो विद्युत चुंबकापासून दूर होतो",
+            "तो एकाच जागी राहतो",
+            "तो अस्थायी चुंबक होतो",
+            "तो स्ट्रायकरला आकर्षित करतो"
+          ],
+          "solution": "जेव्हा विद्युत चुंबकामध्ये प्रवाह थांबतो तेव्हा विद्युत चुंबकाची चुंबकता नष्ट होते. हे लोह फटीला त्याच्या मूळ स्थितीत परत जाण्यास कारणीभूत होते. इतर विकल्प अयोग्य आहेत कारण लोह फटी एकाच जागी राहत नाही, अस्थायी चुंबक होत नाही आणि प्रवाह थांबल्यावर स्ट्रायकरला आकर्षित करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the effect of current with the effect of a permanent magnet",
+        "Thinks the iron strip remains fixed regardless of current",
+        "Believes the iron strip becomes a magnet permanently when current stops, not realizing it is only temporary when current flows"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly explains that when the current stops, the electromagnet loses its magnetic field, causing the iron strip to return to its original position. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 39,
+          "pageStart": 35,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 40,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 41,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In an electric circuit, where does the flow of electrons start from?",
+      "choices": [
+        "Point of higher potential",
+        "Point of lower potential",
+        "Point of zero potential",
+        "Point of equal potential"
+      ],
+      "answerIndex": 0,
+      "solution": "In an electric circuit, the flow of electrons starts from a point of higher potential because electrons are negatively charged and are repelled by areas of higher potential. They move toward areas of lower potential, where they are attracted. The other options are incorrect because electrons do not flow from lower, zero, or equal potential points.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक विद्युत परिपथ में, इलेक्ट्रॉनों का प्रवाह कहाँ से शुरू होता है?",
+          "choices": [
+            "उच्च विभव के बिंदु से",
+            "निम्न विभव के बिंदु से",
+            "शून्य विभव के बिंदु से",
+            "समान विभव के बिंदु से"
+          ],
+          "solution": "एक विद्युत परिपथ में, इलेक्ट्रॉनों का प्रवाह उच्च विभव के बिंदु से शुरू होता है क्योंकि इलेक्ट्रॉन ऋणात्मक रूप से आवेशित होते हैं और उच्च विभव वाले क्षेत्रों से प्रतिकर्षित होते हैं। वे निम्न विभव वाले क्षेत्रों की ओर जाते हैं, जहाँ वे आकर्षित होते हैं। अन्य विकल्प गलत हैं क्योंकि इलेक्ट्रॉन निम्न, शून्य या समान विभव बिंदुओं से प्रवाह नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard technical terms as found in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युत परिपथात, इलेक्ट्रॉनचा प्रवाह कुठून सुरू होतो?",
+          "choices": [
+            "उच्च विभवाचा बिंदू",
+            "निम्न विभवाचा बिंदू",
+            "शून्य विभवाचा बिंदू",
+            "समान विभवाचा बिंदू"
+          ],
+          "solution": "विद्युत परिपथात, इलेक्ट्रॉनचा प्रवाह उच्च विभवाच्या बिंदूपासून सुरू होतो कारण इलेक्ट्रॉन ऋणात्मक आहेत आणि उच्च विभवाच्या भागांमधून प्रतिकर्षित होतात. ते निम्न विभवाच्या भागांकडे जातात, जेथे त्यांना आकर्षित करतात. इतर विकल्प अयोग्य आहेत कारण इलेक्ट्रॉन निम्न, शून्य किंवा समान विभवाच्या बिंदूपासून प्रवाहित होत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes electrons flow from lower to higher potential, which is incorrect.",
+        "Thinks electrons flow from zero potential, which is not the case in a functioning circuit.",
+        "Thinks electrons flow from equal potential points, which would not result in any current flow."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 0, as electrons flow from higher to lower potential. The distractors reflect common misconceptions about electron flow.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 42,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a dry cell, which part acts as the negative terminal?",
+      "choices": [
+        "Graphite rod",
+        "Zinc layer",
+        "Manganese dioxide",
+        "Electrolyte"
+      ],
+      "answerIndex": 1,
+      "solution": "In a dry cell, the zinc layer acts as the negative terminal because it undergoes oxidation, losing electrons. The graphite rod serves as the positive terminal, while manganese dioxide and the electrolyte are involved in the chemical reactions but do not act as the negative terminal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक शुष्क सेल में, कौन-सा भाग ऋणात्मक टर्मिनल के रूप में कार्य करता है?",
+          "choices": [
+            "ग्रेफाइट छड़",
+            "जिंक परत",
+            "मैंगनीज डाइऑक्साइड",
+            "विद्युत अपघट्य"
+          ],
+          "solution": "एक शुष्क सेल में, जिंक परत ऋणात्मक टर्मिनल के रूप में कार्य करती है क्योंकि यह ऑक्सीकरण के अधीन होती है और इलेक्ट्रॉन खो देती है। ग्रेफाइट छड़ सकारात्मक टर्मिनल के रूप में कार्य करती है, जबकि मैंगनीज डाइऑक्साइड और विद्युत अपघट्य रासायनिक अभिक्रियाओं में शामिल होते हैं लेकिन ऋणात्मक टर्मिनल के रूप में कार्य नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the technical terminology used in Hindi science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शुष्क सेलमध्ये, कोणता भाग ऋणात्मक टर्मिनल म्हणून कार्य करतो?",
+          "choices": [
+            "कार्बन छडी",
+            "जिंक थर",
+            "मॅंगनीज डायऑक्साइड",
+            "विद्युतअपघट्य"
+          ],
+          "solution": "शुष्क सेलमध्ये, जिंक थर ऋणात्मक टर्मिनल म्हणून कार्य करतो कारण तो ऑक्सिडेशन घटनेत जातो आणि इलेक्ट्रॉन गमावतो. कार्बन छडी धनात्मक टर्मिनल म्हणून कार्य करते, तर मॅंगनीज डायऑक्साइड आणि विद्युतअपघट्य रासायनिक अभिक्रियांमध्ये सहभागी होतात परंतु ऋणात्मक टर्मिनल म्हणून कार्य करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses positive terminal with negative",
+        null,
+        "incorrect understanding of cell structure",
+        "confuses electrolyte with terminal"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1 (Zinc layer), as it is the negative terminal in a dry cell. The reasoning provided by the author is accurate and matches the scientific understanding of dry cell structure.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 36,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 37,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 38,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the current in the solenoid of an electromagnetic door-locking system is doubled, how will it affect the magnetic field strength?",
+      "choices": [
+        "It will remain the same",
+        "It will double",
+        "It will become half",
+        "It will become four times"
+      ],
+      "answerIndex": 1,
+      "solution": "The magnetic field strength of a solenoid is directly proportional to the current flowing through it. So, doubling the current will double the magnetic field strength. This is a one-step application of the concept discussed in the chapter. The other options are incorrect because they misinterpret the relationship between current and magnetic field strength.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक विद्युत चुम्बकीय दरवाजा बंद करने वाले प्रणाली के सोलनॉइड में धारा दोगुनी कर दी जाती है, तो चुम्बकीय क्षेत्र की तीव्रता पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "इसके मान में कोई परिवर्तन नहीं होगा",
+            "इसके मान दोगुना हो जाएगा",
+            "इसके मान आधा हो जाएगा",
+            "इसके मान चार गुना हो जाएगा"
+          ],
+          "solution": "सोलनॉइड के चुम्बकीय क्षेत्र की तीव्रता इसमें प्रवाहित धारा के सीधे आनुपातिक होती है। अतः धारा को दोगुना करने से चुम्बकीय क्षेत्र की तीव्रता भी दोगुनी हो जाएगी। यह अध्याय में चर्चित अवधारणा के एक चरण के अनुप्रयोग है। अन्य विकल्प गलत हैं क्योंकि वे धारा और चुम्बकीय क्षेत्र की तीव्रता के बीच संबंध को गलत तरीके से समझते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सोलेनॉइडमधील विद्युतप्रवाह दुप्पट होत असल्यास, विद्युतचुंबकीय दरवाजा बंद करणारा प्रणालीच्या चुंबकीय क्षेत्राच्या तीव्रतेवर काय परिणाम होईल?",
+          "choices": [
+            "ते त्याच राहील",
+            "ते दुप्पट होईल",
+            "ते अर्धा होईल",
+            "ते चार पट होईल"
+          ],
+          "solution": "सोलेनॉइडच्या चुंबकीय क्षेत्राची तीव्रता त्यामधून वाहणाऱ्या विद्युतप्रवाहाशी थेट प्रमाणात असते. म्हणून विद्युतप्रवाह दुप्पट केल्यास चुंबकीय क्षेत्राची तीव्रता दुप्पट होईल. हे अध्यायात चर्चा केलेल्या अवधारणेच्या एक-स्टेप अनुप्रयोग आहे. इतर विकल्प चुकीचे आहेत कारण ते विद्युतप्रवाह आणि चुंबकीय क्षेत्राच्या तीव्रतेमधील संबंधाचे गैरसमज करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terminology consistent with Marathi-medium science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes the magnetic field strength is independent of the current, which is incorrect.",
+        null,
+        "Thinks the magnetic field strength is inversely proportional to the current, which is incorrect.",
+        "Thinks the magnetic field strength increases quadratically with current, which is incorrect."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that magnetic field strength is directly proportional to current, and the reasoning aligns with standard physics principles.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 42,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the current in an electromagnet is increased, what effect will it have on the magnetic field strength?",
+      "choices": [
+        "It will decrease",
+        "It will increase",
+        "It will remain the same",
+        "It will reverse"
+      ],
+      "answerIndex": 1,
+      "solution": "Increasing the current in an electromagnet strengthens the magnetic field because magnetic field strength is directly proportional to the amount of current flowing through the wire. This relationship is a fundamental principle of electromagnetism. The other options contradict this direct relationship between current and magnetic field strength.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक विद्युत चुम्बक में धारा बढ़ाई जाती है, तो चुम्बकीय क्षेत्र की तीव्रता पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह कम हो जाएगी",
+            "यह बढ़ जाएगी",
+            "यह समान रहेगी",
+            "यह उलट जाएगी"
+          ],
+          "solution": "विद्युत चुम्बक में धारा बढ़ाने से चुम्बकीय क्षेत्र की तीव्रता बढ़ जाती है क्योंकि चुम्बकीय क्षेत्र की तीव्रता तार से बहने वाली धारा के सीधे आनुपातिक होती है। यह विद्युत चुम्बकत्व के मूल सिद्धांत में से एक है। अन्य विकल्प धारा और चुम्बकीय क्षेत्र के इस सीधे संबंध के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms for electromagnetism.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विद्युतचुंबकामध्ये विद्युतप्रवाह वाढवल्यास चुंबकीय क्षेत्राच्या तीव्रतेवर काय परिणाम होईल?",
+          "choices": [
+            "त्याची कमी होईल",
+            "त्याची वाढ होईल",
+            "ती अचल राहील",
+            "ती उलट होईल"
+          ],
+          "solution": "विद्युतचुंबकामध्ये विद्युतप्रवाह वाढवल्यास चुंबकीय क्षेत्राची तीव्रता वाढते कारण चुंबकीय क्षेत्राची तीव्रता तारेमध्ये प्रवाह वाहणाऱ्या विद्युतप्रवाहाच्या परिमाणाशी लक्ष्य आहे. हा संबंध विद्युतचुंबकत्वाच्या मूलभूत तत्वांपैकी एक आहे. इतर विकल्प विद्युतप्रवाह आणि चुंबकीय क्षेत्राच्या तीव्रतेमधील ह्या लक्ष्याच्या विरोधात आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for electromagnetism.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes that increasing current reduces magnetic field",
+        null,
+        "Thinks the magnetic field is unaffected by current",
+        "Assumes the magnetic field changes direction with current"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that magnetic field strength is directly proportional to current, and the reasoning aligns with the correct answer.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 42,
+          "pageStart": 37,
+          "pageEnd": 37,
+          "headingPath": [
+            "4. Current Electricity and Magnetism",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the current in a dry cell is increased, what effect will it have on the electric current in the circuit?",
+      "choices": [
+        "It will decrease",
+        "It will increase",
+        "It will stop",
+        "It will remain the same"
+      ],
+      "answerIndex": 1,
+      "solution": "If the current in the dry cell is increased, the electric current in the circuit will also increase. This is because the dry cell's chemical reactions produce more charge carriers, leading to a higher current. The other options are incorrect because the current does not decrease, stop, or remain the same if the current in the cell is increased.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि शुष्क सेल में विद्युत धारा बढ़ा दी जाए, तो सर्किट में विद्युत धारा पर क्या प्रभाव पड़ेगा?",
+          "choices": [
+            "यह कम हो जाएगी",
+            "यह बढ़ जाएगी",
+            "यह रुक जाएगी",
+            "यह वही रहेगी"
+          ],
+          "solution": "यदि शुष्क सेल में विद्युत धारा बढ़ा दी जाए, तो सर्किट में विद्युत धारा भी बढ़ जाएगी। ऐसा इसलिए है क्योंकि शुष्क सेल की रासायनिक अभिक्रियाएं अधिक आवेश वाहक उत्पन्न करती हैं, जिसके कारण धारा बढ़ जाती है। अन्य विकल्प गलत हैं क्योंकि धारा कम नहीं होती, रुक नहीं जाती या वही नहीं रहती यदि सेल में धारा बढ़ा दी जाए।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium science textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर शुष्क सेलमधील विद्युत प्रवाह वाढला, तर विद्युत प्रवाहावर काय परिणाम होईल?",
+          "choices": [
+            "तो कमी होईल",
+            "तो वाढेल",
+            "तो थांबेल",
+            "तो एकसारखा राहील"
+          ],
+          "solution": "जर शुष्क सेलमधील विद्युत प्रवाह वाढला, तर परिपथातील विद्युत प्रवाह देखील वाढेल. हे कारण शुष्क सेलच्या रासायनिक प्रतिक्रियांमुळे अधिक आवेश वाहक तयार होतात, जे उच्च प्रवाहाच्या दिशेने जातात. इतर विकल्प अयोग्य आहेत कारण सेलमधील प्रवाह वाढल्यास प्रवाह कमी होत नाही, थांबत नाही किंवा एकसारखा राहत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes current decreases with more charge carriers",
+        null,
+        "Thinks current stops when the cell is active",
+        "Misunderstands the relationship between cell current and circuit current"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is ambiguous because the 'current in the dry cell' is not a standard concept. However, assuming the question refers to the cell's ability to supply current (e.g., due to increased chemical activity), the correct answer is that the circuit current increases. The author's reasoning is flawed but aligns with a plausible misconception.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 36,
+          "pageStart": 33,
+          "pageEnd": 33,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 37,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 38,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "4. Current Electricity and Magnetism"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:44:59.392Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

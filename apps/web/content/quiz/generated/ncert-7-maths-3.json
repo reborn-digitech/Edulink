@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T01:01:37.243Z",
+  "generatedAt": "2026-11-07T10:55:59.802Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2028,6 +2028,663 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T03:25:42.870Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a correct way to compare two decimal numbers?",
+      "choices": [
+        "Compare the digits from the rightmost place value",
+        "Compare the digits from the leftmost place value",
+        "Compare the digits randomly",
+        "Compare the digits based on the number of digits"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct way to compare two decimal numbers is to start from the leftmost place value and move to the right until a difference is found. Comparing from the rightmost place value or randomly is incorrect, and the number of digits does not determine the size of the decimal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा दशमलव संख्याओं की तुलना करने का सही तरीका है?",
+          "choices": [
+            "सबसे दाएं स्थान मान से अंकों की तुलना करें",
+            "सबसे बाएं स्थान मान से अंकों की तुलना करें",
+            "अंकों की यादृच्छिक तुलना करें",
+            "अंकों की संख्या के आधार पर अंकों की तुलना करें"
+          ],
+          "solution": "दो दशमलव संख्याओं की तुलना करने का सही तरीका बाएं से दाएं तक एक स्थान मान से शुरू करके अंतर तक जाना है। सबसे दाएं स्थान मान से या यादृच्छिक रूप से तुलना करना गलत है, और अंकों की संख्या दशमलव के आकार को निर्धारित नहीं करती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता दशांश संख्यांची तुलना करण्याचा योग्य मार्ग आहे?",
+          "choices": [
+            "डाव्या छेदापासून अंकांची तुलना करा",
+            "उजव्या छेदापासून अंकांची तुलना करा",
+            "अंकांची अनियमितपणे तुलना करा",
+            "अंकांची संख्या आधारे तुलना करा"
+          ],
+          "solution": "दोन दशांश संख्यांची तुलना करण्याचा योग्य मार्ग हा बाजूपासून डाव्या छेदापासून सुरू करून जेव्हा फरक आढळतो तेव्हा जास्तीत जास्त छेदापर्यंत जाणे होय. डाव्या छेदापासून अंकांची तुलना करणे किंवा अनियमितपणे तुलना करणे चुकीचे आहे, आणि अंकांची संख्या दशांश संख्यांच्या मोठेपणाचे निर्धारक नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English content, with appropriate terminology used for decimal places and comparison methods.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the correct order of comparison",
+        null,
+        "Does not understand the place value system",
+        "Does not know that the number of digits does not determine size"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the author's key. The correct method for comparing decimals is to start from the leftmost digit, which aligns with standard mathematical practice.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 11,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.6 Locating and Comparing Decimals"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 12,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.7 Addition and Subtraction of Decimals"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 13,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the decimal form of 2 ones, 3 tenths and 5 hundredths?",
+      "choices": [
+        "2.35",
+        "2.53",
+        "3.25",
+        "5.32"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 2.35 because 2 ones is 2, 3 tenths is 0.3, and 5 hundredths is 0.05. Adding these gives 2 + 0.3 + 0.05 = 2.35. The other options incorrectly place the digits in different place values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "2 एकांक, 3 दशमलव और 5 शतमलव का दशमलव रूप क्या है?",
+          "choices": [
+            "2.35",
+            "2.53",
+            "3.25",
+            "5.32"
+          ],
+          "solution": "सही उत्तर 2.35 है क्योंकि 2 एकांक 2 है, 3 दशमलव 0.3 है और 5 शतमलव 0.05 है। इनको जोड़ने पर 2 + 0.3 + 0.05 = 2.35 प्राप्त होता है। अन्य विकल्प अंकों के विभिन्न स्थानीय मानों में गलत रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2 एकक, 3 दशांश आणि 5 शेकडाशे यांचे दशांश रूप काय आहे?",
+          "choices": [
+            "2.35",
+            "2.53",
+            "3.25",
+            "5.32"
+          ],
+          "solution": "बरोबर उत्तर 2.35 आहे कारण 2 एकक 2 आहे, 3 दशांश 0.3 आहे आणि 5 शेकडाशे 0.05 आहे. यांची बेरीज करून 2 + 0.3 + 0.05 = 2.35 मिळते. इतर उत्तरांमध्ये अंकांचे वेगळे स्थान चुकून ठेवले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the place values of tenths and hundredths",
+        "Misplaces the digits in the decimal number",
+        "Misplaces the digits in the decimal number"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The correct answer is 2.35, and the reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 17,
+          "pageStart": 41,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 18,
+          "pageStart": 47,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 19,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Tinku weighed 35.75 kg in January and 34.50 kg in February. Has he gained or lost weight, and by how much?",
+      "choices": [
+        "Gained 1.25 kg",
+        "Lost 1.25 kg",
+        "Gained 1.50 kg",
+        "Lost 1.50 kg"
+      ],
+      "answerIndex": 1,
+      "solution": "The weight in January is 35.75 kg, and in February it is 34.50 kg. Subtracting 34.50 from 35.75 gives 1.25 kg, so Tinku has lost weight. The correct answer is 'Lost 1.25 kg'. Adding 35.75 and 34.50 gives 70.25 kg, which is incorrect. Subtracting 35.75 from 34.50 gives -1.25, which is not the correct way to find the change. Subtracting 34.50 from 35.75 gives 1.25, but choosing 'Gained 1.25 kg' is incorrect.",
+      "checkExpr": "35.75-34.50",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "टिंकू जनवरी में 35.75 किग्रा और फरवरी में 34.50 किग्रा भार रखता है। क्या उसने वजन बढ़ाया या घटाया और कितना?",
+          "choices": [
+            "1.25 किग्रा बढ़ाया",
+            "1.25 किग्रा घटाया",
+            "1.50 किग्रा बढ़ाया",
+            "1.50 किग्रा घटाया"
+          ],
+          "solution": "जनवरी में वजन 35.75 किग्रा और फरवरी में 34.50 किग्रा है। 34.50 को 35.75 में से घटाने पर 1.25 किग्रा प्राप्त होता है, इसलिए टिंकू ने वजन घटाया। सही उत्तर '1.25 किग्रा घटाया' है। 35.75 और 34.50 को जोड़ने पर 70.25 किग्रा प्राप्त होता है, जो गलत है। 35.75 को 34.50 में से घटाने पर -1.25 प्राप्त होता है, जो परिवर्तन ज्ञात करने का सही तरीका नहीं है। 34.50 को 35.75 में से घटाने पर 1.25 प्राप्त होता है, लेकिन '1.25 किग्रा बढ़ाया' चुनना गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (2) in the same position. All distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तिंकू जानेवारीत 35.75 किग्रा वजन होते आणि फेब्रुवारीत 34.50 किग्रा होते. तो वजन वाढला की कमी झाला, आणि किती?",
+          "choices": [
+            "वाढला 1.25 किग्रा",
+            "कमी झाला 1.25 किग्रा",
+            "वाढला 1.50 किग्रा",
+            "कमी झाला 1.50 किग्रा"
+          ],
+          "solution": "जानेवारीत वजन 35.75 किग्रा होते आणि फेब्रुवारीत 34.50 किग्रा होते. 34.50 मधून 35.75 वजन काढल्याने 1.25 किग्रा मिळतो, त्यामुळे तिंकू वजन कमी केला. योग्य उत्तर 'कमी झाला 1.25 किग्रा' आहे. 35.75 आणि 34.50 जोडून 70.25 किग्रा मिळतो, जो चूकीचा आहे. 35.75 मधून 34.50 वजन काढल्याने -1.25 मिळतो, जो बदल शोधण्याचा चूकीचा मार्ग आहे. 34.50 मधून 35.75 वजन काढल्याने 1.25 मिळतो, परंतु 'वाढला 1.25 किग्रा' निवडणे चूकीचे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for weight and mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "adds the two weights",
+        null,
+        "subtracts in the wrong order",
+        "chooses the wrong direction of change"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Tinku lost 1.25 kg, and the reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 20,
+          "pageStart": 53,
+          "pageEnd": 55,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the difference between 18 - 8.8?",
+      "choices": [
+        "9.2",
+        "10.2",
+        "8.8",
+        "9.8"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 9.2 because 18 - 8.8 = 9.2. The other options result from incorrect subtraction of the decimal numbers.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "18 - 8.8 का अंतर क्या है?",
+          "choices": [
+            "9.2",
+            "10.2",
+            "8.8",
+            "9.8"
+          ],
+          "solution": "सही उत्तर 9.2 है क्योंकि 18 - 8.8 = 9.2। अन्य विकल्प दशमलव संख्याओं के गलत घटाव से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "18 - 8.8 चा फरक किती आहे?",
+          "choices": [
+            "9.2",
+            "10.2",
+            "8.8",
+            "9.8"
+          ],
+          "solution": "बरोबर उत्तर 9.2 आहे कारण 18 - 8.8 = 9.2. इतर उत्तरे दशांश संख्यांच्या चुकीच्या वजा करून मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly subtracts 8.8 from 18 as if it were 18 - 8 = 10 and adds 0.2 by error",
+        "Adds instead of subtracting",
+        "Subtracts the decimal incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 9.2, and the author's solution is accurate. The reasoning for the distractors reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 17,
+          "pageStart": 41,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 18,
+          "pageStart": 47,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 19,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following decimal numbers is greater than 1.32?",
+      "choices": [
+        "1.23",
+        "1.32",
+        "1.33",
+        "1.09"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 1.33 because it has a higher digit in the tenths place compared to 1.32. 1.23 is smaller as its tenths digit is 2, which is less than 3. 1.32 is equal, not greater. 1.09 is smaller as its tenths digit is 0, which is less than 3.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी दशमलव संख्या 1.32 से बड़ी है?",
+          "choices": [
+            "1.23",
+            "1.32",
+            "1.33",
+            "1.09"
+          ],
+          "solution": "सही उत्तर 1.33 है क्योंकि यह 1.32 की तुलना में दशांश स्थान में एक अधिक अंक रखता है। 1.23 छोटा है क्योंकि इसका दशांश अंक 2 है, जो 3 से कम है। 1.32 बराबर है, न कि बड़ा। 1.09 छोटा है क्योंकि इसका दशांश अंक 0 है, जो 3 से कम है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते दशांश संख्या 1.32 पेक्षा मोठी आहे?",
+          "choices": [
+            "1.23",
+            "1.32",
+            "1.33",
+            "1.09"
+          ],
+          "solution": "बरोबर उत्तर 1.33 आहे कारण त्याच्या दशांश स्थानात उंच अंक आहे 1.32 च्या तुलनेत. 1.23 लहान आहे कारण त्याच्या दशांश स्थानात 2 अंक आहे, जे 3 पेक्षा कमी आहे. 1.32 समान आहे, जे मोठे नाही. 1.09 लहान आहे कारण त्याच्या दशांश स्थानात 0 अंक आहे, जे 3 पेक्षा कमी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the tenths place with the hundredths place",
+        "Incorrectly assumes equality",
+        null,
+        "Fails to recognize the tenths place comparison as the deciding factor for greater value"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1.33, as it is greater than 1.32. The author's solution is correct, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 11,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.6 Locating and Comparing Decimals"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 12,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.7 Addition and Subtraction of Decimals"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 13,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the next term in the sequence 4.4, 4.8, 5.2, 5.6, 6.0, ...?",
+      "choices": [
+        "6.4",
+        "6.8",
+        "7.2",
+        "7.0"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 6.4 because the sequence increases by 0.4 each time. The other options do not follow this pattern.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनुक्रम 4.4, 4.8, 5.2, 5.6, 6.0, ... में अगला पद क्या है?",
+          "choices": [
+            "6.4",
+            "6.8",
+            "7.2",
+            "7.0"
+          ],
+          "solution": "सही उत्तर 6.4 है क्योंकि अनुक्रम प्रत्येक बार 0.4 बढ़ता है। अन्य विकल्प इस पैटर्न का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनुक्रम 4.4, 4.8, 5.2, 5.6, 6.0, ... मधील अनुसरणारी अकरावी वर्ण कोणता आहे?",
+          "choices": [
+            "6.4",
+            "6.8",
+            "7.2",
+            "7.0"
+          ],
+          "solution": "सही उत्तर 6.4 आहे कारण अनुक्रम प्रत्येकदा 0.4 ने वाढत आहे. इतर विकल्प या पॅटर्नचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, structure, and technical terms. The sequence and solution are correctly translated.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 0.8 instead of 0.4",
+        "Adds 0.8 instead of 0.4",
+        "Adds 0.8 instead of 0.4"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The sequence increases by 0.4 each time, so the next term after 6.0 is 6.4. The author's reasoning is correct and the misconceptions described for the wrong options are plausible.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 17,
+          "pageStart": 41,
+          "pageEnd": 47,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 18,
+          "pageStart": 47,
+          "pageEnd": 51,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 19,
+          "pageStart": 51,
+          "pageEnd": 53,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If a line segment is divided in the ratio 3:5, what fraction of the whole segment does the part corresponding to 3 represent?",
+      "choices": [
+        "3/5",
+        "3/8",
+        "5/3",
+        "8/3"
+      ],
+      "answerIndex": 1,
+      "solution": "The line segment is divided in the ratio 3:5, meaning the total parts are 3 + 5 = 8. The part corresponding to 3 represents 3/8 of the whole segment. 3/5 is incorrect because it ignores the total parts. 5/8 is incorrect because it takes the larger part as the fraction. 8/3 is incorrect because it reverses the numerator and denominator.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक रेखा खंड को 3:5 के अनुपात में विभाजित किया जाता है, तो 3 के संगत भाग पूरे खंड का कौन-सा भिन्न प्रतिनिधित्व करता है?",
+          "choices": [
+            "3/5",
+            "3/8",
+            "5/3",
+            "8/3"
+          ],
+          "solution": "रेखा खंड 3:5 के अनुपात में विभाजित किया गया है, जिसका अर्थ है कि कुल भाग 3 + 5 = 8 हैं। 3 के संगत भाग पूरे खंड का 3/8 होता है। 3/5 गलत है क्योंकि यह कुल भागों को ध्यान में रखता नहीं है। 5/8 गलत है क्योंकि यह बड़े भाग को भिन्न के रूप में लेता है। 8/3 गलत है क्योंकि यह अंश और हर को उलट देता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक रेखाखंड 3:5 च्या गुणोत्तरात विभागला गेला असेल, तर 3 च्या अनुरूप भागाने पूर्ण रेखाखंडाचा किती भाग घेतला जाईल?",
+          "choices": [
+            "3/5",
+            "3/8",
+            "5/3",
+            "8/3"
+          ],
+          "solution": "रेखाखंड 3:5 च्या गुणोत्तरात विभागला गेला आहे, ज्याचा अर्थ एकूण भाग 3 + 5 = 8 आहेत. 3 च्या अनुरूप भागाने पूर्ण रेखाखंडाचा 3/8 भाग घेतला जातो. 3/5 चूक आहे कारण ते एकूण भागांचा विचार करत नाही. 5/8 चूक आहे कारण ते मोठ्या भागाचा भाग घेते. 8/3 चूक आहे कारण ते अंश आणि हर चे उलट करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the ratio part with the fraction of the whole without considering the total parts",
+        null,
+        "Confuses the ratio parts as fractions of each other instead of the whole",
+        "confuses the numerator and denominator"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly adds the parts of the ratio (3 + 5 = 8) and identifies the fraction corresponding to 3 as 3/8. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp103.pdf",
+          "ordinal": 20,
+          "pageStart": 53,
+          "pageEnd": 55,
+          "headingPath": [
+            "Chapter 3: A Peek Beyond the Point",
+            "3.8 More on the Decimal System",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T10:55:59.802Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

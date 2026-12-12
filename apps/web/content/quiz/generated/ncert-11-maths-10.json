@@ -1544,6 +1544,481 @@
       "generatedAt": "2026-10-23T03:37:32.744Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the length of the latus rectum of an ellipse with a = 5 and b = 3?",
+      "choices": [
+        "18/5",
+        "9/5",
+        "12/5",
+        "3/5"
+      ],
+      "answerIndex": 0,
+      "solution": "The length of the latus rectum of an ellipse is given by 2b²/a. Substituting a = 5 and b = 3, we get 2*(9)/5 = 18/5. The other options are incorrect because they either use the wrong formula or miscalculate the values of a and b.",
+      "checkExpr": "(2*9)/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दीर्घवृत्त के लैटस रेक्टम की लंबाई क्या है जिसके a = 5 और b = 3 है?",
+          "choices": [
+            "18/5",
+            "9/5",
+            "12/5",
+            "3/5"
+          ],
+          "solution": "एक दीर्घवृत्त के लैटस रेक्टम की लंबाई 2b²/a द्वारा दी जाती है। a = 5 और b = 3 रखने पर हमें 2*(9)/5 = 18/5 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत सूत्र का उपयोग करते हैं या a और b के मानों की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दुभुजाच्या लॅटस रेक्टमची लांबी किती असेल, ज्याच्या a = 5 आणि b = 3 आहे?",
+          "choices": [
+            "18/5",
+            "9/5",
+            "12/5",
+            "3/5"
+          ],
+          "solution": "एका दुभुजाच्या लॅटस रेक्टमची लांबी 2b²/a ने दिली जाते. a = 5 आणि b = 3 च्या माहितीनुसार, आपल्याला 2*(9)/5 = 18/5 मिळते. इतर विकल्प चुकीच्या सूत्राचा वापर किंवा a आणि b च्या मूल्यांच्या चुकीच्या गणनेमुळे चुकीचे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for conic sections.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses b instead of b²",
+        "Uses a = 3 instead of 5",
+        "Uses the wrong formula"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The formula for the latus rectum of an ellipse is 2b²/a, and substituting a = 5 and b = 3 gives 18/5. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:10:36.428Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the centre and radius of the circle given by the equation (x + 4)^2 + (y + 5)^2 = 49?",
+      "choices": [
+        "(4, 5), 7",
+        "(–4, –5), 7",
+        "(–4, 5), 7",
+        "(4, –5), 7"
+      ],
+      "answerIndex": 1,
+      "solution": "The general form of the circle equation is (x - h)^2 + (y - k)^2 = r^2. Comparing this with the given equation (x + 4)^2 + (y + 5)^2 = 49, we can see that h = –4, k = –5, and r^2 = 49, so r = 7. Therefore, the centre is (–4, –5) and the radius is 7. The other options have incorrect signs for the coordinates of the centre or for the radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण (x + 4)^2 + (y + 5)^2 = 49 द्वारा दी गई वृत्त का केंद्र और त्रिज्या क्या है?",
+          "choices": [
+            "(4, 5), 7",
+            "(–4, –5), 7",
+            "(–4, 5), 7",
+            "(4, –5), 7"
+          ],
+          "solution": "वृत्त के सामान्य समीकरण के रूप (x - h)^2 + (y - k)^2 = r^2 होता है। दिए गए समीकरण (x + 4)^2 + (y + 5)^2 = 49 की तुलना इस समीकरण से करने पर, हम देखते हैं कि h = –4, k = –5 और r^2 = 49, इसलिए r = 7। अतः केंद्र (–4, –5) और त्रिज्या 7 है। अन्य विकल्प केंद्र के निर्देशांक या त्रिज्या के चिह्न में गलती करते हैं।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, but the key is incorrect (should be 2, not 1).",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "समीकरणानुसार (x + 4)^2 + (y + 5)^2 = 49 असलेल्या वर्तुळाचे केंद्र आणि त्रिज्या काय आहेत?",
+          "choices": [
+            "(4, 5), 7",
+            "(–4, –5), 7",
+            "(–4, 5), 7",
+            "(4, –5), 7"
+          ],
+          "solution": "वर्तुळाच्या सामान्य स्वरूपात (x - h)^2 + (y - k)^2 = r^2 असते. दिलेल्या समीकरणाशी (x + 4)^2 + (y + 5)^2 = 49 तुलना करून, आपणास h = –4, k = –5 आणि r^2 = 49, म्हणून r = 7 मिळते. त्यामुळे केंद्र (–4, –5) आणि त्रिज्या 7 आहे. इतर विकल्पांमध्ये केंद्राच्या निर्देशकांचे अथवा त्रिज्येचे चूकीचे चिन्ह असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the signs of the coordinates of the centre. The correct equation should have (x + 4) and (y + 5), which correspond to h = -4 and k = -5.",
+        null,
+        "Confuses the signs of the coordinates of the centre. The correct equation should have (x + 4) and (y + 5), which correspond to h = -4 and k = -5.",
+        "Confuses the signs of the coordinates of the centre. The correct equation should have (x + 4) and (y + 5), which correspond to h = -4 and k = -5."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the center and radius by comparing the given equation to the standard form of a circle. The reasoning for the distractors is valid, as they all stem from sign errors in the center coordinates.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:10:36.428Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "An ellipse has its major axis along the x-axis and the equation x²/25 + y²/16 = 1. What is the length of the latus rectum?",
+      "choices": [
+        "16/5",
+        "32/5",
+        "16/3",
+        "8/5"
+      ],
+      "answerIndex": 1,
+      "solution": "The length of the latus rectum for an ellipse is given by 2b²/a. Here, a² = 25 (so a = 5) and b² = 16. Therefore, the length of the latus rectum is 2 * 16 / 5 = 32/5. The other options are incorrect because they either use the wrong formula or miscalculate the values of a and b.",
+      "checkExpr": "(2*16)/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दीर्घवृत्त के मुख्य अक्ष क्षैतिज अक्ष के साथ है और समीकरण x²/25 + y²/16 = 1 है। लैटस रेक्टम की लंबाई क्या है?",
+          "choices": [
+            "16/5",
+            "32/5",
+            "16/3",
+            "8/5"
+          ],
+          "solution": "एक दीर्घवृत्त के लिए लैटस रेक्टम की लंबाई 2b²/a द्वारा दी जाती है। यहां a² = 25 (इसलिए a = 5) और b² = 16 है। इसलिए, लैटस रेक्टम की लंबाई 2 * 16 / 5 = 32/5 है। अन्य विकल्प गलत हैं क्योंकि वे या तो गलत सूत्र का उपयोग करते हैं या a और b के मानों की गणना गलत करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately preserves the meaning, technical terms, and structure of the original English question. The solution and options are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक दीर्घवृत्त त्याच्या मुख्य अक्षाचा x-अक्षावर असून समीकरण x²/25 + y²/16 = 1 आहे. लॅटस रेक्टमची लांबी किती आहे?",
+          "choices": [
+            "16/5",
+            "32/5",
+            "16/3",
+            "8/5"
+          ],
+          "solution": "एका दीर्घवृत्ताच्या लॅटस रेक्टमची लांबी 2b²/a ने दिली जाते. येथे, a² = 25 (म्हणजे a = 5) आणि b² = 16. त्यामुळे, लॅटस रेक्टमची लांबी 2 * 16 / 5 = 32/5 आहे. इतर विकल्प चुकीच्या सूत्राचा वापर किंवा a आणि b च्या मूल्यांच्या चूकीमुळे चुकीला आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for conic sections.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses b instead of b²",
+        null,
+        "Uses the wrong formula",
+        "Uses incorrect values for a and b"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula for the latus rectum of an ellipse, 2b²/a, and arrives at the correct answer of 32/5. The reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:10:36.428Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A parabola is defined such that the distance from any point on the parabola to the focus is equal to the distance from that point to the directrix. If a parabola has its vertex at the origin and its focus at (a, 0), which of the following equations represents the parabola?",
+      "choices": [
+        "x = 4ay",
+        "y = 4ax",
+        "y = -4ax",
+        "x = -4ay"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct equation is y = 4ax because it satisfies the definition of a parabola, where the distance from any point on the parabola to the focus (a, 0) equals the distance to the directrix. The other options do not align with this geometric property. For example, x = 4ay would imply a vertical orientation, which is not the case here, and the negative signs in the other options would place the parabola in the wrong direction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परवलय को इस प्रकार परिभाषित किया गया है कि परवलय पर किसी भी बिंदु से नाभि तक की दूरी, उस बिंदु से नियता तक की दूरी के बराबर होती है। यदि एक परवलय के शीर्ष मूल बिंदु पर है और उसकी नाभि (a, 0) पर है, तो निम्नलिखित में से कौन-सा समीकरण परवलय का प्रतिनिधित्व करता है?",
+          "choices": [
+            "x = 4ay",
+            "y = 4ax",
+            "y = -4ax",
+            "x = -4ay"
+          ],
+          "solution": "सही समीकरण y = 4ax है क्योंकि यह परवलय की परिभाषा को संतुष्ट करता है, जहां परवलय पर किसी भी बिंदु से नाभि (a, 0) तक की दूरी नियता तक की दूरी के बराबर होती है। अन्य विकल्प इस ज्यामितीय गुण के साथ मेल नहीं खाते। उदाहरण के लिए, x = 4ay का अर्थ एक ऊर्ध्वाधर अभिमुख होना होता है, जो यहां नहीं है, और अन्य विकल्पों में ऋणात्मक चिह्न परवलय को गलत दिशा में रखते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अतिवृत्त असे वर्णिले जाते की अतिवृत्तावरील कोणत्याही बिंदूपासून फोकसपर्यंतचा अंतर त्या बिंदूपासून नियतकक्षापर्यंतच्या अंतराएवढा असतो. जर अतिवृत्ताचा शिरोबिंदू मूलबिंदूवर असेल आणि त्याचा फोकस (a, 0) वर असेल, तर खालीलपैकी कोणते समीकरण अतिवृत्ताचे प्रतिनिधित्व करते?",
+          "choices": [
+            "x = 4ay",
+            "y = 4ax",
+            "y = -4ax",
+            "x = -4ay"
+          ],
+          "solution": "योग्य समीकरण y = 4ax आहे कारण ते अतिवृत्ताच्या वर्णनाशी जुळते, जेथे अतिवृत्तावरील कोणत्याही बिंदूपासून फोकस (a, 0) पर्यंतचा अंतर त्या बिंदूपासून नियतकक्षापर्यंतच्या अंतराएवढा असतो. इतर विकल्प या भौमितिक गुणधर्माशी जुळत नाहीत. उदाहरणार्थ, x = 4ay हे एक उर्ध्वाधर दिशेचे अतिवृत्त दर्शविते, जे येथे नाही, आणि इतर विकल्पांमधील ऋण चिन्हामुळे अतिवृत्त चुकीच्या दिशेने असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The solution correctly identifies option (2) as the correct answer, and the explanation aligns with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the orientation of the parabola and uses the equation for a parabola that opens up or down instead of left or right",
+        null,
+        "Misinterprets the equation based on the sign of the coefficient",
+        "Misunderstands the orientation of the parabola and uses the equation for a parabola that opens in the opposite direction"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is y = 4ax, which matches the standard form of a parabola with vertex at the origin and focus at (a, 0). The author's reasoning is sound and the distractors reflect common misconceptions about the orientation and sign of the equation.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:10:36.428Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "An ellipse has its major axis along the x-axis. The sum of the distances from any point on the ellipse to the foci is 10, and the distance between the foci is 6. What is the eccentricity of the ellipse?",
+      "choices": [
+        "3/5",
+        "4/5",
+        "2: 3/2",
+        "5/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the distances from any point on the ellipse to the foci is 2a, so a = 5. The distance between the foci is 2c, so c = 3. The eccentricity e is given by e = c/a = 3/5. The other options are incorrect because they use incorrect values of c or a, or they reverse the ratio.",
+      "checkExpr": "3/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दीर्घवृत्त के मुख्य अक्ष क्षैतिज अक्ष के साथ है। दीर्घवृत्त पर किसी बिंदु से नाभियों तक की दूरियों का योग 10 है, और नाभियों के बीच की दूरी 6 है। दीर्घवृत्त की उत्केंद्रता क्या है?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "3/2",
+            "5/3"
+          ],
+          "solution": "दीर्घवृत्त पर किसी बिंदु से नाभियों तक की दूरियों का योग 2a होता है, अतः a = 5 है। नाभियों के बीच की दूरी 2c होती है, अतः c = 3 है। उत्केंद्रता e को e = c/a = 3/5 द्वारा दिया जाता है। अन्य विकल्प गलत हैं क्योंकि वे c या a के गलत मान का उपयोग करते हैं, या अनुपात को उल्टा कर देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriate for Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक दीर्घवृत्ताचा मुख्य अक्ष x-अक्षावर आहे. दीर्घवृत्तावरील कोणत्याही बिंदूपासून फोकसांपर्यंत अंतरांची बेरीज 10 आहे, आणि फोकसांमधील अंतर 6 आहे. दीर्घवृत्ताची अंतर्गतता काय आहे?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "3/2",
+            "5/3"
+          ],
+          "solution": "दीर्घवृत्तावरील कोणत्याही बिंदूपासून फोकसांपर्यंत अंतरांची बेरीज 2a आहे, म्हणून a = 5. फोकसांमधील अंतर 2c आहे, म्हणून c = 3. अंतर्गतता e द्वारे दिली जाते e = c/a = 3/5. इतर विकल्प चुकीच्या c किंवा a मूल्यांचा वापर करतात किंवा अनुपात उलट करतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer (3/5) is in the same position (option 1) as in the English version. The distractors remain incorrect and distinct.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the relationship between a, b, and c, using c/a instead of c/b or incorrectly applying the formula for eccentricity.",
+        "Confuses the relationship between a, b, and c, thinking c > a",
+        "Reverses the ratio of c and a"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The sum of distances (2a) is 10, so a = 5. The distance between foci (2c) is 6, so c = 3. Eccentricity e = c/a = 3/5. All distractors reflect common misconceptions about the relationship between a, b, c, and eccentricity.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh110.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: Conic Sections"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T04:10:36.428Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:56:55.647Z",
+  "generatedAt": "2026-12-07T13:18:24.750Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1340,6 +1340,684 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T15:12:23.469Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 30% of 90 is calculated, what is the result?",
+      "choices": [
+        "27",
+        "30",
+        "21",
+        "36"
+      ],
+      "answerIndex": 0,
+      "solution": "To find 30% of 90, multiply 90 by 0.30, which equals 27. The option 30 is incorrect because it ignores the percentage calculation. The option 21 is too low and does not result from multiplying 90 by 30%. The option 36 is too high and would be the result of a different percentage, such as 40%.",
+      "checkExpr": "90*30/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 90 के 30% की गणना की जाए, तो परिणाम क्या होगा?",
+          "choices": [
+            "27",
+            "30",
+            "21",
+            "36"
+          ],
+          "solution": "90 के 30% को ज्ञात करने के लिए, 90 को 0.30 से गुणा करें, जो 27 के बराबर होता है। विकल्प 30 गलत है क्योंकि यह प्रतिशत की गणना को अनदेखा कर देता है। विकल्प 21 बहुत कम है और 90 के 30% के गुणा के परिणाम से नहीं बनता है। विकल्प 36 बहुत अधिक है और एक अलग प्रतिशत, जैसे 40%, के परिणाम के बराबर होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "30% चे 90 चे गणन केल्यास निकाल काय असेल?",
+          "choices": [
+            "27",
+            "30",
+            "21",
+            "36"
+          ],
+          "solution": "30% चे 90 शोधण्यासाठी, 90 ला 0.30 ने गुणाला, जे 27 च्या बरोबरीत येते. विकल्प 30 अयोग्य आहे कारण तो शेकडा गणना नजरअंदाज करतो. विकल्प 21 खूप कमी आहे आणि 90 ला 30% ने गुणायला निकाल मिळत नाही. विकल्प 36 खूप जास्त आहे आणि तो वेगळ्या शेकडा, उदाहरणार्थ 40% चा निकाल असेल.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses percentage with the value itself, thinking 30% means 30 instead of 30% of the number",
+        "Fails to apply the percentage correctly",
+        "Fails to apply the percentage correctly or adds incorrectly, "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct calculation is 30% of 90 = 0.30 × 90 = 27. The author's key and solution are correct. The distractors reflect plausible misconceptions, such as confusing the percentage with the number itself or miscalculating the multiplication.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 69,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 70,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 71,
+          "pageStart": 108,
+          "pageEnd": 110,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T22:46:39.604Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Meena needs 25gm of protein daily. From one glass of milk she gets 8gm. What percent of her daily requirement does she get?",
+      "choices": [
+        "32%",
+        "40%",
+        "25%",
+        "20%"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the percentage, divide 8 by 25 and multiply by 100, which gives 32%. The other options are incorrect because they do not match the calculation.",
+      "checkExpr": "8/25*100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मीना के लिए दिन में 25 ग्राम प्रोटीन की आवश्यकता होती है। एक ग्लास दूध से वह 8 ग्राम प्राप्त करती है। वह अपनी दैनिक आवश्यकता का कितना प्रतिशत प्राप्त करती है?",
+          "choices": [
+            "32%",
+            "40%",
+            "25%",
+            "20%"
+          ],
+          "solution": "प्रतिशत ज्ञात करने के लिए 8 को 25 से विभाजित करें और 100 से गुणा करें, जिससे 32% प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे गणना के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मीना दररोज 25 ग्रॅम प्रोटीन लागते. एका ग्लास दुधात तिला 8 ग्रॅम मिळतात. तिला दररोज आवश्यकतेच्या किती टक्के मिळतात?",
+          "choices": [
+            "32%",
+            "40%",
+            "25%",
+            "20%"
+          ],
+          "solution": "टक्केवारी शोधण्यासाठी 8 ला 25 ने भागले आणि 100 ने गुणले, जे 32% देते. इतर विकल्प चूकीचे आहेत कारण ते गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the fraction 8/25 with 8/20, thinking 8 is 40% of 20 instead of 25",
+        "uses 25 as the percentage directly",
+        "uses 8 as the percentage directly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct calculation is (8/25)*100 = 32%, which matches the author's key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 72,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T22:46:39.604Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is 44% of the total votes if Deepti got 11484 votes?",
+      "choices": [
+        "26100",
+        "26000",
+        "25900",
+        "25800"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the total votes, we divide 11484 by 0.44, since 11484 represents 44% of the total. This calculation gives 26100. The other options are incorrect because they do not result from dividing 11484 by 0.44.",
+      "checkExpr": "11484/0.44",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दीप्ति को कुल वोटों के 44% वोट मिले, तो कुल वोट कितने हैं?",
+          "choices": [
+            "26100",
+            "26000",
+            "25900",
+            "25800"
+          ],
+          "solution": "कुल वोट ज्ञात करने के लिए हम 11484 को 0.44 से भाग देते हैं, क्योंकि 11484 कुल वोटों के 44% का प्रतिनिधित्व करता है। यह गणना 26100 देती है। अन्य विकल्प गलत हैं क्योंकि वे 11484 को 0.44 से भाग देने पर प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and correct answer position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "11484 मते डीप्टीला मिळाली तर एकूण मतांच्या 44% किती आहेत?",
+          "choices": [
+            "26100",
+            "26000",
+            "25900",
+            "25800"
+          ],
+          "solution": "एकूण मते शोधण्यासाठी आम्ही 11484 ला 0.44 ने भागतो, कारण 11484 हे एकूण मतांच्या 44% चे प्रतिनिधित्व करते. हा गणना 26100 देते. इतर विकल्प चुकीचे आहेत कारण ते 11484 ला 0.44 ने भागण्यामुळे मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Calculates 44% of 26100 instead of finding the total.",
+        "Calculates 44% of 26000 instead of finding the total.",
+        "Calculates 44% of 25900 instead of finding the total."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The question asks for the total votes when 44% of them is 11484, and dividing 11484 by 0.44 gives 26100. The distractors are based on the misconception of calculating 44% of a number instead of finding the total.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 72,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:00:49.872Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does 90% of marks mean?",
+      "choices": [
+        "90 marks out of 100",
+        "90 marks out of 50",
+        "90 marks out of 10",
+        "90 marks out of 20"
+      ],
+      "answerIndex": 0,
+      "solution": "90% means 90 marks out of 100 because a percentage is a way of expressing a number as a fraction of 100. The other options use different total marks, which would not represent 90% correctly. Percentages are always based on 100, so only the option with 100 as the denominator is accurate.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "90% अंक का क्या अर्थ है?",
+          "choices": [
+            "100 में से 90 अंक",
+            "50 में से 90 अंक",
+            "10 में से 90 अंक",
+            "20 में से 90 अंक"
+          ],
+          "solution": "90% का अर्थ है 100 में से 90 अंक क्योंकि प्रतिशत एक संख्या को 100 के अंश के रूप में व्यक्त करने का एक तरीका है। अन्य विकल्पों में अलग-अलग कुल अंक होते हैं, जो 90% का सही रूप से प्रतिनिधित्व नहीं करते। प्रतिशत हमेशा 100 पर आधारित होता है, इसलिए केवल वह विकल्प ठीक है जिसमें हर 100 हो।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer is in the same position (option 1), and the distractors remain incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "90% गुणांचा अर्थ काय आहे?",
+          "choices": [
+            "100 च्या बरोबर 90 गुण",
+            "50 च्या बरोबर 90 गुण",
+            "10 च्या बरोबर 90 गुण",
+            "20 च्या बरोबर 90 गुण"
+          ],
+          "solution": "90% म्हणजे 100 च्या बरोबर 90 गुण, कारण शेकडा हा 100 च्या अंशात एखाद्या संख्येचे व्यक्तीकरण करण्याचा एक प्रकार आहे. इतर विकल्पांमध्ये वेगळे एकूण गुण वापरले गेले आहेत, जे 90% चे योग्य रूपात प्रतिनिधित्व करणार नाहीत. शेकडा नेहमी 100 वर आधारित असतो, म्हणूनच केवळ 100 च्या छेदकासह असलेला विकल्प योग्य आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A student might think that 90% means the same as 90 out of 50 due to misunderstanding the meaning of percentage as a fixed value rather than a proportion of 100.",
+        "Confuses percentage with a fixed scale of 10 instead of 100",
+        "Student thinks percentage is calculated by multiplying the numerator by 5 instead of dividing by the denominator"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution correctly identifies option 0 as the correct answer. The reasons for the distractors align with common misconceptions about percentages.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 69,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 70,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 71,
+          "pageStart": 108,
+          "pageEnd": 110,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:00:49.872Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does the term 'percent' mean?",
+      "choices": [
+        "How many out of 100",
+        "How many out of 10",
+        "How many out of 1000",
+        "How many out of 10000"
+      ],
+      "answerIndex": 0,
+      "solution": "The term 'percent' refers to how many parts are present out of 100 total parts. This is because 'percent' is derived from the Latin phrase 'per centum,' meaning 'per hundred.' The other options represent different ratios, such as per ten or per thousand, which do not align with the definition of percent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "प्रतिशत शब्द का क्या अर्थ है?",
+          "choices": [
+            "100 में से कितना",
+            "10 में से कितना",
+            "1000 में से कितना",
+            "10000 में से कितना"
+          ],
+          "solution": "प्रतिशत शब्द का अर्थ है कि 100 कुल भागों में कितने भाग मौजूद हैं। यह लैटिन वाक्य 'per centum' से व्युत्पन्न है, जिसका अर्थ है 'प्रति सौ'। अन्य विकल्पों में ऐसे अनुपात शामिल हैं, जैसे प्रति दस या प्रति हजार, जो प्रतिशत के परिभाषा के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शब्द 'टक्का' म्हणजे काय?",
+          "choices": [
+            "100 मधून किती",
+            "10 मधून किती",
+            "1000 मधून किती",
+            "10000 मधून किती"
+          ],
+          "solution": "शब्द 'टक्का' हा 100 एकूण भागांपैकी किती भाग उपलब्ध आहेत याचा संदर्भ दर्शवतो. हे लॅटिन शब्द 'per centum' वरून आलेले आहे, ज्याचा अर्थ 'शेकडा' आहे. इतर विकल्पांमध्ये वेगवेगळे गुणोत्तर आहेत, जसे की दर दहा किंवा दर हजार, जे टक्क्याच्या व्याख्येशी सुसंगत नाहीत.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and natural, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses percent with per thousand",
+        "Thinks the term refers to a smaller quantity",
+        "Believes the term refers to a larger quantity"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as 'percent' literally means 'per hundred.' The other options represent different units (per ten, per thousand, per ten thousand), which are common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 72,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T02:00:49.872Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In an election, Deepti got 44% of the total votes. Trupti got 26% of the total votes. What percent of the total votes did the remaining candidates get?",
+      "choices": [
+        "30%",
+        "40%",
+        "26%",
+        "34%"
+      ],
+      "answerIndex": 0,
+      "solution": "The total percentage of votes is 100%. Deepti got 44% and Trupti got 26%, so 44% + 26% = 70%. The remaining percentage is 100% - 70% = 30%.",
+      "checkExpr": "100-44-26",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चुनाव में दीप्ति को कुल वोटों के 44% मिले। त्रुपति को कुल वोटों के 26% मिले। शेष उम्मीदवारों को कुल वोटों के कितने प्रतिशत मिले?",
+          "choices": [
+            "30%",
+            "40%",
+            "26%",
+            "34%"
+          ],
+          "solution": "कुल वोटों का प्रतिशत 100% होता है। दीप्ति को 44% और त्रुपति को 26% मिले, इसलिए 44% + 26% = 70%। शेष प्रतिशत 100% - 70% = 30% है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 1), and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका निवडणूकीत, दीप्तीला एकूण मतांचे 44% मिळाले. तुर्पतीला एकूण मतांचे 26% मिळाले. उरलेल्या उमेदवारांना एकूण मतांचे किती टक्के मिळाले?",
+          "choices": [
+            "30%",
+            "40%",
+            "26%",
+            "34%"
+          ],
+          "solution": "एकूण मतांचे टक्के 100% आहेत. दीप्तीला 44% आणि तुर्पतीला 26% मिळाले, त्यामुळे 44% + 26% = 70%. उरलेले टक्के 100% - 70% = 30% आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for percentages and election terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Pupil incorrectly subtracts 44% - 26% instead of adding them first and then subtracting from 100%",
+        "Student assumes the remaining percentage is the same as Trupti's",
+        "Pupil subtracts 44% - 26% instead of adding them first and then subtracting from 100%"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The correct answer is 30%, and the reasoning is sound. The distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 72,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:18:24.750Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If 40% of the matches were lost, what percent of the matches were won?",
+      "choices": [
+        "40%",
+        "50%",
+        "60%",
+        "70%"
+      ],
+      "answerIndex": 2,
+      "solution": "If 40% of the matches were lost, the remaining 60% were won because 100% - 40% = 60%. The other options either repeat the percentage of lost matches or are incorrect calculations.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 40% मैच हार गए, तो कितने प्रतिशत मैच जीते गए?",
+          "choices": [
+            "40%",
+            "50%",
+            "60%",
+            "70%"
+          ],
+          "solution": "यदि 40% मैच हार गए, तो शेष 60% मैच जीते गए क्योंकि 100% - 40% = 60%। अन्य विकल्प या तो हारे मैचों के प्रतिशत की दोहराव हैं या गलत गणना हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "40% खेळ गमावले गेले, तर किती टक्के खेळ जिंकले गेले?",
+          "choices": [
+            "40%",
+            "50%",
+            "60%",
+            "70%"
+          ],
+          "solution": "40% खेळ गमावले गेले, तर उरलेले 60% जिंकले गेले, कारण 100% - 40% = 60%. इतर विकल्पांमध्ये गमावलेल्या खेळाचे टक्के पुन्हा दर्शवले आहेत किंवा अयोग्य गणना केली आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the percentage of won matches is the same as the percentage of lost matches",
+        "does not subtract the percentage of lost matches from 100%",
+        null,
+        "adds the percentage of lost matches to 100%"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The question tests understanding of percentage as a part of a whole, and the correct answer is 60%.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 72,
+          "pageStart": 110,
+          "pageEnd": 111,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:18:24.750Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a dress costs ₹100 and there is a 40% discount, what is the final price of the dress?",
+      "choices": [
+        "₹40",
+        "₹60",
+        "₹100",
+        "₹140"
+      ],
+      "answerIndex": 1,
+      "solution": "A 40% discount on ₹100 means the discount amount is 40% of 100, which is ₹40. Subtracting this from the original price gives ₹100 - ₹40 = ₹60. The other options do not correctly calculate the discount or fail to subtract it from the original price.",
+      "checkExpr": "100-40",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक साड़ी की कीमत ₹100 है और उस पर 40% की छूट है, तो साड़ी की अंतिम कीमत क्या है?",
+          "choices": [
+            "₹40",
+            "₹60",
+            "₹100",
+            "₹140"
+          ],
+          "solution": "₹100 पर 40% की छूट का अर्थ है कि छूट की राशि ₹100 के 40% है, जो ₹40 है। इस राशि को मूल कीमत से घटाने पर ₹100 - ₹40 = ₹60 प्राप्त होता है। अन्य विकल्प छूट की गणना गलत करते हैं या मूल कीमत से छूट को घटाना भूल जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका साडीची किंमत ₹100 आहे आणि त्यावर 40% सूट आहे, तर साडीची अंतिम किंमत किती असेल?",
+          "choices": [
+            "₹40",
+            "₹60",
+            "₹100",
+            "₹140"
+          ],
+          "solution": "₹100 वर 40% सूट म्हणजे सूटची रक्कम ₹40 असेल. ही रक्कम मूळ किंमतीपासून वजा केल्यास ₹100 - ₹40 = ₹60 मिळते. इतर विकल्प चुकीच्या प्रकारे सूट काढतात किंवा मूळ किंमतीपासून सूट वजा करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for discounts and prices.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the discount instead of subtracting it.",
+        null,
+        "Chooses the discount amount instead of the final price.",
+        "Adds the discount to the original price."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is ₹60, as a 40% discount on ₹100 is ₹40, and subtracting that from the original price gives the final price. The author's reasoning is sound and aligns with the correct calculation.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 69,
+          "pageStart": 104,
+          "pageEnd": 106,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 70,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "13. Percentage"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 71,
+          "pageStart": 108,
+          "pageEnd": 110,
+          "headingPath": [
+            "13. Percentage",
+            "Ramesh Shoe Mart"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:18:24.750Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

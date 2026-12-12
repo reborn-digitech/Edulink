@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:40:57.666Z",
+  "generatedAt": "2026-12-07T13:06:53.130Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1312,6 +1312,608 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T14:40:44.409Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a star has more than six points, what will be the measure of each angle of the figure (polygon) formed inside it?",
+      "choices": [
+        "It will increase",
+        "It will decrease",
+        "It will remain the same",
+        "It will be zero"
+      ],
+      "answerIndex": 1,
+      "solution": "If a star has more than six points, the measure of each angle of the figure formed inside it will decrease. This is because the angles are distributed among more points, making each individual angle smaller. The other options are incorrect because they do not reflect the relationship between the number of points and the size of the angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक तारा में छह से अधिक कोने हों, तो इसके द्वारा बने आकृति (बहुभुज) के प्रत्येक कोण का माप क्या होगा?",
+          "choices": [
+            "यह बढ़ जाएगा",
+            "यह कम हो जाएगा",
+            "यह समान रहेगा",
+            "यह शून्य हो जाएगा"
+          ],
+          "solution": "यदि एक तारा में छह से अधिक कोने हों, तो इसके द्वारा बने आकृति (बहुभुज) के प्रत्येक कोण का माप कम हो जाएगा। ऐसा इसलिए है क्योंकि कोणों का वितरण अधिक कोनों पर होता है, जिससे प्रत्येक अकेला कोण छोटा हो जाता है। अन्य विकल्प गलत हैं क्योंकि वे कोनों की संख्या और कोणों के आकार में संबंध को दर्शाने में असमर्थ हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर तारेला छह पेक्षा जास्त टोके असतील तर तिच्या आत बनलेल्या आकृती (बहुभुज) च्या प्रत्येक कोनाचे माप काय असेल?",
+          "choices": [
+            "ते वाढेल",
+            "ते कमी होईल",
+            "ते एकसारखे राहील",
+            "ते शून्य असेल"
+          ],
+          "solution": "जर तारेला छह पेक्षा जास्त टोके असतील तर आत बनलेल्या आकृतीच्या प्रत्येक कोनाचे माप कमी होईल. हे कारण असे आहे की कोनांचे माप जास्त टोक्यांवर विभागले जातात, ज्यामुळे प्रत्येक विशिष्ट कोन लहान होतो. इतर विकल्प अयोग्य आहेत कारण ते कोनांच्या मापाच्या आकाराच्या आणि टोकांच्या संख्येच्या संबंधाचे वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes the angle size will increase with more points",
+        null,
+        "A student might believe that the number of points on a star doesn't affect the internal angles, thinking the angles are fixed regardless of the star's complexity.",
+        "incorrectly assumes the angles will stay constant"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The measure of each internal angle in a star polygon decreases as the number of points increases because the total angle is distributed among more vertices. The reasoning provided by the author aligns with this.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-06T22:11:05.396Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "How many squares are used to form a pentomino?",
+      "choices": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "answerIndex": 0,
+      "solution": "A pentomino is a shape made by connecting five squares of equal size at their edges. This definition is based on the mathematical properties of pentominoes. The other options do not meet the standard definition of a pentomino, which requires exactly five squares.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पेंटोमिनो बनाने में कितने वर्गों का उपयोग किया जाता है?",
+          "choices": [
+            "5",
+            "4",
+            "3",
+            "6"
+          ],
+          "solution": "एक पेंटोमिनो एक आकृति है जो पांच समान आकार के वर्गों को उनके किनारों पर जोड़कर बनाई जाती है। इस परिभाषा को गणितीय गुणों पर आधारित है। अन्य विकल्प पेंटोमिनो की मानक परिभाषा के अनुरूप नहीं हैं, जिसमें ठीक पांच वर्ग आवश्यक हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains in the same position (option 1), and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पेंटोमिनो बनवण्यासाठी किती चौरस वापरले जातात?",
+          "choices": [
+            "5",
+            "4",
+            "3",
+            "6"
+          ],
+          "solution": "एक पेंटोमिनो हा एक आकृती आहे जी बरोबर एका बाजूने जोडलेल्या पाच समान आकाराच्या चौरसांनी बनवली गेली आहे. ही व्याख्या पेंटोमिनोच्या गणितीय गुणधर्मावर आधारित आहे. इतर विकल्प पेंटोमिनोच्या मानक व्याख्येला नाहीतर बरोबर पाच चौरस आवश्यक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the number of squares in a pentomino with that in a tetromino",
+        "confuses the number of squares in a pentomino with that in a triomino",
+        "confuses the number of squares in a pentomino with that in a hexomino"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and aligns with the definition of a pentomino. The solution is correct and the reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:32:09.884Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the measure of one angle in a regular pentagon?",
+      "choices": [
+        "108°",
+        "120°",
+        "90°",
+        "60°"
+      ],
+      "answerIndex": 0,
+      "solution": "The sum of the interior angles of a pentagon is (5-2) × 180° = 540°. In a regular pentagon, all angles are equal, so each angle is 540° ÷ 5 = 108°. The option 120° is for a regular hexagon, 90° is for a square, and 60° is for an equilateral triangle.",
+      "checkExpr": "(5-2)*180/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक नियमित पंचभुज में एक कोण का माप क्या है?",
+          "choices": [
+            "108°",
+            "120°",
+            "90°",
+            "60°"
+          ],
+          "solution": "एक पंचभुज के आंतरिक कोणों का योग (5-2) × 180° = 540° होता है। एक नियमित पंचभुज में सभी कोण बराबर होते हैं, इसलिए प्रत्येक कोण 540° ÷ 5 = 108° होता है। 120° एक नियमित षट्भुज के लिए होता है, 90° एक वर्ग के लिए होता है, और 60° एक समबाहु त्रिभुज के लिए होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका सामान्य पंचभुजाच्या एका कोनाचे माप किती आहे?",
+          "choices": [
+            "108°",
+            "120°",
+            "90°",
+            "60°"
+          ],
+          "solution": "पंचभुजाच्या आंतरिक कोनांचे एकूण माप (5-2) × 180° = 540° आहे. सामान्य पंचभुजात सर्व कोन समान असतात, म्हणून प्रत्येक कोन 540° ÷ 5 = 108° आहे. 120° हा नियमित षटकोनासाठी आहे, 90° हा चौरसासाठी आहे आणि 60° हा समभुज त्रिकोणासाठी आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the angle measure of a regular hexagon with that of a pentagon",
+        "confuses the angle measure of a square with that of a pentagon",
+        "confuses the angle measure of an equilateral triangle with that of a pentagon"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the sum of interior angles of a pentagon and divides by 5 to find the measure of one angle. The reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:32:09.884Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A 6×10 rectangle is completely filled with pentominoes. If a 5×12 rectangle is also filled with the same pentominoes, what can be said about the area of the pentominoes?",
+      "choices": [
+        "It remains the same",
+        "It increases",
+        "It decreases",
+        "It changes unpredictably"
+      ],
+      "answerIndex": 0,
+      "solution": "The area of the pentominoes remains the same because they are the same shapes and sizes, just arranged differently. The other options are incorrect because they suggest the area changes, which it does not.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक 6×10 आयत पूरी तरह से पेंटोमिनो से भरा हुआ है। यदि एक 5×12 आयत को भी उन्हीं पेंटोमिनो से भर दिया जाए, तो पेंटोमिनो के क्षेत्रफल के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह एक ही रहता है",
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह अनिश्चित रूप से बदल जाता है"
+          ],
+          "solution": "पेंटोमिनो का क्षेत्रफल एक ही रहता है क्योंकि वे समान आकृतियाँ और आकार के होते हैं, केवल व्यवस्था बदल जाती है। अन्य विकल्प गलत हैं क्योंकि वे बताते हैं कि क्षेत्रफल बदल जाता है, जो वास्तव में नहीं होता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology and logical structure.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "6×10 चौकोन नक्की एका पेंटोमिनोने भरला गेला आहे. जर 5×12 चौकोन देखील त्याच पेंटोमिनोने भरला गेला असेल, तर पेंटोमिनोच्या क्षेत्रफळाबद्दल काय म्हणता येईल?",
+          "choices": [
+            "तो बरोबर राहतो",
+            "तो वाढतो",
+            "तो कमी होतो",
+            "तो अनिश्चितपणे बदलतो"
+          ],
+          "solution": "पेंटोमिनोचे क्षेत्रफळ बरोबर राहते कारण ते एकसारख्या आकाराचे आणि आकाराचे असतात, केवळ व्यवस्थित केले जातात. उरलेले विकल्प अयोग्य आहेत कारण ते सूचित करतात की क्षेत्रफळ बदलतो, जे खरे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for 'pentominoes' and 'area'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "thinks the area increases with more space",
+        "believes the area decreases due to rearrangement",
+        "assumes the area changes without reason"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 0, as the area of the pentominoes does not change when rearranged. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T01:32:09.884Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a shape formed by connecting 5 squares, of the same size, side-by-side?",
+      "choices": [
+        "Star",
+        "Pentagon",
+        "Pentomino",
+        "Triangle"
+      ],
+      "answerIndex": 2,
+      "solution": "A pentomino is a shape made by connecting five squares of the same size along their full edges. This matches the description of the question. A star, pentagon, and triangle do not consist of five squares connected side-by-side.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सी आकृति पांच समान आकार के वर्गों के एक दूसरे के साथ लगाने से बनती है?",
+          "choices": [
+            "तारा",
+            "पंचभुज",
+            "पेंटोमिनो",
+            "त्रिभुज"
+          ],
+          "solution": "एक पेंटोमिनो पांच समान आकार के वर्गों से बनी आकृति होती है जो उनके पूर्ण किनारों के साथ जुड़ी होती है। यह प्रश्न के वर्णन के अनुरूप है। तारा, पंचभुज और त्रिभुज पांच वर्गों से नहीं बनते हैं जो एक दूसरे के साथ लगे हों।",
+          "imageAlt": null,
+          "critique": "All terms are standard in Hindi math textbooks; 'पेंटोमिनो' is the accepted transliteration for 'pentomino', and other terms like 'पंचभुज' (pentagon) are correct.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता आकृती एकसारख्या आकाराच्या 5 चौरसांच्या बाजू बाजूला जोडून तयार होतो?",
+          "choices": [
+            "तारा",
+            "पेंटागॉन",
+            "पेंटोमिनो",
+            "त्रिकोण"
+          ],
+          "solution": "पेंटोमिनो ही एक आकृती आहे जी एकसारख्या आकाराच्या पाच चौरसांच्या पूर्ण बाजू जोडून तयार केली जाते. हे प्रश्नाच्या वर्णनाशी जुळते. तारा, पेंटागॉन आणि त्रिकोण ह्यांमध्ये पाच चौरस बाजू बाजूला जोडलेले नसतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate terminology. The correct answer remains in the same position (option 2). All distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a star with a pentomino",
+        "Refers to a regular five-sided figure, not a shape made of five squares",
+        null,
+        "Believes a pentomino can be formed by connecting 5 squares in a triangular arrangement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors based on common misconceptions. The solution is accurate and aligns with the definition provided.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:06:53.130Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the area of a 5 x 12 rectangle?",
+      "choices": [
+        "50",
+        "60",
+        "70",
+        "80"
+      ],
+      "answerIndex": 1,
+      "solution": "The area of a rectangle is calculated by multiplying its length and width. For a 5 x 12 rectangle, the area is 5 × 12 = 60. The other options are incorrect because they do not match this calculation.",
+      "checkExpr": "5*12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 × 12 आयत का क्षेत्रफल क्या है?",
+          "choices": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "solution": "एक आयत का क्षेत्रफल इसकी लंबाई और चौड़ाई के गुणनफल द्वारा गणना की जाती है। 5 × 12 आयत के लिए, क्षेत्रफल 5 × 12 = 60 है। अन्य विकल्प गलत हैं क्योंकि वे इस गणना के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 × 12 चौकोनाचे क्षेत्रफळ किती आहे?",
+          "choices": [
+            "50",
+            "60",
+            "70",
+            "80"
+          ],
+          "solution": "चौकोनाचे क्षेत्रफळ त्याच्या लांबी आणि रुंदीच्या गुणाकाराने गणले जाते. 5 × 12 चौकोनासाठी, क्षेत्रफळ 5 × 12 = 60 आहे. इतर विकल्प चूक आहेत कारण ते या गणनेशी मेळ नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies 5 by 10 instead of 12.",
+        null,
+        "Adds 5 and 12 instead of multiplying.",
+        "Multiplies 5 by 16 instead of 12."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward, and the correct answer is 60. The author's solution and reasoning for the distractors are accurate and reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:06:53.130Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a 4 x 15 rectangle is used to form a pentominoes structure, what is the total area of the rectangle?",
+      "choices": [
+        "30",
+        "40",
+        "60",
+        "15"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of a rectangle is calculated by multiplying its length and width. For a 4 x 15 rectangle, the area is 4 × 15 = 60. The other options are incorrect because they do not match this calculation.",
+      "checkExpr": "4*15",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4 × 15 आयत का प्रयोग पेंटोमिनो की संरचना बनाने के लिए किया जाता है, तो आयत का कुल क्षेत्रफल क्या है?",
+          "choices": [
+            "30",
+            "40",
+            "60",
+            "15"
+          ],
+          "solution": "एक आयत का क्षेत्रफल लंबाई और चौड़ाई के गुणनफल से निकाला जाता है। 4 × 15 आयत के लिए क्षेत्रफल 4 × 15 = 60 है। अन्य विकल्प गलत हैं क्योंकि ये इस गणना के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4 x 15 चौरसाचा वापर पेंटोमिनो रचना तयार करण्यासाठी केला जातो, तर चौरसाचे एकूण क्षेत्रफळ किती असेल?",
+          "choices": [
+            "30",
+            "40",
+            "60",
+            "15"
+          ],
+          "solution": "चौरसाचे क्षेत्रफळ त्याच्या लांबी आणि रुंदीच्या गुणाकाराने काढले जाते. 4 x 15 चौरसासाठी, क्षेत्रफळ 4 × 15 = 60 असते. इतर विकल्प चूकीचे असतात कारण ते या गणनेशी मेळ न बसल्यामुळे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds 4 and 15 instead of multiplying.",
+        "Multiplies 4 by 10 instead of 15.",
+        null,
+        "Gives the length of the rectangle instead of the area."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward, and the correct answer is 60. The author's solution is correct, and the reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 59,
+          "pageStart": 89,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 60,
+          "pageStart": 91,
+          "pageEnd": 91,
+          "headingPath": [
+            "10. Magical Mathematics-1"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:06:53.130Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

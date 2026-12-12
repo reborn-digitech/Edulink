@@ -1,0 +1,911 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 5 — Work, Energy and Power",
+  "name": "Work, Energy and Power",
+  "slug": "physics-11-work-energy-and-power",
+  "summary": "Work is done when a force moves an object, energy is the ability to do work, and power is the rate at which work is done.",
+  "position": 5,
+  "source": "generated against NCERT Physics, Class 11, chapter 5 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "कार्य, ऊर्जा एवं शक्ति",
+      "summary": "जब कोई बल वस्तु को गति में लाता है, तो कार्य होता है, ऊर्जा कार्य करने की क्षमता होती है, और शक्ति कार्य करने की दर होती है।"
+    },
+    "mr": {
+      "name": "कार्य, ऊर्जा आणि शक्ती",
+      "summary": "जेव्हा बल वस्तूला गतीमध्ये आणतो तेव्हा कार्य होते, ऊर्जा कार्य करण्याची क्षमता असते आणि शक्ती कार्य करण्याच्या दराचे मापन असते."
+    }
+  },
+  "board": "NCERT",
+  "book": "Physics Part-I",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T10:22:06.401Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the unit of power in the SI system?",
+      "choices": [
+        "Watt",
+        "Joule",
+        "Newton",
+        "Pascal"
+      ],
+      "answerIndex": 0,
+      "solution": "Power is measured in watts (W) in the SI system. Joule is the unit of energy, Newton is the unit of force, and Pascal is the unit of pressure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एस आई प्रणाली में शक्ति का मात्रक क्या है?",
+          "choices": [
+            "वॉट",
+            "जूल",
+            "न्यूटन",
+            "पास्कल"
+          ],
+          "solution": "एस आई प्रणाली में शक्ति वॉट (डब्ल्यू) में मापी जाती है। जूल ऊर्जा का मात्रक है, न्यूटन बल का मात्रक है और पास्कल दबाव का मात्रक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian educational terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "SI प्रणालीमध्ये शक्तीचे एकक कोणते आहे?",
+          "choices": [
+            "वॉट",
+            "ज्यूल",
+            "न्यूटन",
+            "पॅस्कल"
+          ],
+          "solution": "शक्ती SI प्रणालीमध्ये वॉट (W) मध्ये मोजली जाते. ज्यूल ऊर्जेचे एकक आहे, न्यूटन बलाचे एकक आहे आणि पॅस्कल दाबाचे एकक आहे.",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are correctly used in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses energy with power",
+        "Confuses force with power",
+        "Confuses pressure with power"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic recall of SI units. The correct answer is Watt, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is conserved in all collisions?",
+      "choices": [
+        "Mass",
+        "Kinetic energy",
+        "Momentum",
+        "Force"
+      ],
+      "answerIndex": 2,
+      "solution": "Momentum is conserved in all collisions because the total momentum before and after the collision remains the same, according to the law of conservation of momentum. Kinetic energy is not always conserved, as some energy may be lost to heat or deformation. Mass is not a conserved quantity in collisions because it can change in certain types of reactions. Force is not conserved; it is a result of interactions during the collision.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सभी टक्करों में संरक्षित रहता है?",
+          "choices": [
+            "द्रव्यमान",
+            "गतिज ऊर्जा",
+            "संवेग",
+            "बल"
+          ],
+          "solution": "सभी टक्करों में संवेग संरक्षित रहता है क्योंकि टक्कर से पहले और बाद में कुल संवेग एक ही रहता है, संवेग के संरक्षण के नियम के अनुसार। गतिज ऊर्जा हमेशा संरक्षित नहीं रहती है, क्योंकि कुछ ऊर्जा ऊष्मा या विकृति में खो जा सकती है। द्रव्यमान टक्करों में एक संरक्षित राशि नहीं होती है क्योंकि कुछ प्रकार की अभिक्रियाओं में यह बदल सकती है। बल संरक्षित नहीं होता है; यह टक्कर के दौरान अंतःक्रियाओं के परिणामस्वरूप होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते सर्व अपघातांमध्ये संवर्धित होते?",
+          "choices": [
+            "द्रव्यमान",
+            "गतिज ऊर्जा",
+            "संवेग",
+            "बल"
+          ],
+          "solution": "सर्व अपघातांमध्ये संवेग संवर्धित होतो, कारण अपघाताच्या आधी आणि नंतर एकूण संवेग समान राहतो, संवेगाच्या संवर्धनाच्या कायद्यानुसार. गतिज ऊर्जा सदैव संवर्धित होत नाही, कारण काही ऊर्जा उष्णता किंवा आकृती बदलामुळे गमावली जाऊ शकते. द्रव्यमान संवर्धित मात्रा नसते, कारण काही प्रकारच्या अभिक्रियांमध्ये ते बदलू शकते. बल संवर्धित होत नाही; ते अपघातादरम्यान अंतर्क्रियांचा परिणाम असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses momentum with kinetic energy",
+        "Thinks kinetic energy is always conserved",
+        null,
+        "Does not know the conservation law in collisions"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies momentum as the conserved quantity in all collisions, and the reasons for the wrong options align with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 18,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used to describe a collision where the initial and final velocities of both bodies are along the same straight line?",
+      "choices": [
+        "Two-dimensional collision",
+        "Head-on collision",
+        "Elastic collision",
+        "Inelastic collision"
+      ],
+      "answerIndex": 1,
+      "solution": "A head-on collision is the term used when the initial and final velocities of both objects are along the same straight line. This is because the motion is restricted to one dimension, with no lateral movement. Two-dimensional collisions involve motion in a plane, elastic collisions involve conservation of kinetic energy, and inelastic collisions involve loss of kinetic energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दोनों वस्तुओं के प्रारंभिक एवं अंतिम वेगों के एक ही सीधी रेखा में होने के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "द्वि-आयामी टक्कर",
+            "सीधी टक्कर",
+            "प्रत्यास्थ टक्कर",
+            "अप्रत्यास्थ टक्कर"
+          ],
+          "solution": "सीधी टक्कर वह शब्द है जब दोनों वस्तुओं के प्रारंभिक एवं अंतिम वेग एक ही सीधी रेखा में होते हैं। इसका कारण यह है कि गति एक आयाम तक सीमित रहती है, कोई पार्श्व गति नहीं होती। द्वि-आयामी टक्कर में एक समतल में गति होती है, प्रत्यास्थ टक्कर में गतिज ऊर्जा के संरक्षण की बात होती है और अप्रत्यास्थ टक्कर में गतिज ऊर्जा के ह्रास की बात होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अशा अवस्थितीत कोणते शब्द वापरला जातो जेव्हा दोन्ही वस्तूंच्या सुरुवातीच्या आणि अंतील्या वेगांचा दिशा एका सरळ रेषेत असतो?",
+          "choices": [
+            "द्विमितीय अपघात",
+            "मुख्य अपघात",
+            "प्रत्यास्थ अपघात",
+            "अप्रत्यास्थ अपघात"
+          ],
+          "solution": "मुख्य अपघात हा शब्द वापरला जातो जेव्हा दोन्ही वस्तूंच्या सुरुवातीच्या आणि अंतील्या वेगांचा दिशा एका सरळ रेषेत असतो. हे त्यामुळे आहे कारण गती एका आयतात सीमित असते, लेटरल गती नसते. द्विमितीय अपघातांमध्ये समतलात गती असते, प्रत्यास्थ अपघातांमध्ये गतिज ऊर्जेचे संरक्षण असते आणि अप्रत्यास्थ अपघातांमध्ये गतिज ऊर्जेचे नुकसान होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses one-dimensional with two-dimensional",
+        null,
+        "Student confuses collision type with direction of motion",
+        "Refers to a type of collision based on energy conservation, not velocity alignment"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Head-on collision,' which matches the definition provided in the passage. The distractors are plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 19,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 20,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 21,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 22,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of power?",
+      "choices": [
+        "Power is the rate of doing work.",
+        "Power is the total work done.",
+        "Power is the force applied over time.",
+        "Power is the energy used in a given time."
+      ],
+      "answerIndex": 0,
+      "solution": "Power is defined as the rate of doing work, or the amount of work done per unit time. The other options are incorrect descriptions of power.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "शक्ति की परिभाषा क्या है?",
+          "choices": [
+            "शक्ति कार्य करने की दर है।",
+            "शक्ति कुल कार्य है।",
+            "शक्ति समय पर लगाए गए बल है।",
+            "शक्ति एक निश्चित समय में उपयोग की गई ऊर्जा है।"
+          ],
+          "solution": "शक्ति कार्य करने की दर के रूप में परिभाषित की जाती है, या एक इकाई समय में किए गए कार्य की मात्रा है। अन्य विकल्प शक्ति के गलत वर्णन हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original intent. The correct answer remains in the same position (option 1).",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कार्याच्या दराची व्याख्या काय आहे?",
+          "choices": [
+            "कार्य करण्याच्या दराला शक्ती म्हणतात.",
+            "कार्याच्या एकूण विधानाला शक्ती म्हणतात.",
+            "कालावधीत लागू केलेल्या बलाला शक्ती म्हणतात.",
+            "दिलेल्या वेळेत वापरलेल्या ऊर्जेला शक्ती म्हणतात."
+          ],
+          "solution": "शक्ती म्हणजे कार्य करण्याच्या दराला किंवा एकक वेळेत कार्य करण्याच्या प्रमाणाला म्हणतात. इतर विधाने शक्तीच्या चुकीच्या व्याख्या आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original intent. The correct answer (option 1) is in the same position. The distractors remain incorrect and distinct.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the definition of power with other physical quantities.",
+        "Describes work instead of power.",
+        "Incorrectly defines power as energy used in a given time, which is not the correct definition."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as power is indeed the rate of doing work. The other options reflect common misconceptions, such as confusing power with total work, force over time, or energy used in a given time.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 26,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 27,
+          "pageStart": 21,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a force is applied to an object and it moves in the direction of the force, what is the work done by the force?",
+      "choices": [
+        "Zero",
+        "Positive",
+        "Negative",
+        "Depends on the direction of the force"
+      ],
+      "answerIndex": 1,
+      "solution": "If a force is applied to an object and it moves in the direction of the force, the work done by the force is positive. This is because the angle between the force and displacement is 0 degrees, and the cosine of 0 degrees is 1, making the work positive. The other options are incorrect because the work is not zero (force and displacement are in the same direction), not negative (angle is not 180 degrees), and not dependent on the mass of the object, but on the force and displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी वस्तु पर बल लगाया जाता है और वह बल की दिशा में गतिमान होती है, तो बल द्वारा किया गया कार्य क्या होता है?",
+          "choices": [
+            "शून्य",
+            "धनात्मक",
+            "ऋणात्मक",
+            "बल की दिशा पर निर्भर करता है"
+          ],
+          "solution": "यदि किसी वस्तु पर बल लगाया जाता है और वह बल की दिशा में गतिमान होती है, तो बल द्वारा किया गया कार्य धनात्मक होता है। इसका कारण बल और विस्थापन के बीच कोण 0 डिग्री होता है, और 0 डिग्री के कोसाइन का मान 1 होता है, जिससे कार्य धनात्मक होता है। अन्य विकल्प गलत हैं क्योंकि कार्य शून्य नहीं होता (बल और विस्थापन एक ही दिशा में हैं), ऋणात्मक नहीं होता (कोण 180 डिग्री नहीं है), और वस्तु के द्रव्यमान पर निर्भर नहीं करता, बल और विस्थापन पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या वस्तूवर बल लावला जातो आणि ती बलाच्या दिशेने गती करते, तर बलाच्या कार्याचे किती असते?",
+          "choices": [
+            "शून्य",
+            "धनात्मक",
+            "ऋणात्मक",
+            "बलाच्या दिशेवर अवलंबून असते"
+          ],
+          "solution": "जर एखाद्या वस्तूवर बल लावला जातो आणि ती बलाच्या दिशेने गती करते, तर बलाच्या कार्याचे मूल्य धनात्मक असते. हे कारण बल आणि विस्थापन यांच्यातील कोन 0 अंश असतो आणि 0 अंशाचा कोसाइन 1 असतो, ज्यामुळे कार्य धनात्मक होते. इतर विकल्प अयोग्य असतात कारण कार्य शून्य नसते (बल आणि विस्थापन एकाच दिशेने असतात), ऋणात्मक नसते (कोन 180 अंश नसतो), आणि वस्तुमानावर अवलंबून नसते, तर बल आणि विस्थापनावर अवलंबून असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes no work is done when force and displacement are in the same direction",
+        null,
+        "Incorrectly assumes work is negative when force and displacement are in the same direction",
+        "Student thinks work depends on the direction of the force, not the angle between force and displacement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that work is positive when force and displacement are in the same direction, as the cosine of 0 degrees is 1. The distractors reflect common misconceptions about work being zero, negative, or dependent on the direction of the force rather than the angle between force and displacement.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A block of mass 5 kg is lifted vertically upwards by a force of 60 N over a distance of 2 m. What is the work done by the force?",
+      "choices": [
+        "60 J",
+        "120 J",
+        "100 J",
+        "300 J"
+      ],
+      "answerIndex": 1,
+      "solution": "The work done by a force is the product of the force and the displacement in the direction of the force. Here, the force is 60 N and the displacement is 2 m, so the work done is 60 × 2 = 120 J. The option 60 J uses the force without multiplying by displacement. The option 100 J is incorrect as it uses 50 N instead of 60 N. The option 300 J incorrectly multiplies the force by 5 m instead of 2 m.",
+      "checkExpr": "60*2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "5 किग्रा द्रव्यमान के एक ब्लॉक को 60 न्यूटन के बल द्वारा 2 मीटर की दूरी तक ऊर्ध्वाधर ऊपर की ओर उठाया जाता है। बल द्वारा किया गया कार्य क्या है?",
+          "choices": [
+            "60 जूल",
+            "120 जूल",
+            "100 जूल",
+            "300 जूल"
+          ],
+          "solution": "किसी बल द्वारा किया गया कार्य बल और बल की दिशा में विस्थापन के गुणनफल के बराबर होता है। यहां बल 60 न्यूटन है और विस्थापन 2 मीटर है, इसलिए किया गया कार्य 60 × 2 = 120 जूल है। विकल्प 60 जूल बल के बिना विस्थापन से गुणा करके गलत है। विकल्प 100 जूल गलत है क्योंकि इसमें 50 न्यूटन के स्थान पर 60 न्यूटन का उपयोग किया गया है। विकल्प 300 जूल गलत है क्योंकि इसमें बल को 5 मीटर के स्थान पर 2 मीटर से गुणा कर दिया गया है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "5 किग्रा द्रव्यमानाचा एक ब्लॉक 60 न्यूटनच्या बलाने 2 मीटरच्या अंतरावर उभयतः वर उचलला जातो. बलाच्या कार्याचे परिमाण किती असेल?",
+          "choices": [
+            "60 ज्यूल",
+            "120 ज्यूल",
+            "100 ज्यूल",
+            "300 ज्यूल"
+          ],
+          "solution": "बलाच्या कार्याचे मूल्य बल आणि बलाच्या दिशेत खेचलेल्या अंतराच्या गुणाकाराने मिळते. येथे बल 60 न्यूटन आहे आणि खेचलेले अंतर 2 मीटर आहे, म्हणून कार्य 60 × 2 = 120 ज्यूल आहे. 60 ज्यूल ची निवड बलाचे अंतराने गुणाकार करण्याऐवजी बलाचे अंतराने गुणाकार करण्याऐवजी बल वापरते. 100 ज्यूल ही निवड बलाच्या 50 न्यूटन वापरते. 300 ज्यूल ही निवड बलाचे 5 मीटर अंतराने गुणाकार करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "force without displacement",
+        null,
+        "incorrect force",
+        "incorrect displacement"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the formula for work (W = F × d) and identifies the correct values. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A body is moving unidirectionally under the influence of a source of constant power. Its displacement in time t is proportional to",
+      "choices": [
+        "t",
+        "t^2",
+        "t^(3/2)",
+        "t^3"
+      ],
+      "answerIndex": 2,
+      "solution": "When a body moves under constant power, the relationship between displacement and time is derived from the equation of power. Power is the rate of doing work, and for constant power, displacement is proportional to the square root of time. The correct answer is t^(3/2). The other options do not correctly represent the relationship between power and displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वस्तु नियत शक्ति के स्रोत के प्रभाव में एक दिशा में गतिमान है। समय t में इसका विस्थापन के समानुपाती होता है।",
+          "choices": [
+            "t",
+            "t^2",
+            "t^(3/2)",
+            "t^3"
+          ],
+          "solution": "जब कोई वस्तु नियत शक्ति के प्रभाव में गतिमान होती है, तो विस्थापन एवं समय के बीच संबंध शक्ति के समीकरण से व्युत्पन्न किया जाता है। शक्ति कार्य करने की दर होती है, एवं नियत शक्ति के लिए, विस्थापन समय के वर्गमूल के समानुपाती होता है। सही उत्तर t^(3/2) है। अन्य विकल्प शक्ति एवं विस्थापन के बीच संबंध को सही ढंग से नहीं दर्शाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वस्तू अचल शक्तीच्या स्रोताच्या प्रभावाखाली एकदिशेने चालत आहे. वेळा t मध्ये तिचा विस्थापन किती असेल?",
+          "choices": [
+            "t",
+            "t^2",
+            "t^(3/2)",
+            "t^3"
+          ],
+          "solution": "जेव्हा एक वस्तू अचल शक्तीखाली चालत असते, तेव्हा विस्थापन आणि वेळेच्या संबंधाची व्युत्पत्ती शक्तीच्या समीकरणावरून केली जाते. शक्ती ही कार्य करण्याच्या दराच्या बरोबरीत असते, आणि अचल शक्तीसाठी, विस्थापन वेळेच्या वर्गमूळाशी अनुलोम प्रमाणात असते. योग्य उत्तर t^(3/2) आहे. इतर विकल्प शक्ती आणि विस्थापन यांच्या संबंधाचे योग्य रूप दर्शवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The solution correctly identifies option (3) as the answer, and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses power with velocity",
+        "Assumes linear relationship between displacement and time",
+        null,
+        "Assumes quadratic relationship between displacement and time"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. For constant power, displacement is proportional to t^(3/2), as derived from the relationship P = Fv = mav, and integrating with respect to time. The author's reasoning and the key are accurate.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 23,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 24,
+          "pageStart": 19,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 25,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A force of 100 N acts on an object for 2 seconds, causing it to move 10 m in the direction of the force. What is the work done by the force?",
+      "choices": [
+        "1000 J",
+        "2000 J",
+        "500 J",
+        "100 J"
+      ],
+      "answerIndex": 0,
+      "solution": "The work done by a force is the product of the force and the displacement. Here, the force is 100 N and the displacement is 10 m, so the work done is 100 × 10 = 1000 J. The option 2000 J incorrectly doubles the force. The option 500 J divides the force by 2. The option 100 J uses only the force without multiplying by displacement.",
+      "checkExpr": "100*10",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "100 न्यूटन का बल एक वस्तु पर 2 सेकंड तक कार्य करता है, जिसके कारण वस्तु बल की दिशा में 10 मीटर गति करती है। बल द्वारा किया गया कार्य क्या है?",
+          "choices": [
+            "1000 जूल",
+            "2000 जूल",
+            "500 जूल",
+            "100 जूल"
+          ],
+          "solution": "किसी बल द्वारा किया गया कार्य बल और विस्थापन के गुणनफल के बराबर होता है। यहां, बल 100 न्यूटन है और विस्थापन 10 मीटर है, इसलिए किया गया कार्य 100 × 10 = 1000 जूल है। 2000 जूल विकल्प बल को दोगुना कर देता है। 500 जूल विकल्प बल को 2 से विभाजित कर देता है। 100 जूल विकल्प केवल बल का उपयोग करता है विस्थापन के बिना।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "100 N बल एका वस्तूवर 2 सेकंद लागू केला जातो, ज्यामुळे ती बलाच्या दिशेने 10 मीटर जाते. बलाच्या कार्याचे प्रमाण किती आहे?",
+          "choices": [
+            "1000 जे",
+            "2000 जे",
+            "500 जे",
+            "100 जे"
+          ],
+          "solution": "बलाच्या कार्याचे प्रमाण बल आणि विस्थापनाच्या गुणाकाराने मिळते. येथे बल 100 न्यूटन आणि विस्थापन 10 मीटर आहे, म्हणून कार्य 100 × 10 = 1000 जे आहे. 2000 जे विकल्प बल दुप्पट करतो. 500 जे विकल्प बलाला 2 ने भागतो. 100 जे विकल्प विस्थापनाशिवाय बल वापरतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "double the force",
+        "half the force",
+        "no displacement"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates work as force multiplied by displacement. The reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A block of mass m is attached to a spring with spring constant k. The block is pulled to a distance x from the equilibrium position and released. What is the total mechanical energy of the system at any point during the motion?",
+      "choices": [
+        "(1/2)kx",
+        "(1/2)mv^2",
+        "(1/2)kx^2",
+        "(1/2)mv^2 + (1/2)kx^2"
+      ],
+      "answerIndex": 2,
+      "solution": "The total mechanical energy of a spring-block system is the sum of its kinetic and potential energies. Since the spring force is conservative, the total mechanical energy remains constant. At any point during the motion, the total mechanical energy is equal to the potential energy stored in the spring when it is stretched or compressed, which is (1/2)kx^2. The option (1/2)kx is incorrect because it misses the square. The option (1/2)mv^2 is incorrect because it only considers kinetic energy, not the total. The option (1/2)mv^2 + (1/2)kx^2 is incorrect because it implies the total energy depends on both velocity and displacement, which is not the case for a conservative system where total energy is constant and equal to the initial potential energy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक द्रव्यमान m के ब्लॉक को एक स्प्रिंग के साथ जोड़ा गया है जिसका स्प्रिंग नियतांक k है। ब्लॉक को साम्यावस्था स्थिति से x दूरी तक खींचकर छोड़ दिया जाता है। गति के किसी भी बिंदु पर प्रणाली की कुल यांत्रिक ऊर्जा क्या है?",
+          "choices": [
+            "(1/2)kx",
+            "(1/2)mv^2",
+            "(1/2)kx^2",
+            "(1/2)mv^2 + (1/2)kx^2"
+          ],
+          "solution": "स्प्रिंग-ब्लॉक प्रणाली की कुल यांत्रिक ऊर्जा इसकी गतिज एवं स्थितिज ऊर्जाओं के योग के बराबर होती है। चूंकि स्प्रिंग बल संरक्षी होता है, कुल यांत्रिक ऊर्जा स्थिर रहती है। गति के किसी भी बिंदु पर, कुल यांत्रिक ऊर्जा स्प्रिंग में संग्रहीत स्थितिज ऊर्जा के बराबर होती है जब यह खींचा या संपीड़ित होता है, जो (1/2)kx^2 है। विकल्प (1/2)kx गलत है क्योंकि इसमें वर्ग की कमी है। विकल्प (1/2)mv^2 गलत है क्योंकि इसमें केवल गतिज ऊर्जा को ध्यान में रखा गया है, न कि कुल ऊर्जा। विकल्प (1/2)mv^2 + (1/2)kx^2 गलत है क्योंकि यह इस बात का अनुमान लगाता है कि कुल ऊर्जा वेग एवं विस्थापन दोनों पर निर्भर करती है, जो एक संरक्षी प्रणाली के लिए सही नहीं है जहां कुल ऊर्जा स्थिर रहती है और प्रारंभिक स्थितिज ऊर्जा के बराबर होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (3) and the explanation is consistent.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मास m असलेला ब्लॉक स्प्रिंग ध्रुवाच्या खालोखाल कार्यरत असलेल्या स्प्रिंगशी जोडला गेला आहे. ब्लॉकला संतुलनाच्या स्थितीपासून x अंतरापर्यंत खेचले जाते आणि मुक्त केले जाते. गतीमान ऊर्जा काय असेल जेव्हा गती दरम्यान कोणत्याही बिंदूवर असेल?",
+          "choices": [
+            "(1/2)kx",
+            "(1/2)mv^2",
+            "(1/2)kx^2",
+            "(1/2)mv^2 + (1/2)kx^2"
+          ],
+          "solution": "स्प्रिंग-ब्लॉक प्रणालीची एकूण गतीमान ऊर्जा तिच्या गतिज आणि स्थितिज ऊर्जांच्या बेरजेने दर्शविली जाते. कारण स्प्रिंग बल अनुवादक आहे, एकूण गतीमान ऊर्जा स्थिर राहते. गती दरम्यान कोणत्याही बिंदूवर, एकूण गतीमान ऊर्जा स्प्रिंगमध्ये संचयित स्थितिज ऊर्जाच्या बरोबरीने असते, जी (1/2)kx^2 आहे. (1/2)kx विकल्प चुकीचा आहे कारण त्यामध्ये वर्ग नाही. (1/2)mv^2 विकल्प चुकीचा आहे कारण तो केवळ गतिज ऊर्जेचा विचार करतो, एकूण ऊर्जेचा नाही. (1/2)mv^2 + (1/2)kx^2 विकल्प चुकीचा आहे कारण तो एकूण ऊर्जा वेग आणि विस्थापन दोन्हीवर अवलंबून असल्याचे दर्शवतो, जे संरक्षक प्रणालीसाठी अयोग्य आहे जेथे एकूण ऊर्जा स्थिर असते आणि प्रारंभिक स्थितिज ऊर्जेच्या बरोबरीने असते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misses the square in the formula",
+        "considers only kinetic energy",
+        null,
+        "confuses the total energy with a combination of kinetic and potential at a point"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is (1/2)kx^2, as the total mechanical energy in a spring-block system is conserved and equals the initial potential energy stored in the spring. The solution is sound and matches the reasoning provided.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 10,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 11,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph105.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 5: Work, Energy and Power",
+            "ORK"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:22:06.401Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

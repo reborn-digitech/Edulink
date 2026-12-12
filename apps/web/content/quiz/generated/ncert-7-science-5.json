@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T05:42:42.857Z",
+  "generatedAt": "2026-11-07T17:03:16.630Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -3341,6 +3341,116 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T05:04:18.352Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a physical change that involves a change in the state of a substance?",
+      "choices": [
+        "Burning wood",
+        "Making popcorn from corn",
+        "Melting ice cubes",
+        "Adding beetroot extract to water"
+      ],
+      "answerIndex": 2,
+      "solution": "Melting ice cubes is a physical change where the state of water changes from solid to liquid without forming a new substance. Burning wood and making popcorn involve chemical changes, while adding beetroot extract to water is a physical change but not a state change.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक भौतिक परिवर्तन है जिसमें किसी पदार्थ की अवस्था में परिवर्तन होता है?",
+          "choices": [
+            "लकड़ी जलाना",
+            "कॉर्न से पॉपकॉर्न बनाना",
+            "बर्फ के टुकड़े पिघलाना",
+            "पानी में गुलाबी रस डालना"
+          ],
+          "solution": "बर्फ के टुकड़े पिघलाना एक भौतिक परिवर्तन है जिसमें पानी की अवस्था ठोस से द्रव में बदल जाती है बिना नए पदार्थ के बनाए। लकड़ी जलाना और कॉर्न से पॉपकॉर्न बनाना रासायनिक परिवर्तन हैं, जबकि पानी में गुलाबी रस डालना एक भौतिक परिवर्तन है लेकिन अवस्था परिवर्तन नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक भौतिक बदल असतो ज्यामध्ये पदार्थाच्या अवस्थेत बदल होतो?",
+          "choices": [
+            "लाकडाचे जाळणे",
+            "कॉर्नपॉपमध्ये बीटरूट घालणे",
+            "हिमाचे घनीभवन",
+            "पाण्यात बीटरूट एक्स्ट्रॅक्ट घालणे"
+          ],
+          "solution": "हिमाचे घनीभवन हा भौतिक बदल असतो ज्यामध्ये पाण्याच्या अवस्थेत बदल होतो आणि नवीन पदार्थ तयार होत नाही. लाकडाचे जाळणे आणि कॉर्नपॉप तयार करणे रासायनिक बदल असतात, तर पाण्यात बीटरूट एक्स्ट्रॅक्ट घालणे भौतिक बदल असतो परंतु अवस्थेत बदल नसतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses chemical change with physical change",
+        "Confuses chemical change with physical change",
+        null,
+        "Confuses a physical change with a chemical change, thinking color change always indicates a chemical reaction"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. Melting ice is a clear physical change involving a state change. The distractors are common misconceptions, such as confusing chemical changes with physical ones or assuming color change always indicates a chemical reaction.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Changes Around Us: Physical and Chemical"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Changes Around Us: Physical and Chemical",
+            "5.1 A Substance May Change in",
+            "Appearance but Remain the Same!"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu105.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Changes Around Us: Physical and Chemical",
+            "5.2 A Substance May Change in",
+            "Appearance and Not Remain the Same!"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Changes Around Us: Physical and Chemical",
+            "5.2 A Substance May Change in",
+            "Appearance and Not Remain the Same!"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:03:16.630Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

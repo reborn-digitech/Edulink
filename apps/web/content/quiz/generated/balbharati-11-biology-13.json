@@ -1,0 +1,1295 @@
+{
+  "subject": "BIOLOGY",
+  "classLevel": 11,
+  "chapter": "Chapter 13 — Respiration and Energy Transfer",
+  "name": "Respiration and Energy Transfer",
+  "slug": "balbharati-biology-11-respiration-and-energy-transfer",
+  "summary": "Respiration is the process of breaking down food to release energy, which is then used by cells for various functions.",
+  "position": 13,
+  "source": "generated against Balbharati Biology, Class 11, chapter 13 (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 13 - श्वसन आणि ऊर्जा हस्तांतरण",
+      "summary": "श्वसन हा खाद्य पदार्थांच्या विघटनाचा प्रक्रिया आहे ज्यामुळे ऊर्जा मुक्त होते, जी कोशिकांनी विविध कार्यांसाठी वापरली जाते।"
+    },
+    "mr": {
+      "name": "अध्याय 13 - श्वासोच्छ्वास आणि ऊर्जा हस्तांतरण",
+      "summary": "श्वसन हा खाद्य पदार्थांच्या विघटनाचा प्रक्रिया आहे ज्यामुळे ऊर्जा मुक्त होते, जी कोशिकांनी विविध कार्यांसाठी वापरली जाते."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी जीवशास्त्र इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-14T23:41:57.235Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is the site of the electron transport system in mitochondrial respiration?",
+      "choices": [
+        "Ribosomes",
+        "Grana",
+        "Mitochondria",
+        "Endoplasmic reticulum"
+      ],
+      "answerIndex": 2,
+      "solution": "The electron transport system is located in the mitochondria, which are the primary sites for cellular respiration. Ribosomes are responsible for protein synthesis, grana are structures within chloroplasts involved in photosynthesis, and the endoplasmic reticulum is involved in lipid synthesis and protein transport, but none of these are the site of the electron transport system.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा माइटोकॉन्ड्रियल श्वसन में इलेक्ट्रॉन परिवहन प्रणाली का स्थान है?",
+          "choices": [
+            "राइबोसोम",
+            "ग्राना",
+            "माइटोकॉन्ड्रिया",
+            "एंडोप्लाज्मिक रेटिकुलम"
+          ],
+          "solution": "इलेक्ट्रॉन परिवहन प्रणाली माइटोकॉन्ड्रिया में स्थित होती है, जो कोशिकीय श्वसन के प्राथमिक स्थान होते हैं। राइबोसोम प्रोटीन संश्लेषण के लिए उत्तरदायी होते हैं, ग्राना क्लोरोप्लास्ट में संरचनाएं होती हैं जो प्रकाश संश्लेषण में शामिल होती हैं, और एंडोप्लाज्मिक रेटिकुलम लिपिड संश्लेषण और प्रोटीन परिवहन में शामिल होता है, लेकिन इनमें से कोई भी इलेक्ट्रॉन परिवहन प्रणाली का स्थान नहीं है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते मायटोकॉन्ड्रियल श्वसनातील इलेक्ट्रॉन वाहतूक प्रणालीचे स्थान आहे?",
+          "choices": [
+            "रायबोसोम",
+            "ग्राना",
+            "मायटोकॉन्ड्रिया",
+            "अंतर्ग्रंथिक जाळी"
+          ],
+          "solution": "इलेक्ट्रॉन वाहतूक प्रणाली मायटोकॉन्ड्रियामध्ये स्थित आहे, जे कोशिकीय श्वसनाचे प्राथमिक स्थान आहे. रायबोसोम प्रोटीन संश्लेषणासाठी जबाबदार आहेत, ग्राना हे क्लोरोप्लास्टमधील संरचना आहेत जी प्रकाशसंश्लेषणात सहभागी आहेत आणि अंतर्ग्रंथिक जाळी तेल संश्लेषण आणि प्रोटीन परिवहनासाठी जबाबदार आहे, परंतु यापैकी कोणतेही इलेक्ट्रॉन वाहतूक प्रणालीचे स्थान नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses ETS with protein synthesis sites",
+        "Associates ETS with photosynthetic structures",
+        null,
+        "Confuses the site of protein synthesis with the site of cellular respiration"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the key is correct. The ETS is indeed located in the mitochondria, and the distractors represent common misconceptions about the locations of cellular structures.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 204,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "13. Respiration and Energy Transfer",
+            "Exercise"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 205,
+          "pageStart": 169,
+          "pageEnd": 170,
+          "headingPath": [
+            "13. Respiration and Energy Transfer",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the primary role of oxygen in cellular respiration?",
+      "choices": [
+        "To act as an electron acceptor",
+        "To catalyze glycolysis",
+        "To store energy in ATP",
+        "To break down glucose"
+      ],
+      "answerIndex": 0,
+      "solution": "Oxygen acts as the final electron acceptor in the electron transport chain, allowing for the efficient production of ATP. It is not directly involved in glycolysis or glucose breakdown, nor is it used to store energy in ATP.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोशिका श्वसन में ऑक्सीजन की प्राथमिक भूमिका क्या है?",
+          "choices": [
+            "इलेक्ट्रॉन ग्राहक के रूप में कार्य करना",
+            "ग्लाइकोलिसिस को उत्प्रेरित करना",
+            "एटीपी में ऊर्जा संग्रहित करना",
+            "ग्लूकोज को अपघटित करना"
+          ],
+          "solution": "ऑक्सीजन इलेक्ट्रॉन परिवहन श्रृंखला में अंतिम इलेक्ट्रॉन ग्राहक के रूप में कार्य करता है, जिससे एटीपी के दक्ष उत्पादन की अनुमति मिलती है। यह ग्लाइकोलिसिस या ग्लूकोज अपघटन में सीधे शामिल नहीं होता है, न ही एटीपी में ऊर्जा संग्रहित करने के लिए उपयोग किया जाता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोशिकांच्या श्वसनात ऑक्सीजनचा प्राथमिक भाग काय आहे?",
+          "choices": [
+            "इलेक्ट्रॉन ग्राहक म्हणून कार्य करणे",
+            "ग्लायकोलिसिस च्या उत्प्रेरक म्हणून कार्य करणे",
+            "एटीपी मध्ये ऊर्जा साठवणे",
+            "ग्लूकोज चे विघटन करणे"
+          ],
+          "solution": "ऑक्सीजन इलेक्ट्रॉन वाहतुकीत अंतिम इलेक्ट्रॉन ग्राहक म्हणून कार्य करते, ज्यामुळे एटीपी च्या अत्यंत प्रभावी उत्पादनास मदत होते. ते ग्लायकोलिसिस किंवा ग्लूकोज विघटनाशी सीधा संबंधित नाही, आणि एटीपी मध्ये ऊर्जा साठविण्यासाठी वापरले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses oxygen's role in glycolysis",
+        "Confuses oxygen's role in energy storage",
+        "Confuses oxygen's role in glucose breakdown"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies oxygen's role as the final electron acceptor in the electron transport chain, and the reasoning for the wrong options aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 194,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 195,
+          "pageStart": 161,
+          "pageEnd": 162,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 196,
+          "pageStart": 162,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the net gain of ATP molecules from the complete oxidation of one glucose molecule in eukaryotes?",
+      "choices": [
+        "2",
+        "36",
+        "4",
+        "38"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 36 because during the complete oxidation of one glucose molecule in eukaryotes, the process of cellular respiration yields a net gain of 36 ATP molecules through glycolysis, the Krebs cycle, and the electron transport chain. Option 2 is too low, as it only accounts for glycolysis. Option 4 is incorrect because it does not consider the full process of aerobic respiration. Option 38 is incorrect because it includes an extra ATP that is not consistently produced in standard cellular respiration.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ग्लूकोज अणु के पूर्ण ऑक्सीकरण से एक यूकैरियोट में एटीपी अणुओं का शुद्ध लाभ क्या है?",
+          "choices": [
+            "2",
+            "36",
+            "4",
+            "38"
+          ],
+          "solution": "सही उत्तर 36 है क्योंकि एक ग्लूकोज अणु के पूर्ण ऑक्सीकरण में कोशिका श्वसन की प्रक्रिया ग्लाइकोलिसिस, क्रेब्स चक्र और इलेक्ट्रॉन परिवहन श्रृंखला के माध्यम से 36 एटीपी अणुओं के शुद्ध लाभ के लिए उत्पन्न होती है। विकल्प 2 बहुत कम है, क्योंकि यह केवल ग्लाइकोलिसिस की गणना करता है। विकल्प 4 गलत है क्योंकि यह एरोबिक श्वसन की पूरी प्रक्रिया को ध्यान में नहीं रखता। विकल्प 38 गलत है क्योंकि यह एक अतिरिक्त एटीपी को शामिल करता है जो मानक कोशिका श्वसन में नियमित रूप से उत्पन्न नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक ग्लूकोज अणूच्या पूर्ण ऑक्सिडेशनमध्ये एकरूप एटीपी अणूंचा नेट लाभ किती असतो?",
+          "choices": [
+            "2",
+            "36",
+            "4",
+            "38"
+          ],
+          "solution": "सही उत्तर 36 आहे कारण एकरूप एटीपी अणूंचा नेट लाभ ग्लायकोलिसिस, क्रेब्स चक्र आणि इलेक्ट्रॉन ट्रान्सपोर्ट चेनमधून एकरूप जीवरासायनिक प्रक्रियेमध्ये एक ग्लूकोज अणूच्या पूर्ण ऑक्सिडेशनमध्ये 36 अणू उत्पन्न होतात. ऑप्शन 2 खूप कमी आहे, कारण ते केवळ ग्लायकोलिसिसचा विचार करते. ऑप्शन 4 अयोग्य आहे कारण ते पूर्ण ऑक्सिजन आधारित श्वसन प्रक्रियेचा विचार करत नाही. ऑप्शन 38 अयोग्य आहे कारण त्यामध्ये एक अतिरिक्त एटीपी अणू समाविष्ट आहे जो नियमित जीवरासायनिक प्रक्रियेमध्ये उत्पन्न होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Refers to the ATP produced in anaerobic respiration",
+        null,
+        "Incorrect value for net gain",
+        "Confuses with the number of ATP produced in glycolysis"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 36 ATP, which is the net gain in eukaryotes during aerobic respiration. The author's reasoning for the distractors is valid and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 204,
+          "pageStart": 169,
+          "pageEnd": 169,
+          "headingPath": [
+            "13. Respiration and Energy Transfer",
+            "Exercise"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 205,
+          "pageStart": 169,
+          "pageEnd": 170,
+          "headingPath": [
+            "13. Respiration and Energy Transfer",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a cell is unable to perform aerobic respiration, which process will it use to produce energy?",
+      "choices": [
+        "Fermentation",
+        "Photosynthesis",
+        "Mitosis",
+        "Meiosis"
+      ],
+      "answerIndex": 0,
+      "solution": "If a cell cannot perform aerobic respiration, it will switch to fermentation, a form of anaerobic respiration. Photosynthesis is not used by all cells. Mitosis and meiosis are cell division processes, not energy-producing ones.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोशिका एरोबिक श्वसन करने में असमर्थ है, तो यह ऊर्जा उत्पादन के लिए कौन सी प्रक्रिया का उपयोग करेगी?",
+          "choices": [
+            "फेरमेंटेशन",
+            "प्रकाशसंश्लेषण",
+            "माइटोसिस",
+            "मीओसिस"
+          ],
+          "solution": "यदि कोशिका एरोबिक श्वसन नहीं कर सकती है, तो यह फेरमेंटेशन, एक एनारोबिक श्वसन के रूप में, का उपयोग करेगी। प्रकाशसंश्लेषण सभी कोशिकाओं द्वारा उपयोग नहीं किया जाता है। माइटोसिस और मीओसिस कोशिका विभाजन की प्रक्रियाएं हैं, ऊर्जा उत्पादन के लिए नहीं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोशिका ऑक्सीजनाच्या अभावी श्वसन करू शकत नाही, तर ऊर्जा उत्पादनासाठी कोशिका कोणती प्रक्रिया वापरेल?",
+          "choices": [
+            "फेरमेंटेशन",
+            "प्रकाशसंश्लेषण",
+            "माइटोसिस",
+            "मीओसिस"
+          ],
+          "solution": "जर कोशिका ऑक्सीजनाच्या अभावी श्वसन करू शकत नाही, तर ती फेरमेंटेशन, जे अनॉक्सी श्वसनाचे एक प्रकार आहे, वापरेल. प्रकाशसंश्लेषण सर्व कोशिकांमध्ये वापरले जात नाही. माइटोसिस आणि मीओसिस कोशिका विभाजनाच्या प्रक्रिया आहेत, ऊर्जा उत्पादनासाठी नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses photosynthesis as an alternative",
+        "Confuses cell division processes as energy sources",
+        "Confuses meiosis as an energy source"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is fermentation, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 194,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 195,
+          "pageStart": 161,
+          "pageEnd": 162,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 196,
+          "pageStart": 162,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a respiratory substrate produces 3 moles of CO₂ and 4 moles of O₂, what is the respiratory quotient (RQ)?",
+      "choices": [
+        "0.75",
+        "1.33",
+        "1.00",
+        "0.50"
+      ],
+      "answerIndex": 0,
+      "solution": "The respiratory quotient (RQ) is calculated as the ratio of CO₂ released to O₂ consumed. Here, 3 moles of CO₂ divided by 4 moles of O₂ gives 0.75. The other options are incorrect because they do not match the given values. The RQ of 1.33 would require more CO₂ than O₂, 1.00 would mean equal amounts, and 0.50 would mean less CO₂ than O₂.",
+      "checkExpr": "3/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक श्वसन अपचायी 3 मोल CO₂ एवं 4 मोल O₂ उत्पन्न करती है, तो श्वसन अनुपात (RQ) क्या है?",
+          "choices": [
+            "0.75",
+            "1.33",
+            "1.00",
+            "0.50"
+          ],
+          "solution": "श्वसन अनुपात (RQ) CO₂ उत्पन्न करने एवं O₂ उपभोग करने के अनुपात के रूप में गणना की जाती है। यहां, 3 मोल CO₂ को 4 मोल O₂ से विभाजित करने पर 0.75 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए मानों के साथ मेल नहीं खाते। 1.33 के RQ के लिए O₂ की तुलना में अधिक CO₂ की आवश्यकता होती है, 1.00 के लिए समान मात्रा होती है, एवं 0.50 के लिए O₂ की तुलना में कम CO₂ की आवश्यकता होती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर श्वासोच्छ्वास अपेक्षित द्रव्य 3 मोल कार्बन डायऑक्साइड आणि 4 मोल ऑक्सीजन उत्पन्न करते, तर श्वासोच्छ्वास दर (RQ) किती असेल?",
+          "choices": [
+            "0.75",
+            "1.33",
+            "1.00",
+            "0.50"
+          ],
+          "solution": "श्वासोच्छ्वास दर (RQ) हा कार्बन डायऑक्साइड विसर्जित करण्याच्या आणि ऑक्सीजन वापरल्याच्या गुणोत्तराने गणित केला जातो. इथे 3 मोल कार्बन डायऑक्साइड आणि 4 मोल ऑक्सीजन वापरल्याने 0.75 मिळतो. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या मूल्यांना अनुरूप नाहीत. 1.33 चा RQ असावा असे असते जेव्हा कार्बन डायऑक्साइड ऑक्सीजनपेक्षा जास्त असते, 1.00 असेल तेव्हा समान प्रमाणात असते आणि 0.50 असेल तेव्हा कार्बन डायऑक्साइड ऑक्सीजनपेक्षा कमी असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology used in Marathi textbooks. The structure and meaning of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Divides O₂ by CO₂ instead of CO₂ by O₂",
+        "Assumes equal amounts of CO₂ and O₂",
+        "Confuses the formula for RQ"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates RQ as CO₂/O₂ = 3/4 = 0.75. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 200,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 201,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 202,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 203,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the significance of the Krebs cycle being described as an amphibolic pathway?",
+      "choices": [
+        "It only involves catabolic reactions",
+        "It only involves anabolic reactions",
+        "It involves both catabolic and anabolic reactions",
+        "It is the primary site of ATP production"
+      ],
+      "answerIndex": 2,
+      "solution": "The Krebs cycle is considered an amphibolic pathway because it includes both catabolic processes, such as the breakdown of acetyl-CoA, and anabolic processes, such as the use of its intermediates for building other molecules. This dual role makes the option stating it involves both catabolic and anabolic reactions correct. The other options are incorrect because the cycle is not exclusively catabolic or anabolic, and ATP production primarily occurs through oxidative phosphorylation, not the Krebs cycle itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्रेब्स चक्र को एक एम्फिबॉलिक पथ के रूप में वर्णित करने का क्या महत्व है?",
+          "choices": [
+            "इसमें केवल एंजाइमेटिक प्रतिक्रियाएं शामिल होती हैं",
+            "इसमें केवल एनाबोलिक प्रतिक्रियाएं शामिल होती हैं",
+            "इसमें कैटाबोलिक और एनाबोलिक दोनों प्रतिक्रियाएं शामिल होती हैं",
+            "यह एटीपी उत्पादन का प्राथमिक स्थान है"
+          ],
+          "solution": "क्रेब्स चक्र को एम्फिबॉलिक पथ माना जाता है क्योंकि इसमें एसिटिल-कोएन्जाइम ए के विघटन जैसी कैटाबोलिक प्रक्रियाएं और इसके मध्यवर्ती उत्पादों के अन्य अणुओं के निर्माण में उपयोग जैसी एनाबोलिक प्रक्रियाएं शामिल होती हैं। इस द्विगुण भूमिका के कारण दोनों कैटाबोलिक और एनाबोलिक प्रतिक्रियाओं के शामिल होने का विकल्प सही है। अन्य विकल्प गलत हैं क्योंकि चक्र केवल कैटाबोलिक या एनाबोलिक नहीं है और एटीपी उत्पादन अक्सर ऑक्सीकरण फॉस्फोरिलीकरण के माध्यम से होता है, न कि क्रेब्स चक्र के माध्यम से।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English content, with appropriate terminology used in a Hindi-medium biology context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्रेब्स चक्राच्या अम्फिबॉलिक मार्ग म्हणून वर्णनाचा काय अर्थ आहे?",
+          "choices": [
+            "त्यामध्ये केवळ कॅटाबोलिक अभिक्रिया समाविष्ट आहेत",
+            "त्यामध्ये केवळ एनाबोलिक अभिक्रिया समाविष्ट आहेत",
+            "त्यामध्ये कॅटाबोलिक आणि एनाबोलिक अभिक्रिया दोन्ही समाविष्ट आहेत",
+            "ते एटीपी उत्पादनाचे प्राथमिक स्थान आहे"
+          ],
+          "solution": "क्रेब्स चक्राला अम्फिबॉलिक मार्ग म्हणून विचारले जाते कारण त्यामध्ये एसिटिल-कोएन्झाईम ए च्या विघटनासारख्या कॅटाबोलिक प्रक्रिया आणि इतर अणूंच्या बांधकामासाठी त्याच्या मध्यवर्ती पदार्थांच्या वापरासारख्या एनाबोलिक प्रक्रिया दोन्ही समाविष्ट आहेत. ह्या द्विपक्षीय भूमिकेमुळे ज्या विकल्पामध्ये कॅटाबोलिक आणि एनाबोलिक अभिक्रिया दोन्ही समाविष्ट आहेत असे म्हटले गेले ते बरोबर आहे. इतर विकल्प चुकीचे आहेत कारण चक्र केवळ कॅटाबोलिक किंवा एनाबोलिक नाही, आणि एटीपी उत्पादन मुख्यतः क्रेब्स चक्राच्या बाबतीत नसून ऑक्सिडेटिव्ह फॉस्फोरिलेशनमध्ये होते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi biological terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly assumes the cycle only involves one type of reaction",
+        "incorrectly assumes the cycle only involves one type of reaction",
+        null,
+        "incorrectly identifies the main function of the Krebs cycle"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the Krebs cycle is amphibolic because it involves both catabolic and anabolic processes. The reasoning for the incorrect options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 197,
+          "pageStart": 163,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 198,
+          "pageStart": 163,
+          "pageEnd": 164,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 199,
+          "pageStart": 164,
+          "pageEnd": 165,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best explains why the electron transport system (ETS) is crucial in aerobic respiration?",
+      "choices": [
+        "It produces carbon dioxide as a by-product",
+        "It generates most of the ATP molecules",
+        "It is the only step where oxygen is used",
+        "It produces water molecules"
+      ],
+      "answerIndex": 1,
+      "solution": "The electron transport system (ETS) is crucial because it generates the majority of ATP molecules through chemiosmosis, which is the primary energy currency of the cell. While it does produce water and uses oxygen, these are secondary outcomes. Producing carbon dioxide is not a primary function of the ETS.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा इलेक्ट्रॉन परिवहन प्रणाली (ईटीएस) के ऑक्सीकरण श्वसन में महत्वपूर्ण होने की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "इसके द्वारा कार्बन डाइऑक्साइड उत्पाद के रूप में बनता है",
+            "इसके द्वारा अधिकांश एटीपी अणु उत्पन्न होते हैं",
+            "यह केवल एक ऐसा चरण है जिसमें ऑक्सीजन का उपयोग किया जाता है",
+            "इसके द्वारा जल अणु उत्पन्न होते हैं"
+          ],
+          "solution": "इलेक्ट्रॉन परिवहन प्रणाली (ईटीएस) महत्वपूर्ण है क्योंकि यह केमिओस्मोसिस द्वारा कोशिका के प्राथमिक ऊर्जा अंक के रूप में अधिकांश एटीपी अणु उत्पन्न करता है। हालांकि, यह जल उत्पन्न करता है और ऑक्सीजन का उपयोग करता है, लेकिन ये द्विगुणित परिणाम हैं। कार्बन डाइऑक्साइड उत्पादन ईटीएस का प्राथमिक कार्य नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology for biological processes.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते इलेक्ट्रॉन वहन प्रणाली (ईटीएस) च्या श्वसनातील महत्त्वाचेपणाच्या समजूतीला सर्वात चांगल्या प्रकारे स्पष्ट करते?",
+          "choices": [
+            "त्याने कार्बन डायऑक्साइड अपवाद म्हणून तयार केला जातो",
+            "त्याने अधिकांश एटीपी अणू तयार केले जातात",
+            "त्याच्या एकमेव टप्प्यात ऑक्सिजन वापरला जातो",
+            "त्याने पाण्याचे अणू तयार केले जातात"
+          ],
+          "solution": "इलेक्ट्रॉन वहन प्रणाली (ईटीएस) महत्त्वाची आहे कारण ती केमिओस्मोसिसद्वारे कोशिकेच्या मुख्य ऊर्जा चलनाच्या अणू एटीपी च्या अधिकांश तयार करते. त्याने पाणी आणि ऑक्सिजन वापरते, परंतु हे दुसरे निकाल आहेत. कार्बन डायऑक्साइड तयार करणे ईटीएस च्या प्राथमिक कार्याचा भाग नाही.",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of ETS with other stages of respiration",
+        null,
+        "Overlooks the primary role of ETS in ATP production",
+        "Misunderstands the role of oxygen in respiration"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the ETS is crucial because it generates most ATP, and the reasoning for the wrong options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 200,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 201,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 202,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 203,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a given ecosystem, the energy transfer from producers to primary consumers is 10%, and from primary consumers to secondary consumers is 10%. If the producers have 10,000 kcal of energy, how much energy is available to the secondary consumers?",
+      "choices": [
+        "10 kcal",
+        "100 kcal",
+        "1,000 kcal",
+        "10,000 kcal"
+      ],
+      "answerIndex": 1,
+      "solution": "If producers have 10,000 kcal of energy, 10% of this (1,000 kcal) is transferred to primary consumers. Then 10% of 1,000 kcal (100 kcal) is transferred to secondary consumers. This follows the 10% energy transfer rule in ecosystems.",
+      "checkExpr": "10000*0.1*0.1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दिए गए पारिस्थितिक तंत्र में, उत्पादकों से प्राथमिक उपभोक्ताओं तक ऊर्जा स्थानांतरण 10% है, और प्राथमिक उपभोक्ताओं से द्वितीयक उपभोक्ताओं तक 10% है। यदि उत्पादकों के पास 10,000 kcal ऊर्जा है, तो द्वितीयक उपभोक्ताओं के लिए कितनी ऊर्जा उपलब्ध है?",
+          "choices": [
+            "10 kcal",
+            "100 kcal",
+            "1,000 kcal",
+            "10,000 kcal"
+          ],
+          "solution": "यदि उत्पादकों के पास 10,000 kcal ऊर्जा है, तो इसके 10% (1,000 kcal) का स्थानांतरण प्राथमिक उपभोक्ताओं तक होता है। फिर 1,000 kcal के 10% (100 kcal) का स्थानांतरण द्वितीयक उपभोक्ताओं तक होता है। यह पारिस्थितिक तंत्र में 10% ऊर्जा स्थानांतरण नियम का अनुसरण करता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दिलेल्या पर्यावरणात, उत्पादकांपासून प्राथमिक उपभोक्तांकडे ऊर्जा हस्तांतरण 10% आहे, आणि प्राथमिक उपभोक्तांपासून द्वितीयक उपभोक्तांकडे ऊर्जा हस्तांतरण 10% आहे. जर उत्पादकांकडे 10,000 kcal ऊर्जा असेल, तर द्वितीयक उपभोक्तांकडे किती ऊर्जा उपलब्ध असेल?",
+          "choices": [
+            "10 kcal",
+            "100 kcal",
+            "1,000 kcal",
+            "10,000 kcal"
+          ],
+          "solution": "जर उत्पादकांकडे 10,000 kcal ऊर्जा असेल, तर त्याच्या 10% (1,000 kcal) प्राथमिक उपभोक्तांकडे हस्तांतरित केले जाते. नंतर 1,000 kcal च्या 10% (100 kcal) द्वितीयक उपभोक्तांकडे हस्तांतरित केले जाते. हे पर्यावरणातील 10% ऊर्जा हस्तांतरण नियमाचे अनुसरण करते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for ecological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to account for the two levels of energy transfer",
+        null,
+        "Adds the percentages instead of multiplying them",
+        "Confuses the initial energy amount as the final"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the 10% energy transfer rule across two trophic levels. The correct answer is 100 kcal, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 194,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 195,
+          "pageStart": 161,
+          "pageEnd": 162,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 196,
+          "pageStart": 162,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student observed that during anaerobic respiration in yeast, ethanol and carbon dioxide were produced. Which of the following best explains why this process stops if ethanol accumulates?",
+      "choices": [
+        "Ethanol inhibits the electron transport chain",
+        "Ethanol causes the cell membrane to rupture",
+        "Ethanol interferes with the function of pyruvate dehydrogenase",
+        "Ethanol accumulation leads to a decrease in pH which inhibits enzyme activity"
+      ],
+      "answerIndex": 3,
+      "solution": "Ethanol accumulation leads to a decrease in pH which inhibits enzyme activity because lower pH can denature enzymes, reducing their effectiveness. Ethanol does not directly inhibit the electron transport chain, as this process does not occur during anaerobic respiration. Ethanol does not cause the cell membrane to rupture, and pyruvate dehydrogenase is not part of anaerobic respiration in yeast.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने देखा कि खमीर में अवायुक श्वसन के दौरान एथेनॉल और कार्बन डाइऑक्साइड उत्पन्न होता है। निम्नलिखित में से कौन-सा इस प्रक्रिया के रुक जाने की बेस्ट व्याख्या करता है यदि एथेनॉल जमा हो जाता है?",
+          "choices": [
+            "एथेनॉल इलेक्ट्रॉन परिवहन श्रृंखला को अवरुद्ध करता है",
+            "एथेनॉल कोशिका झिल्ली को फटा देता है",
+            "एथेनॉल पाइरूवेट डिहाइड्रोजीनेज के कार्य को बाधित करता है",
+            "एथेनॉल के जमा होने से pH में कमी होती है जो एंजाइम गतिविधि को अवरुद्ध करता है"
+          ],
+          "solution": "एथेनॉल के जमा होने से pH में कमी होती है जो एंजाइम गतिविधि को अवरुद्ध करता है क्योंकि कम pH एंजाइमों को अकार बदल सकता है, जिससे उनकी प्रभावशीलता कम हो जाती है। एथेनॉल इलेक्ट्रॉन परिवहन श्रृंखला को सीधे अवरुद्ध नहीं करता, क्योंकि यह प्रक्रिया अवायुक श्वसन के दौरान नहीं होती है। एथेनॉल कोशिका झिल्ली को फटा नहीं देता, और पाइरूवेट डिहाइड्रोजीनेज खमीर में अवायुक श्वसन के हिस्सा नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi biological terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने लक्षात घेतले की यीस्टमध्ये अनॉक्सिक श्वसनादरम्यान इथेनॉल आणि कार्बन डायऑक्साइड तयार होतात. खालीलपैकी कोणते या प्रक्रियेला थांबवते जेव्हा इथेनॉल जमा होतो?",
+          "choices": [
+            "इथेनॉल इलेक्ट्रॉन वाहिनी श्रृंखलेला अवरोधित करतो",
+            "इथेनॉल सेल मेम्ब्रेन फुगवून टाकतो",
+            "इथेनॉल पायरुवेट डेहाइड्रोजिनेजच्या कार्याला अडथळा आणतो",
+            "इथेनॉल जमा होणे पीएचमध्ये घट होऊन एन्झाइम क्रियाशीलतेला अवरोधित करते"
+          ],
+          "solution": "इथेनॉल जमा होणे पीएचमध्ये घट होऊन एन्झाइम क्रियाशीलतेला अवरोधित करते कारण कमी पीएच एन्झाइम निष्क्रिय करू शकते. इथेनॉल इलेक्ट्रॉन वाहिनी श्रृंखलेला दुर्लक्षित करत नाही, कारण हा प्रक्रिया अनॉक्सिक श्वसनादरम्यान घडत नाही. इथेनॉल सेल मेम्ब्रेन फुगवून टाकत नाही आणि पायरुवेट डेहाइड्रोजिनेज यीस्टमधील अनॉक्सिक श्वसनाच्या भागात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific terminology appropriate for a Marathi-medium curriculum.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the role of the electron transport chain in anaerobic respiration",
+        "incorrectly assumes physical damage to the cell membrane",
+        "incorrectly identifies the enzyme involved in ethanol production",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as ethanol accumulation lowers pH, which inhibits enzymes. The author's reasoning is sound, and the misconceptions in the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 197,
+          "pageStart": 163,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 198,
+          "pageStart": 163,
+          "pageEnd": 164,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 199,
+          "pageStart": 164,
+          "pageEnd": 165,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student conducted an experiment where a plant was exposed to light and the amount of carbon dioxide absorbed was recorded. Later, the same plant was kept in dark and the amount of carbon dioxide released was measured. If the plant showed a higher absorption of CO2 in light than release in dark, what can be inferred about the plant?",
+      "choices": [
+        "It is undergoing only respiration",
+        "It is undergoing only photosynthesis",
+        "It is undergoing both photosynthesis and respiration",
+        "It is undergoing fermentation"
+      ],
+      "answerIndex": 2,
+      "solution": "The plant absorbs more CO2 in light than it releases in the dark, indicating that photosynthesis is occurring in light and respiration is occurring in both conditions. Photosynthesis requires light and uses CO2, while respiration occurs continuously and releases CO2. The correct answer is 'It is undergoing both photosynthesis and respiration' because only this option accounts for both processes. 'It is undergoing only respiration' is incorrect because it would not absorb CO2. 'It is undergoing only photosynthesis' is incorrect because it would not release CO2. 'It is undergoing fermentation' is not a process that directly involves CO2 absorption or release in plants.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक प्रयोग किया जहां एक पौधे को प्रकाश में रखा गया और अवशोषित कार्बन डाइऑक्साइड की मात्रा दर्ज की गई। बाद में, उसी पौधे को अंधेरे में रखा गया और उत्सर्जित कार्बन डाइऑक्साइड की मात्रा मापी गई। यदि पौधा प्रकाश में CO2 के अवशोषण की तुलना में अंधेरे में अधिक उत्सर्जन करता है, तो पौधे के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह केवल श्वसन कर रहा है",
+            "यह केवल प्रकाश संश्लेषण कर रहा है",
+            "यह प्रकाश संश्लेषण और श्वसन दोनों कर रहा है",
+            "यह लैक्टिक अम्ल फेरमेंटेशन कर रहा है"
+          ],
+          "solution": "पौधा प्रकाश में अधिक CO2 के अवशोषण करता है जबकि अंधेरे में कम उत्सर्जित करता है, जो दर्शाता है कि प्रकाश संश्लेषण प्रकाश में हो रहा है और श्वसन दोनों स्थितियों में हो रहा है। प्रकाश संश्लेषण के लिए प्रकाश की आवश्यकता होती है और यह CO2 का उपयोग करता है, जबकि श्वसन लगातार होता है और CO2 का उत्सर्जन करता है। सही उत्तर 'यह प्रकाश संश्लेषण और श्वसन दोनों कर रहा है' है क्योंकि केवल इस विकल्प में दोनों प्रक्रियाओं की गणना की गई है। 'यह केवल श्वसन कर रहा है' गलत है क्योंकि इस स्थिति में CO2 का अवशोषण नहीं होगा। 'यह केवल प्रकाश संश्लेषण कर रहा है' गलत है क्योंकि इस स्थिति में CO2 का उत्सर्जन नहीं होगा। 'यह लैक्टिक अम्ल फेरमेंटेशन कर रहा है' एक ऐसी प्रक्रिया है जो पौधों में सीधे CO2 के अवशोषण या उत्सर्जन में शामिल नहीं होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard biological terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एका वनस्पतीला प्रकाशात ठेवून कार्बन डायऑक्साइड शोषल्याचे प्रमाण नोंदवले. नंतर तीच वनस्पती अंधारात ठेवली गेली आणि कार्बन डायऑक्साइड विसर्जित केल्याचे प्रमाण मोजले गेले. जर वनस्पतीने प्रकाशात कार्बन डायऑक्साइडचा जास्त शोष दाखवला आणि अंधारात त्याचा कमी विसर्जन दाखवला, तर वनस्पतीबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ती केवळ श्वसन करत आहे",
+            "ती केवळ प्रकाशसंश्लेषण करत आहे",
+            "ती प्रकाशसंश्लेषण आणि श्वसन दोन्ही करत आहे",
+            "ती अणुविघटन करत आहे"
+          ],
+          "solution": "प्रकाशात वनस्पती कार्बन डायऑक्साइड जास्त शोषत असल्याने आणि अंधारात कमी विसर्जित करत असल्याने, हे स्पष्ट होते की प्रकाशसंश्लेषण प्रकाशात होत असते आणि श्वसन दोन्ही परिस्थितीत होत असते. प्रकाशसंश्लेषणाला प्रकाश आवश्यक असतो आणि ते कार्बन डायऑक्साइड वापरते, तर श्वसन सतत होत असते आणि कार्बन डायऑक्साइड विसर्जित करते. योग्य उत्तर 'ती प्रकाशसंश्लेषण आणि श्वसन दोन्ही करत आहे' आहे कारण फक्त हे उत्तर दोन्ही प्रक्रियांचा विचार करते. 'ती केवळ श्वसन करत आहे' हे चूक आहे कारण त्यामुळे कार्बन डायऑक्साइड शोषला जाणार नाही. 'ती केवळ प्रकाशसंश्लेषण करत आहे' हे चूक आहे कारण त्यामुळे कार्बन डायऑक्साइड विसर्जित केला जाणार नाही. 'ती अणुविघटन करत आहे' हे एक प्रक्रिया आहे जी वनस्पतीत कार्बन डायऑक्साइड शोषणाच्या किंवा विसर्जनाच्या सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between light and photosynthesis",
+        "Fails to distinguish between photosynthesis and respiration",
+        null,
+        "Ignores the role of light in photosynthesis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the plant is undergoing both photosynthesis and respiration. The reasoning aligns with the observed data: more CO2 is absorbed in light (photosynthesis) than released in dark (respiration). The distractors reflect common misconceptions about the roles of light, photosynthesis, and respiration.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 200,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 201,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 202,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 203,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A plant cell is undergoing anaerobic respiration. Which of the following will be the end product of glycolysis?",
+      "choices": [
+        "Lactic acid",
+        "Ethanol",
+        "Pyruvic acid",
+        "Glucose"
+      ],
+      "answerIndex": 2,
+      "solution": "Glycolysis is the first step of both aerobic and anaerobic respiration. Regardless of the type of respiration, the end product of glycolysis is pyruvic acid. Lactic acid and ethanol are products of fermentation, which occurs after glycolysis in anaerobic conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पौधे की कोशिका अनॉक्सी श्वसन के दौरान है। ग्लाइकोलिसिस का अंतिम उत्पाद निम्नलिखित में से क्या होगा?",
+          "choices": [
+            "लैक्टिक अम्ल",
+            "एथेनॉल",
+            "पाइरूविक अम्ल",
+            "ग्लूकोज"
+          ],
+          "solution": "ग्लाइकोलिसिस ऑक्सी एवं अनॉक्सी श्वसन दोनों की पहली अवस्था है। श्वसन के प्रकार के आधार पर, ग्लाइकोलिसिस का अंतिम उत्पाद पाइरूविक अम्ल होता है। लैक्टिक अम्ल एवं एथेनॉल फेरमेंटेशन के उत्पाद हैं, जो अनॉक्सी स्थितियों में ग्लाइकोलिसिस के बाद होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate biological terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वनस्पतीच्या कोशिकेत अनॉक्सी श्वसन होत आहे. ग्लायकोलिसिसचा अंतिम उत्पादन कोणते असेल?",
+          "choices": [
+            "लॅक्टिक ऍसिड",
+            "इथेनॉल",
+            "पायरूविक ऍसिड",
+            "ग्लूकोज"
+          ],
+          "solution": "ग्लायकोलिसिस हा ऑक्सी आणि अनॉक्सी श्वसन दोन्हींचा पहिला टप्पा आहे. श्वसनाच्या प्रकारावर अवलंबून राहून, ग्लायकोलिसिसचा अंतिम उत्पादन पायरूविक ऍसिड असतो. लॅक्टिक ऍसिड आणि इथेनॉल हे फेरमेंटेशनचे उत्पादन आहेत, जे अनॉक्सी अवस्थेत ग्लायकोलिसिसनंतर होतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the meaning, and uses appropriate Marathi terminology for biological processes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses fermentation products with glycolysis products",
+        "Confuses fermentation products with glycolysis products",
+        null,
+        "Confuses glucose as the end product of glycolysis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. Glycolysis always produces pyruvic acid, regardless of whether the cell is undergoing aerobic or anaerobic respiration. Lactic acid and ethanol are products of fermentation, which occurs after glycolysis.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 194,
+          "pageStart": 161,
+          "pageEnd": 161,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 195,
+          "pageStart": 161,
+          "pageEnd": 162,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 196,
+          "pageStart": 162,
+          "pageEnd": 163,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the respiratory quotient (RQ) for a certain substrate is 0.7, what can be inferred about the substrate?",
+      "choices": [
+        "It is a carbohydrate",
+        "It is a protein",
+        "It is a fat",
+        "It is a nucleic acid"
+      ],
+      "answerIndex": 2,
+      "solution": "A respiratory quotient (RQ) of 0.7 indicates that the substrate is a fat, as fats have an RQ below 1 due to their higher oxygen requirement during oxidation. Carbohydrates have an RQ of 1, proteins have an RQ around 0.9, and nucleic acids are not commonly used as respiratory substrates.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि किसी निश्चित सब्स्ट्रेट के लिए श्वास अनुपात (RQ) 0.7 है, तो सब्स्ट्रेट के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह एक कार्बोहाइड्रेट है",
+            "यह एक प्रोटीन है",
+            "यह एक वसा है",
+            "यह एक न्यूक्लिक एसिड है"
+          ],
+          "solution": "0.7 के श्वास अनुपात (RQ) का अर्थ है कि सब्स्ट्रेट वसा है, क्योंकि वसा के RQ 1 से कम होता है क्योंकि ऑक्सीकरण के दौरान इसकी ऑक्सीजन की आवश्यकता अधिक होती है। कार्बोहाइड्रेट का RQ 1 होता है, प्रोटीन का RQ लगभग 0.9 होता है और न्यूक्लिक एसिड का उपयोग आमतौर पर श्वास सब्स्ट्रेट के रूप में नहीं किया जाता है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका विशिष्ट उपासना पदार्थाचा श्वासोच्छ्वास एकक (RQ) 0.7 असेल, तर उपासना पदार्थाबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो कार्बोहायड्रेट आहे",
+            "तो प्रोटीन आहे",
+            "तो तेल आहे",
+            "तो न्यूक्लिक ऍसिड आहे"
+          ],
+          "solution": "0.7 चा श्वासोच्छ्वास एकक (RQ) दर्शवतो की उपासना पदार्थ तेल आहे, कारण तेलाचा RQ 1 पेक्षा कमी असतो कारण त्याच्या ऑक्सिडेशनमध्ये जास्त ऑक्सिजन आवश्यक असतो. कार्बोहायड्रेटचा RQ 1 असतो, प्रोटीनचा RQ जवळपास 0.9 असतो आणि न्यूक्लिक ऍसिड श्वासोच्छ्वास पदार्थ म्हणून सामान्यतः वापरले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the RQ of carbohydrates with that of fats",
+        "Mistakes protein for a fat based on RQ",
+        null,
+        "Ignores the role of substrates in respiration"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with standard biochemical knowledge about respiratory quotients. Fats have an RQ of around 0.7, which is less than 1 due to their higher oxygen requirement for oxidation. The other options are correctly dismissed based on known RQ values.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 200,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 201,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 202,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 203,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the respiratory quotient (RQ) of a plant tissue is 0.8, which of the following substrates is most likely being used for respiration?",
+      "choices": [
+        "Glucose",
+        "Fatty acids",
+        "Proteins",
+        "Ethanol"
+      ],
+      "answerIndex": 1,
+      "solution": "An RQ of 0.8 indicates that the substrate being used has a lower ratio of CO2 produced to O2 consumed compared to glucose, which has an RQ of 1. Fatty acids have an RQ around 0.7, which is lower than 0.8, making them less likely. Proteins have an RQ close to 0.9, which is closer to 0.8, making them the most likely substrate. Ethanol is a product of anaerobic respiration, not a substrate, and does not contribute to RQ in the same way.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि पौधे के ऊतक का श्वास अनुपात (RQ) 0.8 है, तो निम्नलिखित में से कौन-सा अपचयी पदार्थ श्वसन के लिए अधिक संभावित रूप से उपयोग किया जा रहा है?",
+          "choices": [
+            "ग्लूकोज",
+            "वसा अम्ल",
+            "प्रोटीन",
+            "एथेनॉल"
+          ],
+          "solution": "0.8 के RQ का अर्थ है कि श्वसन के लिए उपयोग किए जा रहे अपचयी पदार्थ में CO2 के उत्पादन और O2 के उपभोग का अनुपात ग्लूकोज के तुलना में कम है, जिसका RQ 1 होता है। वसा अम्लों का RQ लगभग 0.7 होता है, जो 0.8 के तुलना में कम है, इसलिए वे कम संभावित हैं। प्रोटीन का RQ लगभग 0.9 होता है, जो 0.8 के निकट होता है, इसलिए वे सबसे संभावित अपचयी पदार्थ हैं। एथेनॉल एनारोबिक श्वसन का उत्पाद है, न कि एक अपचयी पदार्थ, और इसके समान तरीके से RQ में योगदान नहीं करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate biological terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एखाद्या वनस्पतीच्या ऊतीचा श्वासोच्छ्वास गुणांक (RQ) 0.8 असेल, तर खालीलपैकी कोणता अन्नद्रव्य श्वासोच्छ्वासासाठी वापरला जात असल्याचे संभाव्य आहे?",
+          "choices": [
+            "ग्लुकोज",
+            "तेलाचे अणू",
+            "प्रोटीन्स",
+            "एथेनॉल"
+          ],
+          "solution": "0.8 चा RQ अन्नद्रव्याच्या ऊर्जा उत्पादनाच्या अनुपाताचे सूचक आहे ज्यामुळे O2 च्या खर्चाच्या तुलनेत CO2 च्या उत्पादनाचा गुणोत्तर कमी असतो. ग्लुकोजचा RQ 1 असतो. तेलाचे अणूचा RQ जवळपास 0.7 असतो, जो 0.8 पेक्षा कमी असतो, ज्यामुळे त्यांच्या वापराची शक्यता कमी असते. प्रोटीन्सचा RQ जवळपास 0.9 असतो, जो 0.8 च्या जवळ असतो, ज्यामुळे ते सर्वात जास्त शक्य अन्नद्रव्य असते. एथेनॉल हा अनॉक्सिक श्वासोच्छ्वासाचा उत्पादन असतो, जो अन्नद्रव्य म्हणून वापरला जात नाही आणि RQ च्या विचारात असे नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses RQ of glucose with other substrates",
+        null,
+        "Misinterprets RQ values for different substrates",
+        "Ignores the relationship between RQ and substrate type"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The RQ of 0.8 aligns with the RQ of proteins (0.9), which is the closest value among the options. Fatty acids have an RQ of 0.7, glucose has an RQ of 1, and ethanol is not a substrate but a product of anaerobic respiration.",
+      "sources": [
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 200,
+          "pageStart": 165,
+          "pageEnd": 166,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 201,
+          "pageStart": 166,
+          "pageEnd": 167,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 202,
+          "pageStart": 167,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        },
+        {
+          "document": "balbharati/11/biology/1103030421.pdf",
+          "ordinal": 203,
+          "pageStart": 168,
+          "pageEnd": 168,
+          "headingPath": [
+            "13. Respiration and Energy Transfer"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-14T23:41:57.235Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -788,6 +788,291 @@
       "generatedAt": "2026-11-01T01:14:19.248Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which formula is used to find the area of a triangle when the lengths of all three sides are known?",
+      "choices": [
+        "Area = base × height",
+        "Area = ½ × base × height",
+        "Area = πr²",
+        "A = √[s(s - a)(s - b)(s - c)]"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct formula for the area of a triangle when all three sides are known is Heron's formula, which is written as A = √[s(s - a)(s - b)(s - c)]. The other options are formulas for different shapes or incorrect versions of the triangle area formula.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब तीनों भुजाओं की लंबाई ज्ञात हो, तो एक त्रिभुज के क्षेत्रफल का पता लगाने के लिए कौन सा सूत्र उपयोग किया जाता है?",
+          "choices": [
+            "क्षेत्रफल = आधार × ऊंचाई",
+            "क्षेत्रफल = ½ × आधार × ऊंचाई",
+            "क्षेत्रफल = πr²",
+            "A = √[s(s - a)(s - b)(s - c)]"
+          ],
+          "solution": "जब तीनों भुजाएं ज्ञात होती हैं, तो त्रिभुज के क्षेत्रफल के लिए सही सूत्र हीरोन का सूत्र होता है, जिसे A = √[s(s - a)(s - b)(s - c)] के रूप में लिखा जाता है। अन्य विकल्प अलग-अलग आकृतियों के सूत्र हैं या त्रिभुज के क्षेत्रफल के गलत संस्करण हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "तीनही बाजूंच्या लांबी ओळखल्यास त्रिकोणाच्या क्षेत्रफळाचे सूत्र कोणते वापरले जाते?",
+          "choices": [
+            "क्षेत्रफळ = आधार × उंची",
+            "क्षेत्रफळ = ½ × आधार × उंची",
+            "क्षेत्रफळ = πr²",
+            "A = √[s(s - a)(s - b)(s - c)]"
+          ],
+          "solution": "तीन बाजू ओळखल्यास त्रिकोणाच्या क्षेत्रफळासाठी खरे सूत्र हेरॉनचे सूत्र आहे, जे A = √[s(s - a)(s - b)(s - c)] असे लिहिले जाते. इतर विकल्पांमध्ये वेगळ्या आकृतींसाठी सूत्र आहेत किंवा त्रिकोणाच्या क्षेत्रफळाचे चुकीचे रूप आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for area of a triangle with base and height",
+        "Knows the basic formula for area of a triangle but not Heron's formula",
+        "Knows the formula for the area of a circle but not for a triangle with three sides known",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 3, which represents Heron's formula. The other options are either standard triangle area formulas (0 and 1) or the area of a circle (2), which are all incorrect in the context of a triangle with three known sides.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 68,
+          "pageStart": 110,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 70,
+          "pageStart": 115,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:00:09.060Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the area of a parallelogram if its base is 12 cm and its height is 8 cm?",
+      "choices": [
+        "48 sq cm",
+        "64 sq cm",
+        "96 sq cm",
+        "120 sq cm"
+      ],
+      "answerIndex": 2,
+      "solution": "The area of a parallelogram is calculated as base × height. So, 12 cm × 8 cm = 96 sq cm. The other options are incorrect calculations or values.",
+      "checkExpr": "12*8",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक समांतर चतुर्भुज का आधार 12 सेमी और ऊंचाई 8 सेमी है तो इसका क्षेत्रफल क्या है?",
+          "choices": [
+            "48 वर्ग सेमी",
+            "64 वर्ग सेमी",
+            "96 वर्ग सेमी",
+            "120 वर्ग सेमी"
+          ],
+          "solution": "एक समांतर चतुर्भुज का क्षेत्रफल आधार × ऊंचाई के बराबर होता है। इसलिए, 12 सेमी × 8 सेमी = 96 वर्ग सेमी। अन्य विकल्प गलत गणनाएं या मान हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका समांतरभुजाचे क्षेत्रफळ किती असेल जर त्याच्या आधाराचे लांबी 12 सेमी आणि उंची 8 सेमी असेल?",
+          "choices": [
+            "48 चौ. सेमी",
+            "64 चौ. सेमी",
+            "96 चौ. सेमी",
+            "120 चौ. सेमी"
+          ],
+          "solution": "समांतरभुजाचे क्षेत्रफळ आधार × उंची या सूत्राने गणले जाते. म्हणून, 12 सेमी × 8 सेमी = 96 चौ. सेमी. इतर विकल्प चुकीच्या गणना किंवा मूल्यांचे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Adds the base and height instead of multiplying them",
+        "Multiplies the base by itself instead of the height",
+        null,
+        "Uses a wrong formula for area of a parallelogram"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 96 sq cm, as area of a parallelogram is base × height. The author's solution and reasoning for the distractors are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 68,
+          "pageStart": 110,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 70,
+          "pageStart": 115,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:00:09.060Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The area of a trapezium is calculated using which of the following?",
+      "choices": [
+        "Product of the lengths of the diagonals",
+        "Sum of the lengths of the parallel sides multiplied by height",
+        "Sum of all sides",
+        "Half the circumference of the circle"
+      ],
+      "answerIndex": 1,
+      "solution": "The area of a trapezium is calculated by taking the sum of the lengths of the parallel sides and multiplying it by the height. The other options are formulas for different shapes or incorrect methods.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समलंब चतुर्भुज का क्षेत्रफल निम्न में से किसका उपयोग करके गणना की जाती है?",
+          "choices": [
+            "विकर्णों की लंबाइयों का गुणनफल",
+            "समांतर भुजाओं की लंबाइयों के योग को ऊंचाई से गुणित करना",
+            "सभी भुजाओं का योग",
+            "वृत्त की परिधि का आधा"
+          ],
+          "solution": "एक समलंब चतुर्भुज का क्षेत्रफल समांतर भुजाओं की लंबाइयों के योग को ऊंचाई से गुणित करके गणना की जाती है। अन्य विकल्प अन्य आकृतियों के सूत्र हैं या गलत विधियां हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate mathematical terminology and correct answer placement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समलंब चौकोनाचे क्षेत्रफळ कोणत्या प्रकारे गणिले जाते?",
+          "choices": [
+            "कर्णांच्या लांबींचा गुणाकार",
+            "समांतर बाजूंच्या लांबींची बेरीज उंचीने गुणली जाते",
+            "सर्व बाजूंची बेरीज",
+            "वर्तुळाच्या परिघाच्या अर्ध्या"
+          ],
+          "solution": "समलंब चौकोनाचे क्षेत्रफळ समांतर बाजूंच्या लांबींची बेरीज उंचीने गुणली जाते. इतर पर्याय इतर आकृतींचे सूत्र आहेत किंवा चुकीचे पद्धती आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the formula for a rhombus with that of a trapezium",
+        null,
+        "Thinks the area of a trapezium is based on all sides",
+        "Confuses the formula for a circle with that of a trapezium"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct formula for the area of a trapezium is (sum of the parallel sides) × height, which matches option 1. The other options represent misconceptions or formulas for different shapes.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 68,
+          "pageStart": 110,
+          "pageEnd": 113,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 69,
+          "pageStart": 113,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 70,
+          "pageStart": 115,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Area"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T20:00:09.060Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

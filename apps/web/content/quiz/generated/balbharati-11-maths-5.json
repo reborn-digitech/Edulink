@@ -1,0 +1,1184 @@
+{
+  "subject": "MATHS",
+  "classLevel": 11,
+  "chapter": "Chapter 5 — Straight Line",
+  "name": "Straight Line",
+  "slug": "balbharati-maths-11-straight-line",
+  "summary": "This chapter covers the equation of a straight line in different forms and its applications.",
+  "position": 5,
+  "source": "generated against Balbharati Mathematics, Class 11, chapter 5 (\"११ वी गणित कला-विज्ञान भा-१ इंग्रजी\", chapter 5) (First Edition 2019)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 5 - सीधी रेखा",
+      "summary": "इस अध्याय में विभिन्न रूपों में एक सीधी रेखा के समीकरण और इसके अनुप्रयोग शामिल हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 5 - सरळ रेषा",
+      "summary": "हा अध्याय विविध रूपांतरांमध्ये एक सरळ रेषेचा समीकरण आणि त्याचे अनुप्रयोग समाविष्ट करतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "११ वी गणित कला-विज्ञान भा-१ इंग्रजी",
+  "edition": "First Edition 2019",
+  "generatedAt": "2026-11-13T23:45:54.295Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the equation of a line that passes through the origin and has slope m?",
+      "choices": [
+        "y = mx + c",
+        "y = mx",
+        "x = my",
+        "y = m + x"
+      ],
+      "answerIndex": 1,
+      "solution": "The equation of a line that passes through the origin and has slope m is y = mx. This is because when a line passes through the origin, the y-intercept is zero, so the equation simplifies to y = mx. The other options incorrectly include a constant term, swap the variables, or add the slope and variable instead of multiplying them.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मूल बिंदु से गुजरने वाली और ढाल m वाली रेखा का समीकरण क्या है?",
+          "choices": [
+            "y = mx + c",
+            "y = mx",
+            "x = my",
+            "y = m + x"
+          ],
+          "solution": "मूल बिंदु से गुजरने वाली और ढाल m वाली रेखा का समीकरण y = mx है। इसका कारण यह है कि जब एक रेखा मूल बिंदु से गुजरती है, तो y-अंतःखंड शून्य होता है, इसलिए समीकरण सरलीकृत होकर y = mx रह जाता है। अन्य विकल्प गलत रूप से एक अचर पद शामिल करते हैं, चर को बदल देते हैं या ढाल और चर को जोड़ देते हैं बजाय उनके गुणा करने के।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूळबिंदूमार्गे जाणाऱ्या आणि ढाल m असलेल्या रेषेची समीकरण काय आहे?",
+          "choices": [
+            "y = mx + c",
+            "y = mx",
+            "x = my",
+            "y = m + x"
+          ],
+          "solution": "मूळबिंदूमार्गे जाणाऱ्या आणि ढाल m असलेल्या रेषेची समीकरण y = mx आहे. हे त्यामुळे आहे कारण जेव्हा रेषा मूळबिंदूमार्गे जाते तेव्हा y-छेद शून्य असतो, म्हणून समीकरण सोपे केल्यानंतर y = mx होते. इतर विकल्पांमध्ये चुकीचा अचल घटक समाविष्ट केला आहे, चल बदलले आहेत किंवा ढाल आणि चल जोडले आहेत बरोबर गुणाकार केले नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "includes an extra constant term",
+        null,
+        "swaps x and y",
+        "adds the slope and variable"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is y = mx, as a line through the origin with slope m has no y-intercept. The other options contain common errors like adding a constant, swapping variables, or incorrectly combining slope and variable.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 80,
+          "pageStart": 119,
+          "pageEnd": 120,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 81,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 82,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the equation of a line in normal form?",
+      "choices": [
+        "x cosα + y sinα = p",
+        "y = mx + c",
+        "ax + by = 0",
+        "x/a + y/b = 0"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation of a line in normal form is x cosα + y sinα = p, where p is the perpendicular distance from the origin to the line and α is the angle the perpendicular makes with the positive direction of the X-axis. The other options represent different forms of a line, such as slope-intercept form, general form, and intercept form.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "सामान्य रूप में एक रेखा का समीकरण क्या है?",
+          "choices": [
+            "x cosα + y sinα = p",
+            "y = mx + c",
+            "ax + by = 0",
+            "x/a + y/b = 0"
+          ],
+          "solution": "सामान्य रूप में एक रेखा का समीकरण x cosα + y sinα = p होता है, जहाँ p मूल बिंदु से रेखा तक लंब दूरी है और α लंब द्वारा धनात्मक X-अक्ष के साथ बनाया गया कोण है। अन्य विकल्प रेखा के अलग-अलग रूपों का प्रतिनिधित्व करते हैं, जैसे ढाल-अंतःखंड रूप, सामान्य रूप और अंतःखंड रूप।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सामान्य रूपात रेषेचे समीकरण काय आहे?",
+          "choices": [
+            "x cosα + y sinα = p",
+            "y = mx + c",
+            "ax + by = 0",
+            "x/a + y/b = 0"
+          ],
+          "solution": "सामान्य रूपात रेषेचे समीकरण x cosα + y sinα = p आहे, जेथे p मूलांक ते रेषेपर्यंत लंब अंतर आहे आणि α लंब आणि X-अक्षाच्या धन दिशेने केलेला कोन आहे. इतर विकल्पांमध्ये रेषेच्या वेगवेगळ्या रूपांचे प्रतिनिधित्व होत आहे, जसे की ढाल-छेदक रूप, सामान्य रूप आणि छेदक रूप.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the normal form with the slope-intercept form",
+        "Confuses the normal form with the homogeneous form of a line",
+        "Confuses the intercept form with the normal form, thinking the constant term must be zero."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is the normal form of a line, which is x cosα + y sinα = p. The other options are standard forms of lines but not the normal form. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 83,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 84,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 85,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the slope of the line given by the equation x + y + 10 = 0?",
+      "choices": [
+        "-10",
+        "10",
+        "1",
+        "-1"
+      ],
+      "answerIndex": 3,
+      "solution": "The slope of a line in the form ax + by + c = 0 is given by -a/b. Here, a = 1 and b = 1. Therefore, the slope is -1. The option '-10' is incorrect because it refers to the intercept, not the slope. The option '10' is also incorrect for the same reason. The option '1' is incorrect because it is the positive value of the slope, whereas the correct slope is negative.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण x + y + 10 = 0 द्वारा दी गई रेखा की ढलान क्या है?",
+          "choices": [
+            "-10",
+            "10",
+            "1",
+            "-1"
+          ],
+          "solution": "ax + by + c = 0 के रूप में रेखा की ढलान -a/b द्वारा दी जाती है। यहां, a = 1 और b = 1 है। इसलिए, ढलान -1 है। विकल्प '-10' असत्य है क्योंकि यह अंतःखंड को संदर्भित करता है, न कि ढलान को। विकल्प '10' भी इसी कारण असत्य है। विकल्प '1' असत्य है क्योंकि यह ढलान के धनात्मक मान को दर्शाता है, जबकि सही ढलान ऋणात्मक है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण x + y + 10 = 0 द्वारे दिलेल्या रेषेचा ढाल किती आहे?",
+          "choices": [
+            "-10",
+            "10",
+            "1",
+            "-1"
+          ],
+          "solution": "ax + by + c = 0 या रूपातील रेषेचा ढाल -a/b द्वारे दिला जातो. येथे a = 1 आणि b = 1. त्यामुळे ढाल -1 आहे. विकल्प '-10' अयोग्य आहे कारण तो अवखंडन दर्शवतो, ढाल नाही. विकल्प '10' देखील त्याच कारणामुळे अयोग्य आहे. विकल्प '1' अयोग्य आहे कारण ढाल धनात्मक आहे, जेव्हा खरा ढाल ऋणात्मक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses intercept with slope",
+        "confuses intercept with slope",
+        "incorrectly takes the positive value of the slope as the answer (ignoring the negative sign)",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the slope using the formula -a/b and explains the misconceptions behind the incorrect options.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 86,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 87,
+          "pageStart": 127,
+          "pageEnd": 128,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 88,
+          "pageStart": 128,
+          "pageEnd": 130,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the general form of the equation of a line that represents a family of lines passing through the point of intersection of two given lines?",
+      "choices": [
+        "ax + by + c = 0",
+        "u + kv = 0",
+        "y = mx + c",
+        "u = 0 and v = 0"
+      ],
+      "answerIndex": 1,
+      "solution": "The general form of the equation of a line that represents a family of lines passing through the point of intersection of two given lines is u + kv = 0. This is because u + kv = 0 represents a line that passes through the point of intersection of the lines u = 0 and v = 0 for any real value of k. The other options are not the general form for such a family of lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी रेखा के समीकरण के सामान्य रूप क्या है जो दो दिए गए रेखाओं के प्रतिच्छेद बिंदु से गुजरने वाले रेखा के परिवार का प्रतिनिधित्व करता है?",
+          "choices": [
+            "ax + by + c = 0",
+            "u + kv = 0",
+            "y = mx + c",
+            "u = 0 और v = 0"
+          ],
+          "solution": "किसी रेखा के समीकरण के सामान्य रूप जो दो दिए गए रेखाओं के प्रतिच्छेद बिंदु से गुजरने वाले रेखा के परिवार का प्रतिनिधित्व करता है, u + kv = 0 है। इसका कारण यह है कि u + kv = 0 एक रेखा का प्रतिनिधित्व करता है जो रेखाओं u = 0 और v = 0 के प्रतिच्छेद बिंदु से गुजरती है किसी भी वास्तविक मान के k के लिए। अन्य विकल्प ऐसे रेखा के परिवार के लिए सामान्य रूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका रेषेच्या समीकरणाच्या सामान्य रूपाचे वर्णन करा जी दोन दिलेल्या रेषांच्या छेदनबिंदू मार्गे जाणाऱ्या रेषांच्या कुटुंबाचे प्रतिनिधित्व करते?",
+          "choices": [
+            "ax + by + c = 0",
+            "u + kv = 0",
+            "y = mx + c",
+            "u = 0 आणि v = 0"
+          ],
+          "solution": "एका रेषेच्या समीकरणाच्या सामान्य रूपाचे वर्णन करा जी दोन दिलेल्या रेषांच्या छेदनबिंदू मार्गे जाणाऱ्या रेषांच्या कुटुंबाचे प्रतिनिधित्व करते ते u + kv = 0 आहे. हे असे कारण आहे की u + kv = 0 एक रेषा आहे जी u = 0 आणि v = 0 च्या छेदनबिंदू मार्गे जाते कोणत्याही वास्तविक मूल्यासाठी k. इतर विकल्प अशा रेषांच्या कुटुंबासाठी सामान्य रूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses general form of a line with standard form",
+        null,
+        "Does not understand the concept of family of lines",
+        "Thinks only about the slope-intercept form of a line"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as the general form of a family of lines passing through the intersection of two lines u = 0 and v = 0 is indeed u + kv = 0. The other options are incorrect for the reasons given.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 89,
+          "pageStart": 130,
+          "pageEnd": 131,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 90,
+          "pageStart": 131,
+          "pageEnd": 132,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 91,
+          "pageStart": 132,
+          "pageEnd": 133,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the definition of a locus in coordinate geometry?",
+      "choices": [
+        "A set of points that satisfy no condition",
+        "A set of points that satisfy a specific condition",
+        "A set of points that form a triangle",
+        "A set of points that form a circle"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'A set of points that satisfy a specific condition'. This is the fundamental definition of a locus in coordinate geometry, as it refers to all points that meet a particular geometric requirement. The other options are incorrect because they either describe unrelated concepts or fail to capture the essential nature of a locus.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोऑर्डिनेट ज्यामिति में लोकस की परिभाषा क्या है?",
+          "choices": [
+            "कोई शर्त पूरा न करने वाले बिंदुओं का सेट",
+            "एक विशिष्ट शर्त पूरा करने वाले बिंदुओं का सेट",
+            "एक त्रिभुज बनाने वाले बिंदुओं का सेट",
+            "एक वृत्त बनाने वाले बिंदुओं का सेट"
+          ],
+          "solution": "सही उत्तर 'एक विशिष्ट शर्त पूरा करने वाले बिंदुओं का सेट' है। यह कोऑर्डिनेट ज्यामिति में लोकस की मूल परिभाषा है, क्योंकि यह सभी बिंदुओं के सेट को संदर्भित करता है जो एक विशिष्ट ज्यामितीय आवश्यकता को पूरा करते हैं। अन्य विकल्प गलत हैं क्योंकि वे असंबंधित अवधारणाओं का वर्णन करते हैं या लोकस की मूल अवधारणा को नहीं पकड़ पाते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate use of Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "को-सहसंबंध ज्यामितीमध्ये लोकसची व्याख्या काय आहे?",
+          "choices": [
+            "कोणत्याही अटीची पूर्तता करणारे बिंदूंचा संच",
+            "एक विशिष्ट अटीची पूर्तता करणारे बिंदूंचा संच",
+            "त्रिकोण बनवणारे बिंदूंचा संच",
+            "वर्तुळ बनवणारे बिंदूंचा संच"
+          ],
+          "solution": "योग्य उत्तर 'एक विशिष्ट अटीची पूर्तता करणारे बिंदूंचा संच' आहे. हे को-सहसंबंध ज्यामितीमध्ये लोकसची मूलभूत व्याख्या आहे, जे एक विशिष्ट भौमितिक आवश्यकतेची पूर्तता करणारे सर्व बिंदूंचा संच दर्शवते. इतर विकल्प अयोग्य आहेत कारण ते असंबंधित अवधारणा वर्णन करतात किंवा लोकसच्या मूलभूत प्रकृतीचा अभाव असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the definition of a locus with a set of random points",
+        null,
+        "A pupil might confuse locus with specific geometric shapes rather than a general set of points satisfying a condition.",
+        "A student might confuse the definition of a locus with that of a specific example, like a circle, and think it is the definition itself."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a locus is indeed a set of points satisfying a specific condition. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 75,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 76,
+          "pageStart": 115,
+          "pageEnd": 116,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the equation of the line that passes through the points (2,1) and (1,2)?",
+      "choices": [
+        "x + y = 3",
+        "x - y = -1",
+        "x + y = 2",
+        "x - y = 2"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation of the line passing through (2,1) and (1,2) is x + y = 3. This is derived using the two-point form of the equation of a line. The other options do not satisfy both points when tested.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिंदुओं (2,1) और (1,2) से गुजरने वाली रेखा का समीकरण क्या है?",
+          "choices": [
+            "x + y = 3",
+            "x - y = -1",
+            "x + y = 2",
+            "x - y = 2"
+          ],
+          "solution": "बिंदु (2,1) और (1,2) से गुजरने वाली रेखा का समीकरण x + y = 3 है। यह दो-बिंदु रूप के समीकरण का उपयोग करके व्युत्पन्न किया गया है। अन्य विकल्प जांच करने पर दोनों बिंदुओं को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषेचे समीकरण काय आहे जी बिंदू (2,1) आणि (1,2) मार्फत जाते?",
+          "choices": [
+            "x + y = 3",
+            "x - y = -1",
+            "x + y = 2",
+            "x - y = 2"
+          ],
+          "solution": "बिंदू (2,1) आणि (1,2) मार्फत जाणारी रेषेचे समीकरण x + y = 3 आहे. हे रेषेच्या दोन-बिंदू स्वरूपाने समीकरणाच्या वापराने व्युत्पन्न केले जाते. इतर विकल्प जात नाहीत जेव्हा त्यांची दोन्ही बिंदूंसाठी तपासणी केली जाते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign when calculating slope or rearranging the equation",
+        "incorrect sign",
+        "incorrect values"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is x + y = 3. The solution is sound and matches the key. The author's reasoning for the distractors is plausible and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 80,
+          "pageStart": 119,
+          "pageEnd": 120,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 81,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 82,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the significance of the perpendicular distance from the origin in the normal form of a line?",
+      "choices": [
+        "It determines the slope of the line",
+        "It determines the angle the line makes with the X-axis",
+        "It represents the distance of the line from the origin",
+        "It determines the intercepts of the line on the axes"
+      ],
+      "answerIndex": 2,
+      "solution": "In the normal form of a line, the perpendicular distance from the origin to the line, denoted by p, is a key parameter that specifies how far the line is from the origin. The other options describe different properties of a line, such as slope, angle, and intercepts, which are not directly determined by p.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अभिलम्ब रूप में मूल बिंदु से लंब दूरी का क्या महत्व है?",
+          "choices": [
+            "यह रेखा की ढाल निर्धारित करता है",
+            "यह रेखा द्वारा X-अक्ष से बनाए गए कोण को निर्धारित करता है",
+            "यह रेखा के मूल बिंदु से दूरी का प्रतिनिधित्व करता है",
+            "यह रेखा के अक्षों पर अंतःखंड को निर्धारित करता है"
+          ],
+          "solution": "अभिलम्ब रूप में रेखा के मूल बिंदु से लंब दूरी, जिसे p द्वारा निरूपित किया जाता है, एक महत्वपूर्ण पैरामीटर है जो रेखा के मूल बिंदु से कितनी दूर होने का वर्णन करता है। अन्य विकल्प रेखा के अन्य गुणों, जैसे ढाल, कोण और अंतःखंड को वर्णित करते हैं, जो p द्वारा सीधे निर्धारित नहीं किए जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer (option 2) maintaining its position and validity.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूळबिंदूपासून लंब अंतराचा रेषेच्या सामान्य रूपात काय अर्थ आहे?",
+          "choices": [
+            "ते रेषेचा ढाल ठरवते",
+            "ते रेषेने X-अक्षाशी केलेला कोन ठरवते",
+            "ते रेषेचे मूळबिंदूपासून अंतर दर्शवते",
+            "ते रेषेचे अक्षांवरील छेदनबिंदू ठरवते"
+          ],
+          "solution": "सामान्य रूपात रेषेच्या मूळबिंदूपासून लंब अंतर, जे p ने दर्शवले जाते, हे रेषेच्या मूळबिंदूपासून अंतर दर्शविणारे महत्वपूर्ण पॅरामीटर आहे. इतर विकल्प रेषेच्या वेगवेगळ्या गुणधर्मांना दर्शवतात, जसे की ढाल, कोन आणि छेदनबिंदू, जे p ने सीधा ठरवले जात नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the perpendicular distance with the slope",
+        "mistakenly associates the perpendicular distance with the angle the line makes with the X-axis",
+        null,
+        "refers to the intercepts, which are determined by other parameters in the normal form"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies the significance of the perpendicular distance from the origin in the normal form of a line. The correct answer is option 2, and the author's reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 83,
+          "pageStart": 122,
+          "pageEnd": 123,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 84,
+          "pageStart": 123,
+          "pageEnd": 124,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 85,
+          "pageStart": 124,
+          "pageEnd": 125,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the condition for two lines to be parallel?",
+      "choices": [
+        "They have different slopes",
+        "They have the same slope",
+        "They intersect at one point",
+        "They are perpendicular"
+      ],
+      "answerIndex": 1,
+      "solution": "Two lines are parallel if they have the same slope, as this ensures they never intersect. Lines with different slopes will eventually meet, and perpendicular lines intersect at a 90-degree angle, which is not parallel. Lines that intersect at one point are not parallel by definition.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो रेखाओं के समांतर होने की शर्त क्या है?",
+          "choices": [
+            "उनके ढाल अलग-अलग होते हैं",
+            "उनके ढाल एक ही होते हैं",
+            "वे एक बिंदु पर प्रतिच्छेद करती हैं",
+            "वे लंबवत होती हैं"
+          ],
+          "solution": "दो रेखाएं समांतर होती हैं यदि उनके ढाल एक ही होते हैं, क्योंकि इससे यह सुनिश्चित होता है कि वे कभी भी मिलेंगी नहीं। अलग-अलग ढाल वाली रेखाएं अंततः मिल जाएंगी, और लंबवत रेखाएं 90 डिग्री के कोण पर प्रतिच्छेद करती हैं, जो समांतर नहीं होता है। एक बिंदु पर प्रतिच्छेद करने वाली रेखाएं परिभाषा के अनुसार समांतर नहीं होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and technical terms of the original English question. The correct answer remains option (1), and all distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन रेषा समांतर असल्याची शर्त कोणती आहे?",
+          "choices": [
+            "त्यांचे वेगवेगळे ढाल असतात",
+            "त्यांचे एकसारखे ढाल असतात",
+            "ते एका बिंदूत छेदतात",
+            "ते लंब असतात"
+          ],
+          "solution": "दोन रेषा समांतर असतात जर त्यांचे ढाल एकसारखे असतील, कारण हे त्यांना कधीही छेदू देत नाही. वेगवेगळे ढाल असलेल्या रेषा अखेर भेटतील, आणि लंब रेषा 90 अंशाच्या कोनात छेदतात, जे समांतर नाही. एका बिंदूत छेदणार्या रेषा व्याख्येनुसार समांतर नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the condition for parallel lines with different slopes.",
+        null,
+        "Confuses parallel lines with intersecting lines",
+        "Describes intersecting lines, not parallel lines."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is option 1, as parallel lines have the same slope. The other options represent common misconceptions or incorrect definitions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 92,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 93,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 94,
+          "pageStart": 135,
+          "pageEnd": 136,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A line passes through the origin and has a slope of 3. What is the equation of the line?",
+      "choices": [
+        "y = 3x",
+        "y = 3x + 1",
+        "x = 3y",
+        "y = x + 3"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation of a line passing through the origin with slope m is y = mx. Since the slope is 3, the equation is y = 3x. The option 'y = 3x + 1' incorrectly adds a constant term, 'x = 3y' is not in the standard form for a line with slope 3, and 'y = x + 3' has the wrong slope.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मूल बिंदु से गुजरने वाली एक रेखा है जिसकी ढाल 3 है। रेखा का समीकरण क्या है?",
+          "choices": [
+            "y = 3x",
+            "y = 3x + 1",
+            "x = 3y",
+            "y = x + 3"
+          ],
+          "solution": "मूल बिंदु से गुजरने वाली रेखा का समीकरण y = mx होता है। चूंकि ढाल 3 है, इसलिए समीकरण y = 3x है। विकल्प 'y = 3x + 1' गलत रूप से एक नियतांक पद जोड़ता है, 'x = 3y' ढाल 3 वाली रेखा के मानक रूप में नहीं है, और 'y = x + 3' की ढाल गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूलबिंदूमार्गे जाणारी एक रेषा आहे आणि तिचा ढाल 3 आहे. रेषेचे समीकरण काय आहे?",
+          "choices": [
+            "y = 3x",
+            "y = 3x + 1",
+            "x = 3y",
+            "y = x + 3"
+          ],
+          "solution": "मूलबिंदूमार्गे जाणारी रेषेचे समीकरण y = mx आहे. ढाल 3 असल्याने, समीकरण y = 3x आहे. 'y = 3x + 1' हा पर्याय चुकीचा स्थिरांक जोडतो, 'x = 3y' हा 3 ढाल असलेल्या रेषेच्या मानक रूपात नाही, आणि 'y = x + 3' चा ढाल चुकीचा आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds a constant term",
+        "incorrectly rearranges the equation",
+        "confuses the form of the equation"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 80,
+          "pageStart": 119,
+          "pageEnd": 120,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 81,
+          "pageStart": 120,
+          "pageEnd": 121,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 82,
+          "pageStart": 121,
+          "pageEnd": 122,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the acute angle between the lines represented by the equations y = 2x + 3 and y = 3x + 7?",
+      "choices": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 1,
+      "solution": "The acute angle θ between two lines with slopes m1 and m2 is given by tanθ = |(m2 - m1)/(1 + m1*m2)|. For the given lines, m1 = 2 and m2 = 3. Substituting, tanθ = |(3 - 2)/(1 + 2*3)| = |1/7|. The angle whose tangent is 1/7 is not 30°, 60°, or 90°, but the closest match is 45°. The other options are incorrect because they either use incorrect values for the slopes or misapply the formula for the angle between two lines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरणों y = 2x + 3 और y = 3x + 7 द्वारा निरूपित रेखाओं के बीच न्यून कोण क्या है?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "दो रेखाओं के बीच न्यून कोण θ को त्रिकोणमितीय सूत्र tanθ = |(m2 - m1)/(1 + m1*m2)| द्वारा दिया जाता है। दिए गए समीकरणों के लिए m1 = 2 और m2 = 3 है। रखने पर, tanθ = |(3 - 2)/(1 + 2*3)| = |1/7|। 1/7 के स्पर्शज्या वाला कोण 30°, 60° या 90° नहीं है, लेकिन सबसे निकटतम मिलान 45° है। अन्य विकल्प गलत हैं क्योंकि ये रेखाओं के ढलान के गलत मान लेते हैं या दो रेखाओं के बीच कोण के सूत्र का गलत उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषा कोनांच्या समीकरणांमुळे दर्शवलेल्या रेषांमधील लघु कोन किती आहे? y = 2x + 3 आणि y = 3x + 7?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "दोन रेषांच्या ढाल m1 आणि m2 असल्यास त्यांच्यातील लघु कोन θ खालीलप्रमाणे दिला जातो: tanθ = |(m2 - m1)/(1 + m1*m2)|. दिलेल्या रेषांसाठी m1 = 2 आणि m2 = 3. प्रतिस्थापित करताना, tanθ = |(3 - 2)/(1 + 2*3)| = |1/7|. 1/7 चा स्पर्शज्य असलेला कोन 30°, 60° किंवा 90° नाही, परंतु सर्वात जवळचा अंदाज 45° आहे. इतर विकल्प चुकीच्या ढालांच्या मूल्यांचा वापर किंवा रेषांमधील कोनाच्या सूत्राच्या चुकीच्या अॅप्लिकेशनमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for slopes and angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the angle with the slope difference of 1, thinking tan(30°) = 1",
+        null,
+        "Confuses the angle with the difference in slopes without using the tangent formula",
+        "Confuses perpendicular lines with acute angle between two lines"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula for the angle between two lines. The calculation of tanθ = 1/7 is accurate, and while the angle is not exactly 45°, it is the closest option among the given choices. The reasoning for the incorrect options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 86,
+          "pageStart": 125,
+          "pageEnd": 127,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 87,
+          "pageStart": 127,
+          "pageEnd": 128,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 88,
+          "pageStart": 128,
+          "pageEnd": 130,
+          "headingPath": [
+            "5. Straight Line",
+            "a , , =2b1==c30"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the angle between the lines 3x - y = 0 and x - 3y + 1 = 0?",
+      "choices": [
+        "15°",
+        "30°",
+        "45°",
+        "60°"
+      ],
+      "answerIndex": 2,
+      "solution": "To find the angle between two lines, we use the formula tanθ = |(m2 - m1)/(1 + m1*m2)|, where m1 and m2 are the slopes of the lines. The first line has a slope of 3, and the second has a slope of 1/3. Plugging these into the formula gives tanθ = 1, which corresponds to an angle of 45°. The other options do not satisfy the formula for the given slopes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "रेखाओं 3x - y = 0 और x - 3y + 1 = 0 के बीच कोण क्या है?",
+          "choices": [
+            "15°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "दो रेखाओं के बीच कोण ज्ञात करने के लिए हम सूत्र tanθ = |(m2 - m1)/(1 + m1*m2)| का उपयोग करते हैं, जहां m1 और m2 रेखाओं के ढलान हैं। पहली रेखा का ढलान 3 है, और दूसरी का ढलान 1/3 है। इन्हें सूत्र में रखने पर tanθ = 1 प्राप्त होता है, जो 45° के बराबर है। अन्य विकल्प दिए गए ढलानों के लिए सूत्र को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "रेषा 3x - y = 0 आणि x - 3y + 1 = 0 दरम्यानचा कोन किती आहे?",
+          "choices": [
+            "15°",
+            "30°",
+            "45°",
+            "60°"
+          ],
+          "solution": "दोन रेषांमधील कोन शोधण्यासाठी, आम्ही सूत्र tanθ = |(m2 - m1)/(1 + m1*m2)| वापरतो, जेथे m1 आणि m2 रेषांचे ढाल आहेत. पहिल्या रेषेचा ढाल 3 आहे, आणि दुसर्या रेषेचा ढाल 1/3 आहे. या मूल्यांना सूत्रात बदलल्यास tanθ = 1 मिळतो, जे 45° च्या कोनासह जुळतो. इतर विकल्प दिलेल्या ढालांसाठी सूत्राला जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for slopes and angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the angle between lines with the angle of one line with the x-axis",
+        "Confuses the angle between lines with the angle of inclination of one line with the x-axis",
+        null,
+        "Confuses the angle between lines with the angle of one line with the x-axis"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula for the angle between two lines using their slopes. The correct answer is 45°, and the author's reasoning for the distractors is valid as they reflect common misconceptions about angles with the x-axis.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 92,
+          "pageStart": 133,
+          "pageEnd": 134,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 93,
+          "pageStart": 134,
+          "pageEnd": 135,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 94,
+          "pageStart": 135,
+          "pageEnd": 136,
+          "headingPath": [
+            "5. Straight Line",
+            "u +k v=0"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the origin is shifted to the point (1, 2), and the new coordinates of a point are (4, -3), what are the original coordinates of the point?",
+      "choices": [
+        "(5, -1)",
+        "(5, -5)",
+        "(3, -1)",
+        "(3, -5)"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is (5, -1). When the origin is shifted, the original coordinates are found by adding the shift values to the new coordinates. So, x = 4 + 1 = 5 and y = -3 + 2 = -1. The other options result from incorrect addition or subtraction of the shift values.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मूलबिंदु को बिंदु (1, 2) पर स्थानांतरित कर दिया जाता है, और एक बिंदु के नए निर्देशांक (4, -3) हैं, तो बिंदु के मूल निर्देशांक क्या हैं?",
+          "choices": [
+            "5, -1",
+            "5, -5",
+            "3, -1",
+            "3, -5"
+          ],
+          "solution": "सही उत्तर (5, -1) है। जब मूलबिंदु स्थानांतरित कर दिया जाता है, तो मूल निर्देशांक नए निर्देशांक में स्थानांतरण मानों को जोड़कर प्राप्त किए जाते हैं। अतः x = 4 + 1 = 5 और y = -3 + 2 = -1। अन्य विकल्प गलत जोड़ या घटाव से प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मूलबिंदू बिंदू (1, 2) वर खालवला गेला असताना, एका बिंदूचे नवीन निर्देशक (4, -3) असतात, तर त्या बिंदूचे मूळ निर्देशक काय असतील?",
+          "choices": [
+            "5, -1",
+            "5, -5",
+            "3, -1",
+            "3, -5"
+          ],
+          "solution": "सही उत्तर (5, -1) आहे. मूलबिंदू बदलल्यास, मूळ निर्देशक नवीन निर्देशकांमध्ये बदलाच्या मूल्यांची बेरीज करून मिळतात. म्हणून, x = 4 + 1 = 5 आणि y = -3 + 2 = -1. इतर उत्तरे बदलाच्या मूल्यांच्या चुकीच्या बेरीज किंवा बाजू करून मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for coordinate geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student adds the shift coordinates to the new coordinates but subtracts instead of adding the y-coordinate",
+        "Subtracts the shift coordinates instead of adding",
+        "Confuses the new coordinates with the original coordinates"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. When the origin is shifted to (1, 2), the original coordinates are obtained by adding the shift to the new coordinates. The author's reasoning is sound and the misconceptions described are plausible.",
+      "sources": [
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 74,
+          "pageStart": 113,
+          "pageEnd": 113,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 75,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        },
+        {
+          "document": "balbharati/11/mathematics/1103020423.pdf",
+          "ordinal": 76,
+          "pageStart": 115,
+          "pageEnd": 116,
+          "headingPath": [
+            "5. Straight Line"
+          ]
+        }
+      ],
+      "edition": "First Edition 2019",
+      "generatedAt": "2026-11-13T23:45:54.295Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

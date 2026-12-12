@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Curiosity",
   "edition": "Reprint 2026-27",
-  "generatedAt": "2026-11-02T05:52:40.784Z",
+  "generatedAt": "2026-11-07T17:12:48.501Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -4774,6 +4774,1220 @@
       ],
       "edition": "Reprint 2026-27",
       "generatedAt": "2026-10-19T05:13:18.279Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is described as a period of change from childhood to adulthood?",
+      "choices": [
+        "Adolescence",
+        "Puberty",
+        "Menstruation",
+        "Hormones"
+      ],
+      "answerIndex": 0,
+      "solution": "Adolescence is the period of change from childhood to adulthood. Puberty refers to the physical changes during this time, menstruation is a specific biological process, and hormones are chemical messengers involved in these changes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन बचपन से वयस्कता तक के परिवर्तन के काल के रूप में वर्णित किया जाता है?",
+          "choices": [
+            "किशोरावस्था",
+            "शुक्रवृद्धि",
+            "मासिक चक्र",
+            "हॉर्मोन"
+          ],
+          "solution": "किशोरावस्था बचपन से वयस्कता तक के परिवर्तन का काल है। शुक्रवृद्धि इस समय के दौरान शारीरिक परिवर्तनों को संदर्भित करता है, मासिक चक्र एक विशिष्ट जैविक प्रक्रिया है, और हॉर्मोन इन परिवर्तनों में शामिल रासायनिक संदेशवाहक हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology from textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते बालपणापासून वयोवृद्धतेकडे बदलाचा कालावधी म्हणून वर्णन केले जाते?",
+          "choices": [
+            "किशोरावस्था",
+            "प्रौढता",
+            "मासिक पाळी",
+            "हॉर्मोन"
+          ],
+          "solution": "किशोरावस्था हा बालपणापासून वयोवृद्धतेकडे बदलाचा कालावधी आहे. प्रौढता हा या काळातील शारीरिक बदलांचा संदर्भ आहे, मासिक पाळी हा विशिष्ट जैविक प्रक्रिया आहे आणि हॉर्मोन हे या बदलांमध्ये संलग्न रासायनिक संदेशवाहक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate terminology used in Marathi education context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses adolescence with puberty",
+        "Confuses adolescence with menstruation",
+        "Confuses adolescence with hormones"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 'Adolescence' as it refers to the overall stage of change from childhood to adulthood. The other options are components or effects of adolescence, not the stage itself. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What are the features that distinguish male from female but are not directly involved in reproduction?",
+      "choices": [
+        "Primary sexual characteristics",
+        "Secondary sexual characteristics",
+        "Reproductive organs",
+        "Hormones"
+      ],
+      "answerIndex": 1,
+      "solution": "Secondary sexual characteristics are traits that differentiate males and females but do not play a direct role in reproduction, such as body shape or facial hair. Primary sexual characteristics and reproductive organs are directly involved in reproduction. Hormones are chemical messengers that influence various bodily functions, including reproduction, but are not physical features.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "पुरुष और महिला के बीच अंतर बताने वाली विशेषताएं लेकिन जनन में सीधे शामिल नहीं हैं?",
+          "choices": [
+            "प्राथमिक लैंगिक विशेषताएं",
+            "द्वितीयक लैंगिक विशेषताएं",
+            "जनन अंग",
+            "हॉर्मोन"
+          ],
+          "solution": "द्वितीयक लैंगिक विशेषताएं ऐसी विशेषताएं हैं जो पुरुष और महिला के बीच अंतर बताती हैं लेकिन जनन में सीधे शामिल नहीं होतीं, जैसे शरीर के आकार या चेहरे के बाल। प्राथमिक लैंगिक विशेषताएं और जनन अंग जनन में सीधे शामिल होते हैं। हॉर्मोन ऐसे रासायनिक संदेशवाहक होते हैं जो शरीर के विभिन्न कार्यों, जैसे जनन को प्रभावित करते हैं, लेकिन भौतिक विशेषताएं नहीं होते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for biological concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "पुरुष आणि स्त्री यांच्यात फरक करणारी वैशिष्ट्ये परंतु प्रजोत्पादनाशी सीधा संबंध नसलेली असतात?",
+          "choices": [
+            "प्राथमिक लैंगिक वैशिष्ट्ये",
+            "द्वितीयक लैंगिक वैशिष्ट्ये",
+            "प्रजोत्पादक अवयव",
+            "हॉर्मोन"
+          ],
+          "solution": "द्वितीयक लैंगिक वैशिष्ट्ये ही वैशिष्ट्ये आहेत जी पुरुष आणि स्त्री यांच्यात फरक करतात परंतु प्रजोत्पादनाशी सीधा संबंध नाहीत, जसे की शरीराचा आकार किंवा चेहर्यावरील लोंबलेले वाल. प्राथमिक लैंगिक वैशिष्ट्ये आणि प्रजोत्पादक अवयव प्रजोत्पादनाशी सीधा संबंध असतात. हॉर्मोन हे रासायनिक संदेशवाहक असतात जे शरीराच्या विविध कार्यांवर प्रभाव टाकतात, जसे की प्रजोत्पादन, परंतु ते शारीरिक वैशिष्ट्ये नसतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses secondary with primary",
+        null,
+        "Confuses secondary with reproductive organs",
+        "Confuses secondary with hormones"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies secondary sexual characteristics as the answer. The reasoning for the distractors aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the process called when blood is discharged in adolescent girls every 28–30 days?",
+      "choices": [
+        "Menstruation",
+        "Puberty",
+        "Adolescence",
+        "Hormones"
+      ],
+      "answerIndex": 0,
+      "solution": "Menstruation is the process in which blood is discharged from the body of adolescent girls every 28–30 days. Puberty refers to the stage of development when a person becomes sexually mature, adolescence is the broader period of development from childhood to adulthood, and hormones are chemical messengers that regulate bodily functions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अकेली लड़कियों में प्रत्येक 28-30 दिनों में रक्त के बाहर निकलने की प्रक्रिया क्या कहलाती है?",
+          "choices": [
+            "मासिक चक्र",
+            "प्रजनन अवस्था",
+            "किशोरावस्था",
+            "हार्मोन"
+          ],
+          "solution": "मासिक चक्र वह प्रक्रिया है जिसमें लड़कियों के शरीर से प्रत्येक 28-30 दिनों में रक्त बाहर निकलता है। प्रजनन अवस्था उस विकास के चरण को कहते हैं जिसमें व्यक्ति लैंगिक रूप से परिपक्व हो जाता है, किशोरावस्था बचपन से वयस्कता तक के विस्तृत विकास के काल को कहते हैं और हार्मोन शरीर के कार्यों को नियंत्रित करने वाले रासायनिक संदेशवाहक होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English meaning, with appropriate terminology used in Indian textbooks. The correct answer remains in the same position (option 1). All distractors remain incorrect in the Hindi version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शिशु मुलींना 28-30 दिवसांनी रक्त बाहेर पडत असलेल्या प्रक्रियेला काय म्हणतात?",
+          "choices": [
+            "मासिक पाळी",
+            "प्रौढता",
+            "शिशुवय",
+            "हॉर्मोन"
+          ],
+          "solution": "मासिक पाळी ही एक प्रक्रिया आहे ज्यामध्ये शिशु मुलींच्या शरीरातून 28-30 दिवसांनी रक्त बाहेर पडते. प्रौढता ही अशा वयाचा कालावधी आहे जेव्हा व्यक्ती लैंगिकरूपाने परिपक्व होते, शिशुवय हा बालपणापासून वयवृद्धीपर्यंतचा व्यापक कालावधी आहे आणि हॉर्मोन हे शारीरिक क्रियांचे नियमन करणारे रासायनिक संदेशवाहक आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses menstruation with puberty",
+        "Confuses menstruation with adolescence",
+        "Confuses menstruation with hormones"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the correct answer is clearly supported by the definition provided. The distractors represent common misconceptions that students might have between related terms.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What can adolescents do to manage emotional and behavioural changes?",
+      "choices": [
+        "Eat unhealthy food",
+        "Avoid physical activities",
+        "Say no to addictive substances",
+        "Seek proper guidance and awareness"
+      ],
+      "answerIndex": 3,
+      "solution": "Seeking proper guidance and awareness helps adolescents understand and cope with their emotional and behavioural changes, which is essential for healthy development. Eating unhealthy food and avoiding physical activities can negatively affect their well-being. Saying no to addictive substances is a positive action, but it does not directly address the broader emotional and behavioural challenges.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किशोर क्या कर सकते हैं ताकि भावनात्मक एवं व्यवहारिक परिवर्तनों का प्रबंधन किया जा सके?",
+          "choices": [
+            "अस्वास्थ्यकर भोजन करें",
+            "शारीरिक गतिविधियों से बचें",
+            "नशीली वस्तुओं से इनकार करें",
+            "उचित मार्गदर्शन एवं जागरूकता प्राप्त करें"
+          ],
+          "solution": "उचित मार्गदर्शन एवं जागरूकता किशोरों को अपने भावनात्मक एवं व्यवहारिक परिवर्तनों को समझने एवं उनका सामना करने में सहायता करती है, जो स्वस्थ विकास के लिए आवश्यक है। अस्वास्थ्यकर भोजन करना एवं शारीरिक गतिविधियों से बचना उनके स्वास्थ्य पर नकारात्मक प्रभाव डाल सकता है। नशीली वस्तुओं से इनकार करना एक सकारात्मक कदम है, लेकिन यह भावनात्मक एवं व्यवहारिक चुनौतियों के व्यापक पहलुओं को सीधे संबोधित नहीं करता।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology consistent with Indian educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "किशोर काळातील भावनात्मक आणि वर्तनात्मक बदल व्यवस्थापित करण्यासाठी किशोर काय करू शकतात?",
+          "choices": [
+            "अस्वास्थ्यकर आहार खाणे",
+            "शारीरिक क्रियाकलापांचा टाळा देणे",
+            "आश्रित पदार्थांना नकार देणे",
+            "योग्य मार्गदर्शन आणि जागरूकता मिळवणे"
+          ],
+          "solution": "योग्य मार्गदर्शन आणि जागरूकता मिळवणे किशोरांना त्यांच्या भावनात्मक आणि वर्तनात्मक बदलांचा अर्थ समजून घेण्यास आणि त्यांचा सामना करण्यास मदत करते, जे स्वास्थ्यपूर्ण विकासासाठी आवश्यक आहे. अस्वास्थ्यकर आहार खाणे आणि शारीरिक क्रियाकलापांचा टाळा देणे त्यांच्या स्वास्थ्यावर नकारात्मक परिणाम करू शकते. आश्रित पदार्थांना नकार देणे हे एक धनात्मक कृत्य आहे, परंतु ते भावनात्मक आणि वर्तनात्मक आव्हानांच्या व्यापक श्रेणीला सीधा सामोरे जाण्यास मदत करत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology commonly found in textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses an unhealthy habit",
+        "Chooses to avoid activities",
+        "Chooses an action that worsens the problem",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as seeking proper guidance and awareness is a healthy way to manage emotional and behavioral changes. The other options are clearly counterproductive and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What happens to a plant after its seeds germinate?",
+      "choices": [
+        "It immediately produces its own seeds",
+        "It becomes a sapling and matures into a young plant",
+        "It grows into an adult plant immediately",
+        "It produces flowers and fruits immediately"
+      ],
+      "answerIndex": 1,
+      "solution": "After germination, a plant develops into a sapling, which is a young stage of growth before it becomes an adult. Producing seeds, flowers, or fruits immediately is not possible because the plant needs time to grow and develop its structures. The correct answer is 'It becomes a sapling and matures into a young plant.'",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बीज अंकुरित होने के बाद एक पौधे के साथ क्या होता है?",
+          "choices": [
+            "यह तुरंत अपने बीज उत्पन्न करता है",
+            "यह एक छोटा पौधा बन जाता है और एक युवा पौधे में परिपक्व हो जाता है",
+            "यह तुरंत वयस्क पौधे में बढ़ जाता है",
+            "यह तुरंत फूल और फल उत्पन्न करता है"
+          ],
+          "solution": "अंकुरण के बाद, एक पौधा एक छोटा पौधा में विकसित होता है, जो एक वयस्क बनने से पहले विकास की एक युवा अवस्था है। बीज, फूल या फल तुरंत उत्पन्न करना संभव नहीं है क्योंकि पौधे को अपने संरचनाओं के विकास के लिए समय की आवश्यकता होती है। सही उत्तर 'यह एक छोटा पौधा बन जाता है और एक युवा पौधे में परिपक्व हो जाता है' है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बियांच्या उद्भवानंतर वनस्पती काय होते?",
+          "choices": [
+            "ती ताबडतोब आपली बिया तयार करते",
+            "ती एक लहान वनस्पती बनते आणि पुष्कळ वयाची वनस्पती बनते",
+            "ती ताबडतोब वयोवृद्ध वनस्पती बनते",
+            "ती ताबडतोब पुष्पे आणि फळे तयार करते"
+          ],
+          "solution": "उद्भवानंतर, एक वनस्पती लहान वनस्पतीमध्ये विकसित होते, जी वयोवृद्ध वनस्पती बनण्यापूर्वीच्या वृद्धीच्या एका तांत्रिक टप्प्यात असते. बिया, पुष्पे किंवा फळे ताबडतोब तयार करणे शक्य नाही कारण वनस्पतीला वृद्धी आणि तिच्या संरचनांचे विकास करण्यासाठी वेळ लागतो. योग्य उत्तर 'ती एक लहान वनस्पती बनते आणि पुष्कळ वयाची वनस्पती बनते' आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately conveys the original meaning with appropriate Marathi botanical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes a plant can produce its own seeds immediately after germination.",
+        null,
+        "Chooses an incorrect description of the plant's growth process.",
+        "Chooses an incorrect description of the plant's growth process."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a germinated seed becomes a sapling and matures into a young plant. The other options reflect common misconceptions about plant growth.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.1 Growing With Age: The Teenage Years"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.1 Growing With Age: The Teenage Years"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the main reason for mood swings in adolescents?",
+      "choices": [
+        "Hormonal changes",
+        "Lack of sleep",
+        "Too much screen time",
+        "Poor diet"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Hormonal changes' because hormones play a key role in regulating emotions and behaviors during adolescence. Lack of sleep, too much screen time, and poor diet may influence mood, but they are not the primary biological cause of mood swings.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किशोरों में मूड स्विंग का मुख्य कारण क्या है?",
+          "choices": [
+            "हार्मोनल परिवर्तन",
+            "नींद की कमी",
+            "अत्यधिक स्क्रीन समय",
+            "खराब आहार"
+          ],
+          "solution": "सही उत्तर 'हार्मोनल परिवर्तन' है क्योंकि हार्मोन विवेक और व्यवहार के नियमन में महत्वपूर्ण भूमिका निभाते हैं। नींद की कमी, अत्यधिक स्क्रीन समय और खराब आहार मूड पर प्रभाव डाल सकते हैं, लेकिन वे मूड स्विंग के प्राथमिक जैविक कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "किशोरांमध्ये विचारांच्या खेचांचे मुख्य कारण काय आहे?",
+          "choices": [
+            "हॉर्मोनचे बदल",
+            "निद्राअभाव",
+            "अतिशय वर्तमान वाचन",
+            "खराब आहार"
+          ],
+          "solution": "बरोबर उत्तर 'हॉर्मोनचे बदल' आहे कारण हॉर्मोन विचारांच्या आणि वर्तनाच्या नियमनात महत्वपूर्ण भूमिका बजावतात. निद्राअभाव, अतिशय वर्तमान वाचन आणि खराब आहार विचारांच्या खेचांवर प्रभाव टाकू शकतात, परंतु ते विचारांच्या खेचांचे प्राथमिक जैविक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English original in meaning, structure, and terminology. Technical terms like 'हॉर्मोन' (hormone) are used appropriately, and the distractors remain incorrect as in the original.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the cause of mood swings with lifestyle factors",
+        "Misinterprets the role of sleep in emotional stability",
+        "Overlooks the connection between hormones and emotions"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly supported by the passage, and the reasoning for the other options aligns with common misconceptions students might have about adolescent mood swings.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an adolescent develops pimples due to biological changes, what is the most likely cause?",
+      "choices": [
+        "Poor hygiene",
+        "Allergies",
+        "Hormonal changes",
+        "Genetics"
+      ],
+      "answerIndex": 2,
+      "solution": "Hormonal changes during adolescence can stimulate oil glands, leading to pimples. Poor hygiene, allergies, and genetics may contribute in some cases, but they are not the primary biological cause of pimples in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक युवा जैविक परिवर्तनों के कारण झुर्रियां विकसित करता है, तो सबसे संभावित कारण क्या है?",
+          "choices": [
+            "खराब स्वच्छता",
+            "एलर्जी",
+            "हार्मोनल परिवर्तन",
+            "आनुवंशिकता"
+          ],
+          "solution": "यौवन के दौरान हार्मोनल परिवर्तन तेल ग्रंथियों को उत्तेजित कर सकते हैं, जिसके कारण झुर्रियां हो सकती हैं। खराब स्वच्छता, एलर्जी और आनुवंशिकता कुछ मामलों में योगदान दे सकती हैं, लेकिन इस संदर्भ में झुर्रियों के मुख्य जैविक कारण नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अल्पवयीन व्यक्तीला जैविक बदलांमुळे डोकेमोकळे होतात, तर त्याचे सर्वात शक्य कारण काय असू शकते?",
+          "choices": [
+            "खराब नियमितता",
+            "एलर्जी",
+            "हॉर्मोनचे बदल",
+            "आनुवंशिकता"
+          ],
+          "solution": "अल्पवयात हॉर्मोनचे बदल तेल ग्रंथींना उत्तेजित करू शकतात, ज्यामुळे डोकेमोकळे होतात. खराब नियमितता, एलर्जी आणि आनुवंशिकता अशा प्रकारे काही बाबींमध्ये योगदान देऊ शकतात, परंतु या संदर्भात डोकेमोकळ्यांचे प्राथमिक जैविक कारण नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses poor hygiene as the cause",
+        "Chooses allergies as the cause",
+        null,
+        "Chooses genetics as the cause"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies hormonal changes as the primary cause of pimples during adolescence, as stated in the passage. The other options are not supported by the text and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 11,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "In a Nutshell"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 12,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Let Us Enhance Our Learning"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence",
+            "Exploratory Projects"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the main purpose of the Rashtriya Kishor Swasthya Karyakram (RKSK)?",
+      "choices": [
+        "To provide free sanitary pads to all girls",
+        "To improve the overall health of adolescents",
+        "To train teachers in science",
+        "To promote online gaming among students"
+      ],
+      "answerIndex": 1,
+      "solution": "The main purpose of the Rashtriya Kishor Swasthya Karyakram is to improve the overall health of adolescents, addressing various aspects like physical, mental, and reproductive health. This includes initiatives related to menstrual health and hygiene, which aligns with the correct option. The other options, such as providing sanitary pads, training teachers, or promoting online gaming, are not central to the program's primary goal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रम (आरके एस के) का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "सभी लड़कियों को मुफ्त सैनिटरी पैड प्रदान करना",
+            "किशोरों के समग्र स्वास्थ्य में सुधार करना",
+            "विज्ञान में शिक्षकों का प्रशिक्षण करना",
+            "छात्रों में ऑनलाइन गेमिंग को बढ़ावा देना"
+          ],
+          "solution": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रम का मुख्य उद्देश्य किशोरों के समग्र स्वास्थ्य में सुधार करना है, जो शारीरिक, मानसिक एवं जनन स्वास्थ्य जैसे विभिन्न पहलुओं को संबोधित करता है। इसमें मासिक धर्म स्वास्थ्य एवं हाइजीन से संबंधित पहलें शामिल हैं, जो सही विकल्प के साथ मेल खाती हैं। अन्य विकल्प, जैसे मुफ्त सैनिटरी पैड प्रदान करना, शिक्षकों का प्रशिक्षण या ऑनलाइन गेमिंग को बढ़ावा देना, कार्यक्रम के मुख्य उद्देश्य के केंद्र में नहीं हैं।",
+          "imageAlt": "एक बार चुंबक के चारों ओर चुंबकीय क्षेत्र रेखाओं का चित्र।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate terminology as per Indian educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रम (आरके एस के) चा मुख्य उद्देश ओळखा?",
+          "choices": [
+            "सर्व मुलींना मुफ्त नैसर्गिक पॅड देणे",
+            "किशोरांच्या सर्वांगीण आरोग्याचे सुधारण करणे",
+            "विज्ञानात शिक्षकांचे प्रशिक्षण करणे",
+            "विद्यार्थ्यांमध्ये ऑनलाइन खेळांचा प्रचार करणे"
+          ],
+          "solution": "राष्ट्रीय किशोर स्वास्थ्य कार्यक्रमाचा मुख्य उद्देश किशोरांच्या सर्वांगीण आरोग्याचे सुधारण करणे आहे, जे शारीरिक, मानसिक आणि जनन स्वास्थ्यासारख्या विविध पातळ्यांवर लक्ष देते. हे नैसर्गिक आरोग्य आणि स्वच्छतेशी संबंधित उपक्रमांसह जुळते, जे योग्य विकल्पाशी जुळते. इतर विकल्प, जसे की मुफ्त नैसर्गिक पॅड देणे, शिक्षकांचे प्रशिक्षण करणे किंवा ऑनलाइन खेळांचा प्रचार करणे, या कार्यक्रमाच्या मुख्य उद्देशाशी संबंधित नाहीत.",
+          "imageAlt": "एक बार मॅग्नेट आहे ज्याच्या आजूबाजूला चुंबकीय क्षेत्र रेषा आहेत.",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer is in the same position (option 2) and the distractors remain incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A diagram showing a bar magnet with magnetic field lines around it.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "barMagnet",
+              "x": 30,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "north",
+                "south"
+              ],
+              "text": {
+                "north": "N",
+                "south": "S"
+              }
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                40,
+                30
+              ],
+              "to": [
+                50,
+                30
+              ],
+              "label": "MagneticField",
+              "curved": true
+            }
+          ],
+          "texts": [
+            {
+              "x": 10,
+              "y": 50,
+              "label": "MagneticFieldLines"
+            }
+          ]
+        },
+        "labels": {
+          "north": {
+            "en": "North pole",
+            "hi": "उत्तरी ध्रुव",
+            "mr": "उत्तर ध्रुव"
+          },
+          "south": {
+            "en": "South pole",
+            "hi": "दक्षिणी ध्रुव",
+            "mr": "दक्षिण ध्रुव"
+          },
+          "MagneticField": {
+            "en": "Magnetic field lines",
+            "hi": "चुंबकीय क्षेत्र रेखाएं",
+            "mr": "चुंबकीय क्षेत्र रेषा"
+          },
+          "MagneticFieldLines": {
+            "en": "Magnetic field lines",
+            "hi": "चुंबकीय क्षेत्र रेखाएं",
+            "mr": "चुंबकीय क्षेत्र रेषा"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Thinks the initiative is limited to providing sanitary pads",
+        null,
+        "Confuses the initiative with teaching science",
+        "Believes the initiative promotes gaming"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is unrelated to the diagram of a bar magnet, which appears to be a misplaced image. The stem and options are about the RKSK, and the correct answer is 1. The distractors reflect common misconceptions about the program.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.3 Physical activities"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.4 Balanced social life"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.5 Avoiding harmful substances — learn to",
+            "say NO"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "What is the significance of the menstrual cycle in a woman's life?",
+      "choices": [
+        "It indicates reproductive health",
+        "It regulates emotional stability",
+        "It determines physical strength",
+        "It controls emotions"
+      ],
+      "answerIndex": 0,
+      "solution": "The menstrual cycle is a natural process that reflects the health of a woman's reproductive system. It is not directly linked to emotional stability, physical strength, or emotion control, as these are influenced by other factors. The cycle's regularity can indicate overall reproductive well-being.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक महिला के जीवन में मासिक चक्र का क्या महत्व है?",
+          "choices": [
+            "यह जनन स्वास्थ्य को दर्शाता है",
+            "यह भावनात्मक स्थिरता को नियंत्रित करता है",
+            "यह शारीरिक शक्ति का निर्धारण करता है",
+            "यह भावनाओं को नियंत्रित करता है"
+          ],
+          "solution": "मासिक चक्र एक प्राकृतिक प्रक्रिया है जो महिला के जनन प्रणाली के स्वास्थ्य को दर्शाती है। यह भावनात्मक स्थिरता, शारीरिक शक्ति या भावनाओं के नियंत्रण से सीधा संबंध नहीं रखती, क्योंकि इन पर अन्य कारक प्रभाव डालते हैं। चक्र की नियमितता सामान्य जनन स्वास्थ्य को दर्शाती है।",
+          "imageAlt": null,
+          "critique": "Translation accurately conveys the original meaning with appropriate Hindi terminology used in educational contexts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "स्त्रीच्या जीवनातील मासिक पाळीचे काय महत्व आहे?",
+          "choices": [
+            "ती प्रजोत्पादक स्वास्थ्य दर्शवते",
+            "ती भावनिक स्थिरता नियंत्रित करते",
+            "ती शारीरिक शक्ती ठरवते",
+            "ती भावना नियंत्रित करते"
+          ],
+          "solution": "मासिक पाळी हा एक प्राकृतिक प्रक्रिया आहे जी स्त्रीच्या प्रजोत्पादक प्रणालीच्या स्वास्थ्याचे प्रतिबिंबित करते. ती भावनिक स्थिरतेशी, शारीरिक शक्तीशी किंवा भावनांच्या नियंत्रणाशी सीधा संबंध नसते, कारण या गोष्टी इतर कारकांमुळे प्रभावित होतात. पाळीच्या नियमिततेमुळे प्रजोत्पादक स्वास्थ्याची संपूर्ण अवस्था दर्शवली जाऊ शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for reproductive health concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "students may incorrectly believe that the menstrual cycle directly controls emotions, not understanding the complex interplay of hormones and mood",
+        "Misunderstands the purpose of the cycle",
+        "Confuses physical health with the cycle"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as the menstrual cycle is a sign of reproductive health. The other options reflect common misconceptions about the menstrual cycle's role in emotional stability, physical strength, and emotion control.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.2 Changes that Indicate Reproductive",
+            "Capability"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.3 Emotional and Behavioural Changes",
+            "in Adolescents"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.1 Meeting nutritional needs"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.2 Personal hygiene"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to maintain good menstrual hygiene?",
+      "choices": [
+        "To prevent infections",
+        "To avoid being treated as unclean or dirty",
+        "To avoid menstrual cramps",
+        "To ensure a healthy diet"
+      ],
+      "answerIndex": 0,
+      "solution": "Maintaining good menstrual hygiene helps prevent infections by reducing the risk of harmful bacteria entering the body. Avoiding being treated as unclean is a social issue, not a health reason. Menstrual cramps are a natural bodily response and cannot be prevented by hygiene alone. A healthy diet is important for overall well-being but is not directly related to menstrual hygiene.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों महिला जातीय ज्ञान के अच्छे स्वच्छता बनाए रखना महत्वपूर्ण है?",
+          "choices": [
+            "संक्रमण रोकने के लिए",
+            "अशुद्ध या गंदगी के रूप में व्यवहार किए जाने से बचने के लिए",
+            "मासिक धर्म के दर्द के बचने के लिए",
+            "एक स्वस्थ आहार सुनिश्चित करने के लिए"
+          ],
+          "solution": "अच्छी मासिक धर्म स्वच्छता बनाए रखने से संक्रमण रोके जा सकते हैं क्योंकि यह शरीर में हानिकारक जीवाणु प्रवेश के जोखिम को कम करता है। अशुद्ध या गंदगी के रूप में व्यवहार किए जाने से बचना एक सामाजिक मुद्दा है, स्वास्थ्य के कारण नहीं। मासिक धर्म के दर्द एक प्राकृतिक शारीरिक प्रतिक्रिया है और इसे स्वच्छता से बचाया नहीं जा सकता। एक स्वस्थ आहार सभी के लिए स्वास्थ्य के लिए महत्वपूर्ण है लेकिन मासिक धर्म स्वच्छता से सीधे संबंधित नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "महास्राव हिजिएन ची चांगली देखभाल का आवश्यकता आहे?",
+          "choices": [
+            "संक्रमण रोकण्यासाठी",
+            "अशुद्ध किंवा गंदम वाटल्यास टाळण्यासाठी",
+            "महास्राव दुखाच्या टाळण्यासाठी",
+            "एक आरोग्यकर आहार खाण्यासाठी"
+          ],
+          "solution": "महास्राव हिजिएन ची चांगली देखभाल शरीरात अवांछित जीवाणू प्रवेश करण्याच्या जोखीम घटवून संक्रमण रोखते. अशुद्ध वाटल्यास टाळणे हे सामाजिक विषय आहे, नैसर्गिक आरोग्याचे कारण नाही. महास्राव दुखाच्या टाळणे हे शारीरिक प्रतिक्रिया आहे आणि हिजिएन एकट्याने टाळता येत नाही. आरोग्यकर आहार एकूण आरोग्यासाठी महत्वाचे आहे परंतु महास्राव हिजिएन शी सीधा संबंध नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "belief that menstruation is a dirty or shameful process",
+        "Misunderstands the purpose of hygiene",
+        "Confuses symptoms with causes"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 0, as maintaining good menstrual hygiene is primarily about preventing infections. The other options reflect common misconceptions or misunderstandings about the purpose of hygiene during menstruation.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.2 Changes that Indicate Reproductive",
+            "Capability"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.3 Emotional and Behavioural Changes",
+            "in Adolescents"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 5,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.1 Meeting nutritional needs"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 6,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.2 Personal hygiene"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the significance of the 'Nasha Mukt Bharat Abhiyaan'?",
+      "choices": [
+        "To promote the use of drugs among youth",
+        "To raise awareness about substance abuse and prevention",
+        "To provide free medical treatment for addicts",
+        "To increase the sale of tobacco products"
+      ],
+      "answerIndex": 1,
+      "solution": "The 'Nasha Mukt Bharat Abhiyaan' aims to educate people about the dangers of substance abuse and encourage prevention, which aligns with raising awareness. Promoting drug use among youth contradicts the goal of preventing substance abuse. Providing free medical treatment is not the primary focus of the initiative. Increasing tobacco sales is contrary to the campaign's purpose of reducing substance use.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "नशा मुक्त भारत अभियान का महत्व क्या है?",
+          "choices": [
+            "युवाओं में ड्रग्स के उपयोग को बढ़ावा देना",
+            "नशा दुर्व्यवहार और रोकथाम के बारे में जागरूकता बढ़ाना",
+            "नशेबाजों के लिए मुफ्त चिकित्सा उपचार प्रदान करना",
+            "तम्बाकू उत्पादों की बिक्री बढ़ाना"
+          ],
+          "solution": "नशा मुक्त भारत अभियान नशा दुर्व्यवहार के खतरों के बारे में लोगों को शिक्षित करने और रोकथाम को बढ़ावा देने का उद्देश्य रखता है, जो जागरूकता बढ़ाने के साथ मेल खाता है। युवाओं में ड्रग्स के उपयोग को बढ़ावा देना नशा दुर्व्यवहार के रोकथाम के लक्ष्य के विपरीत है। मुफ्त चिकित्सा उपचार प्रदान करना इस पहल का प्राथमिक लक्ष्य नहीं है। तम्बाकू की बिक्री बढ़ाना नशा के उपयोग के घटाने के अभियान के उद्देश्य के विपरीत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "नशा मुक्त भारत अभियानाचे महत्व काय आहे?",
+          "choices": [
+            "युवकांमध्ये ड्रग्सचा वापर प्रोत्साहित करणे",
+            "दुर्व्यवहार आणि रोखीबाबत जागरूकता निर्माण करणे",
+            "अतिसेवकांना मुक्त चिकित्सा उपचार पुरविणे",
+            "तंबाखूच्या उत्पादनाची विक्री वाढवणे"
+          ],
+          "solution": "नशा मुक्त भारत अभियान दुर्व्यवहाराच्या धोक्याबाबत लोकांना शिकविण्याचा आणि रोखीच्या उत्तम प्रकारे उत्तेजन देण्याचा उद्देश ठेवते, जे जागरूकता निर्माण करण्याशी जुळते. युवकांमध्ये ड्रग्सचा वापर प्रोत्साहित करणे दुर्व्यवहार रोखीच्या उद्देशाशी विरोधात आहे. मुक्त चिकित्सा उपचार पुरविणे हा अभियानाचा प्राथमिक उद्देश नाही. तंबाखूच्या विक्रीत वाढ करणे हा अभियानाच्या उद्देशाशी विरोधात आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, maintains the correct answer position, and uses appropriate Marathi terminology for the context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the initiative promotes drug use",
+        null,
+        "Confuses the initiative with medical treatment",
+        "Believes it supports tobacco sales"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as it aligns with the stated purpose of the initiative. The other options are clearly incorrect and represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 7,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.3 Physical activities"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.4 Balanced social life"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.4 Making Adolescence a Joyful",
+            "6.4.5 Avoiding harmful substances — learn to",
+            "say NO"
+          ]
+        },
+        {
+          "document": "ncert/7/science/gecu106.pdf",
+          "ordinal": 10,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Adolescence: A Stage of Growth and Change",
+            "6.5 The ‘Why’ Question for Adolescence"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T17:12:48.501Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

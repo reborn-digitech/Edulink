@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T14:28:44.317Z",
+  "generatedAt": "2026-11-07T03:04:43.301Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1726,6 +1726,672 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-30T16:16:59.225Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the amount of money deposited in a bank?",
+      "choices": [
+        "Loan",
+        "Interest",
+        "Principal",
+        "Amount"
+      ],
+      "answerIndex": 2,
+      "solution": "The term for the amount of money deposited in a bank is 'Principal.' This refers to the original sum of money invested or borrowed. 'Loan' is money borrowed from a bank, 'Interest' is the extra money paid on a loan, and 'Amount' is the total sum returned, including both principal and interest.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बैंक में जमा धनराशि के लिए प्रयुक्त शब्द क्या है?",
+          "choices": [
+            "ऋण",
+            "ब्याज",
+            "मूलधन",
+            "राशि"
+          ],
+          "solution": "बैंक में जमा धनराशि के लिए प्रयुक्त शब्द 'मूलधन' है। यह मूल धनराशि को संदर्भित करता है जो निवेश किया गया या उधार लिया गया हो। 'ऋण' बैंक से उधार ली गई धनराशि है, 'ब्याज' ऋण पर अतिरिक्त धनराशि है, और 'राशि' मूलधन और ब्याज दोनों के साथ वापस की गई कुल धनराशि है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated, with technical terms matching standard Hindi financial vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बँकेत जमा केलेल्या रकमेसाठी वापरलेला शब्द कोणता आहे?",
+          "choices": [
+            "कर्ज",
+            "व्याज",
+            "मूळ रक्कम",
+            "एकूण रक्कम"
+          ],
+          "solution": "बँकेत जमा केलेल्या रकमेसाठी वापरलेला शब्द 'मूळ रक्कम' आहे. ही मूळ रकम गुंतवणूक केलेली किंवा घेतलेली रकम असते. 'कर्ज' ही बँकेकडून घेतलेली रकम आहे, 'व्याज' ही कर्जावर अतिरिक्त रकम असते आणि 'एकूण रक्कम' ही मूळ रक्कम आणि व्याजाची एकूण रक्कम असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 'principal' with 'loan'",
+        "Confuses 'principal' with 'interest'",
+        null,
+        "None (correct option)"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the solution correctly identifies 'Principal' as the correct term. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 89,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 90,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 91,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term used for the additional money paid by the bank to a depositor?",
+      "choices": [
+        "Principal",
+        "Interest",
+        "Amount",
+        "Loan"
+      ],
+      "answerIndex": 1,
+      "solution": "The term used for the additional money paid by the bank to a depositor is 'Interest.' This is the extra amount earned on a deposit over time. 'Principal' is the initial amount deposited, 'Amount' refers to the total sum returned, and 'Loan' is money borrowed from the bank, not paid to a depositor.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बैंक द्वारा जमाकर्ता को अतिरिक्त धन के लिए किस शब्द का उपयोग किया जाता है?",
+          "choices": [
+            "मूलधन",
+            "ब्याज",
+            "राशि",
+            "ऋण"
+          ],
+          "solution": "बैंक द्वारा जमाकर्ता को अतिरिक्त धन के लिए उपयोग किए जाने वाले शब्द 'ब्याज' है। यह एक जमाव में समय के साथ अर्जित अतिरिक्त राशि है। 'मूलधन' जमा की शुरुआती राशि है, 'राशि' कुल राशि के लिए संदर्भित है, और 'ऋण' बैंक से उधार ली गई राशि है, जो जमाकर्ता को नहीं दी जाती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi financial terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बँक द्वारे डिपॉजिटरला अतिरिक्त रक्कम भरल्याच्या शब्दाचा वापर केलेला असतो?",
+          "choices": [
+            "मुद्दल",
+            "व्याज",
+            "रक्कम",
+            "कर्ज"
+          ],
+          "solution": "बँक द्वारे डिपॉजिटरला अतिरिक्त रक्कम भरल्याच्या शब्दाचा वापर 'व्याज' असतो. ही डिपॉजिटवर वेळेनुसार मिळणारी अतिरिक्त रक्कम आहे. 'मुद्दल' ही डिपॉजिट केलेली प्रारंभिक रक्कम आहे, 'रक्कम' ही एकूण रक्कम फिरवली जाते आणि 'कर्ज' ही बँकेकडून घेतलेली रक्कम आहे, जी डिपॉजिटरला भरली जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 'interest' with 'principal'",
+        null,
+        "Confuses the total money in an account with the extra money earned",
+        "Confuses 'interest' with 'amount'"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies 'Interest' as the term for the additional money paid by the bank. The reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 89,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 90,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 91,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the term for the money that a borrower has to return to the bank along with interest?",
+      "choices": [
+        "Principal",
+        "Interest",
+        "Amount",
+        "Loan"
+      ],
+      "answerIndex": 2,
+      "solution": "The term for the money that a borrower has to return to the bank along with interest is 'Amount.' This includes both the original sum borrowed and the interest accrued. 'Principal' refers only to the original amount borrowed, 'Interest' is the extra money paid on top of the principal, and 'Loan' is the total amount borrowed, not the amount repaid.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बैंक को ब्याज के साथ लौटाए जाने वाले धन के लिए क्या शब्द प्रयोग किया जाता है?",
+          "choices": [
+            "मूलधन",
+            "ब्याज",
+            "राशि",
+            "ऋण"
+          ],
+          "solution": "बैंक को ब्याज के साथ लौटाए जाने वाले धन के लिए 'राशि' शब्द प्रयोग किया जाता है। यह मूल राशि और ब्याज दोनों को शामिल करता है। 'मूलधन' केवल मूल राशि को दर्शाता है, 'ब्याज' मूलधन पर अतिरिक्त धन को दर्शाता है और 'ऋण' ली गई कुल राशि को दर्शाता है, न कि वापस की गई राशि।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate financial terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बँकेला व्याजासह परत करावयाच्या रकमेसाठी कोणते शब्द वापरला जातो?",
+          "choices": [
+            "मुद्दल",
+            "व्याज",
+            "रक्कम",
+            "कर्ज"
+          ],
+          "solution": "बँकेला व्याजासह परत करावयाच्या रकमेसाठी वापरला जाणारा शब्द 'रक्कम' आहे. ही मूळ रक्कम आणि व्याजाच्या एकत्रित रकमेला संदर्भित करते. 'मुद्दल' हा शब्द मूळ रक्कम बरोबर बोलतो, 'व्याज' ही मुद्दलावर अतिरिक्त रक्कम आहे आणि 'कर्ज' ही घेतलेली एकूण रक्कम आहे, परत करावयाची नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses 'amount' with 'principal'",
+        "Confuses 'amount' with 'interest'",
+        null,
+        "Confuses the total amount paid back with the initial amount borrowed"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The term 'Amount' refers to the total money returned, including principal and interest, which matches the definition provided. The other options are correctly identified as misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 89,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 90,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 91,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does 'p.c.p.a' stand for?",
+      "choices": [
+        "Per cent per annum",
+        "Per cent per day",
+        "Per cent per month",
+        "Per cent per week"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option, 'Per cent per annum', is right because 'p.c.p.a' is a standard abbreviation for 'per cent per annum', commonly used in financial contexts. The other options are incorrect as they do not match the standard meaning of the abbreviation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "p.c.p.a का अर्थ क्या है?",
+          "choices": [
+            "प्रति शत प्रति वर्ष",
+            "प्रति शत प्रति दिन",
+            "प्रति शत प्रति माह",
+            "प्रति शत प्रति सप्ताह"
+          ],
+          "solution": "सही विकल्प, 'प्रति शत प्रति वर्ष', सही है क्योंकि 'p.c.p.a' 'प्रति शत प्रति वर्ष' का मानक अक्षर छोटा है, जिसका उपयोग वित्तीय संदर्भों में आमतौर पर किया जाता है। अन्य विकल्प गलत हैं क्योंकि वे अक्षर छोटे के मानक अर्थ के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard financial terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "p.c.p.a म्हणजे काय?",
+          "choices": [
+            "टक्का वार्षिक",
+            "टक्का दर दिवस",
+            "टक्का दर महिना",
+            "टक्का दर आठवडा"
+          ],
+          "solution": "सही विकल्प, 'टक्का वार्षिक', बरोबर आहे कारण 'p.c.p.a' हा 'टक्का वार्षिक' चा मानक अक्षर आहे, जो आर्थिक संदर्भांमध्ये सामान्यतः वापरला जातो. इतर विकल्प चुकीचे आहेत कारण ते अक्षराच्या मानक अर्थाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintaining the original meaning, technical terms, and structure. The correct answer remains in the same position (option 1), and the distractors are still incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses per annum with per day",
+        "confuses per annum with per month",
+        "confuses per annum with per week"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the correct answer is clearly 0. The reasoning for the distractors aligns with common misconceptions about time units in financial contexts.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 92,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 93,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a bank pays 5% simple interest per annum on a deposit, what is the interest earned on ₹2000 after one year?",
+      "choices": [
+        "₹50",
+        "₹100",
+        "₹200",
+        "₹500"
+      ],
+      "answerIndex": 1,
+      "solution": "Simple interest is calculated as (Principal × Rate × Time)/100. Here, principal is ₹2000, rate is 5%, and time is 1 year. So, (2000 × 5 × 1)/100 = ₹100. The option ₹50 is half of the correct answer, likely because the pupil forgot to multiply by 1. ₹200 is double, possibly because they incorrectly multiplied by 2. ₹500 is ten times the correct value, likely due to a calculation error.",
+      "checkExpr": "2000*5/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बैंक जमा पर 5% साधारण ब्याज प्रति वर्ष देता है, तो एक वर्ष के बाद ₹2000 पर अर्जित ब्याज क्या है?",
+          "choices": [
+            "₹50",
+            "₹100",
+            "₹200",
+            "₹500"
+          ],
+          "solution": "साधारण ब्याज की गणना (मूलधन × दर × समय)/100 के रूप में की जाती है। यहां, मूलधन ₹2000 है, दर 5% है, और समय 1 वर्ष है। इसलिए, (2000 × 5 × 1)/100 = ₹100। ₹50 सही उत्तर का आधा है, संभवतः क्योंकि छात्र ने 1 से गुणा करना भूल गया। ₹200 दोगुना है, संभवतः क्योंकि उन्होंने गलती से 2 से गुणा कर दिया। ₹500 सही मान का दस गुना है, संभवतः गणना त्रुटि के कारण।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in Indian education context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बँक ₹2000 च्या जमा रकमेवर 5% साधा व्याज वार्षिक देत असेल, तर एक वर्षानंतर किती व्याज मिळेल?",
+          "choices": [
+            "₹50",
+            "₹100",
+            "₹200",
+            "₹500"
+          ],
+          "solution": "साधा व्याज (मुद्दल × दर × वेळ)/100 असे गणले जाते. येथे मुद्दल ₹2000, दर 5% आणि वेळ 1 वर्ष आहे. म्हणून, (2000 × 5 × 1)/100 = ₹100. ₹50 हा अचूक उत्तराचा अर्धा आहे, ज्याचे कारण असे असू शकते की विद्यार्थी 1 ने गुणाकार करणे विसरला. ₹200 हा दुप्पट आहे, ज्याचे कारण असे असू शकते की त्याने 2 ने गुणाकार केला. ₹500 हा अचूक उत्तराच्या दहापट आहे, ज्याचे कारण गणना चूक असू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for financial concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "halves the correct value",
+        null,
+        "doubles the correct value",
+        "multiplies by 10"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies the simple interest formula and arrives at the correct answer. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 89,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 90,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 91,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A person deposits ₹10,000 in a bank for 2 years at 6% simple interest per annum. What is the total amount received after 2 years?",
+      "choices": [
+        "₹11,200",
+        "₹12,000",
+        "₹11,000",
+        "₹10,600"
+      ],
+      "answerIndex": 0,
+      "solution": "Simple interest for 2 years is (10000 × 6 × 2)/100 = ₹1200. Total amount is principal + interest = 10000 + 1200 = ₹11,200. ₹12,000 is the total if the rate was 12% per annum. ₹11,000 is the amount if the rate was 1% per annum. ₹10,600 is the amount if the time was 1 year.",
+      "checkExpr": "10000+10000*6*2/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक व्यक्ति बैंक में 2 वर्ष के लिए ₹10,000 6% साधारण ब्याज प्रति वर्ष जमा करता है। 2 वर्ष के बाद प्राप्त कुल राशि क्या है?",
+          "choices": [
+            "₹11,200",
+            "₹12,000",
+            "₹11,000",
+            "₹10,600"
+          ],
+          "solution": "2 वर्ष के लिए साधारण ब्याज (10000 × 6 × 2)/100 = ₹1200 है। कुल राशि मूलधन + ब्याज = 10000 + 1200 = ₹11,200। ₹12,000 यदि दर 12% प्रति वर्ष रहती। ₹11,000 यदि दर 1% प्रति वर्ष रहती। ₹10,600 यदि समय 1 वर्ष रहता।",
+          "imageAlt": null,
+          "critique": "Hindi translation is accurate, maintains the same meaning, and uses appropriate Indian banking terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीने बँकेत 2 वर्षांसाठी 6% साधा व्याज दराने ₹10,000 जमा केले. 2 वर्षानंतर मिळालेली एकूण रक्कम किती असेल?",
+          "choices": [
+            "₹11,200",
+            "₹12,000",
+            "₹11,000",
+            "₹10,600"
+          ],
+          "solution": "2 वर्षांसाठी साधा व्याज हा (10000 × 6 × 2)/100 = ₹1200 आहे. एकूण रक्कम ही मूळ रक्कम + व्याज = 10000 + 1200 = ₹11,200. ₹12,000 ही रक्कम जर दर 12% असत तर असत. ₹11,000 ही रक्कम जर दर 1% असत तर असत. ₹10,600 ही रक्कम जर वेळ 1 वर्ष असत तर असत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "uses double the rate",
+        "uses half the rate",
+        "uses half the time"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the simple interest and adds it to the principal. The reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 89,
+          "pageStart": 141,
+          "pageEnd": 142,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 90,
+          "pageStart": 143,
+          "pageEnd": 144,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 91,
+          "pageStart": 144,
+          "pageEnd": 146,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a loan of ₹1,30,000 is taken from a bank at the rate of 11 p.c.p.a. for one year to build a gymkhana, how much total amount will the society have to pay to the bank?",
+      "choices": [
+        "₹1,44,300",
+        "₹1,30,000",
+        "₹1,10,000",
+        "₹1,33,000"
+      ],
+      "answerIndex": 0,
+      "solution": "The total amount is the principal plus the interest. Interest = 11% of ₹1,30,000 = ₹14,300. So, total amount = ₹1,30,000 + ₹14,300 = ₹1,44,300. The other options are incorrect because ₹1,30,000 is the principal, ₹1,10,000 is 84.6% of the principal, and ₹1,33,000 is 102.3% of the principal.",
+      "checkExpr": "130000+130000*11/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बैंक से ₹1,30,000 का ऋण एक साल के लिए 11 प्रतिशत वार्षिक ब्याज दर पर लिया जाता है, तो ग्यामखाना बनाने के लिए समाज को बैंक को कितनी कुल राशि चुकानी होगी?",
+          "choices": [
+            "₹1,44,300",
+            "₹1,30,000",
+            "₹1,10,000",
+            "₹1,33,000"
+          ],
+          "solution": "कुल राशि मूलधन और ब्याज के योग के बराबर होती है। ब्याज = ₹1,30,000 का 11 प्रतिशत = ₹14,300। इसलिए, कुल राशि = ₹1,30,000 + ₹14,300 = ₹1,44,300। अन्य विकल्प गलत हैं क्योंकि ₹1,30,000 मूलधन है, ₹1,10,000 मूलधन का 84.6 प्रतिशत है और ₹1,33,000 मूलधन का 102.3 प्रतिशत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate financial terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बँकेकडून ₹1,30,000 चा उत्तर एका वर्षासाठी 11 प्रति शेकडा वार्षिक दराने घेतला गेला तर जिमखाना बांधण्यासाठी समाजाला बँकेसमोर किती एकूण रक्कम भरावी लागेल?",
+          "choices": [
+            "₹1,44,300",
+            "₹1,30,000",
+            "₹1,10,000",
+            "₹1,33,000"
+          ],
+          "solution": "एकूण रक्कम मूळ रक्कम आणि व्याजाची बेरीज असते. व्याज = ₹1,30,000 चे 11% = ₹14,300. म्हणून, एकूण रक्कम = ₹1,30,000 + ₹14,300 = ₹1,44,300. इतर विकल्प चुकीचे आहेत कारण ₹1,30,000 मूळ रक्कम आहे, ₹1,10,000 मूळ रक्कमेच्या 84.6% आहे आणि ₹1,33,000 मूळ रक्कमेच्या 102.3% आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses principal with amount",
+        "Confuses percentage with a lower value",
+        "Confuses percentage with a slightly higher value"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the interest as 11% of ₹1,30,000 and adds it to the principal. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 92,
+          "pageStart": 146,
+          "pageEnd": 148,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 93,
+          "pageStart": 148,
+          "pageEnd": 148,
+          "headingPath": [
+            "17. Bank and Simple Interest",
+            "Bank"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-07T03:04:43.301Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

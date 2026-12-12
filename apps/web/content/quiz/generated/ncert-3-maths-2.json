@@ -614,6 +614,242 @@
       "generatedAt": "2026-10-22T20:55:19.538Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which shape has no edges?",
+      "choices": [
+        "Cuboid",
+        "Cylinder",
+        "Sphere",
+        "Cube"
+      ],
+      "answerIndex": 2,
+      "solution": "The sphere has no edges because it is a perfectly round 3D shape with a smooth surface. A cuboid, cylinder, and cube all have edges where their faces meet.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी आकृति में कोई किनारे नहीं होते?",
+          "choices": [
+            "घनाभ",
+            "बेलन",
+            "गोला",
+            "घन"
+          ],
+          "solution": "गोला में कोई किनारे नहीं होते क्योंकि यह एक पूर्णतः गोल 3 आयामी आकृति होती है जिसका चिकना पृष्ठ होता है। घनाभ, बेलन और घन में उनके पृष्ठों के मिलने वाले स्थान पर किनारे होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately preserves the meaning, technical terms, and correct answer position. All distractors remain incorrect in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या आकृतीला कोणत्याही कोनाचे धार नाही?",
+          "choices": [
+            "चौरसाकृती घन",
+            "बेलेन घन",
+            "गोल",
+            "घन"
+          ],
+          "solution": "गोलाला कोणत्याही कोनाचे धार नाही कारण तो एक पूर्णपणे वृत्ताकार 3D आकृती आहे आणि त्याचा सतह चकचकीत आहे. चौरसाकृती घन, बेलेन घन आणि घन यांच्या पृष्ठांच्या जागी धार असतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses edges with faces",
+        "Confuses shape features",
+        null,
+        "Knows the correct answer but selects the wrong option due to a slip"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The sphere is the only shape without edges, as it has a smooth surface. The other options all have edges where their faces meet.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:38:00.807Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which shape is a special type of cuboid?",
+      "choices": [
+        "Cone",
+        "Cylinder",
+        "Cube",
+        "Sphere"
+      ],
+      "answerIndex": 2,
+      "solution": "A cube is a special type of cuboid where all sides are equal. A cone, cylinder, and sphere are not related to cuboids.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सी आकृति एक घनाभ के विशेष प्रकार है?",
+          "choices": [
+            "शंकु",
+            "बेलन",
+            "घन",
+            "गोला"
+          ],
+          "solution": "एक घन एक घनाभ के विशेष प्रकार है जिसमें सभी भुजाएं बराबर होती हैं। शंकु, बेलन और गोला घनाभ से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणती आकृती एका विशिष्ट प्रकारच्या घनाची आहे?",
+          "choices": [
+            "शंकू",
+            "बेलेन",
+            "घन",
+            "गोल"
+          ],
+          "solution": "घन हा घनाचा विशिष्ट प्रकार आहे जेथे सर्व बाजू बरोबर असतात. शंकू, बेलेन आणि गोल घनाशी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi technical terms used for geometric shapes.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses shape properties",
+        "Confuses shape properties",
+        null,
+        "Confuses shape properties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A cube is indeed a special case of a cuboid where all edges are equal. The other options are not related to cuboids.",
+      "sources": [
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Discuss"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Play"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Do"
+          ]
+        },
+        {
+          "document": "ncert/3/mathematics/cemm102.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Toy Joy",
+            "Let us Play"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T08:38:00.807Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

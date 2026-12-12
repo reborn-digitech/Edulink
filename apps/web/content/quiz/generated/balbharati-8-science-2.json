@@ -2190,10 +2190,10 @@
           "choices": [
             "कीटनाशकों का उपयोग",
             "आसपास की सफाई बनाए रखना",
-            "सार्वजनिक स्थानों पर बलात्कार करना",
+            "सार्वजनिक स्थानों पर थूकना",
             "उबले पानी का सेवन करना"
           ],
-          "solution": "आसपास की सफाई बनाए रखने से पानी जमा नहीं होता, जिससे मच्छर पैदा नहीं होते। कीटनाशकों का उपयोग मच्छरों के वयस्कों को मार सकता है लेकिन बरामदा के स्रोत को हल नहीं करता। सार्वजनिक स्थानों पर बलात्कार करना अस्वच्छ होता है लेकिन मच्छर नियंत्रण से असंबंधित होता है। उबले पानी का सेवन जलजनित बीमारियों को रोकता है, न कि मच्छर जनित बीमारियों को।",
+          "solution": "आसपास की सफाई बनाए रखने से पानी जमा नहीं होता, जिससे मच्छर पैदा नहीं होते। कीटनाशकों का उपयोग मच्छरों के वयस्कों को मार सकता है लेकिन बरामदा के स्रोत को हल नहीं करता। सार्वजनिक स्थानों पर थूकना अस्वच्छ होता है लेकिन मच्छर नियंत्रण से असंबंधित होता है। उबले पानी का सेवन जलजनित बीमारियों को रोकता है, न कि मच्छर जनित बीमारियों को।",
           "imageAlt": null,
           "critique": "The Hindi translation accurately reflects the English original in meaning, with appropriate terminology used in a Hindi-medium educational context.",
           "flag": null
@@ -2539,6 +2539,473 @@
       ],
       "edition": "First Edition 2018",
       "generatedAt": "2026-10-19T08:28:54.549Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a preventive measure for diabetes?",
+      "choices": [
+        "Proper diet",
+        "Overeating",
+        "Ignoring symptoms",
+        "Smoking"
+      ],
+      "answerIndex": 0,
+      "solution": "Proper diet is a preventive measure for diabetes because it helps regulate blood sugar levels and maintain a healthy weight. Overeating can lead to weight gain and increase the risk of developing diabetes. Ignoring symptoms can delay necessary treatment, and smoking contributes to various health complications, including an increased risk of diabetes.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा मधुमेह के लिए रोकथाम का उपाय है?",
+          "choices": [
+            "उचित आहार",
+            "अत्यधिक भोजन",
+            "लक्षणों की अनदेखी करना",
+            "धूम्रपान"
+          ],
+          "solution": "उचित आहार मधुमेह के लिए एक रोकथाम का उपाय है क्योंकि यह रक्त शर्करा के स्तर को नियंत्रित करने में और स्वस्थ वजन बनाए रखने में मदद करता है। अत्यधिक भोजन वजन बढ़ा सकता है और मधुमेह के विकास के जोखिम को बढ़ा सकता है। लक्षणों की अनदेखी आवश्यक उपचार को देरी कर सकती है, और धूम्रपान विभिन्न स्वास्थ्य समस्याओं के साथ-साथ मधुमेह के जोखिम को बढ़ाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate medical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते डायबिटीजचे रोखक उपाय आहे?",
+          "choices": [
+            "योग्य आहार",
+            "अतिभोजन",
+            "लक्षणांचा अनादर करणे",
+            "धूम्रपान"
+          ],
+          "solution": "योग्य आहार डायबिटीजचे रोखक उपाय आहे कारण ते रक्तातील शर्करा पातळी नियंत्रित करते आणि आरोग्यपूर्ण वजन बरे ठेवते. अतिभोजन वजन वाढीमुळे डायबिटीजचा धोका वाढवू शकते. लक्षणांचा अनादर करणे आवश्यक उपचार उशीर करू शकते आणि धूम्रपान डायबिटीजसह विविध आरोग्य समस्यांचा धोका वाढवते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for medical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses preventive measures with unhealthy habits",
+        "incorrectly identifies overeating as a preventive measure",
+        "mistakenly considers ignoring symptoms as a preventive measure"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (Proper diet), as it is a recognized preventive measure for diabetes. The other options are clearly unhealthy or counterproductive behaviors.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 18,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:27:07.586Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is not a cause of heart disease?",
+      "choices": [
+        "Smoking",
+        "Heredity",
+        "Anger",
+        "Eating healthy food"
+      ],
+      "answerIndex": 3,
+      "solution": "Eating healthy food is not a cause of heart disease because it helps prevent it by maintaining a healthy weight, reducing cholesterol, and improving overall cardiovascular function. The other options—smoking, heredity, and anger—are known risk factors that can contribute to heart disease through various physiological mechanisms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन हृदय रोग का कारण नहीं है?",
+          "choices": [
+            "धूम्रपान",
+            "आनुवंशिकता",
+            "क्रोध",
+            "स्वस्थ आहार लेना"
+          ],
+          "solution": "स्वस्थ आहार लेना हृदय रोग का कारण नहीं है क्योंकि यह एक स्वस्थ वजन बनाए रखने, कोलेस्ट्रॉल कम करने और सामान्य हृदय रोग संबंधी कार्यक्षमता में सुधार करने में मदद करता है। अन्य विकल्प—धूम्रपान, आनुवंशिकता और क्रोध—हृदय रोग के ज्ञात जोखिम कारक हैं जो विभिन्न शारीरिक यांत्रिकी के माध्यम से हृदय रोग के योगदान में सहायता करते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते हृदय रोगाचे कारण नाही?",
+          "choices": [
+            "धूम्रपान",
+            "आनुवंशिकता",
+            "क्रोध",
+            "आरोग्यदायी आहार घेणे"
+          ],
+          "solution": "आरोग्यदायी आहार घेणे हृदय रोगाचे कारण नाही कारण ते आरोग्याच्या वजनाचे नियंत्रण, कोलेस्ट्रॉल कमी करणे आणि समग्र हृदय-रक्तवाहिनी कार्याचे सुधारणा करते. इतर विकल्प - धूम्रपान, आनुवंशिकता आणि क्रोध - हृदय रोगास योगदान देणारे जोखीम घटक आहेत जे विविध शारीरिक यंत्रणांमार्फत योगदान देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a cause with a preventive measure",
+        "Confuses a cause with a preventive measure",
+        "Confuses a cause with a preventive measure",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the key. The reasoning that 'eating healthy food' is not a cause of heart disease is accurate, as it is a preventive measure, not a cause.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 18,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:27:07.586Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is a preventive measure for cancer?",
+      "choices": [
+        "Consuming more junk food",
+        "Avoiding physical exercise",
+        "Controlled diet",
+        "Ignoring symptoms"
+      ],
+      "answerIndex": 2,
+      "solution": "A controlled diet can help reduce the risk of certain cancers by maintaining a healthy weight and limiting harmful substances. Consuming more junk food and ignoring symptoms can increase cancer risk, while avoiding physical exercise also contributes to higher risk factors. Therefore, a controlled diet is the correct preventive measure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कैंसर के लिए एक रोकथाम का उपाय है?",
+          "choices": [
+            "अधिक जंक भोजन लेना",
+            "शारीरिक व्यायाम बचाना",
+            "नियंत्रित आहार",
+            "लक्षणों की अनदेखी करना"
+          ],
+          "solution": "एक नियंत्रित आहार स्वस्थ वजन बनाए रखकर और हानिकारक पदार्थों को सीमित करके कुछ कैंसर के जोखिम को कम कर सकता है। अधिक जंक भोजन लेना और लक्षणों की अनदेखी करना कैंसर के जोखिम को बढ़ा सकता है, जबकि शारीरिक व्यायाम बचाना भी उच्च जोखिम कारकों में योगदान देता है। इसलिए, एक नियंत्रित आहार सही रोकथाम का उपाय है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options are correctly translated and maintain their original intent. The correct answer remains option (3) in both versions. The distractors are still incorrect in Hindi, and the technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते कॅन्सरचे रोखण्याचे उपाय आहे?",
+          "choices": [
+            "अधिक जंक खाद्य पदार्थ खाणे",
+            "शारीरिक व्यायाम टाळणे",
+            "नियंत्रित आहार",
+            "लक्षणे नजरअंदाज करणे"
+          ],
+          "solution": "नियंत्रित आहार आरोग्यपूर्ण वजन ठेवून आणि हानिकारक पदार्थांची मर्यादा ठेवून काही प्रकारच्या कॅन्सरच्या जोखमीला कमी करू शकते. जंक खाद्य पदार्थ खाणे आणि लक्षणे नजरअंदाज करणे कॅन्सरच्या जोखमीला वाढवू शकते, तर शारीरिक व्यायाम टाळणे देखील जोखमीच्या घटकांमध्ये समाविष्ट होते. म्हणून, नियंत्रित आहार हा योग्य रोखण्याचा उपाय आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Mistakenly believes that junk food is a preventive measure",
+        "Mistakenly believes that physical exercise is not important",
+        null,
+        "Believing that ignoring early signs of illness can prevent disease progression"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (Controlled diet), as it aligns with the solution provided. The other options are clearly harmful or incorrect, and the author's reasons for marking them wrong reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 18,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:27:07.586Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Which of the following is a correct statement about generic medicines?",
+      "choices": [
+        "They are less effective than branded medicines",
+        "They are patented",
+        "They are of the same quality as branded medicines",
+        "They are more expensive"
+      ],
+      "answerIndex": 2,
+      "solution": "Generic medicines are of the same quality as branded medicines because they contain the same active ingredients and are subject to the same regulatory standards. The other options are incorrect because generic medicines are not less effective, are not patented, and are typically less expensive than branded medicines.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जनरिक दवाओं के बारे में सही कथन है?",
+          "choices": [
+            "वे ब्रांडेड दवाओं की तुलना में कम प्रभावी होती हैं",
+            "वे पेटेंट किए गए होते हैं",
+            "वे ब्रांडेड दवाओं के समान गुणवत्ता की होती हैं",
+            "वे महंगी होती हैं"
+          ],
+          "solution": "जनरिक दवाएं ब्रांडेड दवाओं के समान गुणवत्ता की होती हैं क्योंकि वे समान सक्रिय घटकों के साथ आती हैं और समान नियामक मानकों के अधीन होती हैं। अन्य विकल्प गलत हैं क्योंकि जनरिक दवाएं कम प्रभावी नहीं होती हैं, पेटेंट नहीं होती हैं और आमतौर पर ब्रांडेड दवाओं की तुलना में सस्ती होती हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. All options and the solution are correctly translated, with the correct answer remaining in the same position. The terminology used is standard in Hindi medical/health education.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता जनरिक औषधांबद्दल योग्य विधान आहे?",
+          "choices": [
+            "ते ब्रँडेड औषधांपेक्षा कमी प्रभावी असतात",
+            "ते पेटंट केलेले असतात",
+            "ते ब्रँडेड औषधांच्या बरोबरीच्या गुणवत्तेचे असतात",
+            "ते महाग असतात"
+          ],
+          "solution": "जनरिक औषधे ब्रँडेड औषधांच्या बरोबरीच्या गुणवत्तेची असतात कारण त्यांमध्ये समान सक्रिय घटक असतात आणि त्यांना एकाच प्रकारच्या नियमन मानकांचा अंमल असतो. इतर विकल्प चुकीचे आहेत कारण जनरिक औषधे कमी प्रभावी नसतात, पेटंट केलेले नसतात आणि सामान्यतः ब्रँडेड औषधांपेक्षा स्वस्त असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for pharmaceutical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses generic with less effective medicines",
+        "incorrectly states that generic medicines are patented",
+        null,
+        "mistakenly believes generic medicines are more expensive"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as generic medicines are required to meet the same quality standards as branded medicines. The other options reflect common misconceptions about generics.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 18,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 19,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 20,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:27:07.586Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why is it important to have a proper vaccination schedule?",
+      "choices": [
+        "It helps in reducing the need for medical check-ups",
+        "It helps in preventing infectious diseases",
+        "It helps in building immunity at the right time",
+        "It helps in increasing the number of vaccines given at once"
+      ],
+      "answerIndex": 1,
+      "solution": "It helps in preventing infectious diseases. Vaccines work by preparing the immune system to recognize and fight specific pathogens, which reduces the risk of infection. Other options are incorrect because they either misrepresent the purpose of vaccines or ignore their role in disease prevention.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक उचित टीकाकरण के क्रम क्यों महत्वपूर्ण है?",
+          "choices": [
+            "यह चिकित्सा जांच की आवश्यकता कम करने में सहायता करता है",
+            "यह संक्रामक रोगों के रोकथाम में सहायता करता है",
+            "यह सही समय पर प्रतिरक्षा बनाने में सहायता करता है",
+            "यह एक साथ टीकों की संख्या बढ़ाने में सहायता करता है"
+          ],
+          "solution": "यह संक्रामक रोगों के रोकथाम में सहायता करता है। टीके रोग प्रतिरक्षा प्रणाली को विशिष्ट पैथोजन को पहचानने और लड़ने के लिए तैयार करते हैं, जो संक्रमण के जोखिम को कम करता है। अन्य विकल्प गलत हैं क्योंकि वे टीकों के उद्देश्य को गलत तरीके से प्रस्तुत करते हैं या रोग रोकथाम में उनकी भूमिका को अनदेखा करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate medical terminology commonly found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "वैध लसीकरण विनंती का महत्वाची आहे?",
+          "choices": [
+            "त्यामुळे औषधी तपासणी आवश्यकता कमी होते",
+            "त्यामुळे संसर्गजन्य रोग रोखले जातात",
+            "त्यामुळे योग्य वेळी प्रतिकारशक्ती बनते",
+            "त्यामुळे एकाच वेळी दिल्या जाणार्या लसींची संख्या वाढते"
+          ],
+          "solution": "त्यामुळे संसर्गजन्य रोग रोखले जातात. लसी अंतर्गत प्रतिरक्षा प्रणालीला विशिष्ट पैथॉजन्स ओळखण्यास आणि त्यांच्याविरुद्ध लढण्यास तयार करतात, जे संसर्गाच्या जोखमीत घट आणते. इतर विकल्प अयोग्य आहेत कारण ते लसींच्या उद्देशाचे अपूर्णपणे वर्णन करतात किंवा रोग रोखण्याच्या भूमिकेला नकार देतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "students may think vaccines eliminate the need for healthcare altogether",
+        null,
+        "students may confuse vaccination timing with immunity development",
+        "Believes that more vaccines at once is better for immunity"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as vaccination is primarily about preventing infectious diseases. The other options reflect common misconceptions about vaccines.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 21,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Health and Diseases"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 22,
+          "pageStart": 23,
+          "pageEnd": 23,
+          "headingPath": [
+            "2. Health and Diseases",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T22:27:07.586Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

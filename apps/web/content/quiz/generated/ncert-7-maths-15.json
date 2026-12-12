@@ -21,7 +21,7 @@
   "board": "NCERT",
   "book": "Ganita Prakash-II",
   "edition": "2025 edition (the site's Last-Modified)",
-  "generatedAt": "2026-11-02T03:06:39.778Z",
+  "generatedAt": "2026-11-07T13:23:19.351Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -2054,6 +2054,681 @@
       ],
       "edition": "2025 edition (the site's Last-Modified)",
       "generatedAt": "2026-10-31T15:30:41.444Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the value of x in the equation 2y = 60?",
+      "choices": [
+        "30",
+        "60",
+        "120",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation 2y = 60 means that 2 times y equals 60. Dividing both sides of the equation by 2 gives y = 30. The other options are incorrect because they do not satisfy the equation. 60 would give 120, 120 would give 240, and 15 would give 30, none of which equal 60.",
+      "checkExpr": "60/2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण 2y = 60 में x का मान क्या है?",
+          "choices": [
+            "30",
+            "60",
+            "120",
+            "15"
+          ],
+          "solution": "समीकरण 2y = 60 का अर्थ है कि 2 बार y बराबर 60 है। समीकरण के दोनों पक्षों को 2 से विभाजित करने पर y = 30 प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे समीकरण को संतुष्ट नहीं करते हैं। 60 द्वारा 120 प्राप्त होता है, 120 द्वारा 240 प्राप्त होता है, और 15 द्वारा 30 प्राप्त होता है, जिनमें से कोई भी 60 के बराबर नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण 2y = 60 मध्ये x ची किंमत किती आहे?",
+          "choices": [
+            "30",
+            "60",
+            "120",
+            "15"
+          ],
+          "solution": "समीकरण 2y = 60 म्हणजे 2 च्या गुणाकाराने y ची किंमत 60 आहे. समीकरणाच्या दोन्ही बाजूंना 2 ने भागल्यास y = 30 मिळते. इतर विकल्प चुकीचे आहेत कारण ते समीकरण निर्भावी करत नाहीत. 60 असल्यास 120 मिळतो, 120 असल्यास 240 मिळतो आणि 15 असल्यास 30 मिळतो, जे कोणतेही 60 च्या बरोबर नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not divide and gives the original value of the right-hand side of the equation",
+        "multiplies 2 by 30 and gives the product",
+        "adds 15 to 15 and gives the sum"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward, and the solution is correct. The correct answer is 30, and the author's reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.3 Mind the Mistake, Mend the Mistake"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the price of one horse if 300 + 6x = 10x - 100?",
+      "choices": [
+        "₹50",
+        "₹75",
+        "₹100",
+        "₹125"
+      ],
+      "answerIndex": 2,
+      "solution": "The equation 300 + 6x = 10x - 100 can be simplified by moving like terms to one side. Subtracting 6x from both sides gives 300 = 4x - 100, and adding 100 to both sides gives 400 = 4x. Dividing by 4 gives x = 100. Therefore, the price of one horse is ₹100. The other options do not satisfy the equation when substituted.",
+      "checkExpr": "400/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक घोड़े की कीमत क्या है यदि 300 + 6x = 10x - 100 है?",
+          "choices": [
+            "₹50",
+            "₹75",
+            "₹100",
+            "₹125"
+          ],
+          "solution": "समीकरण 300 + 6x = 10x - 100 को एक ही तरफ जाने वाले पदों को ले जाकर सरल किया जा सकता है। दोनों तरफ 6x घटाने पर 300 = 4x - 100 प्राप्त होता है, और दोनों तरफ 100 जोड़ने पर 400 = 4x प्राप्त होता है। 4 से विभाजित करने पर x = 100 प्राप्त होता है। इसलिए, एक घोड़े की कीमत ₹100 है। अन्य विकल्प तब भी समीकरण को संतुष्ट नहीं करते जब उन्हें प्रतिस्थापित किया जाता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गायची किंमत किती असेल जर 300 + 6x = 10x - 100?",
+          "choices": [
+            "₹50",
+            "₹75",
+            "₹100",
+            "₹125"
+          ],
+          "solution": "समीकरण 300 + 6x = 10x - 100 ला एका बाजूला समान पद घेऊन सोपे करता येईल. दोन्ही बाजूंमधून 6x वजा करून 300 = 4x - 100 मिळते, आणि दोन्ही बाजूंमध्ये 100 जोडून 400 = 4x मिळते. 4 ने भागून x = 100 मिळते. त्यामुळे एका गायची किंमत ₹100 आहे. इतर विकल्प जेव्हा त्यांचे समीकरणात प्रतिस्थापन केले जाते तेव्हा समीकरण पूर्ण होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for equations and algebraic concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "divides 400 by 5 instead of 4",
+        "divides 400 by 5.33 instead of 4",
+        null,
+        "Student incorrectly subtracts 100 from 300 instead of adding, leading to 200 = 4x and x = 50, but then adds 75 by mistake"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and leads to the right answer. The distractors are based on plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 12,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 13,
+          "pageStart": 22,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 14,
+          "pageStart": 25,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 15,
+          "pageStart": 27,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History",
+            "SUMMARY"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the number of tiles needed for a step is 100, which equation can be used to find the step number k?",
+      "choices": [
+        "3k + 1 = 100",
+        "3k + 1 = 99",
+        "3k + 1 = 101",
+        "3k + 1 = 102"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation 3k + 1 = 100 correctly represents the relationship between the step number k and the number of tiles needed. Each step increases the tile count by 3, and the pattern starts with 1 tile. The other options have incorrect constants, which would not match the total of 100 tiles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक सीढ़ी के लिए आवश्यक टाइलों की संख्या 100 है, तो कौन-सा समीकरण कार्य क्रम संख्या k ज्ञात करने के लिए प्रयोग किया जा सकता है?",
+          "choices": [
+            "3k + 1 = 100",
+            "3k + 1 = 99",
+            "3k + 1 = 101",
+            "3k + 1 = 102"
+          ],
+          "solution": "समीकरण 3k + 1 = 100 कार्य क्रम संख्या k और आवश्यक टाइलों की संख्या के बीच संबंध को सही ढंग से दर्शाता है। प्रत्येक कदम टाइलों की संख्या को 3 से बढ़ाता है, और पैटर्न 1 टाइल से शुरू होता है। अन्य विकल्पों में गलत अचर होते हैं, जो 100 टाइलों के कुल के साथ मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका टप्प्यासाठी लागणाऱ्या टाइल्सची संख्या 100 असेल, तर कोणते समीकरण टप्पा क्रमांक k शोधण्यासाठी वापरता येईल?",
+          "choices": [
+            "3k + 1 = 100",
+            "3k + 1 = 99",
+            "3k + 1 = 101",
+            "3k + 1 = 102"
+          ],
+          "solution": "3k + 1 = 100 हे समीकरण टप्पा क्रमांक k आणि लागणाऱ्या टाइल्सच्या संख्येमधील संबंधाचे योग्य रूपात प्रतिनिधित्व करते. प्रत्येक टप्प्यात टाइल्सची संख्या 3 ने वाढते, आणि या अनुक्रमाची सुरुवात 1 टाइलमधून होते. इतर विकल्पांमध्ये अयोग्य स्थिरांक असतात, जे 100 टाइल्सच्या एकूण बेरजेशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil may mistakenly subtract 1 from 100, thinking the equation should be 3k + 1 = 99.",
+        "The pupil may mistakenly add 1 to 100, thinking the equation should be 3k + 1 = 101.",
+        "The pupil may mistakenly add 2 to 100, thinking the equation should be 3k + 1 = 102."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct equation is 3k + 1 = 100, as the passage states that 3k + 1 gives the number of tiles for step k. The other options involve incorrect adjustments to 100, which aligns with the author's explanation of common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A weighing scale has 4 kg on one side and an unknown weight on the other. If the scale is balanced, what is the value of the unknown weight?",
+      "choices": [
+        "2 kg",
+        "4 kg",
+        "6 kg",
+        "8 kg"
+      ],
+      "answerIndex": 1,
+      "solution": "The scale is balanced, which means both sides have equal weight. Since one side has 4 kg, the other side must also have 4 kg. The other options are incorrect because they do not match the weight on the known side.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक तराजू पर एक तरफ 4 किग्रा है और दूसरी तरफ अज्ञात भार है। यदि तराजू संतुलित है, तो अज्ञात भार का मान क्या है?",
+          "choices": [
+            "2 किग्रा",
+            "4 किग्रा",
+            "6 किग्रा",
+            "8 किग्रा"
+          ],
+          "solution": "तराजू संतुलित है, जिसका अर्थ है कि दोनों तरफ समान भार है। चूंकि एक तरफ 4 किग्रा है, तो दूसरी तरफ भी 4 किग्रा होना चाहिए। अन्य विकल्प गलत हैं क्योंकि वे ज्ञात तरफ के भार के बराबर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for weights and balance.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका तोल मापन उपकरणावर एका बाजूला 4 किग्रा असून दुसरीकडे अज्ञात वजन आहे. जर मापन उपकरण संतुलित असेल, तर अज्ञात वजनाचे मूल्य काय असेल?",
+          "choices": [
+            "2 किग्रा",
+            "4 किग्रा",
+            "6 किग्रा",
+            "8 किग्रा"
+          ],
+          "solution": "मापन उपकरण संतुलित असल्यामुळे, दोन्ही बाजूंवर समान वजन असते. एका बाजूला 4 किग्रा असल्यामुळे, दुसरीकडे 4 किग्रा असणे आवश्यक आहे. इतर विकल्प चुकीचे आहेत कारण ते ज्ञात बाजूवरील वजनाशी मेळ बसत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for weights and balance.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes the weight is half of the known side",
+        null,
+        "Assumes the weight is triple the known side",
+        "Assumes the weight is quadruple the known side"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is straightforward and the solution correctly identifies that the unknown weight must equal the known weight for the scale to balance. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 1,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A shopkeeper sells a book for ₹120 and gains 20%. What is the cost price of the book?",
+      "choices": [
+        "₹96",
+        "₹100",
+        "₹105",
+        "₹110"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is ₹100. If the shopkeeper gains 20%, then the selling price is 120% of the cost price. So, 120% of the cost price is ₹120. This means the cost price is ₹120 divided by 1.2, which equals ₹100. The option ₹96 is incorrect because it assumes a 20% discount instead of a 20% profit. The option ₹105 is incorrect because it assumes a different percentage. The option ₹110 is incorrect because it does not correctly apply the percentage calculation.",
+      "checkExpr": "120/1.2",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक दुकानदार एक किताब ₹120 में बेचता है और 20% लाभ कमाता है। किताब का क्रय मूल्य क्या है?",
+          "choices": [
+            "₹96",
+            "₹100",
+            "₹105",
+            "₹110"
+          ],
+          "solution": "सही उत्तर ₹100 है। यदि दुकानदार को 20% लाभ होता है, तो बिक्री मूल्य क्रय मूल्य के 120% होता है। इसलिए, क्रय मूल्य के 120% ₹120 है। इसका अर्थ है क्रय मूल्य ₹120 को 1.2 से विभाजित करने पर ₹100 होता है। ₹96 गलत है क्योंकि इसमें 20% छूट के स्थान पर 20% लाभ की धारणा है। ₹105 गलत है क्योंकि इसमें अलग-अलग प्रतिशत की धारणा है। ₹110 गलत है क्योंकि इसमें प्रतिशत की गणना सही तरीके से नहीं की गई है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, and the correct answer remains in the same position. The technical terms like 'क्रय मूल्य' (cost price), 'बिक्री मूल्य' (selling price), and 'लाभ' (profit) are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका दुकानदाराने एका पुस्तकाचे विक्री किंमत रु. 120 ठेवली आणि त्याला 20% नफा होतो. पुस्तकाची खरेदी किंमत किती आहे?",
+          "choices": [
+            "रु. 96",
+            "रु. 100",
+            "रु. 105",
+            "रु. 110"
+          ],
+          "solution": "बरोबर उत्तर रु. 100 आहे. जर दुकानदाराला 20% नफा होत असेल, तर विक्री किंमत खरेदी किंमतेच्या 120% असेल. म्हणून, खरेदी किंमतेचे 120% रु. 120 आहे. हे असे अर्थ निघते की खरेदी किंमत रु. 120 ला 1.2 ने भागल्यास रु. 100 मिळेल. रु. 96 चूक असेल कारण ते 20% डिस्काउंट मानते जेव्हा खरोखर 20% नफा असतो. रु. 105 चूक असेल कारण ते वेगळ्या शेकडा टक्क्याचा अंदाज घेते. रु. 110 चूक असेल कारण ते शेकडा टक्क्याचा गणना चुकीच्या पद्धतीने अनुसरते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "assumes a 20% discount",
+        null,
+        "uses an incorrect percentage",
+        "does not calculate the correct percentage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 16,
+          "pageStart": 28,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "tANGRAM"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the equation 4x – 4 = 24 is solved, what is the value of x?",
+      "choices": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answerIndex": 0,
+      "solution": "To solve the equation 4x – 4 = 24, add 4 to both sides to get 4x = 28. Then divide by 4 to get x = 7. The other options are incorrect because they do not follow the correct steps of solving the equation. A pupil might forget to add 4 to both sides or divide incorrectly.",
+      "checkExpr": "(24+4)/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि समीकरण 4x – 4 = 24 को हल किया जाए, तो x का मान क्या होगा?",
+          "choices": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "solution": "समीकरण 4x – 4 = 24 को हल करने के लिए दोनों ओर 4 जोड़ें ताकि 4x = 28 प्राप्त हो जाए। फिर 4 से भाग दें ताकि x = 7 प्राप्त हो जाए। अन्य विकल्प गलत हैं क्योंकि वे समीकरण के सही हल के चरणों का अनुसरण नहीं करते। एक छात्र दोनों ओर 4 जोड़ना भूल सकता है या गलती से भाग दे सकता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण 4x – 4 = 24 विस्तारल्यास x ची किंमत काय असेल?",
+          "choices": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "solution": "समीकरण 4x – 4 = 24 सोडवण्यासाठी, दोन्ही बाजूंमध्ये 4 जोडा जेणेकरून 4x = 28 मिळेल. नंतर 4 ने भागा जेणेकरून x = 7 मिळेल. इतर विकल्प चुकीचे आहेत कारण ते समीकरण सोडविण्याच्या योग्य पायांचे अनुसरण करत नाहीत. एका विद्यार्थीला दोन्ही बाजूंमध्ये 4 जोडण्याची विसंगती किंवा चुकीचा भागाकार करण्याची विसंगती होऊ शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil may forget to add 4 to both sides and directly divide 24 by 4, getting 6.",
+        "The pupil may add 4 to 24 incorrectly, getting 28, and then divide by 4 to get 7, but may think the answer is 8.",
+        "The pupil may subtract 4 from 24 and divide by 4, getting 5, which is incorrect."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and the correct answer is 7. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 6,
+          "pageStart": 11,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 7,
+          "pageStart": 13,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 8,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If 4k + 1 = 13, what is the value of 4k?",
+      "choices": [
+        "12",
+        "13",
+        "4",
+        "1"
+      ],
+      "answerIndex": 0,
+      "solution": "From the equation 4k + 1 = 13, we subtract 1 from both sides to get 4k = 12. The other options do not result from this step.",
+      "checkExpr": "13-1",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4k + 1 = 13, तो 4k का मान क्या है?",
+          "choices": [
+            "12",
+            "13",
+            "4",
+            "1"
+          ],
+          "solution": "समीकरण 4k + 1 = 13 से, हम दोनों ओर से 1 घटाते हैं ताकि 4k = 12 प्राप्त हो। अन्य विकल्प इस चरण से प्राप्त नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4k + 1 = 13 असल्यास 4k ची किंमत किती आहे?",
+          "choices": [
+            "12",
+            "13",
+            "4",
+            "1"
+          ],
+          "solution": "समीकरण 4k + 1 = 13 मधून, आम्ही दोन्ही बाजूंमधून 1 वजा करून 4k = 12 मिळवतो. इतर विकल्प ह्या टप्प्यावरून मिळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes that the value of 4k is the same as the value of the entire expression 4k + 1",
+        "Chooses the original equation's right-hand side",
+        "Chooses the coefficient instead of the result of the subtraction"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and straightforward. Subtracting 1 from both sides of the equation 4k + 1 = 13 gives 4k = 12, making option 0 the correct answer. The author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.2 Solving Equations Systematically"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 10,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.3 Mind the Mistake, Mend the Mistake"
+          ]
+        },
+        {
+          "document": "ncert/7/mathematics/gegp207.pdf",
+          "ordinal": 11,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 7: Finding the Unknown",
+            "7.4 A Pinch of History"
+          ]
+        }
+      ],
+      "edition": "2025 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-07T13:23:19.351Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

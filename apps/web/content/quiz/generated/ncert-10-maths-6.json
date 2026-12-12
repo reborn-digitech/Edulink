@@ -863,6 +863,551 @@
       "generatedAt": "2026-10-22T17:42:51.263Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If two triangles have their corresponding angles equal, what can be said about their corresponding sides?",
+      "choices": [
+        "They are not proportional",
+        "They are proportional",
+        "They are perpendicular",
+        "They are parallel"
+      ],
+      "answerIndex": 1,
+      "solution": "According to Theorem 6.3, if the corresponding angles of two triangles are equal, their corresponding sides are in the same ratio, meaning they are proportional. The other options are incorrect because they contradict the theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दो त्रिभुजों के संगत कोण बराबर हों, तो उनकी संगत भुजाओं के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "वे समानुपाती नहीं हैं",
+            "वे समानुपाती हैं",
+            "वे लंबवत हैं",
+            "वे समांतर हैं"
+          ],
+          "solution": "थ्योरम 6.3 के अनुसार, यदि दो त्रिभुजों के संगत कोण बराबर हों, तो उनकी संगत भुजाएं एक ही अनुपात में होती हैं, जिसका अर्थ है कि वे समानुपाती होती हैं। अन्य विकल्प गलत हैं क्योंकि वे थ्योरम के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and maintains the correct answer and distractors. Technical terms like 'समानुपाती' (proportional) are appropriately used as per standard Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दोन त्रिकोणांचे संगत कोन एकरूप असतील, तर त्यांच्या संगत बाजूंबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "त्या अनुपाती नाहीत",
+            "त्या अनुपाती आहेत",
+            "त्या लंब आहेत",
+            "त्या समांतर आहेत"
+          ],
+          "solution": "उदाहरण 6.3 नुसार, जर दोन त्रिकोणांचे संगत कोन एकरूप असतील, तर त्यांच्या संगत बाजू एकाच अनुपातात असतात, म्हणजेच अनुपाती असतात. इतर विकल्प चुकीचे आहेत कारण ते उदाहरणाशी विरोधाभास आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that sides are not proportional",
+        null,
+        "Confuses perpendicular with proportional",
+        "Confuses parallel with proportional"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly applies Theorem 6.3, which states that if two triangles have equal corresponding angles, their sides are proportional. The distractors reflect common misconceptions about the relationship between angles and side lengths.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If one angle of a triangle is equal to one angle of another triangle and the sides including these angles are in the same ratio, what can be concluded about the triangles?",
+      "choices": [
+        "They are congruent",
+        "They are not similar",
+        "They are similar",
+        "Their perimeters are equal"
+      ],
+      "answerIndex": 2,
+      "solution": "This is the SAS similarity criterion. If one angle of a triangle is equal to one angle of another triangle and the sides including these angles are in the same ratio, the triangles are similar. The other options either contradict the given condition or make assumptions not supported by the information provided.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक त्रिभुज का एक कोण दूसरे त्रिभुज के एक कोण के बराबर हो और इन कोणों के सम्मुख भुजाएं एक ही अनुपात में हों, तो त्रिभुजों के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "वे सर्वांगसम हैं",
+            "वे समरूप नहीं हैं",
+            "वे समरूप हैं",
+            "उनके परिमाप बराबर हैं"
+          ],
+          "solution": "यह SAS समरूपता नियम है। यदि एक त्रिभुज का एक कोण दूसरे त्रिभुज के एक कोण के बराबर हो और इन कोणों के सम्मुख भुजाएं एक ही अनुपात में हों, तो त्रिभुज समरूप होते हैं। अन्य विकल्प दी गई शर्त के विरोधी हो सकते हैं या जानकारी के आधार पर अनुमान लगा सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका त्रिकोणाचा एक कोन दुसऱ्या त्रिकोणाच्या एका कोनाशी समान असेल आणि या कोनांमध्ये असलेल्या बाजू एकाच गुणोत्तरात असतील, तर त्रिकोणांबद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ते सर्वसम आहेत",
+            "ते समरूप नाहीत",
+            "ते समरूप आहेत",
+            "त्यांचे परिमाण समान आहेत"
+          ],
+          "solution": "हे एका बाजू-कोन-बाजू (SAS) समरूपतेचे नियम आहे. जर एका त्रिकोणाचा एक कोन दुसऱ्या त्रिकोणाच्या एका कोनाशी समान असेल आणि या कोनांमध्ये असलेल्या बाजू एकाच गुणोत्तरात असतील, तर त्रिकोण समरूप असतात. इतर विकल्प दिलेल्या अटीशी विरोधाभास करतात किंवा माहितीच्या आधारावर नसलेल्या असंमतींवर आधारित असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses similarity with congruence.",
+        "Incorrectly assumes that the triangles are not similar.",
+        null,
+        "Student confuses proportionality with equality of all measurements"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly applies the SAS similarity criterion. The correct answer is 2, and the author's reasoning aligns with the mathematical principle.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 13,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 6: Triangles",
+            "A N"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In two similar triangles, what condition must the corresponding angles satisfy?",
+      "choices": [
+        "They must be different",
+        "They must be in the same ratio",
+        "They must be equal",
+        "They must be in a different ratio"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is that the corresponding angles must be equal. This is a fundamental property of similar triangles, as similarity requires both corresponding angles to be equal and corresponding sides to be in the same ratio. The other options are incorrect because they contradict the definition of similar triangles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो समरूप त्रिभुजों में, संगत कोण किस शर्त को पूरा करने चाहिए?",
+          "choices": [
+            "वे अलग-अलग होने चाहिए",
+            "वे एक ही अनुपात में होने चाहिए",
+            "वे समान होने चाहिए",
+            "वे अलग-अलग अनुपात में होने चाहिए"
+          ],
+          "solution": "सही उत्तर यह है कि संगत कोण समान होने चाहिए। यह समरूप त्रिभुजों के एक मूलभूत गुण है, क्योंकि समरूपता की परिभाषा के अनुसार दोनों संगत कोण समान होते हैं और संगत भुजाएं एक ही अनुपात में होती हैं। अन्य विकल्प गलत हैं क्योंकि वे समरूप त्रिभुजों की परिभाषा के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन समरूप त्रिकोणांमध्ये, संगत कोन काय अट पूर्ण करावी लागते?",
+          "choices": [
+            "ते वेगळे असावे",
+            "ते एकसारख्या गुणोत्तरात असावे",
+            "ते समान असावे",
+            "ते वेगळ्या गुणोत्तरात असावे"
+          ],
+          "solution": "बरोबर उत्तर म्हणजे संगत कोन समान असावेत. हे समरूप त्रिकोणांच्या मूलभूत गुणधर्माचे वर्णन करते, कारण समरूपतेमुळे संगत कोन समान असतात आणि संगत बाजू एकसारख्या गुणोत्तरात असतात. इतर विकल्प चुकीचे आहेत कारण ते समरूप त्रिकोणांच्या व्याख्येशी विरोधाभास आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes that corresponding angles are different in similar triangles",
+        "Misunderstands the definition of similar triangles, thinking the angles must be in the same ratio instead of being equal, which is not a condition for similarity",
+        null,
+        "Confuses the condition for similarity with a varying ratio instead of a constant one"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed, and the correct answer is clearly 2. The author's solution and reasoning are accurate and align with the definition of similar triangles.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a triangle, if a line is drawn parallel to one side, intersecting the other two sides, then the other two sides are divided in the same ratio. Which theorem describes this concept?",
+      "choices": [
+        "Pythagoras Theorem",
+        "Basic Proportionality Theorem",
+        "Angle Bisector Theorem",
+        "Midpoint Theorem"
+      ],
+      "answerIndex": 1,
+      "solution": "The Basic Proportionality Theorem states that if a line is drawn parallel to one side of a triangle and intersects the other two sides, those sides are divided in the same ratio. This directly matches the described scenario. Pythagoras Theorem relates to right-angled triangles and the relationship between their sides, the Angle Bisector Theorem involves the division of a side by an angle bisector, and the Midpoint Theorem concerns the line segment joining midpoints of two sides.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, यदि एक रेखा एक भुजा के समांतर खींची जाती है, जो अन्य दो भुजाओं को काटती है, तो अन्य दो भुजाएं एक ही अनुपात में विभाजित हो जाती हैं। इस अवधारणा को कौन-सा प्रमेय वर्णित करता है?",
+          "choices": [
+            "पाइथागोरस प्रमेय",
+            "आधारभूत समानुपातिकता प्रमेय",
+            "कोण समद्विभाजक प्रमेय",
+            "मध्यबिंदु प्रमेय"
+          ],
+          "solution": "आधारभूत समानुपातिकता प्रमेय कहता है कि यदि एक त्रिभुज की एक भुजा के समांतर एक रेखा खींची जाती है और अन्य दो भुजाओं को काटती है, तो उन भुजाओं को एक ही अनुपात में विभाजित किया जाता है। यह सीधे वर्णित परिस्थिति के साथ मेल खाता है। पाइथागोरस प्रमेय समकोण त्रिभुजों और उनकी भुजाओं के बीच संबंध से संबंधित है, कोण समद्विभाजक प्रमेय एक भुजा के विभाजन के साथ संबंधित है जो कोण समद्विभाजक द्वारा किया जाता है, और मध्यबिंदु प्रमेय दो भुजाओं के मध्यबिंदुओं को जोड़ने वाले रेखाखंड के साथ संबंधित है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All technical terms are correctly translated using standard Hindi mathematical vocabulary.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात जर एका बाजूला समांतर एका रेषा काढली जाते आणि इतर दोन बाजूंना छेदते, तर इतर दोन बाजू एकाच गुणोत्तरात विभाजित होतात. हा अवधारणा कोणता सिद्धांत वर्णन करतो?",
+          "choices": [
+            "पायथागोरसचा सिद्धांत",
+            "आधारभूत अनुपात सिद्धांत",
+            "कोन दुभाजक सिद्धांत",
+            "मध्यबिंदू सिद्धांत"
+          ],
+          "solution": "आधारभूत अनुपात सिद्धांत सांगतो की जर त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते आणि इतर दोन बाजूंना छेदते, तर त्या बाजू एकाच गुणोत्तरात विभाजित होतात. हे वर्णनातील परिस्थितीशी थेट मेळ खाते. पायथागोरसचा सिद्धांत समकोन त्रिकोणांच्या बाजूंमधील संबंधाशी संबंधित असतो, कोन दुभाजक सिद्धांत एका बाजूच्या विभाजनाशी संबंधित असतो आणि मध्यबिंदू सिद्धांत दोन बाजूंच्या मध्यबिंदूंना जोडणारी रेषा वर्णन करतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the Basic Proportionality Theorem with Pythagoras Theorem",
+        null,
+        "Students often confuse the theorem about parallel lines with the theorem about angle bisectors dividing opposite sides proportionally.",
+        "Confuses the Basic Proportionality Theorem with the Angle Bisector Theorem"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question correctly identifies the Basic Proportionality Theorem as the correct answer. The reasoning provided by the author aligns with standard mathematical knowledge, and the misconceptions listed for the distractors are plausible student errors.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 9,
+          "pageStart": 18,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 10,
+          "pageStart": 20,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 11,
+          "pageStart": 23,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 12,
+          "pageStart": 25,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In a triangle, a line is drawn parallel to one side, intersecting the other two sides. What can be said about the segments created on those sides?",
+      "choices": [
+        "They are equal in length",
+        "They are perpendicular to each other",
+        "They are in the same ratio",
+        "They are not related"
+      ],
+      "answerIndex": 2,
+      "solution": "According to Theorem 6.1, if a line is drawn parallel to one side of a triangle and intersects the other two sides, then the other two sides are divided in the same ratio. The other options are incorrect because they contradict the theorem.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक त्रिभुज में, एक रेखा एक भुजा के समांतर खींची जाती है, जो अन्य दो भुजाओं को काटती है। उन भुजाओं पर बने खंडों के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "उनकी लंबाई समान होती है",
+            "वे एक दूसरे के लंबवत होते हैं",
+            "वे एक ही अनुपात में होते हैं",
+            "वे एक दूसरे से संबंधित नहीं होते"
+          ],
+          "solution": "थ्योरम 6.1 के अनुसार, यदि एक त्रिभुज की एक भुजा के समांतर एक रेखा खींची जाती है और अन्य दो भुजाओं को काटती है, तो अन्य दो भुजाएं एक ही अनुपात में विभाजित हो जाती हैं। अन्य विकल्प गलत हैं क्योंकि वे थ्योरम के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणात एका बाजूला समांतर एका रेषा काढली जाते आणि इतर दोन बाजूंना छेदते. त्या बाजूंवर तयार झालेल्या खंडांबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "त्यांची लांबी समान असते",
+            "त्यांची एकमेकांना लंब असते",
+            "त्यांची एकाच गुणोत्तरात असते",
+            "त्यांचा कोणताही संबंध नसतो"
+          ],
+          "solution": "उदाहरण 6.1 नुसार, जर त्रिकोणाच्या एका बाजूला समांतर रेषा काढली जाते आणि इतर दोन बाजूंना छेदते, तर इतर दोन बाजू एकाच गुणोत्तरात विभाजित होतात. इतर विकल्प चुकीचे आहेत कारण ते उदाहरणाशी विरोधात आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly assumes the segments are equal",
+        "Confuses perpendicular with same ratio",
+        null,
+        "Incorrectly assumes no relation between the segments"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-posed and the solution correctly identifies the correct answer based on the basic proportionality theorem. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 7,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 8,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 6: Triangles"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In triangle ABC, D and E are points on AB and AC respectively such that AD/AB = AE/AC. What can be concluded about the line DE?",
+      "choices": [
+        "It is parallel to BC",
+        "It is perpendicular to BC",
+        "It is equal in length to BC",
+        "It is not related to BC"
+      ],
+      "answerIndex": 0,
+      "solution": "If AD/AB = AE/AC, then by the converse of the basic proportionality theorem, DE is parallel to BC. The other options are incorrect as they either contradict the given condition or make unsupported assumptions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिभुज ABC में, D और E क्रमशः AB और AC पर बिंदु हैं जैसे कि AD/AB = AE/AC। DE के बारे में क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "यह BC के समांतर है",
+            "यह BC के लंबवत है",
+            "यह BC के बराबर लंबाई में है",
+            "यह BC से संबंधित नहीं है"
+          ],
+          "solution": "यदि AD/AB = AE/AC, तो आधारभूत आनुपातिकता प्रमेय के विलोम के अनुसार, DE, BC के समांतर है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए शर्त के विरोध करते हैं या असमर्थित अनुमान लगाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोण ABC मध्ये, D आणि E हे AB आणि AC वरील बिंदू आहेत जेणेकरून AD/AB = AE/AC. रेख DE बद्दल काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "तो BC ला समांतर आहे",
+            "तो BC ला लंब आहे",
+            "तो BC एवढा लांब आहे",
+            "तो BC शी संबंधित नाही"
+          ],
+          "solution": "जर AD/AB = AE/AC, तर आधारभूत अनुपाताच्या व्यस्त प्रमेयानुसार, DE, BC ला समांतर आहे. इतर विकल्प चुकीचे आहेत कारण ते दिलेल्या अटीला विरोध करतात किंवा अस्तित्वाशिवाय असंबंधित असलेल्या अनुमानांवर आधारित आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Incorrectly assumes DE is perpendicular to BC.",
+        "Assumes DE is equal in length to BC without justification.",
+        "Ignores the proportionality and relation to BC."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the converse of the basic proportionality theorem. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh106.pdf",
+          "ordinal": 13,
+          "pageStart": 26,
+          "pageEnd": 26,
+          "headingPath": [
+            "Chapter 6: Triangles",
+            "A N"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T19:52:05.402Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

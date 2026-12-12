@@ -1033,6 +1033,291 @@
       "generatedAt": "2026-10-23T00:10:23.449Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the distance the ship travels from Mumbai to Cochin port?",
+      "choices": [
+        "2,700 km",
+        "1,083 km",
+        "1,617 km",
+        "1,000 km"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 1,083 km because it represents the direct distance between Mumbai and Cochin port. The other options are incorrect as they do not match the actual measured distance between the two locations. Some may represent total or remaining distances, but they are not the accurate distance traveled.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मुंबई से कोचीन बंदरगाह तक जहाज कितनी दूरी तय करता है?",
+          "choices": [
+            "2,700 किमी",
+            "1,083 किमी",
+            "1,617 किमी",
+            "1,000 किमी"
+          ],
+          "solution": "सही उत्तर 1,083 किमी है क्योंकि यह मुंबई और कोचीन बंदरगाह के बीच सीधी दूरी का प्रतिनिधित्व करता है। अन्य विकल्प गलत हैं क्योंकि वे दोनों स्थानों के बीच वास्तविक मापी गई दूरी के बराबर नहीं हैं। कुछ विकल्प कुल या शेष दूरी का प्रतिनिधित्व कर सकते हैं, लेकिन वे यात्रा की सटीक दूरी नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मुंबई ते कोची बंदरापर्यंत जहाजाचा अंतर किती आहे?",
+          "choices": [
+            "2,700 किमी",
+            "1,083 किमी",
+            "1,617 किमी",
+            "1,000 किमी"
+          ],
+          "solution": "बरोबर उत्तर 1,083 किमी आहे कारण हे मुंबई आणि कोची बंदर दरम्यानचे थेट अंतर दर्शवते. इतर विकल्प चुकीचे आहेत कारण ते दोन ठिकाणांमधील खरोखर बरोबर अंतराशी जुळत नाहीत. काही विकल्प एकूण किंवा उरलेल्या अंतराचे दर्शवत असतील, परंतु ते खरोखर जहाजाने प्रवास केलेल्या अंतराचे नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains in the same position (option 2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the total distance with the distance to Cochin",
+        null,
+        "Confuses the remaining distance with the distance to Cochin",
+        "Confuses the distance to Cochin with a rounded number"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1,083 km as stated in the passage. The other options represent common misconceptions about total or remaining distances, or rounding.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 3,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 4,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 5,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:58:30.637Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If 46 + 21 = 67, what is 67 - 21?",
+      "choices": [
+        "21",
+        "46",
+        "67",
+        "25"
+      ],
+      "answerIndex": 1,
+      "solution": "If 46 + 21 = 67, then 67 - 21 = 46. This is the inverse operation of addition. The other options are either the numbers in the original equation or incorrect subtraction.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 46 + 21 = 67, तो 67 - 21 क्या है?",
+          "choices": [
+            "21",
+            "46",
+            "67",
+            "25"
+          ],
+          "solution": "यदि 46 + 21 = 67, तो 67 - 21 = 46। यह जोड़ का विलोम क्रिया है। अन्य विकल्प मूल समीकरण में संख्याएँ हैं या गलत घटाव है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "46 + 21 = 67 असल्यास 67 - 21 किती?",
+          "choices": [
+            "21",
+            "46",
+            "67",
+            "25"
+          ],
+          "solution": "46 + 21 = 67 असल्यास 67 - 21 = 46. हे बेरीजचे विलोम क्रियाकलाप आहे. इतर विकल्प मूळ समीकरणातील संख्या किंवा चुकीची बेरीज आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses the number being subtracted",
+        null,
+        "chooses the other addend",
+        "chooses the sum"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The question tests understanding of inverse operations, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:58:30.637Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A minibus has 18 l of fuel and after refuelling shows 65 l. How much fuel was filled?",
+      "choices": [
+        "18 l",
+        "65 l",
+        "47 l",
+        "83 l"
+      ],
+      "answerIndex": 2,
+      "solution": "The fuel filled is 65 l - 18 l = 47 l. Subtracting the initial quantity from the final gives the correct answer. The other options are either the initial or final quantity or an incorrect subtraction.",
+      "checkExpr": "65-18",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक मिनीबस में 18 लीटर ईंधन है और भरने के बाद 65 लीटर दिखाता है। कितना ईंधन भरा गया?",
+          "choices": [
+            "18 लीटर",
+            "65 लीटर",
+            "47 लीटर",
+            "83 लीटर"
+          ],
+          "solution": "भरा गया ईंधन 65 लीटर - 18 लीटर = 47 लीटर है। अंतिम मात्रा में से प्रारंभिक मात्रा को घटाने से सही उत्तर प्राप्त होता है। अन्य विकल्प या तो प्रारंभिक या अंतिम मात्रा हैं या गलत घटाव है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for a textbook context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका मिनीबसमध्ये 18 लीटर इंधन असते आणि पुन्हा भरल्यानंतर 65 लीटर दाखवते. किती इंधन भरले गेले?",
+          "choices": [
+            "18 लीटर",
+            "65 लीटर",
+            "47 लीटर",
+            "83 लीटर"
+          ],
+          "solution": "भरलेले इंधन 65 लीटर - 18 लीटर = 47 लीटर आहे. अंतिम मात्रा मधून प्रारंभिक मात्रा वजा करणे योग्य उत्तर देते. इतर विकल्प प्रारंभिक किंवा अंतिम मात्रा असतात किंवा अयोग्य वजा करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'लीटर' for 'liters'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "chooses the initial quantity",
+        "chooses the final quantity",
+        null,
+        "adds instead of subtracting"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct: 65 l - 18 l = 47 l. The reasoning for the distractors is also valid, as they represent common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm104.pdf",
+          "ordinal": 2,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: We the Travellers—II"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T22:58:30.637Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

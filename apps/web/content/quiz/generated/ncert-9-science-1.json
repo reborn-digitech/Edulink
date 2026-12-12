@@ -1579,6 +1579,463 @@
       "generatedAt": "2026-10-19T15:28:30.040Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the main purpose of using standard units in science?",
+      "choices": [
+        "To make measurements more complicated",
+        "To avoid confusion and ensure fairness",
+        "To increase the number of units used",
+        "To make calculations slower"
+      ],
+      "answerIndex": 1,
+      "solution": "Standard units are used to avoid confusion and ensure fairness in measurements. This allows scientific results to be compared across different places and situations. The other options contradict the purpose of standard units.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "विज्ञान में मानक इकाइयों का उपयोग करने का मुख्य उद्देश्य क्या है?",
+          "choices": [
+            "मापन को अधिक कठिन बनाना",
+            "भ्रम बचाना और न्यायसंगतता सुनिश्चित करना",
+            "उपयोग की इकाइयों की संख्या बढ़ाना",
+            "गणना को धीमा करना"
+          ],
+          "solution": "मानक इकाइयाँ भ्रम बचाने और मापन में न्यायसंगतता सुनिश्चित करने के लिए उपयोग की जाती हैं। इससे विज्ञान के परिणामों की विभिन्न स्थानों और स्थितियों में तुलना की जा सकती है। अन्य विकल्प मानक इकाइयों के उद्देश्य के विरोधी हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "विज्ञानात मानक एककांचा वापर करण्याचा मुख्य उद्देश काय आहे?",
+          "choices": [
+            "मोजमाप अधिक कठीण करणे",
+            "गोंधळ टाळणे आणि न्याय्यता खात्री करणे",
+            "वापरलेल्या एककांची संख्या वाढवणे",
+            "गणना धीमी करणे"
+          ],
+          "solution": "मानक एककांचा वापर गोंधळ टाळणे आणि मोजमापात न्याय्यता खात्री करण्यासाठी केला जातो. हे वैज्ञानिक निष्कर्ष विविध जागा आणि परिस्थितींमध्ये तुलना करण्यासाठी परवानगी देते. इतर विकल्प मानक एककांच्या उद्देशाशी विरोधी आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Marathi-medium science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "believes standard units complicate things",
+        null,
+        "does not understand the need for consistency",
+        "thinks more units are better"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as standard units are used to avoid confusion and ensure fairness. The author's reasoning for the wrong options reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:29:17.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In the example of a cricket shot, what detail would be important to include in a simple model?",
+      "choices": [
+        "The brand of the bat",
+        "The colour of the ball",
+        "The mass of the ball",
+        "The amount of grass on the field"
+      ],
+      "answerIndex": 2,
+      "solution": "The mass of the ball is important because it influences the motion and trajectory when hit. Other details, like the brand of the bat or the colour of the ball, do not affect the basic physics of the shot. The amount of grass on the field also has minimal impact on a simple model of the ball's movement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्रिकेट के एक शॉट के उदाहरण में, एक सरल मॉडल में कौन सा विवरण शामिल करना महत्वपूर्ण होगा?",
+          "choices": [
+            "बैट का ब्रांड",
+            "गेंद का रंग",
+            "गेंद का द्रव्यमान",
+            "मैदान पर घास की मात्रा"
+          ],
+          "solution": "गेंद का द्रव्यमान महत्वपूर्ण है क्योंकि यह बल लगाने पर गति और पथ को प्रभावित करता है। अन्य विवरण, जैसे बैट का ब्रांड या गेंद का रंग, शॉट के मूल भौतिकी पर प्रभाव नहीं डालते। मैदान पर घास की मात्रा भी गेंद के गति के एक सरल मॉडल पर न्यूनतम प्रभाव डालती है।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains option 2.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "क्रिकेट शॉटच्या उदाहरणात, सोपा मॉडेल तयार करताना कोणती विवरण महत्वाचे असेल?",
+          "choices": [
+            "बॅटची ब्रँड",
+            "गोल्फ बॉलचा रंग",
+            "बॉलचा द्रव्यमान",
+            "मैदानावरील घासाची प्रमाण"
+          ],
+          "solution": "बॉलचा द्रव्यमान महत्वाचा असतो कारण तो बाउंस आणि मार्गावर प्रभाव टाकतो. बॅटची ब्रँड किंवा बॉलचा रंग शॉटच्या मूळ भौतिकीवर प्रभाव टाकत नाहीत. मैदानावरील घासाची प्रमाण सोप्या मॉडेलमध्ये थोडाच प्रभाव असतो.",
+          "imageAlt": null,
+          "critique": "The term 'गोल्फ बॉल' (golf ball) is incorrect in Marathi translation; it should be 'क्रिकेट बॉल' (cricket ball). This affects the meaning of option (2).",
+          "flag": "translation critique: terms not the board's"
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Focuses on irrelevant details like the brand of the bat",
+        "Chooses a detail that has no impact on the model's purpose",
+        null,
+        "Confuses the importance of the ball's colour with its physical properties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (the mass of the ball) because it directly affects the physics of the shot, such as whether the ball crosses the boundary. The other options are irrelevant or based on misconceptions about what constitutes important physical properties in a model.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:29:17.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student measured the mass of an object in pounds instead of kilograms. What is the likely outcome?",
+      "choices": [
+        "The measurement will be more accurate",
+        "The measurement will be incorrect",
+        "The measurement will be easier to understand",
+        "The measurement will not matter"
+      ],
+      "answerIndex": 1,
+      "solution": "The measurement will be incorrect because pounds and kilograms are different units of mass. Using the wrong unit leads to errors in measurement. The other options do not account for the impact of unit conversion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने एक वस्तु के द्रव्यमान को किलोग्राम के बजाय पाउंड में मापा। संभावित परिणाम क्या होगा?",
+          "choices": [
+            "मापन अधिक सटीक होगा",
+            "मापन गलत होगा",
+            "मापन को समझना आसान होगा",
+            "मापन का महत्व नहीं होगा"
+          ],
+          "solution": "मापन गलत होगा क्योंकि पाउंड और किलोग्राम द्रव्यमान के अलग-अलग इकाई हैं। गलत इकाई का उपयोग मापन में त्रुटियों के कारण होता है। अन्य विकल्प इकाई परिवर्तन के प्रभाव को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and technical terms. The correct answer remains in the same position, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने एखाद्या वस्तूच्या द्रव्यमानाचे लिंग बजावून किलोग्रॅमऐवजी उतारले. काय शक्य निकाल असू शकतो?",
+          "choices": [
+            "मोजमाप अधिक अचूक होईल",
+            "मोजमाप चुकीचे राहील",
+            "मोजमाप समजूतदार होईल",
+            "मोजमाप महत्त्वाचा नसेल"
+          ],
+          "solution": "मोजमाप चुकीचे राहील कारण लिंग आणि किलोग्रॅम हे द्रव्यमानाचे वेगवेगळे एकक आहेत. चुकीचे एकक वापरल्यामुळे मोजमापात चूक होते. इतर विकल्प मोजमापाच्या एकक रूपांतराचा परिणाम लक्षात घेत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks different units are equally valid",
+        null,
+        "does not understand the importance of unit consistency",
+        "believes unit choice does not affect results"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as using the wrong unit (pounds instead of kilograms) will result in an incorrect measurement. The author's reasoning is sound and aligns with the correct understanding of unit conversion.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 4,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:29:17.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following best explains why masks are effective in preventing the spread of viruses?",
+      "choices": [
+        "They block all air from passing through",
+        "They rely on electrostatic attraction to trap particles",
+        "They change the temperature of the air",
+        "They filter out only large droplets, not small particles"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct option is right because many masks are designed with layers that use electrostatic attraction to capture small particles, including viruses. The other options are incorrect because masks do not block all air, do not change air temperature, and do not only filter large droplets but also can trap smaller particles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा वायरस के प्रसार को रोकने में मास्क की प्रभावशीलता की बेस्ट व्याख्या करता है?",
+          "choices": [
+            "वे सभी हवा के पार होने को रोकते हैं",
+            "वे कणों को अपने आकर्षण द्वारा रोकते हैं",
+            "वे हवा के तापमान को बदल देते हैं",
+            "वे केवल बड़े बूंदों को फ़िल्टर करते हैं, छोटे कणों को नहीं"
+          ],
+          "solution": "सही विकल्प इसलिए है क्योंकि कई मास्क की परतें होती हैं जो छोटे कणों, जैसे वायरस को अपने आकर्षण द्वारा रोकती हैं। अन्य विकल्प गलत हैं क्योंकि मास्क सभी हवा को रोकते नहीं हैं, हवा के तापमान को नहीं बदलते हैं और बड़ी बूंदों को ही फ़िल्टर नहीं करते हैं बल्कि छोटे कणों को भी रोक सकते हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately reflects the original meaning, technical terms are appropriate for Hindi-medium curriculum, and the correct answer remains in the same position.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते विषाणूंच्या पसरण्याच्या रोखण्यासाठी मास्कच्या प्रभावीतेचे सर्वात चांगले स्पष्टीकरण आहे?",
+          "choices": [
+            "ते सर्व हवा एकत्र रोखतात",
+            "ते कणांना जास्तीत जास्त विद्युत स्थैतिक आकर्षणावर अवलंबून असतात",
+            "ते हवेच्या तापमानात बदल करतात",
+            "ते फक्त मोठ्या थुंकी फिल्टर करतात, छोट्या कणांना नाही"
+          ],
+          "solution": "हे बरोबर विकल्प आहे कारण बर्याच मास्क लेयर असतात ज्यामुळे छोट्या कणांच्या (विषाणूंच्या) जास्तीत जास्त विद्युत स्थैतिक आकर्षणाद्वारे अडवले जाते. इतर विकल्प चुकीचे आहेत कारण मास्क सर्व हवा बंद करत नाहीत, हवेच्या तापमानात बदल करत नाहीत आणि फक्त मोठ्या थुंकी फिल्टर करत नाहीत तर छोट्या कणांना देखील अडवू शकतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands how masks function",
+        null,
+        "Incorrectly assumes masks block all air",
+        "Belief that masks only block large droplets and not airborne viruses"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as electrostatic attraction is a known mechanism in some mask materials. The other options represent common misconceptions about mask function.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:29:17.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "In the example of riding a bicycle from school to home, which detail would be useful to ignore for a simple model?",
+      "choices": [
+        "The distance of the route",
+        "The speed of the rider",
+        "The weather conditions",
+        "The time of day"
+      ],
+      "answerIndex": 2,
+      "solution": "The weather conditions can be ignored because they do not directly affect the basic model of the bicycle ride's distance or time. The other details, such as distance, speed, and time of day, are more directly related to the motion and timing of the ride. Including weather would add unnecessary complexity without improving the model's simplicity or accuracy.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बस विद्यालय से घर तक साइकिल चलाने के उदाहरण में, सरल मॉडल के लिए कौन सा विवरण अनदेखा करने लायक होगा?",
+          "choices": [
+            "मार्ग की दूरी",
+            "सवार की गति",
+            "जलवायु की स्थिति",
+            "दिन का समय"
+          ],
+          "solution": "जलवायु की स्थिति को अनदेखा किया जा सकता है क्योंकि यह साइकिल चलाने के मूल मॉडल के दूरी या समय पर सीधा प्रभाव नहीं डालता। अन्य विवरण, जैसे दूरी, गति और दिन का समय, चलाने के गति और समय के साथ अधिक सीधे संबंधित हैं। जलवायु को शामिल करने से बिना मॉडल की सादगी या सटीकता में सुधार के बिना अतिरिक्त जटिलता जुड़ जाती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेपासून घरी सायकल चालविण्याच्या उदाहरणात, सोपा मॉडेल तयार करण्यासाठी कोणती विवरण अनुमत ठेवायला उपयुक्त असेल?",
+          "choices": [
+            "मार्गाची अंतर",
+            "सवाराची वेग",
+            "हवामानाची परिस्थिती",
+            "दिवसाचा वेळ"
+          ],
+          "solution": "हवामानाची परिस्थिती अनुमत ठेवायला उपयुक्त असेल कारण ती सायकल चालविण्याच्या मूळ मॉडेलच्या अंतर किंवा वेळेवर थेट प्रभाव पाडत नाही. अंतर, वेग आणि दिवसाचा वेळ या विवरणांचा चालविण्याच्या गती आणि वेळेशी अधिक थेट संबंध आहे. हवामानाचा समावेश करणे अवांछित जटिलता जोडेल आणि मॉडेलच्या सोपेपणात किंवा अचूकतेत वाढ होणार नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The structure and logic of the question and solution are preserved.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a detail that is essential for the model",
+        "Focuses on a detail that is necessary for the calculation",
+        null,
+        "Confuses the importance of time of day with other factors"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (weather conditions), as they are not essential for a simple model of a bicycle ride. The author's reasoning aligns with this, and the reasons for the other options are valid misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc101.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 1: Exploration: Entering the World of Secondary Science"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T19:29:17.432Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

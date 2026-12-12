@@ -894,6 +894,876 @@
       "generatedAt": "2026-11-02T15:39:39.783Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the degree of the polynomial 5x^3 + 2x^2 + 7?",
+      "choices": [
+        "3",
+        "2",
+        "5",
+        "7"
+      ],
+      "answerIndex": 0,
+      "solution": "The degree of a polynomial is the highest power of the variable in the polynomial. In 5x^3 + 2x^2 + 7, the highest power of x is 3, so the degree is 3. Option 2 (2) is the exponent of the second term, option 5 (5) is the coefficient of x^3, and option 7 (7) is the constant term.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बहुपद 5x^3 + 2x^2 + 7 की घात क्या है?",
+          "choices": [
+            "3",
+            "2",
+            "5",
+            "7"
+          ],
+          "solution": "एक बहुपद की घात बहुपद में चर की सबसे उच्च घात होती है। 5x^3 + 2x^2 + 7 में x की सबसे उच्च घात 3 है, अतः घात 3 है। विकल्प 2 (2) द्वितीय पद की घात है, विकल्प 5 (5) x^3 का गुणांक है, और विकल्प 7 (7) अचर पद है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate mathematical terminology used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बहुपदी 5x^3 + 2x^2 + 7 ची अंकगणित किती आहे?",
+          "choices": [
+            "3",
+            "2",
+            "5",
+            "7"
+          ],
+          "solution": "बहुपदीची अंकगणित बहुपदीमधील चलाच्या सर्वात मोठ्या घाताने दर्शवली जाते. 5x^3 + 2x^2 + 7 मध्ये x चा सर्वात मोठा घात 3 आहे, म्हणून अंकगणित 3 आहे. विकल्प 2 (2) दुसऱ्या पदाचा घात आहे, विकल्प 5 (5) x^3 चा गुणक आहे आणि विकल्प 7 (7) अचल पद आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the exponent of the second term",
+        "mistakenly takes the coefficient as the degree",
+        "mistakenly takes the constant term as the degree"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the degree as the highest exponent of the variable, which is 3. The author's reasoning for the distractors is accurate and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a monomial?",
+      "choices": [
+        "x + y",
+        "x^2 + y^2",
+        "x^3",
+        "x^2 + y + z"
+      ],
+      "answerIndex": 2,
+      "solution": "A monomial is a single term. Among the options, x^3 is a single term, making it a monomial. Option 1 (x + y) is a binomial, option 2 (x^2 + y^2) is a binomial, and option 4 (x^2 + y + z) is a trinomial.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक एकपदी है?",
+          "choices": [
+            "x + y",
+            "x^2 + y^2",
+            "x^3",
+            "x^2 + y + z"
+          ],
+          "solution": "एक एकपदी एक एकल पद होती है। विकल्पों में, x^3 एक एकल पद है, जिसके कारण यह एक एकपदी है। विकल्प 1 (x + y) एक द्विपद है, विकल्प 2 (x^2 + y^2) एक द्विपद है, और विकल्प 4 (x^2 + y + z) एक त्रिपद है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately conveys mathematical terms (एकपदी, द्विपद, त्रिपद) used in Indian curriculum. All options and solution match original meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक पद आहे?",
+          "choices": [
+            "x + y",
+            "x^2 + y^2",
+            "x^3",
+            "x^2 + y + z"
+          ],
+          "solution": "एक पद हे एक विल्यन आहे. पर्यायांमध्ये x^3 एक विल्यन आहे, जे एक पद बनवते. पर्याय 1 (x + y) द्विपद आहे, पर्याय 2 (x^2 + y^2) द्विपद आहे, आणि पर्याय 4 (x^2 + y + z) त्रिपद आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "mistakenly identifies a binomial as a monomial",
+        "mistakenly identifies a binomial as a monomial",
+        null,
+        "mistakenly identifies a trinomial as a monomial"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies x^3 as the only monomial, as it is a single term. The other options are polynomials with multiple terms, and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a binomial?",
+      "choices": [
+        "x^3",
+        "x + 5 + 7",
+        "x^2 - 3x + 2",
+        "x^5 + 2"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'x^5 + 2' because a binomial has exactly two terms. 'x^3' is a monomial, 'x + 5 + 7' is a trinomial, and 'x^2 - 3x + 2' is also a trinomial. 'x^5 + 2' has exactly two terms, making it a binomial.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक द्विपद है?",
+          "choices": [
+            "x^3",
+            "x + 5 + 7",
+            "x^2 - 3x + 2",
+            "x^5 + 2"
+          ],
+          "solution": "सही उत्तर 'x^5 + 2' है क्योंकि एक द्विपद में ठीक दो पद होते हैं। 'x^3' एक एकपदी है, 'x + 5 + 7' एक त्रिपदी है, और 'x^2 - 3x + 2' भी एक त्रिपदी है। 'x^5 + 2' में ठीक दो पद हैं, इसलिए यह एक द्विपद है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते द्विपद आहे?",
+          "choices": [
+            "x^3",
+            "x + 5 + 7",
+            "x^2 - 3x + 2",
+            "x^5 + 2"
+          ],
+          "solution": "सही उत्तर 'x^5 + 2' आहे, कारण द्विपद अचूक दोन पद असतात. 'x^3' एक एकपद आहे, 'x + 5 + 7' एक त्रिपद आहे आणि 'x^2 - 3x + 2' देखील एक त्रिपद आहे. 'x^5 + 2' अचूक दोन पद असल्यामुळे ते द्विपद आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses monomials with binomials",
+        "Confuses trinomials with binomials",
+        "Confuses trinomials with binomials",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A binomial has exactly two terms, and only option 3 ('x^5 + 2') satisfies this. The other options are monomials or trinomials, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 25,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 26,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 27,
+          "pageStart": 48,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the value of the polynomial 3x^2 + 2x + 5 when x = 1?",
+      "choices": [
+        "10",
+        "5",
+        "3",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the value, substitute x = 1 into the polynomial: 3(1)^2 + 2(1) + 5 = 3 + 2 + 5 = 10. Option 1 (5) is the constant term, option 2 (3) is the coefficient of x^2, and option 3 (15) is an incorrect addition of the terms.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बहुपद 3x^2 + 2x + 5 का मान x = 1 पर क्या है?",
+          "choices": [
+            "10",
+            "5",
+            "3",
+            "15"
+          ],
+          "solution": "मान ज्ञात करने के लिए x = 1 को बहुपद में स्थानापन्न करें: 3(1)^2 + 2(1) + 5 = 3 + 2 + 5 = 10। विकल्प 1 (5) स्थिर पद है, विकल्प 2 (3) x^2 का गुणांक है, और विकल्प 3 (15) शब्दों के गलत जोड़ के कारण है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बहुपदी 3x^2 + 2x + 5 ची किंमत x = 1 असताना किती असेल?",
+          "choices": [
+            "10",
+            "5",
+            "3",
+            "15"
+          ],
+          "solution": "मूल्य शोधण्यासाठी x = 1 ची बहुपदीमध्ये बदल करा: 3(1)^2 + 2(1) + 5 = 3 + 2 + 5 = 10. पर्याय 1 (5) हा स्थिर पद आहे, पर्याय 2 (3) हा x^2 चा गुणक आहे आणि पर्याय 3 (15) हा पदांच्या अशुद्ध बेरजेने मिळालेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes the constant term as the value",
+        "takes the coefficient of x^2 as the value",
+        "incorrectly adds the terms"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The question is straightforward and tests substitution into a polynomial.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following is a cubic polynomial?",
+      "choices": [
+        "x + 2",
+        "x^2 + 3x + 1",
+        "x^3 + 4x^2 + 5x + 6",
+        "x^4 + 2x^3 + 1"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'x^3 + 4x^2 + 5x + 6' because a cubic polynomial has the highest degree of 3. 'x + 2' is linear, 'x^2 + 3x + 1' is quadratic, and 'x^4 + 2x^3 + 1' is quartic. Only the third option has a degree of 3, making it a cubic polynomial.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन एक घन बहुपद है?",
+          "choices": [
+            "x + 2",
+            "x^2 + 3x + 1",
+            "x^3 + 4x^2 + 5x + 6",
+            "x^4 + 2x^3 + 1"
+          ],
+          "solution": "सही उत्तर 'x^3 + 4x^2 + 5x + 6' है क्योंकि एक घन बहुपद की उच्चतम घात 3 होती है। 'x + 2' रैखिक है, 'x^2 + 3x + 1' द्विघात है, और 'x^4 + 2x^3 + 1' चतुर्घात है। केवल तीसरा विकल्प घात 3 वाला है, जिसके कारण यह घन बहुपद है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक घन बहुपदी आहे?",
+          "choices": [
+            "x + 2",
+            "x^2 + 3x + 1",
+            "x^3 + 4x^2 + 5x + 6",
+            "x^4 + 2x^3 + 1"
+          ],
+          "solution": "सही उत्तर 'x^3 + 4x^2 + 5x + 6' आहे कारण घन बहुपदीची उच्चतम घात 3 असते. 'x + 2' रेषीय आहे, 'x^2 + 3x + 1' द्विघाती आहे आणि 'x^4 + 2x^3 + 1' चतुर्घाती आहे. फक्त तिसरा विकल्प घात 3 असलेला असतो, ज्यामुळे तो घन बहुपदी बनतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear polynomials with cubic polynomials",
+        "Confuses quadratic polynomials with cubic polynomials",
+        null,
+        "Confuses quartic polynomials with cubic polynomials"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the definition of a cubic polynomial, which has the highest degree of 3. The reasoning for each distractor is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 25,
+          "pageStart": 46,
+          "pageEnd": 47,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 26,
+          "pageStart": 47,
+          "pageEnd": 48,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 27,
+          "pageStart": 48,
+          "pageEnd": 50,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a polynomial is divided by another polynomial of degree 1, what can be said about the degree of the remainder?",
+      "choices": [
+        "It is less than 1",
+        "It is 1",
+        "It is 0",
+        "It is equal to the degree of the divisor"
+      ],
+      "answerIndex": 0,
+      "solution": "When dividing a polynomial by another polynomial of degree 1, the remainder has a degree less than 1. This means the remainder is a constant (degree 0). The correct answer is 'It is less than 1'. The other options either describe the divisor's degree or misinterpret the nature of the remainder.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बहुपद को अन्य एक डिग्री के बहुपद से विभाजित किया जाता है, तो शेष के डिग्री के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "इसकी डिग्री 1 से कम होती है",
+            "इसकी डिग्री 1 होती है",
+            "इसकी डिग्री 0 होती है",
+            "इसकी डिग्री भाजक की डिग्री के बराबर होती है"
+          ],
+          "solution": "जब एक बहुपद को अन्य एक डिग्री के बहुपद से विभाजित किया जाता है, तो शेष की डिग्री 1 से कम होती है। इसका अर्थ है कि शेष एक अचर होता है (डिग्री 0)। सही उत्तर 'इसकी डिग्री 1 से कम होती है' है। अन्य विकल्प भाजक की डिग्री का वर्णन करते हैं या शेष की प्रकृति के बारे में गलत धारणा रखते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका बहुपदीला दुसऱ्या बहुपदीने भागल्यास, उर्वरिताच्या डिग्रीबद्दल काय म्हणता येईल?",
+          "choices": [
+            "ती कमी असते 1 पेकी",
+            "ती 1 असते",
+            "ती 0 असते",
+            "ती भाजकाच्या डिग्रीस समान असते"
+          ],
+          "solution": "एका बहुपदीला दुसऱ्या बहुपदीने भागल्यास, उर्वरिताच्या डिग्री कमी असते 1 पेकी. हे म्हणजे उर्वरित अचूक संख्या (डिग्री 0) असते. योग्य उत्तर 'ती कमी असते 1 पेकी' आहे. इतर विकल्प भाजकाच्या डिग्रीचे वर्णन करतात किंवा उर्वरिताच्या प्रकृतीचे चुकीचे अर्थ काढतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the degree of the remainder with the degree of the divisor",
+        "misunderstands the nature of the remainder",
+        "incorrectly assumes the remainder has the same degree as the divisor"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. When dividing a polynomial by a polynomial of degree 1, the remainder must have a degree less than 1, which means it is a constant (degree 0). The author's reasoning aligns with standard polynomial division principles.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the value of the polynomial 2x - 3 when x = 2?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the value of the polynomial 2x - 3 at x = 2, substitute 2 into the expression: 2(2) - 3 = 4 - 3 = 1. The other options result from incorrect substitution or arithmetic errors.",
+      "checkExpr": "2*2-3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बहुपद 2x - 3 का मान क्या है जब x = 2?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "बहुपद 2x - 3 का मान x = 2 पर ज्ञात करने के लिए, व्यंजक में 2 की जगह रखें: 2(2) - 3 = 4 - 3 = 1। अन्य विकल्प गलत प्रतिस्थापन या गणितीय त्रुटि के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "बहुपदी 2x - 3 ची किंमत किती आहे जेव्हा x = 2?",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "solution": "बहुपदी 2x - 3 ची किंमत x = 2 वर शोधण्यासाठी, 2 ची व्यंजकात बदल करा: 2(2) - 3 = 4 - 3 = 1. इतर विकल्प चुकीच्या प्रतिस्थापन किंवा गणितीय चूकीमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "adds 2 and 3 instead of subtracting",
+        "multiplies 2 and 3 instead of subtracting",
+        "multiplies 2 and 3 and adds 1"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Substituting x = 2 into 2x - 3 gives 1. The distractors reflect common arithmetic errors.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 34,
+          "pageStart": 63,
+          "pageEnd": 64,
+          "headingPath": [
+            "3. Polynomials",
+            ") is (4, -1, 2)"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 35,
+          "pageStart": 65,
+          "pageEnd": 66,
+          "headingPath": [
+            "3. Polynomials",
+            "Problem set 3"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 36,
+          "pageStart": 66,
+          "pageEnd": 66,
+          "headingPath": [
+            "3. Polynomials",
+            "Problem set 3"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the degree of a polynomial is 3 and the degree of another polynomial is 5, what is the degree of their product?",
+      "choices": [
+        "8",
+        "5",
+        "3",
+        "15"
+      ],
+      "answerIndex": 0,
+      "solution": "The degree of the product of two polynomials is the sum of their degrees. So, 3 + 5 = 8. Option 1 (5) is the degree of one of the polynomials, option 2 (3) is the degree of the other, and option 3 (15) is the product of the degrees, not the sum.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बहुपद की घात 3 है और दूसरे बहुपद की घात 5 है, तो उनके गुणनफल की घात क्या है?",
+          "choices": [
+            "8",
+            "5",
+            "3",
+            "15"
+          ],
+          "solution": "दो बहुपदों के गुणनफल की घात उनकी घातों के योग के बराबर होती है। अतः 3 + 5 = 8। विकल्प 1 (5) एक बहुपद की घात है, विकल्प 2 (3) दूसरे बहुपद की घात है, और विकल्प 3 (15) घातों का गुणनफल है, न कि योग।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बहुपदीचा अंक 3 असेल आणि दुसऱ्या बहुपदीचा अंक 5 असेल, तर त्यांच्या गुणाकाराचा अंक किती असेल?",
+          "choices": [
+            "8",
+            "5",
+            "3",
+            "15"
+          ],
+          "solution": "दोन बहुपदींच्या गुणाकाराचा अंक त्यांच्या अंकांच्या बेरजेने असतो. म्हणून, 3 + 5 = 8. पर्याय 1 (5) एका बहुपदीचा अंक आहे, पर्याय 2 (3) दुसऱ्या बहुपदीचा अंक आहे, आणि पर्याय 3 (15) अंकांच्या गुणाकाराने नाही बेरजेने असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for polynomial degrees.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "takes the degree of one polynomial as the answer",
+        "takes the degree of the other polynomial as the answer",
+        "multiplies the degrees instead of adding them"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly states that the degree of the product of two polynomials is the sum of their degrees. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a polynomial is divided by x + 3, and the remainder is 10, then what is the value of the polynomial at x = -3?",
+      "choices": [
+        "10",
+        "-10",
+        "3",
+        "-3"
+      ],
+      "answerIndex": 0,
+      "solution": "By the remainder theorem, the value of a polynomial at x = a is the remainder when the polynomial is divided by x - a. Here, the remainder when divided by x + 3 is 10, so the value of the polynomial at x = -3 is 10. The other options either misinterpret the sign or the meaning of the remainder.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक बहुपद को x + 3 से विभाजित किया जाता है और शेषफल 10 है, तो x = -3 पर बहुपद का मान क्या है?",
+          "choices": [
+            "10",
+            "-10",
+            "3",
+            "-3"
+          ],
+          "solution": "शेषफल प्रमेय के अनुसार, जब बहुपद को x - a से विभाजित किया जाता है तो शेषफल बहुपद के x = a पर मान के बराबर होता है यहां, x + 3 से विभाजित करने पर शेषफल 10 है, अतः x = -3 पर बहुपद का मान 10 है। अन्य विकल्प शेषफल के चिह्न या अर्थ के गलत अर्थ करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर बहुपदीला x + 3 ने भागले असता उर्वरित 10 असेल, तर x = -3 वर बहुपदीचे मूल्य किती असेल?",
+          "choices": [
+            "10",
+            "-10",
+            "3",
+            "-3"
+          ],
+          "solution": "उर्वरित प्रमेयानुसार, बहुपदीचे x = a वरील मूल्य बहुपदीला x - a ने भागल्यास उर्वरित असते. इथे x + 3 ने भागल्यास उर्वरित 10 असल्यामुळे x = -3 वर बहुपदीचे मूल्य 10 असेल. इतर विकल्प उर्वरिताच्या चिन्हाच्या किंवा अर्थाच्या चुकीच्या व्याख्येमुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sign of the remainder when applying the remainder theorem",
+        "confuses the sign of the remainder",
+        "misunderstands the meaning of the remainder in the theorem"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the remainder theorem. The remainder when a polynomial is divided by x + 3 is the value of the polynomial at x = -3, which is 10. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 28,
+          "pageStart": 50,
+          "pageEnd": 53,
+          "headingPath": [
+            "3. Polynomials"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 29,
+          "pageStart": 53,
+          "pageEnd": 54,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        },
+        {
+          "document": "balbharati/9/mathematics/903000608.pdf",
+          "ordinal": 30,
+          "pageStart": 54,
+          "pageEnd": 56,
+          "headingPath": [
+            "3. Polynomials",
+            "4 and"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-08T03:52:25.821Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

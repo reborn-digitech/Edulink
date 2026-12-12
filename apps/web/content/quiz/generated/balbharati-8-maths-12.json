@@ -856,6 +856,422 @@
       "generatedAt": "2026-11-01T00:56:17.687Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What does solving an equation mean?",
+      "choices": [
+        "Finding the value of the variable that satisfies the equation",
+        "Rewriting the equation in a different form",
+        "Adding the same number to both sides of the equation",
+        "Multiplying both sides of the equation by the same number"
+      ],
+      "answerIndex": 0,
+      "solution": "Solving an equation means finding the value of the variable that makes the equation true. The other options describe actions that might be used during the process but do not define what solving an equation actually means.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण का हल क्या अर्थ रखता है?",
+          "choices": [
+            "समीकरण को संतुष्ट करने वाले चर का मान ज्ञात करना",
+            "समीकरण को अलग रूप में लिखना",
+            "समीकरण के दोनों पक्षों में समान संख्या जोड़ना",
+            "समीकरण के दोनों पक्षों को समान संख्या से गुणा करना"
+          ],
+          "solution": "समीकरण का हल ज्ञात करना अर्थात् समीकरण को सत्य बनाने वाले चर का मान ज्ञात करना होता है। अन्य विकल्प समाधान की प्रक्रिया में उपयोग किए जा सकने वाले कार्यों का वर्णन करते हैं लेकिन समीकरण के हल के वास्तविक अर्थ को परिभाषित नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण सोडवणे म्हणजे काय?",
+          "choices": [
+            "समीकरणाला संतुष्ट करणारा चलाची किंमत शोधणे",
+            "समीकरणाला वेगळ्या प्रकारे लिहिणे",
+            "समीकरणाच्या दोन्ही बाजूला एकसारखा संख्या जोडणे",
+            "समीकरणाच्या दोन्ही बाजूला एकसारखी संख्या गुणणे"
+          ],
+          "solution": "समीकरण सोडवणे म्हणजे समीकरणाला संतुष्ट करणारा चलाची किंमत शोधणे. इतर विकल्प सोडवण्याच्या प्रक्रियेत वापरल्या जाऊ शकतात पण समीकरण सोडवणे म्हणजे खरोखर काय असे विधान करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 'solving' with 'rewriting'",
+        "Confuses 'solving' with 'adding'",
+        "Confuses 'solving' with 'multiplying'"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as solving an equation means finding the value of the variable that satisfies it. The other options describe specific steps in the process but not the overall meaning of solving an equation.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 52,
+          "pageStart": 85,
+          "pageEnd": 87,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 53,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 54,
+          "pageStart": 88,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 55,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:47:09.340Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the solution of the equation x - 2 = 7?",
+      "choices": [
+        "x = 5",
+        "x = 9",
+        "x = 7",
+        "x = 2"
+      ],
+      "answerIndex": 1,
+      "solution": "To solve the equation x - 2 = 7, add 2 to both sides, resulting in x = 9. This is correct because substituting 9 into the equation gives 9 - 2 = 7, which is true. The other options do not satisfy the equation when tested.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "समीकरण x - 2 = 7 का हल क्या है?",
+          "choices": [
+            "x = 5",
+            "x = 9",
+            "x = 7",
+            "x = 2"
+          ],
+          "solution": "समीकरण x - 2 = 7 को हल करने के लिए दोनों ओर 2 जोड़ें, जिससे x = 9 प्राप्त होता है। यह सही है क्योंकि समीकरण में 9 को प्रतिस्थापित करने पर 9 - 2 = 7 प्राप्त होता है, जो सत्य है। अन्य विकल्प सत्य नहीं हैं जब उन्हें समीकरण में जांचा जाता है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate mathematical terminology used.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समीकरण x - 2 = 7 चे उत्तर काय आहे?",
+          "choices": [
+            "x = 5",
+            "x = 9",
+            "x = 7",
+            "x = 2"
+          ],
+          "solution": "समीकरण x - 2 = 7 सोडवण्यासाठी, दोन्ही बाजूंमध्ये 2 जोडा, जे x = 9 चे निर्णय देते. हे बरोबर आहे कारण 9 चे समीकरणात बदलल्यास 9 - 2 = 7 मिळते, जे खरे आहे. इतर विकल्प तपासल्यास समीकरण बरोबर नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the operation of subtraction with addition",
+        null,
+        "Student adds 2 to 7 instead of 7 + 2",
+        "Mistakenly assumes the solution is the same as the number subtracted from x, which is incorrect as the operation requires adding the same number to both sides to isolate x, "
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct solution is x = 9, and the author's reasoning aligns with standard algebraic methods. The distractors reflect common misconceptions such as confusing operations or misunderstanding the need to isolate x.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 52,
+          "pageStart": 85,
+          "pageEnd": 87,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 53,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 54,
+          "pageStart": 88,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 55,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:47:09.340Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If x + 5 = 12, what is the value of x?",
+      "choices": [
+        "7",
+        "17",
+        "-7",
+        "-17"
+      ],
+      "answerIndex": 0,
+      "solution": "To solve x + 5 = 12, subtract 5 from both sides. This gives x = 12 - 5 = 7. The correct answer is 7. The other options are incorrect because they do not follow the correct subtraction step.",
+      "checkExpr": "12-5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि x + 5 = 12 है, तो x का मान क्या है?",
+          "choices": [
+            "7",
+            "17",
+            "-7",
+            "-17"
+          ],
+          "solution": "x + 5 = 12 को हल करने के लिए, दोनों ओर से 5 घटाएं। इससे x = 12 - 5 = 7 प्राप्त होता है। सही उत्तर 7 है। अन्य विकल्प गलत हैं क्योंकि वे सही घटाव चरण का अनुसरण नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर x + 5 = 12, तर x ची किंमत काय असेल?",
+          "choices": [
+            "7",
+            "17",
+            "-7",
+            "-17"
+          ],
+          "solution": "x + 5 = 12 चे उपाय करण्यासाठी, दोन्ही बाजूंमधून 5 वजा करा. हे x = 12 - 5 = 7 देते. योग्य उत्तर 7 आहे. इतर विकल्प चुकीचे आहेत कारण ते योग्य वजा करण्याच्या पायाभूत चरणाचे अनुसरण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adds 5 instead of subtracting",
+        "Adds 5 and keeps the sign",
+        "Subtracts 5 incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the key. The reasoning for the distractors is plausible and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 52,
+          "pageStart": 85,
+          "pageEnd": 87,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 53,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 54,
+          "pageStart": 88,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 55,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:47:09.340Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If 4x = 24, what is the value of x?",
+      "choices": [
+        "x = 6",
+        "x = 4",
+        "x = 8",
+        "x = 12"
+      ],
+      "answerIndex": 0,
+      "solution": "To solve 4x = 24, divide both sides by 4, which gives x = 6. Substituting x = 6 into the equation results in 4 * 6 = 24, which is correct. The other options do not satisfy the equation when substituted.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 4x = 24 है, तो x का मान क्या है?",
+          "choices": [
+            "x = 6",
+            "x = 4",
+            "x = 8",
+            "x = 12"
+          ],
+          "solution": "4x = 24 को हल करने के लिए दोनों ओर 4 से भाग देते हैं, जिससे x = 6 प्राप्त होता है। x = 6 को समीकरण में प्रतिस्थापित करने पर 4 * 6 = 24 प्राप्त होता है, जो सही है। अन्य विकल्प समीकरण में प्रतिस्थापित करने पर संतुष्ट नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "4x = 24 असल्यास x ची किंमत किती आहे?",
+          "choices": [
+            "x = 6",
+            "x = 4",
+            "x = 8",
+            "x = 12"
+          ],
+          "solution": "4x = 24 सोडवण्यासाठी, दोन्ही बाजूंना 4 ने भागले, जे x = 6 देते. x = 6 ची समीकरणात ठेवल्यास 4 * 6 = 24 मिळते, जे बरोबर आहे. इतर पर्याय समीकरणात ठेवल्यास बरोबर येत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student divides 24 by 4 but forgets to perform the division correctly, thinking 24 ÷ 4 = 4 instead of 6.",
+        "Mistakenly assumes that x is equal to the coefficient (4) of x, which is incorrect as the equation requires dividing both sides by the coefficient to isolate x, ",
+        "Mistakenly assumes that x is equal to the product of the coefficient (4) and the number (24), which is incorrect as the equation requires dividing both sides by the coefficient to isolate x, "
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and straightforward. The correct answer is x = 6, and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 52,
+          "pageStart": 85,
+          "pageEnd": 87,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 53,
+          "pageStart": 87,
+          "pageEnd": 88,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 54,
+          "pageStart": 88,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        },
+        {
+          "document": "balbharati/8/mathematics/803020004.pdf",
+          "ordinal": 55,
+          "pageStart": 90,
+          "pageEnd": 90,
+          "headingPath": [
+            "12. Equations in one variable"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-07T19:47:09.340Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

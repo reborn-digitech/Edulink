@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "७ वी गणित इंग्रजी",
   "edition": "2026 edition",
-  "generatedAt": "2026-11-01T22:35:15.734Z",
+  "generatedAt": "2026-11-07T10:08:21.982Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -1221,6 +1221,386 @@
       ],
       "edition": "2026 edition",
       "generatedAt": "2026-10-31T12:05:33.939Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which type of bank account does not earn any interest?",
+      "choices": [
+        "Current Account",
+        "Savings Account",
+        "Recurring Deposit Account",
+        "Fixed Deposit Account"
+      ],
+      "answerIndex": 0,
+      "solution": "A Current Account does not earn any interest because it is designed for frequent transactions and liquidity, not for saving. Savings, Recurring Deposit, and Fixed Deposit accounts are structured to accumulate interest over time.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस बैंक खाते में कोई ब्याज नहीं मिलता है?",
+          "choices": [
+            "चालू खाता",
+            "बचत खाता",
+            "रिकरिंग डिपॉजिट खाता",
+            "फिक्स्ड डिपॉजिट खाता"
+          ],
+          "solution": "चालू खाता कोई ब्याज नहीं देता क्योंकि इसका उद्देश्य लगातार लेन-देन और तरलता होती है, बचत के लिए नहीं। बचत, रिकरिंग डिपॉजिट और फिक्स्ड डिपॉजिट खाते समय के साथ ब्याज जमा करने के लिए डिज़ाइन किए गए हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणत्या बँक खात्याला कोणताही व्याज मिळत नाही?",
+          "choices": [
+            "करंट खाते",
+            "बचत खाते",
+            "पुनरावर्ती ठेव खाते",
+            "फिक्स्ड डिपॉजिट खाते"
+          ],
+          "solution": "करंट खात्याला कोणताही व्याज मिळत नाही कारण ते व्यापारी व्यवहारांसाठी आणि तरलतेसाठी डिझाइन केले गेले आहे, बचतेसाठी नाही. बचत, पुनरावर्ती ठेव आणि फिक्स्ड डिपॉजिट खात्यांची रचना वेळात व्याज जमा करण्यासाठी केली गेली आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi banking terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the features of different account types",
+        "Knows that savings accounts earn interest",
+        "Knows that recurring deposit accounts earn interest"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is Current Account (0), as it is the only account type that typically does not earn interest. The author's solution and reasoning are accurate.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 50,
+          "pageStart": 79,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 51,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:08:21.982Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the interest on a loan of 120000 at 8.5% p.c.p.a. for 4 years is 40800, what is the total amount returned?",
+      "choices": [
+        "160800",
+        "120000",
+        "40800",
+        "81600"
+      ],
+      "answerIndex": 0,
+      "solution": "The total amount returned is the sum of the principal and the interest. 120000 + 40800 = 160800. The other options are either the principal, the interest, or a miscalculation of the total.",
+      "checkExpr": "120000+40800",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि 120000 रुपए के ऋण पर 4 वर्ष के लिए 8.5% प्रति वर्ष ब्याज 40800 रुपए है, तो वापस की गई कुल राशि क्या है?",
+          "choices": [
+            "160800",
+            "120000",
+            "40800",
+            "81600"
+          ],
+          "solution": "वापस की गई कुल राशि मूलधन और ब्याज के योग के बराबर होती है। 120000 + 40800 = 160800। अन्य विकल्प मूलधन, ब्याज या कुल राशि की गलत गणना हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate financial terminology as taught in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "120000 रुपयांच्या उत्कर्षावर 8.5% वार्षिक दराने 4 वर्षांसाठी व्याज 40800 असल्यास, परत केलेली एकूण रक्कम किती असेल?",
+          "choices": [
+            "160800",
+            "120000",
+            "40800",
+            "81600"
+          ],
+          "solution": "परत केलेली एकूण रक्कम मूळ रक्कम आणि व्याजाची बेरीज असते. 120000 + 40800 = 160800. इतर विकल्प मूळ रक्कम, व्याज किंवा एकूण रक्कमचा चूकीचा गणना असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Chooses only the principal amount",
+        "Chooses only the interest amount",
+        "Adds the principal and interest incorrectly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The total amount returned is the sum of the principal and the interest, which is 120000 + 40800 = 160800. The other options represent the principal, the interest, or an incorrect addition.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 50,
+          "pageStart": 79,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 51,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:08:21.982Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the principal is 120000 rupees, the rate of interest is 8.5% p.c.p.a., and the time is 4 years, what is the total amount to be returned?",
+      "choices": [
+        "140000 rupees",
+        "150000 rupees",
+        "160800 rupees",
+        "160000 rupees"
+      ],
+      "answerIndex": 2,
+      "solution": "The total interest is calculated as (120000 × 8.5 × 4)/100 = 40800 rupees. Adding this to the principal gives 120000 + 40800 = 160800 rupees. '140800' and '150800' are incorrect because they do not match the calculation, and '170800' is too high.",
+      "checkExpr": "120000+(120000*8.5*4)/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि मूलधन 120000 रुपये है, ब्याज की दर 8.5% प्रति वर्ष है, और समय 4 वर्ष है, तो वापस करने वाली कुल राशि क्या है?",
+          "choices": [
+            "140000 रुपये",
+            "150000 रुपये",
+            "160800 रुपये",
+            "160000 रुपये"
+          ],
+          "solution": "कुल ब्याज की गणना (120000 × 8.5 × 4)/100 = 40800 रुपये के रूप में की जाती है। इसे मूलधन में जोड़ने पर 120000 + 40800 = 160800 रुपये प्राप्त होता है। '140800' और '150800' गलत हैं क्योंकि ये गणना से मेल नहीं खाते हैं और '170800' बहुत अधिक है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi financial terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर मूळ रक्कम 120000 रुपये, व्याजाचा दर 8.5% प्रति वर्ष आहे आणि काल 4 वर्ष आहे, तर परत करावी लागणारी एकूण रक्कम किती असेल?",
+          "choices": [
+            "140000 रुपये",
+            "150000 रुपये",
+            "160800 रुपये",
+            "160000 रुपये"
+          ],
+          "solution": "एकूण व्याज (120000 × 8.5 × 4)/100 = 40800 रुपये असेल. हे मूळ रकमेमध्ये जोडल्यास 120000 + 40800 = 160800 रुपये मिळतील. '140800' आणि '150800' चूकीचे आहेत कारण ते गणनेशी जुळत नाहीत आणि '170800' खूप जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for financial calculations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculates simple interest using only the principal and rate without including time",
+        "Calculates simple interest but uses 8% instead of 8.5% and rounds incorrectly",
+        null,
+        "Miscalculates simple interest by using 8% instead of 8.5% and rounds down the total"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct calculation is (120000 × 8.5 × 4)/100 = 40800, and adding that to the principal gives 160800. The author's solution is correct, and the reasoning for the distractors is plausible.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 50,
+          "pageStart": 79,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 51,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:08:21.982Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a person borrows 500000 rupees at 10% p.c.p.a. for 5 years, what is the total interest?",
+      "choices": [
+        "200000 rupees",
+        "250000 rupees",
+        "300000 rupees",
+        "350000 rupees"
+      ],
+      "answerIndex": 1,
+      "solution": "The total interest is calculated as (500000 × 10 × 5)/100 = 250000 rupees. '200000' is too low, '300000' and '350000' are too high. The calculation is straightforward but requires an extra step beyond the basic formula.",
+      "checkExpr": "(500000*10*5)/100",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई व्यक्ति 5 वर्ष के लिए 500000 रुपये 10% प्रति वर्ष ब्याज की दर से उधार लेता है, तो कुल ब्याज कितना होगा?",
+          "choices": [
+            "200000 रुपये",
+            "250000 रुपये",
+            "300000 रुपये",
+            "350000 रुपये"
+          ],
+          "solution": "कुल ब्याज की गणना (500000 × 10 × 5)/100 = 250000 रुपये के रूप में की जाती है। '200000' बहुत कम है, '300000' और '350000' बहुत अधिक हैं। गणना सीधी है लेकिन आधारभूत सूत्र के बाद एक अतिरिक्त चरण की आवश्यकता होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका व्यक्तीने 5 वर्षांसाठी 500000 रुपये 10% वार्षिक दराने घेतले, तर एकूण व्याज किती असेल?",
+          "choices": [
+            "200000 रुपये",
+            "250000 रुपये",
+            "300000 रुपये",
+            "350000 रुपये"
+          ],
+          "solution": "एकूण व्याज (500000 × 10 × 5)/100 = 250000 रुपये. '200000' खूप कमी आहे, '300000' आणि '350000' खूप जास्त आहेत. गणना सोपी आहे परंतु मूळ सूत्रापेक्षा एका अतिरिक्त पायाची आवश्यकता आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi financial terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Calculating simple interest but using only the principal and rate without multiplying by time",
+        null,
+        "Calculates simple interest as principal × rate × time but mistakenly uses 6 years instead of 5",
+        "Calculates simple interest as 10% of 500000 for 5 years but multiplies by 7 instead of 5"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the author's key. The calculation (500000 × 10 × 5)/100 = 250000 is accurate. The distractors reflect plausible misconceptions, such as omitting time, using incorrect time, or miscalculating the percentage.",
+      "sources": [
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 50,
+          "pageStart": 79,
+          "pageEnd": 79,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 51,
+          "pageStart": 80,
+          "pageEnd": 81,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        },
+        {
+          "document": "balbharati/7/mathematics/703020004.pdf",
+          "ordinal": 52,
+          "pageStart": 81,
+          "pageEnd": 83,
+          "headingPath": [
+            "10. Banks and Simple Interest"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-07T10:08:21.982Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

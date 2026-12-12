@@ -879,6 +879,481 @@
       "generatedAt": "2026-10-23T00:42:27.222Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a company needs to cover 576 km in 12 days, how much distance should they cover each day?",
+      "choices": [
+        "48 km",
+        "57 km",
+        "52 km",
+        "54 km"
+      ],
+      "answerIndex": 0,
+      "solution": "To find the distance covered each day, divide 576 by 12, which equals 48. This is a straightforward application of division. The other options are results of incorrect calculations.",
+      "checkExpr": "576/12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक कंपनी को 576 किमी की दूरी तय करनी है तो 12 दिन में प्रतिदिन कितनी दूरी तय करनी चाहिए?",
+          "choices": [
+            "48 किमी",
+            "57 किमी",
+            "52 किमी",
+            "54 किमी"
+          ],
+          "solution": "प्रतिदिन तय की गई दूरी ज्ञात करने के लिए 576 को 12 से विभाजित करें, जो 48 के बराबर है। यह भाग के सीधे अनुप्रयोग है। अन्य विकल्प गलत गणना के परिणाम हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कंपनीने 576 किमी अंतर काढायचे असेल तर 12 दिवसांत किती अंतर दररोज काढावे लागेल?",
+          "choices": [
+            "48 किमी",
+            "57 किमी",
+            "52 किमी",
+            "54 किमी"
+          ],
+          "solution": "दररोज काढलेले अंतर शोधण्यासाठी 576 ला 12 ने भागा, जे 48 च्या बरोबर येते. हे भागाकाराच्या सीध्या अनुप्रयोगाचे उदाहरण आहे. इतर विकल्प चुकीच्या गणनेचे निर्देशक आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for mathematical operations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student divides 576 by 10 instead of 12, thinking 12 days is 10 days",
+        "Student divides 576 by 12 but subtracts 4 instead of dividing, thinking 576 - 4 = 572 and then divides by 12",
+        "Confuses dividing 576 by 12 with subtracting 12 from 576"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct, as 576 divided by 12 is indeed 48. The author's explanations for the distractors are plausible misconceptions that students might make.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:48:28.568Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If Rahul buys 5 cricket bats for a total of ₹3500, how much does one bat cost?",
+      "choices": [
+        "₹700",
+        "₹750",
+        "₹800",
+        "₹850"
+      ],
+      "answerIndex": 0,
+      "solution": "Dividing ₹3500 by 5 gives ₹700 per bat. The other options are incorrect because they do not result from dividing 3500 by 5. ₹750 is 5 × 750 = 3750, which is more than 3500. ₹800 is 5 × 800 = 4000, which is also more than 3500. ₹850 is 5 × 850 = 4250, which is even more than 3500.",
+      "checkExpr": "3500/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर राहुल 3500 रुपये में 5 क्रिकेट बल्ले खरीदता है, तो एक बल्ले की कीमत कितनी होती है?",
+          "choices": [
+            "700 रुपये",
+            "750 रुपये",
+            "800 रुपये",
+            "850 रुपये"
+          ],
+          "solution": "3500 रुपये को 5 से विभाजित करने पर प्रति बल्ले 700 रुपये प्राप्त होते हैं। अन्य विकल्प गलत हैं क्योंकि वे 3500 को 5 से विभाजित करने पर प्राप्त नहीं होते हैं। 750 रुपये 5 × 750 = 3750 है, जो 3500 से अधिक है। 800 रुपये 5 × 800 = 4000 है, जो भी 3500 से अधिक है। 850 रुपये 5 × 850 = 4250 है, जो 3500 से अधिक है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "राहुल 3500 रुपयांनी 5 क्रिकेट बॅट खरेदी करतो, तर एका बॅटची किंमत किती असेल?",
+          "choices": [
+            "700 रुपये",
+            "750 रुपये",
+            "800 रुपये",
+            "850 रुपये"
+          ],
+          "solution": "3500 रुपयांना 5 ने भागल्यास प्रत्येक बॅटसाठी 700 रुपये मिळतात. इतर विकल्प चूक आहेत कारण ते 3500 ला 5 ने भागल्याने मिळत नाहीत. 750 रुपये हे 5 × 750 = 3750 असे येते, जे 3500 पेक्षा जास्त आहे. 800 रुपये हे 5 × 800 = 4000 असे येते, जे 3500 पेक्षा जास्त आहे. 850 रुपये हे 5 × 850 = 4250 असे येते, जे 3500 पेक्षा जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi terminology for mathematical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "calculates 3500 ÷ 5 incorrectly as 750",
+        "calculates 3500 ÷ 5 incorrectly as 800",
+        "calculates 3500 ÷ 5 incorrectly as 850"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and the solution is correct. Dividing 3500 by 5 gives 700, which is option 0. The other options are incorrect and the author's reasoning for the distractors is valid, as they represent common calculation errors.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:48:28.568Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "How many tender coconuts did Ibrahim sell if he earned ₹8890 at ₹35 each?",
+      "choices": [
+        "234",
+        "254",
+        "274",
+        "294"
+      ],
+      "answerIndex": 1,
+      "solution": "To find the number of coconuts sold, divide ₹8890 by ₹35. This gives 254 coconuts. Option 234 is too low, 274 and 294 are higher than the actual value, so they are incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "इब्राहिम ने ₹35 प्रति नरम नारियल के हिसाब से ₹8890 कमाए। उसने कितने नरम नारियल बेचे?",
+          "choices": [
+            "234",
+            "254",
+            "274",
+            "294"
+          ],
+          "solution": "नारियल की संख्या ज्ञात करने के लिए ₹8890 को ₹35 से विभाजित करें। इससे 254 नारियल प्राप्त होते हैं। विकल्प 234 बहुत कम है, 274 और 294 वास्तविक मान से अधिक हैं, इसलिए वे गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "इब्राहिमने प्रत्येकी 35 रुपये किंमतीने किती नर्म दालचिंपी विकल्या जेणेकरून त्यांना 8890 रुपये मिळाले?",
+          "choices": [
+            "234",
+            "254",
+            "274",
+            "294"
+          ],
+          "solution": "विकलेल्या दालचिंपीची संख्या शोधण्यासाठी, 8890 रुपये ला 35 रुपये ने भागाकार करा. हे 254 दालचिंपी देते. विकल्या गेलेल्या खर्चाच्या तुलनेत 234 खूप कमी आहे, 274 आणि 294 खर्चापेक्षा जास्त आहेत, म्हणून ते चूकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology. The solution and options are correctly aligned with the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Miscalculating the division by subtracting 35 from 8890 repeatedly instead of dividing",
+        null,
+        "Miscalculates 8890 ÷ 35 as 274 by incorrectly subtracting 35 from 8890 multiple times without proper division steps",
+        "adds 20 to 254 due to miscalculation, overestimates the number of coconuts sold"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 254, obtained by dividing 8890 by 35. The author's reasoning for the distractors aligns with plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 3,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 4,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 5,
+          "pageStart": 11,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:48:28.568Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A carpenter has 264 long wooden panels. Each bookshelf needs 4 long panels. How many bookshelves can the carpenter make?",
+      "choices": [
+        "66",
+        "56",
+        "46",
+        "36"
+      ],
+      "answerIndex": 0,
+      "solution": "Divide 264 by 4 to get 66. This requires understanding the relationship between the number of panels and the number of bookshelves. The other options result from incorrect division or calculation.",
+      "checkExpr": "264/4",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक लकड़ी के कारीगर के पास 264 लंबे लकड़ी के पैनल हैं। प्रत्येक किताब के दरवाजे के लिए 4 लंबे पैनल की आवश्यकता होती है। कारीगर कितने किताब के दरवाजे बना सकता है?",
+          "choices": [
+            "66",
+            "56",
+            "46",
+            "36"
+          ],
+          "solution": "264 को 4 से विभाजित करके 66 प्राप्त करें। इसके लिए पैनलों की संख्या और किताब के दरवाजे की संख्या के बीच के संबंध की समझ की आवश्यकता होती है। अन्य विकल्प गलत विभाजन या गणना के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate terminology and correct answer positioning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक लौहकार लाकडाच्या 264 लांब पॅनल आहेत. प्रत्येक पुस्तकाच्या खुर्चीला 4 लांब पॅनल लागतात. लौहकार किती पुस्तकाच्या खुर्ची बनवू शकतो?",
+          "choices": [
+            "66",
+            "56",
+            "46",
+            "36"
+          ],
+          "solution": "264 ला 4 ने भागल्यास 66 मिळते. हे लौहकार लाकडाच्या पॅनल आणि पुस्तकाच्या खुर्चीच्या संख्येच्या संबंधाच्या समजासाठी आवश्यक आहे. इतर उत्तरे अयोग्य भागाकार किंवा गणनेमुळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for 'bookshelf' and 'panels'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Mistakenly divides 264 by 5 instead of 4",
+        "Divides 264 by 6 instead of 4, thinking that each bookshelf requires 6 panels.",
+        "Divides 264 by 8 instead of 4, thinking each bookshelf needs 8 panels"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 66, obtained by dividing 264 by 4. The distractors reflect plausible errors such as dividing by 5, 6, or 8, which are reasonable misconceptions for students.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:48:28.568Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a fruit vendor sells 6 baskets of mangoes and each basket has 12 mangoes, how many mangoes does he sell in total?",
+      "choices": [
+        "72",
+        "62",
+        "52",
+        "42"
+      ],
+      "answerIndex": 0,
+      "solution": "Multiply 6 by 12 to get 72. This is a basic multiplication problem. The other options result from incorrect multiplication or addition.",
+      "checkExpr": "6*12",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक फल विक्रेता 6 बर्तन में आम बेचता है और प्रत्येक बर्तन में 12 आम हैं, तो उसे कुल कितने आम बेचे जाते हैं?",
+          "choices": [
+            "72",
+            "62",
+            "52",
+            "42"
+          ],
+          "solution": "6 को 12 से गुणा करें ताकि 72 प्राप्त हो सके। यह एक मूल गुणा समस्या है। अन्य विकल्प गलत गुणा या जोड़ के कारण प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question, with appropriate terminology and correct mathematical meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका फळ विक्रेत्याने 6 बास्केट मांजरी विकल्या आणि प्रत्येक बास्केटमध्ये 12 मांजरी आहेत, तर त्याने एकूण किती मांजरी विकल्या?",
+          "choices": [
+            "72",
+            "62",
+            "52",
+            "42"
+          ],
+          "solution": "6 ला 12 ने गुणल्यास 72 मिळते. हे एक बेसिक गुणाकाराचे प्रश्न आहे. इतर विकल्प चुकीच्या गुणाकाराने किंवा बेरजेने मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student multiplies 6 by 10 instead of 12, thinking 6 x 10 = 60 and adds 2 by mistake",
+        "Student multiplies 6 by 10 instead of 12, thinking 6x10=60 and subtracts 8 to get 52",
+        "Student multiplies 6 by 7 instead of 12 due to a slip in multiplication facts"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 72, obtained by multiplying 6 by 12. The distractors reflect plausible errors in multiplication or arithmetic, such as using 10 instead of 12, subtracting incorrectly, or using a wrong multiplication fact.",
+      "sources": [
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 6,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 7,
+          "pageStart": 16,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        },
+        {
+          "document": "ncert/5/mathematics/eemm109.pdf",
+          "ordinal": 8,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 9: Coconut Farm"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-12T23:48:28.568Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

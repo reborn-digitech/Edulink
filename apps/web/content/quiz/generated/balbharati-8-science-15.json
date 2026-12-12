@@ -2219,6 +2219,698 @@
       "generatedAt": "2026-10-19T10:15:59.961Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "In which part of the human body are the vocal cords located?",
+      "choices": [
+        "In the lungs",
+        "In the throat",
+        "In the nose",
+        "In the ears"
+      ],
+      "answerIndex": 1,
+      "solution": "The vocal cords are located in the throat because they are part of the larynx, which is situated in this area. The lungs are involved in breathing but do not contain the vocal cords. The nose and ears are not connected to the structures that produce sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "मानव शरीर के किस भाग में वाक् डालें स्थित होती हैं?",
+          "choices": [
+            "फेफड़ों में",
+            "गले में",
+            "नाक में",
+            "कान में"
+          ],
+          "solution": "वाक् डालें गले में स्थित होती हैं क्योंकि वे लारिनक्स के हिस्से होती हैं, जो इस क्षेत्र में स्थित होता है। फेफड़े श्वास लेने में भाग लेते हैं लेकिन वाक् डालें नहीं होती हैं। नाक और कान ध्वनि उत्पन्न करने वाली संरचनाओं से जुड़े नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi medical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मानव शरीराच्या कोणत्या भागात आवाजाच्या ताणांचा असतो?",
+          "choices": [
+            "फुफ्फुसात",
+            "गल्ल्यात",
+            "नाकात",
+            "कानात"
+          ],
+          "solution": "आवाजाच्या ताणांचा गल्ल्यात असतो कारण ते लारिनक्सचा भाग आहेत, जे या भागात स्थित असतात. फुफ्फुसांचा वापर श्वासोच्छ्वासासाठी होतो पण त्यात आवाजाच्या ताणांचा असत नाही. नाक आणि कान आवाज उत्पन्न करणाऱ्या संरचनांशी जोडलेले नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi medical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the location of the vocal cords with the lungs",
+        null,
+        "Believes the vocal cords are in the nose",
+        "Misconceives the location of the vocal cords"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (In the throat), as the larynx is part of the throat and contains the vocal cords. The solution is sound and aligns with the key.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 140,
+          "pageStart": 116,
+          "pageEnd": 116,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 141,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 142,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "15. Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a characteristic of a sound wave that has a higher frequency?",
+      "choices": [
+        "It has a longer wavelength",
+        "It has a lower pitch",
+        "It has a higher amplitude",
+        "It has a shorter wavelength"
+      ],
+      "answerIndex": 3,
+      "solution": "A sound wave with a higher frequency has a shorter wavelength because frequency and wavelength are inversely proportional. A longer wavelength would mean a lower frequency, not higher. A higher amplitude relates to loudness, not frequency. A lower pitch is associated with a lower frequency, so it is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा ध्वनि तरंग का गुण है जिसकी आवृत्ति अधिक है?",
+          "choices": [
+            "इसकी तरंगदैर्ध्य लंबी होती है",
+            "इसकी आवृत्ति कम होती है",
+            "इसकी आयाम अधिक होती है",
+            "इसकी तरंगदैर्ध्य छोटी होती है"
+          ],
+          "solution": "एक ध्वनि तरंग जिसकी आवृत्ति अधिक होती है, उसकी तरंगदैर्ध्य छोटी होती है क्योंकि आवृत्ति और तरंगदैर्ध्य व्युत्क्रमानुपाती होते हैं। एक लंबी तरंगदैर्ध्य का अर्थ होता है कम आवृत्ति, न कि अधिक। एक अधिक आयाम ध्वनि की तीव्रता से संबंधित होता है, आवृत्ति से नहीं। कम ध्वनि आवृत्ति से जुड़ी होती है, इसलिए यह गलत है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains the scientific meaning, and uses standard Hindi terminology for wave properties.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता ध्वनी तरंगाचा लक्षण आहे ज्याचा जास्त वारंवारता आहे?",
+          "choices": [
+            "त्याचा लांब तरंगलांबी असतो",
+            "त्याचा खालचा ताल असतो",
+            "त्याचा जास्त आयाम असतो",
+            "त्याचा लघु तरंगलांबी असतो"
+          ],
+          "solution": "जास्त वारंवारता असलेला ध्वनी तरंग लघु तरंगलांबी असतो कारण वारंवारता आणि तरंगलांबी व्यस्त अनुपातात असतात. लांब तरंगलांबी म्हणजे कमी वारंवारता, जास्त नाही. जास्त आयाम ध्वनीच्या तीव्रतेशी संबंधित असतो, वारंवारतेशी नाही. खालचा ताल कमी वारंवारतेशी संबंधित असतो, म्हणून तो चूक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the relationship between frequency and wavelength",
+        "Confuses pitch with frequency",
+        "Confuses amplitude with frequency",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that frequency and wavelength are inversely related, and the reasoning aligns with standard physics principles. The distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 143,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "15. Sound",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is necessary for the generation of sound?",
+      "choices": [
+        "A vacuum",
+        "A medium",
+        "A light source",
+        "A magnetic field"
+      ],
+      "answerIndex": 1,
+      "solution": "A medium is necessary for the generation of sound because sound waves require a material medium to travel through. A vacuum does not allow sound to propagate. A light source and a magnetic field are not required for sound generation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन ध्वनि के उत्पादन के लिए आवश्यक है?",
+          "choices": [
+            "एक निर्वात",
+            "एक माध्यम",
+            "एक प्रकाश स्रोत",
+            "एक चुंबकीय क्षेत्र"
+          ],
+          "solution": "ध्वनि के उत्पादन के लिए एक माध्यम आवश्यक है क्योंकि ध्वनि तरंगें यांत्रिक माध्यम में यात्रा करती हैं। एक निर्वात ध्वनि के प्रसार की अनुमति नहीं देता है। एक प्रकाश स्रोत और एक चुंबकीय क्षेत्र ध्वनि उत्पादन के लिए आवश्यक नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for scientific concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी ध्वनी उत्पादनासाठी कोणते आवश्यक आहे?",
+          "choices": [
+            "एक निर्वात",
+            "एक माध्यम",
+            "एक प्रकाश स्रोत",
+            "एक चुंबकीय क्षेत्र"
+          ],
+          "solution": "ध्वनी उत्पादनासाठी माध्यम आवश्यक आहे कारण ध्वनी तरंगांना प्रवास करण्यासाठी एक द्रव्यमान माध्यम आवश्यक असतो. निर्वात ध्वनीच्या प्रसाराला परवानगी देत नाही. प्रकाश स्रोत आणि चुंबकीय क्षेत्र ध्वनी उत्पादनासाठी आवश्यक नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Believes sound can travel in a vacuum",
+        null,
+        "Misunderstands the role of medium in sound propagation",
+        "Confuses light with sound propagation requirements"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (A medium), as sound requires a material medium to propagate. The author's reasoning is sound and matches common student misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 143,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "15. Sound",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student uses a smartphone app to measure the frequency of sound from a Jaltarang cup, what will they observe if the water level in the cup is increased?",
+      "choices": [
+        "The frequency will increase",
+        "The frequency will decrease",
+        "The frequency will remain the same",
+        "The frequency will fluctuate randomly"
+      ],
+      "answerIndex": 1,
+      "solution": "When the water level in the cup increases, the air column above the water becomes shorter. A shorter air column results in a lower frequency of the sound produced. The option stating the frequency will increase is incorrect because a shorter air column does not produce a higher frequency. The other options are not consistent with the physical relationship between air column length and sound frequency.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र एक स्मार्टफोन एप का उपयोग जलतारंग कप से आए ध्वनि की आवृत्ति को मापने के लिए करता है, तो क्या वे देखेंगे यदि कप में पानी के स्तर में वृद्धि हो जाती है?",
+          "choices": [
+            "आवृत्ति बढ़ जाएगी",
+            "आवृत्ति घट जाएगी",
+            "आवृत्ति एक समान रहेगी",
+            "आवृत्ति यादृच्छिक रूप से उतार-चढ़ाव करेगी"
+          ],
+          "solution": "जब कप में पानी के स्तर में वृद्धि होती है, तो पानी के ऊपर वाला हवा कॉलम छोटा हो जाता है। छोटा हवा कॉलम ध्वनि के उत्पादन में कम आवृत्ति के कारण होता है। आवृत्ति बढ़ जाएगी के कथन के अनुसार गलत है क्योंकि छोटा हवा कॉलम उच्च आवृत्ति उत्पन्न नहीं करता है। अन्य विकल्प वायु कॉलम की लंबाई और ध्वनि आवृत्ति के बीच भौतिक संबंध के साथ संगत नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option 1, and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक विद्यार्थी जलतारंग भांड्यापासून आवाजाच्या वारंवारतेचे मोजण्यासाठी स्मार्टफोन अॅप वापरत असेल, तर जर भांड्यातील पाण्याचा पातळी वाढल्यास ते काय नोंदवतील?",
+          "choices": [
+            "वारंवारता वाढेल",
+            "वारंवारता कमी होईल",
+            "वारंवारता बरोबर राहील",
+            "वारंवारता अनियमितपणे बदलेल"
+          ],
+          "solution": "जेव्हा भांड्यातील पाण्याचा पातळी वाढतो, तेव्हा पाण्यावरील हवेचा स्तंभ लहान होतो. लहान हवेचा स्तंभ आवाजाच्या वारंवारतेला कमी करतो. वारंवारता वाढेल असे निवडक असलेले विकल्प चुकीचे आहे कारण लहान हवेचा स्तंभ उच्च वारंवारता उत्पन्न करत नाही. इतर निवडक असलेले विकल्प वारंवारता आणि हवेच्या स्तंभाच्या लांबीच्या भौतिक संबंधाशी असंगत आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the correct answer position, and uses appropriate Marathi technical terms for a textbook context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks higher water level increases frequency",
+        null,
+        "Assumes frequency remains constant",
+        "Believes frequency changes unpredictably"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that increasing water level reduces the air column, leading to a decrease in frequency. The reasoning aligns with the physics of sound in air columns.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 140,
+          "pageStart": 116,
+          "pageEnd": 116,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 141,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 142,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "15. Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Two students clap near their smartphones, and the audio signals are recorded. The amplitude of the wave is proportional to the loudness of the sound. If one clap is louder than the other, how will the waves on the smartphone screen look?",
+      "choices": [
+        "The louder clap will have a smaller amplitude",
+        "The louder clap will have a longer wavelength",
+        "The louder clap will have a higher amplitude",
+        "The louder clap will have a lower frequency"
+      ],
+      "answerIndex": 2,
+      "solution": "The amplitude of a wave is proportional to the loudness of the sound. A louder clap will have a higher amplitude, not a smaller one. Wavelength and frequency are not directly related to loudness. A lower frequency would be associated with a lower pitch, not a louder sound.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो छात्र अपने स्मार्टफोन के पास क्लैप करते हैं, और ऑडियो सिग्नल रिकॉर्ड किए जाते हैं। तरंग के आयाम की लौडनेस के साथ समानुपाती होता है। यदि एक क्लैप दूसरे की तुलना में अधिक लौड़ है, तो स्मार्टफोन के स्क्रीन पर तरंग कैसी दिखाई देगी?",
+          "choices": [
+            "अधिक लौड़ क्लैप के लिए छोटा आयाम होगा",
+            "अधिक लौड़ क्लैप के लिए लंबी तरंगदैर्घ्य होगी",
+            "अधिक लौड़ क्लैप के लिए अधिक आयाम होगा",
+            "अधिक लौड़ क्लैप के लिए कम आवृत्ति होगी"
+          ],
+          "solution": "तरंग का आयाम ध्वनि की लौडनेस के साथ समानुपाती होता है। अधिक लौड़ क्लैप के लिए अधिक आयाम होगा, न कि छोटा। तरंगदैर्घ्य और आवृत्ति लौडनेस से सीधे संबंधित नहीं हैं। कम आवृत्ति कम पिच के साथ होती है, न कि अधिक लौड़ ध्वनि के साथ।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate Hindi technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन विद्यार्थी आपल्या स्मार्टफोनच्या जवळ ताल देतात, आणि ऑडिओ सिग्नल रेकॉर्ड केले जातात. तरंगाचे आयाम आवाजाच्या लाउडनेसशी अनुलोम असते. जर एक ताल दुसऱ्यापेक्षा जास्त लाउड असेल, तर स्मार्टफोनच्या स्क्रीनवरील तरंग कशाप्रमाणे दिसेल?",
+          "choices": [
+            "जास्त लाउड ताल लहान आयाम असेल",
+            "जास्त लाउड ताल लांब तरंगलांबी असेल",
+            "जास्त लाउड ताल जास्त आयाम असेल",
+            "जास्त लाउड ताल कमी विस्तार असेल"
+          ],
+          "solution": "तरंगाचे आयाम आवाजाच्या लाउडनेसशी अनुलोम असते. जास्त लाउड ताल जास्त आयाम असेल, नाहीतर लहान आयाम असेल. तरंगलांबी आणि विस्तार लाउडनेसशी सीधा संबंध नसतो. कमी विस्तार लहान टोनशी संबंधित असतो, नाहीतर जास्त लाउड आवाजाशी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the relationship between amplitude and loudness",
+        "Confuses wavelength with loudness",
+        null,
+        "Confuses frequency with loudness"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that amplitude relates to loudness, and the other options confuse loudness with wavelength and frequency. All distractors are based on common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 143,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "15. Sound",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "Why does the sound of a bell become fainter as air is removed from the bell jar in the experiment?",
+      "choices": [
+        "The bell stops vibrating",
+        "The air molecules stop moving",
+        "The frequency of the sound decreases",
+        "The medium for sound propagation is reduced"
+      ],
+      "answerIndex": 3,
+      "solution": "The medium for sound propagation is reduced because sound requires a medium like air to travel. As air is removed, there are fewer particles to carry the sound waves, making the sound fainter. The bell continues to vibrate, and the frequency of the sound remains the same; only the ability to transmit the sound is affected.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "क्यों एक घंटे की ध्वनि घंटे के जार से हवा निकाले जाने पर कमजोर हो जाती है?",
+          "choices": [
+            "घंटा के कंपन बंद हो जाते हैं",
+            "हवा के अणु गति बंद कर देते हैं",
+            "ध्वनि की आवृत्ति कम हो जाती है",
+            "ध्वनि संचरण के माध्यम में कमी आ जाती है"
+          ],
+          "solution": "ध्वनि संचरण के माध्यम में कमी आ जाती है क्योंकि ध्वनि के यात्रा करने के लिए एक माध्यम जैसे हवा की आवश्यकता होती है। हवा निकाले जाने पर, ध्वनि तरंगों को ले जाने वाले कण कम हो जाते हैं, जिसके कारण ध्वनि कमजोर हो जाती है। घंटा लगातार कंपन करता रहता है, और ध्वनि की आवृत्ति समान रहती है; केवल ध्वनि के संचरण की क्षमता प्रभावित होती है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "किरणाच्या घंटाच्या घंटाघरातून हवा काढल्यामुळे घंटाचा आवाज कमी होतो का?",
+          "choices": [
+            "घंटा कंपन करत थांबते",
+            "हवेचे अणू चालत थांबतात",
+            "आवाजाची वारंवारता कमी होते",
+            "आवाज प्रसाराचा माध्यम कमी होतो"
+          ],
+          "solution": "आवाज प्रसाराचा माध्यम कमी होतो कारण आवाजाला वायू सारखा माध्यम लागतो. हवा काढल्यानंतर आवाजाच्या तरंगांना वाहून नेणारे कण कमी होतात, ज्यामुळे आवाज कमी होतो. घंटा चालू राहते आणि आवाजाची वारंवारता बदलत नाही; केवळ आवाज प्रसारित करण्याची क्षमता बदलते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms from Marathi science textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "incorrectly thinks the bell stops vibrating",
+        "confuses the movement of air molecules with the propagation of sound",
+        "incorrectly believes frequency changes with the medium",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 3, as sound requires a medium to propagate and removing air reduces the medium. The other options reflect common misconceptions about vibration, air molecule movement, and frequency.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 137,
+          "pageStart": 114,
+          "pageEnd": 114,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 138,
+          "pageStart": 114,
+          "pageEnd": 115,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 139,
+          "pageStart": 115,
+          "pageEnd": 116,
+          "headingPath": [
+            "15. Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the Jaltarang activity, why do different glass cups produce different sounds?",
+      "choices": [
+        "Because they have different shapes",
+        "Because they have different materials",
+        "Because the height of the air column is different",
+        "Because the size of the cups is different"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is because the height of the air column is different. A taller air column vibrates more slowly, producing a lower pitch, while a shorter air column vibrates faster, producing a higher pitch. The other options, such as shape, material, or size, do not directly affect the frequency of the sound in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जलतारंग के क्रियाकलाप में, विभिन्न कांच के कप क्यों अलग-अलग ध्वनि उत्पन्न करते हैं?",
+          "choices": [
+            "क्योंकि उनके आकार अलग-अलग होते हैं",
+            "क्योंकि उनके सामग्री अलग-अलग होते हैं",
+            "क्योंकि हवा के स्तंभ की ऊंचाई अलग-अलग होती है",
+            "क्योंकि कप के आकार अलग-अलग होते हैं"
+          ],
+          "solution": "सही उत्तर हवा के स्तंभ की ऊंचाई अलग-अलग होने के कारण है। एक ऊंचा हवा के स्तंभ धीरे-धीरे कंपन करता है, जिसके कारण निम्न आवृत्ति की ध्वनि उत्पन्न होती है, जबकि एक छोटा हवा के स्तंभ तेजी से कंपन करता है, जिसके कारण उच्च आवृत्ति की ध्वनि उत्पन्न होती है। अन्य विकल्पों, जैसे आकार, सामग्री या आकार, इस संदर्भ में ध्वनि की आवृत्ति को सीधे प्रभावित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जलतरंग क्रियाकलापात, वेगवेगळ्या काचेच्या भांड्यांनी वेगवेगळे आवाज का उत्पन्न केले जातात?",
+          "choices": [
+            "कारण त्यांचे आकार वेगवेगळे असतात",
+            "कारण त्यांचे सामग्री वेगवेगळ्या असतात",
+            "कारण हवेच्या स्तंभाची उंची वेगवेगळी असते",
+            "कारण भांड्यांचा आकार वेगवेगळा असतो"
+          ],
+          "solution": "योग्य उत्तर हे आहे की हवेच्या स्तंभाची उंची वेगवेगळी असते. उंच हवेच्या स्तंभाचा विस्तार धीमा होतो, जे खालचा टोन उत्पन्न करतो, तर लहान हवेच्या स्तंभाचा विस्तार जलद होतो, जे उंच टोन उत्पन्न करतो. इतर विकल्प, जसे की आकार, सामग्री किंवा आकार, या संदर्भात ध्वनीच्या वारंवारतेवर सीधा परिणाम करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the scientific meaning. Technical terms like 'हवेच्या स्तंभाची उंची' (height of the air column) are correctly used in Marathi science education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the cause of sound variation with shape",
+        "Ignores the role of air column height",
+        null,
+        "Misattributes sound variation to cup size"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the height of the air column determines the frequency of the sound produced. The other options are plausible but not the primary reason given in the explanation.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 140,
+          "pageStart": 116,
+          "pageEnd": 116,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 141,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "15. Sound"
+          ]
+        },
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 142,
+          "pageStart": 118,
+          "pageEnd": 118,
+          "headingPath": [
+            "15. Sound"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A student conducts an experiment by placing two plastic glasses with a thread between them to make a toy phone. He observes that the voice of his friend reaches him through the thread. What can be concluded from this experiment?",
+      "choices": [
+        "Sound can travel through solids but not liquids",
+        "Sound can travel through air but not solids",
+        "Sound can travel through solids",
+        "Sound can travel through a vacuum"
+      ],
+      "answerIndex": 2,
+      "solution": "The experiment shows that sound can travel through solids, as the thread acts as a medium for sound waves. The conclusion that sound can travel through solids is correct. Sound can travel through both air and solids, so the statement that it cannot travel through solids is incorrect. A vacuum does not allow sound to travel.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र दो प्लास्टिक के गिलास रखकर एक तार के बीच में एक खिलौना फोन बनाता है। वह अपने दोस्त की आवाज को तार के द्वारा अपने पास पहुंचते देखता है। इस प्रयोग से क्या निष्कर्ष निकाला जा सकता है?",
+          "choices": [
+            "ध्वनि ठोस में यात्रा कर सकती है लेकिन द्रव में नहीं",
+            "ध्वनि हवा में यात्रा कर सकती है लेकिन ठोस में नहीं",
+            "ध्वनि ठोस में यात्रा कर सकती है",
+            "ध्वनि निर्वात में यात्रा कर सकती है"
+          ],
+          "solution": "इस प्रयोग से यह दिखाई देता है कि ध्वनि ठोस में यात्रा कर सकती है, क्योंकि तार ध्वनि तरंगों के लिए माध्यम के रूप में कार्य करता है। ध्वनि ठोस में यात्रा कर सकती है, इस निष्कर्ष का निष्कर्ष सही है। ध्वनि हवा और ठोस दोनों में यात्रा कर सकती है, इसलिए यह कथन कि यह ठोस में यात्रा नहीं कर सकती है, गलत है। निर्वात में ध्वनि यात्रा नहीं कर सकती है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने दोन प्लास्टिकच्या कपांमध्ये एका तारेचा वापर करून खेळाचा फोन बनवून प्रयोग केला. तो आपल्या मित्राच्या आवाजाला तारेमार्फत ऐकतो असे निरीक्षण करतो. ह्या प्रयोगावरून काय निष्कर्ष काढता येईल?",
+          "choices": [
+            "ध्वनी घन पदार्थांमध्ये जाऊ शकतो पण द्रवांमध्ये जाऊ शकत नाही",
+            "ध्वनी हवेत जाऊ शकतो पण घन पदार्थांमध्ये जाऊ शकत नाही",
+            "ध्वनी घन पदार्थांमध्ये जाऊ शकतो",
+            "ध्वनी निर्वातात जाऊ शकतो"
+          ],
+          "solution": "हा प्रयोग दर्शवतो की ध्वनी घन पदार्थांमध्ये जाऊ शकतो, कारण तार ध्वनी तरंगांच्या माध्यमाच्या भूमिका बजावते. ध्वनी घन पदार्थांमध्ये जाऊ शकतो असा निष्कर्ष बरोबर आहे. ध्वनी हवेत आणि घन पदार्थांमध्ये दोन्ही जाऊ शकतो, म्हणून घन पदार्थांमध्ये जाऊ शकत नाही असा विधान चुकीचा आहे. निर्वातात ध्वनी जाऊ शकत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the medium for sound propagation",
+        "Incorrectly assumes sound cannot travel through solids",
+        null,
+        "Believes sound needs a vacuum to travel"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The experiment demonstrates that sound can travel through a solid (the thread), making option 2 correct. The other options reflect common misconceptions about sound propagation.",
+      "sources": [
+        {
+          "document": "balbharati/8/science/803020012.pdf",
+          "ordinal": 143,
+          "pageStart": 118,
+          "pageEnd": 119,
+          "headingPath": [
+            "15. Sound",
+            "Exercises"
+          ]
+        }
+      ],
+      "edition": "First Edition 2018",
+      "generatedAt": "2026-11-08T00:07:14.768Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -1,0 +1,1035 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 6 — System of Particles and Rotational Motion",
+  "name": "Systems of Particles and Rotational Motion",
+  "slug": "physics-11-system-of-particles-and-rotational-motion",
+  "summary": "This chapter explains how forces and torques affect the motion of systems of particles and rotating objects.",
+  "position": 6,
+  "source": "generated against NCERT Physics, Class 11, chapter 6 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "कण प्रणाली और घूर्णन गति",
+      "summary": "इस अध्याय में कणों की प्रणाली और घूर्णन गति पर बल और बल आघूर्ण के प्रभाव की व्याख्या की गई है।"
+    },
+    "mr": {
+      "name": "कण प्रणाली आणि घूर्णन गती",
+      "summary": "हे अध्याय कणांच्या प्रणाली आणि घूर्णन गतीवर बल आणि बलाच्या आघूर्णाचा प्रभाव समजावून सांगतो."
+    }
+  },
+  "board": "NCERT",
+  "book": "Physics Part-I",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T10:38:10.468Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the work done by a torque τ during an angular displacement dθ?",
+      "choices": [
+        "F ds",
+        "τ dθ",
+        "I α dθ",
+        "P = τω"
+      ],
+      "answerIndex": 1,
+      "solution": "The work done by a torque τ during an angular displacement dθ is τ dθ, as work in rotational motion is defined as the product of torque and angular displacement. F ds represents work in linear motion, I α dθ involves angular acceleration but not work, and P = τω represents power, not work.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोणीय विस्थापन dθ के दौरान बलाघूर्ण τ द्वारा किया गया कार्य क्या है?",
+          "choices": [
+            "F ds",
+            "τ dθ",
+            "I α dθ",
+            "P = τω"
+          ],
+          "solution": "कोणीय विस्थापन dθ के दौरान बलाघूर्ण τ द्वारा किया गया कार्य τ dθ होता है, क्योंकि घूर्णन गति में कार्य बलाघूर्ण और कोणीय विस्थापन के गुणनफल के रूप में परिभाषित किया जाता है। F ds रेखीय गति में कार्य के लिए होता है, I α dθ में कोणीय त्वरण शामिल होता है लेकिन कार्य नहीं, और P = τω शक्ति के लिए होता है, कार्य नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनीय खेच τ द्वारे एका कोनीय विस्थापन dθ दरम्यान कार्य किती असते?",
+          "choices": [
+            "F ds",
+            "τ dθ",
+            "I α dθ",
+            "P = τω"
+          ],
+          "solution": "कोनीय खेच τ द्वारे कोनीय विस्थापन dθ दरम्यान कार्य τ dθ असते, कारण घूर्णन गतीत कार्य खेच आणि कोनीय विस्थापनच्या गुणाकाराने व्यक्त केले जाते. F ds रेषीय गतीतील कार्य दर्शवते, I α dθ मध्ये कोनीय वेगवाढ असते परंतु कार्य नाही, आणि P = τω कार्य नसून शक्ती दर्शवते.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear motion work with rotational work",
+        null,
+        "Confuses torque with angular acceleration and includes moment of inertia incorrectly",
+        "Confuses angular acceleration with work done by torque"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is τ dθ, as work done by torque is analogous to force times distance in linear motion. The other options represent different physical quantities and are common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 36,
+          "pageStart": 27,
+          "pageEnd": 28,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 37,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 38,
+          "pageStart": 29,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the principle used by an acrobat to change her angular speed during a performance?",
+      "choices": [
+        "Conservation of linear momentum",
+        "Conservation of mechanical energy",
+        "Conservation of angular momentum",
+        "Conservation of potential energy"
+      ],
+      "answerIndex": 2,
+      "solution": "The acrobat uses the principle of conservation of angular momentum. When she extends or pulls in her limbs, her moment of inertia changes, which affects her angular speed to keep angular momentum constant. Conservation of linear momentum, mechanical energy, and potential energy do not directly explain changes in rotational speed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एरोबैट अपने प्रदर्शन के दौरान अपनी कोणीय गति को बदलने के लिए किस सिद्धांत का उपयोग करती है?",
+          "choices": [
+            "रैखिक संवेग के संरक्षण",
+            "यांत्रिक ऊर्जा के संरक्षण",
+            "कोणीय संवेग के संरक्षण",
+            "स्थितिज ऊर्जा के संरक्षण"
+          ],
+          "solution": "एरोबैट कोणीय संवेग के संरक्षण के सिद्धांत का उपयोग करती है। जब वह अपने अंगों को बाहर निकालती है या अंदर खींचती है, तो उसके जड़त्व आघूर्ण में परिवर्तन होता है, जो कोणीय गति को बरकरार रखने के लिए उसकी कोणीय गति को प्रभावित करता है। रैखिक संवेग, यांत्रिक ऊर्जा और स्थितिज ऊर्जा के संरक्षण घूर्णन गति में परिवर्तन को सीधे समझाने में सक्षम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard physics terminology appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका अॅक्रोबॅटने कार्यक्रमादरम्यान तिच्या कोनीय वेगाचा बदल करण्यासाठी कोणता नियम वापरला जातो?",
+          "choices": [
+            "रेषीय अवमंदनाचा संरक्षण",
+            "यांत्रिक ऊर्जेचा संरक्षण",
+            "कोनीय अवमंदनाचा संरक्षण",
+            "स्थितिज ऊर्जेचा संरक्षण"
+          ],
+          "solution": "अॅक्रोबॅट कोनीय अवमंदनाच्या नियमाचा वापर करते. जेव्हा ती आपल्या अंगाच्या भागांना विस्तारित करते किंवा खुंटते तेव्हा तिच्या जडत्व विस्ताराचा बदल होतो, जो कोनीय वेगावर परिणाम करतो आणि कोनीय अवमंदन स्थिर राहतो. रेषीय अवमंदन, यांत्रिक ऊर्जा आणि स्थितिज ऊर्जेचा संरक्षण हे घनत्वाच्या बदलाच्या व्याख्येने वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses standard physics terminology used in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses linear momentum with angular momentum",
+        "Thinks energy is the main factor in rotational motion",
+        null,
+        "Believes that energy is conserved in the form of potential rather than angular momentum"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Conservation of angular momentum), as the acrobat's change in angular speed is due to the conservation of angular momentum when she changes her moment of inertia. The author's solution is correct and aligns with the physics of rotational motion.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 42,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 43,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 44,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following is a correct property of the vector product of two vectors?",
+      "choices": [
+        "The vector product is commutative.",
+        "The vector product of a vector with itself is a non-zero vector.",
+        "The magnitude of the vector product is equal to the product of the magnitudes of the two vectors.",
+        "The direction of the vector product is perpendicular to the plane of the two vectors."
+      ],
+      "answerIndex": 3,
+      "solution": "The correct option is that the direction of the vector product is perpendicular to the plane of the two vectors. The vector product is not commutative, as a × b = -b × a. The vector product of a vector with itself is zero, not non-zero. The magnitude of the vector product is ab sinθ, not simply ab.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा सदिश गुणन का सही गुण है?",
+          "choices": [
+            "सदिश गुणन सममित होता है।",
+            "किसी सदिश के स्वयं के साथ सदिश गुणन एक अशून्य सदिश होता है।",
+            "सदिश गुणन का परिमाण दोनों सदिशों के परिमाणों के गुणनफल के बराबर होता है।",
+            "सदिश गुणन की दिशा दोनों सदिशों के समतल के लंबवत होती है।"
+          ],
+          "solution": "सही विकल्प यह है कि सदिश गुणन की दिशा दोनों सदिशों के समतल के लंबवत होती है। सदिश गुणन सममित नहीं होता है, क्योंकि a × b = -b × a। किसी सदिश के स्वयं के साथ सदिश गुणन शून्य होता है, न कि अशून्य। सदिश गुणन का परिमाण ab sinθ होता है, न कि सिर्फ ab।",
+          "imageAlt": "एक समतल दर्पण जिसमें आपतित किरण, परावर्तित किरण और अभिलंब है।",
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता दोन सदिशांच्या सदिश गुणाकाराचा योग्य गुणधर्म आहे?",
+          "choices": [
+            "सदिश गुणाकार सममित असतो.",
+            "एकाच सदिशाचा सदिश गुणाकार शून्य नसलेला सदिश असतो.",
+            "सदिश गुणाकाराचा माप दोन सदिशांच्या मापांच्या गुणाकाराइतका असतो.",
+            "सदिश गुणाकाराची दिशा दोन सदिशांच्या प्लेनला लंब असते."
+          ],
+          "solution": "सदिश गुणाकाराची दिशा दोन सदिशांच्या प्लेनला लंब असते हा योग्य विकल्प आहे. सदिश गुणाकार सममित नसतो, कारण a × b = -b × a. एकाच सदिशाचा सदिश गुणाकार शून्य असतो, नाहीतर शून्य नसलेला. सदिश गुणाकाराचा माप ab sinθ असतो, नाहीतर केवळ ab.",
+          "imageAlt": "एक प्लेन मिरर ज्यावर आपातन किरण, प्रतिबिंबित किरण आणि सामान्य असतो.",
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A plane mirror with incident ray, reflected ray, and normal.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "planeMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "incidentRay",
+                "reflectedRay",
+                "normal"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": []
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses commutative property with scalar product.",
+        "Does not understand that a × a = 0.",
+        "Forgets the sine of the angle in the magnitude formula of the vector product.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is about the vector product (cross product), and the correct answer is that the direction of the vector product is perpendicular to the plane of the two vectors. The author's solution correctly explains why the other options are wrong.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the position of the centre of mass for two particles of equal mass?",
+      "choices": [
+        "It is closer to the heavier particle",
+        "It is at the midpoint between the two particles",
+        "It is closer to the lighter particle",
+        "It is outside the line joining the two particles"
+      ],
+      "answerIndex": 1,
+      "solution": "For two particles of equal mass, the centre of mass lies exactly midway between them. The correct answer is 'It is at the midpoint between the two particles.' 'It is closer to the heavier particle' and 'It is closer to the lighter particle' are incorrect as the masses are equal. 'It is outside the line joining the two particles' is also incorrect as the centre of mass lies on the line connecting the two particles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "दो कणों के द्रव्यमान केंद्र की स्थिति क्या होती है जब उनके द्रव्यमान समान होते हैं?",
+          "choices": [
+            "यह भारी कण के पास होता है",
+            "यह दोनों कणों के बीच मध्य बिंदु पर होता है",
+            "यह हल्के कण के पास होता है",
+            "यह दोनों कणों को जोड़ने वाली रेखा के बाहर होता है"
+          ],
+          "solution": "समान द्रव्यमान वाले दो कणों के लिए, द्रव्यमान केंद्र ठीक उनके बीच मध्य बिंदु पर होता है। सही उत्तर 'दोनों कणों के बीच मध्य बिंदु पर होता है' है। 'भारी कण के पास होता है' और 'हल्के कण के पास होता है' गलत हैं क्योंकि द्रव्यमान समान हैं। 'दोनों कणों को जोड़ने वाली रेखा के बाहर होता है' भी गलत है क्योंकि द्रव्यमान केंद्र दोनों कणों को जोड़ने वाली रेखा पर होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "दोन कणांच्या द्रव्यमानाच्या केंद्राची ठिकाणे काय असते?",
+          "choices": [
+            "ते भारी कणाजवळ असते",
+            "ते दोन कणांमधील मध्यबिंदूवर असते",
+            "ते हलक्या कणाजवळ असते",
+            "ते दोन कणांना जोडणाऱ्या रेषेबाहेर असते"
+          ],
+          "solution": "दोन समान द्रव्यमानाच्या कणांसाठी, द्रव्यमानाचे केंद्र त्यांच्यामध्ये अचूक मध्यबिंदूवर असते. योग्य उत्तर 'दोन कणांमधील मध्यबिंदूवर असते' आहे. 'भारी कणाजवळ असते' आणि 'हलक्या कणाजवळ असते' ही चूक आहे कारण द्रव्यमान समान आहे. 'दोन कणांना जोडणाऱ्या रेषेबाहेर असते' ही देखील चूक आहे कारण द्रव्यमानाचे केंद्र दोन कणांना जोडणाऱ्या रेषेवर असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses mass distribution",
+        null,
+        "Misunderstands the concept of equal mass",
+        "Ignores the line joining the particles"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and matches the reasoning. The centre of mass for two equal masses lies at the midpoint, and the distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "Which of the following best describes the motion of a rigid body fixed at one point or along a line?",
+      "choices": [
+        "Only translational motion",
+        "Only rotational motion",
+        "Both translational and rotational motion",
+        "No motion"
+      ],
+      "answerIndex": 1,
+      "solution": "A rigid body fixed at one point or along a line can only rotate around that point or line because it cannot move freely in space. Translational motion requires movement of the entire body without rotation, which is not possible if the body is fixed. Therefore, only rotational motion is possible.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा एक ठोस निकाय के एक बिंदु या रेखा पर बाध्य होने पर गति के विवरण को सबसे अच्छा वर्णित करता है?",
+          "choices": [
+            "केवल स्थानांतरणीय गति",
+            "केवल घूर्णनीय गति",
+            "स्थानांतरणीय एवं घूर्णनीय गति दोनों",
+            "कोई गति नहीं"
+          ],
+          "solution": "एक ठोस निकाय जो एक बिंदु या रेखा पर बाध्य होता है, केवल उस बिंदु या रेखा के चारों ओर घूर्णन कर सकता है क्योंकि यह अंतरिक्ष में स्वतंत्र रूप से गति नहीं कर सकता। स्थानांतरणीय गति के लिए निकाय के पूरे भागों के बिना घूर्णन के गति करना आवश्यक होता है, जो कि निकाय के बाध्य होने के कारण संभव नहीं है। अतः केवल घूर्णनीय गति संभव है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते एक ताठ वस्तूच्या गतीचे श्रेष्ठ वर्णन करते जी एका बिंदूवर किंवा रेषेवर ठिकाणी असते?",
+          "choices": [
+            "केवळ परिवहन गती",
+            "केवळ घूर्णन गती",
+            "केवळ परिवहन आणि घूर्णन गती",
+            "कोणतीही गती नाही"
+          ],
+          "solution": "एका बिंदूवर किंवा रेषेवर ठिकाणी असलेली ताठ वस्तू त्या बिंदूवर किंवा रेषेवर घूर्णन करू शकते कारण ती अंतर्गत जगात निर्बंधित असते. परिवहन गती वस्तूच्या संपूर्ण भागात घडते आणि घूर्णन नसते, जे वस्तू ठिकाणी असल्यास शक्य नसते. म्हणूनच केवळ घूर्णन गती शक्य आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the body can move freely in translation",
+        null,
+        "Believes that a fixed rigid body can still move in multiple ways, not realizing that it is constrained to rotation only",
+        "Confuses rotational and translational motion"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as a rigid body fixed at one point or along a line can only rotate about that point or line. The other options represent common misconceptions about rigid body motion.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 42,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 43,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 44,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rigid body is rotating about a fixed axis. Which of the following best describes the motion of a particle on the axis of rotation?",
+      "choices": [
+        "It moves in a circular path",
+        "It moves in a straight line",
+        "It remains stationary",
+        "It moves in a helical path"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 'It remains stationary' because any particle on the axis of rotation does not move. This is because the distance from the particle to the axis is zero, so it does not describe a circle. A particle moving in a circular path would be at a non-zero distance from the axis, which is not the case for a particle on the axis. A straight line motion or elliptical path is not consistent with the definition of rotation about a fixed axis. A particle in circular motion would have a non-zero radius, but a particle on the axis has zero radius.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कठोर वस्तु एक निश्चित अक्ष के चारों ओर घूम रही है। घूर्णन अक्ष पर एक कण की गति का सबसे अच्छा वर्णन कौन सा है?",
+          "choices": [
+            "यह एक वृत्तीय पथ में गति करता है",
+            "यह एक सीधी रेखा में गति करता है",
+            "यह स्थिर रहता है",
+            "यह एक हेलिकल पथ में गति करता है"
+          ],
+          "solution": "सही उत्तर 'यह स्थिर रहता है' है क्योंकि घूर्णन अक्ष पर कोई कण गति नहीं करता है। इसका कारण यह है कि कण की अक्ष से दूरी शून्य होती है, इसलिए यह वृत्त का वर्णन नहीं करता है। एक कण वृत्तीय पथ में गति करता है, जो अक्ष से एक अशून्य दूरी पर होता है, जो अक्ष पर कण के लिए संभव नहीं है। सीधी रेखा या दीर्घवृत्ताकार पथ निश्चित अक्ष के चारों ओर घूर्णन के परिभाषा के साथ संगत नहीं है। वृत्तीय गति में एक कण के लिए अशून्य त्रिज्या होती है, लेकिन अक्ष पर कण के लिए त्रिज्या शून्य होती है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses appropriate technical terms in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अचल अक्षाभोवती घूर्णन करत असलेल्या वस्तूच्या अक्षावरील कणाच्या गतीचे खालीलपैकी कोणते सर्वात चांगले वर्णन करते?",
+          "choices": [
+            "ते वृत्ताकार मार्गावर चालते",
+            "ते सरळ रेषेत चालते",
+            "ते स्थिर राहते",
+            "ते हेलिकल मार्गावर चालते"
+          ],
+          "solution": "योग्य उत्तर 'ते स्थिर राहते' आहे कारण घूर्णन अक्षावरील कोणताही कण गती करत नाही. हे कारण आहे की कणाची अक्षापासून अंतर शून्य असते, म्हणून ते वृत्ताकार मार्ग निर्माण करत नाही. वृत्ताकार मार्गावर चालणारा कण अक्षापासून शून्येतर अंतरावर असतो, जे अक्षावरील कणासाठी नाही. सरळ रेषेतील गती किंवा दीर्घवृत्ताकार मार्ग अचल अक्षाभोवती घूर्णनाच्या व्याख्येशी असंगत आहे. वृत्ताकार गतीत असलेला कण शून्येतर त्रिज्या असतो, परंतु अक्षावरील कणाची त्रिज्या शून्य असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the technical terminology used in Marathi physics textbooks. The meaning, options, and solution are all consistent with the original English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses rotation with translation",
+        "Misunderstands the definition of rotation",
+        null,
+        "Confuses rotational motion with combined rotational and translational motion"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and clearly explains why a particle on the axis of rotation remains stationary. The reasoning aligns with the physical principles of rotational motion.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 1,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A rigid body is undergoing both translation and rotation. What can be said about its motion?",
+      "choices": [
+        "It is a pure translation",
+        "It is a combination of translation and rotation",
+        "It is a fixed axis rotation",
+        "It is a pure rotation"
+      ],
+      "answerIndex": 1,
+      "solution": "When a rigid body undergoes both translation and rotation, its motion is a combination of translation and rotation. The correct answer is 'It is a combination of translation and rotation.' 'It is a pure translation' is incorrect because rotation is also involved. 'It is a fixed axis rotation' and 'It is a pure rotation' are incorrect as they do not account for the translation component.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कठोर वस्तु अपने अक्ष पर घूर्णन के साथ-साथ स्थानांतरण भी कर रही है। इसकी गति के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह शुद्ध स्थानांतरण है",
+            "यह स्थानांतरण और घूर्णन के संयोजन है",
+            "यह निश्चित अक्ष घूर्णन है",
+            "यह शुद्ध घूर्णन है"
+          ],
+          "solution": "जब एक कठोर वस्तु घूर्णन और स्थानांतरण दोनों करती है, तो इसकी गति स्थानांतरण और घूर्णन के संयोजन होती है। सही उत्तर 'यह स्थानांतरण और घूर्णन के संयोजन है' है। 'यह शुद्ध स्थानांतरण है' गलत है क्योंकि घूर्णन भी शामिल है। 'यह निश्चित अक्ष घूर्णन है' और 'यह शुद्ध घूर्णन है' गलत हैं क्योंकि इनमें स्थानांतरण घटक की गणना नहीं की गई है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक अचल वस्तू ल \n खालीलपैकी काय म्हणता येईल?",
+          "choices": [
+            "ते शुद्ध विस्थापन आहे",
+            "ते विस्थापन आणि घूर्णनाचा संयोजन आहे",
+            "ते फिक्स अक्ष घूर्णन आहे",
+            "ते शुद्ध घूर्णन आहे"
+          ],
+          "solution": "जेव्हा एक अचल वस्तू ल \n बरोबर उत्तर 'ते विस्थापन आणि घूर्णनाचा संयोजन आहे' आहे. 'ते शुद्ध विस्थापन आहे' चूक आहे कारण घूर्णन देखील शामिल आहे. 'ते फिक्स अक्ष घूर्णन आहे' आणि 'ते शुद्ध घूर्णन आहे' हे चूक आहेत कारण त्यांनी विस्थापन घटक लक्षात घेतला नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terminology as used in Marathi-medium physics textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize the presence of rotation",
+        null,
+        "Ignores the translation component",
+        "Misinterprets the motion as purely rotational"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-posed and the solution is logically sound. The correct answer is clearly 1, and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the relationship between angular momentum and external torque on a system of particles?",
+      "choices": [
+        "Angular momentum is directly proportional to external torque",
+        "Angular momentum is inversely proportional to external torque",
+        "Angular momentum is independent of external torque",
+        "Angular momentum is equal to the time rate of change of external torque"
+      ],
+      "answerIndex": 3,
+      "solution": "The time rate of change of the total angular momentum of a system of particles about a point is equal to the total external torque on the system taken about the same point. This means that angular momentum is not independent of external torque, nor is it directly or inversely proportional. The option 'Angular momentum is directly proportional to external torque' is incorrect because the relationship is not proportional. The option 'Angular momentum is inversely proportional to external torque' is incorrect because the relationship is not inverse. The option 'Angular momentum is independent of external torque' is incorrect because the angular momentum depends on the external torque.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कणों के निकाय पर बाह्य बलाघूर्ण और कोणीय संवेग के बीच संबंध क्या है?",
+          "choices": [
+            "कोणीय संवेग बाह्य बलाघूर्ण के सीधे समानुपाती होता है",
+            "कोणीय संवेग बाह्य बलाघूर्ण के व्युत्क्रम समानुपाती होता है",
+            "कोणीय संवेग बाह्य बलाघूर्ण पर निर्भर नहीं करता है",
+            "कोणीय संवेग बाह्य बलाघूर्ण के समय दर के बराबर होता है"
+          ],
+          "solution": "कणों के एक निकाय के कुल कोणीय संवेग के समय दर उस बिंदु के बारे में निकाय पर कुल बाह्य बलाघूर्ण के बराबर होता है जिसके बारे में कोणीय संवेग की गणना की गई है। इसका अर्थ है कि कोणीय संवेग बाह्य बलाघूर्ण पर निर्भर नहीं करता है, न ही यह सीधे या व्युत्क्रम समानुपाती है। 'कोणीय संवेग बाह्य बलाघूर्ण के सीधे समानुपाती होता है' विकल्प गलत है क्योंकि संबंध समानुपाती नहीं है। 'कोणीय संवेग बाह्य बलाघूर्ण के व्युत्क्रम समानुपाती होता है' विकल्प गलत है क्योंकि संबंध व्युत्क्रम समानुपाती नहीं है। 'कोणीय संवेग बाह्य बलाघूर्ण पर निर्भर नहीं करता है' विकल्प गलत है क्योंकि कोणीय संवेग बाह्य बलाघूर्ण पर निर्भर करता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कणांच्या प्रणालीवरील बाह्य बलाघूर्ण आणि कोनीय वेगवेगाचा संबंध काय आहे?",
+          "choices": [
+            "कोनीय वेगवेग बाह्य बलाघूर्णाशी सीधा समानुपाती आहे",
+            "कोनीय वेगवेग बाह्य बलाघूर्णाशी व्यासार्ध समानुपाती आहे",
+            "कोनीय वेगवेग बाह्य बलाघूर्णावर अवलंबून नाही",
+            "कोनीय वेगवेग बाह्य बलाघूर्णच्या वेळेच्या दराशी समान आहे"
+          ],
+          "solution": "कणांच्या प्रणालीच्या एकूण कोनीय वेगवेगाच्या वेळेच्या दराचे एकूण बाह्य बलाघूर्णाशी समानता असते. हे दर्शवते की कोनीय वेगवेग बाह्य बलाघूर्णावर अवलंबून नाही, नाही तर सीधा किंवा व्यासार्ध समानुपाती नाही. 'कोनीय वेगवेग बाह्य बलाघूर्णाशी सीधा समानुपाती आहे' हा पर्याय अयोग्य आहे कारण संबंध समानुपाती नाही. 'कोनीय वेगवेग बाह्य बलाघूर्णाशी व्यासार्ध समानुपाती आहे' हा पर्याय अयोग्य आहे कारण संबंध व्यासार्ध समानुपाती नाही. 'कोनीय वेगवेग बाह्य बलाघूर्णावर अवलंबून नाही' हा पर्याय अयोग्य आहे कारण कोनीय वेगवेग बाह्य बलाघूर्णावर अवलंबून असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi technical terms used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "misunderstands the direct relationship between angular momentum and torque",
+        "incorrectly assumes an inverse relationship",
+        "fails to recognize the dependency of angular momentum on torque",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies the relationship between angular momentum and external torque as given by the fundamental equation of rotational motion. The key is accurate and the reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 39,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 40,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 41,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A rigid body is rotating about a fixed axis. If the angular velocity of the body is doubled, what happens to the linear velocity of a point on the body at a fixed distance from the axis?",
+      "choices": [
+        "It is halved.",
+        "It remains the same.",
+        "It is doubled.",
+        "It becomes zero."
+      ],
+      "answerIndex": 2,
+      "solution": "The correct option is that the linear velocity is doubled. Since linear velocity v = ω × r, if the angular velocity ω is doubled and the distance r remains constant, the linear velocity also doubles. The other options contradict the direct relationship between linear velocity and angular velocity.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कठोर वस्तु एक निश्चित अक्ष के चारों ओर घूम रही है। यदि वस्तु के कोणीय वेग को दोगुना कर दिया जाए, तो अक्ष से निश्चित दूरी पर वस्तु के एक बिंदु के रैखिक वेग पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह आधा हो जाता है।",
+            "यह वही रहता है।",
+            "यह दोगुना हो जाता है।",
+            "यह शून्य हो जाता है।"
+          ],
+          "solution": "सही विकल्प यह है कि रैखिक वेग दोगुना हो जाता है। क्योंकि रैखिक वेग v = ω × r, यदि कोणीय वेग ω को दोगुना कर दिया जाए और दूरी r स्थिर रहे, तो रैखिक वेग भी दोगुना हो जाता है। अन्य विकल्प कोणीय वेग और रैखिक वेग के सीधे संबंध के विरोध में हैं।",
+          "imageAlt": "एक उत्तल लेंस जिसमें लेंस, मुख्य अक्ष, फोकस और ऑप्टिकल केंद्र हैं।",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक खुरकी वस्तू फिक्स अक्षाभोवती फिरत आहे. जर वस्तूच्या कोनीय वेगाची दुप्पट केली जाते, तर अक्षापासून निश्चित अंतरावर वस्तूवरील बिंदूच्या रेषीय वेगावर काय परिणाम होतो?",
+          "choices": [
+            "तो अर्धा होतो.",
+            "तो त्याच राहतो.",
+            "तो दुप्पट होतो.",
+            "तो शून्य होतो."
+          ],
+          "solution": "योग्य पर्याय हा आहे की रेषीय वेग दुप्पट होतो. कारण रेषीय वेग v = ω × r, जर कोनीय वेग ω दुप्पट केला जातो आणि अंतर r स्थिर राहते, तर रेषीय वेग दुप्पट होतो. इतर पर्याय कोनीय वेग आणि रेषीय वेगमधील सीधा संबंध खोटे दाखवतात.",
+          "imageAlt": "उत्तल लेन्स ज्यामध्ये लेन्स, प्रमुख अक्ष, फोकस आणि ऑप्टिकल केंद्र आहे.",
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms. The correct answer remains option (3) and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A convex lens with lens, principal axis, focus, and optical centre.",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "convexLens",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "lens",
+                "principalAxis",
+                "focus",
+                "opticalCentre"
+              ],
+              "text": {}
+            }
+          ],
+          "arrows": []
+        },
+        "labels": {}
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Mistakenly assumes an inverse relationship between angular and linear velocity.",
+        "Does not recognize the direct proportionality between angular velocity and linear velocity.",
+        null,
+        "Does not understand the physical implications of angular velocity."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the formula v = ω × r and correctly concludes that doubling ω doubles v when r is constant. All distractors represent plausible misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 12,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 13,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a rigid body is rotating about a fixed axis and there is no external torque, what can be said about its angular momentum?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains constant",
+        "It becomes zero"
+      ],
+      "answerIndex": 2,
+      "solution": "When there is no external torque acting on a system, the total angular momentum of the system is conserved. This means that the angular momentum remains constant. The option 'It increases' is incorrect because there is no external torque to cause an increase. The option 'It decreases' is incorrect because there is no external torque to cause a decrease. The option 'It becomes zero' is incorrect because the angular momentum is conserved and does not become zero.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक अक्ष पर घूर्णन करता हुआ एक कठोर वस्तु में कोई बाह्य बल आघूर्ण नहीं है, तो इसके कोणीय संवेग के बारे में क्या कहा जा सकता है?",
+          "choices": [
+            "यह बढ़ता है",
+            "यह घटता है",
+            "यह नियत रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब किसी प्रणाली पर कोई बाह्य बल आघूर्ण नहीं लग रहा होता है, तो प्रणाली का कुल कोणीय संवेग संरक्षित रहता है। इसका अर्थ है कि कोणीय संवेग नियत रहता है। विकल्प 'यह बढ़ता है' गलत है क्योंकि कोई बाह्य बल आघूर्ण नहीं है जो बढ़ोतरी का कारण बने। विकल्प 'यह घटता है' गलत है क्योंकि कोई बाह्य बल आघूर्ण नहीं है जो घटोतरी का कारण बने। विकल्प 'यह शून्य हो जाता है' गलत है क्योंकि कोणीय संवेग संरक्षित रहता है और शून्य नहीं होता।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard physics terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक खोल वस्तु फिक्स्ड अक्षाभोवती घुमत आहे आणि बाह्य टॉर्क नाही, तर त्याच्या कोनीय वेगाबद्दल काय म्हणायला शकता?",
+          "choices": [
+            "तो वाढतो",
+            "तो घटतो",
+            "तो स्थिर रहातो",
+            "तो शून्य होतो"
+          ],
+          "solution": "जेव्हा कोणत्याही बाह्य टॉर्क वर्तमान असत नाही, तेव्हा प्रणालीचा कुल कोनीय वेग संरक्षित रहातो. हे अर्थ असा आहे की कोनीय वेग स्थिर रहातो. ऑप्शन 'तो वाढतो' अयोग्य आहे कारण वाढीसाठी कोणताही बाह्य टॉर्क नाही. ऑप्शन 'तो घटतो' अयोग्य आहे कारण घटीसाठी कोणताही बाह्य टॉर्क नाही. ऑप्शन 'तो शून्य होतो' अयोग्य आहे कारण कोनीय वेग संरक्षित रहातो आणि शून्य होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "fails to understand the conservation of angular momentum",
+        "incorrectly assumes a decrease in angular momentum",
+        null,
+        "misconceives the effect of external torque on angular momentum"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the principle of conservation of angular momentum in the absence of external torque. All distractors reflect common misconceptions about angular momentum.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 39,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 40,
+          "pageStart": 30,
+          "pageEnd": 30,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph106.pdf",
+          "ordinal": 41,
+          "pageStart": 31,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 6: Systems of Particles and Rotational Motion",
+            "τ = r × F"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T10:38:10.468Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

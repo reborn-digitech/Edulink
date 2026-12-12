@@ -110,6 +110,558 @@
       "generatedAt": "2026-10-28T10:47:04.824Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a gas cylinder containing nitrogen at 2.0 atm and 17 degrees Celsius, what happens to the collision frequency if the pressure is increased?",
+      "choices": [
+        "It increases",
+        "It decreases because higher pressure means fewer molecules",
+        "It remains the same",
+        "It depends on the volume"
+      ],
+      "answerIndex": 0,
+      "solution": "Collision frequency is directly proportional to pressure and inversely proportional to the square root of the molar mass. If the pressure is increased, the collision frequency will increase because the molecules are more densely packed, leading to more frequent collisions. The other options are incorrect because they do not reflect this relationship.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस सिलेंडर में 2.0 एटीएम और 17 डिग्री सेल्सियस पर नाइट्रोजन है, यदि दबाव बढ़ा दिया जाए तो टक्कर आवृत्ति क्या होती है?",
+          "choices": [
+            "यह बढ़ जाती है",
+            "यह घट जाती है क्योंकि उच्च दबाव के कारण कम अणु होते हैं",
+            "यह समान रहती है",
+            "यह आयतन पर निर्भर करती है"
+          ],
+          "solution": "टक्कर आवृत्ति दबाव के सीधे आनुपातिक और मोलर द्रव्यमान के वर्गमूल के व्युत्क्रमानुपाती होती है। यदि दबाव बढ़ा दिया जाए तो टक्कर आवृत्ति बढ़ जाएगी क्योंकि अणु अधिक घनीभूत हो जाते हैं, जिसके कारण अधिक आवृत्ति से टक्कर होती है। अन्य विकल्प गलत हैं क्योंकि वे इस संबंध को प्रतिबिंबित नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi scientific terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "नाइट्रोजन असलेल्या गॅस सिलिंडरमध्ये 2.0 एटीएम आणि 17 अंश सेल्सिअस दाब असल्यास, दाब वाढवल्यास अभिघटन वारंवारता काय होते?",
+          "choices": [
+            "ती वाढते",
+            "ती कमी होते कारण जास्त दाबामुळे अणूंची संख्या कमी असते",
+            "ती बरोबर राहते",
+            "ती आयतनावर अवलंबून असते"
+          ],
+          "solution": "अभिघटन वारंवारता दाबाशी लक्षात घेतलेल्या आहे आणि मोलर द्रव्यमानाच्या वर्गमूळाशी व्यस्त असते. जर दाब वाढला, तर अभिघटन वारंवारता वाढेल कारण अणूंचा घनत्व वाढतो आणि अभिघटन वारंवारता वाढते. इतर विकल्प चुकीचे आहेत कारण ते या संबंधाचे प्रतिनिधित्व करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses pressure with number of molecules, thinking higher pressure reduces the number of particles",
+        "fails to understand that collision frequency increases with pressure",
+        "confuses the effect of pressure with the effect of volume, but collision frequency is directly proportional to pressure, not inversely proportional."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the physical principles of kinetic theory. The collision frequency increases with pressure, as higher pressure means more molecules per unit volume, leading to more frequent collisions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 21,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A gas is in a container and the average squared speed of its molecules is v². What is the pressure of the gas in terms of the number density n, mass m of a molecule, and v²?",
+      "choices": [
+        "(1/3) n m v²",
+        "(2/3) n m v²",
+        "n m v²",
+        "(1/2) n m v²"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is (1/3) n m v². According to the kinetic theory of gases, the pressure of a gas is given by P = (1/3) n m v², where n is the number density of molecules, m is the mass of a molecule, and v² is the average squared speed. The other options are incorrect because they do not use the correct coefficient of (1/3) that comes from the derivation of the pressure formula based on molecular motion in three dimensions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस एक पात्र में है और इसके अणुओं की औसत वर्ग गति v² है। गैस का दबाव संख्या घनत्व n, एक अणु के द्रव्यमान m और v² के पदों में क्या है?",
+          "choices": [
+            "(1/3) n m v²",
+            "(2/3) n m v²",
+            "n m v²",
+            "(1/2) n m v²"
+          ],
+          "solution": "सही उत्तर (1/3) n m v² है। गैस के गतिज सिद्धांत के अनुसार, गैस का दबाव P = (1/3) n m v² द्वारा दिया जाता है, जहां n अणुओं का संख्या घनत्व है, m एक अणु का द्रव्यमान है और v² औसत वर्ग गति है। अन्य विकल्प गलत हैं क्योंकि वे तीन आयामों में अणु गति पर आधारित दबाव सूत्र के व्युत्पत्ति में आने वाले (1/3) के सही गुणांक का उपयोग नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायू एका बरखान्यात असून त्याच्या अणूंच्या ओसंग वर्ग वेगाचे औसंगिक मूल्य v² आहे. वायूचा दाब नंबर घनता n, अणूच्या द्रव्यमान m आणि v² च्या पदात व्यक्त केला जाईल?",
+          "choices": [
+            "(1/3) n m v²",
+            "(2/3) n m v²",
+            "n m v²",
+            "(1/2) n m v²"
+          ],
+          "solution": "योग्य उत्तर (1/3) n m v² आहे. वायूच्या गतिज सिद्धांतानुसार, वायूचा दाब P = (1/3) n m v² द्वारे दिला जातो, जेथे n अणूंची नंबर घनता आहे, m अणूचे द्रव्यमान आहे आणि v² ओसंग वर्ग वेग आहे. इतर विकल्प अयोग्य आहेत कारण ते तीन आयामांमध्ये अणू गतीवर आधारित दाब सूत्राच्या व्युत्पत्तीमध्ये येणारा (1/3) गुणक वापरत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Uses the coefficient 2/3 instead of 1/3",
+        "Omits the coefficient 1/3 and assumes direct proportionality",
+        "Uses the coefficient 1/2 instead of 1/3"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is (1/3) n m v², which aligns with the kinetic theory of gases. The solution is sound and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 9,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 10,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 11,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following is an example of the application of the kinetic theory of gases?",
+      "choices": [
+        "A balloon deflating when it is heated",
+        "A gas condensing into a liquid when cooled",
+        "A gas expanding to fill a container",
+        "A gas remaining in a fixed volume when cooled"
+      ],
+      "answerIndex": 2,
+      "solution": "The kinetic theory of gases explains that gas molecules are in constant random motion and fill the space they occupy. This is why a gas expands to fill a container. The other options are incorrect as they either contradict the behavior of gases or describe processes not directly explained by the kinetic theory.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा गैसों के गतिज सिद्धांत के अनुप्रयोग का उदाहरण है?",
+          "choices": [
+            "एक गेंद जब गर्म की जाती है तो फट जाती है",
+            "एक गैस जब ठंडा की जाती है तो द्रव में बदल जाती है",
+            "एक गैस एक बर्तन को भरने के लिए फैल जाती है",
+            "एक गैस जब ठंडा की जाती है तो एक निश्चित आयतन में रहती है"
+          ],
+          "solution": "गैसों के गतिज सिद्धांत बताता है कि गैस के अणु निरंतर यादृच्छिक गति में रहते हैं और वे अपने द्वारा लिए गए स्थान को भर देते हैं। इसी कारण एक गैस एक बर्तन को भर जाती है। अन्य विकल्प गैसों के व्यवहार के विरोधी हैं या गतिज सिद्धांत द्वारा सीधे समझाए गए प्रक्रियाओं का वर्णन नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as per Indian curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते वायूच्या गतिज सिद्धांताच्या अनुप्रयोगाचे उदाहरण आहे?",
+          "choices": [
+            "हवा भरलेला बॅलून गरम केल्यास फुगतो",
+            "ठिसू दिल्यास वायू द्रवामध्ये बदलतो",
+            "एका बरखास्त करतो तो वायू त्याच्या आत भरतो",
+            "ठिसू दिल्यास वायू एका निश्चित आयत राहतो"
+          ],
+          "solution": "वायूच्या गतिज सिद्धांताने सांगितले आहे की वायूचे अणू सतत अनियमित गतीमध्ये असतात आणि त्यांनी वापरलेला जागा भरतात. त्यामुळे वायू एका बरखास्त करतो तो वायू त्याच्या आत भरतो. इतर विकल्प चुकीचे आहेत कारण ते वायूच्या वर्तनाशी विरोधाभास असतात किंवा गतिज सिद्धांताने सीधा स्पष्टीकरण देणारे प्रक्रिया वर्णन करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Incorrectly suggests heating causes deflation",
+        "Incorrectly describes the process of condensation",
+        null,
+        "Incorrectly suggests gas does not expand"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2, as the kinetic theory explains that gas molecules move randomly and fill the container. The other options reflect misconceptions about gas behavior.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 2,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 3,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A gas is contained in a vessel with a movable piston. If the gas is heated and expands, what happens to the pressure of the gas?",
+      "choices": [
+        "It increases",
+        "It decreases",
+        "It remains the same",
+        "It becomes zero"
+      ],
+      "answerIndex": 1,
+      "solution": "When a gas is heated and expands, its molecules move faster and collide more frequently with the walls of the container. However, if the volume increases, the frequency of collisions decreases. The net effect is a decrease in pressure. The pressure is directly related to the number of collisions per unit area, so if the volume increases, the pressure decreases. The temperature increase causes faster molecules, but the expansion counteracts this effect. The pressure does not increase because the volume is expanding. The pressure does not remain the same because the temperature and volume are changing. The pressure does not become zero because the gas is still present and moving.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस एक गतिशील पिस्टन वाले बर्तन में बंद है। यदि गैस को गर्म किया जाता है और फैलती है, तो गैस के दबाव पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह एक ही रहता है",
+            "यह शून्य हो जाता है"
+          ],
+          "solution": "जब एक गैस को गर्म किया जाता है और फैलती है, तो इसके अणु तेजी से गति करते हैं और बर्तन की दीवारों के साथ अधिक बार टकराते हैं। हालांकि, यदि आयतन बढ़ जाता है, तो टक्कर की आवृत्ति घट जाती है। निष्पादन के रूप में दबाव में कमी आती है। दबाव टक्करों की संख्या प्रति इकाई क्षेत्र के सीधे संबंधित होता है, इसलिए यदि आयतन बढ़ जाता है, तो दबाव घट जाता है। तापमान में वृद्धि तेज अणुओं के कारण होती है, लेकिन फैलाव इस प्रभाव के विरोध में कार्य करता है। दबाव बढ़ नहीं सकता क्योंकि आयतन फैल रहा है। दबाव एक ही नहीं रहता क्योंकि तापमान और आयतन बदल रहे हैं। दबाव शून्य नहीं होता क्योंकि गैस अभी भी मौजूद है और गतिशील है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the scientific meaning, with appropriate Hindi terminology used for gas laws and pressure concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायु एका वाहकात बंद आहे ज्यात गतिशील पिस्टन आहे. जर वायू गरम केला जाईल आणि विस्तार होईल, तर वायूचा दाब काय होईल?",
+          "choices": [
+            "तो वाढतो",
+            "तो कमी होतो",
+            "तो तेच रहातो",
+            "तो शून्य होतो"
+          ],
+          "solution": "जेव्हा वायू गरम केला जातो आणि विस्तार होतो, तेव्हा त्याच्या अणू जास्त वेगाने चालतात आणि वाहकाच्या भिंतींच्या तुलनेत जास्त वेगाने टक्कर देतात. तरीही, जर आयत वाढला, तर टक्करची वारंवारता कमी होते. निर्णायक परिणाम दाबात कमी होणे आहे. दाब टक्करच्या संख्येच्या एकक क्षेत्रावर थेट संबंधित आहे, म्हणून जर आयत वाढला, तर दाब कमी होतो. तापमान वाढीमुळे जास्त वेगाने अणू होतात, परंतु विस्तार हा या प्रभावाला विरोध करतो. दाब वाढत नाही कारण आयत वाढत आहे. दाब तेच रहात नाही कारण तापमान आणि आयत बदलत आहेत. दाब शून्य होत नाही कारण वायू अजूनही उपलब्ध आहे आणि चालत आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the scientific meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Assumes heating always increases pressure without considering volume change",
+        null,
+        "Fails to account for the effect of expansion on pressure",
+        "Incorrectly thinks pressure depends only on temperature"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly explains that while heating increases molecular speed, the expansion of the gas leads to a decrease in pressure. The reasoning is sound and aligns with the kinetic theory of gases.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 7,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 8,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In the kinetic theory of gases, what is the significance of the equipartition of energy principle?",
+      "choices": [
+        "It states that all gas molecules have the same kinetic energy",
+        "It explains how energy is distributed among the degrees of freedom of a molecule",
+        "It provides a method to calculate the speed of gas molecules",
+        "It describes the behavior of gases under high pressure"
+      ],
+      "answerIndex": 1,
+      "solution": "The equipartition of energy principle in the kinetic theory of gases states that energy is distributed equally among the degrees of freedom of a molecule. This means that each degree of freedom contributes a specific amount of energy to the total energy of the molecule. The correct answer is that it explains how energy is distributed among the degrees of freedom of a molecule. The other options are incorrect because they either misrepresent the principle or focus on unrelated aspects of gas behavior.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "आणविक गतिक सिद्धांत में, ऊर्जा के समविभाजन के स principio का क्या महत्व है?",
+          "choices": [
+            "यह बताता है कि सभी गैस अणुओं के पास समान गतिज ऊर्जा होती है",
+            "यह अणु के मुक्तता के डिग्री में ऊर्जा के वितरण की व्याख्या करता है",
+            "यह गैस अणुओं की गति की गणना करने के लिए एक विधि प्रदान करता है",
+            "यह उच्च दबाव में गैसों के व्यवहार का वर्णन करता है"
+          ],
+          "solution": "आणविक गतिक सिद्धांत में ऊर्जा के समविभाजन के सिद्धांत कहता है कि ऊर्जा अणु के मुक्तता की डिग्री में समान रूप से वितरित की जाती है। इसका अर्थ है कि प्रत्येक मुक्तता की डिग्री अणु की कुल ऊर्जा में एक निश्चित मात्रा योगदान देती है। सही उत्तर यह है कि यह अणु के मुक्तता की डिग्री में ऊर्जा के वितरण की व्याख्या करता है। अन्य विकल्प गलत हैं क्योंकि वे सिद्धांत के गलत वर्णन करते हैं या गैस व्यवहार के असंबंधित पहलुओं पर ध्यान केंद्रित करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संसर्गी गॅसच्या गतिशास्त्रात, समभागीकरण ऊर्जा नियमाचा अर्थ काय आहे?",
+          "choices": [
+            "ते सांगते की सर्व गॅस अणूंची समान गतिज ऊर्जा असते",
+            "ते अणूच्या मुक्तता अंशांमध्ये ऊर्जेचे वितरण स्पष्ट करते",
+            "ते गॅस अणूंच्या वेगाची गणना करण्याचे एक पद्धत प्रदान करते",
+            "ते उच्च दाबाखाली गॅसचे वर्तन वर्णन करते"
+          ],
+          "solution": "गतिशास्त्रात समभागीकरण ऊर्जा नियम सांगतो की अणूच्या मुक्तता अंशांमध्ये ऊर्जेचे वितरण समान असते. हे अर्थात प्रत्येक मुक्तता अंशाने अणूच्या एकूण ऊर्जेमध्ये विशिष्ट प्रमाणात ऊर्जा देते. योग्य उत्तर असे की ते अणूच्या मुक्तता अंशांमध्ये ऊर्जेचे वितरण स्पष्ट करते. इतर विकल्प चुकीचे आहेत कारण ते नियमाचे असे विस्तारित करतात किंवा गॅसच्या वर्तनाच्या असंबंधित बाबींवर लक्ष केंद्रित करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for scientific concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the concept of equipartition as applying to all molecules equally",
+        null,
+        "Focuses on speed calculation rather than energy distribution",
+        "Confuses the principle with a different concept of gas behavior"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is option 1, which accurately reflects the equipartition of energy principle. The other options represent common misconceptions or misinterpretations of the concept.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 12,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 13,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 14,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A gas at a fixed temperature and pressure has a certain number of molecules. If the number of molecules is doubled while keeping temperature and pressure constant, what happens to the volume of the gas?",
+      "choices": [
+        "It remains the same",
+        "It doubles",
+        "It halves",
+        "It becomes four times"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is 'It doubles'. According to the ideal gas equation, PV = nRT, where n is the number of moles (proportional to the number of molecules). If temperature and pressure are kept constant, then volume is directly proportional to the number of molecules. Therefore, doubling the number of molecules will double the volume. The option 'It remains the same' is incorrect because volume depends on the number of molecules. The option 'It halves' is incorrect because it contradicts the direct proportionality. The option 'It becomes four times' is incorrect as it assumes a quadratic relationship, which does not apply here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक गैस निश्चित ताप और दाब पर एक निश्चित संख्या में अणुओं के साथ है। यदि ताप और दाब स्थिर रखते हुए अणुओं की संख्या दोगुनी कर दी जाती है, तो गैस के आयतन पर क्या प्रभाव पड़ता है?",
+          "choices": [
+            "यह समान रहता है",
+            "यह दोगुना हो जाता है",
+            "यह आधा हो जाता है",
+            "यह चार गुना हो जाता है"
+          ],
+          "solution": "सही उत्तर 'यह दोगुना हो जाता है' है। आदर्श गैस समीकरण के अनुसार, PV = nRT, जहां n मोलों की संख्या (अणुओं की संख्या के समानुपाती) है। यदि ताप और दाब स्थिर रखे जाते हैं, तो आयतन अणुओं की संख्या के सीधे समानुपाती होता है। अतः अणुओं की संख्या को दोगुना करने से आयतन भी दोगुना हो जाएगा। विकल्प 'यह समान रहता है' गलत है क्योंकि आयतन अणुओं की संख्या पर निर्भर करता है। विकल्प 'यह आधा हो जाता है' गलत है क्योंकि यह सीधे समानुपात के विरोधाभास है। विकल्प 'यह चार गुना हो जाता है' गलत है क्योंकि यह एक द्विघात संबंध की मान्यता रखता है, जो यहां लागू नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate scientific terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक वायू एका निश्चित तापमान आणि दाबावर एका निश्चित संख्येच्या अणूंसह असतो. जर तापमान आणि दाब स्थिर ठेवून अणूंची संख्या दुप्पट केली जाते, तर वायूच्या आयतनावर काय परिणाम होतो?",
+          "choices": [
+            "तो त्याच राहतो",
+            "तो दुप्पट होतो",
+            "तो अर्धा होतो",
+            "तो चौपट होतो"
+          ],
+          "solution": "योग्य उत्तर 'तो दुप्पट होतो' आहे. आदर्श वायू समीकरणानुसार, PV = nRT, जेथे n अणूंच्या मोलांची संख्या आहे (अणूंच्या संख्येशी समानुपाती आहे). जर तापमान आणि दाब स्थिर ठेवले जात असेल, तर आयतन अणूंच्या संख्येशी लक्ष्य अनुपाती असतो. म्हणून, अणूंची संख्या दुप्पट केल्यास आयतन दुप्पट होतो. 'तो त्याच राहतो' हा विकल्प चुकीचा आहे कारण आयतन अणूंच्या संख्येवर अवलंबून असतो. 'तो अर्धा होतो' हा विकल्प चुकीचा आहे कारण तो लक्ष्य अनुपातीत विरोधात आहे. 'तो चौपट होतो' हा विकल्प चुकीचा आहे कारण तो वर्ग संबंधाचा अंदाज घेतो, जो येथे लागू होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi scientific terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the relationship between volume and number of molecules",
+        null,
+        "fails to recognize the direct proportionality between volume and number of molecules",
+        "misunderstands the relationship between volume and number of molecules"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the ideal gas law and recognizes the direct proportionality between volume and number of molecules when pressure and temperature are constant.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 4,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 5,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph205.pdf",
+          "ordinal": 6,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Kinetic Theory"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T12:17:22.416Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

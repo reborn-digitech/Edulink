@@ -2501,6 +2501,739 @@
       "generatedAt": "2026-10-19T16:03:27.943Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "A student runs from the ground floor to the fourth floor of a school building and then comes down to their classroom on the second floor. If each floor is 3 m high, what is the total vertical distance travelled?",
+      "choices": [
+        "6 m",
+        "12 m",
+        "18 m",
+        "24 m"
+      ],
+      "answerIndex": 2,
+      "solution": "The student goes from ground to fourth floor, which is 4 floors × 3 m = 12 m. Then they come down from fourth to second, which is 2 floors × 3 m = 6 m. Total distance is 12 + 6 = 18 m. The incorrect options add floors incorrectly or forget the return journey.",
+      "checkExpr": "4*3 + 2*3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र भूमि मात्रा से विद्यालय भवन की चौथी मंजिल तक दौड़ता है और फिर अपनी द्वितीय मंजिल पर कक्षा तक नीचे आता है। यदि प्रत्येक मंजिल 3 मीटर ऊंची है, तो कुल लंबवत दूरी क्या है?",
+          "choices": [
+            "6 मीटर",
+            "12 मीटर",
+            "18 मीटर",
+            "24 मीटर"
+          ],
+          "solution": "छात्र भूमि मात्रा से चौथी मंजिल तक जाता है, जो 4 मंजिल × 3 मीटर = 12 मीटर है। फिर वह चौथी मंजिल से द्वितीय मंजिल तक नीचे आता है, जो 2 मंजिल × 3 मीटर = 6 मीटर है। कुल दूरी 12 + 6 = 18 मीटर है। गलत विकल्प गलत तरीके से मंजिलों को जोड़ देते हैं या वापसी यात्रा को भूल जाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate terminology. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने शाळेच्या बाजूला जमिनीच्या मजल्यावरून चौथ्या मजल्यावर धावून जाते आणि नंतर दुसऱ्या मजल्यावरील त्यांच्या वर्गाला खाली येते. जर प्रत्येक मजला 3 मीटर उंच असेल, तर एकूण उल्लंघन केलेल्या उभयतांच्या अंतराचे मोजमाप काय असेल?",
+          "choices": [
+            "6 मी",
+            "12 मी",
+            "18 मी",
+            "24 मी"
+          ],
+          "solution": "विद्यार्थी जमिनीच्या मजल्यावरून चौथ्या मजल्यावर जातो, जो 4 मजले × 3 मी = 12 मी असतो. नंतर ते चौथ्या मजल्यावरून दुसऱ्या मजल्यावर खाली येतात, जो 2 मजले × 3 मी = 6 मी असतो. एकूण अंतर 12 + 6 = 18 मी असतो. चुकीच्या विकल्पांमध्ये मजले चुकीच्या प्रकारे जोडले गेले आहेत किंवा परत जाण्याचा प्रवास विसरला गेला आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for floors and distance.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "counts only the upward journey",
+        "adds the number of floors instead of multiplying by height",
+        null,
+        "Miscalculates total distance by adding the height of all floors (4 + 2) and multiplying by 3, instead of adding the individual movements (4 floors up and 2 floors down)."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly calculates the total vertical distance by summing the upward and downward journeys. The correct answer is 18 m, and the author's reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 25,
+          "pageStart": 21,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.4 Motion in a Plane",
+            "4.4.1 Uniform circular motion",
+            "Revise, Reflect, Refine"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 26,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.4 Motion in a Plane",
+            "4.4.1 Uniform circular motion",
+            "गति सीमा"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 27,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.4 Motion in a Plane",
+            "4.4.1 Uniform circular motion",
+            "The Journey Beyond"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 28,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.4 Motion in a Plane",
+            "4.4.1 Uniform circular motion",
+            "The Journey Beyond"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What does average velocity tell us about an object's motion?",
+      "choices": [
+        "How fast an object is moving",
+        "The direction of motion",
+        "Both the magnitude and the direction of motion",
+        "The total distance travelled"
+      ],
+      "answerIndex": 2,
+      "solution": "Average velocity is determined by displacement, which includes both the magnitude and direction of an object's change in position. This makes the third option correct because velocity is a vector quantity. The first option refers to speed, which only indicates how fast an object is moving. The second option is incomplete as it ignores the magnitude, and the fourth option refers to distance, not displacement.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "औसत वेग हमें वस्तु के गति के बारे में क्या बताता है?",
+          "choices": [
+            "कितनी तेजी से वस्तु गतिमान है",
+            "गति की दिशा",
+            "गति के परिमाण और दिशा दोनों",
+            "कुल तय की गई दूरी"
+          ],
+          "solution": "औसत वेग विस्थापन द्वारा निर्धारित किया जाता है, जिसमें वस्तु के स्थान में परिवर्तन के परिमाण और दिशा दोनों शामिल होते हैं। इस कारण तीसरा विकल्प सही है क्योंकि वेग एक सदिश राशि है। पहला विकल्प चाल को संदर्भित करता है, जो केवल यह बताती है कि वस्तु कितनी तेजी से गतिमान है। दूसरा विकल्प अपूर्ण है क्योंकि यह परिमाण को अनदेखा करता है, और चौथा विकल्प दूरी को संदर्भित करता है, न कि विस्थापन को।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "सरासरी वेग वस्तूच्या गतीबद्दल काय सांगतो?",
+          "choices": [
+            "वस्तू किती वेगाने चालत आहे",
+            "गतीची दिशा",
+            "गतीच्या मोजमाप आणि दिशेचे दोन्ही",
+            "एकूण अंतर पार केले"
+          ],
+          "solution": "सरासरी वेग विस्थापनावर आधारित असतो, जो वस्तूच्या स्थान बदलाच्या मोजमाप आणि दिशेचे दोन्ही समाविष्ट करतो. हे तिसरा विकल्प योग्य असतो कारण वेग एक सदिश राशी आहे. पहिला विकल्प वेगाच्या बदलाच्या बरोबरीत नसतो, जो केवळ वस्तूच्या वेगाचे दर्शन करतो. दुसरा विकल्प अपूर्ण आहे कारण तो मोजमाप नकारतो, आणि चौथा विकल्प अंतराच्या बरोबरीत नसतो, विस्थापनाच्या बरोबरीत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses average velocity with average speed",
+        "incorrectly identifies only the direction of motion",
+        null,
+        "chooses a definition related to distance, not displacement"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer (2) reflects that velocity includes both magnitude and direction. The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.2 Distance travelled and displacement"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.2 Distance travelled and displacement"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 5,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.3 Average speed and average velocity"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.3 Average speed and average velocity"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the displacement of an object moving with a constant velocity of 20 m/s between 0 s and 6 s?",
+      "choices": [
+        "60 m",
+        "100 m",
+        "120 m",
+        "180 m"
+      ],
+      "answerIndex": 2,
+      "solution": "The displacement of an object moving with constant velocity is calculated by multiplying the velocity by the time interval. For 20 m/s over 6 seconds, the displacement is 20 × 6 = 120 m. The other options do not match this calculation.",
+      "checkExpr": "20*6",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "0 सेकंड और 6 सेकंड के बीच 20 मी/से के एक स्थिर वेग से गतिमान वस्तु का विस्थापन क्या है?",
+          "choices": [
+            "60 मी",
+            "100 मी",
+            "120 मी",
+            "180 मी"
+          ],
+          "solution": "स्थिर वेग से गतिमान वस्तु का विस्थापन वेग को समय अंतराल से गुणा करके निकाला जाता है। 20 मी/से के लिए 6 सेकंड के लिए, विस्थापन 20 × 6 = 120 मी है। अन्य विकल्प इस गणना के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "0 सेकंद आणि 6 सेकंद दरम्यान 20 मी/से वेगाने गतिमान वस्तूचे विस्थापन किती आहे?",
+          "choices": [
+            "60 मी",
+            "100 मी",
+            "120 मी",
+            "180 मी"
+          ],
+          "solution": "स्थिर वेगाने गतिमान वस्तूचे विस्थापन वेगाचा वेळाच्या अंतराने गुणाकार करून शोधले जाते. 20 मी/से वेगाने 6 सेकंदासाठी, विस्थापन 20 × 6 = 120 मी आहे. इतर विकल्प या गणनेसोबत जुमानत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Multiplies velocity by 3 instead of 6",
+        "Multiplies velocity by 5 instead of 6",
+        null,
+        "Multiplies velocity by 9 instead of 6"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 120 m, calculated as 20 m/s × 6 s. The distractors suggest common errors in time multiplication, which are plausible student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 16,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.3 Velocity-time graphs"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 17,
+          "pageStart": 14,
+          "pageEnd": 15,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.3 Velocity-time graphs"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 18,
+          "pageStart": 15,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.3 Velocity-time graphs"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "Which of the following can be determined from a position-time graph?",
+      "choices": [
+        "The acceleration of the object",
+        "The mass of the object",
+        "The velocity of the object",
+        "The temperature of the object"
+      ],
+      "answerIndex": 2,
+      "solution": "From a position-time graph, the velocity of the object can be determined. This is because the slope of the graph represents the rate of change of position with respect to time, which is velocity. Acceleration and other properties cannot be directly determined from a position-time graph alone.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा स्थिति-समय ग्राफ से निर्धारित किया जा सकता है?",
+          "choices": [
+            "वस्तु के त्वरण का",
+            "वस्तु के द्रव्यमान का",
+            "वस्तु के वेग का",
+            "वस्तु के तापमान का"
+          ],
+          "solution": "स्थिति-समय ग्राफ से वस्तु के वेग का निर्धारण किया जा सकता है। इसके लिए ग्राफ के ढाल के माध्यम से स्थिति में परिवर्तन की दर, जो वेग है, का निर्धारण किया जा सकता है। त्वरण आदि अन्य गुण सीधे स्थिति-समय ग्राफ से निर्धारित नहीं किए जा सकते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, technical terms are appropriately used in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणते अंतर-वेळ आलेखावरून ठरविता येऊ शकते?",
+          "choices": [
+            "वस्तूचे त्वरण",
+            "वस्तूचे द्रव्यमान",
+            "वस्तूचे वेग",
+            "वस्तूचे तापमान"
+          ],
+          "solution": "अंतर-वेळ आलेखावरून वस्तूचा वेग ठरविता येऊ शकतो. हे त्यामुळे आहे कारण आलेखाचा ढाल वेळानुसार अंतराच्या बदलाचे दर दर्शवतो, जो वेग आहे. त्वरण आणि इतर गुणधर्म अंतर-वेळ आलेखावरून थेट ठरविता येत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the graph provides information about acceleration, which requires a velocity-time graph.",
+        "Thinks the graph gives information about mass, which is unrelated to position-time data.",
+        null,
+        "Thinks the graph gives information about temperature, which is not related to motion."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 2 (velocity), as the slope of a position-time graph gives velocity. The other options are incorrect because acceleration requires a velocity-time graph, mass is unrelated, and temperature has no connection to motion.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 13,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.1 Plotting graph"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.2 Position-time graphs"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.2 Position-time graphs"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A car travels 100 km in 2 hours and then 150 km in 3 hours. What is the average speed of the car for the entire trip?",
+      "choices": [
+        "40 km/h",
+        "50 km/h",
+        "60 km/h",
+        "70 km/h"
+      ],
+      "answerIndex": 1,
+      "solution": "Total distance = 100 km + 150 km = 250 km. Total time = 2 hours + 3 hours = 5 hours. Average speed = 250 km / 5 h = 50 km/h. Other options use incorrect total distances or times.",
+      "checkExpr": "(100+150)/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कार 2 घंटे में 100 किमी और 3 घंटे में 150 किमी यात्रा करती है। पूरी यात्रा के लिए कार की औसत गति क्या है?",
+          "choices": [
+            "40 किमी/घंटा",
+            "50 किमी/घंटा",
+            "60 किमी/घंटा",
+            "70 किमी/घंटा"
+          ],
+          "solution": "कुल दूरी = 100 किमी + 150 किमी = 250 किमी। कुल समय = 2 घंटा + 3 घंटा = 5 घंटा। औसत गति = 250 किमी / 5 घंटा = 50 किमी/घंटा। अन्य विकल्प गलत कुल दूरी या समय का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Hindi terms for speed and distance.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कारने 2 तासांत 100 किमी आणि 3 तासांत 150 किमी प्रवास केला. पूर्ण प्रवासासाठी कारची सरासरी वेग किती आहे?",
+          "choices": [
+            "40 किमी/तास",
+            "50 किमी/तास",
+            "60 किमी/तास",
+            "70 किमी/तास"
+          ],
+          "solution": "एकूण अंतर = 100 किमी + 150 किमी = 250 किमी. एकूण वेळ = 2 तास + 3 तास = 5 तास. सरासरी वेग = 250 किमी / 5 तास = 50 किमी/तास. इतर विकल्प चुकीचे एकूण अंतर किंवा वेळ वापरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi technical terms for 'average speed' and 'distance'.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "uses 100 km and 2 hours to get 50 km/h without adding distances",
+        null,
+        "uses 150 km and 3 hours to get 50 km/h without adding distances",
+        "adds 100 km + 150 km = 250 km and divides by 2 hours instead of 5 hours"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 50 km/h, calculated by dividing the total distance (250 km) by the total time (5 hours). The author's solution is correct, and the reasoning for the distractors reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.3 Average speed and average velocity"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.4 Average acceleration"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.4 Average acceleration"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the slope of a position-time graph is zero, what does this indicate about the object's motion?",
+      "choices": [
+        "The object is moving with constant velocity",
+        "The object is moving with increasing velocity",
+        "The object is at rest",
+        "The object is moving with decreasing velocity"
+      ],
+      "answerIndex": 2,
+      "solution": "If the slope of a position-time graph is zero, it indicates that the object is at rest. A zero slope means there is no change in position over time, so the object is not moving. This is different from a constant velocity, which would have a non-zero slope.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि स्थिति-समय ग्राफ की प्रवणता शून्य है, तो इसका वस्तु की गति के बारे में क्या अर्थ है?",
+          "choices": [
+            "वस्तु स्थिर है",
+            "वस्तु बढ़ते वेग से गतिमान है",
+            "वस्तु नियत वेग से गतिमान है",
+            "वस्तु कम होते वेग से गतिमान है"
+          ],
+          "solution": "यदि स्थिति-समय ग्राफ की प्रवणता शून्य है, तो इसका अर्थ है कि वस्तु स्थिर है। शून्य प्रवणता का अर्थ है कि समय के साथ स्थिति में कोई परिवर्तन नहीं हो रहा है, अतः वस्तु गतिमान नहीं है। यह एक नियत वेग से भिन्न है, जिसके लिए प्रवणता शून्य नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation of the question is accurate, but the correct answer (option 3) is not in the same position as in the English version (which was option 2). This violates the 'oneAnswer' criterion.",
+          "flag": "translation critique: not one answer at the same position"
+        },
+        "mr": {
+          "stem": "जर स्थान-वेळ आलेखाचा ढाल शून्य असेल, तर याचा वस्तूच्या गतीबद्दल काय अर्थ आहे?",
+          "choices": [
+            "वस्तू स्थिर आहे",
+            "वस्तू वाढत्या वेगाने चालत आहे",
+            "वस्तू स्थिर आहे",
+            "वस्तू घटत्या वेगाने चालत आहे"
+          ],
+          "solution": "जर स्थान-वेळ आलेखाचा ढाल शून्य असेल, तर हे दर्शवते की वस्तू स्थिर आहे. शून्य ढाल म्हणजे वेळाच्या बरोबरीत स्थानात कोणताही बदल नाही, म्हणून वस्तू चालत नाही. हे स्थिर वेगाच्या बरोबरीत नाही, ज्याला शून्य ढाल नसतो.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Marathi-medium context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks a zero slope means the object is moving with constant velocity, which is incorrect because constant velocity would have a non-zero slope.",
+        "Thinks the zero slope indicates increasing velocity, which is not possible with a straight horizontal line.",
+        null,
+        "Thinks the zero slope indicates decreasing velocity, which is also incorrect as velocity would be zero, not decreasing."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A zero slope on a position-time graph means the object's position is not changing, so it is at rest. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 13,
+          "pageStart": 10,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.1 Plotting graph"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 14,
+          "pageStart": 11,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.2 Position-time graphs"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 15,
+          "pageStart": 13,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.2 Graphical Representation of Motion",
+            "4.2.2 Position-time graphs"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A train travels 100 km in 2 hours and then 150 km in 3 hours. What is the average velocity of the train for the entire trip if it returns to its starting point?",
+      "choices": [
+        "0 km/h",
+        "40 km/h",
+        "50 km/h",
+        "60 km/h"
+      ],
+      "answerIndex": 0,
+      "solution": "Since the train returns to its starting point, the total displacement is 0 km. Average velocity = total displacement / total time = 0 km / 5 h = 0 km/h. Other options misunderstand the difference between distance and displacement.",
+      "checkExpr": "0/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ट्रेन 2 घंटे में 100 किमी और 3 घंटे में 150 किमी यात्रा करती है। यदि ट्रेन अपने प्रारंभिक बिंदु पर वापस आ जाती है, तो पूरी यात्रा के लिए ट्रेन का औसत वेग क्या होगा?",
+          "choices": [
+            "0 किमी/घंटा",
+            "40 किमी/घंटा",
+            "50 किमी/घंटा",
+            "60 किमी/घंटा"
+          ],
+          "solution": "क्योंकि ट्रेन अपने प्रारंभिक बिंदु पर वापस आ जाती है, कुल विस्थापन 0 किमी है। औसत वेग = कुल विस्थापन / कुल समय = 0 किमी / 5 घंटा = 0 किमी/घंटा। अन्य विकल्प दूरी और विस्थापन के बीच अंतर को गलत तरीके से समझते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The correct answer (0 km/h) is in the same position, and the explanation is properly translated.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक रेलगाडी 2 तासात 100 किमी आणि 3 तासात 150 किमी प्रवास करते. जर रेलगाडी परत तिच्या सुरुवातीच्या बिंदूवर येत असेल तर पूर्ण प्रवासासाठी रेलगाडीचा सरासरी वेग किती असेल?",
+          "choices": [
+            "0 किमी/तास",
+            "40 किमी/तास",
+            "50 किमी/तास",
+            "60 किमी/तास"
+          ],
+          "solution": "कारण रेलगाडी परत तिच्या सुरुवातीच्या बिंदूवर येत असेल, तर एकूण विस्थापन 0 किमी असेल. सरासरी वेग = एकूण विस्थापन / एकूण वेळ = 0 किमी / 5 तास = 0 किमी/तास. इतर विकल्प अंतर आणि विस्थापन यांच्या फरकाच्या चुकीच्या समजामुळे असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'विस्थापन' (displacement) and 'सरासरी वेग' (average velocity).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses average speed with average velocity",
+        "calculates average speed as 250 km / 5 h = 50 km/h",
+        "calculates average speed as 100 km / 2 h = 50 km/h"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question correctly distinguishes between displacement and distance. The train returns to its starting point, so total displacement is 0, making average velocity 0 km/h. The other options incorrectly calculate average speed instead of velocity.",
+      "sources": [
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.3 Average speed and average velocity"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.4 Average acceleration"
+          ]
+        },
+        {
+          "document": "ncert/9/science/iesc104.pdf",
+          "ordinal": 9,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Describing Motion Around Us",
+            "4.1 Motion in a Straight Line",
+            "4.1.4 Average acceleration"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-09T20:13:39.779Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

@@ -609,6 +609,123 @@
       "generatedAt": "2026-10-22T23:01:15.470Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If Anita sells 20 boxes of honey, each giving 12 kilograms, how much honey does she get in total?",
+      "choices": [
+        "200 kg",
+        "24 kg",
+        "240 kg",
+        "300 kg"
+      ],
+      "answerIndex": 2,
+      "solution": "To find the total amount of honey, multiply the number of boxes by the amount of honey per box: 20 boxes × 12 kg/box = 240 kg. The other options result from incorrect multiplication or addition. 200 kg is 10 less than 240, 24 kg is 10 times smaller, and 300 kg is 60 more than the correct total.",
+      "checkExpr": "12*20",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अनिता 20 मक्खन के डिब्बे बेचती है, प्रत्येक डिब्बे में 12 किलोग्राम होता है, तो उसे कुल कितना मक्खन मिलता है?",
+          "choices": [
+            "200 किग्रा",
+            "24 किग्रा",
+            "240 किग्रा",
+            "300 किग्रा"
+          ],
+          "solution": "कुल मात्रा ज्ञात करने के लिए, डिब्बों की संख्या को प्रति डिब्बे मक्खन की मात्रा से गुणा करें: 20 डिब्बे × 12 किग्रा/डिब्बा = 240 किग्रा। अन्य विकल्प गलत गुणा या जोड़ के कारण प्राप्त होते हैं। 200 किग्रा 240 से 10 कम है, 24 किग्रा 10 गुना छोटा है, और 300 किग्रा सही कुल से 60 अधिक है।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question, with appropriate terminology and correct mathematical meaning.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अनिता 20 बॉक्स मध्ये मध विकते, ज्यापैकी प्रत्येक 12 किलोग्राम देते, तर तिला एकूण किती मध मिळेल?",
+          "choices": [
+            "200 किग्रा",
+            "24 किग्रा",
+            "240 किग्रा",
+            "300 किग्रा"
+          ],
+          "solution": "एकूण मधाची रक्कम शोधण्यासाठी बॉक्सची संख्या आणि प्रत्येक बॉक्सातील मधाची रक्कम गुणाकार करा: 20 बॉक्स × 12 किग्रा/बॉक्स = 240 किग्रा. इतर विकल्प चुकीच्या गुणाकार किंवा बेरजेमुळे मिळतात. 200 किग्रा हा 240 पेक्षा 10 कमी आहे, 24 किग्रा हा 10 पट कमी आहे आणि 300 किग्रा हा योग्य एकूण पेक्षा 60 जास्त आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms. The solution and distractors are correctly rendered.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the multiplication of 20 by 12 with 20 by 10, adding an extra zero",
+        "multiplies 20 boxes by 12 kg but mistakenly divides by 10",
+        null,
+        "multiplies 15 by 20"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 240 kg (12 kg/box × 20 boxes). The author's solution is correct, and the reasoning for the distractors aligns with common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/4/environmental-studies/deap105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 5"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap105.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 3,
+          "headingPath": [
+            "Chapter 5",
+            "A Dream of School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap105.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5",
+            "Staying in School"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap105.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5",
+            "From School to Bee-keeping"
+          ]
+        },
+        {
+          "document": "ncert/4/environmental-studies/deap105.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5",
+            "Becoming a Bee-keeper"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-12T20:26:26.061Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

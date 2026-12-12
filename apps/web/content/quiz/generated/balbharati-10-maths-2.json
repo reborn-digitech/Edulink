@@ -766,6 +766,178 @@
       "generatedAt": "2026-11-06T17:49:58.671Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "The roots of the quadratic equation x^2 - 5x + 6 = 0 are:",
+      "choices": [
+        "2 and 3",
+        "1 and 6",
+        "-2 and -3",
+        "4 and 1"
+      ],
+      "answerIndex": 0,
+      "solution": "The equation x^2 - 5x + 6 = 0 can be factored as (x - 2)(x - 3) = 0. So the roots are x = 2 and x = 3. The other options do not satisfy the equation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण x^2 - 5x + 6 = 0 के मूल हैं:",
+          "choices": [
+            "2 और 3",
+            "1 और 6",
+            "-2 और -3",
+            "4 और 1"
+          ],
+          "solution": "समीकरण x^2 - 5x + 6 = 0 को (x - 2)(x - 3) = 0 के रूप में गुणनखंडित किया जा सकता है। इसलिए मूल x = 2 और x = 3 हैं। अन्य विकल्प समीकरण को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "द्विघात समीकरण x^2 - 5x + 6 = 0 चे मूळ आहेत:",
+          "choices": [
+            "2 आणि 3",
+            "1 आणि 6",
+            "-2 आणि -3",
+            "4 आणि 1"
+          ],
+          "solution": "समीकरण x^2 - 5x + 6 = 0 ला (x - 2)(x - 3) = 0 असे अपघटित केले जाऊ शकते. म्हणून मूळ x = 2 आणि x = 3 आहेत. इतर विकल्प समीकरणाला अनुरूप नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the factors of the quadratic equation",
+        "does not know how to solve a quadratic equation by factorization",
+        "does not know how to solve a quadratic equation by factorization"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly factors the quadratic equation and identifies the roots. All distractors are invalid and represent plausible misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 15,
+          "pageStart": 40,
+          "pageEnd": 41,
+          "headingPath": [
+            "2. Quadratic Equations"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 16,
+          "pageStart": 41,
+          "pageEnd": 43,
+          "headingPath": [
+            "2. Quadratic Equations"
+          ]
+        },
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 17,
+          "pageStart": 43,
+          "pageEnd": 45,
+          "headingPath": [
+            "2. Quadratic Equations"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T15:55:15.464Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "If the roots of the quadratic equation x^2 - 4x - 3 = 0 are α and β, then what is the value of α^2 + β^2?",
+      "choices": [
+        "22",
+        "20",
+        "18",
+        "16"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the identity α^2 + β^2 = (α + β)^2 - 2αβ, we know from the equation x^2 - 4x - 3 = 0 that α + β = 4 and αβ = -3. Therefore, α^2 + β^2 = (4)^2 - 2(-3) = 16 + 6 = 22. The other options are incorrect because they result from incorrect calculations of the identity.",
+      "checkExpr": "4^2 - 2*(-3)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि द्विघात समीकरण x^2 - 4x - 3 = 0 के मूल α और β हैं, तो α^2 + β^2 का मान क्या है?",
+          "choices": [
+            "22",
+            "20",
+            "18",
+            "16"
+          ],
+          "solution": "सर्वसमिका α^2 + β^2 = (α + β)^2 - 2αβ का उपयोग करके, हम जानते हैं कि समीकरण x^2 - 4x - 3 = 0 से α + β = 4 और αβ = -3 है। अतः α^2 + β^2 = (4)^2 - 2(-3) = 16 + 6 = 22। अन्य विकल्प गलत गणना के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर द्विघात समीकरण x^2 - 4x - 3 = 0 चे मूळ α आणि β असतील, तर α^2 + β^2 चे मूल्य किती असेल?",
+          "choices": [
+            "22",
+            "20",
+            "18",
+            "16"
+          ],
+          "solution": "परिच्छेद α^2 + β^2 = (α + β)^2 - 2αβ वापरून, आम्हाला समीकरण x^2 - 4x - 3 = 0 मधून α + β = 4 आणि αβ = -3 चे माहित आहे. म्हणून, α^2 + β^2 = (4)^2 - 2(-3) = 16 + 6 = 22. इतर विकल्प चुकीच्या परिमाणाच्या गणनेमुळे चुकीचे आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology common in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil forgets to multiply 2 with αβ.",
+        "The pupil adds 16 and 3 instead of 16 and 6.",
+        "The pupil subtracts 6 from 16 instead of adding it."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and follows the standard identity for sum of squares of roots. The reasoning for the distractors is plausible and reflects common student errors.",
+      "sources": [
+        {
+          "document": "balbharati/10/mathematics/1003000608.pdf",
+          "ordinal": 27,
+          "pageStart": 64,
+          "pageEnd": 64,
+          "headingPath": [
+            "2. Quadratic Equations"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-10T15:55:15.464Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

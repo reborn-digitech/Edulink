@@ -1,0 +1,106 @@
+{
+  "subject": "EVS",
+  "classLevel": 4,
+  "chapter": "Chapter 13 — Friendship with Energy",
+  "name": "Friendship with Energy",
+  "slug": "balbharati-evs-4-friendship-with-energy",
+  "summary": "We can save energy by using it wisely and not wasting it.",
+  "position": 13,
+  "source": "generated against Balbharati Environmental Studies, Class 4, chapter 13 (\"४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी\", chapter 13) (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "ऊर्जा के साथ मैत्री",
+      "summary": "हम ऊर्जा के व्यवहार के साथ बचाव कर सकते हैं और इसका बर्बादी नहीं कर सकते।"
+    },
+    "mr": {
+      "name": "ऊर्जेशी वाटलेले मैत्री",
+      "summary": "आम्ही ऊर्जा वापरायला जास्त ध्यान देऊन आणि ती बर्बाद करू नये याचा उपाय करू शकतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T19:10:18.034Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What should be done with lights and fans when not in use?",
+      "choices": [
+        "Keep them on",
+        "Keep them off",
+        "Use them for decoration",
+        "Turn them on and off frequently"
+      ],
+      "answerIndex": 1,
+      "solution": "Keeping lights and fans off when not in use conserves energy and reduces unnecessary consumption. Leaving them on or using them frequently wastes energy, while using them for decoration is not their intended purpose. The most efficient and responsible choice is to turn them off.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "बिजली के लैंप और पंखे का उपयोग न करते समय क्या करना चाहिए?",
+          "choices": [
+            "उन्हें चालू रखें",
+            "उन्हें बंद रखें",
+            "उन्हें सजावट के लिए उपयोग करें",
+            "उन्हें बार-बार चालू और बंद करें"
+          ],
+          "solution": "बिजली के लैंप और पंखे जब उपयोग में न हों तो बंद रखने से ऊर्जा की बचत होती है और अवांछित उपभोग कम होता है। उन्हें चालू रखना या उनका अक्सर उपयोग करना ऊर्जा के बर्बादी का कारण बनता है, जबकि उन्हें सजावट के लिए उपयोग करना उनके उद्देश्य के विपरीत होता है। सबसे कुशल और जिम्मेदार चयन उन्हें बंद कर देना है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms like 'बंद रखें' (keep off) and 'चालू रखें' (keep on) as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "अस्तित्वात नसताना बल्ब आणि पंखे काय करावे?",
+          "choices": [
+            "त्यांना चालू ठेवावे",
+            "त्यांना बंद ठेवावे",
+            "त्यांना सजावट म्हणून वापरावे",
+            "त्यांना चालू आणि बंद करण्याचा वारंवार प्रयत्न करावा"
+          ],
+          "solution": "अस्तित्वात नसताना बल्ब आणि पंखे बंद ठेवणे ऊर्जा बचत करते आणि अवाजवी वापर कमी करते. त्यांना चालू ठेवणे किंवा वारंवार वापरणे ऊर्जा बर्बाद करते, तर त्यांना सजावट म्हणून वापरणे त्यांचा उद्देश नाही. सर्वात अधिक दक्ष आणि जबाबदार निवड त्यांना बंद करणे आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'बंद ठेवावे' (turn off) and 'चालू ठेवावे' (keep on), which are standard in Marathi textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Suggests energy wastage",
+        null,
+        "Incorrectly assumes lights are for decoration",
+        "students may think that turning devices on and off often saves energy, not realizing it can waste more power and wear out the devices"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is clearly supported by the text. The reasoning for all distractors aligns with common misconceptions about energy use.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 74,
+          "pageStart": 161,
+          "pageEnd": 164,
+          "headingPath": [
+            "13. Friendship with Energy"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T19:10:18.034Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

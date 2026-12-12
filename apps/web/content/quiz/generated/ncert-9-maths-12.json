@@ -2015,6 +2015,646 @@
       "generatedAt": "2026-10-22T12:21:44.225Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which of the following is a property of the Varignon parallelogram of a quadrilateral?",
+      "choices": [
+        "It has all sides equal",
+        "It has one right angle",
+        "It is a rectangle",
+        "It has opposite sides equal"
+      ],
+      "answerIndex": 3,
+      "solution": "The Varignon parallelogram of a quadrilateral has opposite sides equal. This is a direct property of the parallelogram. The other options are incorrect because not all quadrilaterals have all sides equal, one right angle, or are rectangles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा चतुर्भुज के वर्णिकॉन समांतर चतुर्भुज का गुण है?",
+          "choices": [
+            "इसके सभी भुजाएं बराबर हैं",
+            "इसके एक समकोण है",
+            "यह एक आयत है",
+            "इसकी विपरीत भुजाएं बराबर हैं"
+          ],
+          "solution": "चतुर्भुज के वर्णिकॉन समांतर चतुर्भुज की विपरीत भुजाएं बराबर होती हैं। यह समांतर चतुर्भुज का सीधा गुण है। अन्य विकल्प गलत हैं क्योंकि सभी चतुर्भुजों में सभी भुजाएं बराबर नहीं होतीं, एक समकोण नहीं होता है या आयत नहीं होता है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता चतुर्भुजाच्या वरिग्नॉन समांतरभुजाचा गुणधर्म आहे?",
+          "choices": [
+            "त्याच्या सर्व बाजू बरोबर असतात",
+            "त्याला एक समकोन असतो",
+            "तो चौरस असतो",
+            "त्याच्या विरुद्ध बाजू बरोबर असतात"
+          ],
+          "solution": "चतुर्भुजाच्या वरिग्नॉन समांतरभुजाच्या विरुद्ध बाजू बरोबर असतात. हा समांतरभुजाचा थेट गुणधर्म आहे. इतर विकल्प अयोग्य आहेत कारण सर्व चतुर्भुजांमध्ये सर्व बाजू बरोबर असत नाहीत, एक समकोन असत नाही किंवा ते चौरस असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses properties of other quadrilaterals with those of a parallelogram",
+        "Incorrectly assumes a specific angle condition",
+        "Incorrectly assumes a specific shape condition",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as the Varignon parallelogram always has opposite sides equal. The other options are incorrect because they describe specific types of quadrilaterals, not general properties of the Varignon parallelogram.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4",
+            "12.3 Applications of Parallelograms",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 15,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 16,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 17,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 18,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "A Cutting-edge Discovery"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "In a quadrilateral ABCD, if AB = CD and BC = DA, which type of quadrilateral is ABCD?",
+      "choices": [
+        "Parallelogram",
+        "Square",
+        "Rectangle",
+        "Rhombus"
+      ],
+      "answerIndex": 0,
+      "solution": "A quadrilateral with both pairs of opposite sides equal is a parallelogram. This is a direct application of the property that if opposite sides of a quadrilateral are equal, it is a parallelogram. A square and rectangle are specific types of parallelograms, but the given condition is general and does not specify angles or right angles. A rhombus is a parallelogram with all sides equal, which is not stated here.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज ABCD में, यदि AB = CD और BC = DA है, तो ABCD किस प्रकार का चतुर्भुज है?",
+          "choices": [
+            "समांतर चतुर्भुज",
+            "वर्ग",
+            "आयत",
+            "समचतुर्भुज"
+          ],
+          "solution": "एक चतुर्भुज जिसकी दोनों विपरीत भुजाओं के युग्म बराबर होते हैं, एक समांतर चतुर्भुज होता है। यह एक सीधा अनुप्रयोग है कि यदि एक चतुर्भुज की विपरीत भुजाएं बराबर होती हैं, तो यह एक समांतर चतुर्भुज होता है। एक वर्ग और आयत समांतर चतुर्भुज के विशिष्ट प्रकार हैं, लेकिन दिए गए शर्त सामान्य हैं और कोणों या समकोणों का विवरण नहीं देते हैं। एक समचतुर्भुज एक समांतर चतुर्भुज है जिसकी सभी भुजाएं बराबर होती हैं, जो यहां नहीं बताया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard Indian curriculum terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुज ABCD मध्ये, जर AB = CD आणि BC = DA असेल, तर ABCD कोणत्या प्रकारचा चतुर्भुज असेल?",
+          "choices": [
+            "समांतर चौकोन",
+            "चौरस",
+            "आयत",
+            "समभुज चौकोन"
+          ],
+          "solution": "ज्या चतुर्भुजाच्या विरुद्ध बाजू बरोबर असतात तो समांतर चौकोन असतो. हे गुणधर्माच्या थेट अनुप्रयोगाचे उदाहरण आहे की जर चतुर्भुजाच्या विरुद्ध बाजू बरोबर असतील तर तो समांतर चौकोन असतो. चौरस आणि आयत हे समांतर चौकोनाचे विशिष्ट प्रकार आहेत, परंतु दिलेल्या अटीत खुलासा केलेले नाही की कोन किंवा समकोन आहेत. समभुज चौकोन हा समांतर चौकोन आहे ज्याच्या सर्व बाजू बरोबर असतात, जे येथे नाही म्हटले गेले आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses general properties with specific types like square and rectangle",
+        "Assumes right angles are present",
+        "Assumes all sides are equal, which is not given"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that a quadrilateral with both pairs of opposite sides equal is a parallelogram. The reasoning is sound and aligns with standard geometric properties.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If the opposite angles of a quadrilateral are equal, then the quadrilateral is",
+      "choices": [
+        "A parallelogram",
+        "A trapezium",
+        "A rhombus",
+        "A kite"
+      ],
+      "answerIndex": 0,
+      "solution": "If the opposite angles of a quadrilateral are equal, it is a parallelogram. This is a well-established property of parallelograms. A trapezium, rhombus, or kite do not necessarily have equal opposite angles.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक चतुर्भुज के विपरीत कोण बराबर हों, तो चतुर्भुज होता है",
+          "choices": [
+            "एक समांतर चतुर्भुज",
+            "एक समलंब चतुर्भुज",
+            "एक समचतुर्भुज",
+            "एक पतंग"
+          ],
+          "solution": "यदि एक चतुर्भुज के विपरीत कोण बराबर हों, तो वह एक समांतर चतुर्भुज होता है। यह समांतर चतुर्भुज का एक अच्छी तरह से स्थापित गुण है। समलंब चतुर्भुज, समचतुर्भुज या पतंग के विपरीत कोण आवश्यक रूप से बराबर नहीं होते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर चौकोनाचे विरुद्ध कोन समान असतील, तर तो चौकोन असतो",
+          "choices": [
+            "एक समांतरभुज चौकोन",
+            "एक समलंब चौकोन",
+            "एक वर्तुळ",
+            "एक जाकीट"
+          ],
+          "solution": "जर चौकोनाचे विरुद्ध कोन समान असतील, तर तो समांतरभुज चौकोन असतो. हे समांतरभुज चौकोनाचे एक विशिष्ट गुणधर्म आहे. समलंब चौकोन, वर्तुळ किंवा जाकीट नेहमी समान विरुद्ध कोन असत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate and maintains the original meaning. The term 'वर्तुळ' (circle) is incorrectly used for 'rhombus' and should be 'समचतुर्भुज' or 'रॉम्बस' (rhombus). This is a terminology issue, not a translation error.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses trapezium with parallelogram",
+        "Thinks only of rhombus as a special case",
+        "Misunderstands the properties of a kite"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. A quadrilateral with equal opposite angles must be a parallelogram, as this is a defining property. The other options are incorrect because trapeziums, rhombuses, and kites do not necessarily have equal opposite angles.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a quadrilateral, the diagonals bisect each other. What type of quadrilateral is it?",
+      "choices": [
+        "Trapezium",
+        "Parallelogram",
+        "Kite",
+        "Rhombus"
+      ],
+      "answerIndex": 1,
+      "solution": "If the diagonals of a quadrilateral bisect each other, it is a parallelogram. This is a well-known property of parallelograms. A trapezium does not necessarily have diagonals that bisect each other. A kite has one diagonal that is bisected, but not both. A rhombus is a special type of parallelogram, but the condition given is general and does not specify equal sides.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज में, विकर्ण एक दूसरे को समद्विभाजित करते हैं। यह किस प्रकार का चतुर्भुज है?",
+          "choices": [
+            "समलम्ब चतुर्भुज",
+            "समान्तर चतुर्भुज",
+            "बिंदुक चतुर्भुज",
+            "समचतुर्भुज"
+          ],
+          "solution": "यदि एक चतुर्भुज के विकर्ण एक दूसरे को समद्विभाजित करते हैं, तो वह समान्तर चतुर्भुज होता है। यह समान्तर चतुर्भुज का एक ज्ञात गुण है। समलम्ब चतुर्भुज के विकर्ण आवश्यक रूप से समद्विभाजित नहीं होते। बिंदुक चतुर्भुज में केवल एक विकर्ण समद्विभाजित होता है, दूसरा नहीं। समचतुर्भुज एक विशिष्ट प्रकार का समान्तर चतुर्भुज है, लेकिन दिए गए शर्त में समान भुजाओं की आवश्यकता नहीं होती।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are standard in Hindi mathematics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौकोनाच्या विकर्ण एकमेकांना दुभागतात. तो कोणत्या प्रकारचा चौकोन असेल?",
+          "choices": [
+            "समलंब",
+            "समांतर चौकोन",
+            "पंखा चौकोन",
+            "समभुज चौकोन"
+          ],
+          "solution": "जर चौकोनाचे विकर्ण एकमेकांना दुभागत असतील, तर तो समांतर चौकोन असतो. हे समांतर चौकोनाचे एक ओळखीचे गुणधर्म आहे. समलंबाचे विकर्ण नेहमी एकमेकांना दुभागत नाहीत. पंखा चौकोनाचे एक विकर्ण दुभागला जातो, परंतु दोन्ही नाही. समभुज चौकोन समांतर चौकोनाचा विशिष्ट प्रकार असतो, परंतु दिलेल्या अटीत बरोबर बाजू असणे आवश्यक नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses trapezium with parallelogram",
+        null,
+        "Thinks only of rhombus as a special case",
+        "Misunderstands the property of diagonals in a kite"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and aligns with the mathematical property that if diagonals of a quadrilateral bisect each other, it must be a parallelogram. The reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "The coordinates of the vertices of a quadrilateral are A(9,0), B(9,-6), C(-9,0), and D(-9,6). What type of quadrilateral is it?",
+      "choices": [
+        "Square",
+        "Rectangle",
+        "Parallelogram",
+        "Trapezium"
+      ],
+      "answerIndex": 1,
+      "solution": "The given quadrilateral has opposite sides equal and parallel, making it a rectangle. A square would have all sides equal, a parallelogram does not necessarily have right angles, and a trapezium has only one pair of parallel sides.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज के शीर्षों के निर्देशांक A(9,0), B(9,-6), C(-9,0), और D(-9,6) हैं। यह चतुर्भुज किस प्रकार का है?",
+          "choices": [
+            "वर्ग",
+            "आयत",
+            "समांतर चतुर्भुज",
+            "समलंब चतुर्भुज"
+          ],
+          "solution": "दिए गए चतुर्भुज में विपरीत भुजाएं समान और समांतर हैं, जिससे यह एक आयत बनता है। एक वर्ग में सभी भुजाएं समान होती हैं, एक समांतर चतुर्भुज में आवश्यक रूप से समकोण नहीं होते हैं, और एक समलंब चतुर्भुज में केवल एक जोड़ा समांतर भुजाएं होती हैं।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical meaning and terminology. Options and solution align with the original English version.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौकोनाच्या शिरोबिंदूंच्या समन्वयांचे विधान A(9,0), B(9,-6), C(-9,0), आणि D(-9,6) आहे. तो चौकोन कोणत्या प्रकारचा आहे?",
+          "choices": [
+            "चौरस",
+            "आयत",
+            "समांतर चौकोन",
+            "समलंब चौकोन"
+          ],
+          "solution": "दिलेला चौकोन विरुद्ध बाजू बरोबर आणि समांतर असल्यामुळे तो आयत आहे. चौरस सर्व बाजू बरोबर असतात, समांतर चौकोन खासकरून समकोन नसतात आणि समलंब चौकोन एक जोडी समांतर बाजू असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses a square with a rectangle",
+        null,
+        "Does not consider the angle properties",
+        "Incorrectly identifies the type of quadrilateral"
+      ],
+      "solverAnswers": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The quadrilateral has opposite sides equal and parallel, and the angles are right angles, making it a rectangle. The other options are correctly ruled out.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 14,
+          "pageStart": 18,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 4",
+            "12.3 Applications of Parallelograms",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 15,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 16,
+          "pageStart": 20,
+          "pageEnd": 22,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 17,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "Think and Reflect"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 18,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 4",
+            "12.4 Tiling the Plane Using Any 4-gon",
+            "A Cutting-edge Discovery"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a quadrilateral ABCD, the midpoints of the sides are joined to form another quadrilateral. What is the shape of the new quadrilateral?",
+      "choices": [
+        "Trapezium",
+        "Rhombus",
+        "Parallelogram",
+        "Square"
+      ],
+      "answerIndex": 2,
+      "solution": "The quadrilateral formed by joining the midpoints of the sides of any quadrilateral is always a parallelogram. This is a known geometric property. A trapezium, rhombus, or square are specific types of parallelograms, but the given condition is general and does not specify angles or side lengths.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक चतुर्भुज ABCD में, भुजाओं के मध्य बिंदुओं को मिलाकर एक अन्य चतुर्भुज बनाया जाता है। नए चतुर्भुज का आकार क्या होता है?",
+          "choices": [
+            "समलम्ब चतुर्भुज",
+            "समचतुर्भुज",
+            "समांतर चतुर्भुज",
+            "वर्ग"
+          ],
+          "solution": "किसी भी चतुर्भुज की भुजाओं के मध्य बिंदुओं को मिलाकर बनने वाला चतुर्भुज हमेशा एक समांतर चतुर्भुज होता है। यह एक ज्ञात ज्यामितीय गुण है। समलम्ब चतुर्भुज, समचतुर्भुज या वर्ग समांतर चतुर्भुज के विशिष्ट प्रकार हैं, लेकिन दिए गए शर्त में कोण या भुजा लंबाई के बारे में कोई विशिष्ट जानकारी नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard geometric terminology in Hindi.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चतुर्भुज ABCD मध्ये बाजूंच्या मध्यबिंदूंना जोडून दुसरा चतुर्भुज तयार केला जातो. नवीन चतुर्भुजाचे आकार काय असतो?",
+          "choices": [
+            "समलंब चौकोन",
+            "समभुज चौकोन",
+            "समांतर चौकोन",
+            "वर्तुळ"
+          ],
+          "solution": "कोणत्याही चतुर्भुजाच्या बाजूंच्या मध्यबिंदूंना जोडून तयार होणारा चतुर्भुज नेहमी समांतर चौकोन असतो. हे एक ओळखलेले भूमितीचे गुणधर्म आहे. समलंब चौकोन, समभुज चौकोन किंवा वर्तुळ हे समांतर चौकोनाचे विशिष्ट प्रकार आहेत, परंतु दिलेल्या अटीत खुलासा केलेले नाही की कोन किंवा बाजूंची लांबी काय आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi geometric terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses general property with specific types",
+        "Thinks only of rhombus as a special case",
+        null,
+        "Assumes right angles are present"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly identifies that the quadrilateral formed by joining the midpoints of any quadrilateral is a parallelogram. The reasoning aligns with the known geometric theorem.",
+      "sources": [
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 22,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 23,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c"
+          ]
+        },
+        {
+          "document": "ncert/9/mathematics/iemh204.pdf",
+          "ordinal": 24,
+          "pageStart": 33,
+          "pageEnd": 34,
+          "headingPath": [
+            "Chapter 4",
+            "End-of-c",
+            "Chapter Summary"
+          ]
+        }
+      ],
+      "edition": "2026 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-08T15:11:30.735Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

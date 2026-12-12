@@ -1329,6 +1329,321 @@
       "generatedAt": "2026-10-23T02:50:51.043Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If z = 2 - 3i, what is the multiplicative inverse of z?",
+      "choices": [
+        "2 + 3i",
+        "(2 + 3i)/13",
+        "2 - 3i",
+        "(2 - 3i)/13"
+      ],
+      "answerIndex": 1,
+      "solution": "The multiplicative inverse of a complex number z = a + ib is (a - ib)/(a² + b²). For z = 2 - 3i, the multiplicative inverse is (2 + 3i)/13. The other options are not the correct inverse.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि z = 2 - 3i है, तो z का गुणात्मक प्रतिलोम क्या है?",
+          "choices": [
+            "2 + 3i",
+            "(2 + 3i)/13",
+            "2 - 3i",
+            "(2 - 3i)/13"
+          ],
+          "solution": "एक सम्मिश्र संख्या z = a + ib का गुणात्मक प्रतिलोम (a - ib)/(a² + b²) होता है। z = 2 - 3i के लिए, गुणात्मक प्रतिलोम (2 + 3i)/13 है। अन्य विकल्प सही प्रतिलोम नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains mathematical meaning, technical terms are standard in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर z = 2 - 3i असेल, तर z चा गुणाकारात्मक व्यस्त काय आहे?",
+          "choices": [
+            "2 + 3i",
+            "(2 + 3i)/13",
+            "2 - 3i",
+            "(2 - 3i)/13"
+          ],
+          "solution": "जटिल संख्या z = a + ib चा गुणाकारात्मक व्यस्त (a - ib)/(a² + b²) असतो. z = 2 - 3i चा गुणाकारात्मक व्यस्त (2 + 3i)/13 असतो. इतर विकल्प योग्य व्यस्त नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks the inverse is the conjugate",
+        null,
+        "confuses the formula with the conjugate",
+        "mistakenly uses the original complex number as the inverse"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The multiplicative inverse of a complex number z = a + ib is (a - ib)/(a² + b²). For z = 2 - 3i, the inverse is (2 + 3i)/13, which matches the key.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:10:33.923Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "What is the conjugate of the complex number z = a + ib?",
+      "choices": [
+        "a + ib",
+        "a - ib",
+        "-a + ib",
+        "-a - ib"
+      ],
+      "answerIndex": 1,
+      "solution": "The conjugate of a complex number z = a + ib is obtained by changing the sign of the imaginary part, resulting in a - ib. This is a fundamental property of complex numbers. The other options either keep the sign of the imaginary part the same or incorrectly change both signs.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जटिल संख्या z = a + ib का संयुग्मी क्या है?",
+          "choices": [
+            "a + ib",
+            "a - ib",
+            "-a + ib",
+            "-a - ib"
+          ],
+          "solution": "जटिल संख्या z = a + ib का संयुग्मी काल्पनिक भाग के चिह्न को बदलकर प्राप्त किया जाता है, जिसके परिणामस्वरूप a - ib प्राप्त होता है। यह जटिल संख्याओं का एक मूलभूत गुण है। अन्य विकल्प या तो काल्पनिक भाग के चिह्न को वही रखते हैं या दोनों चिह्नों को गलत तरीके से बदल देते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for complex numbers.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जीवन विषम संख्या z = a + ib चा संयुग्म हा कोणता असतो?",
+          "choices": [
+            "a + ib",
+            "a - ib",
+            "-a + ib",
+            "-a - ib"
+          ],
+          "solution": "जीवन विषम संख्या z = a + ib चा संयुग्म वास्तविक भाग बदलल्याशिवाय आयसी भागाचा चिन्ह बदलून मिळतो, ज्यामुळे a - ib मिळतो. हे जीवन विषम संख्यांच्या मूलभूत गुणधर्मांपैकी एक आहे. इतर विकल्प आयसी भागाचा चिन्ह बदलत नाहीत किंवा दोन्ही चिन्हांचा चुकीचा बदल करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for complex numbers.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the conjugate with the original number",
+        null,
+        "Misunderstands the definition of conjugate by changing the sign of the real part",
+        "Confuses the conjugate with the negative of the original number"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies the conjugate of a complex number z = a + ib as a - ib. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:10:33.923Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "What is the nature of the roots of the quadratic equation 3x² - 4√3x + 4 = 0?",
+      "choices": [
+        "Real and distinct",
+        "Real and equal",
+        "Rational and distinct",
+        "Irrational and distinct"
+      ],
+      "answerIndex": 1,
+      "solution": "To determine the nature of the roots, we calculate the discriminant D = b² - 4ac. For the equation 3x² - 4√3x + 4 = 0, D = (−4√3)² - 4(3)(4) = 48 - 48 = 0. Since the discriminant is zero, the roots are real and equal. A discriminant of zero indicates that the quadratic equation has exactly one real root, meaning the roots are real and equal. A positive discriminant would result in two distinct real roots, and a negative discriminant would result in two complex conjugate roots.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द्विघात समीकरण 3x² - 4√3x + 4 = 0 के मूलों की प्रकृति क्या है?",
+          "choices": [
+            "वास्तविक एवं भिन्न",
+            "वास्तविक एवं समान",
+            "परिमेय एवं भिन्न",
+            "अपरिमेय एवं भिन्न"
+          ],
+          "solution": "मूलों की प्रकृति ज्ञात करने के लिए हम विवेचक D = b² - 4ac की गणना करते हैं। समीकरण 3x² - 4√3x + 4 = 0 के लिए, D = (−4√3)² - 4(3)(4) = 48 - 48 = 0। विवेचक शून्य होने पर मूल वास्तविक एवं समान होते हैं। विवेचक शून्य होने पर द्विघात समीकरण के ठीक एक वास्तविक मूल होता है, जिसका अर्थ है कि मूल वास्तविक एवं समान हैं। धनात्मक विवेचक के कारण दो भिन्न वास्तविक मूल प्राप्त होते हैं एवं ऋणात्मक विवेचक के कारण दो सम्मिश्र संयुग्मी मूल प्राप्त होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer (option 2) maintaining its position and validity.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "3x² - 4√3x + 4 = 0 या द्विघात समीकरणाच्या मूळांची प्रकृती काय आहे?",
+          "choices": [
+            "वास्तविक आणि भिन्न",
+            "वास्तविक आणि समान",
+            "तर्कसंगत आणि भिन्न",
+            "अतर्कसंगत आणि भिन्न"
+          ],
+          "solution": "मूळांची प्रकृती निश्चित करण्यासाठी, आपण विवेचक D = b² - 4ac काढतो. 3x² - 4√3x + 4 = 0 साठी, D = (−4√3)² - 4(3)(4) = 48 - 48 = 0. विवेचक शून्य असल्यास, मूळे वास्तविक आणि समान असतात. शून्य विवेचकाचा अर्थ असा आहे की द्विघात समीकरणाला ठिकाणी एक वास्तविक मूळ असते, म्हणजेच मूळे वास्तविक आणि समान असतात. धनात्मक विवेचकामुळे दोन विभिन्न वास्तविक मूळे मिळतात आणि ऋण विवेचकामुळे दोन जटिल संयुगत मूळे मिळतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses discriminant value with real and distinct roots instead of equal roots",
+        null,
+        "Misunderstands the meaning of a discriminant of zero",
+        "Confuses the nature of the roots with irrational and distinct"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the discriminant and identifies that a zero discriminant implies real and equal roots. The reasoning for the distractors aligns with common misconceptions about the discriminant.",
+      "sources": [
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 4,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 5,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations"
+          ]
+        },
+        {
+          "document": "ncert/11/mathematics/kemh104.pdf",
+          "ordinal": 6,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 4: Complex Numbers and Quadratic Equations",
+            "Summary"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T03:10:33.923Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

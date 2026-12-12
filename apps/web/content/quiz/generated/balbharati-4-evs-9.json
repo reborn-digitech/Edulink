@@ -1,0 +1,409 @@
+{
+  "subject": "EVS",
+  "classLevel": 4,
+  "chapter": "Chapter 9 — In the Wonderful World of Animals",
+  "name": "In the Wonderful World of Animals",
+  "slug": "balbharati-evs-4-in-the-wonderful-world-of-animals",
+  "summary": "This chapter introduces students to the amazing world of animals and their different habitats.",
+  "position": 9,
+  "source": "generated against Balbharati Environmental Studies, Class 4, chapter 9 (\"४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी\", chapter 9) (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "प्राणियों की अद्भुत दुनिया में",
+      "summary": "इस अध्याय में छात्रों को प्राणियों और उनके विभिन्न आवासों की अद्भुत दुनिया पर परिचय दिया गया है।"
+    },
+    "mr": {
+      "name": "प्राण्यांच्या अद्भुत जगात",
+      "summary": "हा अध्याय विद्यार्थ्यांना प्राण्यां आणि त्यांच्या विविध आवासांच्या अद्भुत जगात परिचय देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी आपल्या सभोवतालचे जग भा १ इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T18:44:30.726Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "Which bird is described as flying very high in the sky?",
+      "choices": [
+        "Sparrow",
+        "Pigeon",
+        "Eagle",
+        "Coppersmith Barbet"
+      ],
+      "answerIndex": 2,
+      "solution": "Eagle is the correct answer because eagles are known to fly at very high altitudes, often soaring above mountains and valleys. Sparrows and pigeons typically fly at lower altitudes, while coppersmith barbets are small birds that do not fly high.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा पक्षी आकाश में बहुत ऊंचाई पर उड़ता है?",
+          "choices": [
+            "गौरैया",
+            "कबूतर",
+            "बाज",
+            "कॉपरस्मिथ बर्बेट"
+          ],
+          "solution": "बाज सही उत्तर है क्योंकि बाजों को बहुत ऊंचाई पर उड़ने के लिए जाना जाता है, अक्सर पहाड़ों और घाटियों के ऊपर उड़ते हैं। गौरैयों और कबूतरों के पास आमतौर पर कम ऊंचाई पर उड़ते हैं, जबकि कॉपरस्मिथ बर्बेट छोटे पक्षी होते हैं जो ऊंचाई पर उड़ते नहीं हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology for bird species.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता पक्षी आकाशात खूप उंच उडतो असे म्हटले जाते?",
+          "choices": [
+            "गायक",
+            "कबुतर",
+            "गजरा",
+            "कॉपरस्मिथ बर्बेट"
+          ],
+          "solution": "गजरा हा बरोबर उत्तर आहे कारण गजरे खूप उंच उडतात, ते खाजगी आणि खडकांवर उडतात. गायक आणि कबुतर सामान्यतः कमी उंचीवर उडतात, तर कॉपरस्मिथ बर्बेट हे लहान पक्षी आहेत जे उंच उडत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate local terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the eagle with smaller birds",
+        "Mistakenly thinks pigeons fly high",
+        null,
+        "Assumes the Coppersmith Barbet flies high"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Eagle), as the passage explicitly states that the eagle flies very high. The other options are incorrectly assumed to fly high, which aligns with common misconceptions among students.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 50,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 51,
+          "pageStart": 108,
+          "pageEnd": 111,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 52,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:44:30.726Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which insect helps in decomposing plant parts to make soil?",
+      "choices": [
+        "Butterfly",
+        "Honeybee",
+        "Termite",
+        "Lac insect"
+      ],
+      "answerIndex": 2,
+      "solution": "Termites are known to break down plant material, contributing to soil formation through decomposition. Butterflies and honeybees primarily pollinate plants, while lac insects produce a resin and do not play a role in decomposing plant matter.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा कीट वनस्पति के भागों के अपघटन में सहायता करता है और मिट्टी बनाता है?",
+          "choices": [
+            "तितली",
+            "मधुमक्खी",
+            "कीटनाशक",
+            "लाख कीट"
+          ],
+          "solution": "कीटनाशक वनस्पति के पदार्थों के अपघटन में सहायता करते हैं और अपघटन के माध्यम से मिट्टी के निर्माण में योगदान देते हैं। तितलियां और मधुमक्खियां मुख्य रूप से पौधों के परागण में सहायता करती हैं, जबकि लाख कीट एक रेजिन उत्पन्न करते हैं और वनस्पति पदार्थों के अपघटन में कोई भूमिका नहीं निभाते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता टाकून वनस्पतींच्या भागांचे विघटन करून माती तयार करण्यात मदत करतो?",
+          "choices": [
+            "सुंदर फुलांचा कीटक",
+            "मधमाशी",
+            "कोळीडा",
+            "लॅक कीटक"
+          ],
+          "solution": "कोळीडा वनस्पतींच्या पदार्थांचे विघटन करतात आणि विघटनाद्वारे मातीच्या निर्माणात योगदान देतात. सुंदर फुलांचा कीटक आणि मधमाशी वनस्पतींचे परागण करतात, तर लॅक कीटक एक रेजिन तयार करतात आणि वनस्पतींच्या पदार्थांचे विघटन करण्यात कोणताही भाग नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for biological concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the role of butterflies",
+        "Mistakenly associates the role with honeybees",
+        null,
+        "Incorrectly assumes the lac insect has this function"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (Termite), as termites are known to decompose plant material and contribute to soil formation. The other options are commonly misunderstood, making the distractors plausible for students.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 50,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 51,
+          "pageStart": 108,
+          "pageEnd": 111,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 52,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:44:30.726Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "Which animal is called the 'Doctor of honey bee'?",
+      "choices": [
+        "Rajveer",
+        "Arya",
+        "V.J. Joseph",
+        "Yasmin"
+      ],
+      "answerIndex": 2,
+      "solution": "V.J. Joseph is known as the 'Doctor of honey bee' due to his significant contributions to beekeeping and apiculture. The other options do not have any recognized association with this title in the field of beekeeping.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कौन-सा जानवर 'मधुमक्खी के डॉक्टर' कहलाता है?",
+          "choices": [
+            "राजवीर",
+            "आर्या",
+            "वी. जे. जोसेफ",
+            "यासमीन"
+          ],
+          "solution": "वी. जे. जोसेफ को मधुमक्खी के डॉक्टर के रूप में जाना जाता है क्योंकि उन्होंने मधुमक्खी पालन और मधुमक्खी उद्योग में अपने महत्वपूर्ण योगदान के कारण। अन्य विकल्प मधुमक्खी पालन के क्षेत्र में इस उपाधि से कोई पहचान नहीं रखते हैं।",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Hindi terminology for beekeeping (मधुमक्खी पालन, मधुमक्खी उद्योग) and correct transliteration of names.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोणता पक्षी 'मधाचा डॉक्टर' म्हणून ओळखला जातो?",
+          "choices": [
+            "राजवीर",
+            "अर्या",
+            "व्ही. जे. जोसेफ",
+            "यास्मिन"
+          ],
+          "solution": "व्ही. जे. जोसेफ ला मधाचा डॉक्टर म्हणून ओळखले जाते कारण त्यांनी मधमाशांच्या पालनाच्या आणि मधाच्या उत्पादनाच्या क्षेत्रात महत्त्वपूर्ण योगदान दिले. इतर विकल्पांना मधाच्या उत्पादनाशी संबंधित या शीर्षकाशी कोणताही ओळख नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for beekeeping terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the name with other characters",
+        "Mistakenly associates the title with Arya",
+        null,
+        "Assumes Yasmin has this title"
+      ],
+      "solverAnswers": [
+        2,
+        0,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2 (V.J. Joseph), as stated in the author's solution. The other options are clearly incorrect, and the reasons provided for the distractors align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 50,
+          "pageStart": 106,
+          "pageEnd": 108,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 51,
+          "pageStart": 108,
+          "pageEnd": 111,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 52,
+          "pageStart": 111,
+          "pageEnd": 112,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:44:30.726Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following animals is likely to blend in with its environment?",
+      "choices": [
+        "Peacock",
+        "Butterfly",
+        "Tiger",
+        "Elephant"
+      ],
+      "answerIndex": 1,
+      "solution": "Butterfly is likely to blend in with its environment because its wings often have patterns and colors that match the surrounding flowers and leaves. Peacock, tiger, and elephant have distinct features that make them stand out rather than blend in.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा जानवर अपने वातावरण के साथ मिलकर रहने की संभावना रखता है?",
+          "choices": [
+            "मुर्गा",
+            "पतंग",
+            "बाघ",
+            "हाथी"
+          ],
+          "solution": "पतंग अपने वातावरण के साथ मिलकर रहने की संभावना रखता है क्योंकि इसके पंखों में अक्सर वातावरण में पाए जाने वाले फूलों और पत्तियों के रंग और पैटर्न होते हैं। मुर्गा, बाघ और हाथी के अलग-अलग लक्षण होते हैं जो उन्हें अलग-अलग बनाए रखते हैं बजाय एक साथ मिल जाने के।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणत्या प्राण्याला त्याच्या वातावरणाशी जुळून जाण्याची शक्यता असते?",
+          "choices": [
+            "मोर",
+            "किडी",
+            "सिंह",
+            "हाडी"
+          ],
+          "solution": "किडी तिच्या वातावरणाशी जुळून जाण्याची शक्यता असते कारण तिच्या पंखांवर विविध रंग आणि आकृती असतात जे आसपासच्या फुलांच्या आणि पानांच्या रंगाशी जुळतात. मोर, सिंह आणि हाडी यांच्याकडे विशिष्ट वैशिष्ट्ये असतात जे त्यांना जुळवून घेण्याऐवजी उल्लेखनीय करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for animals and concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses animal characteristics with blending in",
+        null,
+        "Confuses animal characteristics with blending in",
+        "Confuses animal characteristics with blending in"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1 (Butterfly), as butterflies are known for their ability to blend in with their environment. The other options are not typically associated with camouflage. The author's reasoning is sound, though the explanation for the distractors is somewhat vague.",
+      "sources": [
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 53,
+          "pageStart": 112,
+          "pageEnd": 114,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 54,
+          "pageStart": 114,
+          "pageEnd": 116,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        },
+        {
+          "document": "balbharati/4/environmental-studies/403000868.pdf",
+          "ordinal": 55,
+          "pageStart": 116,
+          "pageEnd": 117,
+          "headingPath": [
+            "9. In the Wonderful World of Animals"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T18:44:30.726Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

@@ -956,6 +956,160 @@
       "generatedAt": "2026-10-23T01:04:56.199Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student wants to make a paper dog and does not have a sketch pen, what could they use to mark the eyes and nose?",
+      "choices": [
+        "A pencil",
+        "A crayon",
+        "A compass",
+        "A protractor"
+      ],
+      "answerIndex": 0,
+      "solution": "A pencil can be used to mark the eyes and nose because it has a tip that can make visible marks on paper. A crayon is also a marking tool, but it is typically used for coloring, not precise outlining. A compass and a protractor are drawing instruments used for geometry, not for marking facial features.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र को एक कागज के कुत्ता बनाना हो और उसके पास एक स्केच पेन न हो, तो वह आंखें और नाक चिह्नित करने के लिए क्या उपयोग कर सकता है?",
+          "choices": [
+            "एक पेंसिल",
+            "एक क्रेयॉन",
+            "एक कम्पास",
+            "एक प्रोट्रैक्टर"
+          ],
+          "solution": "एक पेंसिल का उपयोग आंखें और नाक चिह्नित करने के लिए किया जा सकता है क्योंकि इसका टिप दृश्यमान चिह्न बना सकता है। एक क्रेयॉन भी एक चिह्नने वाला उपकरण है, लेकिन इसका उपयोग आमतौर पर रंग भरने के लिए किया जाता है, न कि सटीक आकृति बनाने के लिए। कम्पास और प्रोट्रैक्टर ज्यामिति के लिए उपयोग किए जाने वाले चित्रण उपकरण हैं, न कि चेहरे के विशेषताओं को चिह्नित करने के लिए।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला कागदावर एक शेवट बनवायचा असेल आणि त्याला एका बारीक खुरचीचा वापर करायचा नसेल, तर त्याला डोळे आणि नाक चिन्हांकित करण्यासाठी काय वापरता येईल?",
+          "choices": [
+            "एका पेन्सिल",
+            "एका क्रेयॉन",
+            "एका कम्पास",
+            "एका प्रोट्रॅक्टर"
+          ],
+          "solution": "पेन्सिल डोळे आणि नाक चिन्हांकित करण्यासाठी वापरता येऊ शकते कारण त्याचा टिप वर्तुळावर दिसणारे चिन्ह बनवू शकतो. क्रेयॉन देखील एका चिन्हांकित उपकरण आहे, परंतु त्याचा वापर सामान्यतः रंग भरण्यासाठी केला जातो, नाही की ठीक आकृती बनवण्यासाठी. कम्पास आणि प्रोट्रॅक्टर हे ज्योमेट्रीसाठी वापरल्या जाणारे चित्रण उपकरण आहेत, नाही की चेहर्याच्या वैशिष्ट्यांचे चिन्हांकित करण्यासाठी.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original intent, with appropriate Marathi technical terms used.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "A student might think any colored writing tool can replace a sketch pen",
+        "not used for marking",
+        "not used for marking"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0 (a pencil), as it is a writing tool that can be used to mark eyes and nose. The other options are not suitable for marking. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap101.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: Super Senses"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:33:43.507Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a student wants to make a paper dog, which step should they do first?",
+      "choices": [
+        "Make small cuts on the lines marked 1 to 6",
+        "Cut a long strip of thick paper",
+        "Hook together the cuts on number 1 and 2",
+        "Mark the eyes and nose with a sketch pen"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct step is to cut a long strip of thick paper because it provides the base material needed to create the paper dog. Other steps, like making cuts or marking features, depend on having the initial strip prepared first.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र को कागज का कुत्ता बनाना हो, तो उसे पहले कौन सा कदम करना चाहिए?",
+          "choices": [
+            "रेखाओं पर चिह्नित 1 से 6 तक छोटे कट बनाएं",
+            "मोटे कागज की एक लंबी पट्टी काटें",
+            "संख्या 1 और 2 पर कट को एक साथ लटकाएं",
+            "एक स्केच पेन के साथ आंखें और नाक को चिह्नित करें"
+          ],
+          "solution": "सही कदम मोटे कागज की एक लंबी पट्टी काटना है क्योंकि यह कागज के कुत्ते के निर्माण के लिए आवश्यक आधार सामग्री प्रदान करता है। अन्य कदम, जैसे कट बनाना या विशेषताओं को चिह्नित करना, शुरूआती पट्टी के तैयार होने पर निर्भर करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, structure, and terminology. All options and the solution are correctly translated, with the correct answer remaining in the same position. The technical terms used are appropriate for a Hindi-medium curriculum.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याला कागदाचा कुत्रा बनवायचा असल्यास, त्याने सर्वात पहिले कोणता टप्पा करायला हवा?",
+          "choices": [
+            "रेखांवर चिन्हांकित 1 ते 6 वर लहान काप काढा",
+            "मोठा थरकडा कागदाचा लांब टुकडा कापा",
+            "क्रमांक 1 आणि 2 वरील काप काढा",
+            "स्केच पेनने डोळे आणि नाक चिन्हांकित करा"
+          ],
+          "solution": "सही टप्पा मोठा थरकडा कागदाचा लांब टुकडा कापणे आहे कारण तो कागदाच्या कुत्र्याच्या तयारीसाठी आवश्यक असलेल्या आधार सामग्रीचे प्रतिनिधित्व करतो. इतर टप्पे, जसे की काप काढणे किंवा वैशिष्ट्ये चिन्हांकित करणे, प्राथमिक टुकडा तयार केल्याशिवाय अवलंबून असतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for paper crafting steps.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Chooses a step that comes after the first one",
+        null,
+        "Confuses the order of steps in the process",
+        "Selects a later step in the procedure"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 1, as the first step in making a paper dog is to cut a long strip of thick paper. The other options describe steps that come later in the process, which matches the author's reasoning.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap101.pdf",
+          "ordinal": 6,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 1: Super Senses"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T02:33:43.507Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

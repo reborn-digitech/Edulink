@@ -725,6 +725,214 @@
       "generatedAt": "2026-10-23T02:22:36.557Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "According to the Right to Forest Act 2007, who has the right over forest land and what is grown on it?",
+      "choices": [
+        "People who have lived in the forest for at least 25 years",
+        "People who have lived in the forest for less than 25 years",
+        "People who own land outside the forest",
+        "People who work in factories near the forest"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct option is people who have lived in the forest for at least 25 years, as this group is recognized as having the right to forest land and its produce. Those who have lived there less than 25 years, or who live outside the forest or work near it, do not meet the criteria for this right based on the established conditions.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "द राइट टू फॉरेस्ट एक्ट 2007 के अनुसार, वन भूमि और उस पर उगाए गए वस्तुओं का अधिकार किसका है?",
+          "choices": [
+            "वे लोग जो कम से कम 25 साल तक वन में रहे हैं",
+            "वे लोग जो 25 साल से कम समय तक वन में रहे हैं",
+            "वे लोग जो वन के बाहर भूमि के मालिक हैं",
+            "वे लोग जो वन के पास के कारखानों में काम करते हैं"
+          ],
+          "solution": "सही विकल्प वे लोग हैं जो कम से कम 25 साल तक वन में रहे हैं, क्योंकि इस समूह को वन भूमि और उसके उत्पाद के अधिकार के रूप में मान्यता दी गई है। वे लोग जो वन में कम से कम 25 साल से कम समय तक रहे हैं, या जो वन के बाहर रहते हैं या वन के पास काम करते हैं, इस अधिकार के लिए निर्धारित शर्तों को पूरा नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology. The correct answer remains option (1) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "2007 मधील जंगलांच्या अधिकार कायद्यानुसार, जंगलाच्या जमीनीवर आणि त्यावर लागलेल्या गोष्टींचा अधिकार कोणाकडे आहे?",
+          "choices": [
+            "जंगलात 25 वर्षांपेक्षा कमी काळ राहिलेल्या लोकांना",
+            "जंगलात 25 वर्षांपेक्षा कमी काळ राहिलेल्या लोकांना",
+            "जंगलाबाहेर जमीन असलेल्या लोकांना",
+            "जंगलाजवळ फॅक्टरीत काम करणाऱ्या लोकांना"
+          ],
+          "solution": "सही विकल्प जंगलात 25 वर्षांपेक्षा जास्त काळ राहिलेल्या लोकांना आहे, कारण ही गट जंगलाच्या जमीनीवर आणि त्यावर लागलेल्या गोष्टींचा अधिकार ओळखला जातो. जंगलात 25 वर्षांपेक्षा कमी काळ राहिलेल्या, किंवा जंगलाबाहेर राहिलेल्या किंवा जंगलाजवळ काम करणाऱ्या लोकांना या अधिकारासाठी निश्चित अटी पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The options are correctly ordered and the correct answer is in the same position. All distractors remain incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Believes the time requirement is shorter than stated in the law",
+        "Misunderstands the criteria for the right",
+        "Does not recognize the connection between living in the forest and the right to it\",\"Does not understand the focus of the act on forest dwellers"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as the passage supports that people who have lived in the forest for at least 25 years have the right. The other options represent common misconceptions about the criteria for the right.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T04:02:32.063Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If a family in Mizoram is not able to farm on time, what do others do?",
+      "choices": [
+        "They take over the land permanently",
+        "They stop helping and do not give food",
+        "They help them and are given food in return",
+        "They move to a different village"
+      ],
+      "answerIndex": 2,
+      "solution": "If a family in Mizoram is not able to farm on time, others help them and are given food in return, which reflects a communal support system. The other options suggest permanent land takeover, refusal of assistance, or relocation, which do not align with the cooperative behavior described.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "अगर मिजोरम में एक परिवार समय पर कृषि नहीं कर सकता, तो अन्य क्या करते हैं?",
+          "choices": [
+            "वे भूमि को स्थायी रूप से ले लेते हैं",
+            "वे सहायता बंद कर देते हैं और भोजन नहीं देते",
+            "वे उनकी सहायता करते हैं और भोजन के बदले में भोजन दिए जाते हैं",
+            "वे एक अलग गाँव में चले जाते हैं"
+          ],
+          "solution": "अगर मिजोरम में एक परिवार समय पर कृषि नहीं कर सकता, तो अन्य उनकी सहायता करते हैं और भोजन के बदले में भोजन दिए जाते हैं, जो एक सामुदायिक समर्थन प्रणाली को दर्शाता है। अन्य विकल्प स्थायी भूमि के अधिकार, सहायता के अस्वीकरण या स्थानांतरण के बारे में बताते हैं, जो वर्णित सहयोगी व्यवहार के अनुरूप नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi terminology consistent with educational materials.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "मिजोरममधील एका कुटुंबाला वेळेवर शेती करता आली नाही तर इतर काय करतात?",
+          "choices": [
+            "ते जमीन टिकाऊपणे घेतात",
+            "ते मदत करत नाहीत आणि अन्न देत नाहीत",
+            "ते त्यांना मदत करतात आणि बदल्यात अन्न देतात",
+            "ते वेगळ्या गावी जातात"
+          ],
+          "solution": "मिजोरममधील एका कुटुंबाला वेळेवर शेती करता आली नाही तर इतर त्यांना मदत करतात आणि बदल्यात अन्न देतात, जे सामुदायिक समर्थनाचे प्रतिबिंब आहे. इतर विकल्पांमध्ये टिकाऊपणे जमीन घेणे, मदत न करणे आणि पुनर्वसनाचा उल्लेख आहे, जे वर्णन केलेल्या सहकारी वर्तनाशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology. The correct answer remains option (2), and the distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the system of mutual help",
+        "Does not recognize the exchange of help and food",
+        null,
+        "Does not understand the community-based approach to farming\",\"Misinterprets the response to farming difficulties"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 2, as the passage explicitly states that others help the family and are given food in return. The other options reflect common misconceptions about community dynamics and mutual aid.",
+      "sources": [
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 4,
+          "pageStart": 6,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        },
+        {
+          "document": "ncert/5/environmental-studies/eeap120.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 20: Whose Forests?"
+          ]
+        }
+      ],
+      "edition": "2024 edition (the site's Last-Modified)",
+      "generatedAt": "2026-11-13T04:02:32.063Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

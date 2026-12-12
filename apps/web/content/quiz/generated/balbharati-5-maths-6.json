@@ -1,0 +1,599 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 6 — Angles",
+  "name": "Angles",
+  "slug": "balbharati-maths-5-angles",
+  "summary": "This chapter teaches about angles, their types, and how to identify them in shapes.",
+  "position": 6,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 6 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 6 - कोण",
+      "summary": "इस अध्याय में कोण, उनके प्रकार और आकृतियों में उन्हें पहचानने के बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 6 - कोन",
+      "summary": "हा अध्याय तिर्यक कोन, त्यांचे प्रकार आणि आकृतींमध्ये त्यांची ओळख करण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:38:16.201Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the point where the two arms of an angle meet?",
+      "choices": [
+        "Vertex",
+        "Arm",
+        "Angle",
+        "Measure"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 'Vertex'. The vertex is the point where the two arms of an angle come together. 'Arm' refers to each of the two lines forming the angle, 'Angle' is the figure formed by two arms, and 'Measure' refers to the size of the angle in degrees.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "कोण के दो भुजाओं के मिलने वाले बिंदु का नाम क्या है?",
+          "choices": [
+            "शीर्ष",
+            "भुजा",
+            "कोण",
+            "माप"
+          ],
+          "solution": "सही उत्तर 'शीर्ष' है। शीर्ष वह बिंदु है जहां कोण की दो भुजाएं मिलती हैं। 'भुजा' कोण बनाने वाली दो रेखाओं में से प्रत्येक को कहते हैं, 'कोण' दो भुजाओं द्वारा बना आकृति है, और 'माप' कोण के डिग्री में आकार को कहते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and options, with appropriate mathematical terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनाच्या दोन खांबांनी भेटणाच्या बिंदूचे नाव काय आहे?",
+          "choices": [
+            "शिरोबिंदू",
+            "खांब",
+            "कोन",
+            "माप"
+          ],
+          "solution": "बरोबर उत्तर 'शिरोबिंदू' आहे. कोनाच्या दोन खांबांनी भेटणाच्या बिंदूला शिरोबिंदू म्हणतात. 'खांब' हा कोन बनविणार्या दोन रेषांपैकी एकाला म्हणतात, 'कोन' हा दोन खांबांनी बनलेला आकृती आहे आणि 'माप' हा कोनाच्या आकाराचे डिग्रीमध्ये माप आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses vertex with arm",
+        "does not understand the concept",
+        "confuses measure with the point of meeting"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests basic geometric terminology. The correct answer is 'Vertex', and the author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the common point of an angle?",
+      "choices": [
+        "Vertex",
+        "Arm",
+        "Angle",
+        "Line"
+      ],
+      "answerIndex": 0,
+      "solution": "The common point of an angle is called the vertex. This is the point where the two sides of the angle meet. An arm refers to each side of the angle, an angle is the figure formed by two arms, and a line is a straight one-dimensional figure.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कोण के सामान्य बिंदु का नाम क्या है?",
+          "choices": [
+            "शीर्ष",
+            "भुजा",
+            "कोण",
+            "रेखा"
+          ],
+          "solution": "कोण के सामान्य बिंदु को शीर्ष कहा जाता है। यह वह बिंदु है जहां कोण की दोनों भुजाएं मिलती हैं। भुजा कोण की प्रत्येक भुजा को कहते हैं, कोण दो भुजाओं द्वारा बने आकृति को कहते हैं, और रेखा एक सीधी एक आयामी आकृति है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate and maintains the original meaning, with appropriate Hindi terminology used for mathematical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "कोनाच्या सामान्य बिंदूचे नाव काय आहे?",
+          "choices": [
+            "शीर्ष",
+            "किनारा",
+            "कोन",
+            "रेषा"
+          ],
+          "solution": "कोनाच्या सामान्य बिंदूला शीर्ष म्हणतात. हा बिंदू असतो जेथे कोनाच्या दोन बाजू एकमेकांना भेटतात. किनारा हा कोनाच्या प्रत्येक बाजूला म्हणतात, कोन हा दोन किनारांद्वारे तयार झालेला आकृती आहे आणि रेषा ही एक थरडीमापी आकृती आहे.",
+          "imageAlt": null,
+          "critique": "The translation accurately reflects the original meaning, with appropriate Marathi terminology for geometry terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses vertex with arm",
+        "Confuses vertex with angle",
+        "Confuses vertex with line"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is straightforward and tests recall of basic geometry terminology. The correct answer is 'Vertex' and the reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If the measure of an angle is 40°, what type of angle is it?",
+      "choices": [
+        "Right angle",
+        "Acute angle",
+        "Obtuse angle",
+        "Straight angle"
+      ],
+      "answerIndex": 1,
+      "solution": "An angle measuring 40° is an acute angle because it is less than 90°. A right angle measures exactly 90°, an obtuse angle measures more than 90° but less than 180°, and a straight angle measures exactly 180°. Since 40° is less than 90°, it fits the definition of an acute angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोण का माप 40° है, तो यह किस प्रकार का कोण है?",
+          "choices": [
+            "समकोण",
+            "न्यून कोण",
+            "अधिक कोण",
+            "सीधा कोण"
+          ],
+          "solution": "40° के माप वाला कोण एक न्यून कोण है क्योंकि यह 90° से कम है। एक समकोण के माप वाला कोण ठीक 90° होता है, अधिक कोण के माप वाला कोण 90° से अधिक लेकिन 180° से कम होता है, और सीधा कोण के माप वाला कोण ठीक 180° होता है। 40°, 90° से कम है, इसलिए यह न्यून कोण के परिभाषा के अनुरूप है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses standard terminology used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर कोनाच्या मापाची 40° असेल, तर तो कोन कोणत्या प्रकारचा असेल?",
+          "choices": [
+            "समकोन",
+            "तीव्र कोन",
+            "अधिक कोन",
+            "सरळ कोन"
+          ],
+          "solution": "40° माप असलेला कोन तीव्र कोन असतो कारण तो 90° पेक्षा कमी असतो. समकोन 90° च्या बरोबर असतो, अधिक कोन 90° पेक्षा जास्त पण 180° पेक्षा कमी असतो आणि सरळ कोन 180° च्या बरोबर असतो. 40° हा 90° पेक्षा कमी असल्यामुळे तो तीव्र कोनाच्या व्याख्येस बरोबर येतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for angles.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses acute angle with right angle",
+        null,
+        "Confuses acute angle with obtuse angle",
+        "Confuses acute angle with straight angle"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct and aligns with the definition of an acute angle. The reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "If an angle is measured using a protractor and the arms are extended, what happens to the angle's measure?",
+      "choices": [
+        "It changes",
+        "It increases",
+        "It decreases",
+        "It remains the same"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'It remains the same'. The measure of an angle is determined by the amount of rotation between its sides, not the length of the sides. Extending the arms does not alter the rotation, so the angle's measure stays constant. Options suggesting the measure changes, increases, or decreases are incorrect because they misunderstand how angles are defined.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोण को प्रोट्रैक्टर के उपयोग से मापा जाता है और भुजाओं को बढ़ा दिया जाता है, तो कोण के माप में क्या होता है?",
+          "choices": [
+            "यह बदल जाता है",
+            "यह बढ़ जाता है",
+            "यह घट जाता है",
+            "यह एक ही रहता है"
+          ],
+          "solution": "सही उत्तर 'यह एक ही रहता है' है। कोण की माप उसकी भुजाओं के बीच घूर्णन की मात्रा द्वारा निर्धारित की जाती है, भुजाओं की लंबाई नहीं। भुजाओं को बढ़ाने से घूर्णन परिवर्तित नहीं होता, इसलिए कोण की माप स्थिर रहती है। यह माप में बदलाव, बढ़ोतरी या कमी के बारे में कहने वाले विकल्प गलत हैं क्योंकि वे कोण की परिभाषा को गलत समझते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका कोनाचे मोजमाप प्रोट्रॅक्टर वापरून केले जाते आणि बाजू विस्तारल्या जातात, तर कोनाचे मोजमाप काय होते?",
+          "choices": [
+            "ते बदलते",
+            "ते वाढते",
+            "ते कमी होते",
+            "ते एकसारखे राहते"
+          ],
+          "solution": "बरोबर उत्तर 'ते एकसारखे राहते' आहे. कोनाचे मोजमाप त्याच्या बाजूंमधील घुमावटाच्या प्रमाणावर अवलंबून असते, बाजूंच्या लांबीवर नाही. बाजू विस्तारल्याने घुमावट बदलत नाही, म्हणून कोनाचे मोजमाप स्थिर राहते. उत्तरांमध्ये मोजमाप बदलतो, वाढतो किंवा कमी होतो असे सांगणारे अशुद्ध आहेत कारण ते कोनाच्या व्याख्येबद्दल चूकीचे धोरण ठेवतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "thinks extending arms changes the angle",
+        "thinks extending arms makes the angle larger",
+        "thinks extending arms makes the angle smaller",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is sound and correctly identifies that extending the arms of an angle does not change its measure. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following is a correct way to name an angle?",
+      "choices": [
+        "∠ABC",
+        "∠AB",
+        "∠A",
+        "∠BAC"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct way to name an angle is ∠ABC, where the middle letter represents the vertex of the angle. Angles are named using three letters, with the vertex in the middle, making ∠AB and ∠A incomplete or incorrect because they do not include a second point on one of the sides. ∠BAC is also incorrect because it places the vertex as the first letter, which does not follow the standard naming convention.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कोण के नामकरण का सही तरीका है?",
+          "choices": [
+            "∠ABC",
+            "∠AB",
+            "∠A",
+            "∠BAC"
+          ],
+          "solution": "कोण के नामकरण का सही तरीका ∠ABC है, जहां मध्य अक्षर कोण के शीर्ष बिंदु का प्रतिनिधित्व करता है। कोणों के नामकरण के लिए तीन अक्षरों का उपयोग किया जाता है, जिसमें शीर्ष बिंदु मध्य में होता है, जिससे ∠AB और ∠A अपूर्ण या गलत हो जाते हैं क्योंकि वे एक भुजा पर दूसरे बिंदु को शामिल नहीं करते हैं। ∠BAC भी गलत है क्योंकि इसमें शीर्ष बिंदु पहले अक्षर के रूप में है, जो मानक नामकरण परंपरा का अनुसरण नहीं करता है।",
+          "imageAlt": null,
+          "critique": "Translation accurately preserves mathematical terminology and conventions used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणाचे नाव देण्याचा योग्य उपाय कोणता आहे?",
+          "choices": [
+            "∠ABC",
+            "∠AB",
+            "∠A",
+            "∠BAC"
+          ],
+          "solution": "कोणाचे नाव देण्याचा योग्य मार्ग ∠ABC आहे, जेथे मध्यम अक्षर कोणाच्या शिरोबिंदूला दर्शवते. कोणांचे नाव तीन अक्षरांच्या वापराने दिले जाते, जेथे शिरोबिंदू मध्यम अक्षराच्या रूपात असतो, ज्यामुळे ∠AB आणि ∠A अपूर्ण किंवा चुकीचे ठरतात कारण त्यांमध्ये बाजूच्या एका बिंदूचा समावेश नाही. ∠BAC देखील चुकीचे आहे कारण त्यामध्ये शिरोबिंदू पहिल्या अक्षराच्या रूपात असतो, जे मानक नामकरण पद्धतीच्या विरुद्ध आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses angle naming with two letters",
+        "Confuses angle naming with one letter",
+        "Confuses angle naming with different order"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is ∠ABC, as the middle letter represents the vertex. The other options represent common misconceptions about angle naming conventions.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a student measures an angle from the left side of the protractor instead of the right side, what will happen?",
+      "choices": [
+        "The angle measurement will be correct",
+        "The angle measurement will be incorrect",
+        "The angle will change",
+        "The protractor will break"
+      ],
+      "answerIndex": 1,
+      "solution": "Measuring from the left side of the protractor instead of the right side will result in an incorrect angle measurement because the protractor's scale is designed to be read from the side where the angle's arm is positioned. The angle itself does not change, and the protractor will not break, but the reading will not reflect the actual angle size.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक छात्र प्रोट्रैक्टर के बाईं ओर से कोण को मापता है बजाय दाईं ओर के, तो क्या होगा?",
+          "choices": [
+            "कोण की माप सही होगी",
+            "कोण की माप गलत होगी",
+            "कोण बदल जाएगा",
+            "प्रोट्रैक्टर टूट जाएगा"
+          ],
+          "solution": "प्रोट्रैक्टर के बाईं ओर से कोण मापना दाईं ओर के बजाय गलत माप के कारण होगा क्योंकि प्रोट्रैक्टर के पैमाने को उस ओर से पढ़ा जाना चाहिए जहां कोण की भुजा स्थित है। कोण वास्तव में नहीं बदलता है और प्रोट्रैक्टर टूट नहीं जाता है, लेकिन पाठ्यक्रम वास्तविक कोण के आकार को दर्शाने में असमर्थ होगा।",
+          "imageAlt": null,
+          "critique": "Hindi translation accurately reflects the original English question and solution, with appropriate technical terms used in a Hindi-medium educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एका विद्यार्थीने प्रोट्रॅक्टरच्या डाव्या बाजूने कोन मोजला तर उजव्या बाजूने मोजल्यापेक्षा काय होईल?",
+          "choices": [
+            "कोनाचे मोजमाप बरोबर राहील",
+            "कोनाचे मोजमाप चुकीचे राहील",
+            "कोन बदलेल",
+            "प्रोट्रॅक्टर फुटेल"
+          ],
+          "solution": "प्रोट्रॅक्टरच्या डाव्या बाजूने कोन मोजल्याने चुकीचे मोजमाप मिळेल कारण प्रोट्रॅक्टरचा मापन विभाग त्या बाजूने वापरला जातो जिथे कोनाचा बाजू असतो. कोन स्वतः बदलत नाही आणि प्रोट्रॅक्टर फुटत नाही, परंतु वास्तविक कोनाचे मोजमाप दर्शवले जात नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses measurement direction with correct result",
+        null,
+        "Confuses measurement error with angle change",
+        "Confuses measurement error with protractor damage"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as measuring from the wrong side of the protractor leads to an incorrect measurement. The other options reflect common misconceptions: thinking the measurement is correct, believing the angle itself changes, or assuming the protractor is damaged.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 32,
+          "pageStart": 44,
+          "pageEnd": 45,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 33,
+          "pageStart": 46,
+          "pageEnd": 48,
+          "headingPath": [
+            "6. Angles"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 34,
+          "pageStart": 48,
+          "pageEnd": 49,
+          "headingPath": [
+            "6. Angles"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:38:16.201Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

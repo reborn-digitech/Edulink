@@ -1,0 +1,210 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 5 — Length and Weight",
+  "name": "Length and Weight",
+  "slug": "balbharati-maths-4-length-and-weight",
+  "summary": "",
+  "position": 5,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 5 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {},
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T14:01:11.626Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "Which unit is suitable for measuring the thickness of a book?",
+      "choices": [
+        "km",
+        "m",
+        "cm",
+        "mm"
+      ],
+      "answerIndex": 3,
+      "solution": "Millimetres are suitable for measuring the thickness of a book because they are a small unit of length, appropriate for objects that are not very thick. Kilometres and metres are much too large for this purpose, while centimetres, though smaller, are not precise enough for typical book thicknesses.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किस इकाई का उपयोग एक पुस्तक की मोटाई को मापने के लिए उपयुक्त है?",
+          "choices": [
+            "किमी",
+            "मी",
+            "सेमी",
+            "मिमी"
+          ],
+          "solution": "मिलीमीटर एक पुस्तक की मोटाई को मापने के लिए उपयुक्त है क्योंकि ये लंबाई की छोटी इकाई हैं, जो उन वस्तुओं के लिए उपयुक्त है जो बहुत मोटी नहीं होती हैं। किलोमीटर और मीटर इस उद्देश्य के लिए बहुत बड़ी हैं, जबकि सेंटीमीटर, यद्यपि छोटी है, लेकिन पारंपरिक पुस्तक मोटाई के लिए पर्याप्त रूप से सटीक नहीं है।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terms for units of measurement.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका पुस्तकाच्या जाडीचे मोजण्यासाठी कोणता एकक योग्य आहे?",
+          "choices": [
+            "किमी",
+            "मी",
+            "सेमी",
+            "मिमी"
+          ],
+          "solution": "पुस्तकाच्या जाडीचे मोजण्यासाठी मिमी योग्य आहेत कारण ते लहान लांबीचे एकक आहेत, जे अतिशय जाड नसलेल्या वस्तूंसाठी उपयुक्त आहेत. किमी आणि मी या उद्देशासाठी खूप मोठे आहेत, तर सेमी तरी लहान आहेत पण सामान्यतः पुस्तकाच्या जाडीसाठी पर्याप्त अचूकता देत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, with appropriate Marathi terms for units of measurement. The structure and meaning match the original English question.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses millimetre with kilometre",
+        "Confuses millimetre with metre",
+        "Confuses millimetre with centimetre",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. Millimetres are the appropriate unit for measuring the thickness of a book, as it is a small length. The other options (km, m, cm) are too large for such a measurement.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 30,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 31,
+          "pageStart": 56,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 32,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T14:01:11.626Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A student measured the length of a pencil as 7 cm 5 mm. How many millimetres is that?",
+      "choices": [
+        "75 mm",
+        "70 mm",
+        "57 mm",
+        "750 mm"
+      ],
+      "answerIndex": 0,
+      "solution": "Since 1 centimetre equals 10 millimetres, 7 centimetres is equivalent to 70 millimetres. Adding the additional 5 millimetres gives a total of 75 millimetres. The other options either fail to convert centimetres to millimetres correctly or add the values incorrectly.",
+      "checkExpr": "7*10+5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र ने पेंसिल की लंबाई 7 सेमी 5 मिमी मापी। यह कितने मिमी के बराबर है?",
+          "choices": [
+            "75 मिमी",
+            "70 मिमी",
+            "57 मिमी",
+            "750 मिमी"
+          ],
+          "solution": "चूंकि 1 सेंटीमीटर के बराबर 10 मिलीमीटर होते हैं, इसलिए 7 सेंटीमीटर 70 मिलीमीटर के बराबर होता है। अतिरिक्त 5 मिलीमीटर जोड़ने से कुल 75 मिलीमीटर प्राप्त होता है। अन्य विकल्प या तो सेंटीमीटर के मिलीमीटर में रूपांतरण को गलत करते हैं या मानों को गलत तरीके से जोड़ते हैं।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the logic of the solution matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थ्याने पेन्सिलची लांबी 7 सेंमी 5 मिमी असे मोजली. ती किती मिमी आहे?",
+          "choices": [
+            "75 मिमी",
+            "70 मिमी",
+            "57 मिमी",
+            "750 मिमी"
+          ],
+          "solution": "कारण 1 सेंमी 10 मिमी बरोबर आहे, 7 सेंमी 70 मिमी बरोबर आहे. उरलेल्या 5 मिमी जोडल्यास एकूण 75 मिमी मिळतात. इतर विकल्पांमध्ये सेंमी ते मिमी मध्ये रूपांतर करण्यात चूक होते किंवा मूल्ये चुकीच्या पद्धतीने जोडली जातात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate terminology as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 7 cm as 7 mm instead of 70 mm, thinking that cm and mm are the same unit",
+        "Confuses centimeters and millimeters, thinking 7 cm 5 mm is 5 cm 7 mm",
+        "Confuses the position of the digits in the final answer"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct and matches the key. The conversion from 7 cm to 70 mm and adding 5 mm to get 75 mm is accurate. The reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 30,
+          "pageStart": 55,
+          "pageEnd": 56,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 31,
+          "pageStart": 56,
+          "pageEnd": 58,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 32,
+          "pageStart": 58,
+          "pageEnd": 60,
+          "headingPath": [
+            "5. Length and Weight"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T14:01:11.626Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

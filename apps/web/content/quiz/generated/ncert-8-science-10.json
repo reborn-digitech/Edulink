@@ -3775,6 +3775,478 @@
       "generatedAt": "2026-10-19T12:58:35.802Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What happens to the light when it is incident along the normal on a mirror?",
+      "choices": [
+        "Angle of incidence is 90°",
+        "Angle of incidence is 0°",
+        "2: Angle of reflection is 0°",
+        "No reflection of light takes place"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is that the angle of incidence is 0°. When light is incident along the normal, it hits the mirror perpendicularly, resulting in an angle of incidence of 0°. The angle of reflection is also 0°, and reflection does take place. An angle of incidence of 90° would mean the light hits the mirror at a grazing angle, not along the normal.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "जब प्रकाश एक दर्पण पर सामने से आता है तो क्या होता है?",
+          "choices": [
+            "आपतन कोण 90° होता है",
+            "आपतन कोण 0° होता है",
+            "परावर्तन कोण 0° होता है",
+            "प्रकाश का परावर्तन नहीं होता है"
+          ],
+          "solution": "सही उत्तर यह है कि आपतन कोण 0° होता है। जब प्रकाश सामने से दर्पण पर आता है, तो यह लंबवत दर्पण पर टकराता है, जिसके कारण आपतन कोण 0° होता है। परावर्तन कोण भी 0° होता है, और परावर्तन होता है। 90° का आपतन कोण तब होता है जब प्रकाश दर्पण पर एक झुके हुए कोण पर आता है, सामने से नहीं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English question and solution, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "परावर्तक दर्शनीवर अभिसरण करत असताना प्रकाशाचा काय उपयोग होतो?",
+          "choices": [
+            "अभिसरण कोन 90° आहे",
+            "अभिसरण कोन 0° आहे",
+            "परावर्तन कोन 0° आहे",
+            "प्रकाशाचा परावर्तन होत नाही"
+          ],
+          "solution": "बरोबर उत्तर अभिसरण कोन 0° आहे. जेव्हा प्रकाश नॉर्मल वर अभिसरण करतो, तेव्हा तो दर्पणावर लंबरूप अभिसरण करतो, ज्यामुळे अभिसरण कोन 0° असतो. परावर्तन कोन देखील 0° असतो, आणि परावर्तन होत असतो. 90° अभिसरण कोन म्हणजे प्रकाश दर्पणावर एका अतिशय तीव्र कोनाने अभिसरण करतो, नॉर्मल वर नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation accurately reflects the English question and solution, with appropriate terminology used in a Marathi-medium educational context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses angle of incidence with 90°",
+        null,
+        "Confuses the angle of reflection with the angle of incidence when light is normal to the surface",
+        "Confuses angle of reflection with 90°"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is 1, as the angle of incidence is 0° when light is incident along the normal. The author's reasoning is accurate and the misconceptions listed for the distractors are plausible for students.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 13,
+          "pageStart": 15,
+          "pageEnd": 17,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.4 What Is a Lens?",
+            "Activity 10.11: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 14,
+          "pageStart": 17,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.4 What Is a Lens?",
+            "Activity 10.11: Let us investigate"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 15,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.4 What Is a Lens?",
+            "Activity 10.11: Let us investigate"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:44:37.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A student uses a concave mirror to focus sunlight on a piece of paper. What should the student do to get a sharp bright spot?",
+      "choices": [
+        "Hold the paper at the focal point",
+        "Hold the paper at the center of curvature",
+        "Hold the paper very far away",
+        "Hold the paper in front of the mirror but not at the focal point"
+      ],
+      "answerIndex": 0,
+      "solution": "A concave mirror converges parallel rays of light, such as sunlight, to a single point called the focal point. Holding the paper at this point will create a sharp bright spot. Holding the paper at the center of curvature or very far away would not focus the light properly, and holding it in front of the mirror but not at the focal point would result in a blurred image.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक छात्र एक अवतल दर्पण का उपयोग सूर्य के प्रकाश को एक कागज के टुकड़े पर फोकस करने के लिए करता है। छात्र को एक तीव्र चमकदार धब्बा पाने के लिए क्या करना चाहिए?",
+          "choices": [
+            "कागज के टुकड़े को फोकस बिंदु पर रखें",
+            "कागज के टुकड़े को वक्रता के केंद्र पर रखें",
+            "कागज के टुकड़े को बहुत दूर रखें",
+            "कागज के टुकड़े को दर्पण के सामने रखें लेकिन फोकस बिंदु पर नहीं"
+          ],
+          "solution": "एक अवतल दर्पण समांतर प्रकाश किरणों, जैसे सूर्य के प्रकाश, को एक बिंदु पर अभिसरित करता है जिसे फोकस बिंदु कहते हैं। इस बिंदु पर कागज के टुकड़े को रखने से एक तीव्र चमकदार धब्बा बनता है। कागज के टुकड़े को वक्रता के केंद्र पर या बहुत दूर रखने से प्रकाश सही तरह से अभिसरित नहीं होता है, और दर्पण के सामने लेकिन फोकस बिंदु पर न रखने से एक अस्पष्ट छवि प्राप्त होती है।",
+          "imageAlt": "अवतल दर्पण का चित्र जिसमें आपतित और परावर्तित किरणें फोकस पर अभिसरित होती हैं",
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi terminology for optical concepts.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका विद्यार्थीने एका अवतल दर्पणाचा वापर सूर्यप्रकाश एका कागदावर लावण्यासाठी केला. तिने एका तीक्ष्ण ज्वाला बिंदू मिळवण्यासाठी काय करावे?",
+          "choices": [
+            "कागद फोकस बिंदूवर ठेवावा",
+            "कागद वक्रता केंद्रावर ठेवावा",
+            "कागद खूप दूर ठेवावा",
+            "कागद दर्पणाच्या आधी ठेवावा पण फोकस बिंदूवर नाही"
+          ],
+          "solution": "अवतल दर्पण समांतर प्रकाश तरंग जसे सूर्यप्रकाश एका बिंदूवर एकत्रित करते ज्याला फोकस बिंदू म्हणतात. कागद या बिंदूवर ठेवल्यास एक तीक्ष्ण ज्वाला बिंदू तयार होईल. कागद वक्रता केंद्रावर किंवा खूप दूर ठेवल्यास प्रकाश योग्यरित्या फोकस होणार नाही आणि कागद दर्पणाच्या आधी ठेवल्यास पण फोकस बिंदूवर नाही तर एक अस्पष्ट छाया तयार होईल.",
+          "imageAlt": "अवतल दर्पणाचा आकृती ज्यात आपातन आणि परावर्तित तरंग फोकसवर जमत आहेत",
+          "critique": "The translation is accurate and maintains the original meaning, technical terms are appropriate for Marathi-medium education, and the structure matches the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Diagram of a concave mirror with incident and reflected rays converging at the focus",
+      "figure": {
+        "kind": "diagram",
+        "spec": {
+          "parts": [
+            {
+              "part": "concaveMirror",
+              "x": 50,
+              "y": 30,
+              "size": 20,
+              "labels": [
+                "mirror",
+                "principalAxis",
+                "focus"
+              ]
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                30,
+                30
+              ],
+              "to": [
+                50,
+                30
+              ],
+              "label": "incident_ray",
+              "curved": false
+            },
+            {
+              "from": [
+                50,
+                30
+              ],
+              "to": [
+                60,
+                25
+              ],
+              "label": "reflected_ray",
+              "curved": false
+            }
+          ]
+        },
+        "labels": {
+          "mirror": {
+            "en": "concave mirror",
+            "hi": "अवतल दर्पण",
+            "mr": "अवतल दर्पण"
+          },
+          "principalAxis": {
+            "en": "principal axis",
+            "hi": "मुख्य अक्ष",
+            "mr": "मुख्य अक्ष"
+          },
+          "focus": {
+            "en": "focus",
+            "hi": "फोकस",
+            "mr": "फोकस"
+          },
+          "incident_ray": {
+            "en": "incident ray",
+            "hi": "आपतित किरण",
+            "mr": "आपातन तरंग"
+          },
+          "reflected_ray": {
+            "en": "reflected ray",
+            "hi": "परावर्तित किरण",
+            "mr": "परावर्तित तरंग"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the concept of center of curvature with the focal point",
+        "Misunderstands the function of a concave mirror",
+        "Incorrectly assumes that the focus is not required for concentrating light"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as a concave mirror focuses parallel rays (like sunlight) at the focal point. The author's reasoning for the other options aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Activity 10.5: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.4 What Is a Lens?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:44:37.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "A beam of light falls on a mirror at an angle of 30 degrees. What is the angle between the incident ray and the reflected ray?",
+      "choices": [
+        "30 degrees",
+        "60 degrees",
+        "90 degrees",
+        "120 degrees"
+      ],
+      "answerIndex": 1,
+      "solution": "The angle of incidence is 30 degrees, and the law of reflection states that the angle of reflection equals the angle of incidence. Therefore, the reflected ray makes a 30-degree angle with the normal. The total angle between the incident and reflected rays is the sum of these two angles, which is 60 degrees. The other options do not follow from the law of reflection.",
+      "checkExpr": "30+30",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक प्रकाश किरण 30 डिग्री के कोण पर एक दर्पण पर गिरती है। आपतित किरण और परावर्तित किरण के बीच कोण क्या है?",
+          "choices": [
+            "30 डिग्री",
+            "60 डिग्री",
+            "90 डिग्री",
+            "120 डिग्री"
+          ],
+          "solution": "आपतन कोण 30 डिग्री है, और परावर्तन के नियम के अनुसार, परावर्तन कोण आपतन कोण के बराबर होता है। इसलिए, परावर्तित किरण अभिलंब के साथ 30 डिग्री का कोण बनाती है। आपतित और परावर्तित किरणों के बीच कुल कोण इन दोनों कोणों के योग है, जो 60 डिग्री है। अन्य विकल्प परावर्तन के नियम से नहीं निकलते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as found in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक प्रकाशाचा किरण 30 अंशांच्या कोनावर एका दर्पणावर पडतो. अंतर्भावित किरण आणि परावर्तित किरण यांच्यातील कोन किती असेल?",
+          "choices": [
+            "30 अंश",
+            "60 अंश",
+            "90 अंश",
+            "120 अंश"
+          ],
+          "solution": "अंतर्भावन कोन 30 अंश आहे, आणि परावर्तनाच्या कायद्यानुसार, परावर्तन कोन अंतर्भावन कोनासारखाच असतो. म्हणूनच, परावर्तित किरण नॉर्मलशी 30 अंशांचा कोन बनवतो. अंतर्भावित आणि परावर्तित किरणांमधील एकूण कोन या दोन कोनांच्या बेरजेने असतो, जे 60 अंश आहे. इतर विकल्प परावर्तनाच्या कायद्यापासून उद्भवत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks the angle between the rays is the same as the angle of incidence, which is incorrect.",
+        null,
+        "Confuses the angle of incidence with the angle between the incident and reflected rays",
+        "Thinks the angle between the rays is 90 degrees, which is incorrect as it assumes a perpendicular reflection, which is not the case here."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the law of reflection, and the reasoning is sound. The correct answer is 60 degrees, which matches the author's key.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.2 What Are the Characteristics of Images",
+            "Formed by Spherical Mirrors?"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 5,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Activity 10.4: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 6,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Activity 10.4: Let us experiment"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:44:37.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a reflecting telescope, a concave mirror is used to focus light. What kind of image is formed at the focal point of the concave mirror?",
+      "choices": [
+        "Real and inverted",
+        "Virtual and upright",
+        "Real and upright",
+        "Virtual and inverted"
+      ],
+      "answerIndex": 0,
+      "solution": "In a reflecting telescope, the concave mirror focuses light to a point, forming a real and inverted image. A pupil who is not familiar with the properties of concave mirrors might think that the image is virtual. A pupil who confuses the image formed by a plane mirror might think that the image is upright. A pupil who is not familiar with the concept of real and virtual images might think that the image is virtual and inverted.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक परावर्ती दूरबीन में, एक अवतल दर्पण प्रकाश को केंद्रित करने के लिए प्रयोग किया जाता है। अवतल दर्पण के फोकस बिंदु पर किस प्रकार का प्रतिबिंब बनता है?",
+          "choices": [
+            "वास्तविक और उल्टा",
+            "आभासी और सीधा",
+            "वास्तविक और सीधा",
+            "आभासी और उल्टा"
+          ],
+          "solution": "एक परावर्ती दूरबीन में, अवतल दर्पण प्रकाश को एक बिंदु पर केंद्रित करता है, जिससे वास्तविक और उल्टा प्रतिबिंब बनता है। एक छात्र जो अवतल दर्पण के गुणों से परिचित नहीं है, वह सोच सकता है कि प्रतिबिंब आभासी है। एक छात्र जो समतल दर्पण द्वारा बने प्रतिबिंब के गुणों को गलत तरीके से समझता है, वह सोच सकता है कि प्रतिबिंब सीधा है। एक छात्र जो वास्तविक और आभासी प्रतिबिंब की अवधारणा से परिचित नहीं है, वह सोच सकता है कि प्रतिबिंब आभासी और उल्टा है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi terminology for optics.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "परावर्तक दूरदृष्टीमध्ये एक अवतल दर्पण प्रकाश एकत्रित करण्यासाठी वापरला जातो. अवतल दर्पणाच्या फोकस बिंदूवर कोणत्या प्रकारचे छायाचित्र तयार होते?",
+          "choices": [
+            "खरे आणि उलटे",
+            "काल्पनिक आणि उलटे नाही",
+            "खरे आणि उलटे नाही",
+            "काल्पनिक आणि उलटे"
+          ],
+          "solution": "परावर्तक दूरदृष्टीमध्ये, अवतल दर्पण प्रकाश एकत्रित करतो, ज्यामुळे खरे आणि उलटे छायाचित्र तयार होते. जर एका विद्यार्थ्याला अवतल दर्पणच्या गुणधर्मांबद्दल माहिती नसेल तर तो छायाचित्र काल्पनिक असेल असे वाटू शकते. जर एका विद्यार्थ्याला समतल दर्पणने तयार केलेल्या छायाचित्राबद्दल गुंतवून ठेवले असेल तर तो छायाचित्र उलटे नाही असे वाटू शकते. जर एका विद्यार्थ्याला खरे आणि काल्पनिक छायाचित्राच्या संकल्पनेबद्दल माहिती नसेल तर तो छायाचित्र काल्पनिक आणि उलटे असेल असे वाटू शकते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology for optical concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "does not understand the concept of real images",
+        "confuses the image formed by a plane mirror",
+        "does not understand the difference between real and virtual images"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A concave mirror in a reflecting telescope forms a real and inverted image at the focal point when the object is at infinity, which is the case for distant celestial objects.",
+      "sources": [
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 7,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Activity 10.5: Let us experiment"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 8,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.3 What Are the Laws of Reflection?",
+            "Safety First"
+          ]
+        },
+        {
+          "document": "ncert/8/science/hecu110.pdf",
+          "ordinal": 9,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 10: — Light: Mirrors and Lenses",
+            "10.4 What Is a Lens?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-08T02:44:37.284Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

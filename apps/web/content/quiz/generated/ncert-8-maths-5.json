@@ -4064,6 +4064,714 @@
       "generatedAt": "2026-10-19T07:05:46.435Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "Which of the following expressions is always even, regardless of the values of the variables?",
+      "choices": [
+        "13k – 5k",
+        "3g + 5h",
+        "6m – 3n",
+        "4m + 2n"
+      ],
+      "answerIndex": 3,
+      "solution": "The expression 4m + 2n will always be even because both 4m and 2n are even numbers, and the sum of two even numbers is always even. The other options are incorrect because 13k – 5k simplifies to 8k, which is even, but the question asks for the expression that is always even, and the others are not guaranteed to be even.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा व्यंजक सदैव सम होता है, चाहे चर के मान क्यों न हों?",
+          "choices": [
+            "13k – 5k",
+            "3g + 5h",
+            "6m – 3n",
+            "4m + 2n"
+          ],
+          "solution": "व्यंजक 4m + 2n सदैव सम होता है क्योंकि 4m और 2n दोनों सम संख्याएँ होती हैं और दो सम संख्याओं का योग सदैव सम होता है। अन्य विकल्प गलत हैं क्योंकि 13k – 5k के रूपांतरण से 8k प्राप्त होता है, जो सम है, लेकिन प्रश्न में व्यंजक के सदैव सम होने के बारे में पूछा गया है और अन्य व्यंजक आवश्यक रूप से सम नहीं होते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालीलपैकी कोणता व्यंजक चलांच्या मूल्यांवर अवलंबून न राहता नेहमी सम असतो?",
+          "choices": [
+            "13k – 5k",
+            "3g + 5h",
+            "6m – 3n",
+            "4m + 2n"
+          ],
+          "solution": "4m + 2n व्यंजक नेहमी सम असतो कारण 4m आणि 2n दोन्ही सम संख्या असतात आणि दोन सम संख्यांची बेरीज नेहमी सम असते. इतर विकल्प चुकीचे आहेत कारण 13k – 5k हे 8k मध्ये सोपे केल्यास ते सम असते, परंतु प्रश्नात व्यंजक विचारला आहे जो नेहमी सम असतो आणि इतर विकल्प नेहमी सम असतील असे खात्री नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Student thinks subtracting like terms can result in an even number regardless of variable values",
+        "Chooses an expression that may be odd",
+        "Chooses an expression that may be odd",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 3, as 4m + 2n is always even. The author's solution is sound, and the reasons for the wrong options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "Which of the following statements about the product of four consecutive integers is true?",
+      "choices": [
+        "It is always a multiple of 10",
+        "It is always a multiple of 24",
+        "It is sometimes a multiple of 15",
+        "It is never a multiple of 12"
+      ],
+      "answerIndex": 1,
+      "solution": "The product of four consecutive integers is always a multiple of 24 because among any four consecutive numbers, there will always be at least one multiple of 4, one multiple of 3, and at least two multiples of 2, ensuring divisibility by 24. The statement that it is always a multiple of 10 is incorrect because not all sets of four consecutive integers include both 2 and 5. The claim that it is sometimes a multiple of 15 is true but not always, so it does not meet the requirement of being 'always.' The statement that it is never a multiple of 12 is false because 12 divides into many such products.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित में से कौन-सा कथन चार क्रमागत पूर्णांकों के गुणनफल के बारे में सत्य है?",
+          "choices": [
+            "यह हमेशा 10 का गुणज होता है",
+            "यह हमेशा 24 का गुणज होता है",
+            "यह कभी-कभी 15 का गुणज होता है",
+            "यह कभी-कभी 12 का गुणज होता है"
+          ],
+          "solution": "चार क्रमागत पूर्णांकों का गुणनफल हमेशा 24 का गुणज होता है क्योंकि किसी भी चार क्रमागत संख्याओं में हमेशा कम से कम एक 4 का गुणज, एक 3 का गुणज और कम से कम दो 2 के गुणज होते हैं, जो 24 द्वारा विभाज्यता सुनिश्चित करते हैं। यह कथन कि यह हमेशा 10 का गुणज होता है, गलत है क्योंकि सभी चार क्रमागत पूर्णांकों में 2 और 5 शामिल नहीं होते। 15 के गुणज होने का दावा सत्य है लेकिन हमेशा नहीं, इसलिए यह 'हमेशा' की आवश्यकता को पूरा नहीं करता। 12 के गुणज होने का कथन गलत है क्योंकि 12 बहुत सारे ऐसे गुणनफलों में विभाजित होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चार क्रमागत पूर्णांकांच्या गुणाकाराबद्दल खालीलपैकी कोणता विधान खरा आहे?",
+          "choices": [
+            "तो नेहमी 10 चा गुणक असतो",
+            "तो नेहमी 24 चा गुणक असतो",
+            "तो कधीकधी 15 चा गुणक असतो",
+            "तो 12 चा गुणक नसतो"
+          ],
+          "solution": "चार क्रमागत पूर्णांकांचा गुणाकार नेहमी 24 चा गुणक असतो, कारण चार क्रमागत संख्यांमध्ये नेहमी एक 4 चा गुणक, एक 3 चा गुणक आणि कमीत कमी दोन 2 चे गुणक असतात, जे 24 ने भागल्याची खात्री देतात. तो नेहमी 10 चा गुणक असतो असे विधान चुकीचे आहे, कारण चार क्रमागत संख्यांमध्ये नेहमी 2 आणि 5 असतील असे नाही. 15 चा गुणक असणे हे कधीकधी खरे असते परंतु नेहमी नसते, म्हणून ते 'नेहमी' असण्याच्या आवश्यकतेला पूर्ण करत नाही. 12 चा गुणक नसतो असे विधान चुकीचे आहे, कारण 12 चा भाग अनेक अशा गुणाकारांमध्ये असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the logical structure, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to recognize the correct multiple and assumes the product is always a multiple of 10",
+        null,
+        "Fails to recognize the correct multiple and assumes the product is sometimes a multiple of 15",
+        "Misunderstands the properties of consecutive numbers, thinking the product can never be a multiple of 12, which is incorrect as 12 is a factor of 24, and the product is always a multiple of 24."
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 1, as the product of four consecutive integers is always divisible by 24. The reasoning in the solution is sound, and the author's explanations for the incorrect options reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 23,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 24,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 25,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If the expression 4m + 2q is always even, what can we say about the expression 2(2m + q)?",
+      "choices": [
+        "It is always odd",
+        "It is always even",
+        "It can be either odd or even",
+        "It is not defined"
+      ],
+      "answerIndex": 1,
+      "solution": "The expression 2(2m + q) is always even because it is a multiple of 2, and any number multiplied by 2 is even. The other options are incorrect because the expression is well-defined and always even, not odd or variable.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि व्यंजक 4m + 2q हमेशा सम है, तो हम व्यंजक 2(2m + q) के बारे में क्या कह सकते हैं?",
+          "choices": [
+            "यह हमेशा विषम है",
+            "यह हमेशा सम है",
+            "यह या तो विषम हो सकता है या सम",
+            "यह परिभाषित नहीं है"
+          ],
+          "solution": "व्यंजक 2(2m + q) हमेशा सम है क्योंकि यह 2 का गुणज है और कोई भी संख्या 2 से गुणा करने पर सम होती है। अन्य विकल्प गलत हैं क्योंकि व्यंजक अच्छी तरह से परिभाषित है और हमेशा सम है, न कि विषम या चर।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains original meaning, and uses standard Hindi mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर व्यंजक 4m + 2q नेहमी सम असेल, तर व्यंजक 2(2m + q) बद्दल आपण काय म्हणू शकतो?",
+          "choices": [
+            "तो नेहमी विषम असतो",
+            "तो नेहमी सम असतो",
+            "तो विषम किंवा सम असू शकतो",
+            "तो अस्पष्ट आहे"
+          ],
+          "solution": "व्यंजक 2(2m + q) नेहमी सम असतो कारण तो 2 चा गुणाकार आहे, आणि कोणताही संख्या 2 ने गुणली गेल्यास सम होते. इतर विकल्प चुकीचे आहेत कारण व्यंजक विशिष्ट आहे आणि नेहमी सम आहे, विषम किंवा बदलणारा नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Misunderstands the effect of multiplication by 2",
+        null,
+        "Fails to recognize the structure of the expression",
+        "Incorrectly assumes variability in even numbers"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The expression 2(2m + q) is always even because it is explicitly multiplied by 2, making it a multiple of 2. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a number is a multiple of 4 and 9, which of the following numbers must it also be a multiple of?",
+      "choices": [
+        "6",
+        "12",
+        "18",
+        "36"
+      ],
+      "answerIndex": 3,
+      "solution": "A number that is a multiple of both 4 and 9 must be a multiple of their least common multiple, which is 36. The other options are incorrect because they are not multiples of both 4 and 9. For example, 6 is not a multiple of 9, 12 is not a multiple of 9, and 18 is not a multiple of 4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या 4 और 9 का गुणज है, तो निम्नलिखित में से किस संख्या का यह गुणज होना चाहिए?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "36"
+          ],
+          "solution": "एक संख्या जो 4 और 9 दोनों का गुणज है, उसका 36 होना चाहिए। अन्य विकल्प गलत हैं क्योंकि वे 4 और 9 दोनों के गुणज नहीं हैं। उदाहरण के लिए, 6, 9 का गुणज नहीं है, 12, 9 का गुणज नहीं है और 18, 4 का गुणज नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the meaning, structure, and technical terms of the original English question. All options and the solution are correctly translated and maintain the same logical relationships.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या 4 आणि 9 ची बहुकल्पी असेल, तर खालीलपैकी कोणत्या संख्याची बहुकल्पी असेल?",
+          "choices": [
+            "6",
+            "12",
+            "18",
+            "36"
+          ],
+          "solution": "4 आणि 9 ची बहुकल्पी असलेली संख्या त्यांच्या लहानतम सामायिक बहुकल्पीची बहुकल्पी असेल, जी 36 आहे. इतर विकल्प चुकीचे आहेत कारण ते 4 आणि 9 च्या बहुकल्पी नाहीत. उदाहरणार्थ, 6 ही 9 ची बहुकल्पी नाही, 12 ही 9 ची बहुकल्पी नाही आणि 18 ही 4 ची बहुकल्पी नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the mathematical meaning. 'बहुकल्पी' is the correct Marathi term for 'multiple' in this context.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses the least common multiple and assumes the number must be a multiple of 6",
+        "Confuses the least common multiple and assumes the number must be a multiple of 12",
+        "Confuses the least common multiple and assumes the number must be a multiple of 18",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A number that is a multiple of both 4 and 9 must be a multiple of their LCM, which is 36. The other options are not multiples of both 4 and 9, so they are incorrect.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 23,
+          "pageStart": 34,
+          "pageEnd": 35,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 24,
+          "pageStart": 35,
+          "pageEnd": 36,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 25,
+          "pageStart": 36,
+          "pageEnd": 37,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "If a number is divisible by both 6 and 4, which of the following must it also be divisible by?",
+      "choices": [
+        "24",
+        "12",
+        "18",
+        "8"
+      ],
+      "answerIndex": 1,
+      "solution": "The correct answer is '12.' This is because 12 is the least common multiple of 6 and 4. A number divisible by both 6 and 4 must also be divisible by their LCM. The other options are incorrect because 24 is a multiple of 12, but not necessarily required, and 18 and 36 are not related to the LCM of 6 and 4.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि कोई संख्या 6 और 4 दोनों द्वारा विभाज्य है, तो निम्नलिखित में से किसके द्वारा यह आवश्यक रूप से विभाज्य होगी?",
+          "choices": [
+            "24",
+            "12",
+            "18",
+            "8"
+          ],
+          "solution": "सही उत्तर '12' है। इसका कारण यह है कि 6 और 4 का लघुत्तम समापवर्तक 12 है। 6 और 4 दोनों द्वारा विभाज्य एक संख्या उनके लघुत्तम समापवर्तक द्वारा आवश्यक रूप से विभाज्य होगी। अन्य विकल्प गलत हैं क्योंकि 24, 12 का गुणज है, लेकिन आवश्यक नहीं है, और 18 और 36, 6 और 4 के लघुत्तम समापवर्तक से संबंधित नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर एक संख्या 6 आणि 4 दोन्ही ने भागली जाऊ शकते, तर खालीलपैकी कोणत्याही ने तिला भागले जाऊ शकते?",
+          "choices": [
+            "24",
+            "12",
+            "18",
+            "8"
+          ],
+          "solution": "बरोबर उत्तर '12' आहे. हे कारण 12 ही 6 आणि 4 ची लहानतम सामाईक बहुकल्प आहे. 6 आणि 4 दोन्ही ने भागली जाऊ शकणारी संख्या त्यांच्या LCM ने भागली जाऊ शकते. इतर विकल्प चुकीचे आहेत कारण 24 हा 12 चा बहुकल्प आहे, परंतु आवश्यक नाही, आणि 18 आणि 36 हे 6 आणि 4 च्या LCM शी संबंधित नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks that the number must be divisible by the product of 6 and 4.",
+        null,
+        "Believes that a number divisible by 6 and 4 must also be divisible by 18 due to confusion between factors and multiples",
+        "Believes that the least common multiple of 6 and 4 is 8 instead of 12"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. A number divisible by both 6 and 4 must be divisible by their least common multiple, which is 12. The other options are incorrect for the reasons given.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 3,
+          "pageStart": 5,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 5,
+          "pageStart": 9,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "5.1 Is This a Multiple Of?"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "The sum of four consecutive numbers is 34. What is the smallest number in the sequence?",
+      "choices": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answerIndex": 0,
+      "solution": "Let the smallest number be x. The four consecutive numbers are x, x+1, x+2, and x+3. Their sum is x + (x+1) + (x+2) + (x+3) = 4x + 6. Setting this equal to 34 gives 4x + 6 = 34, so 4x = 28 and x = 7. The other options do not satisfy the equation when substituted for x.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "चार क्रमागत संख्याओं का योग 34 है। अनुक्रम में सबसे छोटी संख्या क्या है?",
+          "choices": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "solution": "मान लीजिए सबसे छोटी संख्या x है। चार क्रमागत संख्याएँ x, x+1, x+2 और x+3 हैं। उनका योग x + (x+1) + (x+2) + (x+3) = 4x + 6 है। इसे 34 के बराबर रखने पर 4x + 6 = 34, इसलिए 4x = 28 और x = 7 प्राप्त होता है। अन्य विकल्प x के लिए समीकरण को संतुष्ट नहीं करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चार क्रमवार संख्यांची बेरीज 34 आहे. तर त्या अनुक्रमातील सर्वात लहान संख्या काय आहे?",
+          "choices": [
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "solution": "मानू ती सर्वात लहान संख्या x आहे. चार क्रमवार संख्या x, x+1, x+2 आणि x+3 असतात. त्यांची बेरीज x + (x+1) + (x+2) + (x+3) = 4x + 6 असते. याला 34 बरोबर मानल्यास 4x + 6 = 34, म्हणून 4x = 28 आणि x = 7. इतर विकल्पांमध्ये x च्या जागी ठेवल्यास समीकरण पूर्ण होत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for numbers and equations.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The second number in the sequence, not the smallest.",
+        "The third number in the sequence, not the smallest.",
+        "The fourth number in the sequence, not the smallest."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The sequence 7, 8, 9, 10 sums to 34, and 7 is the smallest number. The distractors are correctly identified as the second, third, and fourth numbers in the sequence.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 17,
+          "pageStart": 24,
+          "pageEnd": 25,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 18,
+          "pageStart": 26,
+          "pageEnd": 27,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 19,
+          "pageStart": 27,
+          "pageEnd": 29,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "What is the digital root of the number 48a23b if it is a multiple of 18?",
+      "choices": [
+        "9",
+        "6",
+        "3",
+        "12"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 9. A number divisible by 9 has a digital root of 9, and since 18 is a multiple of 9, the number must also have a digital root of 9. The other options do not satisfy the requirement for divisibility by 9.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "संख्या 48a23b का डिजिटल मूल क्या है यदि यह 18 के गुणज है?",
+          "choices": [
+            "9",
+            "6",
+            "3",
+            "12"
+          ],
+          "solution": "सही उत्तर 9 है। 9 से विभाज्य एक संख्या का डिजिटल मूल 9 होता है, और चूंकि 18, 9 का गुणज है, इसलिए संख्या का डिजिटल मूल भी 9 होना चाहिए। अन्य विकल्प 9 से विभाज्यता की आवश्यकता को पूरा नहीं करते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi terminology for mathematical concepts like 'digital root' and 'divisibility'.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "संख्या 48a23b चा डिजिटल मूल्य किती असेल जर ती 18 च्या बरोबरीची असेल?",
+          "choices": [
+            "9",
+            "6",
+            "3",
+            "12"
+          ],
+          "solution": "योग्य उत्तर 9 आहे. 9 ने भाग जाणाऱ्या संख्येचे डिजिटल मूल्य 9 असते आणि 18 हा 9 चा गुणक असल्याने संख्येचे डिजिटल मूल्य 9 असणे आवश्यक आहे. इतर विकल्प 9 ने भाग जाण्याच्या आवश्यकतेला पूर्ण करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Student thinks digital root is the sum of digits modulo 9, but forgets to reduce 12 to 3",
+        "Student thinks digital root is the sum of digits mod 9, not the repeated sum until a single digit is reached",
+        "incorrectly assumes that the digital root is 12, which is not a single-digit number and thus not a valid digital root, as digital roots are always single-digit numbers."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The number must be divisible by 18, so it must be divisible by 9, and the digital root of any number divisible by 9 is 9. The other options are incorrect for the reasons stated.",
+      "sources": [
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 20,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 21,
+          "pageStart": 31,
+          "pageEnd": 32,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        },
+        {
+          "document": "ncert/8/mathematics/hegp105.pdf",
+          "ordinal": 22,
+          "pageStart": 32,
+          "pageEnd": 33,
+          "headingPath": [
+            "Chapter 5: Number Play",
+            "SUMMARY",
+            "Navakankari"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-07T20:45:16.805Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

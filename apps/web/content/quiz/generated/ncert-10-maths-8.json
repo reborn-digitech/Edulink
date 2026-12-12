@@ -1483,6 +1483,853 @@
       "generatedAt": "2026-10-22T18:14:06.327Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the meaning of the abbreviation 'sin A' in trigonometry?",
+      "choices": [
+        "It is the product of 'sin' and A",
+        "It is the sine of the angle A",
+        "It is the cosine of the angle A",
+        "It is the tangent of the angle A"
+      ],
+      "answerIndex": 1,
+      "solution": "The abbreviation 'sin A' refers to the sine of the angle A. It is not the product of 'sin' and A because 'sin' is a function, not a variable. The other options confuse 'sin' with other trigonometric functions like cosine or tangent.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "त्रिकोणमिति में 'sin A' अक्षराक्षर के अर्थ क्या है?",
+          "choices": [
+            "यह 'sin' और A का गुणन है",
+            "यह कोण A की ज्या है",
+            "यह कोण A की कोज्या है",
+            "यह कोण A की स्पर्शज्या है"
+          ],
+          "solution": "अक्षराक्षर 'sin A' कोण A की ज्या को संदर्भित करता है। यह 'sin' और A के गुणन के रूप में नहीं है क्योंकि 'sin' एक फलन है, न कि एक चर। अन्य विकल्पों में 'sin' को अन्य त्रिकोणमितीय फलनों जैसे कोज्या या स्पर्शज्या के साथ भ्रमित कर दिया गया है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question, with appropriate terminology used for trigonometric functions.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "त्रिकोणमितीमध्ये 'sin A' च्या छोट्या नावाचा अर्थ काय आहे?",
+          "choices": [
+            "हे 'sin' आणि A चा गुणाकार आहे",
+            "हे कोन A चा साइन आहे",
+            "हे कोन A चा कोसाइन आहे",
+            "हे कोन A चा टॅन्जेंट आहे"
+          ],
+          "solution": "छोट्या नाव 'sin A' कोन A चा साइन दर्शवते. 'sin' एक फंक्शन आहे, न की चल, म्हणून 'sin' आणि A चा गुणाकार नाही. इतर विकल्पांमध्ये 'sin' ला कोसाइन किंवा टॅन्जेंट शी गैरसमज होतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms like 'साइन' (sine), 'कोसाइन' (cosine), and 'टॅन्जेंट' (tangent).",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the abbreviation with a product",
+        null,
+        "Confuses sine with cosine due to similar naming and function",
+        "confuses with cosine ratio\",\"confuses with tangent ratio"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The question is clear and the correct answer is unambiguous. The author's solution and reasoning are accurate and match the typical misconceptions of students.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "If sin θ = 1/2, what is the value of θ?",
+      "choices": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answerIndex": 0,
+      "solution": "The sine of 30° is 1/2, which matches the given value. The other options are incorrect because sin 45° is 1/√2, sin 60° is √3/2, and sin 90° is 1, none of which equal 1/2.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin θ = 1/2 है, तो θ का मान क्या है?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "30° की ज्या 1/2 होती है, जो दिए गए मान के साथ मेल खाता है। अन्य विकल्प गलत हैं क्योंकि sin 45° का मान 1/√2 होता है, sin 60° का मान √3/2 होता है और sin 90° का मान 1 होता है, जिनमें से कोई भी 1/2 के बराबर नहीं है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin θ = 1/2 असेल, तर θ ची किंमत काय असेल?",
+          "choices": [
+            "30°",
+            "45°",
+            "60°",
+            "90°"
+          ],
+          "solution": "30° चा साइन 1/2 असतो, जो दिलेल्या किंमतीशी जुळतो. इतर विकल्प अयोग्य आहेत कारण sin 45° हा 1/√2 असतो, sin 60° हा √3/2 असतो आणि sin 90° हा 1 असतो, जे कोणतेही 1/2 च्या बरोबरीत येत नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the sine of 45° with the sine of 30° due to mixing up values from different angles",
+        "Confuses sin 30° with sin 60°, thinking they are the same angle.",
+        "Confuses sine values of 30° and 90°"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution is correct. The question is straightforward, and the correct answer is 30°, as sin 30° = 1/2. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 7,
+          "pageStart": 12,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 8,
+          "pageStart": 14,
+          "pageEnd": 16,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a right triangle ABC, right-angled at B, if AB = 3 cm and AC = 5 cm, what is the value of sin A?",
+      "choices": [
+        "3/5",
+        "4/5",
+        "5/4",
+        "4/3"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is 3/5 because sin A is the ratio of the side opposite to angle A (AB) to the hypotenuse (AC). If AB = 3 cm and AC = 5 cm, then sin A = 3/5. The other options are incorrect: 4/5 is the value of cos A, 5/3 is the value of sec A, and 3/4 is not a valid value for sin A in this context.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज ABC में, जिसका समकोण B पर है, यदि AB = 3 सेमी और AC = 5 सेमी है, तो sin A का मान क्या है?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "5/4",
+            "4/3"
+          ],
+          "solution": "सही उत्तर 3/5 है क्योंकि sin A कोण A के विपरीत भुजा (AB) और कर्ण (AC) के अनुपात के रूप में परिभाषित किया जाता है। यदि AB = 3 सेमी और AC = 5 सेमी है, तो sin A = 3/5। अन्य विकल्प गलत हैं: 4/5 cos A के मान के बराबर है, 5/3 sec A के मान के बराबर है, और 3/4 इस संदर्भ में sin A के लिए वैध मान नहीं है।",
+          "imageAlt": "एक समकोण त्रिभुज ABC जिसमें AB = 3 सेमी, BC = 4 सेमी, और AC = 5 सेमी है",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology as found in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोण ABC मध्ये, B येथे समकोन आहे, जर AB = 3 सेमी आणि AC = 5 सेमी असेल तर sin A ची किंमत काय असेल?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "5/4",
+            "4/3"
+          ],
+          "solution": "बरोबर उत्तर 3/5 आहे कारण sin A हा कोन A च्या विरुद्ध बाजू (AB) आणि कर्ण (AC) च्या गुणोत्तराच्या बरोबर आहे. जर AB = 3 सेमी आणि AC = 5 सेमी असेल तर sin A = 3/5. इतर विकल्प चुकीचे आहेत: 4/5 हा cos A चा मूल्य आहे, 5/3 हा sec A चा मूल्य आहे आणि 3/4 हा या संदर्भात sin A चा वैध मूल्य नाही.",
+          "imageAlt": "समकोन त्रिकोण ABC ज्यात AB = 3 सेमी, BC = 4 सेमी आणि AC = 5 सेमी आहे",
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for trigonometric concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A right triangle ABC with AB = 3 cm, BC = 4 cm, and AC = 5 cm",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 5,
+            "yMin": 0,
+            "yMax": 5
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 0,
+              "y": 3
+            },
+            {
+              "id": "C",
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB",
+              "length": {
+                "value": 3,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "label": "BC",
+              "length": {
+                "value": 4,
+                "unit": "cm"
+              }
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "label": "AC",
+              "length": {
+                "value": 5,
+                "unit": "cm"
+              }
+            }
+          ],
+          "polygons": [
+            {
+              "vertices": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ],
+          "texts": [
+            {
+              "x": 2,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "label": "B"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "label": "C"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          },
+          "BC": {
+            "en": "BC",
+            "hi": "BC",
+            "mr": "BC"
+          },
+          "AC": {
+            "en": "AC",
+            "hi": "AC",
+            "mr": "AC"
+          },
+          "A": {
+            "en": "A"
+          },
+          "B": {
+            "en": "B"
+          },
+          "C": {
+            "en": "C"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        null,
+        "Confuses the opposite and adjacent sides when calculating sin A.",
+        "Confuses hypotenuse with opposite side in the sine ratio",
+        "Confuses the opposite and adjacent sides for sin A"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The question is well-constructed. The correct answer is 3/5, as sin A is opposite over hypotenuse (AB/AC). The author's reasoning for the distractors is accurate and reflects common student misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 9,
+          "pageStart": 16,
+          "pageEnd": 19,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 10,
+          "pageStart": 19,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 11,
+          "pageStart": 20,
+          "pageEnd": 20,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a right triangle, if the hypotenuse is 13 cm and one of the sides is 5 cm, what is the value of cos θ, where θ is the angle opposite to the 5 cm side?",
+      "choices": [
+        "5/13",
+        "12/13",
+        "5/12",
+        "13/12"
+      ],
+      "answerIndex": 1,
+      "solution": "The side adjacent to angle θ is the other leg of the triangle, which can be found using the Pythagorean theorem. The adjacent side is 12 cm. So, cos θ = adjacent/hypotenuse = 12/13. The other options are incorrect calculations or misinterpretations of the cosine ratio.",
+      "checkExpr": "12/13",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, यदि कर्ण 13 सेमी है और एक भुजा 5 सेमी है, तो cos θ का मान क्या है, जहां θ 5 सेमी भुजा के विपरीत कोण है?",
+          "choices": [
+            "5/13",
+            "12/13",
+            "5/12",
+            "13/12"
+          ],
+          "solution": "कोण θ के साथ आसन्न भुजा त्रिभुज की अन्य भुजा है, जिसे पाइथागोरस प्रमेय के उपयोग से ज्ञात किया जा सकता है। आसन्न भुजा 12 सेमी है। इसलिए, cos θ = आसन्न/कर्ण = 12/13। अन्य विकल्प गलत गणना या कोसाइन अनुपात के गलत अर्थात्करण हैं।",
+          "imageAlt": "समकोण त्रिभुज ABC में कर्ण BC = 13 सेमी, भुजा AC = 5 सेमी और θ, AC के विपरीत कोण है।",
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses standard mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोन त्रिकोणात, जर कर्ण 13 सेमी आहे आणि एका बाजू 5 सेमी आहे, तर θ चे मूल्य काय असेल, जेथे θ ही 5 सेमी बाजूच्या विरुद्ध कोन आहे?",
+          "choices": [
+            "5/13",
+            "12/13",
+            "5/12",
+            "13/12"
+          ],
+          "solution": "कोन θ च्या जवळची बाजू ही त्रिकोणाच्या इतर पाया आहे, जी पायथागोरसच्या प्रमेयाचा वापर करून शोधली जाऊ शकते. जवळची बाजू 12 सेमी आहे. म्हणून, cos θ = जवळची बाजू/कर्ण = 12/13. इतर विकल्प चुकीच्या गणना किंवा कॉसाईन गुणोत्तराच्या चुकीच्या व्याख्या आहेत.",
+          "imageAlt": "समकोन त्रिकोण ABC मध्ये कर्ण BC = 13 सेमी, बाजू AC = 5 सेमी आहे आणि θ हा AC च्या विरुद्ध कोन आहे.",
+          "critique": "The translation is accurate and maintains the mathematical meaning, with appropriate Marathi terminology for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "Right triangle ABC with hypotenuse BC = 13 cm, side AC = 5 cm, and angle θ opposite to AC.",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "cm"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 5,
+              "y": 1,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 1,
+              "y": 4,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "label": "AB"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "label": "BC"
+            },
+            {
+              "from": "C",
+              "to": "A",
+              "label": "AC"
+            }
+          ],
+          "angles": [
+            {
+              "vertex": "A",
+              "from": "C",
+              "to": "B",
+              "measure": 30,
+              "label": "theta"
+            }
+          ]
+        },
+        "labels": {
+          "AB": {
+            "en": "base",
+            "hi": "आधार",
+            "mr": "आधार"
+          },
+          "BC": {
+            "en": "hypotenuse",
+            "hi": "कर्ण",
+            "mr": "कर्ण"
+          },
+          "AC": {
+            "en": "height",
+            "hi": "ऊँचाई",
+            "mr": "उंची"
+          },
+          "theta": {
+            "en": "angle",
+            "hi": "कोण",
+            "mr": "कोन"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "Confuses the opposite and adjacent sides",
+        null,
+        "Confuses the adjacent side with the opposite side in the cosine ratio",
+        "Misinterprets the ratio as the reciprocal of the correct value"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The triangle has hypotenuse 13 and side AC = 5, which is opposite to θ. The adjacent side is found via Pythagoras (sqrt(13² - 5²) = 12), so cos θ = 12/13. The author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If sin θ = 3/5, what is the value of cos θ?",
+      "choices": [
+        "4/5",
+        "3/4",
+        "5/4",
+        "5/3"
+      ],
+      "answerIndex": 0,
+      "solution": "Using the Pythagorean identity sin²θ + cos²θ = 1, we substitute sin θ = 3/5 to get (9/25) + cos²θ = 1. Solving, cos²θ = 16/25, so cos θ = 4/5. The other options do not satisfy the identity.",
+      "checkExpr": "4/5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि sin θ = 3/5 है, तो cos θ का मान क्या है?",
+          "choices": [
+            "4/5",
+            "3/4",
+            "5/4",
+            "5/3"
+          ],
+          "solution": "पाइथागोरस पहचान sin²θ + cos²θ = 1 का उपयोग करके, हम sin θ = 3/5 को प्रतिस्थापित करते हैं जिससे (9/25) + cos²θ = 1 प्राप्त होता है। हल करने पर, cos²θ = 16/25, अतः cos θ = 4/5। अन्य विकल्प पहचान को संतुष्ट नहीं करते।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are appropriately used in Hindi, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर sin θ = 3/5 असेल, तर cos θ ची किंमत काय असेल?",
+          "choices": [
+            "4/5",
+            "3/4",
+            "5/4",
+            "5/3"
+          ],
+          "solution": "पायथागोरस ओळख sin²θ + cos²θ = 1 वापरून, आम्ही sin θ = 3/5 ची बदली करून (9/25) + cos²θ = 1 मिळतो. उकलताना, cos²θ = 16/25, म्हणून cos θ = 4/5. इतर विकल्प पायथागोरस ओळख निराकरतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi terminology for trigonometric identities.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the value of the adjacent side with the hypotenuse",
+        "confuses the hypotenuse with the adjacent side",
+        "Uses the reciprocal of the correct value"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the Pythagorean identity and arrives at the correct answer. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 1,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 2,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "In a right triangle, if the hypotenuse is 5 units and the base is 3 units, what is the value of tan A?",
+      "choices": [
+        "3/5",
+        "4/5",
+        "3/4",
+        "4/3"
+      ],
+      "answerIndex": 3,
+      "solution": "In a right triangle, tan A is the ratio of the opposite side to the adjacent side. If the hypotenuse is 5 and the base (adjacent) is 3, then the opposite side is 4 (by the Pythagorean theorem). Therefore, tan A = 4/3. The other options are incorrect because they represent other trigonometric ratios or mix up the sides.",
+      "checkExpr": "4/3",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक समकोण त्रिभुज में, यदि कर्ण 5 इकाई है और आधार 3 इकाई है, तो tan A का मान क्या है?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "3/4",
+            "4/3"
+          ],
+          "solution": "एक समकोण त्रिभुज में, tan A विपरीत भुजा और समीप भुजा के अनुपात के बराबर होता है। यदि कर्ण 5 है और आधार (समीप) 3 है, तो विपरीत भुजा 4 होती है (पाइथागोरस प्रमेय द्वारा)। अतः tan A = 4/3। अन्य विकल्प गलत हैं क्योंकि वे अन्य त्रिकोणमितीय अनुपातों का प्रतिनिधित्व करते हैं या भुजाओं को गलत तरीके से मिलाते हैं।",
+          "imageAlt": "एक समकोण त्रिभुज जिसमें कर्ण = 5 और आधार = 3",
+          "critique": "The Hindi translation is accurate, maintains the same meaning, uses appropriate technical terms, and preserves the structure and logic of the original question.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "समकोण त्रिकोणात, जर कर्ण 5 एकक आहे आणि आधार 3 एकक आहे, तर tan A ची किंमत काय आहे?",
+          "choices": [
+            "3/5",
+            "4/5",
+            "3/4",
+            "4/3"
+          ],
+          "solution": "समकोण त्रिकोणात, tan A हा विरुद्ध बाजूचा जवळच्या बाजूशी असलेला गुणोत्तर आहे. जर कर्ण 5 असेल आणि आधार (जवळचा) 3 असेल, तर विरुद्ध बाजू 4 असेल (पायथागोरसच्या प्रमेयानुसार). म्हणून, tan A = 4/3. इतर विकल्प चुकीचे आहेत कारण ते इतर त्रिकोणमितीय गुणोत्तर किंवा बाजू चुकून जोडतात.",
+          "imageAlt": "समकोण त्रिकोण ज्याचा कर्ण = 5 आणि आधार = 3 आहे",
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for trigonometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": "A right triangle with hypotenuse = 5 and base = 3",
+      "figure": {
+        "kind": "geometry",
+        "spec": {
+          "frame": {
+            "xMin": 0,
+            "xMax": 10,
+            "yMin": 0,
+            "yMax": 7,
+            "unit": "units"
+          },
+          "points": [
+            {
+              "id": "A",
+              "x": 1,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "id": "B",
+              "x": 1,
+              "y": 4,
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "x": 5,
+              "y": 1,
+              "label": "C"
+            }
+          ],
+          "segments": [
+            {
+              "from": "A",
+              "to": "B",
+              "length": {
+                "value": 4,
+                "unit": "units"
+              },
+              "label": "BC"
+            },
+            {
+              "from": "A",
+              "to": "C",
+              "length": {
+                "value": 5,
+                "unit": "units"
+              },
+              "label": "AC"
+            },
+            {
+              "from": "B",
+              "to": "C",
+              "length": {
+                "value": 3,
+                "unit": "units"
+              },
+              "label": "AB"
+            }
+          ],
+          "polygons": [
+            {
+              "vertices": [
+                "A",
+                "B",
+                "C"
+              ],
+              "shade": false
+            }
+          ],
+          "arcs": [],
+          "angles": [],
+          "texts": []
+        },
+        "labels": {
+          "BC": {
+            "en": "BC",
+            "hi": "BC",
+            "mr": "BC"
+          },
+          "AC": {
+            "en": "AC",
+            "hi": "AC",
+            "mr": "AC"
+          },
+          "AB": {
+            "en": "AB",
+            "hi": "AB",
+            "mr": "AB"
+          }
+        }
+      },
+      "needsFigure": true,
+      "distractorReason": [
+        "confuses with sin A",
+        "confuses with cos A",
+        "confuses with 3/4\",\"correct answer",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the Pythagorean theorem and the definition of tangent. The correct answer is 4/3, and the author's reasoning for the distractors is valid.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 3,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 4,
+          "pageStart": 5,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh108.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 8: Introduction to Trigonometry"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:12:10.953Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }

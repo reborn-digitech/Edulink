@@ -1,0 +1,136 @@
+{
+  "subject": "MATHS",
+  "classLevel": 4,
+  "chapter": "Chapter 2 — Fun with Shapes",
+  "name": "Fun with Shapes",
+  "slug": "balbharati-maths-4-fun-with-shapes",
+  "summary": "Students learn to identify and create different shapes using lines and curves.",
+  "position": 2,
+  "source": "generated against Balbharati Mathematics, Class 4, chapter 2 (First Edition 2026)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "आकृतियों का मजा",
+      "summary": "छात्र रेखाओं और वक्रों के उपयोग से विभिन्न आकृतियाँ निर्मित करते हैं।"
+    },
+    "mr": {
+      "name": "आकृतींचा आनंद",
+      "summary": "विद्यार्थी रेखा आणि वक्र वापरून विविध आकृती ओळखतात आणि तयार करतात."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "४ थी गणित इंग्रजी",
+  "edition": "First Edition 2026",
+  "generatedAt": "2026-11-12T12:13:00.413Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "What is the name of the angle formed by a squared corner?",
+      "choices": [
+        "Acute angle",
+        "Obtuse angle",
+        "Right angle",
+        "Straight angle"
+      ],
+      "answerIndex": 2,
+      "solution": "A squared corner forms a 90-degree angle, which is defined as a right angle in geometry. An acute angle is less than 90 degrees, an obtuse angle is more than 90 degrees but less than 180, and a straight angle is exactly 180 degrees. Therefore, the correct answer is right angle.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वर्गाकार कोने द्वारा बने कोण का नाम क्या है?",
+          "choices": [
+            "न्यून कोण",
+            "अधिक कोण",
+            "समकोण",
+            "सीधा कोण"
+          ],
+          "solution": "एक वर्गाकार कोना 90 डिग्री के कोण के रूप में बनता है, जिसे ज्यामिति में समकोण कहा जाता है। एक न्यून कोण 90 डिग्री से कम होता है, एक अधिक कोण 90 डिग्री से अधिक लेकिन 180 डिग्री से कम होता है, और एक सीधा कोण ठीक 180 डिग्री होता है। इसलिए, सही उत्तर समकोण है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms are standard in Hindi textbooks, and the structure matches the original.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "चौरस कोनामुळे तयार होणाऱ्या कोनाचे नाव काय आहे?",
+          "choices": [
+            "तीव्र कोन",
+            "अधिक कोन",
+            "सम कोन",
+            "सरळ कोन"
+          ],
+          "solution": "चौरस कोन 90 अंशाचा कोन तयार करतो, जो ज्यामितीत सम कोन म्हणून विधान केला जातो. तीव्र कोन 90 अंशापेक्षा कमी असतो, अधिक कोन 90 अंशापेक्षा जास्त पण 180 अंशापेक्षा कमी असतो आणि सरळ कोन थेट 180 अंश असतो. म्हणून, योग्य उत्तर सम कोन आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses right angle with acute angle",
+        "Confuses right angle with obtuse angle",
+        null,
+        "Confuses a squared corner with a straight line, thinking they are the same type of angle."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is accurate. The correct answer is 'Right angle' as a squared corner is a right angle. The distractors reflect common misconceptions about angle types.",
+      "sources": [
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 18,
+          "pageStart": 30,
+          "pageEnd": 31,
+          "headingPath": [
+            "2. Fun with Shapes"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 19,
+          "pageStart": 31,
+          "pageEnd": 34,
+          "headingPath": [
+            "2. Fun with Shapes",
+            "म त"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 20,
+          "pageStart": 34,
+          "pageEnd": 37,
+          "headingPath": [
+            "2. Fun with Shapes",
+            "म त"
+          ]
+        },
+        {
+          "document": "balbharati/4/mathematics/403060004.pdf",
+          "ordinal": 21,
+          "pageStart": 37,
+          "pageEnd": 38,
+          "headingPath": [
+            "2. Fun with Shapes",
+            "म त"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-11-12T12:13:00.413Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

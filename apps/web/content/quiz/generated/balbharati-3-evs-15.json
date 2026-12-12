@@ -1,0 +1,126 @@
+{
+  "subject": "EVS",
+  "classLevel": 3,
+  "chapter": "Chapter 15 — My School",
+  "name": "My School",
+  "slug": "balbharati-evs-3-my-school",
+  "summary": "This chapter introduces students to the different parts and activities of their school.",
+  "position": 15,
+  "source": "generated against Balbharati Environmental Studies, Class 3, chapter 15 (\"३ री आपल्या सभोवतालचे जग भा २ इंग्रजी\", chapter 3) (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "मेरा स्कूल।",
+      "summary": "इस अध्याय में छात्रों को अपने स्कूल के विभिन्न हिस्सों और गतिविधियों के बारे में जानकारी दी गई है।"
+    },
+    "mr": {
+      "name": "माझा शाळा.",
+      "summary": "हा अध्याय विद्यार्थ्यांना त्यांच्या शाळेच्या विविध भागांच्या आणि क्रियाकलापांच्या माहिती देतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "३ री आपल्या सभोवतालचे जग भा २ इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T10:32:29.207Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "What does the school uniform create among students?",
+      "choices": [
+        "A feeling of equality, discipline, and unity",
+        "A feeling of competition",
+        "A feeling of isolation",
+        "A feeling of confusion"
+      ],
+      "answerIndex": 0,
+      "solution": "The school uniform is designed to promote a sense of equality, discipline, and unity among students by minimizing differences and fostering a shared identity. Options suggesting competition, isolation, or confusion do not align with the intended purpose of uniforms in educational settings.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "स्कूल के विद्यार्थियों में स्कूल के वर्दी क्या बनाती है?",
+          "choices": [
+            "समानता, अनुशासन और एकता की भावना",
+            "प्रतिस्पर्धा की भावना",
+            "अलगाव की भावना",
+            "भ्रम की भावना"
+          ],
+          "solution": "स्कूल की वर्दी के डिज़ाइन में विद्यार्थियों में समानता, अनुशासन और एकता की भावना को बढ़ावा देने का उद्देश्य होता है। अंतर कम करके एक साझा पहचान बनाने के लिए। प्रतिस्पर्धा, अलगाव या भ्रम की भावना वाले विकल्प स्कूल की वर्दी के उद्देश्य के विपरीत होते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the original English question and solution, with appropriate terminology used in an Indian educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "शाळेचा वस्त्रोपचार विद्यार्थ्यांमध्ये काय निर्माण करतो?",
+          "choices": [
+            "समानतेचा, विनयबद्धतेचा आणि एकतेचा भाव",
+            "प्रतिस्पर्धेचा भाव",
+            "विलगतेचा भाव",
+            "गोंधळाचा भाव"
+          ],
+          "solution": "शाळेचा वस्त्रोपचार विद्यार्थ्यांमध्ये समानता, विनयबद्धता आणि एकता यांचा भाव निर्माण करण्यासाठी डिझाइन केला जातो, जेणेकरून भिन्नता कमी करून सामायिक ओळख विकसित केली जाईल. प्रतिस्पर्धा, विलगता किंवा गोंधळ अशा विचारांचा अभ्यासक्रमातील वस्त्रोपचारच्या उद्देशाशी संगती नाही.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate educational terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "misunderstands the purpose of the school uniform",
+        "assumes the uniform causes competition",
+        "assumes the uniform causes confusion"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 0, as it aligns with the stated purpose of school uniforms in the passage. The other options represent common misconceptions about the role of uniforms.",
+      "sources": [
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 18,
+          "pageStart": 25,
+          "pageEnd": 27,
+          "headingPath": [
+            "3. My School"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 19,
+          "pageStart": 28,
+          "pageEnd": 29,
+          "headingPath": [
+            "3. My School",
+            "Do You Know?"
+          ]
+        },
+        {
+          "document": "balbharati/3/environmental-studies/303000869.pdf",
+          "ordinal": 20,
+          "pageStart": 29,
+          "pageEnd": 31,
+          "headingPath": [
+            "3. My School",
+            "Exercise"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T10:32:29.207Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

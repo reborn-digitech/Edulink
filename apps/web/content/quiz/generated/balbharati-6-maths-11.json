@@ -21,7 +21,7 @@
   "board": "BALBHARATI",
   "book": "६ वी गणित इंग्रजी",
   "edition": "First Edition 2026",
-  "generatedAt": "2026-11-01T13:45:10.578Z",
+  "generatedAt": "2026-12-07T13:09:51.879Z",
   "model": "qwen3-30b-a3b",
   "topicIsNew": false,
   "questions": [
@@ -497,6 +497,101 @@
       ],
       "edition": "First Edition 2026",
       "generatedAt": "2026-10-31T00:34:25.535Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 6,
+      "stem": "If the place value of 3 in a decimal number is 0.03, what is the position of the digit 3 in the number?",
+      "choices": [
+        "hundredths",
+        "tenths",
+        "thousandths",
+        "units"
+      ],
+      "answerIndex": 0,
+      "solution": "The correct answer is hundredths because a place value of 0.03 corresponds to the hundredths position. The tenths place is 0.1, the thousandths place is 0.001, and the units place is 1.0. Therefore, 0.03 is in the hundredths place.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि दशमलव संख्या में 3 का स्थानीय मान 0.03 है, तो संख्या में अंक 3 की स्थिति क्या है?",
+          "choices": [
+            "शतवां",
+            "दशमलव",
+            "हजारवां",
+            "इकाई"
+          ],
+          "solution": "सही उत्तर शतवां है क्योंकि 0.03 का स्थानीय मान शतवां स्थान के साथ मेल खाता है। दशमलव स्थान 0.1 है, हजारवां स्थान 0.001 है और इकाई स्थान 1.0 है। इसलिए, 0.03 शतवां स्थान पर है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation accurately reflects the English original in meaning, terminology, and structure. All options are correctly translated and maintain their original logical status as correct or incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर दशांश संख्येत 3 ची स्थान मूल्य 0.03 असेल, तर संख्येत 3 ची अक्षराची जागा कोणती असेल?",
+          "choices": [
+            "शेकडे",
+            "दशांश",
+            "हजारांश",
+            "एकक"
+          ],
+          "solution": "बरोबर उत्तर शेकडे असेल कारण 0.03 चे स्थान मूल्य हजारांश अक्षराच्या जागेला अनुरूप असते. दशांश अक्षराची जागा 0.1 असते, हजारांश अक्षराची जागा 0.001 असते आणि एकक अक्षराची जागा 1.0 असते. त्यामुळे 0.03 हजारांश अक्षराच्या जागेत असते.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology for place values.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "confuses the hundredths place with the tenths place",
+        "confuses the hundredths place with the thousandths place",
+        "confuses the hundredths place with the units place"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 6 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct. The place value of 0.03 corresponds to the hundredths position, making option 0 the correct answer. The reasons for the wrong options align with common misconceptions.",
+      "sources": [
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 61,
+          "pageStart": 92,
+          "pageEnd": 93,
+          "headingPath": [
+            "11. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 62,
+          "pageStart": 93,
+          "pageEnd": 95,
+          "headingPath": [
+            "11. Decimal Fractions"
+          ]
+        },
+        {
+          "document": "balbharati/6/mathematics/603060004.pdf",
+          "ordinal": 63,
+          "pageStart": 95,
+          "pageEnd": 97,
+          "headingPath": [
+            "11. Decimal Fractions"
+          ]
+        }
+      ],
+      "edition": "First Edition 2026",
+      "generatedAt": "2026-12-07T13:09:51.879Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
     }

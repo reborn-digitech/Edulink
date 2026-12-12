@@ -1,0 +1,599 @@
+{
+  "subject": "PHYSICS",
+  "classLevel": 11,
+  "chapter": "Chapter 2 — Motion in a Straight Line",
+  "name": "Motion in a Straight Line",
+  "slug": "physics-11-motion-in-a-straight-line",
+  "summary": "This chapter explains motion of objects in a straight line, including concepts like displacement, velocity, and acceleration.",
+  "position": 2,
+  "source": "generated against NCERT Physics, Class 11, chapter 2 (Reprint 2026-27)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 2 — सीधी रेखा में गति",
+      "summary": "इस अध्याय में सीधी रेखा में वस्तुओं की गति के बारे में समझाया गया है, जिसमें विस्थापन, वेग और त्वरण जैसी अवधारणाएं शामिल हैं।"
+    },
+    "mr": {
+      "name": "अध्याय 2 - सरळ रेखेत गती",
+      "summary": "हा अध्याय सरळ रेखेत वस्तूंच्या गतीबद्दल समज देतो, ज्यामध्ये विस्थापन, वेग आणि त्वरण अशी अवधारणा समाविष्ट आहेत."
+    }
+  },
+  "board": "NCERT",
+  "book": "Physics Part-I",
+  "edition": "Reprint 2026-27",
+  "generatedAt": "2026-11-14T09:27:34.783Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": false,
+  "questions": [
+    {
+      "difficulty": 1,
+      "stem": "In which of the following examples of motion can the body be considered approximately a point object?",
+      "choices": [
+        "A railway carriage moving without jerks between two stations",
+        "A spinning cricket ball that turns sharply on hitting the ground",
+        "A tumbling beaker that has slipped off the edge of a table",
+        "A monkey sitting on top of a man cycling smoothly on a circular track"
+      ],
+      "answerIndex": 0,
+      "solution": "A railway carriage moving without jerks between two stations can be considered as a point object because its size is negligible compared to the distance it travels. The other options involve objects that change orientation or have significant size relative to their motion.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "निम्नलिखित गति के उदाहरणों में से किसमें वस्तु को लगभग बिंदु वस्तु माना जा सकता है?",
+          "choices": [
+            "दो स्टेशनों के बीच झटका बिना चल रहे रेलवे कार्यक्रम",
+            "जमीन पर प्रहार करने के बाद तीव्र रूप से घूमते हुए क्रिकेट बॉल",
+            "मेज के किनारे से गिरे हुए एक उलटते हुए बर्तन",
+            "एक गोलाकार ट्रैक पर चक्कर काटते हुए एक लड़के के ऊपर बैठे एक बंदर"
+          ],
+          "solution": "दो स्टेशनों के बीच झटका बिना चल रहे रेलवे कार्यक्रम को बिंदु वस्तु माना जा सकता है क्योंकि इसका आकार इसके द्वारा तय की गई दूरी की तुलना में नगण्य है। अन्य विकल्पों में ऐसी वस्तुएं शामिल हैं जो अपने आप के रूप में बदल जाती हैं या उनका आकार उनकी गति के संदर्भ में महत्वपूर्ण होता है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and maintains the original meaning, with appropriate technical terms used in a Hindi-medium context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "खालील गतीच्या उदाहरणांमध्ये कोणत्याही एका गतीमध्ये शरीर एका बिंदू वस्तू म्हणून विचार केले जाऊ शकते?",
+          "choices": [
+            "दोन स्टेशनमध्ये झोक न घेता चालणारा रेल्वे कार्यकर्ता",
+            "जमिनीवर आदळल्यावर तीव्र वळण घेणारा घुमता क्रिकेट चेंडू",
+            "टेबलच्या कडेवरून घसरलेला उलटणारा ग्लास",
+            "एका माणसाने वृत्ताकार मार्गावर चालत असताना टेबलवर बसलेला बिडकर"
+          ],
+          "solution": "दोन स्टेशनमध्ये झोक न घेता चालणारा रेल्वे कार्यकर्ता बिंदू वस्तू म्हणून विचार केला जाऊ शकतो कारण त्याचा आकार त्याच्या गतीमुळे झालेल्या अंतरापेक्षा नगण्य आहे. इतर विकल्पांमध्ये वस्तूंचा अभिमुखीकरण बदलतो किंवा त्यांचा आकार त्यांच्या गतीशी तुलना करता महत्त्वाचा असतो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, with appropriate Marathi terminology used for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the concept of point object with object size",
+        "Fails to recognize the significance of orientation change",
+        "Overlooks the impact of size relative to motion path"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the railway carriage can be treated as a point object because its size is negligible compared to the distance traveled. The other options involve objects with significant size or orientation changes that prevent them from being treated as point objects.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 1,
+      "stem": "What is the term for the time a person takes to observe, think, and act in response to a situation?",
+      "choices": [
+        "Reaction time",
+        "Response time",
+        "Reaction speed",
+        "Reaction distance"
+      ],
+      "answerIndex": 0,
+      "solution": "Reaction time is the correct term for the time it takes a person to observe, think, and act in response to a situation. Response time is often used interchangeably but generally refers to the time taken to respond after a stimulus, not the full process of observation and decision-making. Reaction speed refers to how quickly a person can move, not the cognitive process. Reaction distance is the distance traveled during the reaction time, not the time itself.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "किसी स्थिति के प्रति अवलोकन, विचार और कार्य करने में एक व्यक्ति द्वारा लिया गया समय क्या कहलाता है?",
+          "choices": [
+            "अभिक्रिया समय",
+            "प्रतिक्रिया समय",
+            "अभिक्रिया गति",
+            "अभिक्रिया दूरी"
+          ],
+          "solution": "अभिक्रिया समय किसी स्थिति के प्रति अवलोकन, विचार और कार्य करने में एक व्यक्ति द्वारा लिया गया समय होता है। प्रतिक्रिया समय का अक्सर अंतरबद्ध रूप से उपयोग किया जाता है, लेकिन आमतौर पर उत्तेजना के बाद प्रतिक्रिया करने में लिया गया समय के लिए उपयोग किया जाता है, न कि अवलोकन और निर्णय लेने की पूरी प्रक्रिया के लिए। अभिक्रिया गति व्यक्ति के गति के तेजी से होने की बात करती है, न कि बौद्धिक प्रक्रिया के लिए। अभिक्रिया दूरी अभिक्रिया समय के दौरान तय की गई दूरी होती है, न कि समय के लिए।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, technical terms match standard Hindi terminology, and the meaning is preserved.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एखाद्या स्थितीला प्रतिसाद देण्यासाठी व्यक्तीला जेवढा वेळ लागतो त्यास काय म्हणतात?",
+          "choices": [
+            "प्रतिक्रिया वेळ",
+            "प्रतिसाद वेळ",
+            "प्रतिक्रिया वेग",
+            "प्रतिक्रिया अंतर"
+          ],
+          "solution": "प्रतिक्रिया वेळ हा एखाद्या स्थितीला प्रतिसाद देण्यासाठी व्यक्तीला जेवढा वेळ लागतो त्यास बोलतात. प्रतिसाद वेळ हा वापरला जातो तरी तो सामान्यतः उत्तेजनानंतर प्रतिसाद देण्याचा वेळ सूचित करतो, परंतु निर्णय घेण्याच्या पूर्ण प्रक्रियेचा नाही. प्रतिक्रिया वेग हा व्यक्तीच्या हलाचा वेग दर्शवतो, निर्णय घेण्याच्या मानसिक प्रक्रियेचा नाही. प्रतिक्रिया अंतर हा प्रतिक्रिया वेळात झालेल्या अंतराचा दाखला असतो, वेळ नाही.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi terminology consistent with educational materials.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses 'reaction time' with 'response time'",
+        "Confuses 'reaction time' with 'reaction speed'",
+        "Confuses 'reaction time' with 'reaction distance'"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed, with a clear correct answer and plausible distractors that reflect common misconceptions. The solution correctly identifies 'reaction time' as the term for the time taken to observe, think, and act.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 9,
+          "pageStart": 8,
+          "pageEnd": 9,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 10,
+          "pageStart": 9,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 11,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the acceleration of a particle in one-dimensional motion with zero speed at an instant but non-zero acceleration?",
+      "choices": [
+        "Zero",
+        "Positive",
+        "Negative",
+        "Non-zero"
+      ],
+      "answerIndex": 3,
+      "solution": "The correct answer is 'Non-zero.' A particle can have zero speed at an instant but still have non-zero acceleration. For example, when a ball is thrown vertically upwards, it comes to rest momentarily at the highest point, but the acceleration due to gravity is still acting on it, making it non-zero. The other options are incorrect because they do not consider the possibility of non-zero acceleration with zero speed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक एक आयामी गति में कण का त्वरण क्या होगा जब एक क्षण पर इसकी चाल शून्य हो लेकिन त्वरण अशून्य हो?",
+          "choices": [
+            "शून्य",
+            "धनात्मक",
+            "ऋणात्मक",
+            "अशून्य"
+          ],
+          "solution": "सही उत्तर 'अशून्य' है। एक कण एक क्षण पर शून्य चाल हो सकती है लेकिन अशून्य त्वरण हो सकता है। उदाहरण के लिए, जब एक गेंद ऊपर की ओर फेंकी जाती है, तो यह ऊंचाई के उच्चतम बिंदु पर अस्थायी रूप से रुक जाती है, लेकिन गुरुत्वाकर्षण के कारण इस पर त्वरण अभी भी कार्य कर रहा होता है, जिसके कारण यह अशून्य होता है। अन्य विकल्प गलत हैं क्योंकि वे शून्य चाल के साथ अशून्य त्वरण की संभावना को ध्यान में नहीं रखते।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक आकृती एक आकृतीमध्ये शून्य वेग असलेल्या कणाचा त्वरण काय असेल?",
+          "choices": [
+            "शून्य",
+            "धनात्मक",
+            "ऋणात्मक",
+            "शून्येतर"
+          ],
+          "solution": "सही उत्तर 'शून्येतर' आहे. एक कण एखाद्या क्षणी शून्य वेग असू शकतो परंतु त्वरण शून्य नसू शकते. उदाहरणार्थ, जेव्हा एक गोला उभयतः वर फेकला जातो, तेव्हा तो उच्चतम बिंदूवर अचानक थांबतो, परंतु गुरुत्वाकर्षणामुळे त्वरण अजूनही त्यावर कार्य करत असतो, ज्यामुळे ते शून्येतर असते. इतर विकल्प अयोग्य आहेत कारण ते शून्य वेगासह शून्येतर त्वरणाच्या संभाव्यतेचा विचार करत नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Thinks that zero speed means zero acceleration, which is a common misconception.",
+        "Believes that acceleration is always positive in such cases.",
+        "Assumes that negative acceleration is the only possibility when speed is zero.",
+        null
+      ],
+      "solverAnswers": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed and the solution is correct. The key answer 'Non-zero' is accurate, and the reasoning aligns with the physics of motion. The distractors reflect common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 12,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 13,
+          "pageStart": 12,
+          "pageEnd": 13,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 14,
+          "pageStart": 13,
+          "pageEnd": 14,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 3,
+      "stem": "A particle is moving with constant acceleration. Which of the following is true?",
+      "choices": [
+        "Its velocity is constant",
+        "Its position is constant",
+        "Its acceleration is constant",
+        "Its speed is constant"
+      ],
+      "answerIndex": 2,
+      "solution": "If a particle is moving with constant acceleration, then its acceleration does not change over time. The other options are not necessarily true because velocity and speed can change, and position will also change if the particle is moving. Therefore, the correct answer is that its acceleration is constant.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कण नियत त्वरण के साथ गतिमान है। निम्नलिखित में से कौन सा सत्य है?",
+          "choices": [
+            "इसका वेग नियत है",
+            "इसकी स्थिति नियत है",
+            "इसका त्वरण नियत है",
+            "इसकी चाल नियत है"
+          ],
+          "solution": "यदि एक कण नियत त्वरण के साथ गतिमान है, तो इसका त्वरण समय के साथ बदलता नहीं है। अन्य विकल्प आवश्यक रूप से सत्य नहीं होते हैं क्योंकि वेग और चाल बदल सकते हैं, और यदि कण गतिमान है तो स्थिति भी बदलेगी। इसलिए, सही उत्तर यह है कि इसका त्वरण नियत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the original meaning, and uses appropriate technical terms as used in Hindi-medium physics textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक कण अचल त्वरणाने गतिमान आहे. खालीलपैकी कोणते खरे आहे?",
+          "choices": [
+            "त्याची वेग अचल आहे",
+            "त्याची स्थिती अचल आहे",
+            "त्याचे त्वरण अचल आहे",
+            "त्याचे वेग अचल आहे"
+          ],
+          "solution": "जर एक कण अचल त्वरणाने गतिमान असेल, तर त्याचे त्वरण वेळेनुसार बदलत नाही. इतर विकल्प खात्रीने खरे नाहीत कारण वेग आणि वेगमान बदलू शकतात, आणि कण गतिमान असल्यास स्थिती बदलेल. म्हणूनच योग्य उत्तर असे की त्याचे त्वरण अचल आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the original meaning, and uses appropriate technical terms. The correct answer (option 3) is in the same position as in the English version.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Confuses constant acceleration with constant velocity, which is not true when acceleration is non-zero.",
+        "Confuses constant acceleration with constant position, which is only possible if the particle is at rest.",
+        null,
+        "Confuses constant acceleration with constant speed, which is not true if the direction of motion changes."
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": null,
+      "critique": "The question is well-constructed. The correct answer is clearly 2, and the reasoning for the other options reflects common misconceptions about acceleration, velocity, and speed.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 3,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 4,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 5,
+          "pageStart": 4,
+          "pageEnd": 5,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A car starts from rest and accelerates uniformly at 2 m/s². What is the distance covered by the car in 5 seconds?",
+      "choices": [
+        "10 m",
+        "20 m",
+        "25 m",
+        "50 m"
+      ],
+      "answerIndex": 2,
+      "solution": "The correct answer is 25 m. Using the equation s = ut + ½ at², where u = 0, a = 2 m/s², and t = 5 s, we get s = 0 + ½ × 2 × 5² = 25 m. The wrong options arise from miscalculating the formula or using incorrect values for time or acceleration.",
+      "checkExpr": "0.5*2*5*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कार विराम अवस्था से शुरू होती है और 2 मी/से² के समान त्वरण से गति करती है। 5 सेकंड में कार द्वारा तय की गई दूरी क्या है?",
+          "choices": [
+            "10 मी",
+            "20 मी",
+            "25 मी",
+            "50 मी"
+          ],
+          "solution": "सही उत्तर 25 मी है। समीकरण s = ut + ½ at² का उपयोग करके, जहां u = 0, a = 2 मी/से², और t = 5 से, हमें s = 0 + ½ × 2 × 5² = 25 मी मिलता है। गलत विकल्प समीकरण की गलत गणना या समय या त्वरण के गलत मान के कारण होते हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses standard Hindi physics terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक गाडी विरामावस्थेपासून समान त्वरणाने 2 मी/से² ने चालू होते. 5 सेकंदात गाडीने कापलेला अंतर किती असेल?",
+          "choices": [
+            "10 मी",
+            "20 मी",
+            "25 मी",
+            "50 मी"
+          ],
+          "solution": "हे योग्य उत्तर 25 मी आहे. समीकरण s = ut + ½ at² चा वापर करून, जेथे u = 0, a = 2 मी/से² आणि t = 5 से, आम्हाला s = 0 + ½ × 2 × 5² = 25 मी मिळते. चुकीचे उत्तर असे असतात जेव्हा समीकरणाचा गलत गणना केली जाते किंवा वेळ किंवा त्वरणाच्या चुकीच्या मूल्याचा वापर केला जातो.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi technical terms for physics concepts.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Fails to square the time",
+        "Multiplies acceleration by time instead of half of it",
+        null,
+        "Incorrectly uses the formula v = u + at instead of s = ut + ½ at²"
+      ],
+      "solverAnswers": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly applies the kinematic equation s = ut + ½ at² with u = 0, a = 2 m/s², and t = 5 s, resulting in 25 m. The author's reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A car starts from rest and accelerates uniformly at 2 m/s². What is its velocity after 5 seconds?",
+      "choices": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s"
+      ],
+      "answerIndex": 1,
+      "solution": "The velocity after 5 seconds can be calculated using the equation v = v + at. Since the car starts from rest, v = 0. Plugging in the values, we get v = 0 + 2 * 5 = 10 m/s. The other options are incorrect because they do not match the calculation based on the given equation.",
+      "checkExpr": "2*5",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक कार विराम अवस्था से शुरू होती है और 2 मी/से² के समान त्वरण से त्वरित होती है। 5 सेकंड के बाद इसका वेग क्या होगा?",
+          "choices": [
+            "5 मी/से",
+            "10 मी/से",
+            "15 मी/से",
+            "20 मी/से"
+          ],
+          "solution": "5 सेकंड के बाद वेग की गणना समीकरण v = u + at के उपयोग से की जा सकती है। चूंकि कार विराम अवस्था से शुरू होती है, u = 0 होता है। मान रखने पर, हमें v = 0 + 2 * 5 = 10 मी/से मिलता है। अन्य विकल्प गलत हैं क्योंकि वे दिए गए समीकरण के आधार पर गणना से मेल नहीं खाते।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2) and the distractors are still incorrect.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका गाडीला विश्रांतीतून सुरुवात करून 2 मी/से² च्या एकरूप त्वरणाने त्वरित केले जाते. 5 सेकंदानंतर त्याचा वेग किती असेल?",
+          "choices": [
+            "5 मी/से",
+            "10 मी/से",
+            "15 मी/से",
+            "20 मी/से"
+          ],
+          "solution": "5 सेकंदानंतर वेग v = v + at या समीकरणाने गणित करता येईल. गाडी विश्रांतीतून सुरू होत असल्याने v = 0. मूल्य ठेवल्यास, आम्हाला v = 0 + 2 * 5 = 10 मी/से मिळते. इतर विकल्प चूकीचे आहेत कारण ते दिलेल्या समीकरणावर आधारित गणिताशी जुळत नाहीत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Marathi-medium textbooks.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "Uses the time as the velocity directly",
+        null,
+        "Uses the acceleration as the velocity directly",
+        "Calculates double the correct value"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, using the equation v = u + at with u = 0, a = 2, t = 5, resulting in v = 10 m/s. The author's reasoning for the distractors is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 6,
+          "pageStart": 5,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 7,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        },
+        {
+          "document": "ncert/11/physics/keph102.pdf",
+          "ordinal": 8,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 2: Motion in a Straight Line"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-14T09:27:34.783Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

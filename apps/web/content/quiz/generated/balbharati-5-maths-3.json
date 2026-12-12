@@ -1,0 +1,341 @@
+{
+  "subject": "MATHS",
+  "classLevel": 5,
+  "chapter": "Chapter 3 — Addition and Subtraction",
+  "name": "Addition and Subtraction",
+  "slug": "balbharati-maths-5-addition-and-subtraction",
+  "summary": "This chapter teaches how to add and subtract large numbers using different methods.",
+  "position": 3,
+  "source": "generated against Balbharati Mathematics, Class 5, chapter 3 (2026 edition)",
+  "licence": "Original questions written for Shalaghar · CC BY-SA 4.0",
+  "translations": {
+    "hi": {
+      "name": "अध्याय 3 - जोड़ और घटाव",
+      "summary": "इस अध्याय में विभिन्न विधियों के साथ बड़ी संख्याओं को जोड़ने और घटाने के बारे में सीखा जाता है।"
+    },
+    "mr": {
+      "name": "अध्याय 3 - बेरीज आणि वजाबाकी",
+      "summary": "ही अध्याय विविध पद्धतींनी मोठ्या संख्यांची बेरीज आणि वजाबाकी करण्याचे शिकवतो."
+    }
+  },
+  "board": "BALBHARATI",
+  "book": "५ वी गणित इंग्रजी",
+  "edition": "2026 edition",
+  "generatedAt": "2026-11-12T21:10:41.648Z",
+  "model": "qwen3-30b-a3b",
+  "topicIsNew": true,
+  "questions": [
+    {
+      "difficulty": 2,
+      "stem": "If 23,456 tickets were sold on the first day of a cricket match and 14,978 on the second day, how many tickets were sold in total?",
+      "choices": [
+        "38,434",
+        "38,424",
+        "38,414",
+        "38,404"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 23,456 and 14,978 gives 23,456 + 14,978 = 38,434. The other options are incorrect because they result from incorrect addition or rounding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "यदि एक क्रिकेट मैच के पहले दिन 23,456 टिकट बिक गए और दूसरे दिन 14,978 टिकट बिक गए, तो कुल कितने टिकट बिक गए?",
+          "choices": [
+            "38,434",
+            "38,424",
+            "38,414",
+            "38,404"
+          ],
+          "solution": "23,456 और 14,978 को जोड़ने पर 23,456 + 14,978 = 38,434 प्राप्त होता है। अन्य विकल्प गलत जोड़ या गोल करने के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate mathematical terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "जर क्रिकेट खेळाच्या पहिल्या दिवशी 23,456 टिकिटे विकली गेली आणि दुसऱ्या दिवशी 14,978 टिकिटे विकली गेली, तर एकूण किती टिकिटे विकली गेली?",
+          "choices": [
+            "38,434",
+            "38,424",
+            "38,414",
+            "38,404"
+          ],
+          "solution": "23,456 आणि 14,978 जोडल्याने 23,456 + 14,978 = 38,434 मिळते. इतर विकल्प चुकीच्या बेरजेमुळे किंवा फेरफटक्यामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Marathi mathematical terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the digits without carrying over properly, especially in the thousands place",
+        "Adding without properly carrying over the digits in the thousands place",
+        "Adding without carrying over the tens place correctly"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": null,
+      "critique": "The correct answer is 38,434. The author's solution is correct, and the reasons for the distractors are plausible misconceptions that students might make during addition.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 15,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 17,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 18,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:10:41.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "In a certain election, 13,47,048 women and 14,29,638 men cast their votes. How many votes were polled altogether?",
+      "choices": [
+        "27,76,686",
+        "27,76,676",
+        "27,76,666",
+        "27,76,656"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 13,47,048 and 14,29,638 gives 13,47,048 + 14,29,638 = 27,76,686. The other options are incorrect because they result from incorrect addition or rounding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक निश्चित चुनाव में, 13,47,048 महिलाएं और 14,29,638 पुरुष अपने मत डाले। कुल मिलाकर कितने मत प्राप्त हुए?",
+          "choices": [
+            "27,76,686",
+            "27,76,676",
+            "27,76,666",
+            "27,76,656"
+          ],
+          "solution": "13,47,048 और 14,29,638 को जोड़ने पर 13,47,048 + 14,29,638 = 27,76,686 प्राप्त होता है। अन्य विकल्प गलत जोड़ या गोल करने के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the same meaning, and uses appropriate Hindi numerical format and terminology.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका निवडणूकीत, 13,47,048 स्त्रिया आणि 14,29,638 पुरुषांनी मतदान केले. एकत्रितपणे किती मते नोंदवली गेली?",
+          "choices": [
+            "27,76,686",
+            "27,76,676",
+            "27,76,666",
+            "27,76,656"
+          ],
+          "solution": "13,47,048 आणि 14,29,638 ची बेरीज करून 13,47,048 + 14,29,638 = 27,76,686 मिळते. इतर विकल्प चुकीच्या बेरीज किंवा फेरमापासून मिळतात.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical formatting and terminology.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Adding the digits from right to left without properly carrying over when the sum exceeds 9",
+        "Adding the digits from right to left without carrying over correctly",
+        "Adding the digits from right to left without properly carrying over the extra digit"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 4 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 27,76,686. The author's solution is accurate, and the reasons for the distractors align with common misconceptions in addition, such as improper carrying over.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 15,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 17,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 18,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:10:41.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A textile mill produced 17,24,938 metres of cloth last year and 23,47,056 metres this year. What was the total production for the two years?",
+      "choices": [
+        "40,71,994",
+        "40,71,984",
+        "40,71,974",
+        "40,71,964"
+      ],
+      "answerIndex": 0,
+      "solution": "Adding 17,24,938 and 23,47,056 gives 17,24,938 + 23,47,056 = 40,71,994. The other options are incorrect because they result from incorrect addition or rounding.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक वस्त्र कारखाना पिछले साल 17,24,938 मीटर कपड़ा उत्पन्न करता है और इस साल 23,47,056 मीटर कपड़ा उत्पन्न करता है। दो वर्षों के लिए कुल उत्पादन कितना रहा?",
+          "choices": [
+            "40,71,994",
+            "40,71,984",
+            "40,71,974",
+            "40,71,964"
+          ],
+          "solution": "17,24,938 और 23,47,056 को जोड़ने पर 17,24,938 + 23,47,056 = 40,71,994 प्राप्त होता है। अन्य विकल्प गलत जोड़ या गोल करने के कारण गलत हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate and maintains the original meaning, with appropriate numerical formatting and terminology used in Indian educational context.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एका वस्त्र कारखान्याने गेल्या वर्षी 17,24,938 मीटर कपडा तयार केला आणि यंदा 23,47,056 मीटर कपडा तयार केला. दोन वर्षांची एकूण उत्पादने किती होती?",
+          "choices": [
+            "40,71,994",
+            "40,71,984",
+            "40,71,974",
+            "40,71,964"
+          ],
+          "solution": "17,24,938 आणि 23,47,056 ची बेरीज करून 17,24,938 + 23,47,056 = 40,71,994 मिळते. इतर विकल्प चुकीच्या बेरजेमुळे किंवा फेरफटक्यामुळे अयोग्य आहेत.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate numerical formatting and terminology common in Marathi-medium education.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "The pupil may have added incorrectly.",
+        "The pupil may have rounded the numbers and added them.",
+        "The pupil may have made a mistake in carrying over digits."
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The correct answer is 40,71,994. The solution is accurate, and the reasons for the other options align with common misconceptions in addition.",
+      "sources": [
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 15,
+          "pageStart": 20,
+          "pageEnd": 21,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 16,
+          "pageStart": 22,
+          "pageEnd": 23,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 17,
+          "pageStart": 23,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        },
+        {
+          "document": "balbharati/5/mathematics/503020004.pdf",
+          "ordinal": 18,
+          "pageStart": 24,
+          "pageEnd": 24,
+          "headingPath": [
+            "3. Addition and Subtraction"
+          ]
+        }
+      ],
+      "edition": "2026 edition",
+      "generatedAt": "2026-11-12T21:10:41.648Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    }
+  ]
+}

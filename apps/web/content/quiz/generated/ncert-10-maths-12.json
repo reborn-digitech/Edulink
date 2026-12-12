@@ -278,6 +278,378 @@
       "generatedAt": "2026-10-22T18:39:37.019Z",
       "model": "qwen3-30b-a3b",
       "stamps": []
+    },
+    {
+      "difficulty": 2,
+      "stem": "What is the formula for the volume of a solid hemisphere?",
+      "choices": [
+        "(1/3)πr³",
+        "(2/3)πr³",
+        "(4/3)πr³",
+        "(5/3)πr³"
+      ],
+      "answerIndex": 1,
+      "solution": "The volume of a solid hemisphere is half the volume of a full sphere. The volume of a sphere is (4/3)πr³, so the volume of a hemisphere is (2/3)πr³. The option (1/3)πr³ is incorrect. The option (4/3)πr³ is the volume of a full sphere. The option (5/3)πr³ is incorrect.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस अर्धगोले के आयतन का सूत्र क्या है?",
+          "choices": [
+            "(1/3)πr³",
+            "(2/3)πr³",
+            "(4/3)πr³",
+            "(5/3)πr³"
+          ],
+          "solution": "एक ठोस अर्धगोले का आयतन पूरे गोले के आयतन का आधा होता है। गोले का आयतन (4/3)πr³ होता है, अतः अर्धगोले का आयतन (2/3)πr³ होता है। विकल्प (1/3)πr³ गलत है। विकल्प (4/3)πr³ पूरे गोले का आयतन है। विकल्प (5/3)πr³ गलत है।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "ठोस अर्धगोलाच्या घनफळाचा सूत्र काय आहे?",
+          "choices": [
+            "(1/3)πr³",
+            "(2/3)πr³",
+            "(4/3)πr³",
+            "(5/3)πr³"
+          ],
+          "solution": "ठोस अर्धगोलाचे घनफळ एकूण गोलाच्या घनफळाच्या अर्ध्यापेक्षा असते. गोलाचे घनफळ (4/3)πr³ असते, म्हणून अर्धगोलाचे घनफळ (2/3)πr³ असते. (1/3)πr³ अयोग्य आहे. (4/3)πr³ हे पूर्ण गोलाचे घनफळ आहे. (5/3)πr³ अयोग्य आहे.",
+          "imageAlt": null,
+          "critique": "The Marathi translation is accurate, maintains the same meaning, and uses appropriate technical terms. The correct answer remains option (2), and all distractors are still incorrect.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        "confuses the volume of a hemisphere with that of a cone",
+        null,
+        "incorrectly assumes the volume of a hemisphere is equal to that of a sphere",
+        "incorrectly adds an extra term to the formula"
+      ],
+      "solverAnswers": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the volume of a hemisphere is half the volume of a sphere, which is (4/3)πr³, resulting in (2/3)πr³. The reasoning for the distractors aligns with common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:39:16.172Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 4,
+      "stem": "A solid is formed by joining a cone of height 120 cm and radius 60 cm with a hemisphere of radius 60 cm. What is the total surface area of the solid?",
+      "choices": [
+        "(2πr² + πr²)",
+        "(2πr² + πr² + πr²)",
+        "(πr² + πr²)",
+        "(πr² + πr² + πr²)"
+      ],
+      "answerIndex": 0,
+      "solution": "The total surface area of the solid is the sum of the curved surface area of the cone and the curved surface area of the hemisphere. The curved surface area of the cone is πr², and the curved surface area of the hemisphere is 2πr². Adding these together gives 3πr². However, the question asks for the total surface area of the solid, which includes only the curved surfaces. The correct answer is (2πr² + πr²). The other options are incorrect because they either include the base area of the hemisphere or the base area of the cone, which are not exposed.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस 120 सेमी ऊंचाई और 60 सेमी त्रिज्या वाले शंकु के साथ 60 सेमी त्रिज्या वाले अर्धगोले के जोड़े से बना है। ठोस का कुल पृष्ठीय क्षेत्रफल क्या है?",
+          "choices": [
+            "(2πr² + πr²)",
+            "(2πr² + πr² + πr²)",
+            "(πr² + πr²)",
+            "(πr² + πr² + πr²)"
+          ],
+          "solution": "ठोस का कुल पृष्ठीय क्षेत्रफल शंकु के वक्र पृष्ठीय क्षेत्रफल और अर्धगोले के वक्र पृष्ठीय क्षेत्रफल के योग के बराबर होता है। शंकु का वक्र पृष्ठीय क्षेत्रफल πr² है, और अर्धगोले का वक्र पृष्ठीय क्षेत्रफल 2πr² है। इन्हें जोड़ने पर 3πr² प्राप्त होता है। हालांकि, प्रश्न ठोस के कुल पृष्ठीय क्षेत्रफल के बारे में पूछता है, जो केवल वक्र सतहों को शामिल करता है। सही उत्तर (2πr² + πr²) है। अन्य विकल्प गलत हैं क्योंकि वे अर्धगोले या शंकु के आधार के क्षेत्रफल को शामिल करते हैं, जो उजागर नहीं हैं।",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Hindi technical terms for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घन एक 120 सेमी उंची आणि 60 सेमी त्रिज्या असलेल्या शंकू आणि 60 सेमी त्रिज्या असलेल्या अर्धगोलाच्या जोडण्याने बनवले जाते. घनाचे एकूण पृष्ठभाग किती आहे?",
+          "choices": [
+            "(2πr² + πr²)",
+            "(2πr² + πr² + πr²)",
+            "(πr² + πr²)",
+            "(πr² + πr² + πr²)"
+          ],
+          "solution": "घनाचे एकूण पृष्ठभाग हा शंकूच्या वक्र पृष्ठभागाच्या आणि अर्धगोलाच्या वक्र पृष्ठभागाच्या बेरजेने बनते. शंकूचा वक्र पृष्ठभाग πr² आहे, आणि अर्धगोलाचा वक्र पृष्ठभाग 2πr² आहे. यांच्या बेरजेने 3πr² मिळते. मात्र, प्रश्नात घनाचे एकूण पृष्ठभाग विचारले गेले आहे, जे केवळ वक्र पृष्ठभागांचा समावेश करते. योग्य उत्तर (2πr² + πr²) आहे. इतर विकल्प चुकीचे आहेत कारण ते अर्धगोलाच्या तलाच्या क्षेत्रफळाचा किंवा शंकूच्या तलाच्या क्षेत्रफळाचा समावेश करतात, जे उघडे नाहीत.",
+          "imageAlt": null,
+          "critique": "The translation is accurate and maintains the original meaning, technical terms, and structure. The solution correctly identifies option (1) as the correct answer, and the distractors remain logically incorrect in Marathi.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes the base area of the cone",
+        "Includes the base area of the hemisphere",
+        "Includes both base areas"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "levelFlag": null,
+      "critique": "The solution correctly identifies that the total surface area includes only the curved surfaces of the cone and hemisphere, excluding the base areas. The correct answer is (2πr² + πr²), which matches option 0.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 6,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:39:16.172Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A bird-bath is in the shape of a cylinder with a hemispherical depression at one end. The height of the cylinder is 1.45 m and the radius is 30 cm. What is the total surface area of the bird-bath?",
+      "choices": [
+        "33000 cm²",
+        "34000 cm²",
+        "35000 cm²",
+        "36000 cm²"
+      ],
+      "answerIndex": 0,
+      "solution": "The total surface area of the bird-bath is the curved surface area of the cylinder plus the curved surface area of the hemisphere. The curved surface area of the cylinder is 2πrh = 2 × (22/7) × 30 × 145 = 27600 cm², and the curved surface area of the hemisphere is 2πr² = 2 × (22/7) × 30² = 5657.14 cm². The total surface area is 27600 + 5657.14 = 33257.14 cm², which is approximately 33000 cm². The option '34000 cm²' and '35000 cm²' are overestimations, and '36000 cm²' is a miscalculation.",
+      "checkExpr": null,
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक पक्षी-स्थल बेलन के आकार में है जिसके एक सिरे पर एक अर्धगोलाकार खाली स्थान है। बेलन की ऊंचाई 1.45 मीटर है और त्रिज्या 30 सेमी है। पक्षी-स्थल का कुल पृष्ठीय क्षेत्रफल क्या है?",
+          "choices": [
+            "33000 सेमी²",
+            "34000 सेमी²",
+            "35000 सेमी²",
+            "36000 सेमी²"
+          ],
+          "solution": "पक्षी-स्थल का कुल पृष्ठीय क्षेत्रफल बेलन के वक्र पृष्ठीय क्षेत्रफल और अर्धगोले के वक्र पृष्ठीय क्षेत्रफल के योग के बराबर है। बेलन के वक्र पृष्ठीय क्षेत्रफल 2πrh = 2 × (22/7) × 30 × 145 = 27600 सेमी² है, और अर्धगोले के वक्र पृष्ठीय क्षेत्रफल 2πr² = 2 × (22/7) × 30² = 5657.14 सेमी² है। कुल पृष्ठीय क्षेत्रफल 27600 + 5657.14 = 33257.14 सेमी² है, जो लगभग 33000 सेमी² है। विकल्प '34000 सेमी²' और '35000 सेमी²' अतिआकलन हैं, और '36000 सेमी²' गणना में त्रुटि है।",
+          "imageAlt": null,
+          "critique": "Translation is accurate, maintains mathematical meaning, and uses standard Hindi terminology for geometry.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक बर्ड-बॉथ एका अंतावर असलेल्या अर्धगोलाकृती खांबाच्या आकारात आहे. सिलिंडरची उंची 1.45 मी आहे आणि त्रिज्या 30 सेमी आहे. बर्ड-बॉथचे एकूण पृष्ठभाग किती आहे?",
+          "choices": [
+            "33000 सेमी²",
+            "34000 सेमी²",
+            "35000 सेमी²",
+            "36000 सेमी²"
+          ],
+          "solution": "बर्ड-बॉथचे एकूण पृष्ठभाग सिलिंडरचे वक्र पृष्ठभाग आणि अर्धगोलाचे वक्र पृष्ठभाग यांच्या बेरजेने मिळते. सिलिंडरचे वक्र पृष्ठभाग 2πrh = 2 × (22/7) × 30 × 145 = 27600 सेमी² आहे आणि अर्धगोलाचे वक्र पृष्ठभाग 2πr² = 2 × (22/7) × 30² = 5657.14 सेमी² आहे. एकूण पृष्ठभाग 27600 + 5657.14 = 33257.14 सेमी² आहे, जे अंदाजे 33000 सेमी² आहे. '34000 सेमी²' आणि '35000 सेमी²' हे अतिवर्णन आहेत आणि '36000 सेमी²' हे गणनाचा चूक आहे.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the mathematical meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Confuses the radius with diameter and calculates surface area using 60 cm instead of 30 cm",
+        "Miscalculates the surface area by including the base of the hemisphere as if it were exposed",
+        "miscalculates the total surface area"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution correctly calculates the curved surface area of the cylinder and hemisphere, and the final answer is rounded to the nearest 1000, which justifies option 0. The reasoning for the other options is valid and reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 0,
+          "pageStart": 1,
+          "pageEnd": 2,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 1,
+          "pageStart": 3,
+          "pageEnd": 4,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 2,
+          "pageStart": 4,
+          "pageEnd": 6,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:39:16.172Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
+    },
+    {
+      "difficulty": 5,
+      "stem": "A solid is made by joining a cylinder of height 10 cm and radius 2 cm with a hemisphere of radius 2 cm. If the total surface area of the solid is 125.6 cm², what is the height of the cylinder?",
+      "choices": [
+        "8 cm",
+        "10 cm",
+        "12 cm",
+        "14 cm"
+      ],
+      "answerIndex": 0,
+      "solution": "The total surface area is the sum of the curved surface area of the cylinder and the curved surface area of the hemisphere. The curved surface area of the hemisphere is 2πr² = 2 × 3.14 × 2² = 25.12 cm². The curved surface area of the cylinder is 2πrh = 2 × 3.14 × 2 × h. Adding them gives 25.12 + 12.56h = 125.6. Solving for h gives h = 8 cm. The other options are incorrect because they do not solve the equation correctly or use wrong formulas.",
+      "checkExpr": "(125.6 - 2*3.14*2*2)/ (2*3.14*2)",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "translations": {
+        "hi": {
+          "stem": "एक ठोस 10 सेमी ऊंचाई और 2 सेमी त्रिज्या के बेलन के साथ 2 सेमी त्रिज्या के अर्धगोले के जोड़ने से बना है। यदि ठोस का कुल पृष्ठीय क्षेत्रफल 125.6 सेमी² है, तो बेलन की ऊंचाई क्या है?",
+          "choices": [
+            "8 सेमी",
+            "10 सेमी",
+            "12 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "कुल पृष्ठीय क्षेत्रफल बेलन के वक्र पृष्ठीय क्षेत्रफल और अर्धगोले के वक्र पृष्ठीय क्षेत्रफल के योग के बराबर होता है। अर्धगोले का वक्र पृष्ठीय क्षेत्रफल 2πr² = 2 × 3.14 × 2² = 25.12 सेमी² है। बेलन का वक्र पृष्ठीय क्षेत्रफल 2πrh = 2 × 3.14 × 2 × h है। इनको जोड़ने पर 25.12 + 12.56h = 125.6 प्राप्त होता है। h के लिए हल करने पर h = 8 सेमी प्राप्त होता है। अन्य विकल्प गलत हैं क्योंकि वे समीकरण को सही तरीके से हल नहीं करते या गलत सूत्र का उपयोग करते हैं।",
+          "imageAlt": null,
+          "critique": "The Hindi translation is accurate, maintains the same meaning, and uses appropriate technical terms as used in Hindi-medium textbooks.",
+          "flag": null
+        },
+        "mr": {
+          "stem": "एक घन एक 10 सेमी उंची आणि 2 सेमी त्रिज्या असलेल्या बेलेन आणि 2 सेमी त्रिज्या असलेल्या अर्धगोलाच्या जोडण्याने बनवला गेला आहे. जर घनाचे एकूण पृष्ठभाग 125.6 सेमी² असेल, तर बेलेनची उंची किती आहे?",
+          "choices": [
+            "8 सेमी",
+            "10 सेमी",
+            "12 सेमी",
+            "14 सेमी"
+          ],
+          "solution": "एकूण पृष्ठभाग बेलेनच्या वक्र पृष्ठभागाच्या क्षेत्रफळ आणि अर्धगोलाच्या वक्र पृष्ठभागाच्या क्षेत्रफळाच्या बेरजेने मिळते. अर्धगोलाच्या वक्र पृष्ठभागाचे क्षेत्रफळ 2πr² = 2 × 3.14 × 2² = 25.12 सेमी² आहे. बेलेनच्या वक्र पृष्ठभागाचे क्षेत्रफळ 2πrh = 2 × 3.14 × 2 × h आहे. त्यांच्या बेरजेने 25.12 + 12.56h = 125.6 मिळते. h चे मूल्य शोधल्यास h = 8 सेमी मिळते. इतर विकल्प चुकीचे आहेत कारण ते समीकरण चुकीच्या पद्धतीने सोडवत नाहीत किंवा चुकीच्या सूत्रांचा वापर करतात.",
+          "imageAlt": null,
+          "critique": "The translation is accurate, maintains the original meaning, and uses appropriate Marathi technical terms for geometry.",
+          "flag": null
+        }
+      },
+      "imageKey": null,
+      "imageAlt": null,
+      "figure": null,
+      "needsFigure": false,
+      "distractorReason": [
+        null,
+        "Includes the base of the cylinder in the surface area",
+        "Adds the surface areas of a cone and a hemisphere instead of a cylinder and a hemisphere",
+        "Fails to isolate the height of the cylinder"
+      ],
+      "solverAnswers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "levelFlag": "level 5 but the solver got it right 5 of 5 times without the working",
+      "critique": "The solution is correct, and the reasoning aligns with the correct approach. The author's key is accurate, and the reasoning for the distractors reflects common misconceptions.",
+      "sources": [
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 3,
+          "pageStart": 6,
+          "pageEnd": 7,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 4,
+          "pageStart": 7,
+          "pageEnd": 8,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        },
+        {
+          "document": "ncert/10/mathematics/jemh112.pdf",
+          "ordinal": 5,
+          "pageStart": 8,
+          "pageEnd": 10,
+          "headingPath": [
+            "Chapter 12: Surface Areas and Volumes",
+            "URFACE REAS AND OLUMES"
+          ]
+        }
+      ],
+      "edition": "Reprint 2026-27",
+      "generatedAt": "2026-11-10T20:39:16.172Z",
+      "model": "qwen3-30b-a3b",
+      "stamps": []
     }
   ]
 }
