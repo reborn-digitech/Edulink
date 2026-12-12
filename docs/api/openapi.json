@@ -16490,6 +16490,22 @@
                             },
                             "afterCheck": {
                               "type": "boolean"
+                            },
+                            "notOnRecord": {
+                              "type": "object",
+                              "properties": {
+                                "college": {
+                                  "type": "boolean"
+                                },
+                                "afterCheck": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "college",
+                                "afterCheck"
+                              ],
+                              "additionalProperties": false
                             }
                           },
                           "required": [
@@ -20422,6 +20438,22 @@
                         },
                         "afterCheck": {
                           "type": "boolean"
+                        },
+                        "notOnRecord": {
+                          "type": "object",
+                          "properties": {
+                            "college": {
+                              "type": "boolean"
+                            },
+                            "afterCheck": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "college",
+                            "afterCheck"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -31550,6 +31582,22 @@
                               "rank": {
                                 "type": "integer",
                                 "nullable": true
+                              },
+                              "birthdateNotOnRecord": {
+                                "type": "object",
+                                "properties": {
+                                  "college": {
+                                    "type": "boolean"
+                                  },
+                                  "afterCheck": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "college",
+                                  "afterCheck"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "required": [
@@ -31831,6 +31879,22 @@
                         "rank": {
                           "type": "integer",
                           "nullable": true
+                        },
+                        "birthdateNotOnRecord": {
+                          "type": "object",
+                          "properties": {
+                            "college": {
+                              "type": "boolean"
+                            },
+                            "afterCheck": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "college",
+                            "afterCheck"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -32124,6 +32188,22 @@
                     },
                     "awaitingConsent": {
                       "type": "boolean"
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -75046,6 +75126,22 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -75177,6 +75273,22 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -104620,6 +104732,22 @@
                           "selfPays": {
                             "type": "boolean"
                           },
+                          "birthdateNotOnRecord": {
+                            "type": "object",
+                            "properties": {
+                              "college": {
+                                "type": "boolean"
+                              },
+                              "afterCheck": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "college",
+                              "afterCheck"
+                            ],
+                            "additionalProperties": false
+                          },
                           "allowance": {
                             "type": "object",
                             "properties": {
@@ -117850,6 +117978,22 @@
                         },
                         "mentor": {
                           "type": "boolean"
+                        },
+                        "birthdateNotOnRecord": {
+                          "type": "object",
+                          "properties": {
+                            "college": {
+                              "type": "boolean"
+                            },
+                            "afterCheck": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "college",
+                            "afterCheck"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -118171,6 +118315,22 @@
                         },
                         "mentor": {
                           "type": "boolean"
+                        },
+                        "birthdateNotOnRecord": {
+                          "type": "object",
+                          "properties": {
+                            "college": {
+                              "type": "boolean"
+                            },
+                            "afterCheck": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "college",
+                            "afterCheck"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -118284,6 +118444,22 @@
                     },
                     "mentor": {
                       "type": "boolean"
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -118418,6 +118594,22 @@
                     },
                     "mentor": {
                       "type": "boolean"
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -143047,6 +143239,22 @@
                     "canConsent": {
                       "type": "boolean"
                     },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
+                    },
                     "timeZone": {
                       "type": "string"
                     }
@@ -143955,6 +144163,22 @@
                         "additionalProperties": false
                       },
                       "default": []
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -144137,6 +144361,22 @@
                         "additionalProperties": false
                       },
                       "default": []
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -144357,6 +144597,22 @@
                         "additionalProperties": false
                       },
                       "default": []
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -144578,6 +144834,22 @@
                         "additionalProperties": false
                       },
                       "default": []
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -164233,6 +164505,22 @@
                         "additionalProperties": false
                       },
                       "default": []
+                    },
+                    "birthdateNotOnRecord": {
+                      "type": "object",
+                      "properties": {
+                        "college": {
+                          "type": "boolean"
+                        },
+                        "afterCheck": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "college",
+                        "afterCheck"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [

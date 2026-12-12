@@ -6,6 +6,7 @@ import { isModuleOn } from "@/lib/modules";
 import { db } from "@/lib/db";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ModuleOff } from "@/components/module-off";
@@ -116,6 +117,7 @@ export async function FamilyHostelView({ ctx, schoolId, childId, path, ok, error
               {h.leave.map((l) => (
                 <li key={l.id} className="space-y-2 px-5 py-3">
                   <LeaveSummary l={l} t={t} timeZone={timeZone} locale={locale} showName={false} />
+                  {l.status === "AWAITING_CONSENT" ? <BirthdateNotOnRecordLine note={h.birthdateNotOnRecord} t={t} /> : null}
                   <div className="flex flex-wrap gap-2">
                     {h.canConsent && l.status === "AWAITING_CONSENT" ? (
                       <ActionForm action={consentAction} className="flex flex-wrap gap-2">

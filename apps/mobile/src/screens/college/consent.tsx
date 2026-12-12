@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { studentConsentSchema, type StudentConsent, type StudentConsentGrant } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { formatDate } from "@/lib/dates";
@@ -72,7 +73,7 @@ export function StudentConsentScreen() {
   const working = save.isPending ? save.variables : undefined;
   const names = d?.guardians.map((g) => g.name).join(", ") ?? "";
   return (
-    <Screen title={t("consent.title")} description={d ? (d.applies ? t("consent.intro") : t("consent.notApplies")) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
+    <Screen title={t("consent.title")} description={d ? (d.applies ? t("consent.intro") : d.birthdateNotOnRecord ? birthdateNotOnRecordText(d.birthdateNotOnRecord, t) : t("consent.notApplies")) : undefined} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {query.isError ? <Failed message={query.error.message} onRetry={() => void query.refetch()} /> : null}
       {save.isError ? (

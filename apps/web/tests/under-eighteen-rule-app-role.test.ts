@@ -11,7 +11,8 @@
  * college student, the end of a guardian's link and a guardian's claim, the notices of an incident and of a
  * certificate, a competition entry and the assistant; and for a former pupil in joining the directory, in being made a
  * mentor and in a comment's review. Each of these runs once with the stored mark saying adult and once with it saying
- * under eighteen, and answers the same.
+ * under eighteen, and answers the same. Where such a student is refused, the refusal answers that their date of birth
+ * is not on record (clause (e)), in a school's form or a college's.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts): a person's places
  * at other schools, and a school's mark, are read only under the binding each read gives itself. Each product call runs
@@ -292,7 +293,7 @@ async function aSeat(mark: boolean) {
     data: { schoolId: ids.S!, slotId: await slot(15_000), studentMembershipId: place, providerUserId: ids.teacher!, kind: seatKind, bookedByUserId: parent, purpose: PURPOSE, status: "PENDING_PAYMENT", paid: true },
     select: { id: true },
   });
-  await expect(asPupil(pupil, "S", (ctx) => seatCheckout(ctx, waiting.id)), "a priced seat waiting for its payment").rejects.toMatchObject({ key: "seats.askYourParent" });
+  await expect(asPupil(pupil, "S", (ctx) => seatCheckout(ctx, waiting.id)), "a priced seat waiting for its payment").rejects.toMatchObject({ key: "common.birthdateNotOnRecord" });
 }
 
 /** A permission slip: the pupil's own answer is refused, and a guardian's "no" stands. */
@@ -305,7 +306,7 @@ async function aSlip(mark: boolean) {
       select: { id: true },
     })
   ).id;
-  await expect(asPupil(pupil, "S", (ctx) => answerSlip(ctx, post, { studentMembershipId: place, answer: "YES" })), "the pupil's own answer").rejects.toMatchObject({ key: "collegeDesks.refuseSlipMinor" });
+  await expect(asPupil(pupil, "S", (ctx) => answerSlip(ctx, post, { studentMembershipId: place, answer: "YES" })), "the pupil's own answer").rejects.toMatchObject({ key: "common.birthdateNotOnRecord" });
   expect(await owner.postConsent.count({ where: { postId: post } }), "nothing answered yet").toBe(0);
   const answered = await asParent(parent, (ctx) => answerSlip(ctx, post, { studentMembershipId: place, answer: "NO" }));
   expect(answered.children.map((c) => [c.studentMembershipId, c.answer]), "the guardian's answer").toEqual([[place, "NO"]]);
@@ -354,7 +355,7 @@ async function linkAndClaim(mark: boolean) {
   const { pupil, place, link } = await family("K", mark);
   const claimant = await person("Claimant");
   const claim = (await owner.guardianClaim.create({ data: { schoolId: ids.K!, studentMembershipId: place, claimantUserId: claimant }, select: { id: true } })).id;
-  await expect(asPupil(pupil, "K", (ctx) => endGuardianLinkAsStudent(ctx, link)), "the student's ending of a guardian's link").rejects.toMatchObject({ key: "consent.refuseEndNotAdult" });
+  await expect(asPupil(pupil, "K", (ctx) => endGuardianLinkAsStudent(ctx, link)), "the student's ending of a guardian's link").rejects.toMatchObject({ key: "common.birthdateNotOnRecordCollege" });
   expect((await owner.guardianship.findUniqueOrThrow({ where: { id: link }, select: { status: true } })).status, "the link").toBe("ACTIVE");
   expect(await asPupil(pupil, "K", (ctx) => waitingClaimsForStudent(ctx)), "the claims that wait for the student's own answer").toEqual([]);
   await expect(asPupil(pupil, "K", (ctx) => decideClaim(ctx, claim, "DECLINE")), "the student's own deciding").rejects.toMatchObject({ key: "access.claimNotFound" });
@@ -388,7 +389,7 @@ async function formerPupil(mark: boolean) {
   const row = await seat(alumnus, "S", "ALUMNUS");
   commenters.push(alumnus);
   expect((await as(alumnus, "S", "ALUMNUS", (ctx) => alumniDirectory(ctx))).canJoin, "whether they may join the directory").toBe(false);
-  await expect(as(alumnus, "S", "ALUMNUS", (ctx) => joinAlumniDirectory(ctx, { city: "", occupation: "", contactPref: "OFFICE" })), "joining the directory").rejects.toMatchObject({ key: "alumni.refuseMinor" });
+  await expect(as(alumnus, "S", "ALUMNUS", (ctx) => joinAlumniDirectory(ctx, { city: "", occupation: "", contactPref: "OFFICE" })), "joining the directory").rejects.toMatchObject({ key: "common.birthdateNotOnRecord" });
   await expect(as(ids.office!, "S", "ADMIN", (ctx) => setAlumnusMentor(ctx, row, true)), "being made a mentor").rejects.toMatchObject({ key: "alumni.refuseMentorMinor" });
   expect((await as(alumnus, "S", "ALUMNUS", (ctx) => readPost(ctx, ids.post!))).commentsWillBeHeld, "what the post says of a comment beforehand").toBe(true);
   expect(await as(alumnus, "S", "ALUMNUS", (ctx) => addComment(ctx, ids.post!, "a comment of this suite's own")), "their comment").toEqual({ status: "PENDING" });

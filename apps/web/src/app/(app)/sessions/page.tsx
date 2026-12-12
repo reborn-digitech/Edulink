@@ -7,6 +7,7 @@ import { getLocale, getT } from "@/lib/i18n/server";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { formatPaise } from "@edulink/i18n";
 import { BookSeat, BookSeries, ResumeCheckout, SeatActions } from "./family-forms";
 
@@ -81,6 +82,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
                           </div>
                           <Badge tone={TONE[b.status]}>{t(`gigs.bookingStatus${b.status}`)}</Badge>
                         </div>
+                        {b.status === "PENDING_CONSENT" ? <BirthdateNotOnRecordLine note={c.birthdateNotOnRecord} t={t} /> : null}
                         {b.canJoin && b.meetingUrl && (
                           <p className="text-sm">
                             <a href={b.meetingUrl} target="_blank" rel="noreferrer noopener" className="tap inline-flex items-center font-medium text-accent-strong underline underline-offset-4" data-testid="session-link">
@@ -162,6 +164,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: Pro
                               {t("seats.askParentNote")}
                             </p>
                           )}
+                          {s.pricePaise > 0 && !s.freeSeat && !c.selfPays ? <BirthdateNotOnRecordLine note={c.birthdateNotOnRecord} t={t} /> : null}
                         </div>
                         <BookSeat
                           slotId={s.id}

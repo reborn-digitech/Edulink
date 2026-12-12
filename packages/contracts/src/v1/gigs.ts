@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 
 /**
  * gigs: work done for the platform itself. The first is a teacher writing
@@ -523,6 +524,8 @@ export const gigFamilySessionsSchema = z.object({
       timeZone: z.string(),
       /** Who reads this pays for a priced seat themselves — a guardian, or a pupil of eighteen or more; a pupil under eighteen asks a parent (seats, 17 Oct 2026). */
       selfPays: z.boolean().optional(),
+      /** In the pupil's own session, where they wait for a guardian: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+      birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
       allowance: z.object({ ONE_TO_ONE: gigAllowanceRowSchema, WORKSHOP: gigAllowanceRowSchema }),
       bookings: z.array(
         z.object({

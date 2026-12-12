@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 import { GLOBAL_FEED_KIND_CHOICES, institutionKindSchema } from "./modules";
 import { streamListSchema, streamSchema } from "./streams";
 
@@ -54,6 +55,8 @@ export const studentConsentSchema = z.object({
   guardians: z.array(studentConsentGuardianSchema),
   /** Empty unless `applies`: a minor's and a school pupil's claims wait on the office and the family. */
   claims: z.array(studentGuardianClaimSchema).default([]),
+  /** At a college, where the grants are not the student's to give: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 export type StudentConsent = z.infer<typeof studentConsentSchema>;
 

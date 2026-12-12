@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { z } from "zod";
 import { bulletinCommentResultSchema, bulletinPostDetailSchema, bulletinReactResultSchema, okSchema, slipViewSchema, type bulletinReactionKindSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text, useToast } from "@/components";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { Avatar } from "@/components/avatar";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
@@ -369,6 +370,7 @@ function SlipCard({ postId }: { postId: string }) {
         {s.consentBy ? t(s.open ? "collegeDesks.slipByLine" : "collegeDesks.slipClosedLine", { date: formatDate(s.consentBy) }) : t("collegeDesks.slipNoDay")}
       </Text>
       {s.children.length === 0 ? <Text variant="sm" tone="muted">{t("collegeDesks.slipNoChild")}</Text> : null}
+      <BirthdateNotOnRecordLine note={s.birthdateNotOnRecord} variant="sm" />
       {s.children.map((c) => (
         <View key={c.studentMembershipId} style={{ gap: th.space[1] }}>
           <Text variant="sm" bold>

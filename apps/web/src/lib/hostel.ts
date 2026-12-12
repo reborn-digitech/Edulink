@@ -27,6 +27,7 @@ import { audit } from "./audit";
 import { notify, notifyGuardians } from "./notify";
 import { forSchool } from "./tenant-context";
 import { countsUnderEighteenById } from "./under-eighteen";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { addDaysToKey, todayKey, weekdayOfKey, zonedStartOfDay } from "./dates";
 import { readContacts } from "./health";
 import { curfewRuleFor, returnIsLate } from "./hostel-night";
@@ -876,6 +877,9 @@ export async function familyHostel(ctx: ActiveContext, childId?: string | null, 
   }
   const rows = await db.hostelLeave.findMany({ where: { membershipId: fam.pupil.id }, include: LEAVE_INCLUDE, orderBy: { fromAt: "desc" }, take: 20 });
   leave = await leaveRows(rows);
+  // The boarder's own session alone: their own ask waits for a guardian while they count as under eighteen
+  // (requestLeave), and with no date of birth on record they are told so under it.
+  const notOnRecord = ctx.role === "STUDENT" ? await birthdateNotOnRecord("hostel leave", fam.pupil.userId, fam.schoolId) : null;
   return {
     child: { membershipId: fam.pupil.id, name: nameOf(fam.pupil) },
     allotment: a ? { hostelName: a.room.hostel.name, hostelKind: a.room.hostel.kind as "BOYS", roomNumber: a.room.number, floor: a.room.floor, bed: a.bed, fromDate: a.fromDate, wardenName } : null,
@@ -884,6 +888,7 @@ export async function familyHostel(ctx: ActiveContext, childId?: string | null, 
     menuToday,
     canRequestLeave: Boolean(a),
     canConsent: ctx.role === "PARENT",
+    ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}),
     // The school's zone (TA-500): the phone reads a leave's typed times and prints them in it, as the web does.
     timeZone: fam.timeZone,
   };

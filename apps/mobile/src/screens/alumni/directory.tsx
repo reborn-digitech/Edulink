@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { z } from "zod";
 import { ALUMNI_CONTACT_PREFS, alumniDirectoryMeSchema, alumniDirectorySchema, type AlumniContactPref } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useT } from "@/lib/i18n";
@@ -34,7 +35,7 @@ export function AlumniDirectory() {
       {d?.me ? (
         <Card title={t("alumni.directoryJoinTitle")}>
           <Text variant="sm" tone="muted">
-            {d.canJoin ? t("alumni.directoryJoinIntro") : t("alumni.directoryMinor")}
+            {d.canJoin ? t("alumni.directoryJoinIntro") : d.me.birthdateNotOnRecord ? birthdateNotOnRecordText(d.me.birthdateNotOnRecord, t) : t("alumni.directoryMinor")}
           </Text>
           {d.canJoin ? <EntryForm me={d.me} /> : null}
         </Card>

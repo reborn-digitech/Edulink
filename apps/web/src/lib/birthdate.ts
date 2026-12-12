@@ -12,6 +12,7 @@ import { birthdateBeforeFloor } from "./birthdate-rules";
 import { adultCutoff } from "./adulthood";
 import { ownerRoleProblem, readRoleFlags } from "./db-role-check";
 import { countsUnderEighteen, markOfDate, storedMarkFollows, undatedMarksChecked } from "./under-eighteen";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -178,7 +179,9 @@ export type OwnBirthdateGate = { editable: true } | { editable: false; lock?: Ow
  *   - No, reason STUDENT, in a student's session, and in a teacher's, a head's or an office member's where the person
  *     is a student at any school or college.
  *   - No, reason SCHOOL_NOT_CHECKED, where the operator has not checked the session's school and the person is or was
- *     at another school or college here, or has a child at one.
+ *     at another school or college here, or has a child at one. A former pupil among them with no date of birth on
+ *     record, who counts as under eighteen for that reason, is also told that it is not on record (clause (h)): the
+ *     answer then carries `notOnRecord`, the form of that sentence (birthdate-not-on-record.ts).
  *   - Otherwise yes: a teacher, a head or a member of the office who is a student nowhere.
  *
  * Where both reasons hold, the first is the one answered. Where a read across schools fails, the answer is no in the
@@ -192,7 +195,10 @@ export async function mayEditOwnBirthdate(ctx: ActiveContext): Promise<OwnBirthd
     if (ctx.role !== "TEACHER" && ctx.role !== "PRINCIPAL" && ctx.role !== "ADMIN") return { editable: false };
     if (await isStudentAnywhere(ctx.user.id)) return { editable: false, lock: await ownBirthdateLock(ctx.user.id, schoolId) };
     const unchecked = await uncheckedSchoolRefusal(schoolId, ctx.user.id);
-    if (unchecked) return { editable: false, lock: { reason: "SCHOOL_NOT_CHECKED", college: unchecked === "refusal.collegeNotCheckedYet", afterCheck: false } };
+    if (unchecked) {
+      const notOnRecord = await birthdateNotOnRecord("a profile", ctx.user.id, schoolId);
+      return { editable: false, lock: { reason: "SCHOOL_NOT_CHECKED", college: unchecked === "refusal.collegeNotCheckedYet", afterCheck: false, ...(notOnRecord ? { notOnRecord } : {}) } };
+    }
     return { editable: true };
   } catch (error) {
     console.error("[birthdate] a person's places, or a school's mark, could not be read for their own date of birth", { userId: ctx.user.id, schoolId, error: errorName(error) });
@@ -226,6 +232,10 @@ async function collegeForm(schoolId: string): Promise<boolean> {
  * the place held longest first. Where there is none, it names the page's own school if the reader studies there, else
  * the school of the place of study held longest.
  *
+ * A reader who studies nowhere and is a former pupil is answered first by the schools of their former pupil's rows, open
+ * and active or paused, the row held longest first: the first of them at which rule 1's limit does not hold for the
+ * reader is the school named, and no second sentence follows. Where there is none, the answer is as above.
+ *
  * The second sentence follows only where no office can until a check: where the limit holds for the reader at every
  * school at which they hold a place, not left and not removed, of any role, and the reader is not the only active
  * member of the office of the school named.
@@ -250,6 +260,11 @@ export async function ownBirthdateLock(userId: string, pageSchoolId: string): Pr
   const onlyOffice = async (schoolId: string) =>
     places.some((place) => place.schoolId === schoolId && place.role === "ADMIN" && place.status === "ACTIVE") &&
     (await forSchool(schoolId, () => db.membership.count({ where: { schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null, userId: { not: userId } } }))) === 0;
+  if (studied.length === 0) {
+    for (const schoolId of schoolsOf((place) => place.role === "ALUMNUS" && (place.status === "ACTIVE" || place.status === "SUSPENDED"))) {
+      if (!(await barred(schoolId))) return { reason: "STUDENT", college: (await markOf(schoolId)).college, afterCheck: false };
+    }
+  }
   for (const schoolId of [...new Set([...studied, ...pageFirst(offices)])]) {
     if (!(await barred(schoolId)) && !(await onlyOffice(schoolId))) return { reason: "STUDENT", college: (await markOf(schoolId)).college, afterCheck: false };
   }

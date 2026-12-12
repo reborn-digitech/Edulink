@@ -6,6 +6,7 @@ import { isModuleOn } from "@/lib/modules";
 import { alumniDirectory } from "@/lib/alumni";
 import { getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +44,7 @@ export default async function AlumniDirectoryPage() {
 
       {directory.me && (
         <Card>
-          <CardHeader title={t("alumni.directoryJoinTitle")} description={directory.canJoin ? t("alumni.directoryJoinIntro") : t("alumni.directoryMinor")} />
+          <CardHeader title={t("alumni.directoryJoinTitle")} description={directory.canJoin ? t("alumni.directoryJoinIntro") : directory.me.birthdateNotOnRecord ? birthdateNotOnRecordText(directory.me.birthdateNotOnRecord, t) : t("alumni.directoryMinor")} />
           {directory.canJoin && (
             <CardBody>
               <DirectoryForm me={directory.me} />

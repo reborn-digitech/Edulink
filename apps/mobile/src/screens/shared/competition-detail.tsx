@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { competitionDetailSchema, competitionEnterResultSchema, contestStatusSetSchema, okSchema } from "@edulink/contracts";
 import { Button, Card, Failed, Field, Loading, Row, Screen, Text, useToast } from "@/components";
+import { BirthdateNotOnRecordLine, birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -67,7 +68,7 @@ export function CompetitionDetail() {
     },
     onSuccess: (res) => {
       const title = query.data?.title ?? "";
-      setNote(role === "PARENT" ? `${t("competitions.consentGiven")} ${t("competitions.takingPartIn", { title })}` : res.awaitingConsent ? `${t("competitions.askedToEnter")} ${t("competitions.grownUpMustYes", { title })}` : `${t("competitions.enteredToast")} ${t("competitions.takingPartIn", { title })}`);
+      setNote(role === "PARENT" ? `${t("competitions.consentGiven")} ${t("competitions.takingPartIn", { title })}` : res.awaitingConsent ? [t("competitions.askedToEnter"), t("competitions.grownUpMustYes", { title }), ...(res.birthdateNotOnRecord ? [birthdateNotOnRecordText(res.birthdateNotOnRecord, t)] : [])].join(" ") : `${t("competitions.enteredToast")} ${t("competitions.takingPartIn", { title })}`);
       refresh();
     },
   });
@@ -171,6 +172,7 @@ export function CompetitionDetail() {
                         {c.entry.awaitingConsent ? t("competitions.handInOnceYes") : t("competitions.finished")}
                       </Text>
                     )}
+                    <BirthdateNotOnRecordLine note={c.entry.birthdateNotOnRecord} variant="sm" />
                     {withdrawFailed}
                     {confirming?.kind === "withdraw" ? (
                       <Confirm sentence={t("competitions.canAskAgain")} label={t("competitions.withdraw")} danger busy={withdraw.isPending} onConfirm={() => withdraw.mutate({ entryId: c.entry!.id, childName: null })} onCancel={() => setConfirming(null)} />

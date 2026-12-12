@@ -60,3 +60,74 @@ describe("a person's own date of birth: the sentences drawn in place of the fiel
     expect(staffProfileSchema.parse(STAFF_PROFILE).user).not.toHaveProperty("birthdateLock");
   });
 });
+
+/**
+ * THAT A PERSON'S DATE OF BIRTH IS NOT ON RECORD, as a place's answer carries it (decision 0012's amendment to point 32,
+ * clauses (e) and (h)): the one reading of it that gives the web and the phone their sentences, the field of the reason
+ * above that carries it on a profile, and the field of each place's answer, which is optional everywhere.
+ */
+type Note = { college: boolean; afterCheck: boolean };
+const NOTE: Note = { college: true, afterCheck: true };
+/** Taken by name, so that a tree without them fails each case at its expectation. */
+const named = contracts as unknown as Record<string, unknown>;
+const noteWords = (note: Note): unknown => (named.birthdateNotOnRecordWords as ((note: Note) => string[]) | undefined)?.(note) ?? "no such reading";
+type Parsed = { success: boolean; data?: unknown };
+type Loose = { shape: Record<string, { isOptional: () => boolean } | undefined>; safeParse: (value: unknown) => Parsed; omit: (keys: Record<string, true>) => { safeParse: (value: unknown) => Parsed } };
+const loose = (schema: unknown) => schema as Loose;
+const RECORD = { cgpa: 7.5, liveBacklogs: 0, attendancePct: 85, programmeId: "p1", programmeName: "ZZ BSc Physics", batchYear: 2027, gender: null, category: null };
+
+/** Each answer that carries the field: its shape, the key, and an answer without it. */
+const ANSWERS: [string, unknown, string, Record<string, unknown>][] = [
+  [
+    "a family's sessions, for each pupil",
+    (named.gigFamilySessionsSchema as { shape: { children: { element: unknown } } }).shape.children.element,
+    "birthdateNotOnRecord",
+    { id: "m1", name: "ZZ Pupil", schoolName: "ZZ School", timeZone: "Asia/Kolkata", allowance: { ONE_TO_ONE: { allowed: 2, used: 0, left: 2 }, WORKSHOP: { allowed: 2, used: 0, left: 2 } }, bookings: [], open: [] },
+  ],
+  ["a permission slip", named.slipViewSchema, "birthdateNotOnRecord", { question: "ZZ May your child go?", consentBy: null, open: true, children: [] }],
+  [
+    "a family's hostel",
+    named.familyHostelSchema,
+    "birthdateNotOnRecord",
+    { child: { membershipId: "m1", name: "ZZ Pupil" }, allotment: null, tonight: { dateKey: "2026-10-04", slot: "NIGHT", status: "NOT_TAKEN" }, leave: [], menuToday: [], canRequestLeave: false, canConsent: false },
+  ],
+  [
+    "a student's placement",
+    named.studentPlacementSchema,
+    "birthdateNotOnRecord",
+    { batchYear: 2027, profile: { skills: [], certifications: [], projects: [], optedOut: false, dreamFlag: false, higherStudies: false, entrepreneur: false, consentAt: null }, record: RECORD, drives: [], offers: [], internships: [], internshipCredits: 0, prep: [], mentorSlots: [] },
+  ],
+  ["a student's guardians and grants", named.studentConsentSchema, "birthdateNotOnRecord", { applies: false, grants: [], guardians: [], claims: [] }],
+  ["a competition entry", named.competitionEntrySchema, "birthdateNotOnRecord", { id: "e1", status: "REGISTERED", awaitingConsent: true, consentedAt: null, studentMembershipId: "m1", studentName: "ZZ Pupil", submissionUrl: null, scoreMilli: null, rank: null }],
+  ["the answer to asking to enter a competition", named.competitionEnterResultSchema, "birthdateNotOnRecord", { entryId: "e1", awaitingConsent: true }],
+  ["a former pupil's own entry in the alumni directory", named.alumniDirectoryMeSchema, "birthdateNotOnRecord", { listed: false, city: null, occupation: null, contactPref: "OFFICE", mentor: false }],
+  ["the reason a person does not enter their own date of birth", named.ownBirthdateLockSchema, "notOnRecord", { reason: "SCHOOL_NOT_CHECKED", college: true, afterCheck: false }],
+];
+
+describe("a date of birth that is not on record: what a place's answer carries, and the sentences it reads as", () => {
+  it("the answer reads as the sentence that the date of birth is not on the record and whom to ask, in a school's form or a college's, and after it, where the answer says so, the sentence that the office can do this once the school has been checked", () => {
+    expect(noteWords({ college: false, afterCheck: false })).toEqual(["common.birthdateNotOnRecord"]);
+    expect(noteWords({ college: true, afterCheck: false })).toEqual(["common.birthdateNotOnRecordCollege"]);
+    expect(noteWords({ college: false, afterCheck: true })).toEqual(["common.birthdateNotOnRecord", "common.birthdateOfficeAfterCheck"]);
+    expect(noteWords({ college: true, afterCheck: true })).toEqual(["common.birthdateNotOnRecordCollege", "common.birthdateOfficeAfterCheckCollege"]);
+  });
+
+  it("where the school has not been checked and the reason carries that the date is not on record, those sentences follow the reason's one sentence, each in its own form; with a date on record, or with nothing carried, the one sentence stands alone", () => {
+    const lock = { reason: "SCHOOL_NOT_CHECKED" as const, college: true, afterCheck: false };
+    expect(words({ ...lock, notOnRecord: { college: false, afterCheck: false } } as Lock, false)).toEqual(["common.birthdateNotUntilCheckedCollege", "common.birthdateNotOnRecord"]);
+    expect(words({ ...lock, notOnRecord: NOTE } as Lock, false)).toEqual(["common.birthdateNotUntilCheckedCollege", "common.birthdateNotOnRecordCollege", "common.birthdateOfficeAfterCheckCollege"]);
+    expect(words({ ...lock, notOnRecord: NOTE } as Lock, true)).toEqual(["common.birthdateNotUntilCheckedCollege"]);
+    expect(words(lock, false)).toEqual(["common.birthdateNotUntilCheckedCollege"]);
+  });
+
+  for (const [name, schema, key, answer] of ANSWERS) {
+    it(`${name}: the field is optional: an answer without it parses as before, an answer with it keeps it, and a reader whose shape lacks the field still parses that answer`, () => {
+      const shape = loose(schema);
+      expect(shape.shape[key]?.isOptional(), "the field is in the shape, and optional").toBe(true);
+      expect(shape.safeParse(answer).success, "an answer without it").toBe(true);
+      expect((shape.safeParse({ ...answer, [key]: NOTE }).data as Record<string, unknown> | undefined)?.[key], "an answer with it").toEqual(NOTE);
+      const older = shape.omit({ [key]: true }).safeParse({ ...answer, [key]: NOTE });
+      expect([older.success, Object.keys((older.data ?? {}) as object).includes(key)], "a reader whose shape lacks the field").toEqual([true, false]);
+    });
+  }
+});

@@ -3,12 +3,13 @@ import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { AccessError, assertGuardianAccess } from "./tenancy";
 import { consentApplies, studentsGuardianMaySee } from "./student-consent";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { notify, notifyGuardians } from "./notify";
 import { audit } from "./audit";
 import type { ActiveContext } from "./session";
 import { fitsAnyTenant, readerTenants } from "./competition-audience"; // college-content (12 Oct 2026)
 // competitions on the calendar (decision 0007, 6 Nov 2026)
-import { COMPETITION_INTERNAL_BOARDS, type CompetitionBoard, type CompetitionInternalBoard, type PlanCode } from "@edulink/contracts";
+import { COMPETITION_INTERNAL_BOARDS, type BirthdateNotOnRecord, type CompetitionBoard, type CompetitionInternalBoard, type PlanCode } from "@edulink/contracts";
 import { assertChildMayUse, assertFeatureOn, featureOn, lockStateOf } from "./platform-features";
 import { syncCalendarRow } from "./competition-events";
 import { institutionKindOf } from "./modules";
@@ -99,6 +100,8 @@ export type EntryState = {
   submissionUrl: string | null;
   scoreMilli: number | null;
   rank: number | null;
+  /** On the student's own entry that waits for a grown-up, at a college, with no date of birth on record: the form of the sentence that says so (birthdate-not-on-record.ts). */
+  birthdateNotOnRecord?: BirthdateNotOnRecord;
 };
 
 /**
@@ -381,6 +384,13 @@ async function entriesFor(
     include: { student: { include: { user: { select: { name: true, preferredName: true } } } }, competition: { select: { requiresParentConsent: true } } },
   });
 
+  // The student's own session alone: at a college an entry waits for a grown-up while the student counts as under
+  // eighteen, and with no date of birth on record they are told so on each entry that waits. At a school the wait
+  // reads no age, and nothing is said of it.
+  const waits = (row: (typeof rows)[number]) => row.competition.requiresParentConsent && row.parentConsentAt === null;
+  const own = session.role === "STUDENT" ? rows.find(waits) : undefined;
+  const notOnRecord = own ? await birthdateNotOnRecord("a competition entry", own.student.userId, own.schoolId, { collegeOnly: true }) : null;
+
   for (const row of rows) {
     found.set(row.competitionId, {
       id: row.id,
@@ -393,6 +403,7 @@ async function entriesFor(
       submissionUrl: row.submissionUrl,
       scoreMilli: row.scoreMilli,
       rank: row.rank,
+      ...(notOnRecord && waits(row) ? { birthdateNotOnRecord: notOnRecord } : {}),
     });
   }
   return found;
@@ -415,7 +426,7 @@ async function ownStudentMembershipIds(session: ActiveContext): Promise<string[]
 /* Entering                                                                    */
 /* -------------------------------------------------------------------------- */
 
-export type EnterResult = { entryId: string; awaitingConsent: boolean };
+export type EnterResult = { entryId: string; awaitingConsent: boolean; /** On the student's own entry that waits, at a college, with no date of birth on record: the form of the sentence that says so. */ birthdateNotOnRecord?: BirthdateNotOnRecord };
 
 /**
  * A child asks to enter — or, since decision 0007, a guardian enrols their own child.
@@ -501,6 +512,12 @@ export async function enterCompetition(
   });
   // An adult at a college enters on their own word: no guardian is asked, and none could answer (TA-101).
   const ownWord = !who.byGuardian && (await consentApplies(who.studentMembershipId));
+  // What asking answers. Only a student's own entry is ever left waiting (a guardian's asking is their yes): at a
+  // college, with no date of birth on record, the student is told so with it.
+  const answered = async (entryId: string, awaitingConsent: boolean): Promise<EnterResult> => {
+    const notOnRecord = awaitingConsent ? await birthdateNotOnRecord("a competition entry", session.user.id, who.schoolId, { collegeOnly: true }) : null;
+    return { entryId, awaitingConsent, ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}) };
+  };
   if (existing) {
     if (ownWord && existing.parentConsentAt === null) {
       await db.competitionEntry.update({ where: { id: existing.id }, data: { parentConsentAt: now, parentConsentBy: session.user.id } });
@@ -514,7 +531,7 @@ export async function enterCompetition(
       await giveConsent(session, existing.id);
       return { entryId: existing.id, awaitingConsent: false };
     }
-    return { entryId: existing.id, awaitingConsent: competition.requiresParentConsent && existing.parentConsentAt === null };
+    return answered(existing.id, competition.requiresParentConsent && existing.parentConsentAt === null);
   }
 
   const entry = await db.competitionEntry.create({
@@ -564,7 +581,7 @@ export async function enterCompetition(
     }));
   }
 
-  return { entryId: entry.id, awaitingConsent: competition.requiresParentConsent && !ownWord };
+  return answered(entry.id, competition.requiresParentConsent && !ownWord);
 }
 
 /**

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 
 /**
  * THE PLACEMENT MODULE (module PLACEMENT, roles TPO and RECRUITER; the owner's
@@ -634,6 +635,8 @@ export const studentPlacementSchema = z.object({
   mentorSlots: z.array(mentorSlotSchema),
   /** The soft-skills trainings the student completed (R-2, 5 Oct 2026): a line on their placement profile. */
   softSkills: z.array(z.object({ trainingId: z.string(), title: z.string(), skill: z.string() })).default([]),
+  /** Where the student's applications wait for a guardian's consent: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 export type StudentPlacement = z.infer<typeof studentPlacementSchema>;
 

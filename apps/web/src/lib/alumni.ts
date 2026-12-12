@@ -16,6 +16,7 @@ import { readJson, readJsonArray, writeJson } from "./json";
 import { CONTACTABLE_ROLES, type Role } from "./constants";
 import { batchYearOf } from "./alumni-tags";
 import { countsUnderEighteenById } from "./under-eighteen";
+import { birthdateNotOnRecord, refusalOrNotOnRecord } from "./birthdate-not-on-record";
 import type { ActiveContext } from "./session";
 
 /**
@@ -375,19 +376,23 @@ export async function alumniDirectory(ctx: ActiveContext) {
       mine: r.userId === ctx.user.id,
     }))
     .sort((a, b) => b.batchYear - a.batchYear || a.name.localeCompare(b.name));
+  // Joining is a former pupil's who does not count as under eighteen: the rule's answer for the reader (under-eighteen.ts).
+  const canJoin = me !== null && !(await countsUnderEighteenById(ctx.user.id));
+  // A former pupil who cannot join, with no date of birth on record, is told so on the card for joining.
+  const notOnRecord = me !== null && !canJoin ? await birthdateNotOnRecord("the alumni directory", ctx.user.id, schoolId) : null;
   return {
     schoolName: school.name,
     entries,
-    me: me ? directoryMe(mine) : null,
-    // Joining is a former pupil's who does not count as under eighteen: the rule's answer for the reader (under-eighteen.ts).
-    canJoin: me !== null && !(await countsUnderEighteenById(ctx.user.id)),
+    me: me ? { ...directoryMe(mine), ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}) } : null,
+    canJoin,
   };
 }
 
 /** Join the directory, or change one's entry. An adult alumnus's own act; audited. */
 export async function joinAlumniDirectory(ctx: ActiveContext, input: AlumniDirectoryJoin): Promise<DirectoryMe> {
   const me = await requireAlumnus(ctx);
-  if (await countsUnderEighteenById(ctx.user.id)) throw new AccessError("alumni.refuseMinor");
+  // With no date of birth on record the refusal is the sentence that says so, in place of its own words.
+  if (await countsUnderEighteenById(ctx.user.id)) throw new AccessError(await refusalOrNotOnRecord("the alumni directory", ctx.user.id, me.schoolId, "alumni.refuseMinor"));
   const data = {
     listed: true,
     city: input.city?.trim().slice(0, 80) || null,

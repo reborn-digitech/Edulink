@@ -18,5 +18,6 @@ export async function studentConsentBody(ctx: ActiveContext): Promise<StudentCon
     grants: lines(view.grants),
     guardians: view.guardians.map((g) => ({ guardianshipId: g.guardianshipId, name: g.name, relation: g.relation, since: g.since.toISOString(), grants: lines(g.grants) })),
     claims: claims.map((claim) => ({ id: claim.id, claimantName: claim.claimantName, relation: claim.relation, createdAt: claim.createdAt.toISOString() })),
+    ...(view.birthdateNotOnRecord ? { birthdateNotOnRecord: view.birthdateNotOnRecord } : {}),
   });
 }

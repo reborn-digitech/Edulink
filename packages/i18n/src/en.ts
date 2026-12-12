@@ -6112,6 +6112,8 @@ export const en = {
     birthdateNotOnRecordCollege: "Your date of birth is not on your college's record. Ask your college's office to add it.",
     birthdateOfficeAfterCheck: "Your school's office can do this once Shalaghar has checked your school.",
     birthdateOfficeAfterCheckCollege: "Your college's office can do this once Shalaghar has checked your college.",
+    birthdateNotOnRecordAfterCheck: "Your date of birth is not on your school's record. Ask your school's office to add it. Your school's office can do this once Shalaghar has checked your school.",
+    birthdateNotOnRecordAfterCheckCollege: "Your date of birth is not on your college's record. Ask your college's office to add it. Your college's office can do this once Shalaghar has checked your college.",
     birthdateNotUntilChecked: "Nobody at this school, its office included, can enter or change your date of birth until Shalaghar has checked the school.",
     birthdateNotUntilCheckedCollege: "Nobody at this college, its office included, can enter or change your date of birth until Shalaghar has checked the college.",
     bodyTooLarge: "That is more than this door can take in one request.",

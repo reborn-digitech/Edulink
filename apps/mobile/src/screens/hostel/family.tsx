@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { familyChildrenSchema, familyHostelSchema, hostelLeaveRowSchema, HOSTEL_LEAVE_KINDS, type HostelLeaveKind } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Row, Screen, Text } from "@/components";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { usePrivateScreen } from "@/lib/private-screen";
@@ -138,6 +139,7 @@ export function FamilyHostelScreen() {
                   caption={`${t("hostel.fromTo", { from: whenOf(l.fromAt, locale, d.timeZone), to: whenOf(l.toAt, locale, d.timeZone) })} · ${t(LEAVE_STATUS_KEY[l.status])}${l.late ? ` · ${t("hostel.late")}` : ""}`}
                   right={!asked && !l.outAt && ["AWAITING_CONSENT", "PENDING", "APPROVED"].includes(l.status) ? <Button label={t("hostel.cancelLeave")} variant="ghost" disabled={takeBack.isPending} onPress={() => takeBack.mutate(l.id)} /> : undefined}
                 />
+                {l.status === "AWAITING_CONSENT" ? <BirthdateNotOnRecordLine note={d.birthdateNotOnRecord} /> : null}
                 {asked ? (
                   <View testID={`consent-${l.id}`} style={{ flexDirection: "row", flexWrap: "wrap", gap: th.space[2] }}>
                     <Button label={t("hostel.consent")} disabled={answer.isPending} onPress={() => answer.mutate({ id: l.id, approve: true })} />

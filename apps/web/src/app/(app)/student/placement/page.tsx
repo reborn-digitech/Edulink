@@ -13,6 +13,7 @@ import { studentPlacement } from "@/lib/placement-student";
 import { studentTalks } from "@/lib/placement-talks";
 import { StudentEventsCard } from "@/components/placement/events";
 import { PageHeader } from "@/components/ui/page-header";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -145,6 +146,7 @@ export default async function StudentPlacementPage({ searchParams }: { searchPar
               ) : !a.offer ? (
                 <ActionForm action={withdrawAction} className="space-y-2">
                   {!a.consentAt ? <p className="text-xs text-fg-muted">{t("placement.awaitingGuardian")}</p> : null}
+                  {!a.consentAt ? <BirthdateNotOnRecordLine note={p.birthdateNotOnRecord} t={t} /> : null}
                   <input type="hidden" name="back" value={BACK} />
                   <input type="hidden" name="driveId" value={d.id} />
                   <Button type="submit" size="sm" variant="ghost">{t("placement.withdraw")}</Button>

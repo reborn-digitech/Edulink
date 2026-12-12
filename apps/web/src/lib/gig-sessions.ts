@@ -7,13 +7,14 @@ import { notify, notifyGuardians } from "./notify";
 import { AccessError } from "./tenancy";
 import { consentApplies } from "./student-consent";
 import { countsUnderEighteenById } from "./under-eighteen";
+import { birthdateNotOnRecord, refusalOrNotOnRecord } from "./birthdate-not-on-record";
 import { forSchool, forUser } from "./tenant-context";
 import { currentAcademicYear } from "./academic-year";
 import { isMeetingLink, meetingCapFor, meetingCapsOf, MEETING_SERVICE_NAMES, type MeetingCaps } from "./meeting-links";
 import { dateKeyInZone, dateKeyRange, isDateKey, safeTimeZone, weekdayOfKey, zonedStartOfDay } from "./dates";
 import { noticeDate } from "./notice-dates";
 import { readJson } from "./json";
-import type { GigSeriesRule } from "@edulink/contracts";
+import type { BirthdateNotOnRecord, GigSeriesRule } from "@edulink/contracts";
 import { gigSettings, monthKey, type GigResult, type GigSettingsView } from "./gig-questions";
 import { HOLD_HOURS, UNPAID_SEAT_EXPIRY_MS, markCaptured, openCheckout, paymentSettings, paymentsOn, payoutAccountOf, refundSeatPayment, releaseDue, rupees, scheduleRelease, type PaymentSettings, type PayoutAccountView, type ReleaseRun, type SeatCheckout, type SessionPaymentStatus } from "./gig-payments";
 import type { ActiveContext } from "./session";
@@ -1024,7 +1025,7 @@ export type FamilyBooking = {
   /** TA-122: on a seat the provider marked, until when the family may still say it was not held; null otherwise. */
   disputeUntil: string | null;
 };
-export type FamilyChild = { id: string; name: string; schoolName: string; /** The school's clock, which the times are read in. */ timeZone: string; /** Who reads this pays for a priced seat themselves: a guardian, or a pupil of eighteen or more; a pupil under eighteen asks a parent (seats, 17 Oct 2026). */ selfPays: boolean; allowance: Allowance; bookings: FamilyBooking[]; open: OpenSlot[]; /** The series with a session open to this pupil (decision 0008). */ series: FamilySeries[] };
+export type FamilyChild = { id: string; name: string; schoolName: string; /** The school's clock, which the times are read in. */ timeZone: string; /** Who reads this pays for a priced seat themselves: a guardian, or a pupil of eighteen or more; a pupil under eighteen asks a parent (seats, 17 Oct 2026). */ selfPays: boolean; /** In the pupil's own session, where they wait for a guardian with no date of birth on record: the form of the sentence that says so (birthdate-not-on-record.ts). */ birthdateNotOnRecord?: BirthdateNotOnRecord; allowance: Allowance; bookings: FamilyBooking[]; open: OpenSlot[]; /** The series with a session open to this pupil (decision 0008). */ series: FamilySeries[] };
 
 /** Everything a pupil, or a guardian for each of their children, sees of sessions: the allowance, their seats, and what is open. */
 export async function familySessions(ctx: ActiveContext, now: Date = new Date()): Promise<{ children: FamilyChild[]; /** A confirmed seat given up inside this many hours of the start still counts. */ freeCancelHours: number; /** The operator's switch: a priced seat past the allowance can be bought. */ paymentsOn: boolean }> {
@@ -1053,6 +1054,9 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
     const openToDispute = (b: (typeof rows)[number]) => MARKS.includes(b.status as BookingStatus) && b.slot.endsAt <= now && (disputeDeadline(b.closedAt)?.getTime() ?? 0) > now.getTime();
     const disputedOnce = await disputedBefore(c.schoolId, rows.filter(openToDispute).map((b) => b.id));
     const selfPays = ctx.role === "PARENT" || c.underEighteen === false;
+    // Only the pupil's own session reads an age (children): where they count as under eighteen with no date of birth on
+    // record, they are told so beside their wait.
+    const notOnRecord = c.underEighteen === true ? await birthdateNotOnRecord("a seat at a session", c.userId, c.schoolId) : null;
     const open = await openFor(c, now, allowance, kinds);
     out.push({
       id: c.membershipId,
@@ -1060,6 +1064,7 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
       schoolName: c.schoolName,
       timeZone: c.timeZone,
       selfPays,
+      ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}),
       allowance,
       open,
       series: await familySeriesOf(c, open, now),
@@ -1231,7 +1236,8 @@ export async function seatCheckout(ctx: ActiveContext, bookingId: string): Promi
   if (ctx.role !== "PARENT" && ctx.role !== "STUDENT") throw new AccessError("access.onlyAGuardianCanAgreeToThis");
   const { b, c } = await familyBooking(ctx, bookingId);
   if (b.status !== "PENDING_PAYMENT") return { ok: false, errorKey: "gigs.refuseNotWaitingPayment" };
-  if (ctx.role === "STUDENT" && c.underEighteen !== false) throw new AccessError("seats.askYourParent");
+  // With no date of birth on record the refusal is the sentence that says so, in place of its own words.
+  if (ctx.role === "STUDENT" && c.underEighteen !== false) throw new AccessError(await refusalOrNotOnRecord("a seat at a session", c.userId, c.schoolId, "seats.askYourParent"));
   if (b.slot.cancelledAt || b.slot.startsAt <= new Date()) return { ok: false, errorKey: "gigs.refuseStarted" };
   return openCheckout({ bookingId: b.id, slotId: b.slotId, schoolId: b.schoolId, payerUserId: ctx.user.id, expertUserId: b.providerUserId, amountPaise: b.slot.pricePaise, title: b.slot.title, pupilName: c.name, payerName: ctx.user.name, payerEmail: ctx.user.email ?? null });
 }

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { applicationViewSchema, offerViewSchema, studentPlacementSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Stat, SwitchRow, Text } from "@/components";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { bytesApi, shareBytes } from "@/lib/download";
@@ -114,6 +115,7 @@ export function StudentPlacementScreen() {
                 {a ? (
                   <>
                     <Text variant="sm">{applicationLabel(a, t)}</Text>
+                    {a.consentAt ? null : <BirthdateNotOnRecordLine note={p.birthdateNotOnRecord} />}
                     {a.results.map((r) => (
                       <Text key={r.round} variant="xs" tone="muted">
                         {`${r.round === 0 ? t("placement.roundShortlist") : t("placement.roundN", { round: r.round })} · ${t(OUTCOME_KEY[r.outcome]!)}${r.feedback ? ` · ${r.feedback}` : ""}`}

@@ -16,6 +16,7 @@ import { myOffers, placementSettings, profileView, studentDrives, studentOf } fr
 import { childInternships, myInternships } from "./placement-internships";
 import { renderResumePdf } from "./placement-pdf";
 import { mentorsInStanding } from "./alumni-mentors";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { normaliseLocale } from "./i18n/locales";
 import type { ActiveContext } from "./session";
 
@@ -71,6 +72,9 @@ export async function studentPlacement(ctx: ActiveContext): Promise<StudentPlace
     mentorSlotsAt(me.schoolId),
     softSkillsCompletions(me.schoolId, [me.membershipId]),
   ]);
+  // An application of a student who counts as under eighteen waits for a guardian's consent (applyToDrive): with no date
+  // of birth on record, the student is told so beside it.
+  const notOnRecord = await birthdateNotOnRecord("a placement", ctx.user.id, me.schoolId);
   return {
     batchYear: settings.seasonBatchYear,
     profile: profileView(profile),
@@ -83,6 +87,7 @@ export async function studentPlacement(ctx: ActiveContext): Promise<StudentPlace
     prep,
     mentorSlots,
     softSkills: softSkills.get(me.membershipId) ?? [],
+    ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}),
   };
 }
 

@@ -1,9 +1,10 @@
 import "server-only";
-import { isCollegeKind, STUDENT_CONSENT_GRANTS, type StudentConsentGrant } from "@edulink/contracts";
+import { isCollegeKind, STUDENT_CONSENT_GRANTS, type BirthdateNotOnRecord, type StudentConsentGrant } from "@edulink/contracts";
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./access-error";
 import { countsUnderEighteen, countsUnderEighteenMany } from "./under-eighteen";
+import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import type { ActiveContext } from "./session";
 import { GUARDIAN_RELATIONS, type GuardianRelation } from "./constants";
 
@@ -206,6 +207,8 @@ export type StudentConsentView = {
   grants: GrantLine[];
   /** The student's family guardians on the app, oldest link first, each with what the student has granted THEM. */
   guardians: { guardianshipId: string; name: string; relation: GuardianRelation; since: Date; grants: GrantLine[] }[];
+  /** At a college, where the grants are not the student's to give with no date of birth on record: the form of the sentence that says so (birthdate-not-on-record.ts). */
+  birthdateNotOnRecord?: BirthdateNotOnRecord;
 };
 
 function assertStudent(ctx: ActiveContext): asserts ctx is ActiveContext & { schoolId: string; membershipId: string } {
@@ -225,6 +228,9 @@ function familyLinksOf(studentMembershipId: string) {
 export async function myStudentConsent(ctx: ActiveContext): Promise<StudentConsentView> {
   assertStudent(ctx);
   const [applies, links] = await Promise.all([consentApplies(ctx.membershipId), familyLinksOf(ctx.membershipId)]);
+  // At a college the grants, and the ending of a link, are not a student's while they count as under eighteen: with no
+  // date of birth on record, the student is told so. At a school no age is read, and nothing is said of it.
+  const notOnRecord = applies ? null : await birthdateNotOnRecord("the end of a guardian's link", ctx.user.id, ctx.schoolId, { collegeOnly: true });
   const rows =
     links.length > 0
       ? await db.studentConsent.findMany({
@@ -254,6 +260,7 @@ export async function myStudentConsent(ctx: ActiveContext): Promise<StudentConse
       return { grant, on: given.length > 0, grantedAt: given[0]?.grantedAt ?? null };
     }),
     guardians,
+    ...(notOnRecord ? { birthdateNotOnRecord: notOnRecord } : {}),
   };
 }
 

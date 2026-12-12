@@ -23,6 +23,7 @@ import {
   SubmitPanel,
 } from "../entry-controls";
 import { PageHeader } from "@/components/ui/page-header";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -151,6 +152,7 @@ export default async function CompetitionPage({
                       : t("competitions.finished")
                   }
                 />
+                <BirthdateNotOnRecordLine note={competition.entry.birthdateNotOnRecord} t={t} className="text-sm text-fg-muted" />
               </>
             ) : (
               <>

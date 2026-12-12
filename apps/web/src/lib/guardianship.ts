@@ -11,6 +11,7 @@ import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 import { GUARDIAN_RELATIONS, type GuardianRelation } from "./constants";
 import { consentApplies, revokeGrantsOfLink } from "./student-consent";
+import { refusalOrNotOnRecord } from "./birthdate-not-on-record";
 
 /**
  * A GUARDIAN ENDS THEIR OWN LINK TO A CHILD.
@@ -298,7 +299,8 @@ export async function endGuardianLinkAsStudent(ctx: ActiveContext, guardianshipI
   });
   // Not found first, so an id that is nobody's answers the same to every student; then whose link it is to end.
   if (!link) throw new AccessError("consent.refuseNotYourGuardian", "NOT_FOUND");
-  if (!(await consentApplies(membershipId))) throw new AccessError("consent.refuseEndNotAdult");
+  // At a college, with no date of birth on record, the refusal is the sentence that says so, in place of its own words.
+  if (!(await consentApplies(membershipId))) throw new AccessError(await refusalOrNotOnRecord("the end of a guardian's link", ctx.user.id, schoolId, "consent.refuseEndNotAdult", { collegeOnly: true }));
 
   // The ending, the grants and the audit row in one transaction: a link is never ended off the record.
   const ended = await db.$tenantTransaction(async (raw) => {

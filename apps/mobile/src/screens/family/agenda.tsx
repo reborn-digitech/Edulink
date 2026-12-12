@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { competitionEnterResultSchema, familyAgendaSchema, type FamilyAgendaRow } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text, useToast } from "@/components";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { api, errorText } from "@/lib/api";
 import { screenFor } from "@/lib/links";
 import { unwrap } from "@/lib/query";
@@ -64,7 +65,7 @@ export function FamilyAgenda() {
       return competitionEnterResultSchema.parse(result.data);
     },
     onSuccess: (res, { title }) => {
-      toast.show(role === "PARENT" ? t("competitions.childCanTakePart", { child: d?.student.name ?? "", title }) : res.awaitingConsent ? t("competitions.grownUpMustYes", { title }) : t("competitions.takingPartIn", { title }));
+      toast.show(role === "PARENT" ? t("competitions.childCanTakePart", { child: d?.student.name ?? "", title }) : res.awaitingConsent ? [t("competitions.grownUpMustYes", { title }), ...(res.birthdateNotOnRecord ? [birthdateNotOnRecordText(res.birthdateNotOnRecord, t)] : [])].join(" ") : t("competitions.takingPartIn", { title }));
       void qc.invalidateQueries({ queryKey: ["family", "agenda"] });
       void qc.invalidateQueries({ queryKey: ["shared", "competitions"] });
     },

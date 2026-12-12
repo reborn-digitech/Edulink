@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 import { competitionInternalBoardSchema } from "./contest";
 import { roleSchema } from "./auth";
 import { expertRatingSchema } from "./experts";
@@ -419,6 +420,8 @@ export const competitionEntrySchema = z.object({
   submissionUrl: z.string().nullable(),
   scoreMilli: z.number().int().nullable(),
   rank: z.number().int().nullable(),
+  /** On the student's own entry that waits for a grown-up, at a college: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 
 export const competitionCardSchema = z.object({
@@ -501,7 +504,8 @@ export const competitionDetailSchema = competitionCardSchema.extend({
  * body is ignored: they can only ever enrol themself.
  */
 export const competitionEnterBodySchema = z.object({ studentMembershipId: z.string().min(1).max(64).optional() }).optional();
-export const competitionEnterResultSchema = z.object({ entryId: z.string(), awaitingConsent: z.boolean() });
+/** `birthdateNotOnRecord`: on the student's own entry that waits for a grown-up, at a college: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+export const competitionEnterResultSchema = z.object({ entryId: z.string(), awaitingConsent: z.boolean(), birthdateNotOnRecord: birthdateNotOnRecordSchema.optional() });
 
 /**
  * GET /api/v1/shared/competitions/{competitionId}/board — the internal board of a school's own competition
@@ -834,6 +838,8 @@ export const slipViewSchema = z.object({
   consentBy: z.string().nullable(),
   open: z.boolean(),
   children: z.array(z.object({ studentMembershipId: z.string(), name: z.string(), answer: z.enum(SLIP_ANSWERS).nullable(), answeredByName: z.string().nullable() })),
+  /** For a student from whom the slip is withheld: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 export const slipReportSchema = z.object({
   question: z.string(),

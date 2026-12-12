@@ -97,7 +97,8 @@ beforeAll(async () => {
   await person("operator", null, { isSuperuser: true });
   await person("adult", "STUDENT", { isMinor: false, birthdate: new Date("2004-03-01T00:00:00.000Z") });
   for (const [pupil, guardian] of [["p1", "g1"], ["p2", "g2"]] as const) {
-    await person(pupil, "STUDENT", { isMinor: true });
+    // A date of birth on record that shows under eighteen: these cases are of a pupil who is under eighteen by their date.
+    await person(pupil, "STUDENT", { isMinor: true, birthdate: new Date("2012-03-01T00:00:00.000Z") });
     await person(guardian, null);
     await db.guardianship.create({ data: { parentUserId: id[guardian]!, studentMembershipId: member[pupil]!, studentSchoolId: schoolId, status: "ACTIVE" } });
   }

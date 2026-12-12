@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { gigCheckoutSchema, gigFamilySessionsSchema, gigJoinSchema, gigPaymentStatusSchema, type GigCheckout } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Field, Loading, Screen, Text } from "@/components";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { API_BASE, api, errorText } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -174,6 +175,7 @@ export function FamilySessions() {
                     ) : null}
                     {b.payment && RECEIPT_STATUSES.includes(b.payment.status as SessionPaymentStatus) ? <Button label={t("gigs.receiptLink")} variant="ghost" accessibilityLabel={[t("gigs.receiptLink"), b.title].join(": ")} busy={receiptBusy === b.payment.paymentId} onPress={() => void openReceipt(b.payment!.paymentId)} /> : null}
                     <Pill label={t(BOOKING_STATUS[b.status].label)} tone={BOOKING_STATUS[b.status].tone} />
+                    {b.status === "PENDING_CONSENT" ? <BirthdateNotOnRecordLine note={c.birthdateNotOnRecord} /> : null}
                     {b.canPay ? <Button label={t("gigs.payNow", { amount: money(b.pricePaise, locale) })} accessibilityLabel={[t("gigs.payNow", { amount: money(b.pricePaise, locale) }), b.title].join(": ")} busy={running(seat(b.id, "checkout"))} onPress={() => act.mutate({ path: seat(b.id, "checkout"), done: "" })} /> : null}
                     {(b.canJoin ?? Boolean(b.meetingUrl)) ? (
                       <>
@@ -305,6 +307,7 @@ export function FamilySessions() {
                           {t("seats.askParentNote")}
                         </Text>
                       ) : null}
+                      {priced && !selfPays ? <BirthdateNotOnRecordLine note={c.birthdateNotOnRecord} /> : null}
                       {s.providerHeadline ? (
                         <Text variant="xs" tone="muted">
                           {s.providerHeadline}

@@ -5,6 +5,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { z } from "zod";
 import { competitionsPageSchema } from "@edulink/contracts";
 import { Button, Card, Empty, Failed, Loading, Row, Screen, Text } from "@/components";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { api } from "@/lib/api";
 import { unwrap } from "@/lib/query";
 import { useLocale, useT } from "@/lib/i18n";
@@ -153,6 +154,7 @@ function CompetitionRow({ competition, onPress }: { competition: Competition; on
         {meta}
       </Text>
       {entryLabel ? <Pill tone={entry?.awaitingConsent ? "warn" : "ok"} label={entryLabel} /> : null}
+      <BirthdateNotOnRecordLine note={entry?.birthdateNotOnRecord} />
     </Pressable>
   );
 }

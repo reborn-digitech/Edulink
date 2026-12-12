@@ -18,6 +18,7 @@ import {
 } from "@/lib/competitions";
 import { toMilli } from "@/lib/validation";
 import { getT } from "@/lib/i18n/server";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { competitionFormSchema, fieldErrorsOf, resultFormSchema, submitFormSchema } from "@/lib/competition-forms";
 
 const idSchema = z.object({ id: z.string().cuid() });
@@ -70,7 +71,7 @@ export async function enterAction(input: unknown): Promise<CompetitionActionStat
     revalidatePath("/parent/agenda");
     if (session.role === "PARENT") return t("competitions.childEnrolledDot");
     return result.awaitingConsent
-      ? t("competitions.askedToEnterMsg")
+      ? [t("competitions.askedToEnterMsg"), ...(result.birthdateNotOnRecord ? [birthdateNotOnRecordText(result.birthdateNotOnRecord, t)] : [])].join(" ")
       : t("competitions.youAreEnteredDot");
   });
 }

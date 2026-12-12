@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/dates";
 import { getT } from "@/lib/i18n/server";
 import { DataToolbar } from "@/components/ui/data-toolbar";
 import { PageHeader } from "@/components/ui/page-header";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { PlanCard } from "@/components/plan-card";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -109,6 +110,7 @@ export default async function CompetitionsPage({
               )}
             </p>
           )}
+          <BirthdateNotOnRecordLine note={competition.entry?.birthdateNotOnRecord} t={t} className="mt-1 text-xs text-fg-muted" />
         </CardBody>
       </Card>
     </li>

@@ -6,6 +6,7 @@ import { waitingClaimsForStudent } from "@/lib/guardian-claims";
 import { formatDate } from "@/lib/dates";
 import { getRelativeTime, getT } from "@/lib/i18n/server";
 import { PageHeader } from "@/components/ui/page-header";
+import { birthdateNotOnRecordText } from "@/components/birthdate-not-on-record";
 import { Card, CardBody, CardFooter, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ClaimAnswer, EndLink, GrantSwitch } from "./grant-switch";
@@ -35,7 +36,7 @@ export default async function ConsentPage() {
   const names = view.guardians.map((g) => g.name).join(", ");
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <PageHeader title={t("consent.title")} description={view.applies ? t("consent.intro") : t("consent.notApplies")} />
+      <PageHeader title={t("consent.title")} description={view.applies ? t("consent.intro") : view.birthdateNotOnRecord ? birthdateNotOnRecordText(view.birthdateNotOnRecord, t) : t("consent.notApplies")} />
 
       {claims.length > 0 && (
         <Card data-testid="consent-claims">

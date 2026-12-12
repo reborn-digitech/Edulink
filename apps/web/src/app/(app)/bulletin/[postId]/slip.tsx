@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ActionForm } from "@/components/ui/action-form";
 import { TableScroll } from "@/components/ui/table-scroll";
 import type { Translate } from "@/lib/i18n/dictionary";
+import { BirthdateNotOnRecordLine } from "@/components/birthdate-not-on-record";
 import { answerSlipAction } from "./slip-actions";
 
 /**
@@ -19,6 +20,7 @@ export function SlipAnswers({ postId, slip, t, day }: { postId: string; slip: z.
       <h2 id="slip" className="text-sm font-semibold text-fg">{slip.question}</h2>
       <p className="text-xs text-fg-muted">{slip.consentBy ? t(slip.open ? "collegeDesks.slipByLine" : "collegeDesks.slipClosedLine", { date: day(slip.consentBy) }) : t("collegeDesks.slipNoDay")}</p>
       {slip.children.length === 0 ? <p className="text-sm text-fg-muted">{t("collegeDesks.slipNoChild")}</p> : null}
+      <BirthdateNotOnRecordLine note={slip.birthdateNotOnRecord} t={t} className="text-sm text-fg-muted" />
       <ul className="space-y-2">
         {slip.children.map((c) => (
           <li key={c.studentMembershipId} className="flex flex-wrap items-center justify-between gap-2 text-sm">

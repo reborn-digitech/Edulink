@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { birthdateNotOnRecordSchema } from "./own-birthdate";
 import { roleSchema } from "./auth";
 
 /**
@@ -66,6 +67,8 @@ export const alumniDirectoryMeSchema = z.object({
   occupation: z.string().nullable(),
   contactPref: alumniContactPrefSchema,
   mentor: z.boolean(),
+  /** In the directory's read, for a former pupil who cannot join: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
 });
 
 /** GET /api/v1/alumni/home — the alumnus's own page. */
