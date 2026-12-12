@@ -1,4 +1,5 @@
 import "server-only";
+import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { AccessError } from "./tenancy";
 import { audit } from "./audit";
@@ -341,8 +342,8 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
  * changes what decides it writes it again; the calendar moves it too, and this check follows the calendar.
  *
  * For an account with a date of birth on record the date decides, in both directions: a pupil who has turned eighteen
- * stops counting as a child, and a dated account under eighteen whose mark says adult is marked under eighteen. These
- * are the two statements below, on India's day.
+ * stops counting as a child, and a dated account under eighteen whose mark says adult is marked under eighteen. Each
+ * direction is read and then written one account at a time (writeDatedMarks below), on India's day.
  *
  * For an account with no date of birth the rule's other lines decide (decision 0012's amendment to point 32, clause
  * (k)): a student or a former pupil whose mark says adult is marked under eighteen, unless a staff post that counts
@@ -351,29 +352,45 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
  * (undatedMarksChecked). No date of birth is written and nobody else is changed; a second run changes nothing. This
  * part reads each person's places at every school, so it runs only on a connection whose role reads every school's
  * rows, the owner's, on which the jobs run (db-role-check.ts); on any other it throws UndatedMarksNotChecked, which
- * carries the counts of the two statements above.
+ * carries the counts of the dated accounts written above.
  *
  * The answer counts each direction, the accounts with no date of birth among them. The data audit's `user-minor` check
  * is exact against the rule, allowing the job's two days for a birthday.
  *
  * `scope.userIds` is for tests alone (the retention sweep's precedent): the cron checks the whole server, a test only
- * its own accounts. It stands in both statements and in the read of the accounts with no date of birth.
+ * its own accounts. It stands in both directions and in the read of the accounts with no date of birth.
  */
 export async function refreshMinority(now: Date = new Date(), scope: { userIds?: string[] } = {}): Promise<{ adults: number; minors: number }> {
   const cutoff = adultCutoff(now);
   const only = scope.userIds ? { id: { in: scope.userIds } } : {};
-  const adults = await db.user.updateMany({ where: { ...only, isMinor: true, birthdate: { not: null, lte: cutoff } }, data: { isMinor: false } });
-  const minors = await db.user.updateMany({ where: { ...only, isMinor: false, birthdate: { not: null, gt: cutoff } }, data: { isMinor: true } });
-  const dated = { adults: adults.count, minors: minors.count };
+  const adults = await writeDatedMarks({ ...only, isMinor: true, birthdate: { not: null, lte: cutoff } }, { isMinor: false });
+  const minors = await writeDatedMarks({ ...only, isMinor: false, birthdate: { not: null, gt: cutoff } }, { isMinor: true });
+  const dated = { adults, minors };
   if (ownerRoleProblem(await readRoleFlags(db)) !== null) throw new UndatedMarksNotChecked(dated);
   const undated = await undatedMarksChecked(now, scope);
   return { adults: dated.adults + undated.adults, minors: dated.minors + undated.minors };
 }
 
 /**
+ * One direction of the daily check for dated accounts. The accounts the condition names are read first, taking no row;
+ * each is then written by a statement of its own, in the order of the accounts' ids, which asks the condition again, so
+ * that an account whose date or mark was written in between is left to that write. The check so holds one account's row
+ * at a time, and none while it waits for another. The order is the one in which a joining of two accounts
+ * (account-merge.ts) and the restoring of a removed school (superuser.ts) take the accounts' rows. The writes follow
+ * one another, each ended before the next begins; no binding and no transaction stands around them. Answers how many
+ * accounts it wrote.
+ */
+async function writeDatedMarks(due: Prisma.UserWhereInput, mark: { isMinor: boolean }): Promise<number> {
+  const ids = (await db.user.findMany({ where: due, select: { id: true } })).map((account) => account.id).sort();
+  let written = 0;
+  for (const id of ids) written += (await db.user.updateMany({ where: { AND: [due, { id }] }, data: mark })).count;
+  return written;
+}
+
+/**
  * Thrown by the daily check where the connection it runs on is not one whose role reads every school's rows: the part
- * for accounts with no date of birth was not run. `dated` holds the counts of the two statements for dated accounts,
- * which were.
+ * for accounts with no date of birth was not run. `dated` holds the counts of the dated accounts written, which were
+ * checked.
  */
 export class UndatedMarksNotChecked extends Error {
   constructor(readonly dated: { adults: number; minors: number }) {

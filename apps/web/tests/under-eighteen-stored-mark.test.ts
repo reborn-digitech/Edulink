@@ -163,7 +163,7 @@ describe("the mark stored on an account: the daily check, the data audit's check
     "lib/under-eighteen.ts": [14, "the rule's own file: its function and loader, the one writer of the stored mark, and the marks a statement states"],
     "lib/adulthood.ts": [3, "the day a birthday turns on, and the test by a date alone, which the rule's first line asks"],
     "lib/dates.ts": [1, "the age in whole years is defined here"],
-    "lib/birthdate.ts": [8, "the writers of a date of birth state the mark through the rule's functions; the daily check's two statements for dated accounts"],
+    "lib/birthdate.ts": [9, "the writers of a date of birth state the mark through the rule's functions; the daily check's statements for dated accounts, one account each"],
     "app/invite/[token]/actions.ts": [6, "an invitation's acceptance states the mark with a typed date or a pupil's place, through the rule's functions"],
     "app/join/actions.ts": [3, "the joining form states a new account's mark through the rule's function, and reads the consent age, which is not eighteen"],
     "lib/intake.ts": [3, "a new pupil's account states its mark through the rule's function; the consent age, which is not eighteen"],
