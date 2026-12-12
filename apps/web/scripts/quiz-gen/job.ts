@@ -492,7 +492,7 @@ export async function runJob(jobId: string): Promise<void> {
         await write();
         const landed = await landChapter(ownerDb, r.fileName, r.file, verifyBank, batchFiles(), r.fileName === fileName ? before : null);
         const loaded = landed.loaded;
-        if (landed.dropped) log(`${landed.dropped} item(s) the bank check refused were dropped from the batch`);
+        if (landed.dropped) log(`${landed.dropped} item(s) were dropped from the batch: repeats of the chapter's own file, or items the bank check refused`);
         const last = chapterNumbers(ref, r.runLog, loaded);
         if (landed.problem) {
           progress.chaptersFailed.push({ label, reason: landed.problem });

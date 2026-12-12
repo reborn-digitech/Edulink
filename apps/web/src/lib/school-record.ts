@@ -962,7 +962,7 @@ export async function undoDeparture(
     // that only names the account.
     await t.$queryRaw`SELECT id FROM "User" WHERE id = ${membership.userId} FOR NO KEY UPDATE`;
     // Under that lock the place is read again, by its id at this school. Where it is no longer the place of the account
-    // read before the lock, as after a joining of two accounts that waited for nobody, nothing is written: the undo is to
+    // read before the lock, as after a joining of two accounts that held the account's row first, nothing is written: the undo is to
     // be tried again, and then reads the place as it stands.
     const placeNow = await t.membership.findFirst({ where: { id: membership.id, schoolId }, select: { userId: true } });
     if (!placeNow || placeNow.userId !== membership.userId) return true;

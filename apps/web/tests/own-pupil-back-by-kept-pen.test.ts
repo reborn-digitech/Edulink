@@ -217,7 +217,7 @@ describe("a school the operator has not checked takes back a pupil of its own by
     expect(await madeSince(before)).toEqual({ accounts: 0, places: 0, records: 0 });
   });
 
-  it("a record whose pupil's account is disabled, or has been joined into another, is not read: each row admits a new pupil, and the closed account's place stays as it was (a guard)", async () => {
+  it("a record whose pupil's account is disabled, or has been joined into another, is not read: the closed account's place stays as it was (a guard)", async () => {
     const before = await census();
     const outcomes = (await admitPupils(office("U"), [row("Disabled as typed", 37), row("Joined as typed", 38, { line: 3 })])).outcomes;
     expect(outcomes.map((o) => [o.status, o.linked ?? false, o.penNoteKey])).toEqual([["admitted", false, "intake.penKeptOnRecord"], ["admitted", false, "intake.penKeptOnRecord"]]);

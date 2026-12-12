@@ -1,5 +1,5 @@
 /**
- * THE SCHOOL'S COPY OF A PUPIL'S PEN HAS TWO WRITERS: THE FIRST ENTRY AND THE DECISION ON A CHANGE
+ * A SAVE OF A PUPIL'S RECORD THAT SENDS BACK THE NUMBER THE ACCOUNT HOLDS WRITES NOTHING OF THE PEN
  * (src/lib/pupil-records.ts savePupilRecord; src/lib/pen-changes.ts). A save of the pupil's record that sends back the
  * number the account holds writes nothing of the PEN: the record's copy stays as it stands, and a decision on a change
  * that is applied while such a save runs stands as it was applied. A blank where the account holds none still clears the

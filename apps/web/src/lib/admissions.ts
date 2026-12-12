@@ -1025,7 +1025,7 @@ export async function admit(ctx: ActiveContext, applicationId: string, input: { 
   // their certificates and records follow them. A PEN nobody holds goes on
   // the new account at a checked school, and on the school's record alone at
   // one the operator has not checked (decision 0013). A PEN that stands on the
-  // school's own record of a pupil of its own and on no account, with the date
+  // school's own record of a pupil of its own and on no open account, with the date
   // of birth on that pupil's account, names that pupil too, at a school checked
   // or not (matchPen, handed the school's mark): the seat goes to a pupil who
   // has left on the place they had.

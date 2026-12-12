@@ -88961,7 +88961,7 @@
     },
     "/api/v1/office/pen-changes/{requestId}/decide": {
       "post": {
-        "summary": "The head approves or rejects a PEN change; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction that names no number, or whose number the account no longer holds, is a 409 and closes it, and the office and the family are told, and a decision that waited while another's approval so closed it is a 409 too; at a school Shalaghar has not checked, both are refused for every pupil until the check, and the change waits",
+        "summary": "The head approves or rejects a PEN change; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction made while the account held no number, or whose number the account no longer holds, is a 409 and closes it, and the office and the family are told, and a decision that waited while another's approval so closed it is a 409 too; at a school Shalaghar has not checked, both are refused for every pupil until the check, and the change waits",
         "description": "Roles: PRINCIPAL.",
         "security": [
           {
@@ -89627,7 +89627,7 @@
     },
     "/api/v1/family/pen-changes/{requestId}/decide": {
       "post": {
-        "summary": "A guardian approves or rejects a PEN change for their child; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction that names no number, or whose number the account no longer holds, is a 409 and closes it, and the office and the family are told, and a decision that waited while another's approval so closed it is a 409 too; at a school Shalaghar has not checked, an approval, and the school's own stand-in's rejection, are refused for every pupil until the check, and a guardian's rejection settles the change",
+        "summary": "A guardian approves or rejects a PEN change for their child; the same decision again changes nothing; an approval after the pupil has left is a 409; an approval of a correction made while the account held no number, or whose number the account no longer holds, is a 409 and closes it, and the office and the family are told, and a decision that waited while another's approval so closed it is a 409 too; at a school Shalaghar has not checked, an approval, and the school's own stand-in's rejection, are refused for every pupil until the check, and a guardian's rejection settles the change",
         "description": "Roles: PARENT.",
         "security": [
           {

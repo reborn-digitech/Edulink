@@ -17,7 +17,7 @@ import type { Role } from "./constants";
  * operator has not checked, a first PEN stands on that school's record of the
  * pupil alone until the check (decision 0013). A school's intake and
  * admissions find a pupil of its own by a number that stands on its own record
- * of them and on no account, with the date of birth on the account; no other
+ * of them and on no open account, with the date of birth on the account; no other
  * school does.
  *
  * WHAT IT OPENS. Bound the way a student code is — `forJoinCode(pen)` — the
@@ -137,9 +137,11 @@ export async function lookupPen(ctx: ActiveContext, raw: string): Promise<PenLoo
 
 /**
  * For intake and admissions: the account a PEN and a date of birth together
- * name, or a reason they do not. `null` means no account holds the PEN: a new
- * account may carry it at a checked school, and at a school the operator has
- * not checked the school's record carries it (decision 0013).
+ * name, or a reason they do not. `null` means no open account holds the PEN
+ * and, where `own` names a school, none of its records of a pupil whose account
+ * is open holds it: a new account may carry it at a checked school, and at a
+ * school the operator has not checked the school's record carries it (decision
+ * 0013).
  *
  * `own` names the school that asks, by its mark (`schoolMark`). Where no
  * account holds the PEN, that school's own records are read as well, at a

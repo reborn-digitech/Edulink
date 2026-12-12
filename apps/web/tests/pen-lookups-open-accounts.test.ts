@@ -70,8 +70,8 @@ beforeAll(async () => {
   ids.class = (await db.class.create({ data: { schoolId: ids.school!, name: className, gradeLevel: "7", joinCode: `ZOH-${TAIL.slice(-6)}` }, select: { id: true } })).id;
   ids.year = (await db.academicYear.create({ data: { schoolId: ids.school!, name: `${PREFIX} year`, startDate: day(addDaysToKey(TODAY, -120)), endDate: day(addDaysToKey(TODAY, 210)), isCurrent: true }, select: { id: true } })).id;
   ids.cycle = (await db.admissionCycle.create({ data: { schoolId: ids.school!, academicYearId: ids.year!, name: `${PREFIX} cycle`, gradesJson: JSON.stringify([{ grade: "7", seats: 20 }]), testRequired: false, status: "OPEN" }, select: { id: true } })).id;
-  // Four accounts that hold a PEN, with the same date of birth: one joined into another account and disabled, as a joining
-  // leaves it; one marked as joined alone; one disabled alone; and one open.
+  // Four accounts that hold a PEN, with the same date of birth: one marked as joined into another account and disabled;
+  // one marked as joined alone; one disabled alone; and one open.
   await person("Kept");
   await person("JoinedRow", { birthdate: day(BORN), penNumber: PEN(61), mergedIntoUserId: ids.Kept!, disabledAt: new Date() });
   await person("JoinedSeat", { birthdate: day(BORN), penNumber: PEN(62), mergedIntoUserId: ids.Kept! });
