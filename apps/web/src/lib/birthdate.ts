@@ -168,7 +168,8 @@ export async function setMemberBirthdate(
  * its log gains one row with no actor and no address. A school that has been removed is told nothing. Best-effort and
  * never silent: a failure to read the pupil's places or name is logged and tells nobody; a failure for one school is
  * logged and stops none of the others; a failure for one of its admins is logged and stops neither the other admins nor
- * that school's row; nothing of it undoes the change.
+ * that school's row; nothing of it undoes the change. Each place is read again under its school's binding when that
+ * school's turn comes: a place that is by then left, removed, or no longer on the roll or paused is told nothing.
  */
 async function tellCheckedSchools(userId: string, actingSchoolId: string): Promise<void> {
   let places: { id: string; schoolId: string }[];
@@ -187,6 +188,10 @@ async function tellCheckedSchools(userId: string, actingSchoolId: string): Promi
   for (const place of places) {
     try {
       await forSchool(place.schoolId, async () => {
+        // The place is read again now that its school's turn has come, under that school's binding and by the first
+        // read's own conditions: a place by now left, removed, or no longer on the roll or paused is told nothing.
+        const still = await db.membership.findFirst({ where: { id: place.id, schoolId: place.schoolId, userId, role: "STUDENT", leftAt: null, status: { in: ["ACTIVE", "SUSPENDED"] } }, select: { id: true } });
+        if (!still) return;
         const school = await db.school.findUnique({ where: { id: place.schoolId }, select: { verifiedAt: true, kind: true, removedAt: true } });
         if (!school?.verifiedAt || school.removedAt) return;
         const admins = await db.membership.findMany({ where: { schoolId: place.schoolId, role: "ADMIN", status: "ACTIVE", leftAt: null }, select: { userId: true } });
