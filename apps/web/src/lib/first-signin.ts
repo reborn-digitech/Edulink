@@ -298,16 +298,21 @@ export async function issueOfficeReset(ctx: ActiveContext, studentMembershipId: 
 
 export type RedeemResult =
   | { ok: true; userId: string; schoolId: string; role: FirstSignInRole }
-  /** `field` names the password when the code was right and the password is what the rule refuses (TA-502). */
+  /**
+   * `field` names the password when the code would have signed its person in and the password is what the rule
+   * refuses (TA-502).
+   */
   | { ok: false; errorKey: TranslationKey; field?: "password" };
 
 /**
  * The pupil's side: handle + code + the password they chose.
  *
  * ONE MESSAGE FOR EVERY WAY IT CAN FAIL, as the reset has: a wrong handle, a
- * wrong code, a spent or expired one, too many tries, all read the same —
- * otherwise the form says which handles exist. The password is checked LAST
- * so a weak one does not cost an attempt.
+ * wrong code, a spent or expired one, too many tries, a right code that opens
+ * nothing, all read the same — otherwise the form says which handles exist.
+ * The password is judged LAST, after every question that makes a right code
+ * open nothing, so a weak one typed with a code that would have signed its
+ * person in does not cost an attempt.
  */
 export async function redeemFirstSignIn(rawHandle: string, rawCode: string, newPassword: string): Promise<RedeemResult> {
   const generic: RedeemResult = { ok: false, errorKey: "firstSignin.noMatch" };
@@ -350,14 +355,6 @@ export async function redeemFirstSignIn(rawHandle: string, rawCode: string, newP
     return generic;
   }
 
-  const problems = passwordProblems(newPassword, [rawHandle]);
-  if (problems.length > 0) {
-    // A weak password after a RIGHT code gives the try back — reached only
-    // past the comparison, so it widens nobody's window.
-    await db.authToken.updateMany({ where: { id: live.id, attempts: { gt: 0 } }, data: { attempts: { decrement: 1 } } });
-    return { ok: false, errorKey: problems[0]!, field: "password" };
-  }
-
   // NOBODY IS SIGNED IN HERE, so the membership row sits behind a fence no
   // session opens. The token remembers which school issued it; that school
   // is the only one this code can sign a pupil into.
@@ -376,13 +373,28 @@ export async function redeemFirstSignIn(rawHandle: string, rawCode: string, newP
 
   if (reset) {
     // TA-037: asked again now, so a code issued before the account gained a confirmed mobile, an address or a place
-    // at another school opens nothing. Then the password, every device signed out, every other token spent and the
-    // audit row, in one transaction.
+    // at another school opens nothing.
     const account = await db.user.findUnique({
       where: { id: user.id },
       select: { id: true, email: true, disabledAt: true, passwordHash: true, emailVerifiedAt: true, phoneVerifiedAt: true },
     });
     if (!account || (await officeResetRefusal(account, schoolId, membership.id))) return generic;
+  }
+
+  // A first sign-in code is asked the one test again as it is typed (decision 0013, rule 1), as the office's reset code
+  // is asked its own above: an account that is or was at another school, or has a child at one, opens nothing by it.
+  if (!reset && (await hasLifeElsewhere(user.id, schoolId))) return generic;
+
+  const problems = passwordProblems(newPassword, [rawHandle]);
+  if (problems.length > 0) {
+    // A weak password typed with a code that would have signed its person in gives the try back: reached only past
+    // the comparison and the four questions above, so it widens nobody's window.
+    await db.authToken.updateMany({ where: { id: live.id, attempts: { gt: 0 } }, data: { attempts: { decrement: 1 } } });
+    return { ok: false, errorKey: problems[0]!, field: "password" };
+  }
+
+  if (reset) {
+    // The password, every device signed out, every other token spent and the audit row, in one transaction.
     const passwordHash = await hashPassword(newPassword);
     await forSchool(schoolId, () =>
       db.$tenantTransaction(async (raw) => {
@@ -394,10 +406,6 @@ export async function redeemFirstSignIn(rawHandle: string, rawCode: string, newP
     );
     return { ok: true, userId: user.id, schoolId, role: "STUDENT" };
   }
-
-  // A first sign-in code is asked the one test again as it is typed (decision 0013, rule 1), as the office's reset code
-  // is asked its own above: an account that is or was at another school, or has a child at one, opens nothing by it.
-  if (await hasLifeElsewhere(user.id, schoolId)) return generic;
 
   await db.user.update({ where: { id: user.id }, data: { passwordHash: await hashPassword(newPassword) } });
   await revokeAllAccess(user.id, { tokens: true });
