@@ -2,8 +2,8 @@
  * What an adult student at a college lets a guardian see (4 October 2026,
  * src/lib/student-consent.ts).
  *
- * A ZZ college with a minor (17) and an adult (20) student under one
- * guardian, and a ZZ school with an eighteen-year-old pupil under another.
+ * A ZZ college with a minor and an adult student, each by a date of birth,
+ * under one guardian, and a ZZ school with a pupil under another.
  * What is proved: a minor's guardian, and every guardian at a school, sees
  * everything without asking; an adult at a college has granted nothing until
  * they grant it, one grant at a time, and may take it back; only the student

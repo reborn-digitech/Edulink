@@ -87,7 +87,7 @@ import { POST as checkoutPost } from "@/app/api/v1/gigs/sessions/[bookingId]/che
 import { GET as slipGet, POST as slipPost } from "@/app/api/v1/shared/bulletin/[postId]/consent/route";
 import { GET as hostelGet } from "@/app/api/v1/family/hostel/route";
 import { GET as placementGet } from "@/app/api/v1/student/placement/route";
-import { GET as consentGet } from "@/app/api/v1/student/consent/route";
+import { GET as consentGet, POST as consentPost } from "@/app/api/v1/student/consent/route";
 import { POST as endPost } from "@/app/api/v1/student/guardians/[guardianshipId]/end/route";
 import { GET as competitionsGet } from "@/app/api/v1/shared/competitions/route";
 import { GET as competitionGet } from "@/app/api/v1/shared/competitions/[competitionId]/route";
@@ -390,6 +390,13 @@ const linkEnd: Place<null> = {
 const grantRefusal = (at: At, who: Who) =>
   asStudent(who, at, (ctx) => setStudentConsent(ctx, "RESULTS", false).then(() => "not refused", (error: unknown) => (error as { key?: unknown }).key ?? String(error)));
 
+/** The same asking at the door: its status and sentence, as the phone reads them. */
+const grantDoor = (at: At, who: Who) =>
+  asStudent(who, at, async () => {
+    const res = await consentPost(send("student/consent", "POST", { grant: "RESULTS", on: false }));
+    return { status: res.status, error: dig(await body(res), "error") };
+  });
+
 /** A competition entry: the student asks to enter, at the door; what the list and the competition's own page then carry. */
 type Entered = { entered: unknown; list: unknown; detail: unknown; listPage: string; again: unknown };
 const aCompetition: Place<Entered> = {
@@ -539,6 +546,7 @@ describe.skipIf(!ENV.appUser)("a date of birth that is not on record is told to 
     expect([r.page.includes(told(true)), r.page.includes(OWN.guardians)], "the page: the sentence, and not the page's other opening line").toEqual([true, false]);
     expect(r.refusal, "the refusal of the ending").toEqual(refusedWith(toldKey(true), told(true)));
     expect(await grantRefusal("K", who), "the refusal of a grant").toBe(toldKey(true));
+    expect(await grantDoor("K", who), "the refusal of a grant, at the door").toEqual({ status: 403, error: told(true) });
   }, 120_000);
 
   it("a competition entry, at a college: such a student reads the sentence after the words that their entry waits for a grown-up: in the answer to their asking to enter, in the list, and on the competition's own page after the line on handing in", async () => {
@@ -578,6 +586,7 @@ describe.skipIf(!ENV.appUser)("a date of birth that is not on record is told to 
     const linkRead = await reads(linkEnd, "K", atCollege);
     expect([linkRead.waits, linkRead.field, linkRead.page.includes(OWN.guardians), linkRead.page.includes(sentence), linkRead.refusal], "the end of a guardian's link").toEqual([true, undefined, true, false, refusedWith("consent.refuseEndNotAdult", en.consent.refuseEndNotAdult)]);
     expect(await grantRefusal("K", atCollege), "the refusal of a grant").toBe("consent.refuseNotAdult");
+    expect(await grantDoor("K", atCollege), "the refusal of a grant, at the door").toEqual({ status: 403, error: en.consent.refuseNotAdult });
     const entryRead = await reads(aCompetition, "K", atCollege);
     expect([entryRead.waits, entryRead.field, dig(entryRead.handle.list, "birthdateNotOnRecord"), entryRead.page.includes(OWN.entry), entryRead.page.includes(sentence), entryRead.handle.again], "a competition entry").toEqual([true, undefined, undefined, true, false, { ok: true, message: OWN.asked }]);
     const directoryRead = await reads(theDirectory, "S", await formerPupil("S", dated));
@@ -619,6 +628,7 @@ describe.skipIf(!ENV.appUser)("a date of birth that is not on record is told to 
     const linkRead = await reads(linkEnd, "S", who);
     expect([linkRead.waits, linkRead.field, linkRead.page.includes(OWN.guardians), linkRead.page.includes(sentence), linkRead.refusal], "the end of a guardian's link").toEqual([true, undefined, true, false, refusedWith("consent.refuseEndNotAdult", en.consent.refuseEndNotAdult)]);
     expect(await grantRefusal("S", who), "the refusal of a grant").toBe("consent.refuseNotAdult");
+    expect(await grantDoor("S", who), "the refusal of a grant, at the door").toEqual({ status: 403, error: en.consent.refuseNotAdult });
     const entryRead = await reads(aCompetition, "S", who);
     expect([entryRead.waits, entryRead.field, dig(entryRead.handle.list, "birthdateNotOnRecord"), dig(entryRead.handle.detail, "birthdateNotOnRecord"), entryRead.page.includes(OWN.entry), entryRead.page.includes(sentence), entryRead.handle.again], "a competition entry").toEqual([true, undefined, undefined, undefined, true, false, { ok: true, message: OWN.asked }]);
   }, 120_000);

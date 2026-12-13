@@ -11,8 +11,9 @@
  * college student, the end of a guardian's link and a guardian's claim, the notices of an incident and of a
  * certificate, a competition entry and the assistant; and for a former pupil in joining the directory, in being made a
  * mentor and in a comment's review. Each of these runs once with the stored mark saying adult and once with it saying
- * under eighteen, and answers the same. Where such a student or former pupil is themself refused, the refusal answers
- * that their date of birth is not on record (clause (e)), in a school's form or a college's.
+ * under eighteen, and answers the same. Four refusals held here answer such a student or former pupil themself that
+ * their date of birth is not on record (clause (e)), in a school's form or a college's: of paying for a priced seat, of
+ * their own answer to a slip, of ending a guardian's link and of joining the directory.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts): a person's places
  * at other schools, and a school's mark, are read only under the binding each read gives itself. Each product call runs
