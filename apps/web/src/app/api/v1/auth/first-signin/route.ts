@@ -28,8 +28,9 @@ export async function POST(request: Request) {
     }
     const result = await redeemFirstSignIn(parsed.data.handle, parsed.data.code, parsed.data.password);
     if (!result.ok) {
-      // A password the rule refuses, after a right code, is the password's problem (TA-502): 422 against the field,
-      // as the other account doors answer one; 401 stays for a wrong handle or code.
+      // A password the rule refuses, typed with a code that would have signed its person in, is the password's
+      // problem (TA-502): 422 against the field, as the other account doors answer one; 401 stays for every refusal
+      // of the function that names no field.
       if (result.field === "password") return apiRefusal({ errorKey: result.errorKey }, "password");
       return NextResponse.json({ error: refusalText(t, { errorKey: result.errorKey }), code: "UNAUTHORIZED" }, { status: 401, headers: { "Cache-Control": "no-store" } });
     }

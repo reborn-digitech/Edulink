@@ -113,9 +113,13 @@ const CODE = "ABCD2345";
 const tries = async (userId: string) => (await db.authToken.findFirstOrThrow({ where: { userId, consumedAt: null }, orderBy: { createdAt: "desc" }, select: { attempts: true } })).attempts;
 const hashOf = async (userId: string) => (await db.user.findUniqueOrThrow({ where: { id: userId }, select: { passwordHash: true } })).passwordHash;
 
+/** The field that the answer last read by `answered` named, or "none". */
+let fieldNamed = "none";
+
 /** What a code typed with a password was answered, and the tries then charged on it: the short list a case compares. */
 async function answered(p: { userId: string; handle: string }, code: string, password: string): Promise<[string, number]> {
   const result = await redeemFirstSignIn(p.handle, code, password);
+  fieldNamed = result.ok ? "none" : (result.field ?? "none");
   return [result.ok ? "signed in" : result.errorKey, await tries(p.userId)];
 }
 
@@ -137,6 +141,7 @@ describe("a code that opens nothing is answered as a wrong code is, whatever the
     const code = await codeFor(p);
     await db.membership.create({ data: { userId: p.userId, schoolId: ids.other!, role: "STUDENT", status: "ACTIVE" } });
     expect(await answered(p, code, refused(p))).toEqual(AS_A_WRONG_CODE);
+    expect(fieldNamed, "the field").toBe("none");
     await unchanged(p.userId);
   });
 
@@ -145,6 +150,7 @@ describe("a code that opens nothing is answered as a wrong code is, whatever the
     const code = await codeFor(p);
     await db.membership.update({ where: { id: p.membershipId }, data: { leftAt: new Date() } });
     expect(await answered(p, code, refused(p))).toEqual(AS_A_WRONG_CODE);
+    expect(fieldNamed, "the field").toBe("none");
     await unchanged(p.userId);
   });
 
@@ -152,6 +158,7 @@ describe("a code that opens nothing is answered as a wrong code is, whatever the
     const p = await resetCodeFor("Mobile");
     await db.user.update({ where: { id: p.userId }, data: { phoneVerifiedAt: new Date() } });
     expect(await answered(p, p.code, refused(p))).toEqual(AS_A_WRONG_CODE);
+    expect(fieldNamed, "the field").toBe("none");
     expect(await hashOf(p.userId), "the password").toBe(KEPT_HASH);
   });
 
@@ -159,6 +166,7 @@ describe("a code that opens nothing is answered as a wrong code is, whatever the
     const p = await pupil("Unnamed");
     await db.authToken.create({ data: { userId: p.userId, purpose: FIRST_SIGNIN_PURPOSE, tokenHash: hashToken(`${p.userId}:${CODE}`), meta: "{}", expiresAt: new Date(Date.now() + 86_400_000) } });
     expect(await answered(p, CODE, refused(p))).toEqual(AS_A_WRONG_CODE);
+    expect(fieldNamed, "the field").toBe("none");
     await unchanged(p.userId);
   });
 

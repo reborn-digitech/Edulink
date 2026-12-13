@@ -7,8 +7,8 @@
  * the five tries on each code still bound guessing.
  *
  * TA-502 (Low, Functional): the door answered a password the rule refuses, after a right code, with 401 and no
- * field, and its contract let through passwords under the rule's ten. Now the contract's floor is ten and the
- * refusal is a 422 against the password, with the try given back.
+ * field, and its contract let through passwords under the rule's ten. Now the contract's floor is ten and, for a
+ * code that would have signed its person in, the refusal is a 422 against the password, with the try given back.
  *
  * Every row is one this suite makes (a stamped ZZ school, stamped @edulink.local handles) and removes.
  */
