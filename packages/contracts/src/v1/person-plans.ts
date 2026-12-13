@@ -204,7 +204,7 @@ export const operatorGrantSchema = z.object({
   created: count,
 });
 
-/** The most lines one grant may carry (R1.8). */
+/** The most lines one grant may carry. */
 export const GRANT_LIST_MAX = 100;
 /**
  * POST /api/v1/operator/entitlements/lines: a plan to people named by email address or phone number, one a line, at

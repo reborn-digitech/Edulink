@@ -61,7 +61,7 @@ describe("the sweeps' copy of the plan table", () => {
       ...state(["QUESTION_BANK", "JOB_BOARD"], ["STUDENT", "TEACHER"]),
       covered: new Map([["covered", new Set<PlanCode>(["STUDENT"])]]),
       // Both schools may enroll in both plans (decision 0012), so a lock there is the card, not the hidden state.
-      enrolment: new Map([
+      plansOpen: new Map([
         ["covered", new Set<PlanCode>(["STUDENT", "TEACHER"])],
         ["plain", new Set<PlanCode>(["STUDENT", "TEACHER"])],
       ]),

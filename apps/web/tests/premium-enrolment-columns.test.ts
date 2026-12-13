@@ -1,5 +1,5 @@
 /**
- * PREMIUM BY ENROLMENT, THE DATABASE (decision 0012; R1.1; prisma/migrations/20261205090000_premium_by_enrolment):
+ * PREMIUM BY ENROLMENT, THE DATABASE (decision 0012; prisma/migrations/20261205090000_premium_by_enrolment):
  * the CHECKs that hold a school's price for each plan and each purchase's pricing, the two switches' default, and the
  * offer's new default. Written in SQL, apart from the one file that writes these columns (src/lib/school-terms.ts: setSchoolPlansOpen, and at a restore takeOffPlanPricesAtRestore): what is held
  * here is the database's second line, which a writer's refusal must always answer first.

@@ -35,10 +35,10 @@ export type GateState = {
   /** Per school id, the plans its premium covers now (decision 0010; person-plans.ts schoolCover, contracts liveCover). */
   covered?: ReadonlyMap<string, ReadonlySet<PlanCode>>;
   /**
-   * Per school id, the plans people may enroll in there (decision 0012; person-plans.ts schoolEnrolment): the school's
+   * Per school id, the plans people may enroll in there (decision 0012; person-plans.ts plansOpenAt): the school's
    * two switches, a college's Teachers off. A school not named here is enabled for neither.
    */
-  enrolment?: ReadonlyMap<string, ReadonlySet<PlanCode>>;
+  plansOpen?: ReadonlyMap<string, ReadonlySet<PlanCode>>;
 };
 
 /**
@@ -62,7 +62,7 @@ export async function readGateState(db: PrismaClient, userIds: readonly string[]
   // plan lists today that the window names no row for, and a revoked row keeps its feature shut.
   const live = { validFrom: { lte: now }, validTo: { gt: now } };
   const select = { userId: true, feature: true, planCode: true, revokedAt: true } as const;
-  const [features, plans, rows, premium, enrolling] = await Promise.all([
+  const [features, plans, rows, premium, plansOpenRows] = await Promise.all([
     db.platformFeature.findMany({ select: { code: true, enabled: true } }),
     db.personPlan.findMany({ select: { code: true, active: true, features: true } }),
     // "everyone": the page sweep mints its actors as it goes, so it reads every live row (a small table) once.
@@ -89,7 +89,7 @@ export async function readGateState(db: PrismaClient, userIds: readonly string[]
     activePlans: new Set(plans.filter((p) => p.active && isPlan(p.code)).map((p) => p.code as PlanCode)),
     entitled,
     covered: new Map(premium.map((s) => [s.id, new Set<PlanCode>(liveCover({ kind: s.kind, premiumStudents: s.premiumStudents, premiumTeachers: s.premiumTeachers, status: s.subscriptionStatus, removed: s.removedAt !== null }))])),
-    enrolment: new Map(enrolling.map((s) => [s.id, new Set<PlanCode>([...(s.studentPlanOpen ? ["STUDENT" as const] : []), ...(s.teacherPlanOpen && !isCollegeKind(s.kind) ? ["TEACHER" as const] : [])])])),
+    plansOpen: new Map(plansOpenRows.map((s) => [s.id, new Set<PlanCode>([...(s.studentPlanOpen ? ["STUDENT" as const] : []), ...(s.teacherPlanOpen && !isCollegeKind(s.kind) ? ["TEACHER" as const] : [])])])),
   };
 }
 
@@ -115,7 +115,7 @@ export function accessFor(codes: readonly FeatureCode[], who: Who, s: GateState)
     if (!s.on.has(code)) continue;
     const plan = planNeeded(who.role, code);
     if (!plan || !s.activePlans.has(plan) || (who.schoolId && s.covered?.get(who.schoolId)?.has(plan)) || (who.userId !== null && s.entitled.get(who.userId)?.has(code))) return { state: "open" };
-    if (plan !== "EXPERT" && who.schoolId && !s.enrolment?.get(who.schoolId)?.has(plan)) hidden ??= code;
+    if (plan !== "EXPERT" && who.schoolId && !s.plansOpen?.get(who.schoolId)?.has(plan)) hidden ??= code;
     else locked ??= { feature: code, plan };
   }
   if (locked) return { state: "plan", ...locked };

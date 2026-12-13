@@ -267,7 +267,7 @@ describe("hidden at a school that is not enabled (decision 0012, decision 3)", (
       on: new Set(ALL),
       activePlans: new Set<PlanCode>(PERSON_PLANS),
       entitled: new Map(),
-      enrolment: new Map([
+      plansOpen: new Map([
         [ids.enabled, new Set<PlanCode>(["STUDENT", "TEACHER"])],
         [ids.suspended, new Set<PlanCode>(["STUDENT"])],
         [ids.college, new Set<PlanCode>(["STUDENT"])],

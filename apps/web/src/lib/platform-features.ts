@@ -126,7 +126,7 @@ export async function mayUseAny(codes: readonly FeatureCode[], who: WhoLike): Pr
  * What a person meets at a surface of `codes` (any of): "open"; "off" while every one is off for the platform; "plan" —
  * a feature is on but the person lacks its plan — naming the first such feature and its plan; or "hidden" — a feature is
  * on, the person lacks its plan, and their school is not enabled for it (decision 0012, decision 3), which every surface
- * answers as it answers "off". For a list the states rank open, then plan, then hidden, then off (the brief's choice).
+ * answers as it answers "off". For a list the states rank open, then plan, then hidden, then off.
  */
 export type FeatureAccess = { state: "open" } | { state: "off"; feature: FeatureCode } | { state: "plan"; feature: FeatureCode; plan: PlanCode } | { state: "hidden"; feature: FeatureCode };
 export async function accessTo(codes: readonly FeatureCode[], who: WhoLike): Promise<FeatureAccess> {

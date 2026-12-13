@@ -758,7 +758,9 @@ export const officeSubscriptionSchema = z.object({
    * Who may enroll in a plan at the school (decision 0012, point 25), for the office's one line: the school's switches, a
    * college's teachers null (a college's card names its students alone), and whether the sale for a child under eighteen
    * is still shut. Null until the first day people could buy is on record, so no office sees the line before the sale
-   * opens; absent from an older server. Never a price, and nothing of who has enrolled.
+   * opens; absent from an older server. Never a price, and nothing of who has enrolled. It is not the operator's
+   * `plansOpen` (schoolPlansOpenSchema, below), which carries the school's name, its kind and each plan's price there:
+   * this one holds the line's three facts alone.
    */
   plansOpen: z.object({ students: z.boolean(), teachers: z.boolean().nullable(), minorSaleShut: z.boolean() }).nullable().optional(),
 });

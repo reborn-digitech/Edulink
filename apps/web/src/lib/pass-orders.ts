@@ -645,7 +645,7 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
   if (!refundableAt(o, now)) return { ok: false, errorKey: "passes.refuseRefundLate", vars: { days: PASS_REFUND_DAYS } };
   const claimed = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    // The claim moves the holder's later windows up (R1.9), so it takes the holder's lock first, as every writer of
+    // The claim moves the holder's later windows up, so it takes the holder's lock first, as every writer of
     // those windows does (TA-415).
     await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id, status: "PAID" }, data: { status: "REFUNDED", refundedAt: now, refundedByUserId: ctx.user.id } });

@@ -105,7 +105,7 @@ type LinesAnswer = Awaited<ReturnType<typeof grantLinesAction>>;
 type ShownLine = Extract<LinesAnswer, { ok: true }>["lines"][number];
 
 /**
- * THE GRANT BY EMAIL ADDRESS OR PHONE NUMBER (R1.8): one line for one person, or a list of up to GRANT_LIST_MAX. The
+ * THE GRANT BY EMAIL ADDRESS OR PHONE NUMBER: one line for one person, or a list of up to GRANT_LIST_MAX. The
  * preview names whom each line finds, with their roles and schools, before anything is given; changing a line or a
  * choice sets the preview aside, so the plan is given only after a preview of what is sent. A number is sent in the
  * action's body and never put in the address.
@@ -223,7 +223,7 @@ export function GrantLinesForm() {
 type LookupAnswer = Extract<Awaited<ReturnType<typeof lookupPersonAction>>, { ok: true }>;
 
 /**
- * A person's entitlements by phone number (R1.8): looked up through an action, so the number is never in the address.
+ * A person's entitlements by phone number: looked up through an action, so the number is never in the address.
  * An email address is looked up as before, by the page's own form.
  */
 export function PhoneLookup() {

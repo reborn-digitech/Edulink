@@ -171,7 +171,7 @@ export default async function FeaturesPage({ searchParams }: { searchParams: Pro
                 {t("plans.lookupButton")}
               </Button>
             </form>
-            {/* A phone number is looked up through an action, never in the address (R1.8). */}
+            {/* A phone number is looked up through an action, never in the address. */}
             <PhoneLookup />
             {lookup && !lookup.person && <p className="text-sm text-fg-muted">{t("plans.lookupNobody")}</p>}
             {lookup?.person && (

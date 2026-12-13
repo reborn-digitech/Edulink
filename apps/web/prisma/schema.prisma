@@ -5767,7 +5767,7 @@ model GigSettings {
   invoicePrefix              String   @default("SG")
   /// PREMIUM BY ENROLMENT (decision 0012): the first day people could buy a Student or Teacher plan, written once by
   /// compare-and-set the first time the sale is found open on a deployed server with the real gateway; and the day
-  /// the operator opened the sale for a child under eighteen (null: shut). Both empty until release 3.
+  /// the operator opened the sale for a child under eighteen (null: shut). Each is null until its day comes.
   plansFirstOnSaleAt         DateTime?
   minorSaleOpenedAt          DateTime?
   /// The SAC and the GST rate a plan's invoice is drawn with; null keeps invoiceSacCode and gstPercent, as today.

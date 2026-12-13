@@ -195,7 +195,7 @@ export async function planLockFor(code: FeatureCode, who: { userId: string | nul
  * never stored. It reads the two switches and the school's kind alone, never its status, its recording, its terms or its
  * renewal (decision 7): a school is enabled or not whatever else stands.
  */
-export const schoolEnrolment = cache(async (schoolId: string): Promise<{ students: boolean; teachers: boolean }> => {
+export const plansOpenAt = cache(async (schoolId: string): Promise<{ students: boolean; teachers: boolean }> => {
   const s = await db.school.findUnique({ where: { id: schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } });
   if (!s) return { students: false, teachers: false };
   return { students: s.studentPlanOpen, teachers: s.teacherPlanOpen && !isCollegeKind(s.kind) };
@@ -205,7 +205,7 @@ export const schoolEnrolment = cache(async (schoolId: string): Promise<{ student
  * A plan this person lacks for a feature, and whether the feature is HIDDEN from them there (decision 0012, decision 3):
  * a STUDENT or TEACHER whose school is not enabled for their plan is answered as if the feature were not there, never
  * with the plan card or a price. The Expert plan has no school and is never hidden, and neither is anything for a
- * session that names no school, which is answered as before (the brief's choice).
+ * session that names no school, which is answered as before.
  */
 export type PlanLock = { plan: PlanCode; hidden: boolean };
 
@@ -218,7 +218,7 @@ export async function planLockStateFor(code: FeatureCode, who: { userId: string 
   const plan = await planLockFor(code, who);
   if (!plan) return null;
   if (plan === "EXPERT" || !who.schoolId) return { plan, hidden: false };
-  const open = await schoolEnrolment(who.schoolId);
+  const open = await plansOpenAt(who.schoolId);
   return { plan, hidden: plan === "STUDENT" ? !open.students : !open.teachers };
 }
 
@@ -518,7 +518,7 @@ async function placesOf(userId: string): Promise<GrantPlace[]> {
 }
 
 /**
- * THE GRANT BY EMAIL OR PHONE, TO ONE PERSON OR A LIST (R1.8, decision 0012 point 12): each line an email address
+ * THE GRANT BY EMAIL OR PHONE, TO ONE PERSON OR A LIST (decision 0012 point 12): each line an email address
  * or a phone number, at most GRANT_LIST_MAX. The preview names, for each line, the person found with their roles and
  * schools, or why the line gives nothing (no such account, not an address or a number, the same person again), and
  * writes nothing. The grant then gives each person found the plan as the email grant does: its own transaction, its
@@ -569,7 +569,7 @@ export async function listEntitlements(ctx: ActiveContext, email: string, now: D
 }
 
 /**
- * One person's entitlements found by an email address or a phone number (R1.8): a phone number is looked up by a
+ * One person's entitlements found by an email address or a phone number: a phone number is looked up by a
  * POST and never put in an address, so the console's lookup takes it here. `person` is null with the reason where
  * the line names nobody or is neither.
  */
@@ -686,8 +686,8 @@ type EntitlementClient = Pick<typeof db, "entitlement" | "personPlan" | "$queryR
 /**
  * One holder's windows of one plan are written one after the other (TA-415): a transaction-scoped lock on the person
  * and the plan, taken before the current end is read, so two passes settled together — or a grant beside a pass —
- * stack end to end instead of both starting at the same end. A refund's claim and its two put-backs take it too
- * (R1.9), since they move those windows; they pass the order's own plan code, which is why `plan` is a string.
+ * stack end to end instead of both starting at the same end. A refund's claim and its two put-backs take it too,
+ * since they move those windows; they pass the order's own plan code, which is why `plan` is a string.
  */
 export async function lockHolderPlan(tx: Pick<typeof db, "$queryRaw">, userId: string, plan: string): Promise<void> {
   await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${`plan-window:${userId}:${plan}`}))`;
@@ -756,7 +756,7 @@ function windowOf(rows: { validFrom: Date; validTo: Date }[]): { from: number; t
 }
 
 /**
- * A REFUND MOVES THE WAITING PLANS UP (R1.9; decision 0012 point 30). Called in the refund's claim, under the holder's
+ * A REFUND MOVES THE WAITING PLANS UP (decision 0012 point 30). Called in the refund's claim, under the holder's
  * lock: every unrevoked row of the holder's same plan that starts at or after the refunded purchase's end, bought or
  * given, moves earlier by the time the refunded purchase had left at `refundAt` (its whole length where it had not
  * started, what remained where it was running), its start and its end alike. So the first starts where the refunded
@@ -795,7 +795,7 @@ export async function moveUpAfterRefund(order: { id: string; userId: string; pla
  * the order's rows the refund ended at `revokedAt` open again, found by that instant as restorePassEntitlements finds
  * them. A Student or Teacher purchase is put after the holder's latest running plan of that kind, or at `now` where
  * none runs, for the time it had left at the refund (the time the plans behind it moved up by), its start and its end
- * written anew: clearing the revoke alone would lay it over what moved up (R1.9, decision 0012 point 30). An Expert
+ * written anew: clearing the revoke alone would lay it over what moved up (decision 0012 point 30). An Expert
  * purchase opens again as it was (point 16). Answers how many rows opened.
  */
 export async function putBackPassEntitlements(order: { id: string; userId: string; planCode: string }, revokedAt: Date, now: Date, client: EntitlementClient): Promise<number> {

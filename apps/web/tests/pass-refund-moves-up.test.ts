@@ -1,5 +1,5 @@
 /**
- * A REFUND MOVES WAITING PLANS UP (decision 0012 point 30; R1.9; src/lib/pass-orders.ts refundPassOrder and
+ * A REFUND MOVES WAITING PLANS UP (decision 0012 point 30; src/lib/pass-orders.ts refundPassOrder and
  * markPassRefundFailed, src/lib/person-plans.ts moveUpAfterRefund and putBackPassEntitlements).
  *
  * After the refund's claim, every later unrevoked Student or Teacher plan of the holder, bought or given, moves up by

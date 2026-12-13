@@ -9,7 +9,7 @@ import { db } from "./db";
  * null.
  *
  * Under the test runner a suite sets them through setPlanSaleDaysForTests, as the sale's prices are read, so that no suite
- * writes the stored row (the platform's own, on the database the owner tests by hand).
+ * writes the stored row (the platform's own row, which no suite may change).
  */
 export type PlanSaleDays = { firstOnSale: Date | null; minorSaleOpened: Date | null };
 

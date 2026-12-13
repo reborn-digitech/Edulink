@@ -1021,7 +1021,7 @@ export async function officeSubscription(ctx: ActiveContext, now: Date = new Dat
   const [row, offer, asked, saleDays] = await Promise.all([db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: TERMS_SELECT }), readOffer(), activePlans(), planSaleDays()]);
   const view = viewOf(row, offer, null, now, asked);
   // Who may enroll here (decision 0012, point 25): read only once the first day people could buy is on record.
-  const enrolling = saleDays.firstOnSale ? await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } }) : null;
+  const plansOpenHere = saleDays.firstOnSale ? await db.school.findUniqueOrThrow({ where: { id: ctx.schoolId }, select: { kind: true, studentPlanOpen: true, teacherPlanOpen: true } }) : null;
   return {
     termsSet: view.termsSet,
     subscriptionFigure: view.termsSet ? view.subscriptionFigure : null,
@@ -1033,7 +1033,7 @@ export async function officeSubscription(ctx: ActiveContext, now: Date = new Dat
     renewsOn: view.renewsOn,
     state: view.state,
     recording: { paused: row.recordingClosedAt !== null, since: row.recordingClosedAt?.toISOString() ?? null },
-    plansOpen: enrolling ? { students: enrolling.studentPlanOpen, teachers: isCollegeKind(enrolling.kind) ? null : enrolling.teacherPlanOpen, minorSaleShut: saleDays.minorSaleOpened === null } : null,
+    plansOpen: plansOpenHere ? { students: plansOpenHere.studentPlanOpen, teachers: isCollegeKind(plansOpenHere.kind) ? null : plansOpenHere.teacherPlanOpen, minorSaleShut: saleDays.minorSaleOpened === null } : null,
   };
 }
 

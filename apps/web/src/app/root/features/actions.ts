@@ -91,7 +91,7 @@ export async function setPlanAction(input: PlanInput): Promise<Result> {
 }
 
 /**
- * The grant by email address or phone number, to one person or a list (R1.8): the lines as typed, one a line. A
+ * The grant by email address or phone number, to one person or a list: the lines as typed, one a line. A
  * preview first, which names whom each line finds; then the grant. The numbers travel in this action's body, never in
  * an address.
  */
@@ -125,7 +125,7 @@ export async function grantLinesAction(input: { text: string; plan: string; mont
   }
 }
 
-/** One person's entitlements found by an email address or a phone number, the number in this action's body (R1.8). */
+/** One person's entitlements found by an email address or a phone number, the number in this action's body. */
 export async function lookupPersonAction(identifier: string): Promise<
   | { ok: true; person: { name: string; email: string | null } | null; nobody: string | null; entitlements: { id: string; feature: string; plan: string | null; window: string; note: string | null; state: string; live: boolean; open: boolean }[] }
   | { ok: false; error: string }

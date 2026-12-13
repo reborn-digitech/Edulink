@@ -567,7 +567,7 @@ export function notCountedLine(f: Fmt, totals: { notCounted: { notSet: number; n
 /**
  * What a save of a school's enrolment would leave, in plain words (decision 0012, decisions 2 and 6): the school and who may then enroll there,
  * what each plan open to them costs a person there for a month and for a year before GST, and that nobody is told. In
- * this release nobody is: the first day people can buy changes that (R3.6).
+ * this release nobody is: the first day people can buy changes that.
  */
 export function plansOpenSentence(f: Fmt, e: SchoolPlansOpen): string {
   const school = e.name;

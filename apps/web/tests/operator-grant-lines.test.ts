@@ -1,6 +1,6 @@
 /**
  * The operator gives a plan by phone number as well as by email address, and to a list of people at once (decision
- * 0012, point 12; R1.8): a preview names whom each line finds, with their roles and schools, before anything is
+ * 0012, point 12): a preview names whom each line finds, with their roles and schools, before anything is
  * given; each person found is then given the plan as the email grant gives it, with an audit row of their own that
  * says how they were found and never the address or the number; a phone number is looked up through a body, never
  * an address.
