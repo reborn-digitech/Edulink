@@ -18,6 +18,8 @@ import { issueFirstSignIn, issueOfficeReset } from "@/lib/first-signin";
 import { setStaffRecord, type StaffRecordInput } from "@/lib/staff-records";
 import { cancelScheduledDeparture, undoDeparture } from "@/lib/school-record";
 import { setMemberBirthdate } from "@/lib/birthdate";
+import { getT } from "@/lib/i18n/server";
+import { refusalText } from "@/lib/i18n/refusal";
 import { correctLegalName } from "@/lib/legal-name";
 import { setDuties } from "@/lib/duties";
 import { RuleRefusal } from "@/lib/rule-refusal";
@@ -229,6 +231,11 @@ export async function setBirthdateAction(membershipId: string, dateKey: string):
   try {
     const ctx = await requireApiRole("ADMIN");
     const result = await setMemberBirthdate(ctx, membershipId, dateKey.trim() === "" ? null : dateKey);
+    // Past the office's count for a day the refusal carries how long to wait. The panel is handed that sentence with
+    // the wait filled in: drawn from the key alone, the sentence would keep its placeholder.
+    if (!result.ok && result.retryAfterSeconds !== undefined) {
+      return { ok: false, error: refusalText(await getT(), { errorKey: result.errorKey, retryAfterSeconds: result.retryAfterSeconds }) };
+    }
     if (!result.ok) return { ok: false, errorKey: result.errorKey };
     revalidatePath("/admin/people");
     revalidatePath("/admin/calendar");

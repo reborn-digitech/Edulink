@@ -517,3 +517,6 @@ export const APPLICATION_TRIES = { limit: 20, windowMs: 60 * 60_000 };
  * stops the disk filling at one file each.
  */
 export const UPLOAD_BYTES_DAILY = { limit: 500 * 1024 * 1024, windowMs: 24 * 60 * 60_000 };
+
+/** Saves that change one person's date of birth, by one member of a school's office, in a day (lib/birthdate.ts). */
+export const OFFICE_BIRTHDATE_SAVES = { limit: 6, windowMs: 24 * 60 * 60_000 };

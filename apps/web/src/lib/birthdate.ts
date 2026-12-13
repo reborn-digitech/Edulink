@@ -15,6 +15,7 @@ import { ownerRoleProblem, readRoleFlags } from "./db-role-check";
 import { countsUnderEighteen, markOfDate, storedMarkFollows, undatedMarksChecked } from "./under-eighteen";
 import { birthdateNotOnRecord } from "./birthdate-not-on-record";
 import { accountsJoinedInto, writeUnlessJoinedSince } from "./joined-since";
+import { consume, OFFICE_BIRTHDATE_SAVES } from "./rate-limit";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -55,7 +56,8 @@ import type { TranslationKey } from "./i18n/dictionary";
  * not the same nothing is written and the save is asked again.
  */
 
-export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey };
+/** A save's answer. The office's refusal past its count for a day also carries how long until a save is taken again. */
+export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey; retryAfterSeconds?: number };
 
 /**
  * A typed date of birth, as the office's writer, the person's own and the invitation's read it: blank is none; otherwise a
@@ -110,6 +112,12 @@ export async function setMemberBirthdate(
   // answer of this writer, and before anything is written.
   const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
   if (unchecked) return { ok: false, errorKey: unchecked };
+  // One member of the office changes one person's date of birth only so many times in a day (OFFICE_BIRTHDATE_SAVES,
+  // rate-limit.ts). Counted here, after every answer above, so only for a save that is about to write: a save of the
+  // date on file and a refused save are not counted. Past the count nothing is written, logged or told, and the
+  // answer carries how long until a save is taken again.
+  const taken = await consume(`birthdate-set:${ctx.user.id}:${member.userId}`, OFFICE_BIRTHDATE_SAVES.limit, OFFICE_BIRTHDATE_SAVES.windowMs);
+  if (!taken.allowed) return { ok: false, errorKey: "refusal.tooManyRetry", retryAfterSeconds: taken.retryAfterSeconds };
 
   // The mark stored on the account is stated with the date, by the rule (under-eighteen.ts): from a date written, the
   // rule's first line; where the date is cleared, the rule's answer for the person with no date of birth on record,
