@@ -39,6 +39,22 @@ export async function studiesAtAnotherSchool({ userId, schoolId }: { userId: str
 }
 
 /**
+ * THE SCHOOL OR COLLEGE WHERE THE ACCOUNT STUDIES NOW: the school of its place of role STUDENT that has not been left,
+ * on the roll or paused, as isStudentAnywhere above reads a student's place; of two, the one joined last; null where
+ * there is none.
+ *
+ * Read under the account's own binding (forUser), and for the same reason it refuses to be asked from inside a
+ * $tenantTransaction's work.
+ */
+export async function schoolOfStudy(userId: string): Promise<string | null> {
+  if (isInTenantTransaction()) throw new Error("schoolOfStudy: asked from inside a tenant transaction's work, where its read would run with nothing bound");
+  const place = await forUser(userId, () =>
+    db.membership.findFirst({ where: { userId, role: "STUDENT", leftAt: null, status: { in: ["ACTIVE", "SUSPENDED"] } }, orderBy: [{ joinedAt: "desc" }, { id: "desc" }], select: { schoolId: true } }),
+  );
+  return place?.schoolId ?? null;
+}
+
+/**
  * THE ROWS OF A PAGE OF A SCHOOL'S PEOPLE LIST ON WHICH ITS OFFICE DOES NOT ADD, CHANGE OR CLEAR A DATE OF BIRTH (clause
  * (h)): the ids of the former pupils' rows, not left and not removed, whose person is a student at another school or
  * college now. One read for each former pupil's row, not left and not removed, one after another, each under that

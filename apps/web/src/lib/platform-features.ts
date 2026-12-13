@@ -4,10 +4,11 @@ import { PLATFORM_FEATURES, type FeatureCode, type OperatorFeature, type PlanCod
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError, FeatureHiddenError, FeatureOffError, PlanRequiredError } from "./access-error";
-import { forTenant } from "./tenant-context";
+import { forSchool, forTenant } from "./tenant-context";
 import type { ActiveContext } from "./session";
 import type { Role } from "./constants";
 import { planLockFor, planLockStateFor, type PlanLock } from "./person-plans";
+import { schoolOfStudy } from "./student-place";
 
 export { PLATFORM_FEATURES, type FeatureCode };
 
@@ -219,12 +220,21 @@ export async function childLock(code: FeatureCode, studentMembershipId: string):
  * …and what the guardian meets for it: the plan the child lacks, and whether the feature is hidden from the child at
  * the CHILD's school, which decides (decision 0012, decision 3), never the guardian's own context. Every reader of the
  * child's lock reads this: a hidden child's practice is answered as a feature that is not there, never with the card.
+ * The CHILD's school is the school of the place named while that place stands; once the child has left it, the school
+ * where the child studies now (schoolOfStudy, student-place.ts), and no school where the child studies nowhere.
  */
 export async function childLockState(code: FeatureCode, studentMembershipId: string): Promise<PlanLock | null> {
-  const m = await db.membership.findUnique({ where: { id: studentMembershipId }, select: { userId: true, schoolId: true } });
+  const m = await db.membership.findUnique({ where: { id: studentMembershipId }, select: { userId: true, schoolId: true, leftAt: true } });
   if (!m) return null;
-  // The child's school's premium covers the child (decision 0010; 0006:27 as amended).
-  return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: m.schoolId });
+  // A place that stands is judged at its own school, whose premium covers the child
+  // (decision 0010; 0006:27 as amended).
+  if (m.leftAt === null) return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: m.schoolId });
+  // A place the child has left: the school where the child studies now decides, read under that school's own binding;
+  // a child who studies nowhere is judged at no school, so no school's premium covers them and nothing is hidden.
+  const now = await schoolOfStudy(m.userId);
+  if (now === null) return planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: null });
+  // The judging there runs with that school bound and no person.
+  return forSchool(now, () => planLockStateFor(code, { userId: m.userId, role: "STUDENT", schoolId: now }));
 }
 /** Throws for a child's feature: FeatureOffError while it is off, FeatureHiddenError (404 FEATURE_OFF, never 402) while it is hidden from the child, PlanRequiredError while the child lacks its plan. */
 export async function assertChildMayUse(code: FeatureCode, studentMembershipId: string): Promise<void> {
