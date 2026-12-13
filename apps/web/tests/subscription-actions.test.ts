@@ -369,7 +369,7 @@ describe("who may enroll (decision 0012, decision 6): the card's and the Schools
   const openOf = (key: string) => db.school.findUniqueOrThrow({ where: { id: school[key]! }, select: { studentPlanOpen: true, teacherPlanOpen: true, studentPlanDiscountBps: true } });
 
   beforeAll(async () => {
-    // Our prices from the seam the writer reads under the test runner: no suite saves the platform's plan rows.
+    // Our prices from the seam the writer reads under the test runner: no suite saves our Student or Teacher price.
     setOurPlanPricesForTests({ STUDENT: { monthPaise: 9_900, yearPaise: 99_900 }, TEACHER: { monthPaise: 19_900, yearPaise: 199_900 } });
     await makeSchool("Enrol", { studentPlanDiscountBps: 5_000 }, null);
     await makeSchool("EnrolCollege", { kind: "COLLEGE" }, null);

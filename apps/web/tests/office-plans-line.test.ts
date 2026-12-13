@@ -7,7 +7,7 @@
  * as it was. A school that is not a college and is enabled for its students alone names them alone, as a college does,
  * and its answer says that its teachers may not enroll, where a college's says nothing of its teachers.
  *
- * The two days are read through the suite's seam (setPlanSaleDaysForTests); no suite writes the platform's settings row.
+ * The two days are read through the suite's seam (setPlanSaleDaysForTests); no suite writes them on the settings row.
  * On ZZ schools and an office person of this suite's own, removed after.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";

@@ -9,7 +9,7 @@
  * too; a school's price is judged again under the plan's lock (src/lib/plan-price-lock.ts), against our price as it
  * then stands, and the save's answer is drawn with that price; so is a removed school's at its restore (its other
  * cases are in tests/restore-plan-price.test.ts).
- * Our plan prices are the platform's own rows, which no suite may change: no suite saves them. The writer
+ * Our Student and Teacher prices are the platform's own rows: no suite saves them. The writer
  * reads ours from the suite's seam (setOurPlanPricesForTests), and setPersonPlan is asked through its preview alone,
  * which writes nothing, its schools limited to the suite's own by a scope.
  *
