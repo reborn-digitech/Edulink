@@ -14,6 +14,7 @@ import { adultCutoff } from "./adulthood";
 import { ownerRoleProblem, readRoleFlags } from "./db-role-check";
 import { countsUnderEighteen, markOfDate, storedMarkFollows, undatedMarksChecked } from "./under-eighteen";
 import { birthdateNotOnRecord } from "./birthdate-not-on-record";
+import { accountsJoinedInto, writeUnlessJoinedSince } from "./joined-since";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -47,7 +48,11 @@ import type { TranslationKey } from "./i18n/dictionary";
  * Each of the two writes its date only onto an account that has not been
  * joined into another (account-merge.ts): the condition stands in the
  * statement itself, and where it touches no row nothing is written and the
- * save is asked again.
+ * save is asked again. And only where no account has been joined into it
+ * since the writer began to ask whether the date may be written
+ * (joined-since.ts): the accounts joined into it are read before the first
+ * answer and again in the statement's own transaction, and where they are
+ * not the same nothing is written and the save is asked again.
  */
 
 export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey };
@@ -87,6 +92,8 @@ export async function setMemberBirthdate(
   const before = member.user.birthdate?.toISOString().slice(0, 10) ?? null;
   const after = parsed.date?.toISOString().slice(0, 10) ?? null;
   if (before === after) return { ok: true };
+  // The accounts joined into the member's account, read before the first of the answers below (joined-since.ts).
+  const joinedBefore = await accountsJoinedInto(member.userId);
   // No writer sets a person's own date of birth where they are a student anywhere (decision 0012's amendment to point
   // 32, clause (b)): this writer neither, where the place is the acting member's own, whichever place of theirs at the
   // school it is. Asked after the answer to a save of the date on file, and before the limit below.
@@ -108,12 +115,14 @@ export async function setMemberBirthdate(
   // rule's first line; where the date is cleared, the rule's answer for the person with no date of birth on record,
   // read before the statement. The writer of the mark is called after this event's row all the same.
   const mark = parsed.date ? markOfDate(parsed.date) : await countsUnderEighteen({ id: member.userId, birthdate: null, isMinor: member.user.isMinor });
-  // The date is written only onto an account that has not been joined into another (account-merge.ts): the condition
-  // stands in the statement itself, which the database reads again where the statement has waited for the account's
-  // row. Where it touches no row nothing is written, here or below, and the office is asked to try again; a save made
-  // again reads the place as it then stands and asks every answer above afresh.
-  const written = await db.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { birthdate: parsed.date, isMinor: mark } });
-  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
+  // The date is written only onto an account that has not been joined into another (the statement's own condition),
+  // and only where no account has been joined into it since the reading above (joined-since.ts). Otherwise nothing is
+  // written, here or below, and the office is asked to try again; a save made again reads the place as it then stands
+  // and asks every answer above afresh.
+  const outcome = await writeUnlessJoinedSince(member.userId, joinedBefore, (tx) =>
+    tx.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { birthdate: parsed.date, isMinor: mark } }),
+  );
+  if (outcome !== "written") return { ok: false, errorKey: "common.tryAgain" };
 
   await audit({
     schoolId: ctx.schoolId,
@@ -327,6 +336,8 @@ export async function tellTypedBirthdateNotKept(input: { userId: string; schoolI
 
 /** A person sets their own date of birth, within the rule above: refused by the gate before anything is written. */
 export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Promise<BirthdateResult> {
+  // Read first, before the gate asks anything: the accounts joined into the person's account (joined-since.ts).
+  const joinedBefore = await accountsJoinedInto(ctx.user.id);
   const gate = await mayEditOwnBirthdate(ctx);
   if (!gate.editable) return { ok: false, errorKey: ownBirthdateRefusal(gate.lock ?? { reason: "STUDENT", college: ctx.schoolId ? await collegeForm(ctx.schoolId) : false, afterCheck: false }) };
   const parsed = checkBirthdate(dateKey);
@@ -338,16 +349,20 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
   const after = parsed.date.toISOString().slice(0, 10);
   if (before === after) return { ok: true };
 
-  // Only onto an account that has not been joined into another, as the office's writer above: where the statement
-  // touches no row nothing is written and the person is asked to try again.
-  const written = await db.user.updateMany({
-    where: { id: current.id, mergedIntoUserId: null },
-    data: {
-      birthdate: parsed.date,
-      isMinor: markOfDate(parsed.date),
-    },
-  });
-  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
+  // As the office's writer above: only onto an account that has not been joined into another, and only where no
+  // account has been joined into it since the reading before the gate. Otherwise nothing is written and the person is
+  // asked to try again.
+  const mark = markOfDate(parsed.date);
+  const outcome = await writeUnlessJoinedSince(current.id, joinedBefore, (tx) =>
+    tx.user.updateMany({
+      where: { id: current.id, mergedIntoUserId: null },
+      data: {
+        birthdate: parsed.date,
+        isMinor: mark,
+      },
+    }),
+  );
+  if (outcome !== "written") return { ok: false, errorKey: "common.tryAgain" };
   await audit({
     schoolId: ctx.schoolId,
     actorUserId: ctx.user.id,

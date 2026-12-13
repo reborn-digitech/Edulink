@@ -13,6 +13,10 @@
  * in its own file. In the listed files, an update that names one of the three is an updateMany whose where holds that
  * the account has not been joined into another; the invitation's acceptance instead takes the account's row and reads
  * that under the lock before it writes.
+ * In birthdate.ts and legal-name.ts such an update is the statement handed to writeUnlessJoinedSince
+ * (src/lib/joined-since.ts), and the accounts joined into the account are read before the first of the writer's
+ * answers; the invitation's acceptance reads them before its two questions on a typed date and again under the
+ * account's lock.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -54,6 +58,27 @@ const WHERE_SPREADS: Record<string, string> = {
   "src/lib/pen.ts assignPen ...condition": "the PEN the account must hold when the number is written, where the caller names one",
 };
 
+/**
+ * The files that write a date of birth or a legal name onto an account that exists: the two writers' own, and the
+ * invitation's.
+ */
+const JOINED_FILES = new Set(["src/lib/birthdate.ts", "src/lib/legal-name.ts", "src/app/invite/[token]/actions.ts"]);
+/** The reading of the accounts joined into an account, and what a writer hands its statement to (joined-since.ts). */
+const JOINED_READING = "accountsJoinedInto";
+const JOINED_HELPER = "writeUnlessJoinedSince";
+/** A writer's answers, by the functions that give them; and the acceptance's two questions on a typed date. */
+const ANSWERS = new Set(["mayEditOwnBirthdate", "isStudentAnywhere", "studiesAtAnotherSchool", "uncheckedSchoolRefusal", "countsUnderEighteen"]);
+const QUESTIONS = new Set(["isStudentAnywhere", "uncheckedSchoolLimitHolds"]);
+/** What a writer may call before its reading, each with its reason: a call of any other name there is refused. */
+const BEFORE_THE_READING: Record<string, string> = {
+  checkBirthdate: "the parse of a typed date",
+  safeParse: "the parse of a correction's reason",
+  cleanLegalName: "the parse of a typed name",
+  findFirst: "the member's read",
+  toISOString: "a date as its day, for the answer to a save of the date on file",
+  slice: "a date as its day, for the answer to a save of the date on file",
+};
+
 /** User's relation fields on every model, read from the schema: a write through one of them is a write of User. */
 const USER_RELATIONS = new Set(
   [...readFileSync(join(process.cwd(), "prisma/schema.prisma"), "utf8").matchAll(/^\s+(\w+)\s+User(?:\[\]|\?)?(?:\s|$)/gm)].map((m) => m[1]!),
@@ -71,6 +96,8 @@ function sourceFiles(dir: string): string[] {
 
 type Finding = { file: string; line: number; text: string };
 type Call = { file: string; name: string; fn: string | null };
+/** A call in a file of JOINED_FILES: its place, its arguments as written, and the const its result is given to. */
+type Named = Call & { pos: number; args: string[]; boundTo: string | null };
 /** The name of the function a node stands in: a declared function, a method, or an arrow or function expression given to a variable. */
 function enclosing(node: ts.Node): string | null {
   for (let p = node.parent; p; p = p.parent) {
@@ -85,9 +112,10 @@ type Where = { literal: boolean; id: boolean; notJoined: boolean; spreads: strin
 const NO_WHERE: Where = { literal: false, id: false, notJoined: false, spreads: [] };
 /**
  * An update of User: the facts its data names, what of its data the rule cannot read, its verb, whether it is nested
- * in another model's write, its function, its place in the file, and its where.
+ * in another model's write, its function, its place in the file, and its where; and, where it is the statement handed
+ * to writeUnlessJoinedSince, the reading handed with it, as that call's second argument is written.
  */
-type Write = Finding & { facts: string[]; unread: string[]; verb: string; nested: boolean; fn: string | null; pos: number; where: Where };
+type Write = Finding & { facts: string[]; unread: string[]; verb: string; nested: boolean; fn: string | null; pos: number; where: Where; handed: string | null };
 /** A place in a function: a raw statement that takes an account's row, or a read of whether an account was joined. */
 type Spot = { file: string; fn: string | null; pos: number };
 
@@ -100,7 +128,7 @@ function keyName(name: ts.PropertyName | undefined): string | null {
 }
 
 /** Reads one file: its updates of User, with the facts each names and what the rule could not read, and its raw updates. */
-function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; locks: Spot[]; joinedReads: Spot[] } {
+function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; locks: Spot[]; joinedReads: Spot[]; named: Named[] } {
   const file = relative(ROOT, path);
   const sf = ts.createSourceFile(file, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const at = (node: ts.Node): Finding => ({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: node.getText().replace(/\s+/g, " ").slice(0, 100) });
@@ -147,6 +175,18 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; l
   const calls: Call[] = [];
   const locks: Spot[] = [];
   const joinedReads: Spot[] = [];
+  const named: Named[] = [];
+  // Where an update is the statement handed to writeUnlessJoinedSince, the body of that call's third argument: the
+  // call's second argument as written, the reading handed with it.
+  const handedTo = (node: ts.Node): string | null => {
+    for (let p = node.parent; p; p = p.parent) {
+      if (ts.isCallExpression(p) && ts.isIdentifier(p.expression) && p.expression.text === JOINED_HELPER) {
+        const [, reading, statement] = p.arguments;
+        return reading && statement && ts.isArrowFunction(statement) && statement.body === node ? reading.getText() : null;
+      }
+    }
+    return null;
+  };
   // A write of User nested in another model's write, through one of User's relation fields: its `update` (its own
   // `data`, or the object itself) or its `upsert` (its `create` and `update`), each read as an update of User's data.
   const nested = (obj: ts.ObjectLiteralExpression, seen = new Set<ts.Node>()) => {
@@ -174,7 +214,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; l
               else unread.push(`its nested ${verb}'s ${part} is ${d.initializer.getText().replace(/\s+/g, " ").slice(0, 60)}`);
             }
           }
-          writes.push({ ...at(q), facts: [...new Set(keys.filter((x) => FACTS.has(x)))], unread, verb, nested: true, fn: enclosing(q), pos: q.getStart(), where: NO_WHERE });
+          writes.push({ ...at(q), facts: [...new Set(keys.filter((x) => FACTS.has(x)))], unread, verb, nested: true, fn: enclosing(q), pos: q.getStart(), where: NO_WHERE, handed: null });
         }
       }
       nested(p.initializer, seen);
@@ -186,6 +226,16 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; l
       const callee = n.expression;
       const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : null;
       if (name === "assignPen" || (name && LIMIT_CALLS.has(name))) calls.push({ file, name, fn: enclosing(n) });
+    }
+    // In the files named in JOINED_FILES, every call: its name, function, place and arguments, and the const its result
+    // is given to, through an await or without one.
+    if (JOINED_FILES.has(file) && ts.isCallExpression(n)) {
+      const callee = n.expression;
+      const name = ts.isIdentifier(callee) ? callee.text : ts.isPropertyAccessExpression(callee) ? callee.name.text : null;
+      const value = ts.isAwaitExpression(n.parent) ? n.parent : n;
+      const decl = value.parent;
+      const isConst = ts.isVariableDeclaration(decl) && decl.initializer === value && ts.isIdentifier(decl.name) && ts.isVariableDeclarationList(decl.parent) && (decl.parent.flags & ts.NodeFlags.Const) !== 0;
+      if (name) named.push({ file, name, fn: enclosing(n), pos: n.getStart(), args: n.arguments.map((a) => a.getText()), boundTo: isConst && ts.isVariableDeclaration(decl) && ts.isIdentifier(decl.name) ? decl.name.text : null });
     }
     // Another model's write, whose data may hold a nested write of User.
     if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && ["create", "createMany", "update", "updateMany", "upsert"].includes(n.expression.name.text)) {
@@ -215,7 +265,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; l
         }
         if (arg.properties.some((p) => ts.isSpreadAssignment(p) || ts.isShorthandPropertyAssignment(p))) unread.push("its argument spreads or names its parts by shorthand");
       }
-      writes.push({ ...at(n), facts: [...new Set(keys.filter((k) => FACTS.has(k)))], unread, verb: n.expression.name.text, nested: false, fn: enclosing(n), pos: n.getStart(), where: whereOf(arg) });
+      writes.push({ ...at(n), facts: [...new Set(keys.filter((k) => FACTS.has(k)))], unread, verb: n.expression.name.text, nested: false, fn: enclosing(n), pos: n.getStart(), where: whereOf(arg), handed: handedTo(n) });
     }
     // A raw statement: the text of a tagged template or of a string handed to a $…Raw call.
     const rawText =
@@ -229,7 +279,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; l
     if (rawText && /\bFROM\s+"User"[\s\S]*\bFOR NO KEY UPDATE\b/i.test(rawText)) locks.push({ file, fn: enclosing(n), pos: n.getStart() });
     if (ts.isPropertyAccessExpression(n) && n.name.text === "mergedIntoUserId") joinedReads.push({ file, fn: enclosing(n), pos: n.getStart() });
   }
-  return { writes, raw, calls, locks, joinedReads };
+  return { writes, raw, calls, locks, joinedReads, named };
 }
 
 const files = sourceFiles(join(ROOT, "src"));
@@ -239,6 +289,7 @@ const raws = read_.flatMap((r) => r.raw);
 const calls = read_.flatMap((r) => r.calls);
 const locks = read_.flatMap((r) => r.locks);
 const joinedReads = read_.flatMap((r) => r.joinedReads);
+const named = read_.flatMap((r) => r.named);
 
 describe("who writes a person's date of birth, legal name and PEN (decision 0013, rule 1)", () => {
   it("the rule reads what it holds: it finds the writes of the date of birth and of the legal name in their writers' files", () => {
@@ -301,5 +352,54 @@ describe("who writes a person's date of birth, legal name and PEN (decision 0013
     const readUnderIt = Math.min(...joinedReads.filter((spot) => spot.file === INVITATION && spot.fn === INVITATION_WRITER && spot.pos > lock).map((spot) => spot.pos));
     const outOfPlace = invited.filter((w) => !(w.fn === INVITATION_WRITER && w.pos > readUnderIt)).map(place);
     expect([invited.length, outOfPlace.length], `the invitation's such updates, and those not after its lock and its read: ${outOfPlace.join(", ")}`).toEqual([2, 0]);
+  });
+
+  it("in the files that write a date of birth or a legal name onto an account that exists, each such update is the statement handed to writeUnlessJoinedSince, and the accounts joined into the account are read before the first of the writer's answers; the invitation's acceptance reads them before its two questions on a typed date and again under the account's lock, before it writes", () => {
+    const place = (w: Write) => `${w.file}:${w.line}`;
+    const naming = writes.filter((w) => w.file !== INVITATION && JOINED_FILES.has(w.file) && w.facts.some((fact) => fact === "birthdate" || fact === "name"));
+    // The clause reads what it holds: the three writers' updates, each in its function.
+    expect(naming.map((w) => String(w.fn)).sort(), "the functions whose update names a date of birth or a legal name").toEqual(["correctLegalName", "setMemberBirthdate", "setOwnBirthdate"]);
+    // Each such update is the statement handed to the helper.
+    const notHanded = naming.filter((w) => w.handed === null).map(place);
+    expect(notHanded.length, `not the statement handed to ${JOINED_HELPER}: ${notHanded.join(", ")}`).toBe(0);
+    // In its function the accounts joined into the account are read once; the reading is given to a const, which is the
+    // one handed to the helper; and it stands before each of the function's answers, by its place in the source.
+    const inFn = (w: Write) => named.filter((c) => c.file === w.file && c.fn === w.fn);
+    const misread = naming
+      .filter((w) => {
+        const readings = inFn(w).filter((c) => c.name === JOINED_READING);
+        const answers = inFn(w).filter((c) => ANSWERS.has(c.name));
+        const [reading] = readings;
+        return !(readings.length === 1 && reading && reading.boundTo !== null && reading.boundTo === w.handed && answers.length > 0 && answers.every((c) => c.pos > reading.pos));
+      })
+      .map((w) => String(w.fn));
+    expect(misread.length, `not one reading, given to a const, before the first answer and handed to the helper: ${misread.join(", ")}`).toBe(0);
+    // Before its reading a writer calls nothing but what BEFORE_THE_READING names with its reason.
+    const early = naming.flatMap((w) => {
+      const reading = inFn(w).find((c) => c.name === JOINED_READING);
+      return inFn(w)
+        .filter((c) => reading && c.pos < reading.pos && !(c.name in BEFORE_THE_READING))
+        .map((c) => `${w.fn} ${c.name}`);
+    });
+    expect(early.length, `called before the reading: ${early.join(", ")}`).toBe(0);
+    // The invitation's acceptance: two readings, the first before the first of its two questions on a typed date, the
+    // second handed the transaction's client after the lock of the account's row and the read under it, and before
+    // its updates.
+    const inAcceptance = named.filter((c) => c.file === INVITATION && c.fn === INVITATION_WRITER);
+    const readings = inAcceptance.filter((c) => c.name === JOINED_READING).sort((a, b) => a.pos - b.pos);
+    const questions = inAcceptance.filter((c) => QUESTIONS.has(c.name)).map((c) => c.pos);
+    const lock = Math.min(...locks.filter((spot) => spot.file === INVITATION && spot.fn === INVITATION_WRITER).map((spot) => spot.pos));
+    const readUnderIt = Math.min(...joinedReads.filter((spot) => spot.file === INVITATION && spot.fn === INVITATION_WRITER && spot.pos > lock).map((spot) => spot.pos));
+    const updates = writes.filter((w) => w.file === INVITATION && (w.facts.length > 0 || w.unread.length > 0)).map((w) => w.pos);
+    const [first, second] = readings;
+    const amiss =
+      readings.length !== 2 || !first || !second
+        ? ["not two"]
+        : [
+            ...(questions.length === 2 && first.pos < Math.min(...questions) ? [] : ["the first not before the two questions"]),
+            ...(second.pos > readUnderIt && updates.length === 2 && second.pos < Math.min(...updates) ? [] : ["the second not under the lock and before the writes"]),
+            ...(second.args[1] === "tx" ? [] : ["the second not handed the transaction's client"]),
+          ];
+    expect(amiss.length, `the invitation's two readings: ${amiss.join("; ")}`).toBe(0);
   });
 });

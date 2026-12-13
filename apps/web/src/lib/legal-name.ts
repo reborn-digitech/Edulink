@@ -5,6 +5,7 @@ import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { uncheckedSchoolRefusal } from "./unchecked-school";
+import { accountsJoinedInto, writeUnlessJoinedSince } from "./joined-since";
 import type { ActiveContext } from "./session";
 import type { TranslationKey } from "./i18n/dictionary";
 
@@ -37,7 +38,9 @@ import type { TranslationKey } from "./i18n/dictionary";
  * ONLY ONTO AN ACCOUNT THAT HAS NOT BEEN JOINED INTO ANOTHER
  * (account-merge.ts). The condition stands in the statement itself; where it
  * touches no row nothing is written, nobody is told, and the office is asked
- * to try again.
+ * to try again. AND ONLY WHERE NO ACCOUNT HAS BEEN JOINED INTO IT SINCE THE
+ * CORRECTION BEGAN TO BE ASKED (joined-since.ts): otherwise nothing is
+ * written, nobody is told, and the office is asked to try again.
  */
 
 export type LegalNameResult = { ok: true; changed: boolean } | { ok: false; errorKey: TranslationKey };
@@ -66,16 +69,18 @@ export async function correctLegalName(ctx: ActiveContext, membershipId: string,
   });
   if (!member) return { ok: false, errorKey: "refusal.notAMemberHere" };
   if (member.user.name === name) return { ok: true, changed: false };
+  // The accounts joined into the member's account, read before the first of the answers below (joined-since.ts).
+  const joinedBefore = await accountsJoinedInto(member.userId);
   // A school the operator has not checked does not correct the legal name of a person who is or was at another school or
   // college here, or who has a child at one (decision 0013, rule 1). Asked last, before anything is written.
   const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
   if (unchecked) return { ok: false, errorKey: unchecked };
 
-  // The name is written only onto an account that has not been joined into another (account-merge.ts), by a condition
-  // in the statement itself, as a date of birth is (birthdate.ts). Where it touches no row nothing is written, here or
-  // below, and the office is asked to try again.
-  const written = await db.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { name } });
-  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
+  // The name is written as a date of birth is (birthdate.ts): only onto an account that has not been joined into
+  // another, and only where no account has been joined into it since the reading above. Otherwise nothing is written,
+  // here or below, and the office is asked to try again.
+  const outcome = await writeUnlessJoinedSince(member.userId, joinedBefore, (tx) => tx.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { name } }));
+  if (outcome !== "written") return { ok: false, errorKey: "common.tryAgain" };
   await audit({
     schoolId: ctx.schoolId,
     actorUserId: ctx.user.id,

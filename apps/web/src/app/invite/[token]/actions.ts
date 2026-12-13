@@ -14,6 +14,7 @@ import { markOfDate, markOfNewAccount, storedMarkFollows } from "@/lib/under-eig
 import { checkBirthdate, tellTypedBirthdateNotKept } from "@/lib/birthdate";
 import { isStudentAnywhere } from "@/lib/student-place";
 import { uncheckedSchoolLimitHolds } from "@/lib/unchecked-school";
+import { accountsJoinedInto, sameAccounts } from "@/lib/joined-since";
 import { writeJson } from "@/lib/json";
 import { ROLE_HOME, type Role } from "@/lib/constants";
 import { consumeByCaller, retryHintKey, INVITE_ACCEPTS } from "@/lib/rate-limit";
@@ -239,8 +240,11 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
   // transaction, of the account found at the address above: each question binds itself, and neither can be asked
   // inside the transaction. Where both hold, the first is the reason given.
   let notKept: "STUDENT" | "SCHOOL_NOT_CHECKED" | null = null;
+  // The accounts joined into that account, read before the first of the two questions (joined-since.ts).
+  let joinedBefore: string[] | null = null;
   if (birthDate && holder && invite.role !== "PARENT") {
     try {
+      joinedBefore = await accountsJoinedInto(holder.id);
       if (await isStudentAnywhere(holder.id)) notKept = "STUDENT";
       else if (await uncheckedSchoolLimitHolds(invite.schoolId, holder.id)) notKept = "SCHOOL_NOT_CHECKED";
     } catch (error) {
@@ -407,6 +411,11 @@ export async function acceptInvite(input: unknown): Promise<AcceptState> {
         });
         if (!held) throw new Error("ACCOUNT_CHANGED");
         if (held.disabledAt || held.mergedIntoUserId) throw new Error("ACCOUNT_CLOSED");
+        // A TYPED DATE IS KEPT ONLY WHERE NO ACCOUNT HAS BEEN JOINED INTO THE ACCOUNT SINCE THE QUESTIONS ABOVE WERE
+        // ASKED: the accounts joined into it, read before the first question, are read again here under the account's
+        // lock, which a joining takes before it moves a place. Where they are not the same nothing is written and the
+        // person is asked to try again; the next try asks its questions of the account as it then stands.
+        if (keptDate && (!joinedBefore || !sameAccounts(joinedBefore, await accountsJoinedInto(existing.id, tx)))) throw new Error("ACCOUNT_CHANGED");
         // A PAUSE STANDS UNTIL THE OFFICE LIFTS IT. A person whose access the school has paused, in the invited role or
         // in any other role they hold here and have not left, is refused before anything is written: lifting a pause is
         // the office's own act, with its own row in the school's log (membership.reinstate). The invitation stays

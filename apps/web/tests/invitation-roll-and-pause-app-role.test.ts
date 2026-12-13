@@ -12,6 +12,8 @@
  * another, or closed, is given no place, and the invitation is marked accepted only while it still waits. The office's
  * form skips a place of the invited role that has not been left, whether active, waiting or paused, and sends to a
  * person who has left.
+ * A date of birth typed on the form is kept only where no account has been joined into the account at the address since
+ * the acceptance asked its two questions on it.
  *
  * Most suites connect as the OWNER (tests/setup.ts), which reads and writes every school's rows whatever is bound. Here
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts), so each statement
@@ -26,6 +28,11 @@
  * LOCKED): a row the waiting acceptance has written already is locked by it and is not taken. Each wait is short beside
  * the acceptance's own time limit, Prisma's default of five seconds, on an ordinary run; a run slow enough to pass that
  * limit fails the case, and no case passes by timing.
+ * Where an acceptance is begun behind a joining of two accounts (src/lib/account-merge.ts mergeAccounts), the joining
+ * is the real one, made as its request would be, bound to the account in use and to no school, and held by the case's
+ * own lock at the place it moves. An acceptance that has asked its two questions is held there by a stand-in of this
+ * suite's own for the second question's function (uncheckedSchoolLimitHolds, src/lib/unchecked-school.ts), which calls
+ * the real function and returns its answer unchanged; one case arms it, for one account, once.
  *
  * Each acceptance comes from a caller address of its own, a documentation address that no real request carries, so that
  * no case counts on another's allowance; the mail's transport is the devbox, as the invitation suites set it. Two ZZ
@@ -48,11 +55,34 @@ const ENV = await vi.hoisted(async () => {
 });
 
 vi.mock("next/cache", () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined }));
+/**
+ * The stand-in's state: the account one case has armed it for, how that case hears that the acceptance is held, and
+ * what lets the acceptance go.
+ */
+const HELD = vi.hoisted(() => ({ armed: null as { userId: string; reached: () => void; go: Promise<void> } | null }));
+vi.mock("@/lib/unchecked-school", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/unchecked-school")>();
+  // The real function is called with every argument it was handed, and its answer is returned unchanged. Where a case
+  // has armed the stand-in for the account asked about, it is disarmed first, the case is told, and the answer is held
+  // until the case lets it go.
+  const uncheckedSchoolLimitHolds: typeof real.uncheckedSchoolLimitHolds = async (...args) => {
+    const answer = await real.uncheckedSchoolLimitHolds(...args);
+    const arming = HELD.armed;
+    if (arming && arming.userId === args[1]) {
+      HELD.armed = null;
+      arming.reached();
+      await arming.go;
+    }
+    return answer;
+  };
+  return { ...real, uncheckedSchoolLimitHolds };
+});
 
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { generateToken, hashPassword, hashToken } from "@/lib/crypto";
 import { db } from "@/lib/db";
+import { mergeAccounts } from "@/lib/account-merge";
 import { reinstateMembership } from "@/lib/membership";
 import { createSession, type ActiveContext } from "@/lib/session";
 import { forTenant } from "@/lib/tenant-context";
@@ -76,6 +106,8 @@ const NO_LONGER_VALID = "That invitation is no longer valid.";
 const ALREADY_USED = "That invitation has already been used.";
 const WRONG_PASSWORD = "That password does not match this account.";
 const SKIPPED = "skipped: invites.alreadyInSchool";
+const TYPED_DATE = "1990-05-06";
+const DATE_AT_ADDRESS = "the date of birth of the account at the invitation's address";
 
 const ids: Record<string, string> = {};
 const people: string[] = [];
@@ -88,6 +120,8 @@ const addresses = new Set<string>();
 /** Every caller address an acceptance of this suite came from, and every address whose password was typed. */
 const callers: string[] = [];
 const typed = new Set<string>();
+/** Every account that began a joining in this suite: its allowance for joinings is removed afterwards by its key. */
+const joiners: string[] = [];
 let hash = "";
 let seq = 0;
 
@@ -179,15 +213,16 @@ async function invitation(id: string): Promise<string> {
 /**
  * One acceptance, from a caller address of its own: by a person signed in as `as`, or by a visitor who types `password`.
  * The session that signs the person in is this helper's and is removed again; one the acceptance mints stays.
+ * Where `born` is given, it is the date of birth typed on the form.
  */
-async function accept(token: string, how: { as?: string; password?: string } = {}) {
+async function accept(token: string, how: { as?: string; password?: string; born?: string } = {}) {
   __resetCookies();
   const caller = callerOf(callers.length + 1);
   callers.push(caller);
   __setHeaders({ "x-forwarded-for": caller });
   const own = how.as ? await createSession(how.as, { schoolId: null, role: null }) : null;
   try {
-    return await acceptInvite({ token, name: `${PREFIX} Invited`, password: how.password });
+    return await acceptInvite({ token, name: `${PREFIX} Invited`, password: how.password, ...(how.born ? { birthdate: how.born } : {}) });
   } finally {
     __resetCookies();
     if (own) await owner.session.deleteMany({ where: { id: own } });
@@ -315,6 +350,80 @@ const joinedInto = (from: string, into: string): Write => async (tx) => {
   await tx.user.update({ where: { id: from }, data: { disabledAt: new Date(), mergedIntoUserId: into, mergedAt: new Date() } });
 };
 
+/** How a piece of work that threw is told. */
+const endedBy = (thrown: unknown) => `ended by an error: ${thrown instanceof Error ? thrown.message : String(thrown)}`;
+/**
+ * A joining of two of this suite's accounts as its request runs it: bound to the account in use and to no school, the
+ * other account proved by its address and password.
+ */
+function realJoining(into: string, from: string) {
+  joiners.push(into);
+  typed.add(mails.get(from)!);
+  const inUse = { ...office("one"), membershipId: null, schoolId: null, role: null, user: { ...office("one").user, id: into, name: `${PREFIX} ${names.get(into)}` } } as ActiveContext;
+  return forTenant({ schoolIds: [], userId: into, joinCode: null, isSuperuser: false }, () => mergeAccounts(inUse, { identifier: mails.get(from)!, password: PASSWORD }));
+}
+/**
+ * Two accounts of one legal name with no date of birth: the account at an invitation's address, which holds no place,
+ * and another, a pupil at this suite's second school, with the pupil's place there.
+ */
+async function twoOfOneName(tag: string): Promise<{ account: string; other: string; place: string }> {
+  const name = `${PREFIX} ${tag}`;
+  const account = await person(`${tag}Invited`, { name, birthdate: null, isMinor: false });
+  const other = await person(`${tag}Pupil`, { name, birthdate: null });
+  return { account, other, place: await seat(other, "STUDENT", { at: "two" }) };
+}
+const bornOn = async (account: string) => (await owner.user.findUniqueOrThrow({ where: { id: account }, select: { birthdate: true } })).birthdate?.toISOString().slice(0, 10) ?? "none";
+/**
+ * An acceptance begun behind a real joining held at the place it moves: a transaction of the case's own holds the
+ * place, the joining takes both accounts' rows and comes to the place, the acceptance is begun and comes to the
+ * account's row behind the joining, and the lock is let go. Both have ended before anything is read back.
+ */
+async function behindAJoining<T>(place: string, join: () => Promise<unknown>, begin: () => Promise<T>): Promise<{ waited: number; joined: unknown; ended: T | string }> {
+  const lock = await hold((tx) => take(tx, row("Membership", place), "FOR UPDATE"));
+  let joining: Promise<unknown> = Promise.resolve("not begun");
+  let work: Promise<T | string> = Promise.resolve("not begun");
+  let waited = 0;
+  try {
+    joining = join().catch(endedBy);
+    waited = await waitBehind(lock.pid, 1, watch(joining));
+    if (waited === 1) {
+      work = begin().catch(endedBy);
+      waited = await waitBehind(lock.pid, 2, watch(work));
+    }
+  } finally {
+    // Whatever happened above, the holder lets go, and the joining and the acceptance end before the case leaves.
+    await lock.release().finally(() => Promise.allSettled([joining, work]));
+  }
+  return { waited, joined: await joining, ended: await work };
+}
+/**
+ * An acceptance that has asked its two questions, held there by the stand-in while the whole joining is made, and then
+ * let go. Both have ended before anything is read back.
+ */
+async function afterItsQuestions<T>(account: string, join: () => Promise<unknown>, begin: () => Promise<T>): Promise<{ joined: unknown; ended: T | string }> {
+  let reached: () => void = () => undefined;
+  let go: () => void = () => undefined;
+  const there = new Promise<string>((resolve) => (reached = () => resolve("held")));
+  HELD.armed = { userId: account, reached, go: new Promise<void>((resolve) => (go = resolve)) };
+  let work: Promise<T | string> = Promise.resolve("not begun");
+  let joined: unknown = "not begun";
+  try {
+    work = begin().catch(endedBy);
+    const first = await new Promise<string>((resolve) => {
+      there.then(resolve);
+      work.then(() => resolve("ended"));
+    });
+    expect(first, "the acceptance, at its second question").toBe("held");
+    joined = await join().catch(endedBy);
+  } finally {
+    // Whatever happened above, the stand-in is disarmed and the acceptance let go, and it ends before the case leaves.
+    HELD.armed = null;
+    go();
+    await work;
+  }
+  return { joined, ended: await work };
+}
+
 /** Case 2's bystanders, read again by the case after it. */
 let bystanders: { samePupilElsewhere: Pupil; anotherPupil: Pupil } | null = null;
 
@@ -337,6 +446,7 @@ afterAll(async () => {
     // The allowances and the mails of this suite's own callers and addresses, each by its own value.
     if (callers.length > 0) await owner.rateLimit.deleteMany({ where: { bucket: { in: callers.flatMap((caller) => [`invite-accept:${caller}`, `login-addr:${caller}`]) } } });
     if (typed.size > 0) await owner.rateLimit.deleteMany({ where: { bucket: { in: [...typed].map((address) => `login:${address}`) } } });
+    if (joiners.length > 0) await owner.rateLimit.deleteMany({ where: { bucket: { in: joiners.map((id) => `merge:${id}`) } } });
     if (mine.length > 0) await owner.outboundEmail.deleteMany({ where: { to: { in: mine } } });
     await owner.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: people } }, { targetId: { in: people } }] } });
     await owner.notification.deleteMany({ where: { userId: { in: people } } });
@@ -664,5 +774,34 @@ describe.skipIf(!ENV.appUser)("an invitation's acceptance and the school's roll,
     const address = mails.get(account)!;
     expect(await send("STUDENT", [address], true), "the door's answer").toEqual({ status: 200, sent: 0, outcomes: [SKIPPED] });
     expect(await sentTo(address), "what the door left for the address").toEqual({ waiting: 0, mails: 0 });
+  }, 30_000);
+
+  /** What a typed date's acceptance left, once it and the joining have ended: judged alike for both ways they meet. */
+  async function triedAgain(account: string, tag: string, id: string, token: string, seen: { joined: unknown; ended: unknown }) {
+    expect(seen.joined, "the joining").toMatchObject({ ok: true });
+    expect(await bornOn(account), DATE_AT_ADDRESS).toBe("none");
+    expect(seen.ended, "the first answer").toEqual({ ok: false, errors: { _form: TRY_AGAIN } });
+    const left = { places: await owner.membership.count({ where: { userId: account, schoolId: ids.one! } }), invitation: await invitation(id), accepted: await logged("invite.accept", id) };
+    expect(left, "the account's places at the inviting school, the invitation, and invite.accept rows").toEqual({ places: 0, invitation: "PENDING", accepted: 0 });
+    // Made again, the two questions are asked of the account as it then stands.
+    expect(await accept(token, { as: account, born: TYPED_DATE }), "made again, the answer").toMatchObject({ ok: true });
+    expect(await bornOn(account), `made again, ${DATE_AT_ADDRESS}`).toBe("none");
+    expect(await invitation(id), "made again, the invitation").toBe(`ACCEPTED by ${tag}Invited`);
+    expect(await owner.notification.count({ where: { userId: account, titleKey: "notifTitle.birthdateNotKept" } }), "made again, notices of a typed date of birth not kept").toBe(1);
+  }
+
+  it("a date of birth typed on an invitation whose acceptance waits while another account is joined into the account at its address is to be tried again: no date is written, no place is given and the invitation stays pending; made again, it is accepted, the typed date is not kept, and the person is told so", async () => {
+    const { account, other, place } = await twoOfOneName("Behind");
+    const { id, token } = await invited(account, "TEACHER");
+    const seen = await behindAJoining(place, () => realJoining(account, other), () => accept(token, { as: account, born: TYPED_DATE }));
+    expect(seen.waited, "sessions behind the holder of the place: the joining, and the acceptance behind it").toBe(2);
+    await triedAgain(account, "Behind", id, token, seen);
+  }, 30_000);
+
+  it("a date of birth typed on an invitation whose acceptance had asked its two questions when another account was joined into the account at its address is to be tried again: no date is written, no place is given and the invitation stays pending; made again, it is accepted, the typed date is not kept, and the person is told so", async () => {
+    const { account, other } = await twoOfOneName("Asked");
+    const { id, token } = await invited(account, "TEACHER");
+    const seen = await afterItsQuestions(account, () => realJoining(account, other), () => accept(token, { as: account, born: TYPED_DATE }));
+    await triedAgain(account, "Asked", id, token, seen);
   }, 30_000);
 });
