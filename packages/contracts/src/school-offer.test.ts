@@ -21,6 +21,7 @@ import {
   mayPauseOn,
   nextRenewalOnPayment,
   offerBodySchema,
+  officeSubscriptionSchema,
   operatorDashboardSchema,
   operatorPartnerSchema,
   paidFromOnPayment,
@@ -597,6 +598,19 @@ describe("a partner's share covers only the year paid for (the owner's ruling of
     expect(partner.notStartedSchools).toEqual([]);
     const row = operatorDashboardSchema.shape.partners.element.parse({ id: "p1", name: "ZZ Partner", percentTenths: 100, schools: 1, owedThisMonthPaise: 0 });
     expect(row.notStartedSchools).toBe(0);
+  });
+});
+
+describe("the office's own card's answer (GET /api/v1/office/subscription)", () => {
+  it("the office's answer parses with no plansOpen, as a server from before the field sends it, and with a null one: neither names who may enroll, and an answer that carries the three facts keeps them (a guard)", () => {
+    // A whole answer, less the field: terms not set, no figure, the premium add-on off, no dates, recording open.
+    const answer = { termsSet: false, subscriptionFigure: null, premium: { students: false, teachers: false, figure: null, billed: false, notBilled: null }, freeUntil: null, renewsOn: null, state: SCHOOL_TERMS_STATES[0], recording: { paused: false, since: null } };
+    const older = officeSubscriptionSchema.safeParse(answer);
+    expect(older.success, "an answer with no plansOpen parses").toBe(true);
+    expect(older.success ? (older.data.plansOpen ?? null) : "not parsed", "what it names").toBeNull();
+    expect(officeSubscriptionSchema.parse({ ...answer, plansOpen: null }).plansOpen, "a null one").toBeNull();
+    const facts = { students: true, teachers: false, minorSaleShut: true };
+    expect(officeSubscriptionSchema.parse({ ...answer, plansOpen: facts }).plansOpen, "the three facts").toEqual(facts);
   });
 });
 

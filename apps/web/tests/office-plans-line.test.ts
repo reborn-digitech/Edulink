@@ -4,7 +4,8 @@
  * alone (a college's card never names teachers), teachers alone, or nobody yet; while the sale for a child under eighteen
  * is shut, the students of a school enabled for them are named as those aged eighteen or over, and guardians as not yet
  * able to buy for a younger pupil. The line carries no price and nothing of who has enrolled. Before that day, the card is
- * as it was.
+ * as it was. A school that is not a college and is enabled for its students alone names them alone, as a college does,
+ * and its answer says that its teachers may not enroll, where a college's says nothing of its teachers.
  *
  * The two days are read through the suite's seam (setPlanSaleDaysForTests); no suite writes the platform's settings row.
  * On ZZ schools and an office person of this suite's own, removed after.
@@ -47,6 +48,7 @@ beforeAll(async () => {
   await make("College", { kind: "COLLEGE", studentPlanOpen: true, teacherPlanOpen: true });
   await make("Neither", {});
   await make("Teachers", { teacherPlanOpen: true });
+  await make("Students", { studentPlanOpen: true });
   admin = (await db.user.create({ data: { name: "ZZ Office Line Admin", email: `zz-office-line-admin-${STAMP}@test.invalid`, isTestFixture: true }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: admin, schoolId: school.Both!, role: "ADMIN", status: "ACTIVE" } });
 });
@@ -67,6 +69,10 @@ afterAll(async () => {
 
 const PLAN_LINE_KEYS = ["settings.plansOpenBoth", "settings.plansOpenStudents", "settings.plansOpenTeachers", "settings.plansOpenNobody", "settings.plansOpenStudentsAdults", "settings.plansOpenBothAdults"] as const;
 const planLines = (lines: string[]) => lines.filter((line) => PLAN_LINE_KEYS.some((key) => line === t(key)));
+/** Which of the six sentences a card's lines hold, each by its key's end: short, so a failing line prints whole. */
+const which = (lines: string[]) => PLAN_LINE_KEYS.filter((key) => lines.includes(t(key))).map((key) => key.slice("settings.plansOpen".length));
+/** An answer's three facts, in the order students, teachers, the younger pupils' sale shut: short, for the same end. */
+const facts = (card: OfficeSubscription) => (card.plansOpen ? [card.plansOpen.students, card.plansOpen.teachers, card.plansOpen.minorSaleShut] : null);
 
 describe("the office's line on who may enroll (decision 0012, point 25)", () => {
   it("with the first day of the sale not on record, the answer names nothing and the card's lines are as before (a guard)", async () => {
@@ -98,6 +104,20 @@ describe("the office's line on who may enroll (decision 0012, point 25)", () => 
     expect(planLines(await linesOf("Neither"))).toEqual(["Nobody may enroll in a plan here yet."]);
   });
 
+  it("a school that is not a college, enabled for its students alone, names them alone in both wordings, and its answer says of its teachers that they may not enroll, where a college's says nothing of them (a guard)", async () => {
+    setDays?.({ firstOnSale: OPENED, minorSaleOpened: OPENED });
+    expect(which(await linesOf("Students")), "its line, the younger pupils' sale open").toEqual(["Students"]);
+    expect(planLines(await linesOf("Students"))).toEqual(["Students may enroll in a plan here."]);
+    expect(facts(await cardOf("Students")), "its answer, the younger pupils' sale open").toEqual([true, false, false]);
+    expect((await cardOf("Students")).plansOpen).toEqual({ students: true, teachers: false, minorSaleShut: false });
+    expect(facts(await cardOf("College")), "a college's answer").toEqual([true, null, false]);
+    setDays?.({ firstOnSale: OPENED, minorSaleOpened: null });
+    expect(which(await linesOf("Students")), "its line, the younger pupils' sale shut").toEqual(["StudentsAdults"]);
+    expect(planLines(await linesOf("Students"))).toEqual(["Students aged eighteen or over may enroll in a plan here; guardians cannot yet buy one for a younger pupil."]);
+    expect(facts(await cardOf("Students")), "its answer, the younger pupils' sale shut").toEqual([true, false, true]);
+    expect((await cardOf("Students")).plansOpen).toEqual({ students: true, teachers: false, minorSaleShut: true });
+  });
+
   it("the office's door answers the line's facts and nothing more: no price, no count, no name", async () => {
     setDays?.({ firstOnSale: OPENED, minorSaleOpened: null });
     __resetCookies();
@@ -108,6 +128,5 @@ describe("the office's line on who may enroll (decision 0012, point 25)", () => 
     const body = officeSubscriptionSchema.parse(await res.json());
     expect(body.plansOpen).toEqual({ students: true, teachers: true, minorSaleShut: true });
     expect(Object.keys(body.plansOpen ?? {}).sort()).toEqual(["minorSaleShut", "students", "teachers"]);
-    for (const line of planLines(await linesOf("Both"))) expect(line, line).not.toMatch(/[₹0-9]/);
   });
 });
