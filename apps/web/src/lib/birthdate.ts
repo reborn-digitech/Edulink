@@ -114,7 +114,7 @@ export async function setMemberBirthdate(
   if (unchecked) return { ok: false, errorKey: unchecked };
   // One member of the office changes one person's date of birth only so many times in a day (OFFICE_BIRTHDATE_SAVES,
   // rate-limit.ts). Counted here, after every answer above, so only for a save that is about to write: a save of the
-  // date on file and a refused save are not counted. Past the count nothing is written, logged or told, and the
+  // date on file and a save refused above are not counted. Past the count nothing is written, logged or told, and the
   // answer carries how long until a save is taken again.
   const taken = await consume(`birthdate-set:${ctx.user.id}:${member.userId}`, OFFICE_BIRTHDATE_SAVES.limit, OFFICE_BIRTHDATE_SAVES.windowMs);
   if (!taken.allowed) return { ok: false, errorKey: "refusal.tooManyRetry", retryAfterSeconds: taken.retryAfterSeconds };

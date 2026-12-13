@@ -4,14 +4,15 @@
  * from one member of the office in a day (OFFICE_BIRTHDATE_SAVES, src/lib/rate-limit.ts). The seventh is refused and
  * writes nothing: at the door with a 429, Retry-After and the house's sentence for a limit, its wait filled in; by the
  * People page's action with that sentence, which the panel draws as it is handed. Only a save that is about to write
- * is counted: a save of the date on file, and a save the writer refuses, are not. The count is one member's for one
- * person.
+ * is counted: a save of the date on file, and a save refused before the count, are not. The count is one member's
+ * for one person.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts). The action and
  * the door run under an office member's session cookie, as their request would. Set-up, clean-up and every read-back
  * go through a second, owner client. Skipped where the configuration has one role.
  *
- * The cases run in the file's order: the three guards that speak of "past six" stand on the saves of the first case.
+ * The cases run in the file's order: the guard of a person's second place stands on the saves of the second case, and
+ * the three other guards that speak of "past six" on the saves of the first.
  *
  * ZZ schools marked as test fixtures and ZZ-named accounts of this suite's own, removed afterwards with the limiter's
  * rows that name them.
@@ -115,8 +116,7 @@ const house = (seconds: number) => refusalText(translator("en"), { errorKey: "re
 
 /**
  * What the saves of a person's date have left: the date on file; A's log rows of a date set through the place; the
- * person's notices of it; and, for a person on B's roll too, B's log rows and its admin's notices of a changed date
- * (decision 0013, rule 3).
+ * person's notices of it; and, where a second place is given, the log rows and the notices that name that place.
  */
 async function left(account: string, place: string, placeAtB: string | null): Promise<(string | number)[]> {
   const row = await owner.user.findUniqueOrThrow({ where: { id: account }, select: { birthdate: true } });
@@ -196,7 +196,7 @@ describe.skipIf(!ENV.appUser)("how often a member of the office changes one pers
     const seventh = answers[A_DAY]!;
     expect([answers.slice(0, A_DAY).filter((asked) => asked.status === 200).length, seventh.status], "six saves and the seventh").toEqual([6, 429]);
     const seconds = Number(seventh.body.retryAfterSeconds);
-    expect([seventh.body.code, seventh.retryAfter === String(seconds), seventh.cache === "no-store", seconds >= 1 && seconds <= SECONDS], "the seventh's answer").toEqual(["RATE_LIMITED", true, true, true]);
+    expect([seventh.body.code, seventh.retryAfter === String(seconds), seventh.cache === "no-store", seconds > SECONDS - 600 && seconds <= SECONDS], "the seventh's answer").toEqual(["RATE_LIMITED", true, true, true]);
     const sentence = String(seventh.body.error);
     expect([sentence.includes("{"), sentence === house(seconds)], "the seventh's sentence").toEqual([false, true]);
     expect(await left(ids.onBoth!, ids.onBothPlace!, ids.onBothPlaceAtB!), "what stands after the seventh").toEqual(["2012-01-06", 6, 6, 6, 6]);
@@ -210,8 +210,13 @@ describe.skipIf(!ENV.appUser)("how often a member of the office changes one pers
     // What the People page's panel draws of that answer, by its own helper; and the wait, from the limiter's own row.
     const drawn = actionError(translator("en"), seventh, "people.birthdateNotSaved");
     const seconds = await wait(ids.officeTwo!, ids.hereAlone!);
-    expect([drawn.includes("{"), drawn === house(seconds), seconds >= 1 && seconds <= SECONDS], "what the panel draws").toEqual([false, true, true]);
+    expect([drawn.includes("{"), drawn === house(seconds), seconds > SECONDS - 600 && seconds <= SECONDS], "what the panel draws").toEqual([false, true, true]);
     expect(await left(ids.hereAlone!, ids.hereAlonePlace!, null), "what stands after the seventh").toEqual(["2011-02-06", 6, 6]);
+  });
+
+  it("past six for one person through one place, a save through another place of theirs at the school is refused too (a guard)", async () => {
+    const second = await seat(ids.hereAlone!, "A", "ALUMNUS");
+    expect(word(await byTheAction(ids.officeTwo!, second, "2011-02-09")), "through the person's second place").toBe("a sentence");
   });
 
   it("past six in a day, a save of the date on file is answered as saved (a guard)", async () => {
@@ -223,7 +228,7 @@ describe.skipIf(!ENV.appUser)("how often a member of the office changes one pers
     expect([door.status, word(action), String(after) === String(before)], "the date on file, saved again").toEqual([200, "saved", true]);
   });
 
-  it("a save the writer refuses is not counted: after seven such, a save that may be made is made (a guard)", async () => {
+  it("a save refused before the count is not counted: after seven such, a save that may be made is made (a guard)", async () => {
     const refused: Awaited<ReturnType<typeof setBirthdateAction>>[] = [];
     for (let n = 1; n <= A_DAY + 1; n += 1) refused.push(await byTheAction(ids.officeThree!, ids.formerPlace!, `2010-03-0${n}`));
     // The person then leaves B, where they study: a save through their former pupil's row at A may be made.

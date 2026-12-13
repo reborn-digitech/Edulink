@@ -37,9 +37,9 @@ import type { GuardianRelation } from "@/lib/constants";
 /**
  * ⚠ `errorKey` AND `error`, and the split is honest rather than untidy.
  *
- * `errorKey` is everything this file decides itself, returned as a key so the
- * form resolves it in the reader's language. `error` is the one case it cannot:
- * an `AccessError` from the tenancy layer, whose message is minted app-wide.
+ * `errorKey` is everything this file decides itself, an `AccessError`'s own key among them, returned as a key so
+ * the form resolves it in the reader's language. `error` is a sentence already in the reader's language: the
+ * refusal that carries a wait, whose wait is filled in on the server (setBirthdateAction).
  */
 type Result = { ok: boolean; error?: string;
   errorKey?: TranslationKey;
