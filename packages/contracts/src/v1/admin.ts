@@ -105,7 +105,7 @@ const adminPersonSchema = z.object({
   email: z.string().nullable(),
   avatarKey: z.string().nullable(),
   birthdateKey: dateKey.nullable(),
-  /** True on a former pupil's row where the person is a student at another school or college now: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32, clause (h)). Absent on every other row. */
+  /** True on a former pupil's row, not left and not removed, where the person is a student at another school or college now: the office where they study adds or changes their date of birth (decision 0012's amendment to point 32, clause (h)). Absent on every other row. */
   birthdateElsewhere: z.literal(true).optional(),
   studentCode: z.string().nullable(),
   title: z.string().nullable(),

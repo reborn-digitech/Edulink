@@ -29,10 +29,9 @@ import type { TranslationKey } from "./i18n/dictionary";
  *     the admission form; it is the one party that can say what the date is.
  *     Once a person is a student at any school or college, only a school's
  *     office adds or changes their date of birth (decision 0012's amendment
- *     to point 32, clause (b)): the office of a school where they are a
- *     student now or, where they are a student nowhere, of a school they
- *     left. While they are a student at another school or college, the
- *     office of a school they left does not add, change or clear it
+ *     to point 32, clause (b)). While they are a student at another school
+ *     or college, the office of a school they left does not add, change or
+ *     clear it: the office where they study now adds or changes it
  *     (clause (h)).
  *   - the PERSON THEMSELVES, only where they are a STUDENT NOWHERE: a teacher,
  *     a head or a member of the office, in a session of their school. At a

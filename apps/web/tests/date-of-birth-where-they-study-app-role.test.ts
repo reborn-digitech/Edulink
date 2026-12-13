@@ -6,8 +6,8 @@
  * The answer is a sentence of its own, in a school's words or a college's by the acting school's kind, given after the
  * answer to a save of the date on file and the answer for the acting member's own date, and before rule 1's limit;
  * nothing is written with it. The People list marks such a former pupil's row (birthdateElsewhere), at its door and on
- * the web's page, and the words for a person's own date of birth give the sentence on the check where the limit holds at
- * every school whose office could otherwise add or change the date.
+ * the web's page, and the words for a person's own date of birth give the sentence on the check only where the limit
+ * holds at every school whose office could otherwise add or change the date.
  *
  * src/lib/db.ts connects as the app role (DATABASE_URL put back to it before anything imports db.ts): a person's places
  * at other schools, and a school's mark, are read only under the binding each read gives itself. The People page, its
@@ -266,13 +266,13 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     const pausedBefore = await recordOf(paused.account);
     expect(said(await officeSet(ids.officeA!, "A", paused.place, "2012-01-02")), "through a former pupil's place that is paused").toBe(REFUSED);
     expect(await recordOf(paused.account), "through a former pupil's place that is paused: afterwards").toEqual(pausedBefore);
-    // The list read before the place of study began, and a save made after it began.
-    const began = await formerPupil("PlaceBeginsAfter", "A");
-    expect(await peopleAt(ids.officeA!, "A", `?member=${began.place}`, [began.place]), "the list, before the place of study began").toEqual([200, 1, "no key"]);
+    // A row the list answers with no key, and its save once the person is a student at B.
+    const began = await formerPupil("NoKeyOnTheList", "A");
+    expect(await peopleAt(ids.officeA!, "A", `?member=${began.place}`, [began.place]), "the list, while the person is a student nowhere").toEqual([200, 1, "no key"]);
     await seat(began.account, "B", "STUDENT");
     const beganBefore = await recordOf(began.account);
-    expect(said(await officeSet(ids.officeA!, "A", began.place, "2012-01-02")), "a save made after the place of study began").toBe(REFUSED);
-    expect(await recordOf(began.account), "a save made after the place of study began: afterwards").toEqual(beganBefore);
+    expect(said(await officeSet(ids.officeA!, "A", began.place, "2012-01-02")), "a save, once the person is a student at B").toBe(REFUSED);
+    expect(await recordOf(began.account), "a save, once the person is a student at B: afterwards").toEqual(beganBefore);
   }, 120_000);
 
   it("a place of study that is paused counts, and one that has been left does not", async () => {
@@ -285,6 +285,10 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     await seat(left.account, "B", "STUDENT", { left: true });
     expect(said(await officeSet(ids.officeA!, "A", left.place, "2012-02-03")), "a place of study that has been left").toBe("saved");
     expect(await dateOf(left.account), "a place of study that has been left: afterwards").toEqual({ birthdate: "2012-02-03", isMinor: true });
+    const pending = await formerPupil("StudyPending", "A");
+    await owner.membership.create({ data: { userId: pending.account, schoolId: ids.B!, role: "STUDENT", status: "PENDING", joinedAt: daysBack(3), leftAt: null } });
+    expect(said(await officeSet(ids.officeA!, "A", pending.place, "2012-02-04")), "a place of study whose status is PENDING").toBe("saved");
+    expect(await dateOf(pending.account), "a place of study whose status is PENDING: afterwards").toEqual({ birthdate: "2012-02-04", isMinor: true });
   }, 60_000);
 
   it("the office of the school where the person studies now adds, changes and clears it (a guard)", async () => {
@@ -307,6 +311,10 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     const before = await recordOf(limited.account);
     expect(said(await officeSet(ids.officeU!, "U", limited.place, "2012-05-06")), "a former pupil of U who is a student nowhere and has a place left at O").toBe("refusal.schoolNotCheckedYet");
     expect(await recordOf(limited.account), "a former pupil of U who is a student nowhere and has a place left at O: afterwards").toEqual(before);
+    const teachesAtB = await formerPupil("TeachesAtB", "A");
+    await seat(teachesAtB.account, "B", "TEACHER");
+    expect(said(await officeSet(ids.officeA!, "A", teachesAtB.place, "2001-05-07")), "one who teaches at B and is a student nowhere").toBe("saved");
+    expect(await dateOf(teachesAtB.account), "one who teaches at B and is a student nowhere: afterwards").toEqual({ birthdate: "2001-05-07", isMinor: false });
   }, 60_000);
 
   it("a save of the date on file is answered as saved and writes nothing; at a school Shalaghar has not checked, a former pupil's row is answered by this refusal and not by the limit's", async () => {
@@ -389,6 +397,10 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
       expect(await peopleAt(ids.officeA!, "A", `?role=ALUMNUS&q=${encodeURIComponent(`${PREFIX} Listed`)}`, [unread.place, other.place]), "the list: the row that was not read, and the other").toEqual([200, 2, "no key", true]);
       const lines = inspect(logged.mock.calls, { depth: 6 });
       expect([lines.includes("[student-place]"), lines.includes(unread.place), lines.includes(`${PREFIX} ListedOne`), lines.includes(MAIL("listedone"))], "the line logged for the row that was not read: its tag and the place's id, and neither the person's name nor their address").toEqual([true, true, false, false]);
+      MENUS.handed.length = 0;
+      await signedIn(ids.officeA!, "A", "ADMIN", async () => shell(await DirectoryPage({ searchParams: Promise.resolve({ role: "ALUMNUS", q: `${PREFIX} Listed` }) })));
+      const handedThere = new Map(MENUS.handed.map((props) => [String(props.membershipId), props.birthdateElsewhere]));
+      expect([handedThere.size, handedThere.get(unread.place), handedThere.get(other.place)], "the web's page: the menus drawn, and what the two rows' menus are handed").toEqual([2, false, true]);
     } finally {
       UNREADABLE.accounts.delete(unread.account);
       logged.mockRestore();
@@ -425,7 +437,7 @@ describe.skipIf(!ENV.appUser)("the office of a school a person has left, and the
     expect([handed.size, handed.get(marked.place), handed.get(nowhere.place)], "the web's page of former pupils: the menus drawn, and what the two rows' menus are handed").toEqual([2, true, false]);
   }, 120_000);
 
-  it("the sentence that the office can once the school is checked is given where the limit holds at every school whose office could otherwise add or change the date", async () => {
+  it("the sentence that the office can once the school is checked is given only where the limit holds at every school whose office could otherwise add or change the date", async () => {
     const holder = async (tag: string, places: [At, string][]) => {
       const account = await person(tag, { isMinor: true });
       for (const [at, role] of places) await seat(account, at, role);
