@@ -80,7 +80,8 @@ export default async function ApplicationPage({ params, searchParams }: { params
             <p className="text-sm">{a.birthdateKey ? formatDateKey(a.birthdateKey, { day: "2-digit", month: "2-digit", year: "numeric" }) : "—"}</p>
           )}
           {!write && !a.birthdateKey && a.status !== "ADMITTED" && a.status !== "CANCELLED" && a.status !== "REFUNDED" ? <p className="text-sm text-warn">{t("collegeOffice.birthdateMissing")}</p> : null}
-          {a.status === "ADMITTED" ? <p className="text-xs text-fg-muted">{t("collegeOffice.refuseBirthdateAdmitted")}</p> : null}
+          {/* This line points to the People page, which is the office's alone: it is drawn where the page writes. */}
+          {write && a.status === "ADMITTED" ? <p className="text-xs text-fg-muted">{t("collegeOffice.refuseBirthdateAdmitted")}</p> : null}
         </CardBody>
       </Card>
       {ctx.role === "PRINCIPAL" && !a.supernumeraryAt && (open || a.status === "FEE_DUE") ? (

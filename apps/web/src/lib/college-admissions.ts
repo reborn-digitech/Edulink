@@ -23,7 +23,7 @@ import { audit } from "./audit";
 import { readJson, writeJson } from "./json";
 import { formatDateKey, isDateKey, todayKey } from "./dates";
 import { markOfNewAccount } from "./under-eighteen";
-import { COLLEGE_MIN_AGE, birthdateBeforeFloor, collegeBirthdateProblem } from "./birthdate-rules";
+import { COLLEGE_MIN_AGE, collegeBirthdateProblem } from "./birthdate-rules";
 import { parseCsvRecords, toCsv } from "./csv";
 import { studentCode } from "./codes";
 import { HANDLE_DOMAIN } from "./login-name";
@@ -542,7 +542,8 @@ const OPEN_STEPS: readonly string[] = ["APPLIED", "SCRUTINY", "OFFERED"];
  * checks the application's making holds it to: a real date, not in the future, not under the college's lowest age.
  * Admission needs it (decision 0012, the amendment to point 32, (i)). Once the seat is given the date is the student's
  * account's, which the office changes with its own writer (birthdate.ts), so an admitted application's is closed.
- * Under the seat lock the admission takes, so a correction and an admission of one applicant do not cross.
+ * Under the seat lock the admission takes, so a correction and an admission of one applicant do not cross. The date
+ * is written by a compare-and-set on the application's status and date as read under that lock.
  */
 export async function setApplicationBirthdate(ctx: ActiveContext, id: string, birthdateKey: string): Promise<CollegeApplicationView> {
   const d = await desk(ctx);
@@ -560,7 +561,10 @@ export async function setApplicationBirthdate(ctx: ActiveContext, id: string, bi
     if (a.status === "CANCELLED" || a.status === "REFUNDED") throw new AccessError("collegeOffice.refuseStep");
     const from = a.birthdate ? dateToDay(a.birthdate) : null;
     if (from === birthdateKey) return null;
-    await tx.collegeApplication.update({ where: { id: a.id }, data: { birthdate } });
+    // Written by a compare-and-set: on the condition that the application's status and date still stand as read
+    // above. Where either has been changed since, nothing is written or logged and the step's sentence is answered.
+    const corrected = await tx.collegeApplication.updateMany({ where: { id: a.id, schoolId: d.schoolId, status: a.status, birthdate: a.birthdate }, data: { birthdate } });
+    if (corrected.count !== 1) throw new AccessError("collegeOffice.refuseStep");
     return { from };
   });
   if (written) await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.admissions.birthdate", targetType: "CollegeApplication", targetId: id, meta: { from: written.from, to: birthdateKey } });
@@ -717,8 +721,12 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
     // application holds now.
     const birthdate = fresh.birthdate;
     if (!birthdate) throw new AccessError("collegeOffice.refuseNoBirthdate");
-    // An application that holds a date of birth before 1900 is refused, before anything is written.
-    if (birthdateBeforeFloor(birthdate)) throw new AccessError("common.birthdateBefore1900");
+    // The date is held to the whole check that the application's making and its correction ask (birthdate-rules.ts,
+    // collegeBirthdateProblem): a date before 1900 is refused with its own sentence, and a date in the future or
+    // under the college's lowest age with the college's sentence, each before anything is written.
+    const problem = collegeBirthdateProblem(birthdate);
+    if (problem?.kind === "beforeFloor") throw new AccessError("common.birthdateBefore1900");
+    if (problem) throw new AccessError("collegeOffice.refuseBirthdate", "FORBIDDEN", { min: COLLEGE_MIN_AGE });
     await assertSeatFree(tx, d.schoolId, { ...a, supernumeraryAt: fresh.supernumeraryAt });
     // One PRN per student (TA-081), as the academic seat's own writer keeps it (academics.ts saveSeat): the result
     // file is matched by PRN, case-folded, so a PRN already on another seat or record of the college refuses all of it.
@@ -765,7 +773,8 @@ export async function admitStudent(ctx: ActiveContext, id: string, input: { prn?
   // Admitted or cancelled by another call while this one waited for the lock: answered as it now stands.
   if (!minted) return admitStudent(ctx, id, input);
   await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "college.admissions.admit", targetType: "CollegeApplication", targetId: a.id, meta: { membershipId: minted.membershipId, programmeId: a.programmeId, category: a.category, quota: a.quota, demands: minted.demands } });
-  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "student.admit", targetType: "Membership", targetId: minted.membershipId, meta: { fromCollegeAdmission: true, hasBirthdate: a.birthdate !== null } });
+  // This row says of the date what the read under the lock found, which is the date the account was given.
+  await audit({ schoolId: d.schoolId, actorUserId: d.userId, action: "student.admit", targetType: "Membership", targetId: minted.membershipId, meta: { fromCollegeAdmission: true, hasBirthdate: minted.fee.birthdate !== null } });
 
   // The admission fee the college already holds, on the ledger against the first term — the same receipt a counter payment writes.
   let receiptSerial: string | null = null;
