@@ -343,7 +343,7 @@ export const familyHostelSchema = z.object({
   canRequestLeave: z.boolean(),
   /** The reader is a guardian, who consents to the pupil's own asks. */
   canConsent: z.boolean(),
-  /** In the boarder's own session, where their own ask waits for a guardian: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts). Absent for every other reader, and from an older server. */
+  /** In the boarder's own session: that their date of birth is not on record, in the form of the sentence (own-birthdate.ts); a screen draws it under an ask of theirs that waits for a guardian. Absent for every other reader, and from an older server. */
   birthdateNotOnRecord: birthdateNotOnRecordSchema.optional(),
   /** The school's IANA zone, in which a leave's times are typed and printed (TA-500). Absent from older servers. */
   timeZone: z.string().optional(),

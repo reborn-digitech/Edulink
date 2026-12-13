@@ -8,9 +8,10 @@
  * that lock wherever its PEN named an account, writes nothing where the account has since been joined into another or
  * closed, and reads the pupil's place at the school only then: a left place is taken up again, and a place on the school's
  * roll is answered as already on the roll, nothing written. A work refused because the account changed is to be tried again.
- * The restoring of a removed school (src/lib/superuser.ts restoreSchool) locks the accounts' rows of the pupils and former
- * pupils it brings back, in the order of their ids, before it writes a leaving record or a place; its case removes and
- * restores a second ZZ school of its own, through an operator's account of its own.
+ * The restoring of a removed school (src/lib/superuser.ts restoreSchool) locks the account's row of every person whose
+ * place it reopens, whatever the place's role, in the order of their ids, before it writes a leaving record or a place;
+ * each of its cases removes and restores a ZZ school of its own, through an operator's account of its own, and the second
+ * holds the account's row of a person with two posts and no pupil's place and takes those posts as a pupil's other rows.
  *
  * As the database's owner (tests/setup.ts). Each wait is held by a real lock: a transaction of the case's own holds one of the
  * pupil's rows until the case lets it go, the account's row by the lock a joining takes on it and a place by the lock a
@@ -159,7 +160,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  const schools = [ids.school, ids.removed].filter((id): id is string => Boolean(id));
+  const schools = [ids.school, ids.removed, ids.removedStaff].filter((id): id is string => Boolean(id));
   await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: people } }, { targetId: { in: people } }] } });
   await db.notification.deleteMany({ where: { userId: { in: people } } });
   await db.guardianship.deleteMany({ where: { studentSchoolId: { in: schools } } });
@@ -354,7 +355,7 @@ describe("under the account's lock the pupil's rows are read again as they stand
   }, 30_000);
 });
 
-describe("restoring a removed school takes its pupils' accounts' rows before their places", () => {
+describe("restoring a removed school takes the accounts' rows of the people it brings back before their places", () => {
   it("while another holds the account's row of a pupil with no date of birth, the restoring of a removed school waits on it, having reopened none of the school's places", async () => {
     const schoolId = (await db.school.create({ data: { isTestFixture: true, name: `${PREFIX} Removed School`, slug: `zz-row-order-removed-${STAMP}`, code: `ZRR${TAIL}`, contactEmail: MAIL("removed-school"), timezone: TZ, verifiedAt: new Date() }, select: { id: true } })).id;
     ids.removed = schoolId;
@@ -375,5 +376,27 @@ describe("restoring a removed school takes its pupils' accounts' rows before the
     expect(seen.ended).toEqual({ ok: true });
     expect(await db.membership.findUniqueOrThrow({ where: { id: place }, select: { leftAt: true } })).toEqual({ leftAt: null });
     expect((await db.user.findUniqueOrThrow({ where: { id: userId }, select: { isMinor: true } })).isMinor, "the pupil's mark, with no date of birth and a student's place").toBe(true);
+  }, 30_000);
+
+  it("while another holds the account's row of a person who holds two posts and no pupil's place, the restoring of a removed school waits on it, having reopened neither post", async () => {
+    const schoolId = (await db.school.create({ data: { isTestFixture: true, name: `${PREFIX} Removed Staff School`, slug: `zz-row-order-removed-staff-${STAMP}`, code: `ZRS${TAIL}`, contactEmail: MAIL("removed-staff-school"), timezone: TZ, verifiedAt: new Date() }, select: { id: true } })).id;
+    ids.removedStaff = schoolId;
+    const operatorId = (await db.user.create({ data: { name: `${PREFIX} Operator Two`, email: MAIL("operator-two"), prefs: "{}", isTestFixture: true, isSuperuser: true }, select: { id: true } })).id;
+    people.push(operatorId);
+    const userId = (await db.user.create({ data: { name: `${PREFIX} Restored Teacher`, email: MAIL("restored-teacher"), prefs: "{}", isTestFixture: true, birthdate: day("1990-02-12"), isMinor: false }, select: { id: true } })).id;
+    people.push(userId);
+    const teaching = (await db.membership.create({ data: { userId, schoolId, role: "TEACHER", status: "ACTIVE", joinedAt: day(addDaysToKey(TODAY, -300)) }, select: { id: true } })).id;
+    const heading = (await db.membership.create({ data: { userId, schoolId, role: "PRINCIPAL", status: "ACTIVE", joinedAt: day(addDaysToKey(TODAY, -300)) }, select: { id: true } })).id;
+    const operator = {
+      sessionId: "test-session", membershipId: null, schoolId: null, role: null,
+      user: { id: operatorId, name: `${PREFIX} Operator Two`, preferredName: null, email: null, avatarKey: null, isMinor: false, isSuperuser: true, isAppAdmin: false,
+        prefs: { theme: "system", contrast: "normal", font: "default", motion: "full", locale: "en", channels: { push: false, email: false }, quietHours: null } },
+    } as ActiveContext;
+    expect(await removeSchool(operator, schoolId)).toEqual({ ok: true });
+    const seen = await whileHeld({ table: "User", id: userId }, { teaching: { table: "Membership", id: teaching }, heading: { table: "Membership", id: heading } }, () => restoreSchool(operator, schoolId));
+    expect(seen.waited, "sessions waiting behind the holder of the account's row").toBe(1);
+    expect(seen.free, "the two posts, held by nobody while the restore waited").toEqual({ teaching: true, heading: true });
+    expect(seen.ended).toEqual({ ok: true });
+    expect(await db.membership.count({ where: { id: { in: [teaching, heading] }, leftAt: null } }), "both posts stand again").toBe(2);
   }, 30_000);
 });

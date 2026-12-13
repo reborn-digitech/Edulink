@@ -4,7 +4,7 @@ import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./access-error";
 import { countsUnderEighteen, countsUnderEighteenMany } from "./under-eighteen";
-import { birthdateNotOnRecord } from "./birthdate-not-on-record";
+import { birthdateNotOnRecord, refusalOrNotOnRecord } from "./birthdate-not-on-record";
 import type { ActiveContext } from "./session";
 import { GUARDIAN_RELATIONS, type GuardianRelation } from "./constants";
 
@@ -275,7 +275,8 @@ export async function myStudentConsent(ctx: ActiveContext): Promise<StudentConse
 export async function setStudentConsent(ctx: ActiveContext, grant: StudentConsentGrant, on: boolean, guardianshipId?: string): Promise<{ changed: boolean }> {
   assertStudent(ctx);
   if (!(STUDENT_CONSENT_GRANTS as readonly string[]).includes(grant)) throw new AccessError("consent.refuseUnknownGrant");
-  if (!(await consentApplies(ctx.membershipId))) throw new AccessError("consent.refuseNotAdult");
+  // At a college, with no date of birth on record, the refusal is the sentence that says so, in place of its own words.
+  if (!(await consentApplies(ctx.membershipId))) throw new AccessError(await refusalOrNotOnRecord("the end of a guardian's link", ctx.user.id, ctx.schoolId, "consent.refuseNotAdult", { collegeOnly: true }));
   const { schoolId, membershipId } = ctx;
   const links = await db.guardianship.findMany({
     where: { studentMembershipId: membershipId, status: "ACTIVE", relation: { not: "SCHOOL" }, ...(guardianshipId ? { id: guardianshipId } : {}) },

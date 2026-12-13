@@ -45,7 +45,7 @@ beforeAll(async () => {
   ids.school = (await mk("School", "SCHOOL")).id;
   await db.schoolModule.createMany({ data: [{ schoolId: ids.college, module: "ALUMNI" }, { schoolId: ids.college, module: "ACADEMICS" }, { schoolId: ids.school, module: "ALUMNI" }] });
   const user = (who: string, isMinor = false, birthdate: Date | null = null) => db.user.create({ data: { name: `ZZ Consent ${who}`, email: `zz-consent-${who.toLowerCase()}-${STAMP}@test.invalid`, isMinor, birthdate }, select: { id: true } });
-  const [parent, schoolParent, minor, adult, pupil, teacher] = await Promise.all([user("Parent"), user("SchoolParent"), user("Minor", true), user("Adult", false, new Date("2004-03-01T00:00:00.000Z")), user("Pupil"), user("Teacher")]);
+  const [parent, schoolParent, minor, adult, pupil, teacher] = await Promise.all([user("Parent"), user("SchoolParent"), user("Minor", true, new Date("2012-03-01T00:00:00.000Z")), user("Adult", false, new Date("2004-03-01T00:00:00.000Z")), user("Pupil"), user("Teacher")]);
   Object.assign(ids, { parent: parent.id, schoolParent: schoolParent.id, minorUser: minor.id, adultUser: adult.id, teacher: teacher.id });
   ids.minor = (await db.membership.create({ data: { userId: minor.id, schoolId: ids.college, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })).id;
   ids.adult = (await db.membership.create({ data: { userId: adult.id, schoolId: ids.college, role: "STUDENT", status: "ACTIVE" }, select: { id: true } })).id;

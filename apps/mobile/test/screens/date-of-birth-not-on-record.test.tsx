@@ -15,10 +15,11 @@ import { json, me, mountStaff, type Answers } from "./staff-harness";
 
 /**
  * A DATE OF BIRTH THAT IS NOT ON RECORD IS TOLD TO THE PERSON, ON THE PHONE (decision 0012's amendment to point 32,
- * clauses (e) and (h)). Each place that makes a student or a former pupil wait for a guardian, or refuses them, because
- * they count as under eighteen, answers with the form of the sentence where it is theirs to read: "Your date of birth
- * is not on your school's record. Ask your school's office to add it.", at a college with college for school, and
- * after it, where the answer says so, the sentence that the office can do this once Shalaghar has checked the school.
+ * clauses (e) and (h)). Each of the seven places held here, which makes a student or a former pupil wait for a
+ * guardian, or refuses them, because they count as under eighteen, answers with the form of the sentence where it is
+ * theirs to read: "Your date of birth is not on your school's record. Ask your school's office to add it.", at a
+ * college with college for school, and after it, where the answer says so, the sentence that the office can do this
+ * once Shalaghar has checked the school.
  * Every screen that draws such a place draws that answer after the place's own words; an answer without it draws the
  * place's own words alone. A refusal is the server's own sentence, which a screen shows as it is sent.
  */
@@ -139,7 +140,7 @@ describe("a date of birth that is not on record is told to the person, on the ph
     );
   });
 
-  it("a placement: the sentence stands under an application that waits for a guardian's consent, as the answer carries it; an answer without it draws the application alone", async () => {
+  it("a placement: the sentence stands under an application that waits for a guardian's consent, as the answer carries it; an answer without it draws the application alone; and under an application withdrawn before a guardian consented it is not drawn", async () => {
     const record = { cgpa: 7.5, liveBacklogs: 0, attendancePct: 85, programmeId: "p1", programmeName: "ZZ BSc Physics", batchYear: 2027, gender: null, category: null };
     const drive = { id: "d2", title: "ZZ Analyst d2", companyId: "c1", companyName: "ZZ Zeta Analytics", companyVerified: true, kind: "ON_CAMPUS", status: "OPEN", packageMinRupees: 600_000, packageMaxRupees: 700_000, hostName: "ZZ Vidya College", hosted: true, nextAt: null, applicants: 1, offers: 0, createdAt: iso, jd: "", bond: "", venues: "", rounds: [{ n: 1, kind: "TECHNICAL_INTERVIEW", note: "", at: null }], schedule: [] };
     const application = { id: "a1", driveId: "d2", studentMembershipId: "m1", studentName: "ZZ Riya", schoolName: "ZZ Vidya College", appliedAt: iso, consentAt: null, status: "APPLIED", round: null, record, skills: [], results: [], offer: null };
@@ -155,6 +156,11 @@ describe("a date of birth that is not on record is told to the person, on the ph
       mentorSlots: [],
       ...withNote(note),
     });
+    // An application withdrawn before a guardian consented waits for nobody: the answer's sentence is not drawn under it.
+    const withdrawn = await mountStaff(<StudentPlacementScreen />, "STUDENT", { "GET /api/v1/student/placement": () => json({ ...answer({ college: false, afterCheck: false }), drives: [{ drive, eligible: true, failed: [], application: { ...application, status: "WITHDRAWN" } }] }) }, { me: atCollege("STUDENT", ["ACADEMICS", "PLACEMENT"]) });
+    expect(await screen.findByText("Withdrawn")).toBeTruthy();
+    expect(screen.queryByText(ANY_OF_IT)).toBeNull();
+    await withdrawn.unmount();
     await eachAnswer(
       (note) => mountStaff(<StudentPlacementScreen />, "STUDENT", { "GET /api/v1/student/placement": () => json(answer(note)) }, { me: atCollege("STUDENT", ["ACADEMICS", "PLACEMENT"]) }),
       async (words) => {

@@ -848,12 +848,14 @@ export async function restoreSchool(
     };
     await db.$tenantTransaction(async (tx: unknown) => {
       const t = tx as RestoreTx;
-      // ONE ORDER OF A PUPIL'S ROWS: the accounts' rows first, in the order of their ids, and only then the leaving
+      // ONE ORDER OF A PERSON'S ROWS: the accounts' rows first, in the order of their ids, and only then the leaving
       // records and the places, as a joining of two accounts takes the accounts' rows before the places
-      // (account-merge.ts), so that neither waits on the other in a circle. The lock holds off every other writer of an
-      // account's row and no row that only names the account.
+      // (account-merge.ts), so that neither waits on the other in a circle. The account of every place the restore
+      // reopens is taken, whatever the place's role. The lock holds off every other writer of an account's row and no
+      // row that only names the account.
+      const accounts = [...new Set(revived.map((membership) => membership.userId))];
+      if (accounts.length > 0) await t.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ANY(${accounts}::text[]) ORDER BY "id" COLLATE "C" FOR NO KEY UPDATE`;
       const pupils = [...new Set(revived.filter((membership) => membership.role === "STUDENT" || membership.role === "ALUMNUS").map((membership) => membership.userId))];
-      if (pupils.length > 0) await t.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ANY(${pupils}::text[]) ORDER BY "id" COLLATE "C" FOR NO KEY UPDATE`;
       result.certificates = (
         await t.schoolRecord.deleteMany({
           where: { schoolId, leftAt: removedAt, note: REMOVAL_NOTE, ...(others ? { OR: [{ studentMembershipId: null }, { studentMembershipId: others }] } : {}) },

@@ -369,8 +369,9 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
  * The answer counts each direction, the accounts with no date of birth among them. The data audit's `user-minor` check
  * is exact against the rule, allowing the job's two days for a birthday.
  *
- * `scope.userIds` is for tests alone (the retention sweep's precedent): the cron checks the whole server, a test only
- * its own accounts. It stands in both directions and in the read of the accounts with no date of birth.
+ * `scope.userIds` narrows the check to the accounts named: a test or a script hands in its own, and a run of the job
+ * narrowed to schools or to accounts hands in theirs (jobs.ts); the cron checks the whole server. It stands in both
+ * directions and in the read of the accounts with no date of birth.
  */
 export async function refreshMinority(now: Date = new Date(), scope: { userIds?: string[] } = {}): Promise<{ adults: number; minors: number }> {
   const cutoff = adultCutoff(now);

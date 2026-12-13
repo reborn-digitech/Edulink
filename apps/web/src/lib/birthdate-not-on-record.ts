@@ -9,7 +9,7 @@ import type { TranslationKey } from "./i18n/dictionary";
  * THAT A PERSON'S DATE OF BIRTH IS NOT ON RECORD, told to the person where the app makes them wait for a guardian, or
  * refuses them, because they count as under eighteen (decision 0012's amendment to point 32, clauses (e) and (h)).
  *
- * One helper for the places that do so: a seat at a session, a permission slip, hostel leave, a placement, the end of
+ * One helper for seven such places: a seat at a session, a permission slip, hostel leave, a placement, the end of
  * a guardian's link, a competition entry and joining the alumni directory; and for the profile of a person who reads
  * there that nobody at their school can enter the date until the school has been checked. Each place asks it for the
  * person's own session alone, with the person and the school the page is of.

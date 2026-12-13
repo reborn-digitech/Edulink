@@ -115,7 +115,7 @@ export function StudentPlacementScreen() {
                 {a ? (
                   <>
                     <Text variant="sm">{applicationLabel(a, t)}</Text>
-                    {a.consentAt ? null : <BirthdateNotOnRecordLine note={p.birthdateNotOnRecord} />}
+                    {!a.consentAt && a.status !== "WITHDRAWN" && !a.offer ? <BirthdateNotOnRecordLine note={p.birthdateNotOnRecord} /> : null}
                     {a.results.map((r) => (
                       <Text key={r.round} variant="xs" tone="muted">
                         {`${r.round === 0 ? t("placement.roundShortlist") : t("placement.roundN", { round: r.round })} · ${t(OUTCOME_KEY[r.outcome]!)}${r.feedback ? ` · ${r.feedback}` : ""}`}
