@@ -219,6 +219,12 @@ export async function admitPupils(
       outcomes.push({ line: row.line, name: row.name, status: "skipped", reasonKey: "common.birthdateBefore1900" });
       continue;
     }
+    // An admission date before 1900 is refused here as the CSV parser refuses it, by the date of birth's own floor.
+    const typedAdmission = admissionDateOf(row);
+    if (typedAdmission && birthdateBeforeFloor(typedAdmission)) {
+      outcomes.push({ line: row.line, name: row.name, status: "skipped", reasonKey: "intake.admissionDateBefore1900" });
+      continue;
+    }
 
     // Already on the roll: same name and birthday, here, active. Without a
     // birthday a name alone is not enough to refuse — two children called

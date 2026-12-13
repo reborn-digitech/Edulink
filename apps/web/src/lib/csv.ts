@@ -368,7 +368,8 @@ const INTAKE_HEADERS = {
  * this app is shown in), or ISO yyyy-mm-dd, which is what a spreadsheet
  * exports. Anything else is a problem on that row, not a guess — a birthday
  * is what a parent proves a claim with, and 03/04 read the American way
- * locks a real parent out.
+ * locks a real parent out. The key it answers is yyyy-mm-dd with the year in
+ * four digits, so that two keys compare as their dates do.
  */
 export function parseIntakeDate(raw: string): string | null {
   const text = raw.trim();
@@ -385,7 +386,7 @@ export function parseIntakeDate(raw: string): string | null {
   if (m < 1 || m > 12 || d < 1 || d > 31) return null;
   const date = new Date(Date.UTC(y, m - 1, d));
   if (date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null; // 31/02
-  return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
 /**
@@ -466,15 +467,24 @@ export function parseIntakeCsv(input: string, today: string): IntakeCsvResult {
       return;
     }
 
-    // The admission date (R-61 Q1): read like the date of birth, refused when unreadable or ahead of today; absent is allowed.
+    // The admission date (R-61 Q1): read like the date of birth and refused, each time in a sentence that names it,
+    // when unreadable, before 1900 (the date of birth's own floor, asked of the year as it was typed) or ahead of
+    // today; absent is allowed.
     const doaRaw = cell(col.admissionDate);
     const admissionDateKey = parseIntakeDate(doaRaw);
     if (doaRaw && !admissionDateKey) {
-      problems.push({ line, value: `${name} · ${doaRaw}`, reasonKey: "intake.badDate" });
+      problems.push({ line, value: `${name} · ${doaRaw}`, reasonKey: "intake.badAdmissionDate" });
       return;
     }
+    if (admissionDateKey) {
+      const [y, m, d] = admissionDateKey.split("-").map(Number);
+      if (isBeforeBirthdateFloor(y!, m!, d!)) {
+        problems.push({ line, value: `${name} · ${doaRaw}`, reasonKey: "intake.admissionDateBefore1900" });
+        return;
+      }
+    }
     if (admissionDateKey && admissionDateKey > today) {
-      problems.push({ line, value: `${name} · ${doaRaw}`, reasonKey: "intake.dateInFuture" });
+      problems.push({ line, value: `${name} · ${doaRaw}`, reasonKey: "intake.admissionDateInFuture" });
       return;
     }
 

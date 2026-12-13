@@ -27,6 +27,8 @@ import { ageInYears } from "./dates";
  * itself is taken, the day before it is not. One function holds it, asked of
  * the date's year, month and day as numbers: the intake's reader asks it of
  * the year as it was typed, every other place of the UTC parts of its date.
+ * The intake asks the same floor of a row's admission date too: parseIntakeCsv
+ * of the year as it was typed, and admitPupils of the date's UTC parts.
  */
 
 /** The earliest date of birth taken: 1 January 1900. */
