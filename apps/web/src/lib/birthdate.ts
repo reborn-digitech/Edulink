@@ -43,6 +43,11 @@ import type { TranslationKey } from "./i18n/dictionary";
  * anywhere. Clearing is allowed for the office only: a wrong date is worse
  * than none, and "none" is something only the office should decide on the
  * family's behalf.
+ *
+ * Each of the two writes its date only onto an account that has not been
+ * joined into another (account-merge.ts): the condition stands in the
+ * statement itself, and where it touches no row nothing is written and the
+ * save is asked again.
  */
 
 export type BirthdateResult = { ok: true } | { ok: false; errorKey: TranslationKey };
@@ -103,7 +108,12 @@ export async function setMemberBirthdate(
   // rule's first line; where the date is cleared, the rule's answer for the person with no date of birth on record,
   // read before the statement. The writer of the mark is called after this event's row all the same.
   const mark = parsed.date ? markOfDate(parsed.date) : await countsUnderEighteen({ id: member.userId, birthdate: null, isMinor: member.user.isMinor });
-  await db.user.update({ where: { id: member.userId }, data: { birthdate: parsed.date, isMinor: mark } });
+  // The date is written only onto an account that has not been joined into another (account-merge.ts): the condition
+  // stands in the statement itself, which the database reads again where the statement has waited for the account's
+  // row. Where it touches no row nothing is written, here or below, and the office is asked to try again; a save made
+  // again reads the place as it then stands and asks every answer above afresh.
+  const written = await db.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { birthdate: parsed.date, isMinor: mark } });
+  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
 
   await audit({
     schoolId: ctx.schoolId,
@@ -323,18 +333,21 @@ export async function setOwnBirthdate(ctx: ActiveContext, dateKey: string): Prom
   if ("errorKey" in parsed) return { ok: false, errorKey: parsed.errorKey };
   if (!parsed.date) return { ok: false, errorKey: "invite.useRealDate" };
 
-  const current = await db.user.findUniqueOrThrow({ where: { id: ctx.user.id }, select: { birthdate: true } });
+  const current = await db.user.findUniqueOrThrow({ where: { id: ctx.user.id }, select: { id: true, birthdate: true } });
   const before = current.birthdate?.toISOString().slice(0, 10) ?? null;
   const after = parsed.date.toISOString().slice(0, 10);
   if (before === after) return { ok: true };
 
-  await db.user.update({
-    where: { id: ctx.user.id },
+  // Only onto an account that has not been joined into another, as the office's writer above: where the statement
+  // touches no row nothing is written and the person is asked to try again.
+  const written = await db.user.updateMany({
+    where: { id: current.id, mergedIntoUserId: null },
     data: {
       birthdate: parsed.date,
       isMinor: markOfDate(parsed.date),
     },
   });
+  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
   await audit({
     schoolId: ctx.schoolId,
     actorUserId: ctx.user.id,

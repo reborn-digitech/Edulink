@@ -10,7 +10,9 @@
  * SELECT … FOR UPDATE, is no update). A PEN reaches an account that exists through assignPen (src/lib/pen.ts) alone,
  * which is called from four files besides its own, each of which asks the limit but the move at the check
  * (src/lib/superuser.ts), which runs only at a school just checked, where the limit never holds, and from no other way
- * in its own file.
+ * in its own file. In the listed files, an update that names one of the three is an updateMany whose where holds that
+ * the account has not been joined into another; the invitation's acceptance instead takes the account's row and reads
+ * that under the lock before it writes.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -40,6 +42,18 @@ const LIMIT_EXEMPT: Record<string, string> = { "src/lib/superuser.ts": "moveKept
 /** Rule 1's limit, as a writer asks it: for a person with a life elsewhere, or, for a PEN already on an account, for every pupil (notCheckedRefusal). */
 const LIMIT_CALLS = new Set(["uncheckedSchoolRefusal", "uncheckedSchoolLimitHolds", "notCheckedRefusal"]);
 
+/** The invitation's acceptance: its file, and its one function that writes these facts onto an account that exists. */
+const INVITATION = "src/app/invite/[token]/actions.ts";
+const INVITATION_WRITER = "acceptInvite";
+/** In the other listed files, an update of User whose data this rule cannot read: by its function, with its reason. */
+const UNREAD_DATA: Record<string, Record<string, string>> = {
+  "src/lib/birthdate.ts": { writeDatedMarks: "one direction of the daily check of the stored mark: its data is the mark alone, by its parameter's type" },
+};
+/** A spread in the where of an update that names one of the three: by file, function and text, with its reason. */
+const WHERE_SPREADS: Record<string, string> = {
+  "src/lib/pen.ts assignPen ...condition": "the PEN the account must hold when the number is written, where the caller names one",
+};
+
 /** User's relation fields on every model, read from the schema: a write through one of them is a write of User. */
 const USER_RELATIONS = new Set(
   [...readFileSync(join(process.cwd(), "prisma/schema.prisma"), "utf8").matchAll(/^\s+(\w+)\s+User(?:\[\]|\?)?(?:\s|$)/gm)].map((m) => m[1]!),
@@ -66,7 +80,16 @@ function enclosing(node: ts.Node): string | null {
   }
   return null;
 }
-type Write = Finding & { facts: string[]; unread: string[] };
+/** What an update's where holds at its top level: the account's id, `mergedIntoUserId: null`, and its spreads. */
+type Where = { literal: boolean; id: boolean; notJoined: boolean; spreads: string[] };
+const NO_WHERE: Where = { literal: false, id: false, notJoined: false, spreads: [] };
+/**
+ * An update of User: the facts its data names, what of its data the rule cannot read, its verb, whether it is nested
+ * in another model's write, its function, its place in the file, and its where.
+ */
+type Write = Finding & { facts: string[]; unread: string[]; verb: string; nested: boolean; fn: string | null; pos: number; where: Where };
+/** A place in a function: a raw statement that takes an account's row, or a read of whether an account was joined. */
+type Spot = { file: string; fn: string | null; pos: number };
 
 const all = (node: ts.Node): ts.Node[] => [node, ...node.getChildren().flatMap(all)];
 
@@ -77,7 +100,7 @@ function keyName(name: ts.PropertyName | undefined): string | null {
 }
 
 /** Reads one file: its updates of User, with the facts each names and what the rule could not read, and its raw updates. */
-function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } {
+function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[]; locks: Spot[]; joinedReads: Spot[] } {
   const file = relative(ROOT, path);
   const sf = ts.createSourceFile(file, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const at = (node: ts.Node): Finding => ({ file, line: sf.getLineAndCharacterOfPosition(node.getStart()).line + 1, text: node.getText().replace(/\s+/g, " ").slice(0, 100) });
@@ -107,10 +130,23 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } 
     }
   };
   const dataOf = (arg: ts.ObjectLiteralExpression, key: string) => arg.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && keyName(p.name) === key);
+  // What an update's where holds at its top level, where the where is written as an object literal.
+  const whereOf = (arg: ts.Expression | undefined): Where => {
+    const where = arg && ts.isObjectLiteralExpression(arg) ? dataOf(arg, "where")?.initializer : undefined;
+    if (!where || !ts.isObjectLiteralExpression(where)) return NO_WHERE;
+    return {
+      literal: true,
+      id: where.properties.some((p) => (ts.isPropertyAssignment(p) && keyName(p.name) === "id") || (ts.isShorthandPropertyAssignment(p) && p.name.text === "id")),
+      notJoined: where.properties.some((p) => ts.isPropertyAssignment(p) && keyName(p.name) === "mergedIntoUserId" && p.initializer.kind === ts.SyntaxKind.NullKeyword),
+      spreads: where.properties.filter(ts.isSpreadAssignment).map((p) => p.expression.getText()),
+    };
+  };
 
   const writes: Write[] = [];
   const raw: Finding[] = [];
   const calls: Call[] = [];
+  const locks: Spot[] = [];
+  const joinedReads: Spot[] = [];
   // A write of User nested in another model's write, through one of User's relation fields: its `update` (its own
   // `data`, or the object itself) or its `upsert` (its `create` and `update`), each read as an update of User's data.
   const nested = (obj: ts.ObjectLiteralExpression, seen = new Set<ts.Node>()) => {
@@ -138,7 +174,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } 
               else unread.push(`its nested ${verb}'s ${part} is ${d.initializer.getText().replace(/\s+/g, " ").slice(0, 60)}`);
             }
           }
-          writes.push({ ...at(q), facts: [...new Set(keys.filter((x) => FACTS.has(x)))], unread });
+          writes.push({ ...at(q), facts: [...new Set(keys.filter((x) => FACTS.has(x)))], unread, verb, nested: true, fn: enclosing(q), pos: q.getStart(), where: NO_WHERE });
         }
       }
       nested(p.initializer, seen);
@@ -179,7 +215,7 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } 
         }
         if (arg.properties.some((p) => ts.isSpreadAssignment(p) || ts.isShorthandPropertyAssignment(p))) unread.push("its argument spreads or names its parts by shorthand");
       }
-      writes.push({ ...at(n), facts: [...new Set(keys.filter((k) => FACTS.has(k)))], unread });
+      writes.push({ ...at(n), facts: [...new Set(keys.filter((k) => FACTS.has(k)))], unread, verb: n.expression.name.text, nested: false, fn: enclosing(n), pos: n.getStart(), where: whereOf(arg) });
     }
     // A raw statement: the text of a tagged template or of a string handed to a $…Raw call.
     const rawText =
@@ -189,8 +225,11 @@ function read(path: string): { writes: Write[]; raw: Finding[]; calls: Call[] } 
           ? n.arguments[0].getText()
           : null;
     if (rawText && /\bUPDATE\s+(("?\w+"?)\.)?"User"/i.test(rawText)) raw.push(at(n));
+    // A raw statement that takes an account's row, and a read of whether an account has been joined into another.
+    if (rawText && /\bFROM\s+"User"[\s\S]*\bFOR NO KEY UPDATE\b/i.test(rawText)) locks.push({ file, fn: enclosing(n), pos: n.getStart() });
+    if (ts.isPropertyAccessExpression(n) && n.name.text === "mergedIntoUserId") joinedReads.push({ file, fn: enclosing(n), pos: n.getStart() });
   }
-  return { writes, raw, calls };
+  return { writes, raw, calls, locks, joinedReads };
 }
 
 const files = sourceFiles(join(ROOT, "src"));
@@ -198,6 +237,8 @@ const read_ = files.map(read);
 const writes = read_.flatMap((r) => r.writes);
 const raws = read_.flatMap((r) => r.raw);
 const calls = read_.flatMap((r) => r.calls);
+const locks = read_.flatMap((r) => r.locks);
+const joinedReads = read_.flatMap((r) => r.joinedReads);
 
 describe("who writes a person's date of birth, legal name and PEN (decision 0013, rule 1)", () => {
   it("the rule reads what it holds: it finds the writes of the date of birth and of the legal name in their writers' files", () => {
@@ -233,5 +274,32 @@ describe("who writes a person's date of birth, legal name and PEN (decision 0013
     // Exempt only where every call of assignPen in the file stands in the one function its exemption names.
     const exempt = (file: string) => file in LIMIT_EXEMPT && calls.filter((c) => c.file === file && c.name === "assignPen").every((c) => c.fn === LIMIT_EXEMPT[file]);
     expect(Object.keys(PEN_CALLERS).filter((file) => !exempt(file) && !asking.has(file))).toEqual([]);
+  });
+
+  it("in the files that write a date of birth, a legal name or a PEN onto an account that exists, each update that names one is an updateMany whose own condition is that the account has not been joined into another, but in the invitation's acceptance, which takes the account's row and reads that under the lock before it writes", () => {
+    const place = (w: Write) => `${w.file}:${w.line}`;
+    const listed = writes.filter((w) => w.file in WRITERS && w.file !== INVITATION);
+    const naming = listed.filter((w) => w.facts.length > 0);
+    // The clause reads what it holds: in each of those files it finds an update that names one of the three.
+    expect(Object.keys(WRITERS).filter((file) => file !== INVITATION && !naming.some((w) => w.file === file)), "listed files with no update that names one").toEqual([]);
+    // Such an update is an updateMany, not nested in another model's write, whose where is an object literal that holds
+    // at its top level the account's id and `mergedIntoUserId: null`; a spread in that where is one named above.
+    const onCondition = (w: Write) =>
+      w.verb === "updateMany" && !w.nested && w.where.literal && w.where.id && w.where.notJoined && w.where.spreads.every((spread) => `${w.file} ${w.fn} ...${spread}` in WHERE_SPREADS);
+    const not = naming.filter((w) => !onCondition(w)).map(place);
+    expect(not.length, `not an updateMany on that condition: ${not.join(", ")}`).toBe(0);
+    // An update whose data the rule cannot read stands only in a function named above with its reason.
+    const unread = listed.filter((w) => w.unread.length > 0);
+    const unnamed = unread.filter((w) => !(w.fn !== null && w.fn in (UNREAD_DATA[w.file] ?? {}))).map(place);
+    const namedFunctions = Object.values(UNREAD_DATA).reduce((n, functions) => n + Object.keys(functions).length, 0);
+    expect([unread.length, unnamed.length], `updates whose data the rule cannot read, and those in no named function: ${unnamed.join(", ")}`).toEqual([namedFunctions, 0]);
+    // The invitation's acceptance: each of its updates that names one of the three, or whose data the rule cannot read,
+    // stands in its one function, after that function's lock of the account's row and after its read, under the lock,
+    // of whether the account has been joined into another.
+    const invited = writes.filter((w) => w.file === INVITATION && (w.facts.length > 0 || w.unread.length > 0));
+    const lock = Math.min(...locks.filter((spot) => spot.file === INVITATION && spot.fn === INVITATION_WRITER).map((spot) => spot.pos));
+    const readUnderIt = Math.min(...joinedReads.filter((spot) => spot.file === INVITATION && spot.fn === INVITATION_WRITER && spot.pos > lock).map((spot) => spot.pos));
+    const outOfPlace = invited.filter((w) => !(w.fn === INVITATION_WRITER && w.pos > readUnderIt)).map(place);
+    expect([invited.length, outOfPlace.length], `the invitation's such updates, and those not after its lock and its read: ${outOfPlace.join(", ")}`).toEqual([2, 0]);
   });
 });

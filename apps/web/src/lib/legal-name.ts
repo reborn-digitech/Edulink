@@ -33,6 +33,11 @@ import type { TranslationKey } from "./i18n/dictionary";
  *
  * TOLD. The person is told, and a pupil's guardians, with the name as it now
  * stands: it is theirs, and somebody else just wrote it.
+ *
+ * ONLY ONTO AN ACCOUNT THAT HAS NOT BEEN JOINED INTO ANOTHER
+ * (account-merge.ts). The condition stands in the statement itself; where it
+ * touches no row nothing is written, nobody is told, and the office is asked
+ * to try again.
  */
 
 export type LegalNameResult = { ok: true; changed: boolean } | { ok: false; errorKey: TranslationKey };
@@ -66,7 +71,11 @@ export async function correctLegalName(ctx: ActiveContext, membershipId: string,
   const unchecked = await uncheckedSchoolRefusal(ctx.schoolId, member.userId);
   if (unchecked) return { ok: false, errorKey: unchecked };
 
-  await db.user.update({ where: { id: member.userId }, data: { name } });
+  // The name is written only onto an account that has not been joined into another (account-merge.ts), by a condition
+  // in the statement itself, as a date of birth is (birthdate.ts). Where it touches no row nothing is written, here or
+  // below, and the office is asked to try again.
+  const written = await db.user.updateMany({ where: { id: member.userId, mergedIntoUserId: null }, data: { name } });
+  if (written.count !== 1) return { ok: false, errorKey: "common.tryAgain" };
   await audit({
     schoolId: ctx.schoolId,
     actorUserId: ctx.user.id,
