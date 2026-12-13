@@ -9,12 +9,12 @@
  * A date of birth and a legal name are written only where no account has been joined into the account since their
  * writer began to ask. A save that has asked its last answer is held there by a stand-in of this suite's own for that
  * answer's function (uncheckedSchoolRefusal, src/lib/unchecked-school.ts), which calls the real function and returns
- * its answer unchanged; one case arms it, for one account, once.
+ * its answer unchanged; each case that arms it does so for one account, once.
  *
- * As the database's owner (tests/setup.ts). Each race is held by a real lock: a transaction of the case's own holds a row
- * until the case lets it go, well within the joining's own time limit, Prisma's default of five seconds. ZZ schools
- * marked as test fixtures and ZZ-named @test.invalid accounts of this suite's own, removed afterwards; an empty legal
- * name, which no ZZ-named person can hold, is asked of the test itself.
+ * As the database's owner (tests/setup.ts). A save held by that stand-in aside, each wait is held by a real lock: a
+ * transaction of the case's own holds a row until the case lets it go, well within the joining's own time limit,
+ * Prisma's default of five seconds. ZZ schools marked as test fixtures and ZZ-named @test.invalid accounts of this
+ * suite's own, removed afterwards; an empty legal name, which no ZZ-named person can hold, is asked of the test itself.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
