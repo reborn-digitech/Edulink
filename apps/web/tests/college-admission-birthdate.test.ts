@@ -6,11 +6,12 @@
  *
  * The admission holds the date to that same check under the college's seat lock: a date in the future or under the
  * college's lowest age is refused with the college's sentence, before anything is written. The row of an admission
- * says of the date what the read under the lock found. A correction is written by a compare-and-set on the
- * application's status and date as it read them. The application's page draws its line on the People page for the
- * office alone. Where a case needs a wait, a transaction of the case's own, through the owner's client, holds a real
- * lock until the case lets it go, and the product's call waits behind it: no case passes by timing. A date that the
- * application's two writers refuse is put on the suite's own application through the owner's client.
+ * says of the date what the read under the lock found. A correction is written by a compare-and-set: only while the
+ * application is not admitted, cancelled or refunded and its date stands as it read it. The application's page draws
+ * its line on the People page for the office alone. Where a case needs a wait, a transaction of the case's own,
+ * through the owner's client, holds a real lock until the case lets it go, and the product's call waits behind it: no
+ * case passes by timing. A date that the application's two writers refuse is put on the suite's own application
+ * through the owner's client.
  *
  * One scratch ZZ college of this suite's own (its stamp in every name and address), made through the owner
  * connection and removed in afterAll with the accounts its admissions made.
@@ -407,6 +408,24 @@ describe("a college's admission holds the date of birth to the application's who
       await lock.release((tx) => tx.collegeApplication.update({ where: { id: app }, data: { status: "CANCELLED", cancelledAt: new Date() } })).finally(() => work);
     }
     expect([waited, ...(await corrected(app, await work, key))], "sessions waiting, the correction's answer, the date kept, and no row").toEqual([1, "refused", true, true]);
+  }, 30_000);
+
+  it("a correction whose application moved to scrutiny between its read and its write is written", async () => {
+    const app = await application("APPLIED", { birthdateKey: bornAgo(20) });
+    const key = bornAgo(21);
+    // The application's row, held as a writer of it holds it.
+    const lock = await hold((tx) => tx.$queryRaw`SELECT id FROM "CollegeApplication" WHERE id = ${app} FOR UPDATE`);
+    let waited = 0;
+    let work: Promise<string> = Promise.resolve("not begun");
+    try {
+      work = refusal(setApplicationBirthdate(admin(), app, key));
+      waited = await waitBehind(lock.pid, 1, watch(work));
+    } finally {
+      // Whatever happened above, the holder moves the application to scrutiny and lets go before the case leaves.
+      await lock.release((tx) => tx.collegeApplication.update({ where: { id: app }, data: { status: "SCRUTINY" } })).finally(() => work);
+    }
+    const [answer, held, noRow] = await corrected(app, await work, key);
+    expect([waited, answer, held, !noRow], "sessions waiting, the correction's answer, the new date held, and a row logged").toEqual([1, "went through", true, true]);
   }, 30_000);
 
   it("a refunded application's date is closed, as a cancelled one's is, and nothing is written (a guard)", async () => {

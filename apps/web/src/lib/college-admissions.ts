@@ -543,7 +543,8 @@ const OPEN_STEPS: readonly string[] = ["APPLIED", "SCRUTINY", "OFFERED"];
  * Admission needs it (decision 0012, the amendment to point 32, (i)). Once the seat is given the date is the student's
  * account's, which the office changes with its own writer (birthdate.ts), so an admitted application's is closed.
  * Under the seat lock the admission takes, so a correction and an admission of one applicant do not cross. The date
- * is written by a compare-and-set on the application's status and date as read under that lock.
+ * is written by a compare-and-set: only while the application is not admitted, cancelled or refunded and its date
+ * stands as read under that lock.
  */
 export async function setApplicationBirthdate(ctx: ActiveContext, id: string, birthdateKey: string): Promise<CollegeApplicationView> {
   const d = await desk(ctx);
@@ -561,9 +562,10 @@ export async function setApplicationBirthdate(ctx: ActiveContext, id: string, bi
     if (a.status === "CANCELLED" || a.status === "REFUNDED") throw new AccessError("collegeOffice.refuseStep");
     const from = a.birthdate ? dateToDay(a.birthdate) : null;
     if (from === birthdateKey) return null;
-    // Written by a compare-and-set: on the condition that the application's status and date still stand as read
-    // above. Where either has been changed since, nothing is written or logged and the step's sentence is answered.
-    const corrected = await tx.collegeApplication.updateMany({ where: { id: a.id, schoolId: d.schoolId, status: a.status, birthdate: a.birthdate }, data: { birthdate } });
+    // Written by a compare-and-set: on the condition that the application is still not admitted, cancelled or
+    // refunded, and that its date still stands as read above. Otherwise nothing is written or logged and the
+    // step's sentence is answered.
+    const corrected = await tx.collegeApplication.updateMany({ where: { id: a.id, schoolId: d.schoolId, status: { notIn: ["ADMITTED", "CANCELLED", "REFUNDED"] }, birthdate: a.birthdate }, data: { birthdate } });
     if (corrected.count !== 1) throw new AccessError("collegeOffice.refuseStep");
     return { from };
   });
