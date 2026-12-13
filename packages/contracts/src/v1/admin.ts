@@ -729,6 +729,8 @@ export const adminSafetySchema = z.object({
       actionKey: z.string().nullable().optional(),
       /** The web's flag for an action worth seeing at a glance (TA-354). */
       sensitive: z.boolean().optional(),
+      /** True for a row with no actor, whose `actorName` is then the word for that and no person's name. */
+      system: z.boolean().optional(),
     }),
   ),
   /** The audit trail's next page, for before=; null on the last page and outside the audit tab (TA-109). */

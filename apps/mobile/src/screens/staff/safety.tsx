@@ -315,6 +315,7 @@ function ReportCard({ group, readOnly }: { group: Report; readOnly?: boolean }) 
 
 function AuditList({ rows }: { rows: AdminSafety["audit"] }) {
   const t = useT();
+  const th = useTheme();
   const { locale } = useLocale();
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<"all" | "sensitive">("all");
@@ -351,7 +352,25 @@ function AuditList({ rows }: { rows: AdminSafety["audit"] }) {
           {t("safety.nothingMatches")}
         </Text>
       ) : (
-        filtered.map((row) => <Row key={row.id} title={describe(row)} caption={`${row.actorName} · ${relativeTime(row.at, locale)}`} right={sensitive(row) ? <Pill label={t("safety.sensitive")} tone="danger" /> : null} />)
+        // A row with no actor (`system`) carries its word as a pill at the row's right, its caption the time alone; a
+        // person's name stays in the caption.
+        filtered.map((row) => (
+          <Row
+            key={row.id}
+            title={describe(row)}
+            caption={row.system ? relativeTime(row.at, locale) : `${row.actorName} · ${relativeTime(row.at, locale)}`}
+            right={
+              row.system ? (
+                <View style={{ flexDirection: "row", alignItems: "center", gap: th.space[2] }}>
+                  <Pill label={row.actorName} />
+                  {sensitive(row) ? <Pill label={t("safety.sensitive")} tone="danger" /> : null}
+                </View>
+              ) : sensitive(row) ? (
+                <Pill label={t("safety.sensitive")} tone="danger" />
+              ) : null
+            }
+          />
+        ))
       )}
     </Card>
   );

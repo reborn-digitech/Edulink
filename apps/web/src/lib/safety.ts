@@ -355,6 +355,8 @@ export async function listAudit(
     action: row.action,
     // A row with no actor in the reader's language (decision 0013, rule 3's row among them); "Removed user" as it was.
     actorName: row.actorUserId ? (nameById.get(row.actorUserId) ?? "Removed user") : t("root.systemActor"),
+    // Whether the row has no actor, so that its word is drawn as a label and is not read as a person of that name.
+    system: !row.actorUserId,
     targetType: row.targetType,
     targetId: row.targetId,
     meta: shownMeta(row.action, readJson<Record<string, unknown>>(row.meta, {})),

@@ -150,4 +150,18 @@ describe("the safety centre", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(calls().filter((c) => c.line.startsWith("GET /api/v1/admin/safety")).length).toBe(2));
   });
+
+  it("the audit list draws a row with no actor as a label, and a person named like the word as a name", async () => {
+    // Two rows whose actor reads "System": the first has no actor (the server's flag), the second is a person so named.
+    const rows = [
+      { ...AUDIT[0]!, id: "s1", actorName: "System", system: true },
+      { ...AUDIT[1]!, id: "s2", actorName: "System", system: false },
+    ];
+    await mountStaff(<Safety />, "ADMIN", { "GET /api/v1/admin/safety": (asked) => (asked.url.searchParams.get("tab") === "audit" ? json({ openCount: 2, visits: [VISIT], reports: [], audit: rows }) : answer(asked)) });
+    await screen.findByText("ZZ A post");
+    await fireEvent.press(screen.getByRole("radio", { name: "Audit log" }));
+    await screen.findByText("2 of 2 entries");
+    expect(screen.queryAllByText("System")).toHaveLength(1);
+    expect(screen.queryAllByText(/^System · /)).toHaveLength(1);
+  });
 });

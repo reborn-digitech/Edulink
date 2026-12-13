@@ -61,6 +61,8 @@ export type AuditEntry = {
   id: string;
   action: string;
   actorName: string;
+  /** True for a row with no actor: `actorName` is then the word for that (root.systemActor), not a person's name. */
+  system: boolean;
   targetType: string | null;
   targetId: string | null;
   meta: Record<string, unknown>;

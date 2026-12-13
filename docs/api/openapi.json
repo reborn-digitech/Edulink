@@ -10393,6 +10393,9 @@
                           },
                           "sensitive": {
                             "type": "boolean"
+                          },
+                          "system": {
+                            "type": "boolean"
                           }
                         },
                         "required": [

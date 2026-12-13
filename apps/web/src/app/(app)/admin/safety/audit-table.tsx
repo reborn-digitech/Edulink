@@ -95,7 +95,14 @@ export function AuditTable({ rows }: { rows: AuditEntry[] }) {
             return (
               <li key={row.id} className={cn("p-3.5", sensitive && "bg-danger-soft/30")}>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="text-sm font-semibold text-fg">{row.actorName}</span>
+                  {/* A row with no actor carries its word as a label; a person's name is a name, whatever it is. */}
+                  {row.system ? (
+                    <Badge tone="neutral" size="sm">
+                      {row.actorName}
+                    </Badge>
+                  ) : (
+                    <span className="text-sm font-semibold text-fg">{row.actorName}</span>
+                  )}
                   <span className="text-sm text-fg-muted">{describe(row.action)}</span>
                   {sensitive && (
                     <Badge tone="danger" size="sm">
