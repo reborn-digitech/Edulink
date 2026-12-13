@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { addDaysToKey, dateKeyInZone, dateKeyRange, todayKey } from "./dates";
+import { birthdateBeforeFloor } from "./birthdate-rules";
 import type { ActiveContext } from "./session";
 
 /**
@@ -123,10 +124,9 @@ export async function birthdaysBetween(
           name: member.user.preferredName ?? member.user.name,
           role: member.role,
           dateKey,
-          // NULL rather than a number when the year looks like a placeholder.
-          // A "turning 1,026" on a school calendar is how a mistyped year gets
-          // found, and printing it as fact is how it does not.
-          turning: birthYear > 1900 && birthYear < year ? year - birthYear : null,
+          // No age where the date of birth is before the earliest one taken
+          // (birthdate-rules.ts), or its year is not before the year shown.
+          turning: !birthdateBeforeFloor(birthdate) && birthYear < year ? year - birthYear : null,
           movedFromLeapDay: i === 1,
         });
       }

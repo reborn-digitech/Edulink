@@ -227,6 +227,23 @@ describe("⚠ the arithmetic that goes wrong", () => {
     expect(rows[0]!.turning).toBeNull();
   });
 
+  it("gives the age of somebody born in 1900, the earliest year a date of birth may hold", async () => {
+    await member("ZZ Birthday 1900 April", "TEACHER", "1900-04-05");
+    await member("ZZ Birthday 1900 January", "TEACHER", "1900-01-01");
+
+    const april = await birthdaysBetween(ctx, "2026-04-01", "2026-04-30");
+    expect(april.map((r) => [r.dateKey, r.turning]), "born on 5 April 1900, read over April 2026").toEqual([["2026-04-05", 126]]);
+    const january = await birthdaysBetween(ctx, "2027-01-01", "2027-01-31");
+    expect(january.map((r) => [r.dateKey, r.turning]), "born on 1 January 1900, read over January 2027").toEqual([["2027-01-01", 127]]);
+  });
+
+  it("gives no age for a date of birth before 1900", async () => {
+    await member("ZZ Birthday 1899", "TEACHER", "1899-12-31");
+
+    const rows = await birthdaysBetween(ctx, "2026-12-01", "2026-12-31");
+    expect(rows.map((r) => [r.dateKey, r.turning]), "born on 31 December 1899, read over December 2026").toEqual([["2026-12-31", null]]);
+  });
+
   it("counts the day itself at both ends of the window", async () => {
     await member("First", "STUDENT", "2015-04-01");
     await member("Last", "STUDENT", "2015-04-30");
