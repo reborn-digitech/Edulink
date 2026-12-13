@@ -1,9 +1,10 @@
 /**
- * A CHECKED SCHOOL IS TOLD OF A CHANGED DATE OF BIRTH ONLY WHERE THE PUPIL'S PLACE THERE STANDS WHEN IT IS TOLD, AS THE
+ * A CHECKED SCHOOL IS TOLD OF A CHANGED DATE OF BIRTH ONLY WHERE THE PUPIL'S PLACE THERE STANDS AT ITS TURN, AS THE
  * APPLICATION ROLE (decision 0013, rule 3). The telling (tellCheckedSchools, src/lib/birthdate.ts) reads the pupil's
  * student places once, and then tells each school in its turn, under that school's own binding. When a school's turn
- * comes its place is read again, under that binding and by the first read's own conditions: a place that is by then
- * left or removed is told nothing, no notice and no row, and a place that is paused is told as one on the roll is.
+ * comes its place is read again, under that binding and by the first read's own conditions: where it is by then left
+ * or removed its school is told nothing, no notice and no row, and where it is paused its school is told as for one on
+ * the roll.
  *
  * A school's turn is met here by a stand-in for forSchool (src/lib/tenant-context.ts) in this file alone: armed for one
  * school, once, it makes one change to the pupil's place there through the owner's client and then calls the real
@@ -164,7 +165,7 @@ afterAll(async () => {
   await owner.$disconnect();
 });
 
-describe.skipIf(!ENV.appUser)("a checked school is told of a changed date of birth only where the pupil's place there stands when it is told, as the application role", () => {
+describe.skipIf(!ENV.appUser)("a checked school is told of a changed date of birth only where the pupil's place there stands when its turn in the telling comes, as the application role", () => {
   it("arrange: the app's own client is the app role, which neither owns the tables nor bypasses row security", async () => {
     const [who] = await db.$queryRaw<{ name: string; bypass: boolean; superuser: boolean }[]>`SELECT current_user::text AS name, r.rolbypassrls AS bypass, r.rolsuper AS superuser FROM pg_roles r WHERE r.rolname = current_user`;
     expect(who).toEqual({ name: ENV.appUser, bypass: false, superuser: false });
