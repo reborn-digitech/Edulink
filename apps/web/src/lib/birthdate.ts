@@ -5,7 +5,7 @@ import { AccessError } from "./tenancy";
 import { audit } from "./audit";
 import { notify } from "./notify";
 import { schoolMark, uncheckedSchoolRefusal } from "./unchecked-school";
-import { isStudentAnywhere } from "./student-place";
+import { isStudentAnywhere, studiesAtAnotherSchool } from "./student-place";
 import { forSchool, forUser, isInTenantTransaction } from "./tenant-context";
 import { isCollegeKind, ownBirthdateRefusal, type OwnBirthdateLock } from "@edulink/contracts";
 import { parseDateOnly } from "./dates";
@@ -24,12 +24,16 @@ import type { TranslationKey } from "./i18n/dictionary";
  * could not be corrected by anybody — which mattered because a parent's claim
  * is the student code AND this date. Two writers now, deliberately narrow:
  *
- *   - the SCHOOL OFFICE, for any member of its school, audited with the old
+ *   - the SCHOOL OFFICE, for a member of its school, audited with the old
  *     and the new value and told to the person it concerns. The office holds
  *     the admission form; it is the one party that can say what the date is.
  *     Once a person is a student at any school or college, only a school's
  *     office adds or changes their date of birth (decision 0012's amendment
- *     to point 32, clause (b)).
+ *     to point 32, clause (b)): the office of a school where they are a
+ *     student now or, where they are a student nowhere, of a school they
+ *     left. While they are a student at another school or college, the
+ *     office of a school they left does not add, change or clear it
+ *     (clause (h)).
  *   - the PERSON THEMSELVES, only where they are a STUDENT NOWHERE: a teacher,
  *     a head or a member of the office, in a session of their school. At a
  *     school or college the operator has not checked, a person who is or was
@@ -68,9 +72,9 @@ export async function setMemberBirthdate(
   const parsed = checkBirthdate(dateKey);
   if ("errorKey" in parsed) return { ok: false, errorKey: parsed.errorKey };
 
-  // A member on the roll today: a school the person has left no longer writes their shared account (TA-175).
+  // The member's place at this school, not left and not removed (TA-175).
   const member = await db.membership.findFirst({
-    // leftAt null (TA-175, TA-204): the date is on the shared account; a school the person has left corrects nobody, and a pupil who has left is the new school's to correct.
+    // leftAt null (TA-175, TA-204): the date is on the shared account, and a place that has been left at this school does not reach it. A former pupil's place stays open, and clause (h), below, answers for it.
     where: { id: membershipId, schoolId: ctx.schoolId, status: { not: "REMOVED" }, leftAt: null },
     select: { id: true, role: true, userId: true, user: { select: { birthdate: true, isMinor: true } } },
   });
@@ -83,6 +87,13 @@ export async function setMemberBirthdate(
   // 32, clause (b)): this writer neither, where the place is the acting member's own, whichever place of theirs at the
   // school it is. Asked after the answer to a save of the date on file, and before the limit below.
   if (member.userId === ctx.user.id && (await isStudentAnywhere(member.userId))) return { ok: false, errorKey: "refusal.notYourOwnBirthdate" };
+  // The office of a school a person has left does not add, change or clear their date of birth while they hold a
+  // student's place at another school or college: the office where they study now does this (decision 0012's amendment
+  // to point 32, clause (h)). Asked of a former pupil's row, after the answer to a save of the date on file and the
+  // answer for the acting member's own date, and before the limit below.
+  if (member.role === "ALUMNUS" && (await studiesAtAnotherSchool({ userId: member.userId, schoolId: ctx.schoolId }))) {
+    return { ok: false, errorKey: (await collegeForm(ctx.schoolId)) ? "refusal.birthdateWhereTheyStudyCollege" : "refusal.birthdateWhereTheyStudy" };
+  }
   // A school the operator has not checked does not set, change or clear the date of birth of a person who is or was at
   // another school or college here, or who has a child at one (decision 0013, rule 1). Asked last, after every other
   // answer of this writer, and before anything is written.
@@ -238,8 +249,9 @@ async function collegeForm(schoolId: string): Promise<boolean> {
  * reader is the school named, and no second sentence follows. Where there is none, the answer is as above.
  *
  * The second sentence follows only where no office can until a check: where the limit holds for the reader at every
- * school at which they hold a place, not left and not removed, of any role, and the reader is not the only active
- * member of the office of the school named.
+ * school whose office could otherwise add or change the date, and the reader is not the only active member of the
+ * office of the school named. Those are the schools at which the reader holds a place, not left and not removed, of any
+ * role; a former pupil's place counts among them only while the reader is a student nowhere (clause (h)).
  *
  * The reader's places are read under their own binding, each school's mark and its office under that school's own. It
  * refuses to be asked from inside a tenant transaction's work, as the reads it rests on do.
@@ -254,7 +266,7 @@ export async function ownBirthdateLock(userId: string, pageSchoolId: string): Pr
   const pageFirst = (list: string[]) => [...list.filter((id) => id === pageSchoolId), ...list.filter((id) => id !== pageSchoolId)];
   const studied = pageFirst(schoolsOf((place) => place.role === "STUDENT" && (place.status === "ACTIVE" || place.status === "SUSPENDED")));
   const offices = schoolsOf((place) => place.role !== "ALUMNUS");
-  const reached = schoolsOf(() => true);
+  const reached = schoolsOf((place) => place.role !== "ALUMNUS" || studied.length === 0);
   const marks = new Map<string, Awaited<ReturnType<typeof schoolMark>>>();
   const markOf = async (schoolId: string) => marks.get(schoolId) ?? marks.set(schoolId, await schoolMark(schoolId)).get(schoolId)!;
   const barred = async (schoolId: string) => (await uncheckedSchoolRefusal(schoolId, userId, await markOf(schoolId))) !== null;

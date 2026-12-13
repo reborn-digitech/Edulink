@@ -614,7 +614,7 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     expect({ place: await placesOf(came, "C", "TEACHER"), invitation: await invitation(second.id) }).toEqual({ place: 0, invitation: "PENDING" });
   }, 60_000);
 
-  it("which school the sentence names, preferring a school where the reader studies and the page's own, and the sentence that the office can once the school is checked given only where the limit holds at every school where the reader holds a place", async () => {
+  it("which school the sentence names, preferring a school where the reader studies and the page's own, and the sentence that the office can once the school is checked given only where the limit holds at every school whose office could otherwise add or change the date", async () => {
     const reader = async (tag: string, places: [At, string, { left?: boolean; held?: number }?][]) => {
       const account = await person(tag, { isMinor: true });
       for (const [at, role, how] of places) await seat(account, at, role, how ?? {});
@@ -625,7 +625,7 @@ describe.skipIf(!ENV.appUser)("a person's own date of birth, as the application 
     expect(await lockOf(await reader("WordsNoOtherSchool", [["U", "STUDENT"]]), "U"), "a student of U with no place elsewhere").toEqual(words(false, false));
     expect(await lockOf(await reader("WordsChecked", [["C", "STUDENT"], ["O", "STUDENT", { left: true }]]), "C"), "a student of C with a place left at O").toEqual(words(false, false));
     expect(await lockOf(await reader("WordsBothRolls", [["U", "STUDENT"], ["C", "STUDENT"]]), "U"), "a student on the rolls of U and C").toEqual(words(false, false));
-    expect(await lockOf(await reader("WordsFormerPupil", [["U", "STUDENT"], ["L", "ALUMNUS"]]), "U"), "a student of U with a former pupil's place at L").toEqual(words(false, false));
+    expect(await lockOf(await reader("WordsFormerPupil", [["U", "STUDENT"], ["L", "ALUMNUS"]]), "U"), "a student of U with a former pupil's place at L").toEqual(words(false, true));
     expect(await lockOf(await reader("WordsSupportPost", [["U", "STUDENT"], ["C", "SUPPORT"]]), "U"), "a student of U with a support post at C").toEqual(words(false, false));
     expect(await lockOf(await reader("WordsOnlyOffice", [["V", "STUDENT"], ["V", "ADMIN"], ["O", "STUDENT", { left: true }]]), "V"), "a student of V who is its only member of the office").toEqual(words(false, false));
     expect(await lockOf(await reader("WordsTeacherStudiesAtCollege", [["C", "TEACHER"], ["K", "STUDENT"]]), "C"), "a teacher at C who studies at K").toEqual(words(false, false));

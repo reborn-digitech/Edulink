@@ -243,6 +243,19 @@ describe("the row's other actions", () => {
     expect(screen.getByLabelText("Date of birth")).toHaveDisplayValue("");
   });
 
+  it("the person screen draws no date-of-birth card for a row that carries birthdateElsewhere", async () => {
+    const formerPupil = { membershipId: "m9", name: "ZZ Former Pupil", role: "ALUMNUS", left: "", leavingOn: "" };
+    await mount(formerPupil, { "GET /api/v1/admin/people": () => directory([{ ...rowFor(formerPupil), birthdateElsewhere: true }]) });
+    expect(await screen.findByRole("button", { name: /^Staff record/ })).toBeTruthy();
+    expect(screen.queryByText("Date of birth for ZZ Former Pupil")).toBeNull();
+  });
+
+  it("the person screen draws the date-of-birth card for a former pupil's row that carries no such key (a guard)", async () => {
+    await mount({ membershipId: "m9", name: "ZZ Former Pupil", role: "ALUMNUS", left: "", leavingOn: "" });
+    expect(await screen.findByRole("button", { name: /^Staff record/ })).toBeTruthy();
+    expect(screen.getByText("Date of birth for ZZ Former Pupil")).toBeTruthy();
+  });
+
   it("a teacher's subjects are edited as a list and sent as a set; a pupil has no subjects card", async () => {
     const { calls } = await mount({ membershipId: "m2", name: "ZZ Teacher", role: "TEACHER", left: "", leavingOn: "", status: "ACTIVE", birthdate: "", subjects: "Mathematics,Physics" }, { [`POST ${DOOR("subjects", "m2")}`]: () => json({ ok: true }) });
     await screen.findByText("Subjects for ZZ Teacher");

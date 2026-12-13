@@ -3660,6 +3660,8 @@ export const en = {
     schoolNotCheckedYet: "Shalaghar has not checked this school yet, and this cannot be done here until it has.",
     collegeNotCheckedYet: "Shalaghar has not checked this college yet, and this cannot be done here until it has.",
     notYourOwnBirthdate: "You cannot enter or change your own date of birth, even as a member of the office.",
+    birthdateWhereTheyStudy: "This person was a pupil of this school and is a student at another school or college now. The office where they study now adds or changes their date of birth.",
+    birthdateWhereTheyStudyCollege: "This person was a student of this college and is a student at another college or school now. The office where they study now adds or changes their date of birth.",
     thatIsNotAnEmailAddress: "That is not an email address.",
     sayHowTheyAreRelated: "Say how they are related to the child.",
     thatIsTheChildsOwnAddress: "That is the child's own address.",

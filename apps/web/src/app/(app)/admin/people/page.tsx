@@ -24,6 +24,7 @@ import { pendingParentInvites } from "@/lib/parent-link";
 import { PersonLink } from "@/components/person-link";
 import { offersStaffLeaving } from "@/lib/staff-leaving";
 import { PageHeader } from "@/components/ui/page-header";
+import { birthdateElsewhereRows } from "@/lib/student-place";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -160,6 +161,10 @@ export default async function DirectoryPage({
    */
   const classCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   classes.sort((a, b) => classCollator.compare(a.name, b.name));
+
+  // A former pupil's row whose person is a student at another school or college now: the office where they study adds or
+  // changes their date of birth (decision 0012's amendment to point 32, clause (h)), and the row's menu offers no such item.
+  const birthdateElsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
 
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   // The export is THE LIST ON SCREEN. Standing on "Left" and pressing Export
@@ -410,6 +415,7 @@ export default async function DirectoryPage({
                           isTeacher={role === "TEACHER" || role === "PRINCIPAL"}
                           subjects={subjects}
                           birthdate={member.user.birthdate?.toISOString().slice(0, 10) ?? ""}
+                          birthdateElsewhere={birthdateElsewhere.has(member.id)}
                           legalName={member.user.name}
                           handleOnly={!isDeliverableEmail(member.user.email)}
                           hasPassword={member.user.passwordHash !== null}

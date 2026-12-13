@@ -7,6 +7,7 @@ import type { ActiveContext } from "@/lib/session";
 import { AccessError } from "@/lib/tenancy";
 import { getT } from "@/lib/i18n/server";
 import { schoolMark } from "@/lib/unchecked-school";
+import { birthdateElsewhereRows } from "@/lib/student-place";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 import { getChecklist } from "@/lib/onboarding";
 import { currentAcademicYear, listAcademicYears } from "@/lib/academic-year";
@@ -240,6 +241,10 @@ export async function adminPeople(
   const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
   classes.sort((a, b) => collator.compare(a.name, b.name));
 
+  // A former pupil's row whose person is a student at another school or college now: the office where they study adds or
+  // changes their date of birth (decision 0012's amendment to point 32, clause (h)), and the row carries birthdateElsewhere.
+  const elsewhere = await birthdateElsewhereRows(ctx.schoolId, members);
+
   return {
     members: members.map((m) => ({
       membershipId: m.id,
@@ -250,6 +255,7 @@ export async function adminPeople(
       email: m.user.email,
       avatarKey: m.user.avatarKey,
       birthdateKey: m.user.birthdate ? dayKey(m.user.birthdate) : null,
+      ...(elsewhere.has(m.id) ? { birthdateElsewhere: true as const } : {}),
       studentCode: m.studentCode,
       title: m.title,
       subjects: readJsonArray<string>(m.subjects),
