@@ -763,7 +763,10 @@ function windowOf(rows: { validFrom: Date; validTo: Date }[]): { from: number; t
  * A REFUND MOVES THE WAITING PLANS UP (decision 0012 point 30). Called in the refund's claim, under the holder's
  * lock: every unrevoked row of the holder's same plan that starts at or after the refunded purchase's end, bought or
  * given, moves earlier by the time the refunded purchase had left at `refundAt` (its whole length where it had not
- * started, what remained where it was running), its start and its end alike. So the first starts where the refunded
+ * started, what remained where it was running), its start and its end alike. The purchase's end and the time it had
+ * left are read from its unrevoked rows, the ones the refund is about to end, which share one start and one end. A
+ * row of it that was revoked on its own keeps the days it had then and is not read. A purchase none of whose rows
+ * is unrevoked has no time for a refund to end, and moves nothing. So the first starts where the refunded
  * purchase was at the refund, or where it would have started, plans that stood end to end still do, nothing is laid
  * over a plan still running, and none is shortened or lengthened: a window is moved by a fixed length and never
  * reckoned again in months. A row revoked on its own stays where it was. A Student or Teacher plan only. Answers the
@@ -771,7 +774,7 @@ function windowOf(rows: { validFrom: Date; validTo: Date }[]): { from: number; t
  */
 export async function moveUpAfterRefund(order: { id: string; userId: string; planCode: string }, refundAt: Date, client: EntitlementClient): Promise<{ leftMs: number; moved: number; plans: number }> {
   if (!MOVES_UP.includes(order.planCode)) return { leftMs: 0, moved: 0, plans: 0 };
-  const own = await client.entitlement.findMany({ where: { orderId: order.id, source: "ORDER" }, select: { validFrom: true, validTo: true } });
+  const own = await client.entitlement.findMany({ where: { orderId: order.id, source: "ORDER", revokedAt: null }, select: { validFrom: true, validTo: true } });
   if (own.length === 0) return { leftMs: 0, moved: 0, plans: 0 };
   const { from, to } = windowOf(own);
   const leftMs = to - Math.max(from, refundAt.getTime());

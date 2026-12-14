@@ -14,6 +14,9 @@
  * (its state from vi.hoisted, the real module handed through) that acts for the one armed payment, once, and is armed
  * in no other case.
  *
+ * The move reckons the time left from the refunded purchase's unrevoked rows: the last group's cases revoke rows of
+ * the purchase itself by hand, one or all, before a refund, and hold where the plans behind it then stand.
+ *
  * Every case has a person of its own and fixed days in 2027, so each window can be held to the millisecond: one month
  * from 10 January is 31 days, from 10 February 28, from 10 March 31. Under the devbox gateway, as the database's owner
  * (tests/setup.ts). The sale's details and prices come from setPassSaleForTests, the invoice series is this file's own
@@ -75,7 +78,7 @@ const ctx = (key: string, role: ActiveContext["role"], school: string | null, fl
 const teacher = (key: string) => ctx(key, "TEACHER", schoolId);
 const expert = (key: string) => ctx(key, "EXPERT", null);
 const operator = () => ctx("operator", null, null, { isSuperuser: true });
-const TEACHERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] as const;
+const TEACHERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen"] as const;
 const EXPERTS = ["xone", "xtwo", "xthree", "xfour"] as const;
 let seq = 0;
 
@@ -108,6 +111,16 @@ async function metaOf(action: string, orders: string[]): Promise<Record<string, 
   const rows = await db.auditLog.findMany({ where: { action, targetId: { in: orders } }, select: { targetId: true, meta: true } });
   expect(rows.map((row) => row.targetId).sort()).toEqual([...orders].sort());
   return orders.map((order) => JSON.parse(rows.find((row) => row.targetId === order)!.meta) as Record<string, unknown>);
+}
+
+/** The distinct windows of the unrevoked rows, as "MM-DD~MM-DD", sorted; each start and end must be noon in India. */
+function spans(rows: { from: number; to: number; revoked: boolean }[]): string[] {
+  const day = (ms: number) => {
+    const iso = new Date(ms).toISOString();
+    expect(iso.endsWith("T06:30:00.000Z"), iso).toBe(true);
+    return iso.slice(5, 10);
+  };
+  return [...new Set(rows.filter((row) => !row.revoked).map((row) => `${day(row.from)}~${day(row.to)}`))].sort();
 }
 
 /** Makes the gateway refuse: a key id with no sealed secret (gig-gateway.ts platformAccount), as pass-orders-refusals.test.ts does. */
@@ -412,5 +425,98 @@ describe("a refused refund's put-back", () => {
     expect(rows.every((row) => row.validFrom.getTime() === JAN10.getTime() && row.validTo.getTime() === at("02-10").getTime())).toBe(true);
     const after = await db.passOrder.findUniqueOrThrow({ where: { id: order } });
     expect([after.status, after.refundedAt?.getTime(), after.refundedByUserId]).toEqual(["PAID", JAN12.getTime(), id.operator]);
+  }, 30_000);
+});
+
+describe("rows of the refunded purchase revoked by hand", () => {
+  /**
+   * A purchase on 10 January and a gift behind it; one row of the purchase revoked on its own; the purchase's refund
+   * refused on 12 January, so that the gift has moved up and the purchase's other rows stand behind it; a second gift.
+   */
+  async function putBackWithARowRevoked(key: (typeof TEACHERS)[number]) {
+    const purchase = await paidPass(teacher(key), "TEACHER", JAN10);
+    await gift(key, JAN11);
+    const cut = (await rowsOf({ orderId: purchase }))[0]!;
+    await revokeEntitlement(operator(), cut.id, JAN11);
+    const restore = gatewayDown();
+    const refused = await refundPassOrder(operator(), purchase, JAN12);
+    restore();
+    expect(refused).toEqual({ ok: false, errorKey: "passes.refuseGatewayDown" });
+    await gift(key, JAN12);
+    expect(spans(await rowsOf({ orderId: purchase }))).toEqual(["02-09~03-10"]);
+    expect(spans(await rowsOf({ userId: id[key]!, source: "GRANT" }))).toEqual(["01-12~02-09", "03-10~04-10"]);
+    return { purchase, cut };
+  }
+
+  it("a purchase one of whose rows was revoked on its own, put back after a refund the gateway refused and refunded again: the plan given behind it moves up by the time the purchase has left", async () => {
+    const { purchase, cut } = await putBackWithARowRevoked("thirteen");
+    const r = await refundPassOrder(operator(), purchase, at("01-13"));
+    if (!r.ok) throw new Error(r.errorKey);
+    // The purchase had 29 days left (9 February to 10 March): the second gift moves up by them, after the first.
+    expect(spans(await rowsOf({ userId: id.thirteen!, source: "GRANT" })), "the gifts after the second refund").toEqual(["01-12~02-09", "02-09~03-12"]);
+    const own = await rowsOf({ orderId: purchase });
+    expect(own.every((row) => row.revoked)).toBe(true);
+    expect(own.find((row) => row.id === cut.id)).toMatchObject({ from: JAN10.getTime(), to: at("02-10").getTime() });
+    expect(r.revoked).toBe(own.length - 1);
+  }, 30_000);
+
+  it("a second purchase one of whose rows was revoked on its own, moved up by the first's refund and then refunded: the plan behind it moves up to that refund", async () => {
+    const first = await paidPass(teacher("fourteen"), "TEACHER", JAN10);
+    const second = await paidPass(teacher("fourteen"), "TEACHER", JAN11);
+    await gift("fourteen", JAN11);
+    const cut = (await rowsOf({ orderId: second }))[0]!;
+    await revokeEntitlement(operator(), cut.id, JAN11);
+    const one = await refundPassOrder(operator(), first, JAN12);
+    if (!one.ok) throw new Error(one.errorKey);
+    // The second purchase's other rows moved up to the first's refund, the gift behind them.
+    expect(spans(await rowsOf({ orderId: second }))).toEqual(["01-12~02-09"]);
+    expect(spans(await rowsOf({ userId: id.fourteen!, source: "GRANT" }))).toEqual(["02-09~03-12"]);
+    const two = await refundPassOrder(operator(), second, at("01-13"));
+    if (!two.ok) throw new Error(two.errorKey);
+    // The second purchase had 27 days left, 13 January to 9 February: the gift moves up by them.
+    expect(spans(await rowsOf({ userId: id.fourteen!, source: "GRANT" })), "the gift after both refunds").toEqual(["01-13~02-13"]);
+    const [meta] = await metaOf("operator.pass.refund", [second]);
+    expect(meta!.movedUp).toBe(1);
+  }, 30_000);
+
+  it("a purchase every row of which was revoked by hand, then refunded: nothing moves, and the refund's log row says none moved", async () => {
+    const purchase = await paidPass(teacher("fifteen"), "TEACHER", JAN10);
+    for (const row of await rowsOf({ orderId: purchase })) await revokeEntitlement(operator(), row.id, JAN11);
+    await gift("fifteen", JAN11);
+    await gift("fifteen", JAN11);
+    expect(spans(await rowsOf({ userId: id.fifteen!, source: "GRANT" }))).toEqual(["01-11~02-11", "02-11~03-11"]);
+    const r = await refundPassOrder(operator(), purchase, JAN12);
+    if (!r.ok) throw new Error(r.errorKey);
+    expect(spans(await rowsOf({ userId: id.fifteen!, source: "GRANT" })), "the two gifts after the refund").toEqual(["01-11~02-11", "02-11~03-11"]);
+    const [meta] = await metaOf("operator.pass.refund", [purchase]);
+    expect([meta!.revoked, meta!.movedUp].join(" ")).toBe("0 0");
+  }, 30_000);
+
+  it("a purchase every row of which was revoked by hand, with two plans behind it: a refund the gateway refuses moves nothing, and neither does the refund pressed again", async () => {
+    const purchase = await paidPass(teacher("sixteen"), "TEACHER", JAN10);
+    await gift("sixteen", JAN11);
+    await gift("sixteen", JAN11);
+    for (const row of await rowsOf({ orderId: purchase })) await revokeEntitlement(operator(), row.id, JAN11);
+    const restore = gatewayDown();
+    const refused = await refundPassOrder(operator(), purchase, at("01-14"));
+    restore();
+    expect(spans(await rowsOf({ userId: id.sixteen!, source: "GRANT" })), "the two gifts after the refused refund").toEqual(["02-10~03-10", "03-10~04-10"]);
+    expect(refused).toEqual({ ok: false, errorKey: "passes.refuseGatewayDown" });
+    expect((await db.passOrder.findUniqueOrThrow({ where: { id: purchase } })).status).toBe("PAID");
+    const again = await refundPassOrder(operator(), purchase, at("01-15"));
+    if (!again.ok) throw new Error(again.errorKey);
+    expect(spans(await rowsOf({ userId: id.sixteen!, source: "GRANT" })), "the two gifts after the second").toEqual(["02-10~03-10", "03-10~04-10"]);
+    const [meta] = await metaOf("operator.pass.refund", [purchase]);
+    expect([meta!.revoked, meta!.movedUp].join(" ")).toBe("0 0");
+  }, 30_000);
+
+  it("a purchase put back after a refused refund and then ended by hand, row by row, refunded again: nothing moves", async () => {
+    const { purchase } = await putBackWithARowRevoked("seventeen");
+    for (const row of await rowsOf({ orderId: purchase })) if (!row.revoked) await revokeEntitlement(operator(), row.id, JAN12);
+    const r = await refundPassOrder(operator(), purchase, at("01-13"));
+    if (!r.ok) throw new Error(r.errorKey);
+    expect(spans(await rowsOf({ userId: id.seventeen!, source: "GRANT" })), "the gifts after the refund pressed again").toEqual(["01-12~02-09", "03-10~04-10"]);
+    const [meta] = await metaOf("operator.pass.refund", [purchase]);
+    expect([meta!.revoked, meta!.movedUp].join(" ")).toBe("0 0");
   }, 30_000);
 });

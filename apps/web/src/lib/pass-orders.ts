@@ -657,6 +657,7 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
     await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id, status: "PAID" }, data: { status: "REFUNDED", refundedAt: now, refundedByUserId: ctx.user.id } });
     if (count === 0) return null;
+    // The move comes before the revoke: it reckons from the purchase's unrevoked rows, which the revoke then ends.
     const { plans } = await moveUpAfterRefund({ id, userId: o.userId, planCode: o.planCode }, now, tx);
     return { revoked: await revokePassEntitlements(id, ctx.user.id, now, tx), movedUp: plans };
   });
