@@ -9,6 +9,7 @@
  * On ZZ schools, people, a class, a chapter and assignments of this suite's own, removed after. The plans asked for are
  * named per case (setActivePlansForTests). A second ZZ school, enabled for its students, holds one more child of the
  * guardian's, without the plan and with a set of the same chapter: the family's door is asked for that child too.
+ * The search follows the menu: it offers a hidden pupil the Practice page while a set is assigned, and not otherwise.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import * as React from "react";
@@ -19,6 +20,7 @@ import { gateRequest } from "@/lib/role-gate";
 import { setFeaturesForTests } from "@/lib/platform-features";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
+import { searchEverything } from "@/lib/search";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { GET as meGet } from "@/app/api/v1/me/route";
 import { POST as oncePost } from "@/app/api/v1/practice/once/route";
@@ -236,5 +238,18 @@ describe("the assigned sets on their own (decision 0012, decision 8)", () => {
     expect(second.status).toBe(200);
     expect(practiceOnceSchema.parse(await second.json()).onceId).toBe(opened.onceId);
     expect(await rows()).toBe(1);
+  });
+
+  it("the search follows the menu for a pupil from whom practice is hidden: with a set assigned it offers /student/practice, and with none it does not", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    const pagesFor = async (userId: string) => {
+      const ctx = await as(userId, { schoolId: ids.shut, role: "STUDENT" });
+      return (await searchEverything(ctx, { q: "/student/practice", limit: 50 })).pages.map((h) => h.href);
+    };
+    const withSet = await pagesFor(ids.pupil);
+    const withNone = await pagesFor(ids.bare);
+    const word = (pages: string[]) => (pages.includes("/student/practice") ? "found" : "none");
+    expect([word(withSet), word(withNone)], "with a set, with none").toEqual(["found", "none"]);
+    expect(withNone).toEqual([]);
   });
 });

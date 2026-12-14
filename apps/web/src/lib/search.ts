@@ -7,6 +7,7 @@ import { listFeed } from "./bulletin";
 import { readerIsFixture } from "./fixtures";
 import { hiddenByFeature, NAV, QUICK_ACTIONS } from "./nav";
 import { hiddenFor } from "./platform-features";
+import { hasOnceSets } from "./practice-once";
 import { ROLE_META, type Role } from "./constants";
 import { getT } from "./i18n/server";
 import type { Translate } from "./i18n/dictionary";
@@ -349,11 +350,15 @@ function searchPages(ctx: ActiveContext, q: string, limit: number, t: Translate,
 /**
  * The pages of features hidden from this person at their school (decision 0012, decision 3 and point 22): the menu drops
  * their entries, so the search offers none of them either. An entry of several features goes only when every one of them
- * is hidden; a feature switched off for everyone is left as the search has always left it.
+ * is hidden; a feature switched off for everyone is left as the search has always left it. A pupil's practice
+ * stays in the search while it is hidden from them and a teacher has assigned them a set, as the menu keeps its entry
+ * (menuFeaturesFor, practice-once.ts): the page then draws their sets alone.
  */
 async function featureHiddenHrefs(ctx: ActiveContext): Promise<string[]> {
   if (!ctx.role) return [];
-  const hidden = await hiddenFor(ctx);
+  const named = await hiddenFor(ctx);
+  const keepsPractice = ctx.role === "STUDENT" && named.includes("QUESTION_BANK") && (await hasOnceSets(ctx));
+  const hidden = keepsPractice ? named.filter((code) => code !== "QUESTION_BANK") : named;
   if (hidden.length === 0) return [];
   return hiddenByFeature(NAV[ctx.role], PLATFORM_FEATURES.filter((code) => !hidden.includes(code)));
 }
