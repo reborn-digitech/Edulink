@@ -7,12 +7,13 @@
  * the guardian's own child's alone, and plan-free.
  *
  * On ZZ schools, people, a class, a chapter and assignments of this suite's own, removed after. The plans asked for are
- * named per case (setActivePlansForTests).
+ * named per case (setActivePlansForTests). A second ZZ school, enabled for its students, holds one more child of the
+ * guardian's, without the plan and with a set of the same chapter: the family's door is asked for that child too.
  */
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import * as React from "react";
 import { PrismaClient } from "@prisma/client";
-import { PLATFORM_FEATURES, practiceOnceListSchema } from "@edulink/contracts";
+import { PLATFORM_FEATURES, practiceOnceListSchema, practiceOnceSchema } from "@edulink/contracts";
 import { PAGE_NOT_FOUND_DIGEST } from "@/lib/access-error";
 import { gateRequest } from "@/lib/role-gate";
 import { setFeaturesForTests } from "@/lib/platform-features";
@@ -20,18 +21,22 @@ import { setActivePlansForTests } from "@/lib/person-plans";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { GET as meGet } from "@/app/api/v1/me/route";
+import { POST as oncePost } from "@/app/api/v1/practice/once/route";
 
 (globalThis as { React?: typeof React }).React = React;
 const db = new PrismaClient();
 const STAMP = Date.now();
 const ALL = [...PLATFORM_FEATURES];
 const email = (who: string) => `zz-sets-${who}-${STAMP}@test.invalid`;
-const ids = { shut: "", pupil: "", pupilMembership: "", bare: "", bareMembership: "", teacherMembership: "", guardian: "", stranger: "", strangerChild: "", strangerChildMembership: "", classId: "", topicId: "", assignmentId: "" };
+const ids = { shut: "", pupil: "", pupilMembership: "", bare: "", bareMembership: "", teacherMembership: "", guardian: "", stranger: "", strangerChild: "", strangerChildMembership: "", classId: "", topicId: "", assignmentId: "", opener: "", openerMembership: "", open: "", openChildMembership: "", openAssignmentId: "" };
 const people: string[] = [];
+/** The suite's own served questions, by id: an empty list until one is made, and what their removal goes by. */
+const questions: string[] = [];
 /** The family's sets door, loaded before any case resets the modules (so it shares this file's session and cookies); null where there is none. */
 let setsGet: ((request: Request) => Promise<Response>) | null = null;
 
 const get = (path: string) => new Request(`http://localhost${path}`);
+const post = (path: string, body: unknown) => new Request(`http://localhost${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 
 async function as(userId: string, opts: { schoolId?: string | null; role: "STUDENT" | "PARENT" }): Promise<ActiveContext> {
   __resetCookies();
@@ -82,6 +87,23 @@ beforeAll(async () => {
   await db.enrollment.create({ data: { classId: ids.classId, schoolId: ids.shut, studentMembershipId: ids.pupilMembership, status: "ACTIVE" } });
   ids.topicId = (await db.quizTopic.create({ data: { subject: "MATHS", classLevel: 5, chapter: "ZZ Sets", name: `ZZ Sets Fractions ${STAMP}`, slug: `zz-sets-fractions-${STAMP}`, summary: "ZZ halves." }, select: { id: true } })).id;
   ids.assignmentId = (await db.practiceAssignment.create({ data: { schoolId: ids.shut, classId: ids.classId, topicId: ids.topicId, targetLevel: 2, createdById: ids.teacherMembership }, select: { id: true } })).id;
+  // One served question on the chapter, so that a set has something to draw; and a second pupil of the class, whose own the open is.
+  questions.push((await db.quizQuestion.create({ data: { topicId: ids.topicId, difficulty: 2, stem: "ZZ Sets question?", choices: JSON.stringify(["right", "wrong", "also wrong"]), answerIndex: 0, solution: "ZZ working.", source: "test", licence: "test" }, select: { id: true } })).id);
+  ids.opener = await user("opener");
+  ids.openerMembership = (await db.membership.create({ data: { userId: ids.opener, schoolId: ids.shut, role: "STUDENT", status: "ACTIVE", studentCode: `ZST4${STAMP}`, gradeLevel: "5" }, select: { id: true } })).id;
+  await db.enrollment.create({ data: { classId: ids.classId, schoolId: ids.shut, studentMembershipId: ids.openerMembership, status: "ACTIVE" } });
+  // A second school, enabled for its students: one more child of the guardian's, without the plan, in a class with a set of the same chapter.
+  ids.open = (await db.school.create({ data: { name: `ZZ Sets Open ${STAMP}`, slug: `zz-sets-open-${STAMP}`, code: `ZSU${String(STAMP).slice(-6)}`, contactEmail: email("open-school"), timezone: "Asia/Kolkata", isTestFixture: true, studentPlanOpen: true }, select: { id: true } })).id;
+  const openChild = await user("open-child");
+  const openTeacher = await user("open-teacher");
+  ids.openChildMembership = (await db.membership.create({ data: { userId: openChild, schoolId: ids.open, role: "STUDENT", status: "ACTIVE", studentCode: `ZST5${STAMP}`, gradeLevel: "5" }, select: { id: true } })).id;
+  const openTeacherMembership = (await db.membership.create({ data: { userId: openTeacher, schoolId: ids.open, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })).id;
+  await db.membership.create({ data: { userId: ids.guardian, schoolId: ids.open, role: "PARENT", status: "ACTIVE" } });
+  await db.guardianship.create({ data: { parentUserId: ids.guardian, studentMembershipId: ids.openChildMembership, studentSchoolId: ids.open, status: "ACTIVE" } });
+  const openClass = (await db.class.create({ data: { schoolId: ids.open, name: `ZZ Sets Open Class ${STAMP}`, gradeLevel: "5", joinCode: `ZSU${String(STAMP).slice(-6)}` }, select: { id: true } })).id;
+  await db.classTeacher.create({ data: { classId: openClass, schoolId: ids.open, teacherMembershipId: openTeacherMembership, role: "LEAD" } });
+  await db.enrollment.create({ data: { classId: openClass, schoolId: ids.open, studentMembershipId: ids.openChildMembership, status: "ACTIVE" } });
+  ids.openAssignmentId = (await db.practiceAssignment.create({ data: { schoolId: ids.open, classId: openClass, topicId: ids.topicId, targetLevel: 2, createdById: openTeacherMembership }, select: { id: true } })).id;
 }, 60_000);
 
 afterEach(() => {
@@ -94,18 +116,22 @@ afterAll(async () => {
   setActivePlansForTests([]);
   __resetCookies();
   __setHeaders({});
-  await db.practiceOnce.deleteMany({ where: { schoolId: ids.shut } });
-  await db.practiceAssignment.deleteMany({ where: { schoolId: ids.shut } });
+  // Each school's id is the empty text until that school is made, and the questions' list is empty until one is: every
+  // removal here names what it removes, whatever the set-up reached.
+  const schools = [ids.shut, ids.open];
+  await db.practiceOnce.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.practiceAssignment.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.quizQuestion.deleteMany({ where: { id: { in: questions } } });
   await db.quizTopic.deleteMany({ where: { id: ids.topicId } });
-  await db.enrollment.deleteMany({ where: { schoolId: ids.shut } });
-  await db.classTeacher.deleteMany({ where: { schoolId: ids.shut } });
-  await db.class.deleteMany({ where: { schoolId: ids.shut } });
+  await db.enrollment.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.classTeacher.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.class.deleteMany({ where: { schoolId: { in: schools } } });
   await db.notification.deleteMany({ where: { userId: { in: people } } });
-  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: ids.shut }, { actorUserId: { in: people } }] } });
+  await db.auditLog.deleteMany({ where: { OR: [{ schoolId: { in: schools } }, { actorUserId: { in: people } }] } });
   await db.session.deleteMany({ where: { userId: { in: people } } });
-  await db.guardianship.deleteMany({ where: { studentSchoolId: ids.shut } });
-  await db.membership.deleteMany({ where: { schoolId: ids.shut } });
-  await db.school.deleteMany({ where: { id: ids.shut } });
+  await db.guardianship.deleteMany({ where: { studentSchoolId: { in: schools } } });
+  await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
+  await db.school.deleteMany({ where: { id: { in: schools } } });
   await db.user.deleteMany({ where: { id: { in: people } } });
   await db.$disconnect();
 }, 60_000);
@@ -141,7 +167,7 @@ describe("the assigned sets on their own (decision 0012, decision 8)", () => {
     expect(me.hidden.features).toContain("QUESTION_BANK");
   });
 
-  it("a hidden pupil with no set: the Practice layout is not found and the entry is gone; the pupil with a set opens it once through its own door, which asks the platform's switch alone", async () => {
+  it("a hidden pupil with no set: the Practice layout is not found and the entry is gone; the gate passes the set's own open door for a pupil with a set on the platform's switch alone", async () => {
     setActivePlansForTests(["STUDENT"]);
     mockSession({ userId: ids.bare, schoolId: ids.shut, role: "STUDENT", membershipId: ids.bareMembership });
     try {
@@ -172,7 +198,7 @@ describe("the assigned sets on their own (decision 0012, decision 8)", () => {
     }
   });
 
-  it("the family's sets door answers a guardian for their own child, plan or not and hidden or not, refuses another family's child, and is closed while the feature is off for everyone", async () => {
+  it("the family's sets door answers a guardian for their own child without the plan, hidden or not, refuses another family's child, and is closed while the feature is off for everyone", async () => {
     setActivePlansForTests(["STUDENT"]);
     expect(setsGet, "the family's sets door").not.toBeNull();
     await as(ids.guardian, { role: "PARENT" });
@@ -181,10 +207,34 @@ describe("the assigned sets on their own (decision 0012, decision 8)", () => {
     const body = practiceOnceListSchema.parse(await own.json());
     expect(body.sets.map((s) => s.assignmentId)).toEqual([ids.assignmentId]);
     expect(body.sets[0]).toMatchObject({ state: "NOT_OPENED", answered: 0 });
+    // The guardian's other child, without the plan at the school enabled for its students: the same door, that child's one set.
+    const enabled = await setsGet!(get(`/api/v1/family/practice/once?childId=${ids.openChildMembership}`));
+    expect(enabled.status).toBe(200);
+    const theirs = practiceOnceListSchema.parse(await enabled.json()).sets;
+    expect([theirs.map((s) => s.assignmentId), theirs[0]?.state, theirs[0]?.answered]).toEqual([[ids.openAssignmentId], "NOT_OPENED", 0]);
     expect((await setsGet!(get(`/api/v1/family/practice/once?childId=${ids.strangerChildMembership}`))).status).toBe(404);
-    // Plan-free: the gate asks the switch alone, whatever the child holds; off for everyone, it is closed.
+    // Plan-free: the gate, which is not told the child, asks the switch alone; off for everyone, it is closed.
     expect(await gateRequest("GET /api/v1/family/practice/once", { role: "PARENT", schoolId: null, userId: ids.guardian })).toBe("pass");
     setFeaturesForTests(ALL.filter((code) => code !== "QUESTION_BANK"));
     await expect(gateRequest("GET /api/v1/family/practice/once", { role: "PARENT", schoolId: null, userId: ids.guardian })).rejects.toMatchObject({ code: "NOT_FOUND" });
+  });
+
+  it("a pupil from whom practice is hidden opens an assigned set once through the set's own door: 200 with the one question drawn, one row of the attempt, and a second open reads the same row back", async () => {
+    setActivePlansForTests(["STUDENT"]);
+    await as(ids.opener, { schoolId: ids.shut, role: "STUDENT" });
+    const me = await (await meGet()).json();
+    expect(me.hidden.features).toContain("QUESTION_BANK");
+    const rows = () => db.practiceOnce.count({ where: { studentMembershipId: ids.openerMembership, assignmentId: ids.assignmentId } });
+    expect(await rows()).toBe(0);
+    const first = await oncePost(post("/api/v1/practice/once", { assignmentId: ids.assignmentId }));
+    expect(first.status).toBe(200);
+    const opened = practiceOnceSchema.parse(await first.json());
+    expect([opened.set.state, opened.set.total, opened.set.answered], "the open").toEqual(["OPEN", 1, 0]);
+    expect(opened.question?.questionId).toBe(questions[0]);
+    expect(await rows()).toBe(1);
+    const second = await oncePost(post("/api/v1/practice/once", { assignmentId: ids.assignmentId }));
+    expect(second.status).toBe(200);
+    expect(practiceOnceSchema.parse(await second.json()).onceId).toBe(opened.onceId);
+    expect(await rows()).toBe(1);
   });
 });
