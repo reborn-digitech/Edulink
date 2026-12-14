@@ -7,6 +7,13 @@
  * reports failed later, puts the purchase back after the holder's latest plan of that kind for that same time; the
  * claim and the put-backs take the holder's lock. An Expert refund stays as it was (point 16).
  *
+ * The refund's log row (operator.pass.refund) says how many waiting plans moved up, and the row of a refund reported
+ * failed later (pass.refund.failed) how many of the holder's plans the purchase was put back behind, where it was
+ * placed anew. A refund the gateway refuses puts the pass back only where its own statement put the order back: the
+ * case of that makes its state by a write of its own on its own order, through a stand-in at the gateway's refund
+ * (its state from vi.hoisted, the real module handed through) that acts for the one armed payment, once, and is armed
+ * in no other case.
+ *
  * Every case has a person of its own and fixed days in 2027, so each window can be held to the millisecond: one month
  * from 10 January is 31 days, from 10 February 28, from 10 March 31. Under the devbox gateway, as the database's owner
  * (tests/setup.ts). The sale's details and prices come from setPassSaleForTests, the invoice series is this file's own
@@ -22,6 +29,29 @@ import { confirmPassCheckout, markPassRefundFailed, openPassCheckout, refundPass
 import type { CompanyDetails } from "@/lib/gig-payments";
 import { signSeatCheckout } from "@/lib/gig-gateway";
 import type { ActiveContext } from "@/lib/session";
+
+/**
+ * The refund stood in for, one case's: its payment, what is done once before the gateway is asked for it, and how
+ * often that was done. Armed by that case alone; every other refund goes to the real module untouched.
+ */
+const STOOD_IN = vi.hoisted(() => ({ payment: "", act: null as null | (() => Promise<unknown>), acted: 0 }));
+
+vi.mock("@/lib/gig-gateway", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/gig-gateway")>();
+  return {
+    ...real,
+    refundSeat: async (...args: Parameters<typeof real.refundSeat>) => {
+      if (STOOD_IN.act && STOOD_IN.payment !== "" && args[0] === STOOD_IN.payment) {
+        const act = STOOD_IN.act;
+        STOOD_IN.payment = "";
+        STOOD_IN.act = null;
+        await act();
+        STOOD_IN.acted += 1;
+      }
+      return real.refundSeat(...args);
+    },
+  };
+});
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -45,8 +75,8 @@ const ctx = (key: string, role: ActiveContext["role"], school: string | null, fl
 const teacher = (key: string) => ctx(key, "TEACHER", schoolId);
 const expert = (key: string) => ctx(key, "EXPERT", null);
 const operator = () => ctx("operator", null, null, { isSuperuser: true });
-const TEACHERS = ["one", "two", "three", "four", "five", "six", "seven", "eight"] as const;
-const EXPERTS = ["xone", "xtwo"] as const;
+const TEACHERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"] as const;
+const EXPERTS = ["xone", "xtwo", "xthree", "xfour"] as const;
 let seq = 0;
 
 async function paidPass(who: ActiveContext, plan: "TEACHER" | "EXPERT", now: Date): Promise<string> {
@@ -71,6 +101,13 @@ function shared(rows: { from: number; to: number; revoked: boolean }[]): { from:
   expect(open.length).toBeGreaterThan(0);
   expect(new Set(open.map((r) => `${r.from}:${r.to}`)).size).toBe(1);
   return { from: open[0]!.from, to: open[0]!.to };
+}
+
+/** The meta of the one log row of `action` that each order has, in the orders' own order. */
+async function metaOf(action: string, orders: string[]): Promise<Record<string, unknown>[]> {
+  const rows = await db.auditLog.findMany({ where: { action, targetId: { in: orders } }, select: { targetId: true, meta: true } });
+  expect(rows.map((row) => row.targetId).sort()).toEqual([...orders].sort());
+  return orders.map((order) => JSON.parse(rows.find((row) => row.targetId === order)!.meta) as Record<string, unknown>);
 }
 
 /** Makes the gateway refuse: a key id with no sealed secret (gig-gateway.ts platformAccount), as pass-orders-refusals.test.ts does. */
@@ -293,5 +330,87 @@ describe("what stays as it was", () => {
     expect(own.every((row) => !row.revoked)).toBe(true);
     expect(shared(own)).toEqual({ from: JAN10.getTime(), to: at("02-10").getTime() });
     expect(shared(await rowsOf({ orderId: second }))).toEqual({ from: at("02-10").getTime(), to: at("03-10").getTime() });
+  }, 30_000);
+});
+
+describe("what the log rows say", () => {
+  it("the refund's log row says how many waiting plans moved up, and holds no date: two where a second purchase and a gift wait behind the first, none where nothing waits, none for an Expert refund", async () => {
+    const first = await paidPass(teacher("nine"), "TEACHER", JAN10);
+    const second = await paidPass(teacher("nine"), "TEACHER", JAN11);
+    await gift("nine", JAN11);
+    // A waiting plan is more than one row, so a count of the rows moved is not a count of the plans.
+    expect((await rowsOf({ orderId: second })).length).toBeGreaterThan(1);
+    const alone = await paidPass(teacher("ten"), "TEACHER", JAN10);
+    const expertFirst = await paidPass(expert("xthree"), "EXPERT", JAN10);
+    await paidPass(expert("xthree"), "EXPERT", JAN11);
+    for (const order of [first, alone, expertFirst]) {
+      const r = await refundPassOrder(operator(), order, JAN12);
+      if (!r.ok) throw new Error(r.errorKey);
+    }
+    const meta = await metaOf("operator.pass.refund", [first, alone, expertFirst]);
+    expect(meta.map((m) => m.movedUp), "moved up").toEqual([2, 0, 0]);
+    // No date: each row holds these keys and no other.
+    for (const m of meta) expect(Object.keys(m).sort()).toEqual(["holderUserId", "movedUp", "payerUserId", "plan", "revoked", "totalPaise"]);
+  }, 30_000);
+
+  it("the log row of a refund reported failed later says how many of the holder's plans the purchase was put back behind: two where a second purchase and a gift stand before it", async () => {
+    const first = await paidPass(teacher("twelve"), "TEACHER", JAN10);
+    const second = await paidPass(teacher("twelve"), "TEACHER", JAN11);
+    await gift("twelve", JAN11);
+    // A plan is more than one row, so a count of the rows before the purchase is not a count of the plans.
+    expect((await rowsOf({ orderId: second })).length).toBeGreaterThan(1);
+    const r = await refundPassOrder(operator(), first, JAN12);
+    if (!r.ok) throw new Error(r.errorKey);
+    const refundId = (await db.passOrder.findUniqueOrThrow({ where: { id: first } })).gatewayRefundId!;
+    expect(await markPassRefundFailed(refundId, `ZZ zzpassm${STAMP} bank refused`, at("01-14"))).toBe(true);
+    const [meta] = await metaOf("pass.refund.failed", [first]);
+    expect([meta!.behind], "put back behind").toEqual([2]);
+    expect(Object.keys(meta!).sort()).toEqual(["behind", "gatewayRefundId", "reason"]);
+    // The purchase stands where the gift ends, for the 29 days it had left.
+    expect(shared(await rowsOf({ orderId: first }))).toEqual({ from: at("03-12").getTime(), to: at("03-12").getTime() + 29 * DAY });
+  }, 30_000);
+
+  it("the log row of an Expert refund reported failed later holds no such figure, the pass open again as it was", async () => {
+    const order = await paidPass(expert("xfour"), "EXPERT", JAN10);
+    const r = await refundPassOrder(operator(), order, JAN12);
+    if (!r.ok) throw new Error(r.errorKey);
+    const refundId = (await db.passOrder.findUniqueOrThrow({ where: { id: order } })).gatewayRefundId!;
+    expect(await markPassRefundFailed(refundId, `ZZ zzpassm${STAMP} bank refused`, at("01-14"))).toBe(true);
+    const [meta] = await metaOf("pass.refund.failed", [order]);
+    expect("behind" in meta!, "the key behind is on the row").toBe(false);
+    expect(Object.keys(meta!).sort()).toEqual(["gatewayRefundId", "reason"]);
+    const own = await rowsOf({ orderId: order });
+    expect(own.every((row) => !row.revoked)).toBe(true);
+    expect(shared(own)).toEqual({ from: JAN10.getTime(), to: at("02-10").getTime() });
+  }, 30_000);
+});
+
+describe("a refused refund's put-back", () => {
+  it("a refund the gateway refuses, on an order that is no longer REFUNDED when its answer comes, puts nothing back", async () => {
+    const order = await paidPass(teacher("eleven"), "TEACHER", JAN10);
+    const payment = (await db.passOrder.findUniqueOrThrow({ where: { id: order } })).gatewayPaymentId;
+    if (!order || !payment) throw new Error("no order or payment of the case's own to stand in for");
+    const before = STOOD_IN.acted;
+    // When the gateway is asked for this payment's refund, the order is first set PAID by the case's own write, on its
+    // own order's id: the state that the put-back's statement then meets is of the case's making.
+    STOOD_IN.payment = payment;
+    STOOD_IN.act = () => db.passOrder.update({ where: { id: order }, data: { status: "PAID" } });
+    const restore = gatewayDown();
+    let r: Awaited<ReturnType<typeof refundPassOrder>> | null = null;
+    try {
+      r = await refundPassOrder(operator(), order, JAN12);
+    } finally {
+      restore();
+      STOOD_IN.payment = "";
+      STOOD_IN.act = null;
+    }
+    const rows = await db.entitlement.findMany({ where: { orderId: order } });
+    const ended = rows.length > 0 && rows.every((row) => row.revokedAt?.getTime() === JAN12.getTime());
+    expect([STOOD_IN.acted - before, ended], "the stand-in acted; the pass's rows still ended").toEqual([1, true]);
+    expect(r).toEqual({ ok: false, errorKey: "passes.refuseGatewayDown" });
+    // The rows keep their days, and the order is as that write left it, the refund's claim still on it.
+    expect(rows.every((row) => row.validFrom.getTime() === JAN10.getTime() && row.validTo.getTime() === at("02-10").getTime())).toBe(true);
+    const after = await db.passOrder.findUniqueOrThrow({ where: { id: order } });
+    expect([after.status, after.refundedAt?.getTime(), after.refundedByUserId]).toEqual(["PAID", JAN12.getTime(), id.operator]);
   }, 30_000);
 });

@@ -61,8 +61,12 @@ import type { ActiveContext } from "./session";
  * invoice cannot be issued without; the payouts' rule). Otherwise the person is told it is not on sale yet.
  *
  * REFUNDS. The operator's alone: the whole total, within PASS_REFUND_DAYS of payment, revoking the entitlements the
- * pass opened. The order is claimed REFUNDED first (so two clicks refund once), then the gateway is asked; a gateway
- * that refuses puts the order and its entitlements back as they were. A refund.failed from the webhook does the same.
+ * pass opened. A Student or Teacher plan of the holder's that waits behind the refunded pass moves up by the time that
+ * pass had left (decision 0012 point 30; person-plans.ts moveUpAfterRefund); an Expert refund moves nothing. The order
+ * is claimed REFUNDED first (so two clicks refund once), in one transaction with the move and the revoke, under the
+ * holder's lock (person-plans.ts lockHolderPlan); then the gateway is asked. A gateway that refuses puts the order back
+ * to PAID and the pass back for the time it had left, from where the holder's latest plan of that kind ends, or from
+ * that moment where none is still to end (an Expert pass as it was). A refund.failed from the webhook does the same.
  */
 
 const SETTINGS_ID = "gigs";
@@ -625,9 +629,12 @@ export async function operatorPassOrdersOf(ctx: ActiveContext, userId: string, n
 
 /**
  * THE OPERATOR'S REFUND: the whole total back to the payer's instrument, within PASS_REFUND_DAYS of payment, the
- * entitlements the pass opened revoked. Claimed first (PAID → REFUNDED with the revocation, in one transaction, so a
- * second click refunds nothing), then the gateway asked; a gateway that refuses puts both back and says so.
- * Audited "operator.pass.refund"; the payer and the holder are told.
+ * entitlements the pass opened revoked and a Student or Teacher plan waiting behind it moved up. Claimed first (PAID →
+ * REFUNDED with the move and the revocation, in one transaction under the holder's lock, so a second click refunds
+ * nothing), then the gateway asked; a gateway that refuses puts the order back to PAID and, where that statement put
+ * it back, the pass too, a Student or Teacher pass after the holder's latest plan of its kind and an Expert pass as it
+ * was (putBackPassEntitlements), and says so. Audited "operator.pass.refund", with how many waiting plans moved up;
+ * the payer and the holder are told.
  */
 export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date = new Date()): Promise<PassResult<{ order: OperatorPassOrder; revoked: number; already?: boolean }>> {
   assertOperator(ctx);
@@ -645,13 +652,13 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
   if (!refundableAt(o, now)) return { ok: false, errorKey: "passes.refuseRefundLate", vars: { days: PASS_REFUND_DAYS } };
   const claimed = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
-    // The claim moves the holder's later windows up, so it takes the holder's lock first, as every writer of
-    // those windows does (TA-415).
+    // The claim moves the holder's later windows up, so it takes the holder's lock first, as the grant and a pass's
+    // settling do before they place a window (TA-415).
     await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id, status: "PAID" }, data: { status: "REFUNDED", refundedAt: now, refundedByUserId: ctx.user.id } });
     if (count === 0) return null;
-    await moveUpAfterRefund({ id, userId: o.userId, planCode: o.planCode }, now, tx);
-    return { revoked: await revokePassEntitlements(id, ctx.user.id, now, tx) };
+    const { plans } = await moveUpAfterRefund({ id, userId: o.userId, planCode: o.planCode }, now, tx);
+    return { revoked: await revokePassEntitlements(id, ctx.user.id, now, tx), movedUp: plans };
   });
   if (!claimed) return (await asRefunded()) ?? { ok: false, errorKey: "passes.refuseNotRefundable" };
   let refundId: string | null = null;
@@ -668,14 +675,15 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
     await db.$tenantTransaction(async (raw) => {
       const tx = raw as typeof db;
       await lockHolderPlan(tx, o.userId, o.planCode);
-      await tx.passOrder.updateMany({ where: { id, status: "REFUNDED" }, data: { status: "PAID", refundedAt: null, refundedByUserId: null } });
-      await putBackPassEntitlements({ id, userId: o.userId, planCode: o.planCode }, now, now, tx);
+      // The pass is put back only where this statement put the order back: an order no longer REFUNDED stays as it is.
+      const { count } = await tx.passOrder.updateMany({ where: { id, status: "REFUNDED" }, data: { status: "PAID", refundedAt: null, refundedByUserId: null } });
+      if (count === 1) await putBackPassEntitlements({ id, userId: o.userId, planCode: o.planCode }, now, now, tx);
     });
     console.error("[pass-orders] refund refused at the gateway", error instanceof Error ? error.message : error);
     return { ok: false, errorKey: "passes.refuseGatewayDown" };
   }
   if (refundId) await db.passOrder.updateMany({ where: { id, status: "REFUNDED" }, data: { gatewayRefundId: refundId } }).catch((error) => console.error("[pass-orders] refund id not written", error instanceof Error ? error.message : error));
-  await audit({ schoolId: null, actorUserId: ctx.user.id, action: "operator.pass.refund", targetType: "PassOrder", targetId: id, meta: { plan: o.planCode, holderUserId: o.userId, payerUserId: o.payerUserId, totalPaise: o.totalPaise, revoked: claimed.revoked, ...(refused !== null ? { readBack: true } : {}) } });
+  await audit({ schoolId: null, actorUserId: ctx.user.id, action: "operator.pass.refund", targetType: "PassOrder", targetId: id, meta: { plan: o.planCode, holderUserId: o.userId, payerUserId: o.payerUserId, totalPaise: o.totalPaise, revoked: claimed.revoked, movedUp: claimed.movedUp, ...(refused !== null ? { readBack: true } : {}) } });
   await tell(o.payerUserId, { titleKey: "passes.notifRefunded", url: "/account/plan", meta: { passOrderId: id } });
   if (o.userId !== o.payerUserId) await tell(o.userId, { titleKey: "passes.notifRefundedHolder", url: "/account/plan", meta: { passOrderId: id } });
   const after = await db.passOrder.findUniqueOrThrow({ where: { id }, select: ORDER_SELECT });
@@ -685,7 +693,8 @@ export async function refundPassOrder(ctx: ActiveContext, id: string, now: Date 
 /**
  * The gateway says a refund failed (refund.failed on the platform webhook): the money never left, so the order is
  * PAID again and the entitlements the refund ended are open again, a Student or Teacher purchase after the holder's
- * latest plan of its kind (putBackPassEntitlements). Audited "pass.refund.failed".
+ * latest plan of its kind (putBackPassEntitlements). Audited "pass.refund.failed", with how many of the holder's plans
+ * of that kind the purchase was put back behind, where the put-back placed it anew.
  */
 export async function markPassRefundFailed(gatewayRefundId: string, reason: string, now: Date = new Date()): Promise<boolean> {
   const o = await db.passOrder.findFirst({ where: { gatewayRefundId, status: "REFUNDED" }, select: { id: true, userId: true, planCode: true, refundedAt: true } });
@@ -695,12 +704,11 @@ export async function markPassRefundFailed(gatewayRefundId: string, reason: stri
     const tx = raw as typeof db;
     await lockHolderPlan(tx, o.userId, o.planCode);
     const { count } = await tx.passOrder.updateMany({ where: { id: o.id, status: "REFUNDED" }, data: { status: "PAID", refundedAt: null, refundedByUserId: null, gatewayRefundId: null, failedReason: `refund failed: ${reason}`.slice(0, 200) } });
-    if (count === 0) return false;
-    await putBackPassEntitlements(o, refundedAt, now, tx);
-    return true;
+    if (count === 0) return null;
+    return putBackPassEntitlements(o, refundedAt, now, tx);
   });
-  if (put) await audit({ schoolId: null, action: "pass.refund.failed", targetType: "PassOrder", targetId: o.id, meta: { gatewayRefundId, reason: reason.slice(0, 200) } });
-  return put;
+  if (put) await audit({ schoolId: null, action: "pass.refund.failed", targetType: "PassOrder", targetId: o.id, meta: { gatewayRefundId, reason: reason.slice(0, 200), ...(put.behind === null ? {} : { behind: put.behind }) } });
+  return put !== null;
 }
 
 /* -------------------------------------------------------------------------- */
