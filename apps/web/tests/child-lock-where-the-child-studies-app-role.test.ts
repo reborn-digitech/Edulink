@@ -15,9 +15,9 @@
  *
  * THE FIXTURE. Four ZZ schools: Enabled and Second (each enabled for its students), Not (enabled for nobody) and
  * Covered (enabled for nobody, its premium for students on). Nine pupils, each with a guardian of their own. Every
- * place carries a joinedAt that the fixture sets, and a place left was joined before every place that stands. Each
- * guardian's one link is to the place the pupil left, but for the guardians of `stands` and `family`, who are linked
- * to both places.
+ * place carries a joinedAt that the fixture sets, and a pupil's place left was joined before every place of that
+ * pupil's that stands. Each guardian's one link is to the place the pupil left, but for the guardians of `stands` and
+ * `family`, who are linked to both places.
  *   toShut     left Enabled    studies at Not, the place paused
  *   toOpen     left Not        studies at Enabled
  *   fromCover  left Covered    studies at Enabled
@@ -237,7 +237,7 @@ describe.skipIf(!ENV.appUser)("a child's lock through a place the child has left
     expect(met.page.sets?.props.hidden ?? false, "the sets beside the card are not marked hidden").toBe(false);
   });
 
-  it("through a place the child has left, the school where the child studies now decides the cover", async () => {
+  it("through a place the child has left, the premium of the school left does not open the practice: the school where the child studies now decides", async () => {
     setActivePlansForTests(["STUDENT"]);
     const met = await signedIn(ids.fromCoverGuardian!, () => practiceThrough(ids.fromCoverLeft!));
     expect([word(met.lock), met.practice.status], "the cover: the lock and the practice door").toEqual(["card", 402]);

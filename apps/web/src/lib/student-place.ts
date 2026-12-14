@@ -43,8 +43,8 @@ export async function studiesAtAnotherSchool({ userId, schoolId }: { userId: str
  * on the roll or paused, as isStudentAnywhere above reads a student's place; of two, the one joined last; null where
  * there is none.
  *
- * Read under the account's own binding (forUser), and for the same reason it refuses to be asked from inside a
- * $tenantTransaction's work.
+ * Read under the account's own binding (forUser), as isStudentAnywhere above reads, and for the same reason it refuses
+ * to be asked from inside a $tenantTransaction's work.
  */
 export async function schoolOfStudy(userId: string): Promise<string | null> {
   if (isInTenantTransaction()) throw new Error("schoolOfStudy: asked from inside a tenant transaction's work, where its read would run with nothing bound");
