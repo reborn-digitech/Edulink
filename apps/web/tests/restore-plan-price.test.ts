@@ -10,9 +10,9 @@
  * the settings taken off, and the restore's own row names their plans; the answer names them, at a college the Student
  * plan alone, and leaves the field out where none was. The plans' lock is held in tests/school-plans-open.test.ts.
  *
- * Our prices are the suite's seam alone (setOurPlanPricesForTests): no suite saves ours. As the database's owner
- * (tests/setup.ts), the operator signed in through a minted session. ZZ schools and an operator of the suite's own,
- * removed after, scoped to them.
+ * Our Student and Teacher prices are the suite's seam alone (setOurPlanPricesForTests): no suite saves them. As the
+ * database's owner (tests/setup.ts), the operator signed in through a minted session. ZZ schools and an operator of the
+ * suite's own, removed after, scoped to them.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PrismaClient } from "@prisma/client";

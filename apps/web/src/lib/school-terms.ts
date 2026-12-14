@@ -467,8 +467,8 @@ export const PLAN_PRICE_REFUSAL_KEY: Record<PlanPriceRefusal, TranslationKey> = 
 
 /**
  * Our Student and Teacher prices for the enrolment writer and its preview (PersonPlan; 0 is a period with no price).
- * While VITEST is set and a suite gave them, they come from it, never from the platform's plan rows, which no suite
- * saves (as setPassSaleForTests gives the sale's prices). Never read by a running server.
+ * While VITEST is set and a suite gave them, they come from it, never from the platform's Student and Teacher rows,
+ * whose prices no suite saves (as setPassSaleForTests gives the sale's prices). Never read by a running server.
  */
 const PLAN_PRICES_TEST_KEY = "__edulinkOurPlanPricesForTests";
 export function setOurPlanPricesForTests(value: Record<OpenPlan, OurPlanPrices> | null): void {
