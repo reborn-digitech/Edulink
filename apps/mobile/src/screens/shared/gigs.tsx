@@ -59,5 +59,3 @@ export const PAYMENT_STATUS: Record<SessionPaymentStatus, { label: TranslationKe
 };
 /** A seat the company collected for has a receipt once it is paid; a refunded one carries the refund line. */
 export const RECEIPT_STATUSES: SessionPaymentStatus[] = ["PAID", "HELD", "RELEASED", "DUE", "PAID_OUT", "REFUNDED"];
-/** The thirty days an open free one-to-one offer counts within (the server's MENTORING_OFFER_DAYS). */
-export const MENTORING_OFFER_DAYS = 30;

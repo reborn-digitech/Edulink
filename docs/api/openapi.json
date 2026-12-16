@@ -103792,7 +103792,7 @@
     },
     "/api/v1/gigs/sessions/book": {
       "post": {
-        "summary": "A pupil asks for a seat, which waits for a guardian, or a guardian takes one for their child; refused past the free allowance or when the last seat has gone, and an expert's priced time refused while the expert keeps no free one-to-one open (a seat already held stands)",
+        "summary": "A pupil asks for a seat, which waits for a guardian, or a guardian takes one for their child; refused past the free allowance or when the last seat has gone",
         "description": "Roles: STUDENT, PARENT.",
         "security": [
           {
@@ -104004,7 +104004,7 @@
     },
     "/api/v1/gigs/sessions/{bookingId}/consent": {
       "post": {
-        "summary": "A guardian agrees to their child's ask, or declines it and the seat is given back; a yes to an expert's priced time while the expert keeps no free one-to-one open is refused, the ask cancelled and the seat given back, and the family told why",
+        "summary": "A guardian agrees to their child's ask, or declines it and the seat is given back; a yes to a priced time waits for the guardian's payment",
         "description": "Roles: PARENT.",
         "security": [
           {
@@ -105381,18 +105381,6 @@
                         "payoutActive": {
                           "type": "boolean"
                         },
-                        "mentoringOffer": {
-                          "type": "boolean"
-                        },
-                        "dutyDone": {
-                          "type": "boolean"
-                        },
-                        "oneToOnesOwed": {
-                          "type": "integer"
-                        },
-                        "pricedOffSale": {
-                          "type": "integer"
-                        },
                         "canCharge": {
                           "type": "boolean"
                         },
@@ -105410,9 +105398,6 @@
                         "paymentsOn",
                         "kycVerified",
                         "payoutActive",
-                        "mentoringOffer",
-                        "dutyDone",
-                        "oneToOnesOwed",
                         "canCharge",
                         "seatPriceMinPaise",
                         "seatPriceMaxPaise",
@@ -105857,7 +105842,7 @@
         }
       },
       "post": {
-        "summary": "Offer a time on the provider's own Meet, Zoom, Teams or Jitsi link (https, refused on any other host): a one-to-one of thirty minutes or (an expert) a workshop with its length and seats, held to the service's free-account length unless the provider has said their account is premium (decision 0008); a price within the operator's band on either kind, behind the provider's paid gate (an expert's four conditions; a teacher's payments on and a UPI id saved); 0 is a free time, which draws on a pupil's allowance",
+        "summary": "Offer a time on the provider's own Meet, Zoom, Teams or Jitsi link (https, refused on any other host): a one-to-one of thirty minutes or (an expert) a workshop with its length and seats, held to the service's free-account length unless the provider has said their account is premium (decision 0008); a price within the operator's band on either kind, behind the provider's paid gate (an expert's identity verified and payout account linked; a teacher's payments on and a UPI id saved); 0 is a free time, which draws on a pupil's allowance",
         "description": "Roles: EXPERT, TEACHER.",
         "security": [
           {
@@ -107027,7 +107012,7 @@
     },
     "/api/v1/expert/payout": {
       "get": {
-        "summary": "The expert's payee details — the sealed bank account and PAN never returned (the last four of each only) — where their Razorpay Route linked account stands, and the four conditions before a workshop seat may be priced",
+        "summary": "The expert's payee details — the sealed bank account and PAN never returned (the last four of each only) — where their Razorpay Route linked account stands, and the conditions before a time may be priced (identity verified, a payout account)",
         "description": "Roles: EXPERT.",
         "security": [
           {
@@ -107219,18 +107204,6 @@
                         "payoutActive": {
                           "type": "boolean"
                         },
-                        "mentoringOffer": {
-                          "type": "boolean"
-                        },
-                        "dutyDone": {
-                          "type": "boolean"
-                        },
-                        "oneToOnesOwed": {
-                          "type": "integer"
-                        },
-                        "pricedOffSale": {
-                          "type": "integer"
-                        },
                         "canCharge": {
                           "type": "boolean"
                         },
@@ -107248,9 +107221,6 @@
                         "paymentsOn",
                         "kycVerified",
                         "payoutActive",
-                        "mentoringOffer",
-                        "dutyDone",
-                        "oneToOnesOwed",
                         "canCharge",
                         "seatPriceMinPaise",
                         "seatPriceMaxPaise",
@@ -107503,18 +107473,6 @@
                         "payoutActive": {
                           "type": "boolean"
                         },
-                        "mentoringOffer": {
-                          "type": "boolean"
-                        },
-                        "dutyDone": {
-                          "type": "boolean"
-                        },
-                        "oneToOnesOwed": {
-                          "type": "integer"
-                        },
-                        "pricedOffSale": {
-                          "type": "integer"
-                        },
                         "canCharge": {
                           "type": "boolean"
                         },
@@ -107532,9 +107490,6 @@
                         "paymentsOn",
                         "kycVerified",
                         "payoutActive",
-                        "mentoringOffer",
-                        "dutyDone",
-                        "oneToOnesOwed",
                         "canCharge",
                         "seatPriceMinPaise",
                         "seatPriceMaxPaise",
@@ -107863,18 +107818,6 @@
                         "payoutActive": {
                           "type": "boolean"
                         },
-                        "mentoringOffer": {
-                          "type": "boolean"
-                        },
-                        "dutyDone": {
-                          "type": "boolean"
-                        },
-                        "oneToOnesOwed": {
-                          "type": "integer"
-                        },
-                        "pricedOffSale": {
-                          "type": "integer"
-                        },
                         "canCharge": {
                           "type": "boolean"
                         },
@@ -107892,9 +107835,6 @@
                         "paymentsOn",
                         "kycVerified",
                         "payoutActive",
-                        "mentoringOffer",
-                        "dutyDone",
-                        "oneToOnesOwed",
                         "canCharge",
                         "seatPriceMinPaise",
                         "seatPriceMaxPaise",

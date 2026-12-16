@@ -272,22 +272,19 @@ describe("the expert's linked account", () => {
 });
 
 describe("the paid gate and the switch", () => {
-  it("a one-to-one is priced behind the same gate as a workshop seat (decision 0006), a teacher behind theirs, and each remaining condition refuses by name until it is met", async () => {
+  it("a one-to-one is priced behind the same gate as a workshop seat (decision 0006), a teacher behind theirs; since 16 December 2026 an expert needs no free offer and owes no free one-to-one first", async () => {
     // Since 17 Oct 2026 (seats) a one-to-one may carry a price: the expert's gate is asked of it as of a workshop seat,
     // and a teacher's guidance asks the teacher's own (a UPI id saved; tests/seats.test.ts has the rest).
-    expect(await offerSlot(expert(), slot("ONE_TO_ONE", 48, { pricePaise: 10000 }))).toMatchObject({ ok: false, errorKey: "gigs.refuseNeedMentoring" });
     expect(await offerSlot(teacher(), slot("ONE_TO_ONE", 48, { pricePaise: 10000 }))).toMatchObject({ ok: false, errorKey: "seats.refuseTeacherPayee" });
-    // An open free one-to-one in the coming thirty days.
-    expect(await offerSlot(expert(), slot("WORKSHOP", 48, { pricePaise: 10000 }))).toMatchObject({ ok: false, errorKey: "gigs.refuseNeedMentoring" });
-    expect((await expertPayoutStanding(expert())).gate).toMatchObject({ paymentsOn: true, kycVerified: true, payoutActive: true, mentoringOffer: false, dutyDone: true, canCharge: false });
-    await offer("ONE_TO_ONE", {}, 40 * 24);
-    expect(await offerSlot(expert(), slot("WORKSHOP", 48, { pricePaise: 10000 }))).toMatchObject({ ok: false, errorKey: "gigs.refuseNeedMentoring" });
-    await offer("ONE_TO_ONE");
-    expect((await paidGate(id.expert!)).mentoringOffer).toBe(true);
-    // The period's free one-to-ones given.
+    // The owner's decision of 16 December 2026: a mentoring session is a one-to-one sold per seat. With no free
+    // one-to-one on offer and a free one-to-one still owed, the expert prices a one-to-one: identity and a payout
+    // account are all the gate asks.
     await db.gigSettings.update({ where: { id: "gigs" }, data: { expertStartOneToOnes: 1 } });
-    expect(await offerSlot(expert(), slot("WORKSHOP", 48, { pricePaise: 10000 }))).toMatchObject({ ok: false, errorKey: "gigs.freeDutyFirst", vars: { count: 1 } });
+    expect((await expertPayoutStanding(expert())).gate).toEqual({ paymentsOn: true, kycVerified: true, payoutActive: true, canCharge: true, seatPriceMinPaise: 5000, seatPriceMaxPaise: 30000, commissionPercent: 20 });
+    expect(await offerSlot(expert(), slot("ONE_TO_ONE", 48, { pricePaise: 10000 }))).toMatchObject({ ok: true });
     await db.gigSettings.update({ where: { id: "gigs" }, data: { expertStartOneToOnes: 0 } });
+    await offer("ONE_TO_ONE", {}, 40 * 24);
+    await offer("ONE_TO_ONE");
     // The band.
     expect(await offerSlot(expert(), slot("WORKSHOP", 48, { pricePaise: 4900 }))).toMatchObject({ ok: false, errorKey: "gigs.refusePrice" });
     expect(await offerSlot(expert(), slot("WORKSHOP", 48, { pricePaise: 30100 }))).toMatchObject({ ok: false, errorKey: "gigs.refusePrice" });

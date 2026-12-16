@@ -1,9 +1,9 @@
 /**
- * TA-564 under ROW SECURITY (the owner's decision of 14 November 2026): a guardian bound to their child's school books
- * an expert's priced time and agrees to a pupil's ask for one; the expert's free offer is read under that binding (the
- * slot and the mentoring window are no school's rows), the expert's notice is written and its once-a-lapse check read
- * as the expert's own (a notice of no school), and a refused yes cancels the ask under the school's binding. None of it
- * works by the owner's privilege.
+ * TA-564 under ROW SECURITY, turned round by the owner's decision of 16 December 2026 (decision 0004's amendment of that
+ * day): a mentoring session is a one-to-one sold per seat, and an expert's priced time sells with no free one-to-one on
+ * offer. Under the guardian's binding to their child's school, with the expert keeping no free offer at all, the
+ * guardian's own booking of a priced one-to-one and their yes to the pupil's ask for a priced workshop each wait for
+ * payment; nobody is told that sales stopped, and nothing is cancelled. None of it works by the owner's privilege.
  *
  * Every other suite connects as the OWNER (tests/setup.ts). Here src/lib/db.ts connects as the app role (DATABASE_URL
  * put back to it before anything imports db.ts), as tests/ta-decision-122-app-role.test.ts does; fixtures are written
@@ -89,32 +89,29 @@ afterAll(async () => {
   await owner.$disconnect();
 });
 
-describe.skipIf(!ENV.appUser)("TA-564 as the application role", () => {
+describe.skipIf(!ENV.appUser)("TA-564 turned round (16 December 2026) as the application role", () => {
   it("arrange: the app's own client is the app role, which neither owns the tables nor bypasses row security", async () => {
     const [who] = await db.$queryRaw<{ name: string; bypass: boolean; superuser: boolean }[]>`SELECT current_user::text AS name, r.rolbypassrls AS bypass, r.rolsuper AS superuser FROM pg_roles r WHERE r.rolname = current_user`;
     expect(who).toEqual({ name: ENV.appUser, bypass: false, superuser: false });
   });
 
-  it("TA-564: under the guardian's binding a booked mentoring window counts as the offer, a lapse refuses the booking and tells the expert once, and a refused yes cancels the pupil's ask and gives the seat back", async () => {
-    const mentoringWindow = await owner.expertSlot.create({ data: { expertProfileId: ids.profile!, startsAt: new Date(Date.now() + 3 * DAY), endsAt: new Date(Date.now() + 3 * DAY + 3_600_000), bookedAt: new Date() }, select: { id: true } });
+  it("16 December 2026: under the guardian's binding, with no free offer of the expert's, a priced one-to-one is booked and a yes to a priced ask goes on to payment; no sales-stopped notice", async () => {
     const priced = await slot(10000, "WORKSHOP");
-    // The pupil asks while the (booked) window stands: the ask waits for the guardian.
+    // The pupil asks: the ask waits for the guardian.
     const asked = await bound("pupil", () => bookSeat(person("pupil", "STUDENT", ids.pupilMember!, ids.school!, true), { slotId: priced, purpose }));
     expect(asked).toMatchObject({ ok: true, status: "PENDING_CONSENT" });
     const bookingId = (asked as { bookingId: string }).bookingId;
+    expect(await owner.expertSlot.count({ where: { expertProfileId: ids.profile!, cancelledAt: null } })).toBe(0);
+    expect(await owner.gigSlot.count({ where: { providerUserId: ids.expert!, pricePaise: 0, cancelledAt: null } })).toBe(0);
 
-    // The window withdrawn: the guardian's own booking of another priced time is refused, and the expert told once.
-    await owner.expertSlot.update({ where: { id: mentoringWindow.id }, data: { cancelledAt: new Date() } });
+    // The guardian's own booking of a priced one-to-one, the mentoring session sold per seat, waits for payment.
     const other = await slot(10000, "ONE_TO_ONE");
-    expect(await bound("guardian", () => bookSeat(person("guardian", "PARENT"), { slotId: other, studentMembershipId: ids.pupilMember!, purpose }))).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await owner.notification.count({ where: { userId: ids.expert!, titleKey: "gigs.notifSalesStopped", schoolId: null } })).toBe(1);
+    expect(await bound("guardian", () => bookSeat(person("guardian", "PARENT"), { slotId: other, studentMembershipId: ids.pupilMember!, purpose }))).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
 
-    // The guardian's yes to the ask: cancelled, the seat back, the audit row under the school, the family told; the expert not told twice.
-    expect(await bound("guardian", () => consentToBooking(person("guardian", "PARENT"), bookingId, true))).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await owner.gigBooking.findUniqueOrThrow({ where: { id: bookingId }, select: { status: true } })).toMatchObject({ status: "CANCELLED" });
-    expect((await owner.gigSlot.findUniqueOrThrow({ where: { id: priced }, select: { seatsTaken: true } })).seatsTaken).toBe(0);
-    expect(await owner.auditLog.count({ where: { action: "gig.booking.cancel", targetId: bookingId, schoolId: ids.school! } })).toBe(1);
-    expect(await owner.notification.count({ where: { userId: { in: [ids.pupil!, ids.guardian!] }, titleKey: "gigs.notifAskStoppedNoOffer" } })).toBe(2);
-    expect(await owner.notification.count({ where: { userId: ids.expert!, titleKey: "gigs.notifSalesStopped" } })).toBe(1);
+    // The guardian's yes to the ask goes on to payment; the seat stays taken.
+    expect(await bound("guardian", () => consentToBooking(person("guardian", "PARENT"), bookingId, true))).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
+    expect(await owner.gigBooking.findUniqueOrThrow({ where: { id: bookingId }, select: { status: true } })).toMatchObject({ status: "PENDING_PAYMENT" });
+    expect((await owner.gigSlot.findUniqueOrThrow({ where: { id: priced }, select: { seatsTaken: true } })).seatsTaken).toBe(1);
+    expect(await owner.notification.count({ where: { userId: { in: [ids.expert!, ids.pupil!, ids.guardian!] }, titleKey: { in: ["gigs.notifSalesStopped", "gigs.notifAskStoppedNoOffer"] } } })).toBe(0);
   }, 60_000);
 });

@@ -5,7 +5,7 @@ import { apiFailure, apiInvalid, ok, readJson } from "@/lib/api-v1";
 import { refused } from "@/app/api/v1/shared/helpers";
 import { requireApiExpertRole } from "../guard";
 
-/** GET /api/v1/expert/payout — where the company pays the expert (the sealed account never returned, its last four digits only) and the four conditions before a seat may be priced (decision 0004 as amended). */
+/** GET /api/v1/expert/payout — where the company pays the expert (the sealed account never returned, its last four digits only) and the conditions before a time may be priced (decision 0004 as amended). */
 export async function GET() {
   try {
     const ctx = await requireApiExpertRole();

@@ -38,12 +38,12 @@ import { mentorsInStanding } from "./alumni-mentors";
  * PAID SEATS (decision 0004 as amended 2026-10-02, amended again by decision
  * 0006 on 16 October 2026 and built on 17 October). A one-to-one MAY now carry
  * a price within the operator's band, like a workshop seat, and so may a
- * teacher's guidance. An expert prices any time only while they are KYC
- * verified, have a payout account the gateway will pay, keep an open free
- * one-to-one offer in the coming thirty days, and have given the period's free
- * one-to-ones (`paidGate`); of the four, the open free offer binds the sale too (TA-564, 14 November 2026): a
- * family books an expert's priced time, and a guardian agrees to a pupil's ask for one, only while it holds
- * (`mentoringOfferOpen`), never asked at payment; a teacher prices guidance only while payments are
+ * teacher's guidance. An expert prices any time only while payments are on,
+ * they are KYC verified and have a payout account the gateway will pay
+ * (`paidGate`); the open free one-to-one offer and the period's free
+ * one-to-ones that the gate and the sale also asked are gone since the owner's
+ * decision of 16 December 2026 (decision 0004's amendment of that day): a
+ * mentoring session is a one-to-one, sold per seat; a teacher prices guidance only while payments are
  * on and they have said where the company pays them (`teacherPaidGate`). The
  * free duties (an expert's starting block and standing quota, a teacher's
  * asked-for guidance) are counted on times priced 0 alone. A pupil under
@@ -98,10 +98,6 @@ export type BookingStatus = (typeof BOOKING_STATUSES)[number];
 const ONE_TO_ONE_MINUTES = 30;
 const LIVE: BookingStatus[] = ["PENDING_CONSENT", "PENDING_PAYMENT", "CONFIRMED"];
 const HOUR = 3_600_000;
-const DAY = 24 * HOUR;
-/** An open free one-to-one offer counts within this many days ahead. */
-export const MENTORING_OFFER_DAYS = 30;
-
 class Refusal extends Error {
   constructor(readonly errorKey: TranslationKey, readonly vars?: Record<string, string | number>) {
     super(errorKey);
@@ -316,16 +312,15 @@ export const quarterKey = (month: string): string => {
 };
 
 /**
- * What an expert still owes free before a price may be asked (decision 0004):
+ * What is asked of an expert free (decision 0004), shown to them and gating nothing since 16 December 2026:
  * the first `expertStartOneToOnes` one-to-ones and `expertStartWorkshops`
  * workshops free, and after those `expertMonthlyOneToOnes` a month and
  * `expertQuarterlyWorkshops` a quarter. Counted from sessions DELIVERED — a
  * seat asked for or missed owes nothing either way — a workshop once however
  * many seats it held, by the clock the gig month is read in (monthKey).
  *
- * This is the gate the paid path will use and the only place the rule lives:
- * `offerSlot` refuses a price while anything here is owed, and the expert's
- * home reads it as "2 free one-to-ones left this month".
+ * The expert's home reads it as "2 free one-to-ones left this month". Until 16 December 2026 `offerSlot` refused a
+ * price while a one-to-one was owed; now, as the free workshops always were, it is asked and shown, not a gate.
  */
 export async function freeDutyRemaining(expertUserId: string, now: Date = new Date()): Promise<FreeDuty> {
   const settings = await gigSettings();
@@ -358,16 +353,6 @@ export type PaidGate = {
   paymentsOn: boolean;
   kycVerified: boolean;
   payoutActive: boolean;
-  /** A free one-to-one — a GigSlot or an ExpertSlot window — offered in the coming thirty days. */
-  mentoringOffer: boolean;
-  /** The period's free one-to-ones given (freeDutyRemaining). */
-  dutyDone: boolean;
-  oneToOnesOwed: number;
-  /**
-   * TA-564: the expert's priced times still to come that families cannot book now, because no free one-to-one is on
-   * offer (`mentoringOfferOpen`); 0 while one is. The checklist says so in a line of its own.
-   */
-  pricedOffSale: number;
   canCharge: boolean;
   seatPriceMinPaise: number;
   seatPriceMaxPaise: number;
@@ -376,65 +361,24 @@ export type PaidGate = {
 
 /**
  * Whether an expert may put a price on a time — a workshop seat or, since decision 0006 (built 17 Oct
- * 2026), a one-to-one — and why not. The
- * four conditions in the order they are shown: identity checked, payee
- * details for the company to pay (active, not suspended), an open free
- * one-to-one offer, and the period's free one-to-ones given. The free workshop quota stays something the expert is
- * asked for and shown, not a gate: mentoring is the price of charging.
+ * 2026), a one-to-one — and why not. The conditions in the order they are shown: identity checked, and payee
+ * details for the company to pay (active, not suspended), beside the operator's switch. Since the owner's decision
+ * of 16 December 2026 a mentoring session is a one-to-one sold per seat, and the open free one-to-one offer and the
+ * period's free one-to-ones are no longer asked: the free duty is asked of the expert and shown, not a gate.
  */
-export async function paidGate(expertUserId: string, now: Date = new Date(), settings?: PaymentSettings): Promise<PaidGate> {
+export async function paidGate(expertUserId: string, settings?: PaymentSettings): Promise<PaidGate> {
   const pay = settings ?? (await paymentSettings());
   const on = pay.paymentsEnabled && pay.transport !== "off";
-  const [profile, payout, duty, mentoringOffer, priced] = await Promise.all([
-    db.expertProfile.findUnique({ where: { userId: expertUserId }, select: { kycStatus: true } }),
-    payoutAccountOf(expertUserId),
-    freeDutyRemaining(expertUserId, now),
-    mentoringOfferOpen(expertUserId, now),
-    db.gigSlot.count({ where: { providerUserId: expertUserId, pricePaise: { gt: 0 }, cancelledAt: null, startsAt: { gt: now } } }),
-  ]);
-  const gate = { paymentsOn: on, kycVerified: profile?.kycStatus === "VERIFIED", payoutActive: payout.status === "ACTIVE", mentoringOffer, dutyDone: duty.oneToOnes === 0, oneToOnesOwed: duty.oneToOnes, pricedOffSale: mentoringOffer ? 0 : priced };
-  return { ...gate, canCharge: gate.paymentsOn && gate.kycVerified && gate.payoutActive && gate.mentoringOffer && gate.dutyDone, seatPriceMinPaise: pay.seatPriceMinPaise, seatPriceMaxPaise: pay.seatPriceMaxPaise, commissionPercent: pay.commissionPercent };
+  const [profile, payout] = await Promise.all([db.expertProfile.findUnique({ where: { userId: expertUserId }, select: { kycStatus: true } }), payoutAccountOf(expertUserId)]);
+  const gate = { paymentsOn: on, kycVerified: profile?.kycStatus === "VERIFIED", payoutActive: payout.status === "ACTIVE" };
+  return { ...gate, canCharge: gate.paymentsOn && gate.kycVerified && gate.payoutActive, seatPriceMinPaise: pay.seatPriceMinPaise, seatPriceMaxPaise: pay.seatPriceMaxPaise, commissionPercent: pay.commissionPercent };
 }
 
-/**
- * Condition (c) of the paid gate, and the one asked again at sale (TA-564, the owner's decision of 14 November 2026):
- * the expert keeps a free one-to-one open — a free GigSlot one-to-one or an ExpertSlot mentoring window, not withdrawn,
- * starting in the coming MENTORING_OFFER_DAYS. A time already booked still counts until it happens, the mentoring
- * window included (before, a window stopped counting once a school booked it), so giving the mentoring never stops
- * sales. Both tables are no school's rows, so a family's binding reads them as the expert's own does.
- */
-export async function mentoringOfferOpen(expertUserId: string, now: Date = new Date()): Promise<boolean> {
-  const within = { gt: now, lte: new Date(now.getTime() + MENTORING_OFFER_DAYS * DAY) };
-  const [gigOffer, expertOffer] = await Promise.all([
-    db.gigSlot.count({ where: { providerUserId: expertUserId, kind: "ONE_TO_ONE", pricePaise: 0, cancelledAt: null, startsAt: within } }),
-    db.expertSlot.count({ where: { expert: { userId: expertUserId }, cancelledAt: null, startsAt: within } }),
-  ]);
-  return gigOffer + expertOffer > 0;
-}
-
-/**
- * TA-564: the expert alone is told that their priced times stopped selling, at the first booking or yes refused for
- * want of a free offer, and once a lapse: a notice of no school (as the operator's answer to their identity papers is),
- * sent unless one was sent since the expert last offered a free one-to-one, since only a new offer reopens sales.
- */
-async function tellSalesStopped(expertUserId: string): Promise<void> {
-  await forUser(expertUserId, async () => {
-    const [gig, mentoring] = await Promise.all([
-      db.gigSlot.findFirst({ where: { providerUserId: expertUserId, kind: "ONE_TO_ONE", pricePaise: 0 }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
-      db.expertSlot.findFirst({ where: { expert: { userId: expertUserId } }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
-    ]);
-    const since = new Date(Math.max(gig?.createdAt.getTime() ?? 0, mentoring?.createdAt.getTime() ?? 0));
-    const already = await db.notification.findFirst({ where: { userId: expertUserId, titleKey: "gigs.notifSalesStopped", createdAt: { gte: since } }, select: { id: true } });
-    if (already) return;
-    await notify({ userId: expertUserId, schoolId: null, kind: "EXPERT", titleKey: "gigs.notifSalesStopped", url: "/expert/sessions", meta: { event: "gigs.salesStopped" } });
-  }).catch((error) => console.error("[gig-sessions] sales-stopped notice failed", error));
-}
-
-/** The expert's "Get paid" card: the payee details the company pays (the sealed account never among them), and the four conditions. */
-export async function expertPayoutStanding(ctx: ActiveContext, now: Date = new Date()): Promise<{ payout: PayoutAccountView; gate: PaidGate }> {
+/** The expert's "Get paid" card: the payee details the company pays (the sealed account never among them), and the conditions of charging. */
+export async function expertPayoutStanding(ctx: ActiveContext): Promise<{ payout: PayoutAccountView; gate: PaidGate }> {
   if (ctx.role !== "EXPERT") throw new AccessError("access.notAnExpert");
   const payout = await payoutAccountOf(ctx.user.id);
-  return { payout, gate: await paidGate(ctx.user.id, now) };
+  return { payout, gate: await paidGate(ctx.user.id) };
 }
 
 export type TeacherPaidGate = {
@@ -470,14 +414,14 @@ type OfferShape = { title: string; minutes: number; seats: number; meetingUrl: s
  * title, the length, the seats, the room on one of the four services, and the free-account cap of that service.
  * The start and the clash with what the provider already offers are the caller's: a slot has one start, a series many.
  */
-async function shapeOffer(me: Provider, input: Omit<SlotInput, "startsAt">, settings: GigSettingsView, now: Date): Promise<GigResult<{ shape: OfferShape }>> {
+async function shapeOffer(me: Provider, input: Omit<SlotInput, "startsAt">, settings: GigSettingsView): Promise<GigResult<{ shape: OfferShape }>> {
   if (me.kind === "TEACHER" && input.kind !== "ONE_TO_ONE") return { ok: false, errorKey: "gigs.refuseTeacherWorkshop" };
   const pricePaise = Math.round(input.pricePaise ?? 0);
   if (pricePaise < 0) return { ok: false, errorKey: "gigs.refusePrice", vars: { min: "", max: "" } };
   if (pricePaise > 0) {
     // THE PAID GATE (decision 0004 as amended, and 0006 from 17 Oct 2026): a one-to-one may be priced like a
     // workshop seat, and a teacher's guidance too. A teacher prices through teacherPaidGate (payments on, a payee
-    // saved); an expert through the four conditions of paidGate, each refused by name; and the price must lie
+    // saved); an expert through the conditions of paidGate, each refused by name; and the price must lie
     // in the operator's band either way.
     if (me.kind === "TEACHER") {
       const gate = await teacherPaidGate(me.userId);
@@ -485,12 +429,10 @@ async function shapeOffer(me: Provider, input: Omit<SlotInput, "startsAt">, sett
       if (!gate.payeeSaved) return { ok: false, errorKey: "seats.refuseTeacherPayee" };
       if (pricePaise < gate.seatPriceMinPaise || pricePaise > gate.seatPriceMaxPaise) return { ok: false, errorKey: "gigs.refusePrice", vars: { min: rupees(gate.seatPriceMinPaise), max: rupees(gate.seatPriceMaxPaise) } };
     } else {
-      const gate = await paidGate(me.userId, now);
+      const gate = await paidGate(me.userId);
       if (!gate.paymentsOn) return { ok: false, errorKey: "gigs.refusePaymentsOff" };
       if (!gate.kycVerified) return { ok: false, errorKey: "gigs.refuseNeedKyc" };
       if (!gate.payoutActive) return { ok: false, errorKey: "gigs.refuseNeedPayout" };
-      if (!gate.mentoringOffer) return { ok: false, errorKey: "gigs.refuseNeedMentoring", vars: { days: MENTORING_OFFER_DAYS } };
-      if (!gate.dutyDone) return { ok: false, errorKey: "gigs.freeDutyFirst", vars: { count: gate.oneToOnesOwed } };
       if (pricePaise < gate.seatPriceMinPaise || pricePaise > gate.seatPriceMaxPaise) return { ok: false, errorKey: "gigs.refusePrice", vars: { min: rupees(gate.seatPriceMinPaise), max: rupees(gate.seatPriceMaxPaise) } };
     }
   }
@@ -526,7 +468,7 @@ async function lockProviderOffers(tx: typeof db, providerUserId: string): Promis
 export async function offerSlot(ctx: ActiveContext, input: SlotInput, now: Date = new Date()): Promise<GigResult<{ slotId: string }>> {
   const me = await provider(ctx);
   const settings = await gigSettings();
-  const checked = await shapeOffer(me, input, settings, now);
+  const checked = await shapeOffer(me, input, settings);
   if (!checked.ok) return checked;
   const { title, minutes, seats, meetingUrl, pricePaise } = checked.shape;
   const startsAt = new Date(input.startsAt);
@@ -591,7 +533,7 @@ export type SeriesInput = { kind: SessionKind; title: string; meetingUrl: string
 export async function offerSeries(ctx: ActiveContext, input: SeriesInput, now: Date = new Date()): Promise<GigResult<{ seriesId: string; slotIds: string[] }>> {
   const me = await provider(ctx);
   const settings = await gigSettings();
-  const checked = await shapeOffer(me, input, settings, now);
+  const checked = await shapeOffer(me, input, settings);
   if (!checked.ok) return checked;
   const { title, minutes, seats, meetingUrl, pricePaise } = checked.shape;
   const starts = expandSeriesRule(input.rule, me.timeZone ?? "Asia/Kolkata");
@@ -848,7 +790,7 @@ export async function mySlots(ctx: ActiveContext, now: Date = new Date()): Promi
     kind: me.kind === "EXPERT" ? "EXPERT" : "TEACHER",
     timeZone: me.timeZone ?? "Asia/Kolkata",
     duty,
-    gate: me.kind === "EXPERT" ? await paidGate(me.userId, now) : null,
+    gate: me.kind === "EXPERT" ? await paidGate(me.userId) : null,
     teacherGate: me.kind === "TEACHER" ? await teacherPaidGate(me.userId) : null,
     earnings: await providerEarnings(me.userId),
     invoices: me.kind === "TEACHER" ? await providerInvoices(me.userId) : [],
@@ -1163,10 +1105,6 @@ export async function bookSeat(ctx: ActiveContext, input: { slotId: string; stud
   // here as well as at the order. An alumnus mentor's time is never priced (placement-alumni.ts).
   const priced = slot.pricePaise > 0 && slot.providerKind !== "ALUMNUS";
   const payable = priced && (await paymentsOn());
-  // TA-564 (the owner's decision of 14 November 2026): an expert's priced time sells only while the expert keeps a free
-  // one-to-one open (decision 0004's condition (c), asked again at sale and never at payment). A teacher's is untouched,
-  // and a seat this pupil already holds is answered as before, below.
-  const offerLapsed = payable && slot.providerKind === "EXPERT" && !(await mentoringOfferOpen(slot.providerUserId, now));
 
   let made: { id: string; status: BookingStatus; fresh: boolean; paid: boolean };
   try {
@@ -1192,7 +1130,6 @@ export async function bookSeat(ctx: ActiveContext, input: { slotId: string; stud
       // risks batch 5 Oct 2026): alumni are volunteers; decision 0004's allowance is for experts.
       const free = slot.providerKind === "ALUMNUS" || (!priced && used[kind] < allowed(settings)[kind]);
       if (!free && !payable) throw new Refusal(priced ? "gigs.refusePaymentsOff" : kind === "ONE_TO_ONE" ? "gigs.refuseAllowanceOneToOne" : "gigs.refuseAllowanceWorkshop", { count: allowed(settings)[kind] });
-      if (!free && offerLapsed) throw new Refusal("gigs.refuseNoFreeOffer");
       const paid = !free;
       const claimed = await tx.$executeRaw`UPDATE "GigSlot" SET "seatsTaken" = "seatsTaken" + 1, "updatedAt" = NOW() WHERE "id" = ${slot.id} AND "seatsTaken" < "seats" AND "cancelledAt" IS NULL`;
       if (claimed === 0) throw new Refusal("gigs.refuseFull");
@@ -1208,8 +1145,6 @@ export async function bookSeat(ctx: ActiveContext, input: { slotId: string; stud
     });
   } catch (error) {
     const no = refused(error);
-    // TA-564: the expert alone is told their priced times stopped selling, once a lapse.
-    if (no && no.errorKey === "gigs.refuseNoFreeOffer") await tellSalesStopped(slot.providerUserId);
     if (no) return no;
     throw error;
   }
@@ -1304,9 +1239,6 @@ export async function consentToBooking(ctx: ActiveContext, bookingId: string, ap
   // A paid seat agreed to is not yet confirmed: the guardian's payment confirms it (settleSeatPayment).
   const paidNext = approve && b.paid;
   if (paidNext && !(await paymentsOn())) return { ok: false, errorKey: "gigs.refusePaymentsOff" };
-  // TA-564 (the owner's decision of 14 November 2026): a yes to a pupil's ask for an expert's priced time is asked the
-  // free offer again, as a booking is; refused, the ask is cancelled and its seat given back, never left holding it.
-  if (paidNext && b.slot.providerKind === "EXPERT" && !(await mentoringOfferOpen(b.slot.providerUserId, now))) return askStoppedNoOffer(ctx, b, c, now);
   const data = approve ? { status: paidNext ? "PENDING_PAYMENT" : "CONFIRMED", consentAt: now, consentUserId: ctx.user.id } : { status: "CANCELLED", cancelledAt: now, cancelledByUserId: ctx.user.id, cancelReason: null, lateCancel: false };
   const changed = await db.gigBooking.updateMany({ where: { id: b.id, schoolId: b.schoolId, status: "PENDING_CONSENT" }, data });
   if (changed.count === 0) return { ok: false, errorKey: "gigs.refuseNotWaiting" };
@@ -1319,26 +1251,6 @@ export async function consentToBooking(ctx: ActiveContext, bookingId: string, ap
   }
   const status: BookingStatus = approve ? (paidNext ? "PENDING_PAYMENT" : "CONFIRMED") : "CANCELLED";
   return { ok: true, status, checkout: paidNext ? await checkoutOrNull(ctx, { ...b, title: b.slot.title, pricePaise: b.slot.pricePaise }, c) : null };
-}
-
-/**
- * TA-564: a guardian's yes to a pupil's ask for an expert's priced time, refused because the expert keeps no free
- * one-to-one open. The ask is cancelled (in good time, so it never counts against the pupil), its seat given back and
- * the audit row written in one transaction; the pupil and their guardians are told why, and the expert once a lapse.
- */
-async function askStoppedNoOffer(ctx: ActiveContext, b: Loaded, c: Child, now: Date): Promise<GigResult<never>> {
-  const cancelled = await db.$tenantTransaction(async (raw) => {
-    const tx = raw as typeof db;
-    const moved = await tx.gigBooking.updateMany({ where: { id: b.id, schoolId: b.schoolId, status: "PENDING_CONSENT" }, data: { status: "CANCELLED", cancelledAt: now, cancelledByUserId: null, cancelReason: "no free offer", lateCancel: false } });
-    if (moved.count === 0) return false;
-    await tx.$executeRaw`UPDATE "GigSlot" SET "seatsTaken" = "seatsTaken" - 1, "updatedAt" = NOW() WHERE "id" = ${b.slotId} AND "seatsTaken" > 0`;
-    await audit({ schoolId: b.schoolId, actorUserId: ctx.user.id, action: "gig.booking.cancel", targetType: "GigBooking", targetId: b.id, meta: { by: "noFreeOffer", lateCancel: false } }, tx);
-    return true;
-  });
-  if (!cancelled) return { ok: false, errorKey: "gigs.refuseNotWaiting" };
-  await tellFamily(b, c.userId, () => ({ kind: noteKind(b.slot.providerKind), titleKey: "gigs.notifAskStoppedNoOffer", titleVars: { title: b.slot.title }, url: "/sessions" }));
-  await tellSalesStopped(b.slot.providerUserId);
-  return { ok: false, errorKey: "gigs.refuseNoFreeOffer" };
 }
 
 /** A paid seat's money back to the family, and the family told how much; the reason is kept on the payment row. */

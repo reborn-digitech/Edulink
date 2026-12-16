@@ -231,16 +231,14 @@ export const gigRouteViewSchema = z.object({
   error: z.string().nullable(),
 });
 
-/** Whether an expert may price a workshop seat, condition by condition, and the band and share the operator set. */
+/**
+ * Whether an expert may price a time, condition by condition, and the band and share the operator set. The open free
+ * one-to-one offer and the period's free one-to-ones left the gate by the owner's decision of 16 December 2026.
+ */
 export const gigPaidGateSchema = z.object({
   paymentsOn: z.boolean(),
   kycVerified: z.boolean(),
   payoutActive: z.boolean(),
-  mentoringOffer: z.boolean(),
-  dutyDone: z.boolean(),
-  oneToOnesOwed: z.number().int(),
-  /** TA-564: the expert's priced times still to come that families cannot book now, for want of a free one-to-one on offer; 0 while one is. Optional for a server that predates it. */
-  pricedOffSale: z.number().int().optional(),
   canCharge: z.boolean(),
   seatPriceMinPaise: z.number().int(),
   seatPriceMaxPaise: z.number().int(),
@@ -309,7 +307,7 @@ export const gigPayeeViewSchema = z.object({
 });
 export type GigPayeeView = z.infer<typeof gigPayeeViewSchema>;
 
-/** GET /api/v1/expert/payout — where the expert is paid, and the four conditions. */
+/** GET /api/v1/expert/payout — where the expert is paid, and the conditions of charging. */
 export const expertPayoutSchema = z.object({ payout: gigPayeeViewSchema, gate: gigPaidGateSchema });
 export type ExpertPayout = z.infer<typeof expertPayoutSchema>;
 

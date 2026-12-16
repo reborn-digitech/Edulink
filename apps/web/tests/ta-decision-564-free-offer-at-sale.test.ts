@@ -6,7 +6,7 @@ import { PLATFORM_FEATURES, gigPaidGateSchema } from "@edulink/contracts";
 import { en } from "@edulink/i18n/en";
 import { hi } from "@edulink/i18n/hi";
 import { mr } from "@edulink/i18n/mr";
-import { bookSeat, consentToBooking, paidGate, seatCheckout } from "@/lib/gig-sessions";
+import { bookSeat, consentToBooking, paidGate } from "@/lib/gig-sessions";
 import { setFeaturesForTests } from "@/lib/platform-features";
 import { setActivePlansForTests } from "@/lib/person-plans";
 import { ENDPOINTS } from "@/lib/api-catalog";
@@ -17,13 +17,14 @@ import type { ActiveContext } from "@/lib/session";
 (globalThis as { React?: typeof React }).React = React;
 
 /**
- * TA-564, the owner's decision of 14 November 2026 (the coordinating session's recommendation, option 1): mentoring is
- * the price of charging at the moment of sale as well as of pricing. A family's booking of an expert's priced time, and
- * a guardian's yes to a pupil's ask for one, are refused while the expert keeps no free one-to-one open in the coming
- * thirty days; never at payment, so a seat already booked or paid stands. A free one-to-one already booked still counts
- * as the offer until it happens, the mentoring window included. A refused yes cancels the ask, gives the seat back and
- * tells the family why; the expert alone is told, once a lapse, at the first refused booking, and their checklist says
- * their priced times are off sale. Teachers' priced times are untouched.
+ * TA-564 (the owner's decision of 14 November 2026) made an expert's priced time sell only while the expert kept a free
+ * one-to-one open, and the open offer and the period's free one-to-ones gated a price. The owner's decision of 16 December
+ * 2026 ("2: price, drop rule", then "1: one-to-one times") dropped both: a mentoring session is a one-to-one, sold per
+ * seat, and an expert charges once their identity is verified and their payout account linked. This suite, kept under its
+ * old name, now holds that: a guardian books an expert's priced time and agrees to a pupil's ask for one with no free
+ * offer of the expert's; nobody is told that sales stopped; the gate and its checklist name two conditions; the sentences
+ * of the old rule are gone from the three dictionaries but the two notices already written still render; and the doors no
+ * longer name it. Teachers' priced times are untouched, as before.
  *
  * As the database's owner (tests/setup.ts), on a stamped ZZ school of its own whose slots are written straight in, so
  * the gate's other conditions do not stand in the way; every row it makes is removed afterwards. Paid seats are switched
@@ -101,96 +102,69 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
-describe("TA-564: an expert's priced times sell only while a free one-to-one is on offer", () => {
-  it("TA-564: a guardian's booking of a priced time is refused with the family's own sentence while the expert keeps no free one-to-one open; nothing is taken, the expert alone is told once a lapse, and their checklist says the times are off sale", async () => {
-    const priced = await pricedWorkshop("expertA");
-    const refused = await bookSeat(guardian("g1"), { slotId: priced, studentMembershipId: member.p1, purpose });
-    expect(refused).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await db.gigBooking.count({ where: { slotId: priced } })).toBe(0);
-    expect(await seatsTaken(priced)).toBe(0);
-    expect(await told("expertA", "gigs.notifSalesStopped")).toBe(1);
-    // The family is not told by notice: the refusal is their answer.
-    expect(await told("g1", "gigs.notifSalesStopped")).toBe(0);
-    // A second refused booking in the same lapse tells the expert nothing more.
-    expect(await bookSeat(guardian("g2"), { slotId: priced, studentMembershipId: member.p2, purpose })).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await told("expertA", "gigs.notifSalesStopped")).toBe(1);
-    // The checklist: the offer unticked, and a line saying the priced times are off sale.
-    const lapsed = await paidGate(id.expertA!);
-    expect(lapsed).toMatchObject({ mentoringOffer: false, pricedOffSale: 1 });
-    expect(gigPaidGateSchema.parse(lapsed)).toMatchObject({ pricedOffSale: 1 });
-    const OFF_SALE = en.gigs.gatePricedOffSale;
-    expect(renderToStaticMarkup(await PaidGateList({ gate: lapsed }))).toContain(OFF_SALE);
-
-    // A free one-to-one offered again reopens sales at once.
-    const free = await freeOneToOne("expertA");
-    const reopened = await paidGate(id.expertA!);
-    expect(reopened).toMatchObject({ mentoringOffer: true, pricedOffSale: 0 });
-    expect(renderToStaticMarkup(await PaidGateList({ gate: reopened }))).not.toContain(OFF_SALE);
-    const bought = await bookSeat(guardian("g1"), { slotId: priced, studentMembershipId: member.p1, purpose });
-    expect(bought).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
-    const bookingId = (bought as { bookingId: string }).bookingId;
-
-    // Withdrawn, sales stop again with no grace, and this new lapse is told to the expert again.
-    await db.gigSlot.update({ where: { id: free }, data: { cancelledAt: new Date(), cancelReason: "ZZ withdrawn" } });
-    expect(await bookSeat(guardian("g2"), { slotId: priced, studentMembershipId: member.p2, purpose })).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await told("expertA", "gigs.notifSalesStopped")).toBe(2);
-
-    // Never at payment: the seat booked while the offer stood is the family's to pay, and pressing Book again answers it.
-    expect(await bookSeat(guardian("g1"), { slotId: priced, studentMembershipId: member.p1, purpose })).toMatchObject({ ok: true, bookingId, status: "PENDING_PAYMENT" });
-    const checkout = await seatCheckout(guardian("g1"), bookingId);
-    expect(checkout).not.toMatchObject({ errorKey: "gigs.refuseNoFreeOffer" });
-    expect((await db.gigBooking.findUniqueOrThrow({ where: { id: bookingId }, select: { status: true } })).status).toBe("PENDING_PAYMENT");
+describe("16 December 2026: an expert's priced times sell with no free one-to-one on offer", () => {
+  it("a guardian books an expert's priced workshop and priced one-to-one with no free offer of the expert's; nothing refused, nobody told that sales stopped", async () => {
+    const workshop = await pricedWorkshop("expertA");
+    const oneToOne = await slot("expertA", { kind: "ONE_TO_ONE", pricePaise: 10000 });
+    expect(await db.gigSlot.count({ where: { providerUserId: id.expertA, pricePaise: 0, cancelledAt: null } })).toBe(0);
+    expect(await db.expertSlot.count({ where: { expertProfileId: id.expertAProfile } })).toBe(0);
+    expect(await bookSeat(guardian("g1"), { slotId: workshop, studentMembershipId: member.p1, purpose })).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
+    expect(await bookSeat(guardian("g2"), { slotId: oneToOne, studentMembershipId: member.p2, purpose })).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
+    expect(await seatsTaken(workshop)).toBe(1);
+    expect(await seatsTaken(oneToOne)).toBe(1);
+    expect(await told("expertA", "gigs.notifSalesStopped")).toBe(0);
   }, 60_000);
 
-  it("TA-564: a free one-to-one already booked still counts as the offer until it happens, the mentoring window included", async () => {
-    // Expert B's only free offer is a mentoring window a school has booked.
-    await db.expertSlot.create({ data: { expertProfileId: id.expertBProfile!, startsAt: new Date(Date.now() + 4 * DAY), endsAt: new Date(Date.now() + 4 * DAY + 3_600_000), bookedAt: new Date() } });
-    expect(await paidGate(id.expertB!)).toMatchObject({ mentoringOffer: true, pricedOffSale: 0 });
-    const priced = await pricedWorkshop("expertB");
-    expect(await bookSeat(guardian("g1"), { slotId: priced, studentMembershipId: member.p1, purpose })).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
-    expect(await told("expertB", "gigs.notifSalesStopped")).toBe(0);
-  }, 60_000);
-
-  it("TA-564: a guardian's yes to a pupil's ask for a priced time after the offer lapsed cancels the ask, gives the seat back and tells the family why; the expert is told", async () => {
+  it("a guardian's yes to a pupil's ask for a priced time, the expert's free offer withdrawn meanwhile, goes on to payment; nothing cancelled, nobody told", async () => {
     const free = await freeOneToOne("expertC");
     const priced = await pricedWorkshop("expertC");
     const asked = await bookSeat(ctx("p3", "STUDENT", schoolId, true), { slotId: priced, purpose });
     expect(asked).toMatchObject({ ok: true, status: "PENDING_CONSENT" });
     const bookingId = (asked as { bookingId: string }).bookingId;
-    expect(await seatsTaken(priced)).toBe(1);
-
     await db.gigSlot.update({ where: { id: free }, data: { cancelledAt: new Date(), cancelReason: "ZZ withdrawn" } });
-    expect(await consentToBooking(guardian("g3"), bookingId, true)).toMatchObject({ ok: false, errorKey: "gigs.refuseNoFreeOffer" });
-    expect(await db.gigBooking.findUniqueOrThrow({ where: { id: bookingId }, select: { status: true, lateCancel: true, cancelledAt: true } })).toMatchObject({ status: "CANCELLED", lateCancel: false, cancelledAt: expect.any(Date) });
-    expect(await seatsTaken(priced)).toBe(0);
-    const row = await db.auditLog.findFirstOrThrow({ where: { action: "gig.booking.cancel", targetId: bookingId }, select: { schoolId: true, actorUserId: true, meta: true } });
-    expect(row).toMatchObject({ schoolId, actorUserId: id.g3 });
-    expect(JSON.parse(row.meta)).toMatchObject({ by: "noFreeOffer", lateCancel: false });
-    expect(await told("p3", "gigs.notifAskStoppedNoOffer")).toBe(1);
-    expect(await told("g3", "gigs.notifAskStoppedNoOffer")).toBe(1);
-    expect(await told("expertC", "gigs.notifSalesStopped")).toBe(1);
-    // Pressed again, it is no longer waiting.
-    expect(await consentToBooking(guardian("g3"), bookingId, true)).toMatchObject({ ok: false, errorKey: "gigs.refuseNotWaiting" });
+    expect(await consentToBooking(guardian("g3"), bookingId, true)).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
+    expect(await seatsTaken(priced)).toBe(1);
+    expect(await db.auditLog.count({ where: { action: "gig.booking.cancel", targetId: bookingId } })).toBe(0);
+    for (const key of ["p3", "g3"]) expect(await told(key, "gigs.notifAskStoppedNoOffer")).toBe(0);
+    expect(await told("expertC", "gigs.notifSalesStopped")).toBe(0);
   }, 60_000);
 
-  it("TA-564: a teacher's priced guidance is untouched: it sells with no free one-to-one of theirs on offer", async () => {
+  it("the gate is identity and a payout account: the answer carries no free-offer field, and the checklist shows two lines", async () => {
+    const gate = await paidGate(id.expertB!);
+    expect(Object.keys(gate).sort()).toEqual(["canCharge", "commissionPercent", "kycVerified", "paymentsOn", "payoutActive", "seatPriceMaxPaise", "seatPriceMinPaise"]);
+    expect(gigPaidGateSchema.parse(gate)).toEqual(gate);
+    const html = renderToStaticMarkup(await PaidGateList({ gate }));
+    expect(html.match(/data-done=/g)).toHaveLength(2);
+    expect(html).toContain(en.gigs.gateKyc);
+    expect(html).toContain(en.gigs.gatePayout);
+    expect(html).not.toMatch(/free one-to-one/i);
+  });
+
+  it("a teacher's priced guidance sells as before", async () => {
     const priced = await slot("teacher", { kind: "ONE_TO_ONE", pricePaise: 10000, providerKind: "TEACHER" });
     expect(await bookSeat(guardian("g2"), { slotId: priced, studentMembershipId: member.p2, purpose })).toMatchObject({ ok: true, status: "PENDING_PAYMENT" });
-    expect(await told("teacher", "gigs.notifSalesStopped")).toBe(0);
   }, 60_000);
 
-  it("TA-564: the family's refusal and notice and the expert's notice and checklist line are said in English, Hindi and Marathi; 'A one-to-one is never sold' is gone; the doors say the rule", () => {
+  it("the old rule's sentences are gone from English, Hindi and Marathi; the two notices already written still render; the free-duty and gate sentences say what is asked now; the doors no longer name a free one-to-one", () => {
     const g = (d: unknown) => (d as { gigs: Record<string, string> }).gigs;
-    for (const key of ["refuseNoFreeOffer", "notifAskStoppedNoOffer", "notifSalesStopped", "gatePricedOffSale"]) {
-      for (const [name, d] of [["en", en], ["hi", hi], ["mr", mr]] as const) expect(g(d)[key], `${name} gigs.${key}`).toBeTruthy();
+    const dictionaries = [["en", en], ["hi", hi], ["mr", mr]] as const;
+    for (const [name, d] of dictionaries) {
+      for (const key of ["refuseNoFreeOffer", "gatePricedOffSale", "refuseNeedMentoring", "freeDutyFirst", "gateMentoring", "gateDuty", "gateDutyOwed"]) expect(g(d)[key], `${name} gigs.${key}`).toBeUndefined();
+      for (const key of ["notifAskStoppedNoOffer", "notifSalesStopped", "freeDutyBody", "gateTitle", "gateIntro"]) expect(g(d)[key], `${name} gigs.${key}`).toBeTruthy();
+      expect((d as { seats: Record<string, string> }).seats.gateIntro, `${name} seats.gateIntro`).toBeTruthy();
     }
-    expect(g(hi).refuseNoFreeOffer).toMatch(/।$/);
-    expect(g(mr).refuseNoFreeOffer).toMatch(/\.$/);
+    expect(g(en).gateIntro).not.toMatch(/always free|condition of charging/);
+    expect(g(en).freeDutyBody).not.toMatch(/only once/);
+    expect(en.seats.gateIntro).not.toMatch(/free one-to-one/);
+    expect(g(hi).freeDutyBody).toMatch(/।$/);
+    expect(hi.seats.gateIntro).toMatch(/।$/);
+    expect(g(mr).freeDutyBody).toMatch(/\.$/);
+    expect(mr.seats.gateIntro).toMatch(/\.$/);
     expect(g(en).refuseAllowanceOneToOne).not.toMatch(/never sold/);
-    expect(g(hi).refuseAllowanceOneToOne).not.toContain("कभी बेचा नहीं");
-    expect(g(mr).refuseAllowanceOneToOne).not.toContain("कधीही विकले");
     const door = (method: string, path: string) => ENDPOINTS.find((e) => e.method === method && e.path === path)!;
-    expect(door("POST", "/api/v1/gigs/sessions/book").summary).toMatch(/free one-to-one/);
-    expect(door("POST", "/api/v1/gigs/sessions/{bookingId}/consent").summary).toMatch(/free one-to-one/);
+    for (const [method, path] of [["POST", "/api/v1/gigs/sessions/book"], ["POST", "/api/v1/gigs/sessions/{bookingId}/consent"], ["GET", "/api/v1/expert/payout"], ["POST", "/api/v1/gigs/slots"]] as const) {
+      expect(door(method, path)?.summary, `${method} ${path}`).toBeTruthy();
+      expect(door(method, path).summary).not.toMatch(/free one-to-one open|four conditions/);
+    }
   });
 });

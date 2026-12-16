@@ -11,7 +11,7 @@ import { useLocale, useT } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { formatInstant, Note, Pill } from "@/screens/family/shared";
 import { money } from "@/screens/shared/fees";
-import { MENTORING_OFFER_DAYS, PAYMENT_STATUS } from "@/screens/shared/gigs";
+import { PAYMENT_STATUS } from "@/screens/shared/gigs";
 
 /**
  * The town's autofill hint (B-23, campaign 2026-10-04): Android's own word on
@@ -28,8 +28,8 @@ const CITY_AUTOCOMPLETE = Platform.select({ android: "postal-address-locality" a
  * and bank, the bank account and IFSC, the PAN, an address, a mobile, the
  * GST state, a GSTIN if any; the account number and the PAN are sealed on
  * the server and come back as their last four only), the link with Razorpay
- * and where its review stands, the four conditions before a workshop seat
- * may be priced as a checklist, and what is on hold, released to their bank
+ * and where its review stands, the conditions before a time may be priced
+ * as a checklist, and what is on hold, released to their bank
  * and refunded seat by seat with the fee the company collected, its
  * commission, the GST on it and the net — the payouts (Razorpay's releases,
  * and the company's hand-recorded transfers from before Route), and each
@@ -39,15 +39,13 @@ export const PAYOUT_KEY = ["expert", "payout"] as const;
 export const EARNINGS_KEY = ["expert", "earnings"] as const;
 const PAYOUT_STATUS: Record<ExpertPayout["payout"]["status"], { label: TranslationKey; tone: "muted" | "danger" | "ok" }> = { NONE: { label: "gigs.payoutNONE", tone: "muted" }, ACTIVE: { label: "gigs.payoutACTIVE", tone: "ok" }, SUSPENDED: { label: "gigs.payoutSUSPENDED", tone: "danger" } };
 
-/** The four conditions, ticked or not, with the operator's switch above them when it is off. */
+/** The conditions of charging (identity, payout account; 16 December 2026), ticked or not, with the operator's switch above them when it is off. */
 export function PaidGateList({ gate }: { gate: GigPaidGate }) {
   const t = useT();
   const th = useTheme();
   const rows: [boolean, string][] = [
     [gate.kycVerified, t("gigs.gateKyc")],
     [gate.payoutActive, t("gigs.gatePayout")],
-    [gate.mentoringOffer, t("gigs.gateMentoring", { days: MENTORING_OFFER_DAYS })],
-    [gate.dutyDone, gate.dutyDone ? t("gigs.gateDuty") : t("gigs.gateDutyOwed", { count: gate.oneToOnesOwed })],
   ];
   return (
     <View style={{ gap: th.space[1] }}>
@@ -61,12 +59,6 @@ export function PaidGateList({ gate }: { gate: GigPaidGate }) {
           {`${done ? "✓" : "○"} ${label}`}
         </Text>
       ))}
-      {/* TA-564: the free offer binds the sale too; while it lapses, the expert's priced times are off sale. */}
-      {(gate.pricedOffSale ?? 0) > 0 ? (
-        <Text variant="sm" tone="danger" testID="paid-gate-off-sale">
-          {t("gigs.gatePricedOffSale")}
-        </Text>
-      ) : null}
     </View>
   );
 }

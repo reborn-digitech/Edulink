@@ -203,7 +203,7 @@ describe("TA-357: a recovery code can be typed", () => {
 /* ---------------------------------------------------------------- TA-358 */
 
 describe("TA-358: a seat price that is not a plain number", () => {
-  const view = gigProviderSchema.parse({ enabled: true, kind: "EXPERT", timeZone: "Asia/Kolkata", duty: { deliveredOneToOnes: 3, heldWorkshops: 1, oneToOnesThisMonth: 1, workshopsThisQuarter: 0, startOneToOnes: 10, startWorkshops: 2, monthlyOneToOnes: 2, quarterlyWorkshops: 1 }, gate: { ...GATE, mentoringOffer: true, canCharge: true }, slots: [] });
+  const view = gigProviderSchema.parse({ enabled: true, kind: "EXPERT", timeZone: "Asia/Kolkata", duty: { deliveredOneToOnes: 3, heldWorkshops: 1, oneToOnesThisMonth: 1, workshopsThisQuarter: 0, startOneToOnes: 10, startWorkshops: 2, monthlyOneToOnes: 2, quarterlyWorkshops: 1 }, gate: { ...GATE, payoutActive: true, canCharge: true }, slots: [] });
 
   it.each(["1,500", ".", "1.5.0", "abc"])("TA-358: '%s' is refused under the box and nothing is offered free", async (typed) => {
     const { calls } = await mountStaff(<ProviderSessions />, "EXPERT", {
