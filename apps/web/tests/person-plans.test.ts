@@ -108,8 +108,9 @@ const DAY = 86_400_000;
 describe("the seam's table", () => {
   // The owner's model, written out cell by cell (16 Oct 2026).
   const NEEDS: Partial<Record<Role, { plan: PlanCode; features: FeatureCode[] }>> = {
-    // decision 0007 (6 Nov 2026): the competition marketplace is in the pupil's plan beside the bank and the assistant.
-    STUDENT: { plan: "STUDENT", features: ["QUESTION_BANK", "ASSISTANT", "COMPETITIONS"] },
+    // decision 0007 (6 Nov 2026): the competition marketplace is in the pupil's plan beside the bank and the assistant;
+    // the owner's word of 16 Dec 2026 (0008, amendment): and signing up with an expert.
+    STUDENT: { plan: "STUDENT", features: ["QUESTION_BANK", "ASSISTANT", "COMPETITIONS", "EXPERT_SESSIONS"] },
     // decision 0008 (7 Nov 2026): the TEACHER plan includes the question bank.
     TEACHER: { plan: "TEACHER", features: ["QUESTION_BANK", "QUESTION_GIG", "TEACHER_SESSIONS", "JOB_BOARD", "ASSISTANT"] },
     EXPERT: { plan: "EXPERT", features: ["EXPERT_SESSIONS"] },
@@ -174,8 +175,10 @@ describe("mayUse: the switch, then the plan", () => {
     setActivePlansForTests(["STUDENT"]);
     expect(await mayUse("QUESTION_BANK", pupil)).toBe(false);
     expect(await accessTo(["QUESTION_BANK"], pupil)).toEqual({ state: "plan", feature: "QUESTION_BANK", plan: "STUDENT" });
-    // A feature in no plan of the role is the switch alone.
-    expect(await mayUse("EXPERT_SESSIONS", pupil)).toBe(true);
+    // A feature in no plan of the role is the switch alone (a teacher's time; an expert's is the pupil's plan's since
+    // 16 Dec 2026).
+    expect(await mayUse("TEACHER_SESSIONS", pupil)).toBe(true);
+    expect(await mayUse("EXPERT_SESSIONS", pupil)).toBe(false);
     // The office, a guardian and a call with no role need no plan.
     expect(await mayUse("QUESTION_BANK", { userId: ids.parent, schoolId: null, role: "PARENT" })).toBe(true);
     expect(await mayUse("ASSISTANT", { userId: ids.operator, schoolId: ids.school, role: "ADMIN" })).toBe(true);

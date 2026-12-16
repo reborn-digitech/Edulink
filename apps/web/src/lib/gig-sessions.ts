@@ -16,7 +16,7 @@ import type { GigSeriesRule } from "@edulink/contracts";
 import { gigSettings, monthKey, type GigResult, type GigSettingsView } from "./gig-questions";
 import { HOLD_HOURS, UNPAID_SEAT_EXPIRY_MS, markCaptured, openCheckout, paymentSettings, paymentsOn, payoutAccountOf, refundSeatPayment, releaseDue, rupees, scheduleRelease, type PaymentSettings, type PayoutAccountView, type ReleaseRun, type SeatCheckout, type SessionPaymentStatus } from "./gig-payments";
 import type { ActiveContext } from "./session";
-import { assertFeatureOn, assertFeatureSwitchOn, mayUse, type WhoLike } from "./platform-features";
+import { assertChildMayUse, assertFeatureOn, assertFeatureSwitchOn, childLock, featureOn, mayUse, type WhoLike } from "./platform-features";
 import { mentorsInStanding } from "./alumni-mentors";
 
 /**
@@ -134,6 +134,25 @@ async function assertKindOn(kind: "EXPERT" | "TEACHER" | "ALUMNUS", who: WhoLike
 async function kindsOn(who: WhoLike): Promise<Set<string>> {
   const on = new Set<string>(["ALUMNUS"]);
   for (const kind of ["EXPERT", "TEACHER"] as const) if (await kindOn(kind, who)) on.add(kind);
+  return on;
+}
+/**
+ * AN EXPERT'S SIGN-UP IS IN THE PUPIL'S PLAN (the owner's word of 16 December 2026; decision 0008, amendment): a seat
+ * in an expert's time is booked, by the pupil or by a guardian for them, only while the CHILD may use EXPERT_SESSIONS
+ * (the platform switch, and the STUDENT plan where it is asked for, the child's school's premium covering it), as
+ * `assertChildMayUse` judges the child; a teacher's time asks no plan of a pupil, an alumni mentor's none at all. What
+ * is already held is not a sign-up: the family's seats are listed, joined, given up and rated by the platform switch
+ * alone (`kindsSwitchedOn`), so a plan that ends takes no seat away.
+ */
+async function kindsSwitchedOn(): Promise<Set<string>> {
+  const on = new Set<string>(["ALUMNUS"]);
+  for (const kind of ["EXPERT", "TEACHER"] as const) if (await featureOn(FEATURE_OF_KIND[kind])) on.add(kind);
+  return on;
+}
+/** The kinds this pupil may sign up for now: those switched on whose feature the child may use. */
+async function kindsBookableBy(studentMembershipId: string): Promise<Set<string>> {
+  const on = new Set<string>(["ALUMNUS"]);
+  for (const kind of ["EXPERT", "TEACHER"] as const) if ((await featureOn(FEATURE_OF_KIND[kind])) && (await childLock(FEATURE_OF_KIND[kind], studentMembershipId)) === null) on.add(kind);
   return on;
 }
 
@@ -1021,8 +1040,9 @@ export type FamilyChild = { id: string; name: string; schoolName: string; /** Th
 export async function familySessions(ctx: ActiveContext, now: Date = new Date()): Promise<{ children: FamilyChild[]; /** A confirmed seat given up inside this many hours of the start still counts. */ freeCancelHours: number; /** The operator's switch: a priced seat past the allowance can be bought. */ paymentsOn: boolean }> {
   const all = await children(ctx);
   const settings = await gigSettings();
-  // Only the kinds of session the platform has on (15 Oct 2026): the page shows what is on and hides what is off.
-  const kinds = await kindsOn(ctx);
+  // Only the kinds of session the platform has on (15 Oct 2026): the page shows what is on and hides what is off. The
+  // seats held follow the switch alone; the times open to book, what this child may sign up for (16 Dec 2026).
+  const kinds = await kindsSwitchedOn();
   const out: FamilyChild[] = [];
   for (const c of all) {
     const rows = await db.gigBooking.findMany({
@@ -1044,7 +1064,7 @@ export async function familySessions(ctx: ActiveContext, now: Date = new Date())
     const openToDispute = (b: (typeof rows)[number]) => MARKS.includes(b.status as BookingStatus) && b.slot.endsAt <= now && (disputeDeadline(b.closedAt)?.getTime() ?? 0) > now.getTime();
     const disputedOnce = await disputedBefore(c.schoolId, rows.filter(openToDispute).map((b) => b.id));
     const selfPays = ctx.role === "PARENT" || !c.isMinor;
-    const open = await openFor(c, now, allowance, kinds);
+    const open = await openFor(c, now, allowance, await kindsBookableBy(c.membershipId));
     out.push({
       id: c.membershipId,
       name: c.name,
@@ -1129,8 +1149,10 @@ export async function bookSeat(ctx: ActiveContext, input: { slotId: string; stud
   // TA-119: the guardian who books a child into a session is the second adult beside its provider; the school's
   // stand-in guardian who is also the time's provider is one adult on both sides, and may not.
   if (ctx.role === "PARENT" && ctx.user.id === slot.providerUserId) return { ok: false, errorKey: "gigs.refuseOwnSession" };
-  // A time of a kind the platform has off is not here (15 Oct 2026).
+  // A time of a kind the platform has off is not here (15 Oct 2026); an expert's is the child's plan's (16 Dec 2026):
+  // 404 FEATURE_OFF while off, 402 PLAN_REQUIRED, naming the STUDENT plan, while the child does not hold it.
   await assertKindOn(slot.providerKind as "EXPERT" | "TEACHER" | "ALUMNUS", ctx);
+  if (slot.providerKind === "EXPERT" || slot.providerKind === "TEACHER") await assertChildMayUse(FEATURE_OF_KIND[slot.providerKind], c.membershipId);
   if (slot.startsAt <= now) return { ok: false, errorKey: "gigs.refuseStarted" };
   const settings = await gigSettings();
   const year = await currentAcademicYear(c.schoolId);
@@ -1462,7 +1484,9 @@ export async function joinLink(ctx: ActiveContext, bookingId: string): Promise<J
   }
   if (ctx.role !== "STUDENT" && ctx.role !== "PARENT") throw new AccessError("access.wrongRoleForThisAction");
   const { b } = await familyBooking(ctx, bookingId);
-  await assertKindOn(b.slot.providerKind as "EXPERT" | "TEACHER" | "ALUMNUS", ctx);
+  // A seat held is joined by the platform switch alone, as the provider's room is (16 Dec 2026): a plan that ended
+  // since it was booked takes nothing away.
+  if (b.slot.providerKind === "EXPERT" || b.slot.providerKind === "TEACHER") await assertFeatureSwitchOn([FEATURE_OF_KIND[b.slot.providerKind]]);
   const row = await db.gigBooking.findFirst({ where: { id: b.id, schoolId: b.schoolId }, select: { status: true, paid: true, payment: { select: { status: true } }, ...SLOT } });
   if (!row) throw new AccessError("gigs.noSuchBooking", "NOT_FOUND");
   if (row.slot.cancelledAt || !mayJoin(row)) throw new AccessError(row.paid && row.status === "PENDING_PAYMENT" ? "seats.joinAfterPayment" : "seats.joinNotYet");

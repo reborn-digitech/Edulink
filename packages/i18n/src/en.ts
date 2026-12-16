@@ -19784,7 +19784,7 @@ export const en = {
     whoTeacher: "For a teacher, who subscribes for themselves. A school posting a vacancy needs no plan.",
     whoExpert: "For an expert, who subscribes for themselves before offering any time to schools.",
     // decision 0008 (7 Nov 2026): what each plan includes, in one sentence under the feature list.
-    includesStudent: "The assistant, the question bank — practice, your journey and revision — and the platform's competitions. A set your teacher assigns opens once without the plan.",
+    includesStudent: "The assistant, the question bank — practice, your journey and revision — the platform's competitions, and signing up with an expert: a seat in an expert's session, or asking for a mentor. A set your teacher assigns opens once without the plan, and a seat you already hold stays yours.",
     includesTeacher: "The assistant, the question bank — work set for any pupil, worksheets — writing questions for the bank, offering sessions (a single session, a series or a weekly session, each sold per seat) and reading the job board.",
     includesExpert: "Offering your time to every school's pupils — a single session, a series or a weekly session, each sold per seat — and mentoring.",
     unknownPlan: "There is no such plan.",
