@@ -24,7 +24,7 @@ import { PrismaClient } from "@prisma/client";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { decideConcession, grantCollegeConcession, raiseDemands } from "@/lib/college-fees";
-import { assignPlansAs } from "@/lib/fees";
+import { assignPlansAs, DEMAND_ORDER } from "@/lib/fees";
 import { POST as structuresPost } from "@/app/api/v1/accounts/fee-structures/route";
 
 const db = new PrismaClient();
@@ -61,7 +61,7 @@ async function structure(category: string, perTerm: number): Promise<string> {
   return (await db.feeStructure.findFirstOrThrow({ where: { schoolId: ids.college, category }, select: { id: true } })).id;
 }
 
-const demandsOf = (who: string) => db.feeDemand.findMany({ where: { studentMembershipId: ids[`${who}M`] }, orderBy: { dueDate: "asc" }, select: { grossPaise: true, netPaise: true } });
+const demandsOf = (who: string) => db.feeDemand.findMany({ where: { studentMembershipId: ids[`${who}M`] }, orderBy: DEMAND_ORDER, select: { grossPaise: true, netPaise: true } });
 const concession = (id: string) => db.feeConcession.findUniqueOrThrow({ where: { id }, select: { approvalStatus: true, approvedByUserId: true } });
 
 let unvalued: { approvalStatus: string } = { approvalStatus: "" };

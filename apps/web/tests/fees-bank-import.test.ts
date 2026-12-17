@@ -13,7 +13,7 @@ import { randomBytes } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 import type { ActiveContext } from "@/lib/session";
 import { addDaysToKey, todayKey } from "@/lib/dates";
-import { saveFeeSettings } from "@/lib/fees";
+import { saveFeeSettings, DEMAND_ORDER } from "@/lib/fees";
 import { claimUpiPayment, confirmClaim, familyFees, recordCounterPayment, startUpiPayment } from "@/lib/fees-payments";
 import { commitBankImport, methodFromNarration, parseStatementAmount, parseStatementDate, previewBankImport, referenceFromLine } from "@/lib/fees-bank-import";
 import { AccessError } from "@/lib/tenancy";
@@ -132,7 +132,7 @@ describe("recording it", () => {
     expect(paid[3]!.paidAt?.toISOString()).toBe("2026-09-02T00:00:00.000Z");
     expect(paid[3]!.clientId).toBe(`bank:N26${String(STAMP).slice(-12)}`);
     expect(paid.every((p) => p.receipt?.serial)).toBe(true);
-    const demandsA = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId: pupilA }, orderBy: { dueDate: "asc" }, select: { paidPaise: true, status: true } });
+    const demandsA = await db.feeDemand.findMany({ where: { schoolId, studentMembershipId: pupilA }, orderBy: DEMAND_ORDER, select: { paidPaise: true, status: true } });
     expect(demandsA.map((d) => [d.paidPaise, d.status])).toEqual([
       [20_000_00, "PAID"],
       [7_500_50, "PART"],

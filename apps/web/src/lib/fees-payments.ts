@@ -11,7 +11,7 @@ import { isDateKey, todayKey } from "./dates";
 import { readJson, writeJson } from "./json";
 import { parseCsv } from "./csv";
 import { createOrder, fetchOrderPayments, refundPayment, verifyCheckoutSignature, upiIntentLink, looksLikeUtr, GatewayError } from "./gateway";
-import { gatewayAccountFor, gatewayKeyTakesPayments, dateToDay, toDemandRow, requireFeesOffice, type DemandLine } from "./fees";
+import { gatewayAccountFor, gatewayKeyTakesPayments, dateToDay, toDemandRow, requireFeesOffice, DEMAND_ORDER, type DemandLine } from "./fees";
 import { readFeesGatewayTransport } from "./env";
 import { COUNTER_METHODS, FEE_CLAIM_STALE_DAYS, FEE_ORDER_EXPIRY_MS, FEE_ORDER_RECONCILE_AFTER_MS, type FeeMethod } from "./constants";
 import type { ActiveContext } from "./session";
@@ -67,7 +67,7 @@ async function openDemands(tx: Tx, schoolId: string, studentMembershipId: string
   await tx.$queryRaw`SELECT "id" FROM "FeeDemand" WHERE "schoolId" = ${schoolId} AND "studentMembershipId" = ${studentMembershipId} AND "status" IN ('OPEN', 'PART') ORDER BY "id" FOR UPDATE`;
   const rows = await tx.feeDemand.findMany({
     where: { schoolId, studentMembershipId, status: { in: ["OPEN", "PART"] }, ...(demandIds?.length ? { id: { in: demandIds } } : {}) },
-    orderBy: [{ dueDate: "asc" }, { createdAt: "asc" }],
+    orderBy: DEMAND_ORDER,
   });
   if (demandIds?.length && rows.length !== new Set(demandIds).size) throw new AccessError("fees.refuseDemandsChanged");
   return rows;

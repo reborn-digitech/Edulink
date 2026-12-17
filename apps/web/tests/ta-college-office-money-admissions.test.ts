@@ -22,6 +22,7 @@ import type { ActiveContext } from "@/lib/session";
 import { admitStudent, cancelAdmission, createApplication, importAllotments, offerSeat, recordAdmissionFee, recordRefund } from "@/lib/college-admissions";
 import { financeTable } from "@/lib/accounts";
 import { addDaysToKey, todayKey } from "@/lib/dates";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -48,7 +49,7 @@ const admin = () => ctxOf("admin");
 const accounts = () => ctxOf("accounts");
 
 /** An application at the step named, in the round named (the fee structure's offer of 1,000,000 paise when FEE_DUE). */
-async function application(status: string, opts: { roundId?: string; programmeId?: string; feeRecorded?: boolean } = {}): Promise<string> {
+async function application(status: string, opts: { roundId?: string; programmeId?: string; feeRecorded?: boolean; structureId?: string } = {}): Promise<string> {
   n += 1;
   const feeDue = status === "FEE_DUE";
   return (
@@ -57,7 +58,7 @@ async function application(status: string, opts: { roundId?: string; programmeId
         schoolId: ids.college!, roundId: opts.roundId ?? ids.round!, programmeId: opts.programmeId ?? ids.p1!, number: 5000 + n, applicantName: `ZZ COM Applicant ${n}`, category: "OPEN", quota: "INSTITUTE", status,
         antiRaggingStudentAt: new Date(), antiRaggingParentAt: new Date(),
         documentsJson: JSON.stringify({ domicile: { required: true, fileId: "f1", status: "VERIFIED", note: null }, marksheets: { required: true, fileId: "f2", status: "VERIFIED", note: null } }),
-        ...(feeDue ? { feeStructureId: ids.structure!, admissionFeePaise: 1_000_000 } : {}),
+        ...(feeDue ? { feeStructureId: opts.structureId ?? ids.structure!, admissionFeePaise: 1_000_000 } : {}),
         ...(feeDue && opts.feeRecorded !== false ? { admissionFeePaidAt: new Date(), admissionFeeMethod: "BANK", admissionFeeRef: `ZZUTR${n}` } : {}),
       },
       select: { id: true },
@@ -198,8 +199,36 @@ describe("TA-561: the admission fee is the offer's", () => {
     await recordAdmissionFee(accounts(), app, { amountPaise: 1_000_000, method: "BANK", reference: "ZZEXACT" });
     const r = await admitStudent(admin(), app);
     expect(r.receiptSerial).toBeTruthy();
-    const first = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: r.studentMembershipId }, orderBy: { dueDate: "asc" }, select: { status: true } });
+    const first = await db.feeDemand.findFirstOrThrow({ where: { studentMembershipId: r.studentMembershipId }, orderBy: DEMAND_ORDER, select: { status: true } });
     expect(first.status).toBe("PAID");
+  });
+});
+
+describe("Admitted after every term's day: the fee goes on the structure's first term", () => {
+  // A pupil admitted after an instalment's day owes it on the admission day (regenerateDemands' dueOn), so a late
+  // admission puts every past term on one day; the fee paid with the application used to land on whichever of them
+  // the database read first, and Term 2 could come out PAID with Term 1 OPEN. Both days here lie before any admission
+  // this test can make, and Term 2's instalment is written before Term 1's, so neither today's date nor the order
+  // the rows were written in can put Term 1 first: only the structure's own order of its instalments does.
+  it("a late admission's two terms share a day, and the admission fee pays Term 1", async () => {
+    const s = await db.feeStructure.create({ data: { schoolId: ids.college!, academicYearId: ids.year!, name: `ZZ FY late ${STAMP}`, publishedAt: new Date(), programmeId: ids.p1!, yearOfStudy: 1, category: "OPEN" }, select: { id: true } });
+    for (const [label, sortOrder, due] of [["ZZ Late Term 2", 1, "2026-08-15"], ["ZZ Late Term 1", 0, "2026-07-15"]] as const) {
+      const inst = await db.feeInstalment.create({ data: { schoolId: ids.college!, structureId: s.id, label, sortOrder, dueDate: new Date(`${due}T00:00:00Z`) }, select: { id: true } });
+      await db.feeLine.create({ data: { schoolId: ids.college!, instalmentId: inst.id, headId: ids.tui!, amountPaise: 1_000_000 } });
+    }
+    // Archived afterwards, so the offers of the cases after this one still find this year's own structure.
+    try {
+      const r = await admitStudent(admin(), await application("FEE_DUE", { structureId: s.id }));
+      expect(r.receiptSerial).toBeTruthy();
+      const terms = await db.feeDemand.findMany({ where: { studentMembershipId: r.studentMembershipId }, select: { label: true, status: true, paidPaise: true, dueDate: true } });
+      expect(new Set(terms.map((t) => t.dueDate.toISOString())).size).toBe(1);
+      const byLabel = Object.fromEntries(terms.map((t) => [t.label, { status: t.status, paidPaise: t.paidPaise }]));
+      expect(byLabel).toEqual({ "ZZ Late Term 1": { status: "PAID", paidPaise: 1_000_000 }, "ZZ Late Term 2": { status: "OPEN", paidPaise: 0 } });
+      const ordered = await db.feeDemand.findMany({ where: { studentMembershipId: r.studentMembershipId }, orderBy: DEMAND_ORDER, select: { label: true } });
+      expect(ordered.map((t) => t.label)).toEqual(["ZZ Late Term 1", "ZZ Late Term 2"]);
+    } finally {
+      await db.feeStructure.update({ where: { id: s.id }, data: { archivedAt: new Date() } });
+    }
   });
 });
 
@@ -347,7 +376,7 @@ describe("TA-529: a cancel meeting the admission's own fee posting", () => {
     expect(admitted.receiptSerial).toBeTruthy();
     const payment = await db.feePayment.findFirstOrThrow({ where: { schoolId: ids.college, clientId: `college-admission-${app}` }, select: { status: true, amountPaise: true } });
     expect(payment).toEqual({ status: "PAID", amountPaise: 1_000_000 });
-    const terms = await db.feeDemand.findMany({ where: { studentMembershipId: admitted.studentMembershipId }, orderBy: { dueDate: "asc" }, select: { status: true } });
+    const terms = await db.feeDemand.findMany({ where: { studentMembershipId: admitted.studentMembershipId }, orderBy: DEMAND_ORDER, select: { status: true } });
     expect(terms.map((t) => t.status)).toEqual(["PAID", "CANCELLED"]);
     const row = await db.collegeApplication.findUniqueOrThrow({ where: { id: app }, select: { refundPaise: true } });
     expect(row.refundPaise).toBeGreaterThan(0);

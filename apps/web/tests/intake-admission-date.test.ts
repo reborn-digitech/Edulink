@@ -13,7 +13,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { PrismaClient } from "@prisma/client";
 import { admitPupils } from "@/lib/intake";
 import { parseIntakeCsv } from "@/lib/csv";
-import { assignPlansAs } from "@/lib/fees";
+import { assignPlansAs, DEMAND_ORDER } from "@/lib/fees";
 import { addDaysToKey, todayKey } from "@/lib/dates";
 import type { ActiveContext } from "@/lib/session";
 
@@ -71,7 +71,7 @@ describe("a row without an admission date writes none (R-61 Q1)", () => {
 
     // The mid-year rule stays off for the undated pupil: Term 1 keeps its day, eighty days back; the dated pupil's Term 1 moves to their admission day.
     await assignPlansAs({ schoolId: ids.school, userId: ids.admin, role: "ADMIN", membershipId: ids.adminMembership }, { structureId: ids.structure, studentMembershipIds: [undated.id, dated.id] });
-    const days = async (id: string) => (await db.feeDemand.findMany({ where: { studentMembershipId: id }, orderBy: { dueDate: "asc" }, select: { dueDate: true } })).map((d) => d.dueDate.toISOString().slice(0, 10));
+    const days = async (id: string) => (await db.feeDemand.findMany({ where: { studentMembershipId: id }, orderBy: DEMAND_ORDER, select: { dueDate: true } })).map((d) => d.dueDate.toISOString().slice(0, 10));
     expect(await days(undated.id)).toEqual([addDaysToKey(TODAY, -80), addDaysToKey(TODAY, 70)]);
     expect(await days(dated.id)).toEqual([addDaysToKey(TODAY, -10), addDaysToKey(TODAY, 70)]);
   }, 30_000);

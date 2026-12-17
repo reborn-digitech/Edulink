@@ -1,4 +1,5 @@
 import "server-only";
+import type { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { audit } from "./audit";
 import { AccessError } from "./tenancy";
@@ -535,6 +536,15 @@ export function concessionOnInstalment(lines: { headId: string; grossPaise: numb
   }
   return off;
 }
+
+/**
+ * The order in which a pupil's demands fall due, the one every choice of "the first term" reads. The due day
+ * alone does not order them: a pupil admitted after more than one instalment's day has each of those demands
+ * due on the admission day (dueOn in regenerateDemands below), so a college's late admission put Term 1 and
+ * Term 2 on one day, and the admission fee paid with the application could land on Term 2. Within a day the
+ * structure's own order of its instalments decides, then the row's writing and its id, so two reads never differ.
+ */
+export const DEMAND_ORDER = [{ dueDate: "asc" }, { instalment: { sortOrder: "asc" } }, { createdAt: "asc" }, { id: "asc" }] satisfies Prisma.FeeDemandOrderByWithRelationInput[];
 
 /**
  * Rewrites a pupil's demands for a year from their plan and their live

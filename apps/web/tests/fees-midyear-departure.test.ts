@@ -26,6 +26,7 @@ import { GET as duesGet } from "@/app/api/v1/fees/dues/route";
 import { examMarksFor, marksTodoFor } from "@/lib/exams";
 import { recordOrScheduleLeaving } from "@/lib/leaving";
 import { addDaysToKey, todayKey } from "@/lib/dates";
+import { DEMAND_ORDER } from "@/lib/fees";
 
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -87,9 +88,9 @@ describe("a mid-year admission (A3-journeys-16)", () => {
     await as(ids.admin, ids.school, "ADMIN");
     const res = await plansPost(json("/api/v1/fees/plans", { structureId: ids.structure, studentMembershipIds: [ids.newcomer, ids.leaver] }));
     expect(res.status).toBe(200);
-    const newcomer = await db.feeDemand.findMany({ where: { studentMembershipId: ids.newcomer }, orderBy: { dueDate: "asc" }, select: { label: true, dueDate: true, netPaise: true } });
+    const newcomer = await db.feeDemand.findMany({ where: { studentMembershipId: ids.newcomer }, orderBy: DEMAND_ORDER, select: { label: true, dueDate: true, netPaise: true } });
     expect(newcomer.map((d) => [d.label, d.dueDate.toISOString().slice(0, 10), d.netPaise])).toEqual([["ZZ Term 1", TODAY, 15_000_00], ["ZZ Term 2", addDaysToKey(TODAY, 70), 12_500_00]]);
-    const leaver = await db.feeDemand.findMany({ where: { studentMembershipId: ids.leaver }, orderBy: { dueDate: "asc" }, select: { dueDate: true } });
+    const leaver = await db.feeDemand.findMany({ where: { studentMembershipId: ids.leaver }, orderBy: DEMAND_ORDER, select: { dueDate: true } });
     expect(leaver.map((d) => d.dueDate.toISOString().slice(0, 10))).toEqual([addDaysToKey(TODAY, -80), addDaysToKey(TODAY, 70)]);
 
     await as(ids.parent, null, "PARENT");
@@ -119,7 +120,7 @@ describe("a departure with a later term unpaid (A3-journeys-15)", () => {
     const admin = await as(ids.admin, ids.school, "ADMIN");
     const out = await recordOrScheduleLeaving(admin, ids.leaver, { reason: "LEFT", leftOn: TODAY });
     expect(out.ok).toBe(true);
-    const demands = await db.feeDemand.findMany({ where: { studentMembershipId: ids.leaver }, orderBy: { dueDate: "asc" }, select: { label: true, status: true } });
+    const demands = await db.feeDemand.findMany({ where: { studentMembershipId: ids.leaver }, orderBy: DEMAND_ORDER, select: { label: true, status: true } });
     expect(demands.map((d) => [d.label, d.status])).toEqual([["ZZ Term 1", "OPEN"], ["ZZ Term 2", "CANCELLED"]]);
     const audit = await db.auditLog.findFirst({ where: { schoolId: ids.school, action: "student.leave", targetId: ids.leaver } });
     expect(JSON.parse(audit!.meta)).toMatchObject({ cancelledDemands: 1 });
