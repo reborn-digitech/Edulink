@@ -6312,7 +6312,7 @@ model SchoolOffer {
   id                      String   @id @default("offer")
   subscriptionPricePaise  Int
   subscriptionDiscountBps Int      @default(0)
-  /// A default since decision 0012's first release (OFFER_START's figure), so that the offer's first save, an insert,
+  /// A default since premium by enrolment (decision 0012; OFFER_START's figure), so that the offer's first save, an insert,
   /// still passes once a later release stops writing this column.
   premiumPricePaise       Int      @default(5000)
   premiumDiscountBps      Int      @default(0)
@@ -11783,7 +11783,7 @@ model PassOrder {
   gatewayRefundId  String?
   /// The tax invoice issued for it (PassInvoice), once paid.
   invoiceId        String?   @unique
-  /// HOW IT WAS PRICED (decision 0012 point 19), from decision 0012's first release: the school a Student or Teacher
+  /// HOW IT WAS PRICED (decision 0012 point 19), since premium by enrolment: the school a Student or Teacher
   /// purchase was priced at (no foreign key: the record outlives the school; never named schoolId, which the tenant
   /// fence reads as a school's row); our price for the period bought; the school's discount or its own price; and the
   /// features the checkout showed when Pay was pressed. The four price figures are null on an older row
