@@ -18,7 +18,7 @@ import { PLATFORM_FEATURES, practiceOnceListSchema, practiceOnceSchema } from "@
 import { PAGE_NOT_FOUND_DIGEST } from "@/lib/access-error";
 import { gateRequest } from "@/lib/role-gate";
 import { setFeaturesForTests } from "@/lib/platform-features";
-import { setActivePlansForTests } from "@/lib/person-plans";
+import { planLockStateFor, setActivePlansForTests } from "@/lib/person-plans";
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { searchEverything } from "@/lib/search";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
@@ -30,7 +30,7 @@ const db = new PrismaClient();
 const STAMP = Date.now();
 const ALL = [...PLATFORM_FEATURES];
 const email = (who: string) => `zz-sets-${who}-${STAMP}@test.invalid`;
-const ids = { shut: "", pupil: "", pupilMembership: "", bare: "", bareMembership: "", teacherMembership: "", guardian: "", stranger: "", strangerChild: "", strangerChildMembership: "", classId: "", topicId: "", assignmentId: "", opener: "", openerMembership: "", open: "", openChildMembership: "", openAssignmentId: "" };
+const ids = { shut: "", pupil: "", pupilMembership: "", bare: "", bareMembership: "", teacherMembership: "", guardian: "", stranger: "", strangerChild: "", strangerChildMembership: "", classId: "", topicId: "", assignmentId: "", opener: "", openerMembership: "", open: "", openChild: "", openChildMembership: "", openAssignmentId: "" };
 const people: string[] = [];
 /** The suite's own served questions, by id: an empty list until one is made, and what their removal goes by. */
 const questions: string[] = [];
@@ -96,9 +96,9 @@ beforeAll(async () => {
   await db.enrollment.create({ data: { classId: ids.classId, schoolId: ids.shut, studentMembershipId: ids.openerMembership, status: "ACTIVE" } });
   // A second school, enabled for its students: one more child of the guardian's, without the plan, in a class with a set of the same chapter.
   ids.open = (await db.school.create({ data: { name: `ZZ Sets Open ${STAMP}`, slug: `zz-sets-open-${STAMP}`, code: `ZSU${String(STAMP).slice(-6)}`, contactEmail: email("open-school"), timezone: "Asia/Kolkata", isTestFixture: true, studentPlanOpen: true }, select: { id: true } })).id;
-  const openChild = await user("open-child");
+  ids.openChild = await user("open-child");
   const openTeacher = await user("open-teacher");
-  ids.openChildMembership = (await db.membership.create({ data: { userId: openChild, schoolId: ids.open, role: "STUDENT", status: "ACTIVE", studentCode: `ZST5${STAMP}`, gradeLevel: "5" }, select: { id: true } })).id;
+  ids.openChildMembership = (await db.membership.create({ data: { userId: ids.openChild, schoolId: ids.open, role: "STUDENT", status: "ACTIVE", studentCode: `ZST5${STAMP}`, gradeLevel: "5" }, select: { id: true } })).id;
   const openTeacherMembership = (await db.membership.create({ data: { userId: openTeacher, schoolId: ids.open, role: "TEACHER", status: "ACTIVE" }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.guardian, schoolId: ids.open, role: "PARENT", status: "ACTIVE" } });
   await db.guardianship.create({ data: { parentUserId: ids.guardian, studentMembershipId: ids.openChildMembership, studentSchoolId: ids.open, status: "ACTIVE" } });
@@ -214,6 +214,11 @@ describe("the assigned sets on their own (decision 0012, decision 8)", () => {
     expect(enabled.status).toBe(200);
     const theirs = practiceOnceListSchema.parse(await enabled.json()).sets;
     expect([theirs.map((s) => s.assignmentId), theirs[0]?.state, theirs[0]?.answered]).toEqual([[ids.openAssignmentId], "NOT_OPENED", 0]);
+    // Practice is hidden from the child at the school not enabled, and not from the child at the enabled one.
+    const hiddenFrom = async (userId: string, schoolId: string) =>
+      (await planLockStateFor("QUESTION_BANK", { userId, role: "STUDENT", schoolId }))?.hidden;
+    const where = [await hiddenFrom(ids.pupil, ids.shut), await hiddenFrom(ids.openChild, ids.open)];
+    expect(where, "hidden, not hidden").toEqual([true, false]);
     expect((await setsGet!(get(`/api/v1/family/practice/once?childId=${ids.strangerChildMembership}`))).status).toBe(404);
     // Plan-free: the gate, which is not told the child, asks the switch alone; off for everyone, it is closed.
     expect(await gateRequest("GET /api/v1/family/practice/once", { role: "PARENT", schoolId: null, userId: ids.guardian })).toBe("pass");
