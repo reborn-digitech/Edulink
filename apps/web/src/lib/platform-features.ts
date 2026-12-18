@@ -169,8 +169,16 @@ export async function lockedFor(who: WhoLike): Promise<FeatureCode[]> {
 
 /** The features whose menu entries this person is shown: on for the platform and not hidden from them at their school (decision 0012, decision 3). */
 export async function featuresShown(who: WhoLike): Promise<FeatureCode[]> {
+  return (await shownAndHiddenFor(who)).shown;
+}
+
+/**
+ * What featuresShown answers and what `hiddenFor` answers, from one asking of `hiddenFor`: `hidden`, the features
+ * hidden from this person at their school, and `shown`, the platform's features less those (decision 0012, decision 3).
+ */
+export async function shownAndHiddenFor(who: WhoLike): Promise<{ shown: FeatureCode[]; hidden: FeatureCode[] }> {
   const hidden = await hiddenFor(who);
-  return (await featuresFor(who)).filter((code) => !hidden.includes(code));
+  return { shown: (await featuresFor(who)).filter((code) => !hidden.includes(code)), hidden };
 }
 
 /**

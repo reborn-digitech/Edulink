@@ -159,6 +159,10 @@ function ChildPractice() {
   const offAnswer = query.isError && featureOffAnswer(query.error);
   const chosenId = childId ?? firstChild(pupils)?.studentMembershipId ?? null;
   const chosenName = pupils.find((p) => p.studentMembershipId === chosenId)?.name ?? name;
+  // The sets' card names the child in its title and its sentence, so it is drawn only once the name is read (where the
+  // read was refused, from the family's children); until then, where the read is hidden, the read's own answer stands.
+  const named = chosenName !== "";
+  const readAnswer = <Failed error={query.error} onRetry={() => void query.refetch()} />;
   const childBoard = d?.schoolBoard ?? null;
   // college-content (12 Oct 2026): at a college no board chips; each card names its section (and a stream bank its programme).
   const college = d?.practiceKind === "COLLEGE";
@@ -182,9 +186,9 @@ function ChildPractice() {
       ) : null}
       {query.isPending ? <Loading /> : null}
       {query.isError && !offAnswer ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
-      {/* Under the plan's lock, the child's sets as the web draws them beside the card. */}
-      {query.isError && planLockOf(query.error) ? <ChildOnceSets childId={chosenId} name={chosenName} hidden={false} /> : null}
-      {offAnswer ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={<Failed error={query.error} onRetry={() => void query.refetch()} />} /> : null}
+      {/* Under the plan's lock, the child's sets as the web draws them beside the card, once the name is read. */}
+      {query.isError && planLockOf(query.error) && named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden={false} /> : null}
+      {offAnswer ? (named ? <ChildOnceSets childId={chosenId} name={chosenName} hidden fallback={readAnswer} /> : readAnswer) : null}
       {d ? (
         d.topics.length === 0 ? (
           <Empty title={t("feature.practice")} body={t("practice.parentPracticeEmpty", { name })} action={<Button label={t("nav.assignments")} variant="secondary" onPress={() => router.push({ pathname: "/(app)/assignments", params: { child: childId ?? firstChild(d.children)?.studentMembershipId ?? "" } } as never)} />} />
@@ -231,10 +235,12 @@ function PupilPractice() {
     queryFn: async () => familyStudentPracticeSchema.parse(unwrap(await api().get("/api/v1/family/student/practice"))),
   });
   const d = query.data;
-  // The read's 404 FEATURE_OFF is hidden practice, not practice switched off, where /me names it hidden (decision 0012);
-  // an older server sends no `hidden`, and the answer stays as before.
+  // The read's 404 FEATURE_OFF is hidden practice, not practice switched off, where /me names it hidden (decision 0012)
+  // and the pupil has a set a teacher assigned (`onceSets`), which keeps the screen for the sets alone (decision 8);
+  // with no set it is answered as a screen that is not there. An older server sends no `hidden`, and the answer stays
+  // as before.
   const session = useSessionIfAny();
-  const hiddenHere = query.isError && featureOffAnswer(query.error) && session?.status === "signed-in" && (session.me.hidden?.features ?? []).includes("QUESTION_BANK");
+  const hiddenHere = query.isError && featureOffAnswer(query.error) && session?.status === "signed-in" && (session.me.hidden?.features ?? []).includes("QUESTION_BANK") && session.me.hidden?.onceSets === true;
   const college = d?.practiceKind === "COLLEGE";
   const schoolBoard = d?.schoolBoard ?? null;
   const showBoards = d ? !college && knowsBoards(d.topics, d.schoolBoard) : false;
@@ -258,7 +264,8 @@ function PupilPractice() {
     <Screen title={t("feature.practice")} description={t("practice.intro")} refreshing={query.isRefetching} onRefresh={() => void query.refetch()}>
       {query.isPending ? <Loading /> : null}
       {/* decision 0008: a pupil without the plan sees the sets a teacher assigned above the plan card; decision 0012: where
-          practice is hidden from the pupil at their school, the sets alone, with no lock and no red error. */}
+          practice is hidden from the pupil at their school and a set is assigned, the sets alone, with no lock and no
+          red error. */}
       {query.isError && (planLockOf(query.error) || hiddenHere) ? <OnceSets play={play} hidden={hiddenHere} /> : null}
       {query.isError && !hiddenHere ? <Failed error={query.error} onRetry={() => void query.refetch()} /> : null}
       {/* My own journey (A3-inventory-14): the web's link beside the page title, here the first thing under it. */}

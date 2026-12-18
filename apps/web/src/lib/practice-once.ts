@@ -9,7 +9,7 @@ import { SERVED_QUESTION, servedTranslation } from "./quiz-served";
 import { servedFigure } from "./quiz-figure";
 import { normaliseLocale } from "./i18n/locales";
 import type { ActiveContext } from "./session";
-import { featuresShown, hiddenFor } from "./platform-features";
+import { shownAndHiddenFor } from "./platform-features";
 
 /**
  * ONE-TIME PRACTICE (decision 0008, the owner's decision of 7 November 2026).
@@ -85,13 +85,13 @@ export async function hasOnceSets(ctx: ActiveContext): Promise<boolean> {
 
 /**
  * The features whose menu entries and phone-width tabs this person is shown: the platform's, less those hidden from them
- * at their school (platform-features.ts `featuresShown`), and the practice of a pupil from whom it is hidden kept while a
- * teacher has assigned them a set, which they open there alone, with no card and no price (decision 0012, decision 8).
+ * at their school (platform-features.ts `shownAndHiddenFor`, which answers both from one asking of `hiddenFor`), and
+ * the practice of a pupil from whom it is hidden kept while a teacher has assigned them a set, which they open there
+ * alone, with no card and no price (decision 0012, decision 8).
  */
 export async function menuFeaturesFor(ctx: ActiveContext): Promise<FeatureCode[]> {
-  const shown = await featuresShown(ctx);
-  if (ctx.role !== "STUDENT" || shown.includes("QUESTION_BANK")) return shown;
-  if (!(await hiddenFor(ctx)).includes("QUESTION_BANK") || !(await hasOnceSets(ctx))) return shown;
+  const { shown, hidden } = await shownAndHiddenFor(ctx);
+  if (ctx.role !== "STUDENT" || !hidden.includes("QUESTION_BANK") || !(await hasOnceSets(ctx))) return shown;
   return [...shown, "QUESTION_BANK"];
 }
 

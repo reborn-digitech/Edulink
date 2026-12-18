@@ -1,6 +1,6 @@
-import { screen } from "@testing-library/react-native";
+import { screen, waitFor } from "@testing-library/react-native";
 import { familyStudentPracticeSchema } from "@edulink/contracts";
-import { child, ID, ME_PARENT, ME_STUDENT, mockRouter, pending, refused, renderFamily, press } from "./family-helpers";
+import { calls, child, ID, ME_PARENT, ME_STUDENT, mockRouter, pending, refused, renderFamily, press } from "./family-helpers";
 import { FamilyPractice } from "@/screens/family/practice";
 
 const TOPIC = { id: "t1", slug: "zz-fractions", name: "ZZ Fractions", chapter: "1", subject: "MATHS", classLevel: 5, summary: "Halves and quarters.", questionCount: 20, level: 2, seenCount: 5, correctCount: 4, completed: false, badgeEarned: false, tierCount: 1 };
@@ -273,6 +273,21 @@ describe("one-time practice for a pupil without the plan", () => {
     expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: "/(app)/quiz", params: { mode: "once", assignmentId: SET } });
   });
 
+  // /me's `onceSets` false: no set keeps the screen (decision 0012, decision 8), so the read's 404 FEATURE_OFF is
+  // answered as a screen that is not there. The screen has settled once no progress bar is drawn.
+  it("practice hidden from a pupil with no assigned set (/me's onceSets false): no sets' card, and the read's 404 FEATURE_OFF answered as a screen that is not there, its red card", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    const me = { ...ME_STUDENT, hidden: { features: ["QUESTION_BANK"], onceSets: false } };
+    const { fetch } = await renderFamily(<FamilyPractice />, me, { [PATH]: hidden, "/api/v1/practice/once": () => ({ sets: [] }) });
+    await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
+    const label = "the screen's answer";
+    expect(`${label}: ${screen.queryByText("This is not open yet.") ? "drawn" : "absent"}`).toBe(`${label}: drawn`);
+    expect(screen.getByRole("alert")).toHaveTextContent("This is not open yet.");
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(screen.queryByText("Sets your teacher assigned")).toBeNull();
+    expect(calls(fetch, "/api/v1/practice/once")).toHaveLength(0);
+  });
+
   it("a guardian (decision 0012): under the plan's lock of a child at an enabled school, the child's sets from the family's sets door, as the web draws them beside the card", async () => {
     const lockedChild = () => new Response(JSON.stringify({ error: "This needs the Student plan, which you do not hold yet.", code: "PLAN_REQUIRED", plan: "STUDENT", feature: "QUESTION_BANK" }), { status: 402 });
     await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": lockedChild, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": () => ({ children: [child(ID.child, "ZZ Asha")] }) });
@@ -295,6 +310,28 @@ describe("one-time practice for a pupil without the plan", () => {
     await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": hidden, "/api/v1/family/children": () => ({ children: [child(ID.child, "ZZ Asha")] }) });
     expect(await screen.findByText("This is not open yet.")).toBeTruthy();
     expect(screen.queryByText("Sets ZZ Asha's teacher assigned")).toBeNull();
+  });
+
+  // Before the child's name is read (here the family's children never answer), the sets' card, which names the child,
+  // is not drawn and its door is not asked: where the read is hidden, the read's own answer stands in the card's place.
+  it("a guardian of a child from whom practice is hidden, before the child's name is read: no sets' card and its door not asked, the read's own answer in the card's place", async () => {
+    const hidden = () => new Response(JSON.stringify({ error: "This is not open yet.", code: "FEATURE_OFF" }), { status: 404 });
+    const { fetch } = await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": hidden, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": pending });
+    await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
+    const label = "the sets' card before the name";
+    expect(`${label}: ${screen.queryByText(/teacher assigned/) ? "drawn" : "absent"}`).toBe(`${label}: absent`);
+    expect(screen.getByRole("alert")).toHaveTextContent("This is not open yet.");
+    expect(calls(fetch, "/api/v1/family/practice/once")).toHaveLength(0);
+  });
+
+  it("a guardian of a child under the plan's lock, before the child's name is read: no sets' card and its door not asked", async () => {
+    const lockedChild = () => new Response(JSON.stringify({ error: "This needs the Student plan, which you do not hold yet.", code: "PLAN_REQUIRED", plan: "STUDENT", feature: "QUESTION_BANK" }), { status: 402 });
+    const { fetch } = await renderFamily(<FamilyPractice />, ME_PARENT, { "/api/v1/family/practice": lockedChild, "/api/v1/family/practice/once": () => sets, "/api/v1/family/children": pending });
+    expect(await screen.findByText("Student plan")).toBeTruthy();
+    await waitFor(() => expect(calls(fetch, "/api/v1/family/children")).toHaveLength(1));
+    const label = "the sets' door before the name";
+    expect(`${label}: ${calls(fetch, "/api/v1/family/practice/once").length ? "asked" : "not asked"}`).toBe(`${label}: not asked`);
+    expect(screen.queryByText(/teacher assigned/)).toBeNull();
   });
 
   it("a pupil with the plan (the read answers) sees no one-time card", async () => {
