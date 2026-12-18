@@ -190,10 +190,12 @@ export const operatorEntitlementsSchema = z.object({
 export type Entitlement = z.infer<typeof entitlementSchema>;
 export type OperatorEntitlements = z.infer<typeof operatorEntitlementsSchema>;
 
+/** An email address as the grant by email takes one: a grant's line with "@" is looked up only where it is one. */
+export const grantEmailSchema = z.string().trim().toLowerCase().email().max(254);
 /** POST /api/v1/operator/entitlements: grant a plan to a person by email for 1, 3, 6 or 12 months, with a note. Audited. */
 export const operatorGrantBodySchema = z
   .object({
-    email: z.string().trim().toLowerCase().email().max(254),
+    email: grantEmailSchema,
     plan: personPlanSchema,
     months: z.union([z.literal(1), z.literal(3), z.literal(6), z.literal(12)]),
     note: z.string().trim().max(300).optional(),
@@ -210,10 +212,14 @@ export const operatorGrantSchema = z.object({
 
 /** The most lines one grant may carry. */
 export const GRANT_LIST_MAX = 100;
+/** A place's state in a grant's answer: held, waiting for approval, paused, left, or ended. */
+export const GRANT_PLACE_STATES = ["HELD", "WAITING", "PAUSED", "LEFT", "ENDED"] as const;
+export type GrantPlaceState = (typeof GRANT_PLACE_STATES)[number];
 /**
  * POST /api/v1/operator/entitlements/lines: a plan to people named by email address or phone number, one a line, at
- * most GRANT_LIST_MAX; `preview` names whom each line finds and writes nothing. A phone number goes in a body, never in
- * an address.
+ * most GRANT_LIST_MAX; `preview` names whom each line finds, writes nothing and answers its time. A grant sends back,
+ * for each line in order, the account its preview found (null where it found nobody) and the preview's time, not
+ * later than now; a preview sends neither. A phone number goes in a body, never in an address.
  */
 export const operatorGrantLinesBodySchema = z
   .object({
@@ -222,19 +228,31 @@ export const operatorGrantLinesBodySchema = z
     months: z.union([z.literal(1), z.literal(3), z.literal(6), z.literal(12)]),
     note: z.string().trim().max(300).optional(),
     preview: z.boolean().optional(),
+    accounts: z.array(z.string().min(1).max(64).nullable()).max(GRANT_LIST_MAX).optional(),
+    previewedAt: z.string().datetime().optional(),
   })
-  .strict();
+  .strict()
+  .refine((b) => (b.preview ? b.accounts === undefined && b.previewedAt === undefined : b.accounts?.length === b.lines.length && b.previewedAt !== undefined && Date.parse(b.previewedAt) <= Date.now()), { path: ["accounts"], message: "preview" });
 export const operatorGrantLineSchema = z.object({
   /** The line's number in what was sent, from 1. */
   n: z.number().int().min(1),
-  /** Whom the line found: their name, and each role at a school or college, held or left (a guardian's at the child's school). */
-  found: z.object({ userId: z.string(), name: z.string(), places: z.array(z.object({ role: z.string(), school: z.string(), left: z.boolean() })) }).nullable(),
+  /**
+   * Whom the line found: their name, and each role at a school or college with its state (a guardian's at the child's
+   * school).
+   */
+  found: z.object({ userId: z.string(), name: z.string(), places: z.array(z.object({ role: z.string(), school: z.string(), left: z.boolean(), state: z.enum(GRANT_PLACE_STATES) })) }).nullable(),
   /** Why the line gives nothing, in the reader's words; null where it gives (or would give) the plan. */
   refused: z.string().nullable(),
   /** The window given; null in a preview and on a line that gives nothing. */
   granted: z.object({ validFrom: iso, validTo: iso }).nullable(),
 });
-export const operatorGrantLinesSchema = z.object({ preview: z.boolean(), lines: z.array(operatorGrantLineSchema), granted: count });
+export const operatorGrantLinesSchema = z.object({
+  preview: z.boolean(),
+  lines: z.array(operatorGrantLineSchema),
+  granted: count,
+  /** The preview's time, on a preview's answer alone: a grant of the preview's lines sends it back. */
+  previewedAt: iso.optional(),
+});
 export type OperatorGrantLines = z.infer<typeof operatorGrantLinesSchema>;
 export type OperatorGrantLine = z.infer<typeof operatorGrantLineSchema>;
 

@@ -10,13 +10,14 @@ export async function POST(request: Request) {
     const ctx = await requireApiOperator();
     const parsed = operatorGrantLinesBodySchema.safeParse(await readJson(request));
     if (!parsed.success) return apiInvalid(parsed);
-    const r = await grantByLines(ctx, parsed.data);
+    const r = await grantByLines(ctx, { ...parsed.data, previewedAt: parsed.data.previewedAt ? new Date(parsed.data.previewedAt) : undefined });
     const t = await getT();
     return ok(
       operatorGrantLinesSchema.parse({
         preview: r.preview,
         granted: r.granted,
         lines: r.lines.map((l) => ({ n: l.n, found: l.found, refused: l.refusedKey ? t(l.refusedKey) : null, granted: l.granted ? { validFrom: l.granted.validFrom.toISOString(), validTo: l.granted.validTo.toISOString() } : null })),
+        ...(r.previewedAt ? { previewedAt: r.previewedAt.toISOString() } : {}),
       }),
     );
   } catch (error) {

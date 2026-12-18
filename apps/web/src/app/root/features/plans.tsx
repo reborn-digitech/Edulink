@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "@/lib/navigation";
-import { GRANT_LIST_MAX, GRANT_MONTHS, PERSON_PLANS, type PlanCode } from "@edulink/contracts";
+import { GRANT_LIST_MAX, GRANT_MONTHS, PERSON_PLANS, type GrantPlaceState, type PlanCode } from "@edulink/contracts";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
@@ -19,6 +19,7 @@ import { grantLinesAction, lookupPersonAction, previewPlanAction, revokeEntitlem
 
 const NAME_KEY: Record<PlanCode, TranslationKey> = { STUDENT: "plans.nameStudent", TEACHER: "plans.nameTeacher", EXPERT: "plans.nameExpert" };
 const MONTHS_KEY: Record<(typeof GRANT_MONTHS)[number], TranslationKey> = { 1: "plans.months1", 3: "plans.months3", 6: "plans.months6", 12: "plans.months12" };
+const PLACE_KEY: Record<GrantPlaceState, TranslationKey> = { HELD: "plans.grantPlace", WAITING: "plans.grantPlaceWaiting", PAUSED: "plans.grantPlacePaused", LEFT: "plans.grantPlaceLeft", ENDED: "plans.grantPlaceEnded" };
 
 /** Rupees as typed ("99", "1,999", "99.50") to paise; null when it is not an amount. */
 function paiseOf(raw: string): number | null {
@@ -107,8 +108,10 @@ type ShownLine = Extract<LinesAnswer, { ok: true }>["lines"][number];
 /**
  * THE GRANT BY EMAIL ADDRESS OR PHONE NUMBER: one line for one person, or a list of up to GRANT_LIST_MAX. The
  * preview names whom each line finds, with their roles and schools, before anything is given; changing a line or a
- * choice sets the preview aside, so the plan is given only after a preview of what is sent. A number is sent in the
- * action's body and never put in the address.
+ * choice sets the preview aside, so the plan is given only after a preview of what is sent, and the grant sends back
+ * the account each line's preview found and the preview's time. After a grant the box keeps only the lines not given,
+ * in their order: a line given drops out, and so does a line that names an account given on another line. A number is
+ * sent in the action's body and never put in the address.
  */
 export function GrantLinesForm() {
   const t = useT();
@@ -120,22 +123,26 @@ export function GrantLinesForm() {
   const [months, setMonths] = useState<number>(12);
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [shown, setShown] = useState<{ preview: boolean; message: string; lines: ShownLine[] } | null>(null);
+  const [shown, setShown] = useState<{ preview: boolean; message: string; lines: ShownLine[]; previewedAt?: string } | null>(null);
   const changed = () => setShown((s) => (s?.preview ? null : s));
-  const place = (p: { role: string; school: string; left: boolean }) => {
+  const place = (p: { role: string; school: string; state: GrantPlaceState }) => {
     const role = p.role in ROLE_META ? t(ROLE_META[p.role as Role].labelKey) : p.role;
-    return t(p.left ? "plans.grantPlaceLeft" : "plans.grantPlace", { role, school: p.school || "—" });
+    return t(PLACE_KEY[p.state], { role, school: p.school || "—" });
   };
   function send(preview: boolean) {
     setError(null);
+    const sent = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const from = !preview && shown?.preview ? { accounts: shown.lines.map((l) => l.found?.userId ?? null), previewedAt: shown.previewedAt } : {};
     startTransition(async () => {
-      const r = await grantLinesAction({ text, plan, months, note, preview });
+      const r = await grantLinesAction({ text, plan, months, note, preview, ...from });
       if (!r.ok) {
         setError(r.error);
         return;
       }
-      setShown({ preview: r.preview, message: r.message, lines: r.lines });
+      setShown({ preview: r.preview, message: r.message, lines: r.lines, previewedAt: r.previewedAt });
       if (!r.preview) {
+        const given = new Set(r.lines.flatMap((l) => (l.granted && l.found ? [l.found.userId] : [])));
+        setText(r.lines.filter((l) => !l.granted && !(l.found && given.has(l.found.userId))).map((l) => sent[l.n - 1] ?? "").join("\n"));
         toast({ tone: "ok", title: r.message });
         setNote("");
         router.refresh();

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { GRANT_LIST_MAX, operatorGrantLinesBodySchema, operatorPersonPlanBodySchema, platformFeatureSchema } from "@edulink/contracts";
+import { GRANT_LIST_MAX, operatorGrantLinesBodySchema, operatorPersonPlanBodySchema, platformFeatureSchema, type GrantPlaceState } from "@edulink/contracts";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatInZone } from "@/lib/dates";
 import { grantByLines, lookupEntitlements, PLAN_NAME_KEY, revokeEntitlement } from "@/lib/person-plans";
@@ -92,22 +92,22 @@ export async function setPlanAction(input: PlanInput): Promise<Result> {
 
 /**
  * The grant by email address or phone number, to one person or a list: the lines as typed, one a line. A
- * preview first, which names whom each line finds; then the grant. The numbers travel in this action's body, never in
- * an address.
+ * preview first, which names whom each line finds and answers its time; then the grant, which sends back the account
+ * each line's preview found and that time. The numbers travel in this action's body, never in an address.
  */
 /** One line as the console shows it: whom it found, why it gives nothing, and the window given, as words. */
-type GrantLineShown = { n: number; found: { userId: string; name: string; places: { role: string; school: string; left: boolean }[] } | null; refused: string | null; granted: { from: string; to: string } | null };
+type GrantLineShown = { n: number; found: { userId: string; name: string; places: { role: string; school: string; left: boolean; state: GrantPlaceState }[] } | null; refused: string | null; granted: { from: string; to: string } | null };
 
-export async function grantLinesAction(input: { text: string; plan: string; months: number; note?: string; preview: boolean }): Promise<{ ok: true; preview: boolean; message: string; lines: GrantLineShown[] } | { ok: false; error: string }> {
+export async function grantLinesAction(input: { text: string; plan: string; months: number; note?: string; preview: boolean; accounts?: (string | null)[]; previewedAt?: string }): Promise<{ ok: true; preview: boolean; message: string; lines: GrantLineShown[]; previewedAt?: string } | { ok: false; error: string }> {
   const t = await getT();
   try {
     const session = await requireApiUser();
     assertSuperuser(session);
     const lines = input.text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     if (lines.length > GRANT_LIST_MAX) return { ok: false, error: t("plans.grantListTooLong", { max: GRANT_LIST_MAX }) };
-    const parsed = operatorGrantLinesBodySchema.safeParse({ lines, plan: input.plan, months: input.months, note: input.note?.trim() ? input.note : undefined, preview: input.preview });
+    const parsed = operatorGrantLinesBodySchema.safeParse({ lines, plan: input.plan, months: input.months, note: input.note?.trim() ? input.note : undefined, preview: input.preview, accounts: input.accounts, previewedAt: input.previewedAt });
     if (!parsed.success) return { ok: false, error: t("plans.grantLinesInvalid", { max: GRANT_LIST_MAX }) };
-    const r = await grantByLines(session, parsed.data);
+    const r = await grantByLines(session, { ...parsed.data, previewedAt: parsed.data.previewedAt ? new Date(parsed.data.previewedAt) : undefined });
     if (!r.preview) revalidatePath("/root/features");
     const locale = await getLocale();
     const until = (d: Date) => formatInZone(d, "Asia/Kolkata", { dateStyle: "medium" }, locale);
@@ -117,6 +117,7 @@ export async function grantLinesAction(input: { text: string; plan: string; mont
       preview: r.preview,
       message: r.preview ? t(found === 1 ? "plans.grantWouldGiveOne" : "plans.grantWouldGive", { count: found }) : t(r.granted === 1 ? "plans.grantGaveOne" : "plans.grantGave", { count: r.granted }),
       lines: r.lines.map((l) => ({ n: l.n, found: l.found, refused: l.refusedKey ? t(l.refusedKey) : null, granted: l.granted ? { from: until(l.granted.validFrom), to: until(l.granted.validTo) } : null })),
+      ...(r.previewedAt ? { previewedAt: r.previewedAt.toISOString() } : {}),
     };
   } catch (error) {
     if (error instanceof AccessError) return { ok: false, error: t(error.key, error.vars) };

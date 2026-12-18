@@ -12,7 +12,9 @@ import {
   PLAN_PRICE_MAX_PAISE,
   PLAN_PRICE_PAISE,
   planPriceProblem,
+  grantEmailSchema,
   type Entitlement as EntitlementView,
+  type GrantPlaceState,
   type FeatureCode,
   type OperatorPersonPlan,
   type OurPlanPrices,
@@ -446,15 +448,17 @@ export async function grantPlan(ctx: ActiveContext, input: GrantInput, now: Date
   if (![1, 3, 6, 12].includes(input.months)) throw new AccessError("plans.monthsInvalid");
   const person = await personByEmail(input.email);
   if (!person) throw new AccessError("plans.grantNoAccount", "NOT_FOUND");
-  return grantWindow(ctx, person.id, input.plan, input.months, input.note ?? null, {}, now);
+  return grantWindow(ctx, person.id, input.plan, input.months, input.note ?? null, {}, now, null);
 }
 
 /**
  * One grant's window: one GRANT row per feature of the plan, starting where the person's latest window of it ends,
- * written under the holder's lock; audited "operator.entitlement.grant" (with `more`, how the person was found and a
- * list's size, never the address or the number); the person told in the app.
+ * written under the holder's lock with its audit row "operator.entitlement.grant" (with `more`, how the person was
+ * found and a list's size, never the address or the number), the two together or neither; the person told in the
+ * app. Given the time of the preview a grant comes from, a person given this plan by this operator since that time is
+ * refused "plans.grantAlreadyGiven", nothing written.
  */
-async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode, months: number, rawNote: string | null, more: Record<string, string | number>, now: Date): Promise<{ userId: string; plan: PlanCode; validFrom: Date; validTo: Date; created: number }> {
+async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode, months: number, rawNote: string | null, more: Record<string, string | number>, now: Date, previewedAt: Date | null): Promise<{ userId: string; plan: PlanCode; validFrom: Date; validTo: Date; created: number }> {
   const person = { id: personId };
   const input = { plan, months, note: rawNote };
   const row = (await planRows()).find((r) => r.code === input.plan);
@@ -465,6 +469,11 @@ async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode,
   const { validFrom, validTo, count } = await db.$tenantTransaction(async (raw) => {
     const tx = raw as typeof db;
     await lockHolderPlan(tx, person.id, input.plan);
+    // A grant from a preview gives once: read under the lock, before anything is written.
+    if (previewedAt) {
+      const since = await tx.entitlement.count({ where: { userId: person.id, planCode: input.plan, source: "GRANT", revokedAt: null, grantedByUserId: ctx.user.id, createdAt: { gte: previewedAt } } });
+      if (since > 0) throw new AccessError("plans.grantAlreadyGiven", "FORBIDDEN");
+    }
     const latest = await tx.entitlement.aggregate({ where: { userId: person.id, planCode: input.plan, revokedAt: null, validTo: { gt: now } }, _max: { validTo: true } });
     const from = latest._max.validTo && latest._max.validTo > now ? latest._max.validTo : now;
     const to = addMonths(from, input.months);
@@ -472,32 +481,40 @@ async function grantWindow(ctx: ActiveContext, personId: string, plan: PlanCode,
     const made = await tx.entitlement.createMany({
       data: features.map((feature) => ({ userId: person.id, feature, source: "GRANT", planCode: input.plan, validFrom: from, validTo: to, grantedByUserId: ctx.user.id, note })),
     });
+    // The log row on the window's transaction: the window and its row are written together, or neither is.
+    await audit(
+      {
+        schoolId: null,
+        actorUserId: ctx.user.id,
+        action: "operator.entitlement.grant",
+        targetType: "User",
+        targetId: person.id,
+        meta: { plan: input.plan, months: input.months, validFrom: from.toISOString(), validTo: to.toISOString(), features, note, ...more },
+      },
+      tx as unknown as AuditTx,
+    );
     return { validFrom: from, validTo: to, count: made.count };
-  });
-  await audit({
-    schoolId: null,
-    actorUserId: ctx.user.id,
-    action: "operator.entitlement.grant",
-    targetType: "User",
-    targetId: person.id,
-    meta: { plan: input.plan, months: input.months, validFrom: validFrom.toISOString(), validTo: validTo.toISOString(), features, note, ...more },
   });
   // A notice that belongs to no school, written as the person (expert-kyc.ts's way); a failed notice never fails the grant.
   await forUser(person.id, () => notify({ userId: person.id, schoolId: null, kind: "SYSTEM", titleKey: GRANTED_KEY[input.plan], url: "/account/plan" })).catch((error) => console.error("[person-plans] grant notice failed", error));
   return { userId: person.id, plan: input.plan, validFrom, validTo, created: count };
 }
 
-/** A place a person holds, for the operator to see whom a line found: a role at a school or college, held or left. */
-export type GrantPlace = { role: string; school: string; left: boolean };
+/** A place a person holds, for the operator to see whom a line found: a role at a school or college, and its state. */
+export type GrantPlace = { role: string; school: string; left: boolean; state: GrantPlaceState };
 /** One line of a grant: whom it found, or why it gives nothing; and, once given, the window. */
 export type GrantLine = { n: number; found: { userId: string; name: string; places: GrantPlace[] } | null; refusedKey: TranslationKey | null; granted: { validFrom: Date; validTo: Date } | null };
 
-/** The account a line names: an email address, or a phone number in any form `normalisePhone` reads. A closed account is nobody. */
+/**
+ * The account a line names: an email address as the grant by email takes one (grantEmailSchema), or a phone number in
+ * any form `normalisePhone` reads. A closed account is nobody.
+ */
 async function personByLine(raw: string): Promise<{ id: string; name: string; email: string | null; how: "email" | "phone" } | { refusedKey: TranslationKey }> {
   const text = raw.trim();
   const kind = identifierKind(text);
   const phone = kind === "PHONE" ? normalisePhone(text) : null;
-  const where = kind === "EMAIL" ? { email: text.toLowerCase() } : phone ? { phone } : null;
+  const email = kind === "EMAIL" ? grantEmailSchema.safeParse(text) : null;
+  const where = email ? (email.success ? { email: email.data } : null) : phone ? { phone } : null;
   if (!where) return { refusedKey: "plans.grantNotAnAddress" };
   const person = await db.user.findUnique({ where, select: { id: true, name: true, email: true, disabledAt: true } });
   if (!person || person.disabledAt) return { refusedKey: "plans.grantNobody" };
@@ -505,42 +522,70 @@ async function personByLine(raw: string): Promise<{ id: string; name: string; em
 }
 
 /**
- * Where a person belongs, for the preview: each membership's role and school (left or not), read as that person's own
- * rows, and each guardianship as a guardian at the child's school. A plan given to a guardian's account does nothing
- * for the child, and this is how the operator sees whose account a family's number found.
+ * A place's state, in this order: a membership whose leftAt is set reads LEFT, whatever its status; otherwise PENDING
+ * reads WAITING, SUSPENDED PAUSED, ACTIVE HELD, and any other status ENDED. A guardian's link: ACTIVE reads HELD,
+ * PENDING WAITING, and any other status (REVOKED among them) ENDED.
+ */
+function placeState(place: { status: string; leftAt: Date | null } | { link: string }): GrantPlaceState {
+  if ("link" in place) return place.link === "ACTIVE" ? "HELD" : place.link === "PENDING" ? "WAITING" : "ENDED";
+  if (place.leftAt) return "LEFT";
+  return place.status === "PENDING" ? "WAITING" : place.status === "SUSPENDED" ? "PAUSED" : place.status === "ACTIVE" ? "HELD" : "ENDED";
+}
+
+/**
+ * Where a person belongs, for the preview: each membership's role, school and state, read as that person's own rows,
+ * and each guardianship as a guardian at the child's school. A plan given to a guardian's account does nothing for the
+ * child, and this is how the operator sees whose account a family's number found.
  */
 async function placesOf(userId: string): Promise<GrantPlace[]> {
-  const memberships = await forUser(userId, () => db.membership.findMany({ where: { userId }, select: { role: true, schoolId: true, leftAt: true }, orderBy: { joinedAt: "asc" } }));
+  const memberships = await forUser(userId, () => db.membership.findMany({ where: { userId }, select: { role: true, schoolId: true, status: true, leftAt: true }, orderBy: { joinedAt: "asc" } }));
   const guardianships = await db.guardianship.findMany({ where: { parentUserId: userId }, select: { studentSchoolId: true, status: true } });
   const ids = [...new Set([...memberships.map((m) => m.schoolId), ...guardianships.map((g) => g.studentSchoolId)])];
   const names = new Map((ids.length ? await db.school.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } }) : []).map((s) => [s.id, s.name]));
+  const place = (role: string, schoolId: string, state: GrantPlaceState): GrantPlace => ({ role, school: names.get(schoolId) ?? "", left: state === "LEFT" || state === "ENDED", state });
   return [
-    ...memberships.map((m) => ({ role: m.role, school: names.get(m.schoolId) ?? "", left: m.leftAt !== null })),
-    ...guardianships.map((g) => ({ role: "PARENT", school: names.get(g.studentSchoolId) ?? "", left: g.status !== "ACTIVE" })),
+    ...memberships.map((m) => place(m.role, m.schoolId, placeState({ status: m.status, leftAt: m.leftAt }))),
+    ...guardianships.map((g) => place("PARENT", g.studentSchoolId, placeState({ link: g.status }))),
   ];
 }
 
 /**
  * THE GRANT BY EMAIL OR PHONE, TO ONE PERSON OR A LIST (decision 0012 point 12): each line an email address
  * or a phone number, at most GRANT_LIST_MAX. The preview names, for each line, the person found with their roles and
- * schools, or why the line gives nothing (no such account, not an address or a number, the same person again), and
- * writes nothing. The grant then gives each person found the plan as the email grant does: its own transaction, its
- * own audit row (saying how the person was found and the list's size, never the address or the number) and its own
- * notice. A line that gives nothing never stops the others.
+ * schools, or why the line gives nothing (no such account, not an address or a number, the same person again),
+ * writes nothing, and answers its time. A grant sends back, for each line, the account its preview found (or null) and
+ * the preview's time: each line is looked up again and given only where it finds the account its preview found, else
+ * refused "plans.grantChangedSince"; a person given this plan by this operator since that preview is refused
+ * "plans.grantAlreadyGiven". Each person found is given the plan as the email grant does: its own transaction, with
+ * its own audit row (saying how the person was found and the list's size, never the address or the number), and its
+ * own notice. Each line has its own outcome: a line whose grant fails says so, and the lines after it go on.
  */
 export async function grantByLines(
   ctx: ActiveContext,
-  input: { lines: readonly string[]; plan: PlanCode; months: number; note?: string | null; preview?: boolean },
+  input: { lines: readonly string[]; plan: PlanCode; months: number; note?: string | null; preview?: boolean; accounts?: readonly (string | null)[]; previewedAt?: Date },
   now: Date = new Date(),
-): Promise<{ preview: boolean; lines: GrantLine[]; granted: number }> {
+): Promise<{ preview: boolean; lines: GrantLine[]; granted: number; previewedAt?: Date }> {
   assertOperator(ctx);
   if (!isPlan(input.plan)) throw new AccessError("plans.unknownPlan", "NOT_FOUND");
   if (![1, 3, 6, 12].includes(input.months)) throw new AccessError("plans.monthsInvalid");
-  if (input.lines.length === 0 || input.lines.length > GRANT_LIST_MAX) throw new AccessError("plans.grantListTooLong", "FORBIDDEN", { max: GRANT_LIST_MAX });
+  if (input.lines.length === 0) throw new AccessError("plans.grantLinesInvalid", "FORBIDDEN", { max: GRANT_LIST_MAX });
+  if (input.lines.length > GRANT_LIST_MAX) throw new AccessError("plans.grantListTooLong", "FORBIDDEN", { max: GRANT_LIST_MAX });
+  // A preview takes neither; a grant takes both: for each line the account its preview found, or null, and a time
+  // not later than now.
+  const asSent = input.preview
+    ? input.accounts === undefined && input.previewedAt === undefined
+    : input.accounts?.length === input.lines.length && input.previewedAt !== undefined && input.previewedAt.getTime() <= now.getTime();
+  if (!asSent) throw new AccessError("plans.grantLinesInvalid", "FORBIDDEN", { max: GRANT_LIST_MAX });
   const seen = new Set<string>();
   const lines: (GrantLine & { how: "email" | "phone" | null })[] = [];
   for (const [i, raw] of input.lines.entries()) {
     const found = await personByLine(raw);
+    // A grant gives a line only where it finds the account its preview found.
+    const id = "refusedKey" in found ? null : found.id;
+    if (!input.preview && id !== (input.accounts?.[i] ?? null)) {
+      lines.push({ n: i + 1, found: "refusedKey" in found ? null : { userId: found.id, name: found.name, places: await placesOf(found.id) }, refusedKey: "plans.grantChangedSince", granted: null, how: null });
+      continue;
+    }
     if ("refusedKey" in found) {
       lines.push({ n: i + 1, found: null, refusedKey: found.refusedKey, granted: null, how: null });
       continue;
@@ -553,11 +598,23 @@ export async function grantByLines(
   if (!input.preview) {
     for (const line of lines) {
       if (!line.found || line.refusedKey || !line.how) continue;
-      const g = await grantWindow(ctx, line.found.userId, input.plan, input.months, input.note ?? null, { found: line.how, ...(input.lines.length > 1 ? { list: input.lines.length } : {}) }, now);
-      line.granted = { validFrom: g.validFrom, validTo: g.validTo };
+      // Each line its own outcome: a line whose grant fails says so, and the lines after it go on.
+      try {
+        const g = await grantWindow(ctx, line.found.userId, input.plan, input.months, input.note ?? null, { found: line.how, ...(input.lines.length > 1 ? { list: input.lines.length } : {}) }, now, input.previewedAt ?? null);
+        line.granted = { validFrom: g.validFrom, validTo: g.validTo };
+      } catch (error) {
+        if (error instanceof AccessError && error.key === "plans.grantAlreadyGiven") {
+          line.refusedKey = "plans.grantAlreadyGiven";
+          continue;
+        }
+        // The line's number, the error's name and its code where it has one: never its message, address or number.
+        const code = (error as { code?: unknown } | null)?.code;
+        console.error(`[person-plans] grant line failed: line ${line.n}, ${error instanceof Error ? error.name : typeof error}${typeof code === "string" ? `, ${code}` : ""}`);
+        line.refusedKey = "plans.grantLineFailed";
+      }
     }
   }
-  return { preview: Boolean(input.preview), lines: lines.map((l) => ({ n: l.n, found: l.found, refusedKey: l.refusedKey, granted: l.granted })), granted: lines.filter((l) => l.granted).length };
+  return { preview: Boolean(input.preview), lines: lines.map((l) => ({ n: l.n, found: l.found, refusedKey: l.refusedKey, granted: l.granted })), granted: lines.filter((l) => l.granted).length, ...(input.preview ? { previewedAt: now } : {}) };
 }
 
 const GRANTED_KEY: Record<PlanCode, TranslationKey> = { STUDENT: "plans.notifGrantedStudent", TEACHER: "plans.notifGrantedTeacher", EXPERT: "plans.notifGrantedExpert" };
