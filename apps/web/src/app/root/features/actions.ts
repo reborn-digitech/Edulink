@@ -5,6 +5,8 @@ import { GRANT_LIST_MAX, operatorGrantLinesBodySchema, operatorPersonPlanBodySch
 import { getLocale, getT } from "@/lib/i18n/server";
 import { formatInZone } from "@/lib/dates";
 import { grantByLines, lookupEntitlements, PLAN_NAME_KEY, revokeEntitlement } from "@/lib/person-plans";
+import { operatorPassOrdersOf } from "@/lib/pass-orders";
+import { formatPaise } from "@edulink/i18n";
 import { askConfirmation, changePersonPlan } from "@/lib/plan-ask";
 import { requireApiUser, AccessError } from "@/lib/tenancy";
 import { assertSuperuser } from "@/lib/superuser";
@@ -126,9 +128,16 @@ export async function grantLinesAction(input: { text: string; plan: string; mont
   }
 }
 
-/** One person's entitlements found by an email address or a phone number, the number in this action's body. */
+/** A pass as the lookup by phone number draws it, in words alone, as the page words one for the lookup by email. */
+type LookupPass = { id: string; status: string; title: string; holder: string; state: string; line: string };
+const PASS_STATUS_KEY = { CREATED: "passes.statusCREATED", PAID: "passes.statusPAID", FAILED: "passes.statusFAILED", REFUNDED: "passes.statusREFUNDED" } as const;
+
+/**
+ * One person's entitlements found by an email address or a phone number, the number in this action's body, and the
+ * person's passes, as holder or payer, read as the page reads them for the lookup by email.
+ */
 export async function lookupPersonAction(identifier: string): Promise<
-  | { ok: true; person: { name: string; email: string | null } | null; nobody: string | null; entitlements: { id: string; feature: string; plan: string | null; window: string; note: string | null; state: string; live: boolean; open: boolean }[] }
+  | { ok: true; person: { name: string; email: string | null } | null; nobody: string | null; entitlements: { id: string; feature: string; plan: string | null; window: string; note: string | null; state: string; live: boolean; open: boolean }[]; passes: LookupPass[] }
   | { ok: false; error: string }
 > {
   const t = await getT();
@@ -141,6 +150,8 @@ export async function lookupPersonAction(identifier: string): Promise<
     const day = (iso: string) => formatInZone(new Date(iso), "Asia/Kolkata", { dateStyle: "medium" }, locale);
     const r = await lookupEntitlements(session, text);
     const now = new Date();
+    const passes = r.person ? await operatorPassOrdersOf(session, r.person.id, now) : [];
+    const money = (paise: number) => formatPaise(paise, locale, { always: true });
     return {
       ok: true,
       person: r.person ? { name: r.person.name, email: r.person.email } : null,
@@ -154,6 +165,14 @@ export async function lookupPersonAction(identifier: string): Promise<
         state: e.revokedAt ? t("plans.stateRevoked") : e.live ? t("plans.stateLive") : t("plans.stateNotLive"),
         live: e.live,
         open: !e.revokedAt && new Date(e.validTo) > now,
+      })),
+      passes: passes.map((o) => ({
+        id: o.id,
+        status: o.status,
+        title: t(o.period === "MONTH" ? "passes.titleMonth" : "passes.titleYear", { plan: t(PLAN_NAME_KEY[o.plan]) }),
+        holder: t("passes.orderFor", { name: o.holderName }),
+        state: t(PASS_STATUS_KEY[o.status]),
+        line: `${money(o.totalPaise)} · ${o.payerName} · ${day(o.createdAt)}${o.refundable && o.paidAt ? ` · ${t("passes.refundableUntil", { date: day(new Date(new Date(o.paidAt).getTime() + 7 * 86_400_000).toISOString()) })}` : ""}`,
       })),
     };
   } catch (error) {

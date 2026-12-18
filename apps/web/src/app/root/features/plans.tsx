@@ -230,8 +230,9 @@ export function GrantLinesForm() {
 type LookupAnswer = Extract<Awaited<ReturnType<typeof lookupPersonAction>>, { ok: true }>;
 
 /**
- * A person's entitlements by phone number: looked up through an action, so the number is never in the address.
- * An email address is looked up as before, by the page's own form.
+ * A person's entitlements and passes by phone number: looked up through an action, so the number is never in the
+ * address. An email address is looked up as before, by the page's own form. The passes are drawn in words alone. After
+ * a revoke the lookup shown is read again, for the number it was asked for, so that the plan revoked reads as revoked.
  */
 export function PhoneLookup() {
   const t = useT();
@@ -239,22 +240,27 @@ export function PhoneLookup() {
   const [number, setNumber] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [found, setFound] = useState<LookupAnswer | null>(null);
+  const [shownFor, setShownFor] = useState("");
+  function look(asked: string) {
+    setError(null);
+    startTransition(async () => {
+      const r = await lookupPersonAction(asked);
+      if (!r.ok) {
+        setError(r.error);
+        setFound(null);
+        return;
+      }
+      setFound(r);
+      setShownFor(asked);
+    });
+  }
   return (
     <div className="space-y-3" data-testid="phone-lookup">
       <form
         className="flex flex-wrap items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
-          setError(null);
-          startTransition(async () => {
-            const r = await lookupPersonAction(number);
-            if (!r.ok) {
-              setError(r.error);
-              setFound(null);
-              return;
-            }
-            setFound(r);
-          });
+          look(number);
         }}
       >
         <div className="min-w-0 flex-1">
@@ -288,19 +294,33 @@ export function PhoneLookup() {
                     <p className="text-xs text-fg-subtle">{e.window}</p>
                     {e.note ? <p className="text-xs text-fg-muted">{e.note}</p> : null}
                   </div>
-                  {e.open ? <RevokeButton id={e.id} /> : null}
+                  {e.open ? <RevokeButton id={e.id} onRevoked={() => look(shownFor)} /> : null}
                 </li>
               ))}
             </ul>
           )}
+          {found.passes.length > 0 ? (
+            <ul className="divide-y divide-border" data-testid="phone-lookup-passes">
+              {found.passes.map((o) => (
+                <li key={o.id} className="space-y-0.5 py-3" data-testid="phone-lookup-pass" data-status={o.status}>
+                  <p className="flex flex-wrap items-center gap-2 text-sm text-fg">
+                    <span className="font-medium">{o.title}</span>
+                    <span className="text-fg-muted">{o.holder}</span>
+                    <span className="text-xs text-fg-muted">{o.state}</span>
+                  </p>
+                  <p className="text-xs tabular-nums text-fg-subtle">{o.line}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       ) : null}
     </div>
   );
 }
 
-/** Revoke one entitlement, after a confirm. */
-export function RevokeButton({ id }: { id: string }) {
+/** Revoke one entitlement, after a confirm; `onRevoked`, where given, runs once the revoke is done. */
+export function RevokeButton({ id, onRevoked }: { id: string; onRevoked?: () => void }) {
   const t = useT();
   const { pending, error, run } = useResult();
   return (
@@ -311,7 +331,7 @@ export function RevokeButton({ id }: { id: string }) {
         variant="secondary"
         loading={pending}
         onClick={() => {
-          if (window.confirm(t("plans.confirmRevoke"))) run(() => revokeEntitlementAction(id));
+          if (window.confirm(t("plans.confirmRevoke"))) run(() => revokeEntitlementAction(id), onRevoked);
         }}
         data-testid={`revoke-${id}`}
       >

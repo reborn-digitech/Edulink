@@ -20017,7 +20017,7 @@ export const en = {
     holders: "{count} hold it now; {soon} of them end within {days} days",
     grantTitle: "Grant a plan to a person",
     lookupTitle: "A person's entitlements",
-    lookupIntro: "Look a person up by email to see what they hold and revoke it.",
+    lookupIntro: "Look a person up by email address or phone number to see what they hold and revoke it.",
     lookupButton: "Look up",
     lookupNobody: "No account has that email address.",
     lookupNone: "This person holds no entitlement.",

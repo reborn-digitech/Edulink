@@ -5,7 +5,8 @@
  * only where it still finds that account, and gives nothing to a person given the plan by the operator since that
  * preview; each person found is then given the plan as the email grant gives it, the window and an audit row of its
  * own written together, the row saying how they were found and never the address or the number; each line has its
- * own outcome; a phone number is looked up through a body, never an address.
+ * own outcome; a phone number is looked up through a body, never an address, and the lookup by phone number answers the
+ * person's passes too.
  *
  * Three ZZ schools of this suite's own, its people stamped, removed in afterAll with what the grants wrote. A stand-in
  * at the log's writer, armed for one person, once, fails that person's next log row.
@@ -18,6 +19,8 @@ import { grantByLines, grantPlan, lookupEntitlements } from "@/lib/person-plans"
 import { createSession, getSession, type ActiveContext } from "@/lib/session";
 import { __resetCookies, __setHeaders } from "../tests/stubs/next-headers";
 import { POST as linesPost } from "@/app/api/v1/operator/entitlements/lines/route";
+import { lookupPersonAction } from "@/app/root/features/actions";
+import { getT } from "@/lib/i18n/server";
 
 /** The stand-in at the log's writer: armed for one person, it fails that person's next log row once, and disarms. */
 const stand = vi.hoisted(() => ({ armedFor: null as string | null }));
@@ -48,6 +51,8 @@ const ids = { school: "", operator: "", pupil: "", teacher: "", parent: "", off:
 const SCHOOL = `ZZ Grant Lines ${STAMP}`;
 const SCHOOL_W = `ZZ Grant Lines West ${STAMP}`;
 const SCHOOL_E = `ZZ Grant Lines East ${STAMP}`;
+/** This run's own pass order, made by the case of the lookup's passes and removed in afterAll by its key. */
+const ORDER = `order_zzgrantlines${STAMP}`;
 
 async function asOperator(): Promise<ActiveContext> {
   __resetCookies();
@@ -128,6 +133,7 @@ afterAll(async () => {
   __resetCookies();
   __setHeaders({});
   const people = [ids.operator, ids.pupil, ids.teacher, ids.parent, ids.off, ids.first, ids.second, ids.later, ids.places, ids.westPupil, ids.eastPupil].filter(Boolean);
+  await db.passOrder.deleteMany({ where: { gatewayOrderId: ORDER } });
   await db.entitlement.deleteMany({ where: { userId: { in: people } } });
   await db.notification.deleteMany({ where: { userId: { in: people } } });
   await db.auditLog.deleteMany({ where: { actorUserId: { in: people } } });
@@ -228,6 +234,23 @@ describe("a plan given by phone number, or to a list", () => {
     expect(found.person).toEqual({ id: ids.pupil, name: "ZZ Grant Pupil", email: null });
     expect(found.entitlements.length).toBeGreaterThan(0);
     expect(await lookupEntitlements(op, NATIONAL.stranger)).toEqual({ person: null, refusedKey: "plans.grantNobody", entitlements: [] });
+  });
+
+  it("the lookup by phone number answers the passes of the person it finds, worded as the lookup by email words them", async () => {
+    await asOperator();
+    const made = await db.passOrder.create({ data: { userId: ids.pupil, payerUserId: ids.pupil, planCode: "STUDENT", period: "MONTH", amountPaise: 9900, gstPaise: 1782, totalPaise: 11682, gstPercent: 18, gatewayOrderId: ORDER }, select: { id: true } });
+    const r = await lookupPersonAction(NATIONAL.pupil);
+    const passes = r.ok ? r.passes : undefined;
+    expect(passes ? (passes.length === 1 ? "one" : `${passes.length}`) : "absent", "the passes").toBe("one");
+    const t = await getT();
+    expect(passes![0]).toEqual({
+      id: made.id,
+      status: "CREATED",
+      title: t("passes.titleMonth", { plan: t("plans.nameStudent") }),
+      holder: t("passes.orderFor", { name: "ZZ Grant Pupil" }),
+      state: t("passes.statusCREATED"),
+      line: expect.stringContaining("116.82 · ZZ Grant Pupil · "),
+    });
   });
 
   it("of three lines whose second fails to be given, the first and the third are given and the second says it was not given, with no window, no log row and no notice", async () => {
