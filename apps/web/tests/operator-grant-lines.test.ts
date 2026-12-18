@@ -89,8 +89,8 @@ beforeAll(async () => {
   ids.pupil = await user("ZZ Grant Pupil", { phone: E164(NATIONAL.pupil), phoneVerifiedAt: new Date() });
   ids.teacher = await user("ZZ Grant Teacher", { email: email("teacher") });
   ids.parent = await user("ZZ Grant Parent", { phone: E164(NATIONAL.parent), phoneVerifiedAt: new Date() });
-  // An account turned off: its number finds nobody.
-  ids.off = await user("ZZ Grant Off", { phone: E164(NATIONAL.off), phoneVerifiedAt: new Date(), disabledAt: new Date() });
+  // An account turned off: its number and its address find nobody.
+  ids.off = await user("ZZ Grant Off", { email: email("off"), phone: E164(NATIONAL.off), phoneVerifiedAt: new Date(), disabledAt: new Date() });
   ids.pupilM = (await db.membership.create({ data: { userId: ids.pupil, schoolId: ids.school, role: "STUDENT", status: "ACTIVE", studentCode: `ZGL${STAMP}` }, select: { id: true } })).id;
   await db.membership.create({ data: { userId: ids.teacher, schoolId: ids.school, role: "TEACHER", status: "ACTIVE" } });
   await db.guardianship.create({ data: { parentUserId: ids.parent, studentMembershipId: ids.pupilM, studentSchoolId: ids.school, relation: "PARENT", status: "ACTIVE" } });
@@ -165,6 +165,15 @@ describe("a plan given by phone number, or to a list", () => {
     expect(r.lines.map((l) => l.refusedKey)).toEqual(["plans.grantNobody", "plans.grantNobody", "plans.grantNotAnAddress", "plans.grantNotAnAddress"]);
     expect(r.granted).toBe(0);
     expect(await db.entitlement.count({ where: { grantedByUserId: ids.operator } })).toBe(before);
+  });
+
+  it("the grant by email refuses an account turned off as it refuses an address no account has, writing nothing, as a line naming that address does", async () => {
+    const op = await asOperator();
+    const before = { rows: await grantRows(ids.off), logs: (await grantAudits(ids.off)).length, notices: await notices(ids.off) };
+    expect(await refusal(grantPlan(op, { email: email("off"), plan: "STUDENT", months: 1 })), "the grant by email").toBe("plans.grantNoAccount");
+    const line = await grantByLines(op, { lines: [email("off")], plan: "STUDENT", months: 1, preview: true });
+    expect(line.lines[0]).toMatchObject({ found: null, refusedKey: "plans.grantNobody" });
+    expect({ rows: await grantRows(ids.off), logs: (await grantAudits(ids.off)).length, notices: await notices(ids.off) }).toEqual(before);
   });
 
   it("previews a list of an email address, a phone number and a stranger, writing nothing, then gives two, each with its own audit row", async () => {

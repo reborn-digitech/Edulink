@@ -421,7 +421,7 @@ async function refuseBreakingSchoolPrices(plan: "STUDENT" | "TEACHER", ours: Our
 }
 
 function personByEmail(email: string) {
-  return db.user.findUnique({ where: { email: email.trim().toLowerCase() }, select: { id: true, name: true, email: true } });
+  return db.user.findUnique({ where: { email: email.trim().toLowerCase() }, select: { id: true, name: true, email: true, disabledAt: true } });
 }
 
 /** Months after a day, held to the month's end (31 January plus one month is 28 or 29 February). */
@@ -447,7 +447,8 @@ export async function grantPlan(ctx: ActiveContext, input: GrantInput, now: Date
   if (!isPlan(input.plan)) throw new AccessError("plans.unknownPlan", "NOT_FOUND");
   if (![1, 3, 6, 12].includes(input.months)) throw new AccessError("plans.monthsInvalid");
   const person = await personByEmail(input.email);
-  if (!person) throw new AccessError("plans.grantNoAccount", "NOT_FOUND");
+  // An account turned off is refused as an address no account has, as a line naming it is (personByLine).
+  if (!person || person.disabledAt) throw new AccessError("plans.grantNoAccount", "NOT_FOUND");
   return grantWindow(ctx, person.id, input.plan, input.months, input.note ?? null, {}, now, null);
 }
 
