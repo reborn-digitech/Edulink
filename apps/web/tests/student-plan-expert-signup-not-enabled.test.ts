@@ -18,9 +18,10 @@ import { GET as meGet } from "@/app/api/v1/me/route";
  * that plan. At a school not enabled for its students it is hidden from a pupil without the plan, who is answered as
  * if it were not there (FeatureHiddenError, 404 FEATURE_OFF), as the pupil and through a guardian, never with the
  * plan's 402, which a pupil at an enabled school meets. A seat held from before is the family's still: it is listed,
- * joined, given up and rated, and the family's doors of a seat held pass the gate. The pupil is told the feature is
- * hidden and not locked, the menu drops Mentoring and keeps Sessions, and the search follows the menu. The database's
- * owner, with sessions of the suite's own people; on two ZZ schools of its own, removed afterwards.
+ * joined, given up and rated, and the family's doors of a seat held, which carry both session features, pass the gate
+ * for the pupil. The pupil is told the feature is hidden and not locked, the menu drops Mentoring and keeps Sessions,
+ * and the search follows the menu. The database's owner, with sessions of the suite's own people; on two ZZ schools of
+ * its own, removed afterwards.
  */
 const db = new PrismaClient();
 const STAMP = Date.now();
@@ -100,6 +101,7 @@ beforeAll(async () => {
 }, 60_000);
 
 afterAll(async () => {
+  if (saved) await db.gigSettings.update({ where: { id: "gigs" }, data: saved });
   setActivePlansForTests([]);
   __resetCookies();
   __setHeaders({});
@@ -112,7 +114,6 @@ afterAll(async () => {
   await db.membership.deleteMany({ where: { schoolId: { in: schools } } });
   await db.school.deleteMany({ where: { id: { in: schools } } });
   await db.user.deleteMany({ where: { id: { in: people } } });
-  if (saved) await db.gigSettings.update({ where: { id: "gigs" }, data: saved });
   await db.$disconnect();
 }, 60_000);
 
@@ -134,7 +135,7 @@ describe("an expert's sign-up where the school is not enabled for its students (
     expect(await bookSeat(pupilN(), { slotId: byTeacher, purpose: PURPOSE })).toMatchObject({ ok: true });
   });
 
-  it("there, the seats held in an expert's times from before the plan was asked for are listed, joined, given up and rated, and the family's doors of a seat held pass the gate", async () => {
+  it("there, the seats held in an expert's times from before the plan was asked for are listed, joined, given up and rated, and the family's doors of a seat held pass the gate for the pupil", async () => {
     // Booked through the guardian while no plan was asked for: the guardian's booking is the consent.
     setActivePlansForTests([]);
     const book = async (slotId: string) => {
